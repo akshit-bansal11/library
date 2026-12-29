@@ -1,6 +1,6 @@
 /* Devices and system, plus the control icons of section D. Format: ../README.md. */
 {
-  const DT = ['duotone', 'tritone'];
+  const DUO = ['duotone'];
   const rc = (x, y, X, Y, r = 2) => s => box(x, y, X, Y, s ? 0 : r);
   const pl = (pts, r = 1, closed = false) => s => P(pts, s ? 0 : r, closed);
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
@@ -18,10 +18,10 @@
   const shell = (d, cuts = [], o = {}) => ({ line: d, body: d, solid: d, cuts, ...o });
   /* A free stroke (not inside a body): the same path in line and solid. */
   const bar = (d, o = {}, w = 2.5) => ({ tone: 2, line: d, solid: d, width: w, ...o });
-  /* A detail inside a body: a stroke in line styles, a cut in solid, refilled in duo and tri. */
+  /* A detail inside a body: a stroke in line styles, a cut in solid, refilled in duo. */
   const ins = (line, cut, o = {}, t = 2) => ({
     cut: { d: cut, ...o },
-    leaves: [{ tone: 2, line, ...o }, { tone: t, tones: DT, solid: cut, ...o }]
+    leaves: [{ tone: 2, line, ...o }, { tone: t, tones: DUO, solid: cut, ...o }]
   });
   const framed = (d, list, o = {}) => [shell(d, list.map(i => i.cut), o), ...list.flatMap(i => i.leaves)];
   const hid = { o: 0 };
@@ -38,7 +38,7 @@
       keys: 'computer, notebook, pc, macbook, portable, device, desktop, work',
       parts: [
         { move: 'lid', pivot: [12, 17.5], parts: [shell(scr, [{ d: S([[7, 11], [10.5, 7.5]], 1.5) }])
-          , { tone: 2, style: 'line', line: L([7.5, 10.5], [10, 8]) }, { tone: 2, tones: DT, solid: S([[7, 11], [10.5, 7.5]], 1.5) }] },
+          , { tone: 2, style: 'line', line: L([7.5, 10.5], [10, 8]) }, { tone: 2, tones: DUO, solid: S([[7, 11], [10.5, 7.5]], 1.5) }] },
         bar(L([2, 19.5], [22, 19.5]), { tone: 1 }),
         extra('glow', L([13.5, 13], [17, 9.5]))
       ],
@@ -240,12 +240,12 @@
       parts: [
         { move: 'still', parts: [
           { tones: ['normal'], line: full },
-          { tones: DT, line: lf, body: full },
-          { tone: 2, tones: DT, line: rt }
+          { tones: DUO, line: lf, body: full },
+          { tone: 2, tones: DUO, line: rt }
         ] },
         { tones: ['normal'], solid: full, cuts: [veil] },
-        { tones: DT, solid: poly([0, 1, 2, 3], true), cuts: [veil] },
-        { tone: 2, tones: DT, solid: poly([0, 5, 4, 3], true), cuts: [veil] },
+        { tones: DUO, solid: poly([0, 1, 2, 3], true), cuts: [veil] },
+        { tone: 2, tones: DUO, solid: poly([0, 5, 4, 3], true), cuts: [veil] },
         { extra: true, style: 'line', move: 'run', line: lf },
         { extra: true, style: 'line', tone: 2, move: 'run', line: rt },
         extra('hit', L([8, 21], [5, 20]) + L([15, 21], [18.5, 22]) + L([8, 18], [6, 16.5]) + L([15.5, 18], [18, 17]))
@@ -311,8 +311,8 @@
       name: 'unlink', does: 'The two links pull apart and stay apart', src: 'Lucide unlink, redrawn',
       keys: 'disconnect, broken link, unpair, detach, remove link, break, separate, unchain',
       parts: [
-        bar(u, { tone: 1, move: 'a', body: 'M19.4 13.9L21.2 12.1A6.5 6.5 0 0 0 12 2.9L10.2 4.6L13 7.4L14.8 5.7A2.5 2.5 0 0 1 18.4 9.3L16.6 11.1Z' }),
-        bar(v, { move: 'b', body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
+        bar(u, { tone: 1, move: 'a', halo: true, lit: true, body: 'M19.4 13.9L21.2 12.1A6.5 6.5 0 0 0 12 2.9L10.2 4.6L13 7.4L14.8 5.7A2.5 2.5 0 0 1 18.4 9.3L16.6 11.1Z' }),
+        bar(v, { move: 'b', halo: true, body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
         bar(L([8, 2], [8, 5]), { move: 'brk' }, 2), bar(L([2, 8], [5, 8]), { move: 'brk' }, 2),
         bar(L([16, 19], [16, 22]), { move: 'brk' }, 2), bar(L([19, 16], [22, 16]), { move: 'brk' }, 2)
       ],
@@ -405,8 +405,8 @@
         shell(rc(2.5, 4, 21.5, 20, 2.5), [line.cut, mid.cut, { d: C(12, 9.25, 1.75), move: 'still' }, { extra: true, d: C(7, 9.25, 2), move: 'finger' }]),
         ...line.leaves, ...mid.leaves,
         { extra: true, tone: 2, style: 'line', move: 'finger', fill: C(7, 9.25, 2) },
-        { extra: true, tone: 2, style: 'solid', tones: DT, move: 'finger', fill: C(7, 9.25, 2) },
-        { tone: 2, style: 'line', move: 'still', fill: C(12, 9.25, 1.5) }, { tone: 2, tones: DT, move: 'still', solid: C(12, 9.25, 1.75) },
+        { extra: true, tone: 2, style: 'solid', tones: DUO, move: 'finger', fill: C(7, 9.25, 2) },
+        { tone: 2, style: 'line', move: 'still', fill: C(12, 9.25, 1.5) }, { tone: 2, tones: DUO, move: 'still', solid: C(12, 9.25, 1.75) },
         extra('tap', C(7, 17.25, 2.5), {}, 1.25)
       ],
       moves: {
@@ -448,7 +448,7 @@
         { move: 'press', parts: [
           shell(key, [{ d: fcut }, { d: ncut }]),
           { tone: 2, line: pl(f) }, { tone: 2, line: L(...fbar) }, { tone: 2, line: pl(nn, 1) },
-          { tone: 2, tones: DT, solid: fcut }, { tone: 2, tones: DT, solid: ncut }
+          { tone: 2, tones: DUO, solid: fcut }, { tone: 2, tones: DUO, solid: ncut }
         ] },
         bar(L([5, 21.5], [19, 21.5]), { tone: 1 })
       ],
@@ -486,11 +486,11 @@
       keys: 'screen share, cast, mirror, send to phone, stream, transfer, project, sync',
       parts: [
         shell(lap, [{ d: acut, ...go }]),
-        { tone: 2, line: shaft, ...go }, { tone: 2, line: head, ...go }, { tone: 2, tones: DT, solid: acut, ...go },
+        { tone: 2, line: shaft, ...go }, { tone: 2, line: head, ...go }, { tone: 2, tones: DUO, solid: acut, ...go },
         bar(L([1, 17.5], [11.5, 17.5]), { tone: 1 }, 2),
         { tone: 2, parts: [shell(ph, [{ d: tile, move: 'land', pivot: [19.25, 14] }, { extra: true, d: acut, move: 'into', pivot: go.pivot }], { tone: 2 })] },
         { tone: 2, style: 'line', move: 'land', pivot: [19.25, 14], fill: tile },
-        { tone: 1, tones: DT, style: 'solid', move: 'land', pivot: [19.25, 14], solid: tile },
+        { tone: 1, tones: DUO, style: 'solid', move: 'land', pivot: [19.25, 14], solid: tile },
         { extra: true, tone: 2, style: 'solid', move: 'mid', fill: s => s ? 'M12 13.25H15V11.25L18.5 14L15 16.75V14.75H12Z' : 'M12 13.25H15V11.5L18.5 14L15 16.5V14.75H12Z' }
       ],
       moves: {
@@ -513,7 +513,7 @@
       keys: 'balance, weigh, justice, compare, law, sensitivity, ratio, measure',
       parts: [
         bar(L([12, 3], [12, 20]), { tone: 1 }, 2), bar(L([7, 21], [17, 21]), { tone: 1 }),
-        bar(L([5.5, 7], [18.5, 7]), { tone: 1, move: 'beam', pivot: [12, 7] }, 2),
+        bar(L([5.5, 7], [18.5, 7]), { tone: 1, lit: true, move: 'beam', pivot: [12, 7] }, 2),
         pan(5.5, 'l'), pan(18.5, 'r')
       ],
       moves: {
@@ -543,7 +543,7 @@
     const hub = ins(dot(12, 15.5, .5), dot(12, 15.5, 1.75), {}, 2);
     hub.leaves[0] = { tone: 2, style: 'line', fill: dot(12, 15.5, 1.5) };
     hub.cut = { d: () => '' };
-    hub.leaves[1] = { tone: 2, tones: DT, solid: () => '' };
+    hub.leaves[1] = { tone: 2, tones: DUO, solid: () => '' };
     icon({
       name: 'gauge', does: 'The needle swings up and settles', src: 'Lucide gauge, redrawn',
       keys: 'speed, meter, dashboard, speedometer, performance, level, feel, measure',
@@ -589,8 +589,8 @@
     name: 'swap', does: 'The two arrows pass each other', src: 'Lucide arrow-right-left, redrawn',
     keys: 'exchange, switch, reverse, transfer, invert, trade, flip, two way',
     parts: [
-      { move: 'r', parts: [bar(L([3, 7.5], [20, 7.5]), { tone: 1 }), bar(pl([[15.5, 3], [20, 7.5], [15.5, 12]]), { tone: 1, body: 'M15.5 3L20 7.5L15.5 12Z' })] },
-      { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { body: 'M8.5 12L4 16.5L8.5 21Z' })] }
+      { move: 'r', parts: [bar(L([3, 7.5], [20, 7.5]), { tone: 1 }), bar(pl([[15.5, 3], [20, 7.5], [15.5, 12]]), { tone: 1, lit: true, body: 'M15.5 3L20 7.5L15.5 12Z' })] },
+      { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { lit: true, body: 'M8.5 12L4 16.5L8.5 21Z' })] }
     ],
     moves: {
       r: [[0, {}, 'in'], [200, { x: 16, o: 0 }], [201, { x: -16, o: 0 }, 'out'], [430, {}], [500, {}]],
@@ -608,7 +608,7 @@
         return { tone: t, parts: [
           { tone: t, line: d, body: d, solid: d, cuts: [{ d: cut, ...o }] },
           { tone: t, line: (s, b) => L([x + (b ? 1 : 1.75), y - (b ? 1 : 1.75)], [x, y]), ...o },
-          { tone: t === 2 ? 1 : 2, tones: DT, solid: cut, ...o }] };
+          { tone: t === 2 ? 1 : 2, tones: DUO, solid: cut, ...o }] };
       }),
       moves: Object.fromEntries(at.map((p, i) => ['d' + i, [[0, {}], [i * 80, {}, 'io'], [i * 80 + 200, { r: 359.9 }], [i * 80 + 201, {}], [500, {}]]]))
     });
@@ -624,12 +624,12 @@
       parts: [
         { line: open, body: win, solid: win, cuts: [{ d: l1, move: 'page' }, { d: l2, move: 'page' }] },
         { tone: 2, move: 'page', line: L([6, 7.5], [14.5, 7.5]) }, { tone: 2, move: 'page', line: L([6, 12], [9, 12]) },
-        { tones: DT, tone: 2, move: 'page', solid: l1 }, { tones: DT, tone: 2, move: 'page', solid: l2 },
+        { tones: DUO, tone: 2, move: 'page', solid: l1 }, { tones: DUO, tone: 2, move: 'page', solid: l2 },
         { tone: 2, move: 'mark', pivot: [17.5, 17.5], parts: [
           { line: C(17.5, 17.5, 4.75), body: C(17.5, 17.5, 4.75), style: 'line' },
           { tone: 2, style: 'line', fill: person },
           { tone: 2, solid: C(17.5, 17.5, 5.25), cuts: [{ d: person }] },
-          { tone: 1, tones: DT, solid: person }
+          { tone: 1, tones: DUO, solid: person }
         ] }
       ],
       moves: {
@@ -647,9 +647,9 @@
       keys: 'proximity, away, secure, walk away, automatic lock, privacy, phone, security',
       parts: [
         { tone: 2, move: 'away', pivot: [5.5, 10.5], parts: [shell(ph, [{ d: S([[4.25, 15.5], [6.75, 15.5]], 1.5) }], { tone: 2 }),
-          { tone: 2, line: L([4.5, 15.5], [6.5, 15.5]) }, { tone: 1, tones: DT, solid: S([[4.25, 15.5], [6.75, 15.5]], 1.5) }] },
+          { tone: 2, line: L([4.5, 15.5], [6.5, 15.5]) }, { tone: 1, tones: DUO, solid: S([[4.25, 15.5], [6.75, 15.5]], 1.5) }] },
         bar(sh, { tone: 1, move: 'shut', pivot: [20.25, 12.5] }, 2),
-        { move: 'jolt', parts: [shell(body, [{ d: key }]), { tone: 2, line: L([17.5, 15.5], [17.5, 18.5]) }, { tone: 3, tones: DT, solid: key }] }
+        { move: 'jolt', parts: [shell(body, [{ d: key }]), { tone: 2, line: L([17.5, 15.5], [17.5, 18.5]) }, { tone: 3, tones: DUO, solid: key }] }
       ],
       moves: {
         away: [[0, {}], [40, {}, 'io'], [220, { x: -1, s: .75, o: .25 }], [380, { x: -1, s: .75, o: .25 }, 'io'], [490, {}], [500, {}]],

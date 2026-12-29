@@ -5,12 +5,12 @@
   const poly = (pts, r) => s => P(pts, R(s, r));
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
   const g = (v, s) => typeof v === 'function' ? v(s) : v;
-  /* a closed shape: outlined with a duo/tri body in the line styles, filled in solid */
+  /* a closed shape: outlined with a duo body in the line styles, filled in solid */
   const shape = (d, more = {}) => ({ line: d, body: d, solid: d, ...more });
   /* an open stroke in every style; w is its solid width */
   const ink = (d, more = {}, w = 2.5) => ({ tone: 2, line: d, solid: d, width: w, ...more });
   const blob = (d, more = {}) => ({ tone: 2, fill: d, style: 'line', ...more });
-  const plate = { style: 'line', tones: ['duotone', 'tritone'], body: s => box(2, 2, 22, 22, s ? 0 : 5) };
+  const plate = { style: 'line', tones: ['duotone'], body: s => box(2, 2, 22, 22, s ? 0 : 5) };
   const fillAll = (d, more = {}) => [blob(d, more), { tone: 2, style: 'solid', solid: d, ...more }];
   /* rest until a, hidden-then-drawn from a to b */
   const draw = (a, b) => [[0, {}], [20, { o: 0 }], [a, { o: 0, d: 0 }], [a + 30, { d: .08 }], [b, {}], [500, {}]];
@@ -64,8 +64,8 @@
       parts: [
         { line: screen, body: screen, solid: screen, cuts: Array.from({ length: 6 }, (_, i) => ({ d: s => pieces(s)[i], move: 'seg' + i })).concat({ extra: true, d: halo, move: 'pen' }) },
         { tone: 2, style: 'line', move: 'ink', line },
-        /* duo and tri show the ink colour inside the cut */
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'ink', solid: line, width: 2.4 },
+        /* duo show the ink colour inside the cut */
+        { tone: 2, tones: ['duotone'], style: 'solid', move: 'ink', solid: line, width: 2.4 },
         { extra: true, tone: 2, solidTone: 2, move: 'pen', fill: pen, solid: pen }
       ],
       moves
@@ -99,7 +99,7 @@
         { move: 'write', parts: [
           shape(body, { cuts: [{ d: slit }] }),
           ink(L(...ring), { style: 'line' }),
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: slit }
+          { tone: 2, tones: ['duotone'], style: 'solid', solid: slit }
         ] },
         ink(mark, { extra: true, move: 'mark' }, 2)
       ],
@@ -175,7 +175,7 @@
         { move: 'grow', pivot: [3, 5], parts: [shape(panel, { tone: 2, solidTone: 1, cuts: [{ d: dot(17.5, 15.5, 1.75) }] })] },
         { style: 'line', fill: dot(3.5, 5.5, 2) },
         { style: 'line', move: 'corner', fill: dot(20.5, 18.5, 2) },
-        { tone: 2, style: 'solid', tones: ['duotone', 'tritone'], move: 'corner', solid: dot(17.5, 15.5, 1.75) }
+        { tone: 2, style: 'solid', tones: ['duotone'], move: 'corner', solid: dot(17.5, 15.5, 1.75) }
       ],
       moves: {
         grow: [[0, {}], [30, { o: 0, sx: .4, sy: .4 }], [80, { sx: .4, sy: .4 }, 'io'], [330, { sx: 1.05, sy: 1.07 }, 'io'], [430, {}], [500, {}]],
@@ -200,7 +200,7 @@
           ...wedges.map((d, i) => ({ extra: true, d, move: 'w' + i }))
         ] },
         ...hs.map(([x, y], i) => ({ style: 'line', move: 'h' + i, pivot: [x, y], fill: dot(x, y, 2) })),
-        ...inner.map(([x, y], i) => ({ tone: 2, style: 'solid', tones: ['duotone', 'tritone'], move: 'h' + i, pivot: [x, y], solid: dot(x, y, 1.75) }))
+        ...inner.map(([x, y], i) => ({ tone: 2, style: 'solid', tones: ['duotone'], move: 'h' + i, pivot: [x, y], solid: dot(x, y, 1.75) }))
       ],
       moves: {
         round: [[0, {}], [20, { o: 0 }], [40, { o: 0, d: 0 }], [60, { o: 0, d: 0 }, 'io'], [100, { d: .06 }, 'io'], [390, {}], [500, {}]],
@@ -222,8 +222,8 @@
         { move: 'rub', parts: [
           shape(body, { cuts: [{ d: slit }] }),
           ink(L(...seam), { style: 'line' }),
-          { tone: 3, tones: ['duotone', 'tritone'], body: poly([[2.5, 14.5], [7.25, 9.75], [14.75, 17.25], [12, 20], [8, 20]], 1), style: 'line' },
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: slit }
+          { tone: 3, tones: ['duotone'], body: poly([[2.5, 14.5], [7.25, 9.75], [14.75, 17.25], [12, 20], [8, 20]], 1), style: 'line' },
+          { tone: 2, tones: ['duotone'], style: 'solid', solid: slit }
         ] },
         ink(floor, { move: 'gone' }, 2)
       ],
@@ -244,10 +244,10 @@
       name: 'laser', does: 'The beam shoots across, the dot lights and the splash flies off', src: 'own',
       keys: 'laser pointer, point, red dot, spotlight, presentation, beam, aim, show',
       parts: [
-        { style: 'line', tones: ['duotone', 'tritone'], body: C(17, 12, 4), move: 'dot', pivot: [17, 12] },
+        { style: 'line', tones: ['duotone'], body: C(17, 12, 4), halo: true, move: 'dot', pivot: [17, 12] },
         ink(wall, { tone: 3 }, 2.5),
         ink(beam, { tone: 1, move: 'beam' }),
-        { tone: 2, move: 'dot', pivot: [17, 12], fill: head, solid: head },
+        { tone: 2, lit: true, move: 'dot', pivot: [17, 12], fill: head, solid: head },
         ...marks.map((m, i) => ink(L(...m), { move: 'm' + i }))
       ],
       moves: {
@@ -272,7 +272,7 @@
         { move: 'kick', parts: [
           shape(body, { cuts: [{ d: button }] }),
           { tone: 2, style: 'line', fill: button },
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: button }
+          { tone: 2, tones: ['duotone'], style: 'solid', solid: button }
         ] },
         ink(beam, { move: 'beam' }, 2.25),
         { tone: 2, move: 'land', pivot: [19, 5], fill: C(19, 5, 2.75), solid: C(19, 5, 3) }
@@ -295,7 +295,7 @@
       keys: 'dot size, pointer size, resize, thickness, radius, brush size, bigger, laser',
       parts: [
         ink(ring, { tone: 1 }, 2),
-        { style: 'line', tones: ['duotone', 'tritone'], body: C(12, 12, 9.5) },
+        { style: 'line', tones: ['duotone'], body: C(12, 12, 9.5) },
         { move: 'grow', tone: 2, fill: C(12, 12, 4), solid: C(12, 12, 5) }
       ],
       moves: { grow: [[0, {}, 'io'], [110, { s: .3 }, 'io'], [160, { s: .3 }, 'io'], [340, { s: 1.5 }, 'io'], [450, { s: .95 }, 'io'], [500, {}]] }
@@ -366,7 +366,7 @@
       parts: [
         shape(board, { cuts: spots.map(([x, y], i) => ({ d: dot(x, y, 1.6), move: 'd' + i, pivot: [x, y] })) }),
         ...spots.map(([x, y], i) => ({ tone: 2, style: 'line', move: 'd' + i, pivot: [x, y], fill: dot(x, y, 1.4) })),
-        ...spots.map(([x, y], i) => ({ tone: i === 1 ? 3 : 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'd' + i, pivot: [x, y], solid: dot(x, y, 1.6) }))
+        ...spots.map(([x, y], i) => ({ tone: i === 1 ? 3 : 2, tones: ['duotone'], style: 'solid', move: 'd' + i, pivot: [x, y], solid: dot(x, y, 1.6) }))
       ],
       moves: { d0: popAt(80), d1: popAt(180), d2: popAt(280) }
     });
@@ -383,7 +383,7 @@
       parts: [
         shape(drop, { cuts: [{ d: half(-1), move: 'clear', pivot: [12, 18.75] }] }),
         { tone: 2, style: 'line', move: 'fill', pivot: [12, 18.75], fill: half(1) },
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'clear', pivot: [12, 18.75], solid: half(-1) }
+        { tone: 2, tones: ['duotone'], style: 'solid', move: 'clear', pivot: [12, 18.75], solid: half(-1) }
       ],
       moves: {
         fill: [[0, {}, 'io'], [130, { sy: .02 }], [170, { sy: .02 }, 'io'], [370, { sy: 1.1 }, 'io'], [450, {}], [500, {}]],
@@ -416,8 +416,8 @@
       name: 'hash', does: 'The four strokes draw in turn', src: 'Lucide hash',
       keys: 'number, pound, hashtag, version, channel, tag, count, sharp sign',
       parts: [
-        { tones: ['duotone', 'tritone'], body: mid, style: 'line' },
-        { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: mid },
+        { tones: ['duotone'], body: mid, style: 'line' },
+        { tone: 3, tones: ['duotone'], style: 'solid', solid: mid },
         ...strokes.map((d, i) => ink(d, { tone: i < 2 ? 1 : 2, move: 'h' + i }, 3.25))
       ],
       moves: { h0: draw(40, 150), h1: draw(110, 220), h2: draw(180, 320), h3: draw(250, 420) }
@@ -440,7 +440,7 @@
           shape(label, { cuts: [{ d: dot(7.75, 7.75, 1.75) }, ...[0, 1, 2, 3].map(i => ({ d: s => band(price, 2, s)[i], move: 'p' + i }))] }),
           { tone: 2, style: 'line', fill: dot(7.75, 7.75, 1.4) },
           ink(L(price[0], price[4]), { style: 'line', move: 'price' }),
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => band(price, 2, s).join('') + g(dot(7.75, 7.75, 1.75), s), move: 'price' }
+          { tone: 2, tones: ['duotone'], style: 'solid', solid: s => band(price, 2, s).join('') + g(dot(7.75, 7.75, 1.75), s), move: 'price' }
         ] }
       ],
       moves
@@ -574,16 +574,15 @@
       parts: [
         { style: 'line', line: frame },
         { style: 'solid', tones: ['normal'], solid: frame, cuts: [{ d: a(g), move: 'sa' }, { d: b(g), move: 'sb' }] },
-        /* duo and tri: a ring for the frame, and two halves that touch, one full and one soft */
-        { style: 'solid', tones: ['duotone', 'tritone'], solid: rect(3.25, 3.25, 20.75, 20.75, 2.5), width: 1.75 },
+        /* duo: a ring for the frame, and two halves that touch, one full and one soft */
+        { style: 'solid', tones: ['duotone'], solid: rect(3.25, 3.25, 20.75, 20.75, 2.5), width: 1.75 },
         { style: 'line', move: 'la', line: edgeA, body: a(0) },
         { style: 'line', move: 'lb', line: edgeB, body: b(0) },
-        { style: 'line', tones: ['duotone', 'tritone'], move: 'lb', body: b(0) },
-        { style: 'line', tones: ['duotone', 'tritone'], move: 'lb', body: b(0) },
+        { style: 'line', tones: ['duotone'], move: 'lb', body: b(0) },
+        { style: 'line', tones: ['duotone'], move: 'lb', body: b(0) },
         ink(seam, { style: 'line', move: 'seam' }),
-        { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, move: 'la', solid: a(0) },
+        { style: 'solid', tones: ['duotone'], tone: 2, move: 'la', solid: a(0) },
         { style: 'solid', tones: ['duotone'], tone: 1, move: 'lb', solid: b(0) },
-        { style: 'solid', tones: ['tritone'], tone: 3, move: 'lb', solid: b(0) }
       ],
       moves: { la: part(.7), lb: part(-.7), sa: cutPart(g), sb: cutPart(-g), seam: draw(140, 280) }
     });
@@ -597,12 +596,12 @@
       name: 'floating', does: 'The panel lifts off and its shadow stays', src: 'own',
       keys: 'float, overlay, popup, picture in picture, detach, window, elevate, dials',
       parts: [
-        { tones: ['duotone', 'tritone'], style: 'line', body: rect(9, 2.5, 21.5, 15, 2) },
+        { tones: ['duotone'], style: 'line', body: rect(9, 2.5, 21.5, 15, 2) },
         ink(shadow, { tone: 3 }, 2.5),
         { move: 'lift', parts: [
           shape(panel, { cuts: [{ d: knob }] }),
           { tone: 2, style: 'line', fill: knob },
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: knob }
+          { tone: 2, tones: ['duotone'], style: 'solid', solid: knob }
         ] }
       ],
       moves: { lift: [[0, {}, 'io'], [110, { x: 3, y: -3 }], [160, { x: 3, y: -3 }, 'io'], [310, { x: -1.5, y: 1.5 }, 'io'], [450, {}], [500, {}]] }
@@ -623,7 +622,7 @@
       parts: [
         { move: 'mid', fill: mid, solid: mid },
         ...heads.map(([, , h], i) => ({ tone: 2, style: 'solid', move: 'a' + i, solid: poly(h, .8) })),
-        ...heads.map(([, , h], i) => ({ tone: 2, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
+        ...heads.map(([, , h], i) => ({ tone: 2, lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
       ],
       moves: {
         mid: press(1, { s: .6 }),
@@ -645,9 +644,9 @@
       parts: [
         shape(u, { cuts: [{ d: poles }] }),
         ink(gap, { style: 'line' }),
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: poles },
+        { tone: 2, tones: ['duotone'], style: 'solid', solid: poles },
         { tone: 2, fill: piece, solid: piece, move: 'snap' },
-        { style: 'line', tones: ['duotone', 'tritone'], body: u }
+        { style: 'line', tones: ['duotone'], body: u }
       ],
       moves: { snap: [[0, {}, 'io'], [90, { y: -1 }, 'in'], [190, { y: 4 }, 'out'], [235, { y: 3 }, 'io'], [280, { y: 4 }], [350, { y: 4 }, 'io'], [470, {}], [500, {}]] }
     });
@@ -664,7 +663,7 @@
       parts: [
         shape(disc, { cuts: [{ d: half(-1), move: 'sweep' }] }),
         { tone: 2, style: 'line', move: 'sweep', fill: half(1) },
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'sweep', solid: half(-1) }
+        { tone: 2, tones: ['duotone'], style: 'solid', move: 'sweep', solid: half(-1) }
       ],
       moves: { sweep }
     });
@@ -681,7 +680,7 @@
         { move: 'turn', pivot: [8, 14.75], parts: [
           shape(phone, { cuts: [{ d: speaker }] }),
           { tone: 2, style: 'line', fill: speaker },
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: speaker }
+          { tone: 2, tones: ['duotone'], style: 'solid', solid: speaker }
         ] },
         ink(arrow, { move: 'arc' }, 2.25)
       ],
@@ -705,7 +704,7 @@
       parts: [
         shape(body, { cuts: [{ d: cut, move: 'wheel' }] }),
         ink(mark, { style: 'line', move: 'wheel' }),
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'wheel', solid: cut },
+        { tone: 2, tones: ['duotone'], style: 'solid', move: 'wheel', solid: cut },
         ink(page, { extra: true, move: 'page' }, 1.75)
       ],
       moves: {
@@ -760,8 +759,8 @@
       keys: 'trail, laser pointer, path, motion, tail, comet, streak, trace',
       parts: [
         ...seg.map((d, i) => ink(d, { tone: i < 1 ? 3 : 2, move: 's' + i }, 2 + i * .5)),
-        { style: 'line', tones: ['duotone', 'tritone'], move: 'run', body: C(17.5, 6.5, 5) },
-        { move: 'run', fill: head, solid: head },
+        { style: 'line', tones: ['duotone'], move: 'run', halo: true, body: C(17.5, 6.5, 5) },
+        { move: 'run', lit: true, fill: head, solid: head },
         { extra: true, tone: 2, move: 'wake', line: s => 'M3.5 21C3.5 12 9 7 17.5 6.5', solid: s => 'M3.5 21C3.5 12 9 7 17.5 6.5', width: 1.5 }
       ],
       moves: {

@@ -1,6 +1,6 @@
 /* Media, sound, light, time. */
 {
-  const DT = ['duotone', 'tritone'];
+  const DUO = ['duotone'];
   const R = (s, v) => s ? 0 : v;
   const tri = (a, b, c, r = 1.5) => s => P([a, b, c], R(s, r));
   const rect = (x, y, X, Y, r = 0) => s => box(x, y, X, Y, R(s, r));
@@ -31,8 +31,8 @@
         { move: 'sway', parts: [
           { line: h1 + h2, body: h1 + h2, solid: h1 + h2 },
           { tone: 2, line: stems },
-          { tone: 2, tones: DT, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
-          { tone: 2, tones: DT, style: 'line', fill: (s, b) => b ? plate : '' },
+          { tone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
+          { tone: 2, tones: DUO, style: 'line', fill: (s, b) => b ? plate : '' },
           { tone: 2, solid: beam },
           { tone: 2, solid: L([7.75, 9], [7.75, 18]) + L([17.75, 7], [17.75, 16]), width: 2 }
         ] },
@@ -57,10 +57,9 @@
       parts: [
         { move: 'drive', parts: [
           { line: t, body: t },
-          { tone: 3, tones: ['tritone'], style: 'line', fill: low },
           { tones: ['normal'], solid: t },
-          { tones: DT, solid: top },
-          { tone: 2, tones: DT, solid: low }
+          { tones: DUO, solid: top },
+          { tone: 2, tones: DUO, solid: low }
         ] }
       ],
       moves: { drive: [[0, {}, 'in'], [180, { x: 19 }], [182, { x: 19, o: 0 }], [200, { x: -21, o: 0 }], [202, { x: -21 }, 'out'], [400, { x: 1.2 }, 'io'], [500, {}]] }
@@ -104,10 +103,9 @@
       parts: [
         { move: 'box', pivot: [12, 19.5], parts: [
           { line: sq, body: sq },
-          { tone: 3, tones: ['tritone'], style: 'line', fill: lower },
           { tones: ['normal'], solid: sq },
-          { tones: DT, solid: upper },
-          { tone: 2, tones: DT, solid: lower }
+          { tones: DUO, solid: upper },
+          { tone: 2, tones: DUO, solid: lower }
         ] },
         ...xs.map((x, i) => ({ extra: true, tone: i % 2 ? 2 : 1, move: 'b' + i, pivot: [12, 19.5], line: L([x, 19.5], [x, 5]), solid: L([x, 19.5], [x, 5]), width: 2.5 }))
       ],
@@ -250,7 +248,7 @@
       parts: [
         { line: pill, body: pill, solid: pill, cuts: keys3.map(([m, d, p]) => ({ d, move: m, pivot: p })) },
         ...keys3.map(([m, d, p]) => ({ tone: 2, style: 'line', move: m, pivot: p, fill: d })),
-        ...keys3.map(([m, d, p, t]) => ({ tone: t, style: 'solid', tones: DT, move: m, pivot: p, solid: d }))
+        ...keys3.map(([m, d, p, t]) => ({ tone: t, style: 'solid', tones: DUO, move: m, pivot: p, solid: d }))
       ],
       moves: Object.fromEntries(keys3.map(([m], i) => [m, [[0, {}], [20 + i * 140, {}, 'out'], [80 + i * 140, { s: .45 }, 'io'], [170 + i * 140, {}], [500, {}]]]))
     });
@@ -289,8 +287,8 @@
         { line: frame, body: frame, solid: frame, cuts: [{ d: sun, move: 'sun', pivot: [8.5, 9] }, { d: hill }] },
         { tone: 2, line: ridge },
         { tone: 3, move: 'sun', pivot: [8.5, 9], style: 'line', fill: sun },
-        { tone: 2, tones: DT, solid: hill },
-        { tone: 3, tones: DT, move: 'sun', pivot: [8.5, 9], solid: sun }
+        { tone: 2, tones: DUO, solid: hill },
+        { tone: 3, tones: DUO, move: 'sun', pivot: [8.5, 9], solid: sun }
       ],
       moves: { sun: [[0, {}], [40, { o: 0 }], [80, { x: -1, y: 7, o: 0, s: .7 }], [120, { x: -1, y: 6, s: .7 }, 'out'], [360, { y: -.8, s: 1.15 }, 'io'], [460, {}], [500, {}]] }
     });
@@ -308,8 +306,8 @@
         { tone: 2, move: 'min', line: min },
         { tone: 2, move: 'hr', line: hr },
         { tone: 2, style: 'line', fill: (s, b) => s ? box(10.75, 10.75, 13.25, 13.25) : C(12, 12, b ? 1.5 : 1.25) },
-        { tone: 2, tones: DT, style: 'solid', move: 'min', solid: bar(12, 5.5, 12, 12, 2.25) },
-        { tone: 3, tones: DT, style: 'solid', move: 'hr', solid: bar(14, 13.1, 16.5, 14.5, 2.25) }
+        { tone: 2, tones: DUO, style: 'solid', move: 'min', solid: bar(12, 5.5, 12, 12, 2.25) },
+        { tone: 3, tones: DUO, style: 'solid', move: 'hr', solid: bar(14, 13.1, 16.5, 14.5, 2.25) }
       ],
       moves: {
         min: [[0, {}, 'io'], [460, { r: 360 }], [498, { r: 360 }], [500, {}]],
@@ -415,7 +413,7 @@
         { move: 'buzz', parts: [
           { line: phone, body: phone, solid: phone, cuts: [{ d: slot }] },
           { tone: 2, style: 'line', line: L([11, 17.5], [13, 17.5]) },
-          { tone: 2, tones: DT, style: 'solid', solid: slot }
+          { tone: 2, tones: DUO, style: 'solid', solid: slot }
         ] },
         { tone: 2, move: 'nl', ...stroke(near[0], { width: 2 }) }, { tone: 2, move: 'nr', ...stroke(near[1], { width: 2 }) },
         { tone: 3, move: 'fl', ...stroke(far[0], { width: 1.5 }) }, { tone: 3, move: 'fr', ...stroke(far[1], { width: 1.5 }) }
@@ -441,8 +439,8 @@
         { line: phone, body: phone, solid: phone, cuts: [{ d: plus, move: 'plus', pivot: P1 }, { d: minus, move: 'minus', pivot: P2 }] },
         { tone: 2, style: 'line', move: 'plus', pivot: P1, line: L([8, 8.5], [12, 8.5]) + L([10, 6.5], [10, 10.5]) },
         { tone: 2, style: 'line', move: 'minus', pivot: P2, line: L([8, 15.5], [12, 15.5]) },
-        { tone: 3, tones: DT, style: 'solid', move: 'plus', pivot: P1, solid: plus },
-        { tone: 3, tones: DT, style: 'solid', move: 'minus', pivot: P2, solid: minus },
+        { tone: 3, tones: DUO, style: 'solid', move: 'plus', pivot: P1, solid: plus },
+        { tone: 3, tones: DUO, style: 'solid', move: 'minus', pivot: P2, solid: minus },
         { tone: 2, move: 'up', pivot: [16.5, 7.25], fill: tab(5) },
         { tone: 2, solidTone: 3, move: 'down', pivot: [16.5, 14.75], fill: tab(12.5) }
       ],
@@ -468,11 +466,11 @@
         { line: base, body: rect(5, 12, 19, 20.5, 2) },
         { tone: 2, line: L([12, 12], [12, 20.5]) },
         { solid: rect(4.5, 13.25, 19.5, 21.5, 1.75), cuts: [{ d: box(10.75, 13.25, 13.25, 21.5) }] },
-        { tone: 2, tones: DT, solid: box(10.75, 13.25, 13.25, 21.5) },
+        { tone: 2, tones: DUO, solid: box(10.75, 13.25, 13.25, 21.5) },
         { move: 'lid', parts: [
           { line: lid, body: lid, solid: rect(2.5, 7.75, 21.5, 12, 1.25), cuts: [{ d: box(10.75, 7.75, 13.25, 12) }] },
           { tone: 2, line: L([12, 8], [12, 12]) },
-          { tone: 2, tones: DT, solid: box(10.75, 7.75, 13.25, 12) },
+          { tone: 2, tones: DUO, solid: box(10.75, 7.75, 13.25, 12) },
           { tone: 2, move: 'bl', pivot: [12, 8], ...stroke(bowL, { width: 1.75 }) },
           { tone: 2, move: 'br', pivot: [12, 8], ...stroke(bowR, { width: 1.75 }) }
         ] }
@@ -503,8 +501,8 @@
         ...frames.map(([m, rx]) => ({ extra: true, tone: 2, move: m, line: rx ? oval(rx) : L([12, 2.75], [12, 21.25]) })),
         { solid: face, cuts: [{ d: cutEq }, { d: band(4), move: 'rest' },
           ...frames.map(([m, rx]) => ({ extra: true, move: m, d: rx ? band(Math.min(rx, 6)) : box(11.15, 3.5, 12.85, 10.5) + box(11.15, 13.5, 12.85, 20.5) }))] },
-        { tone: 2, tones: DT, style: 'solid', move: 'rest', solid: band(4) },
-        { tone: 3, tones: DT, style: 'solid', solid: cutEq }
+        { tone: 2, tones: DUO, style: 'solid', move: 'rest', solid: band(4) },
+        { tone: 3, tones: DUO, style: 'solid', solid: cutEq }
       ],
       moves: { rest: away(70, 340), ...Object.fromEntries(frames.map(([m, , a, b]) => [m, during(a, b)])) }
     });
@@ -525,7 +523,7 @@
         { solid: body, cuts: [{ d: box(3, 8.25, 21, 9.75) }, { d: cutTick, move: 'gone' }, { extra: true, d: box(5, 18.75, 19, 20.25), move: 'leaf' }] },
         { tone: 2, ...stroke(hooks, { width: 2 }) },
         { tone: 2, style: 'line', move: 'tick', line: tick },
-        { tone: 2, style: 'solid', tones: DT, move: 'gone', solid: cutTick },
+        { tone: 2, style: 'solid', tones: DUO, move: 'gone', solid: cutTick },
         { extra: true, tone: 3, move: 'flip', pivot: [12, 10], line: page },
       ],
       moves: {
@@ -595,7 +593,7 @@
         { move: 'fly', parts: [
           { line: hull, body: hull, solid: hull, cuts: [{ d: win }] },
           { tone: 2, style: 'line', line: (s, b) => b ? '' : win },
-          { tone: 2, tones: DT, style: 'solid', solid: win },
+          { tone: 2, tones: DUO, style: 'solid', solid: win },
           { tone: 2, line: (s, b) => b ? '' : fin1(s), solid: s => fin1(s) + 'Z' },
           { tone: 2, style: 'line', fill: (s, b) => b ? fin1(s) + 'Z' : '' },
           { tone: 2, line: (s, b) => b ? '' : fin2(s), solid: s => fin2(s) + 'Z' },

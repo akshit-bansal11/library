@@ -25,12 +25,10 @@ const icon = def => ICONS.push(def);
 const WEIGHTS = [['thin', 'Thin', 1], ['line', 'Line', 1.5], ['bold', 'Bold', 2.5], ['solid', 'Solid', 0]];
 const ORDER = [WEIGHTS[1], WEIGHTS[0], WEIGHTS[2], WEIGHTS[3]];
 const CORNERS = ['rounded', 'sharp'];
-const TONES = [['normal', 'Normal'], ['duotone', 'Duo'], ['tritone', 'Tri']];
+const TONES = [['normal', 'Normal'], ['duotone', 'Duo']];
 const VARIANTS = ORDER.flatMap(w => CORNERS.flatMap(c => TONES.map(t => [w, c, t[0]])));
-/* Opacity by tone: [main, second, third]. FILL is the body behind duo and tri lines. */
-const LINE_OPACITY = { normal: [1, 1, 1], duotone: [1, 1, 1], tritone: [1, .55, .35] };
-const SOLID_OPACITY = { normal: [1, 1, 1], duotone: [.35, 1, 1], tritone: [1, .55, .25] };
-const FILL = { duotone: .25, tritone: .2 };
+/* The soft part of duo (the body behind the lines; tone 1 in solid) without an accent colour. */
+const SOFT = { line: .25, solid: .35 };
 
 const ACT = 500, REST = 1500;
 const EASE = { out: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.6,0,.9,.4)', io: 'cubic-bezier(.65,0,.35,1)', linear: 'linear' };
@@ -57,10 +55,10 @@ function hash(s) {
   return (h >>> 0).toString(36);
 }
 
-/* anim: null for a still copy, or { mode: 'once' | 'loop' | 'hover', speed } (speed 5 = five times slower). */
+/* colours: null, or { main, accent } (each a colour or null). anim: null for a still copy, or { mode: 'once' | 'loop' | 'hover', speed } (speed 5 = five times slower). */
 function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const sharp = corner === 'sharp', solid = !weight[2], bold = weight[0] === 'bold';
-  const geo = g => typeof g === 'function' ? g(sharp, bold, tone) : g;
+  const geo = g => typeof g === 'function' ? g(sharp, bold) : g;
   const classes = new Map(), masks = [];
   const moveClass = (move, pivot = [12, 12]) => {
     const key = move + '@' + pivot;
@@ -70,10 +68,11 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const wrap = (chain, inner, extra) => chain.reduceRight((body, [move, pivot], i) =>
     `<g class="${moveClass(move, pivot)}"${extra && i === chain.length - 1 ? ' opacity="0"' : ''}>${body}</g>`, inner);
   const draws = chain => chain.some(([m]) => ic.moves[m].some(k => 'd' in k[1])) ? ' pathLength="1" stroke-dasharray="1 2"' : '';
-  /* one colour per tone: in solid duo the details take colour 1 and the soft body colour 2 */
-  const paint = t => !colours ? 'currentColor'
-    : solid ? colours[tone === 'duotone' ? (t === 1 ? 1 : 0) : t - 1]
-    : colours[tone === 'tritone' ? t - 1 : 0];
+  const duo = tone === 'duotone', { main, accent } = colours || {};
+  const ink = main || 'currentColor';
+  /* In solid duo tone 1 is the soft part: an accent paints it at full strength. */
+  const paint = t => solid && duo && t === 1 && accent ? accent : ink;
+  const alpha = t => solid && duo && t === 1 && !accent ? SOFT.solid : 1;
 
   const layers = { fill: [], 1: [], 2: [], 3: [], extra: [] };
   const walk = (parts, chain) => {
@@ -84,12 +83,13 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
       const t = (solid ? p.solidTone : null) ?? p.tone ?? 1;
       const put = (layer, el) => {
         if (!p.extra) { layers[layer].push(wrap(own, el)); return; }
-        const opacity = (solid ? SOLID_OPACITY : LINE_OPACITY)[tone][t - 1];
-        const body = wrap(own, el, true);
-        layers.extra.push(opacity < 1 && !colours ? `<g opacity="${opacity}">${body}</g>` : body);
+        const opacity = alpha(t), body = wrap(own, el, true);
+        layers.extra.push(opacity < 1 ? `<g opacity="${opacity}">${body}</g>` : body);
       };
-      const filled = d => `<path d="${d}" fill="${paint(t)}" fill-rule="evenodd"/>`;
-      const stroked = (d, width) => `<path d="${d}" stroke="${paint(t)}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
+      /* Line styles with an accent: a 'lit' part takes the accent, in place of a 'halo' body that would only ring it. */
+      const colour = p.lit && !solid && duo && accent ? accent : paint(t);
+      const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
+      const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
       if (p.fill) put(t, filled(geo(p.fill)));
       if (solid) {
         if (!p.solid) continue;
@@ -107,8 +107,8 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         const el = p.width ? stroked(d, p.width) : filled(d);
         put(t, mask ? el.replace('<path', '<path' + mask) : el);
       } else {
-        if (p.body && tone !== 'normal') {
-          layers.fill.push(wrap(own, `<path d="${geo(p.body)}" fill="${!colours ? 'currentColor' : colours[tone === 'duotone' ? 1 : 2]}"/>`));
+        if (p.body && duo && !(p.halo && accent)) {
+          layers.fill.push(wrap(own, `<path d="${geo(p.body)}" fill="${accent || ink}"/>`));
         }
         if (p.line) put(t, stroked(geo(p.line)));
       }
@@ -116,10 +116,9 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   };
   walk(ic.parts, []);
 
-  const table = (solid ? SOLID_OPACITY : LINE_OPACITY)[tone];
-  const layer = (items, opacity) => !items.length ? '' : opacity < 1 && !colours ? `<g opacity="${opacity}">${items.join('')}</g>` : items.join('');
-  let body = masks.join('') + (solid ? '' : layer(layers.fill, FILL[tone]));
-  for (const t of solid ? [1, 2, 3] : [3, 2, 1]) body += layer(layers[t], table[t - 1]);
+  const layer = (items, opacity) => !items.length ? '' : opacity < 1 ? `<g opacity="${opacity}">${items.join('')}</g>` : items.join('');
+  let body = masks.join('') + (solid ? '' : layer(layers.fill, accent ? 1 : SOFT.line));
+  for (const t of solid ? [1, 2, 3] : [3, 2, 1]) body += layer(layers[t], alpha(t));
   body += layers.extra.join('');
 
   if (anim) {
