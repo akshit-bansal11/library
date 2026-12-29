@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library</title>
+<style>
+:root{--bg:#fcfcfb;--fg:#1b1c1e;--mut:#5d6066;--line:#e4e3df;--sep:#85878c;--soft:#efeeea;--accent:#1d4ed8;--name:216px;--kw:312px;color-scheme:light}
+:root[data-theme=dark]{--bg:#151618;--fg:#ececea;--mut:#a4a7ad;--line:#2a2c30;--sep:#6e7178;--soft:#24262a;--accent:#8ab4ff;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header{padding:32px 32px 24px;display:flex;flex-direction:column;gap:16px}
+.title,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+h1{margin:0;font-size:24px;line-height:36px;font-weight:600}
+#count{color:var(--mut)}
+.bar label{display:flex;align-items:center;gap:8px;color:var(--mut)}
+input,select,button{font:inherit;color:var(--fg)}
+input,select,.btn{height:36px;background:var(--bg);border:1px solid var(--sep);border-radius:6px;padding:0 10px}
+#q{width:320px;max-width:100%}
+#size{width:80px}
+input[type=color]{width:36px;padding:3px}
+#tones{display:flex;gap:4px}
+.bar label.check{height:36px;border:1px solid var(--sep);border-radius:6px;padding:0 12px;color:var(--fg);cursor:pointer}
+.check input{height:auto;margin:0;accent-color:var(--fg)}
+.btn{cursor:pointer;padding:0 14px}
+.btn[aria-pressed=true]{background:var(--soft)}
+.skip{position:absolute;left:32px;top:-48px;background:var(--bg);color:var(--fg);padding:4px 8px}
+.skip:focus{top:4px}
+main{flex:1;min-height:360px;display:flex;flex-direction:column;padding:0 32px}
+.wrap{flex:1;min-height:0;overflow:auto;scroll-padding:93px 0 0 var(--name)}
+table{table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 1712px)}
+col.name{width:var(--name)}col.c{width:64px}col.w{width:96px}col.k{width:76px}col.kw{width:var(--kw)}
+th,td{padding:0;font-weight:400;background:var(--bg);vertical-align:middle;text-align:center}
+tbody th,tbody td{height:81px;border-bottom:1px solid var(--line)}
+.w{padding-left:32px}.k{padding-left:12px}
+thead th{position:sticky;z-index:2;white-space:nowrap}
+thead tr:nth-child(1) th{top:0;height:36px;font-size:15px;font-weight:600}
+thead tr:nth-child(2) th{top:36px;height:28px;font-size:13px}
+thead tr:nth-child(3) th{top:64px;height:29px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+thead tr:nth-child(1) span{display:block;padding-bottom:4px;border-bottom:1px solid var(--line)}
+thead tr:nth-child(1) th.name,thead tr:nth-child(1) th.kw{top:0;height:93px;text-align:left;vertical-align:bottom;padding-bottom:6px;font-size:12px;font-weight:400;color:var(--mut);border-bottom:1px solid var(--line)}
+tbody th,thead th.name{position:sticky;left:0;border-right:1px solid transparent;text-align:left}
+tbody th{z-index:1}thead tr:nth-child(1) th.name{z-index:3}
+.wrap.under tbody th,.wrap.under thead th.name{border-right-color:var(--line)}
+thead th.name{padding-left:8px}
+tr>.kw{padding-left:32px;text-align:left}
+tbody th button{display:block;width:100%;height:80px;padding:0 12px 0 8px;border:0;border-radius:6px;background:none;text-align:left;overflow:hidden;cursor:default}
+tbody th b{display:block;font-weight:600;overflow-wrap:anywhere}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+tbody th small{font-size:12px;line-height:16px;color:var(--mut)}
+td.kw .clamp{font-size:13px;line-height:18px;color:var(--mut)}
+td button{display:grid;place-items:center;width:64px;height:72px;margin:0 auto;border:0;border-radius:6px;background:none;cursor:pointer;padding:0;font-size:12px}
+td button:hover,td button:focus-visible{background:var(--soft)}
+td button[data-busy]{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#empty{padding:32px 8px}
+footer{padding:12px 32px 16px;color:var(--mut);font-size:12px}
+footer pre{white-space:pre-wrap;max-height:30vh;overflow:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.all body{height:auto;width:max-content}
+.all .wrap{overflow:visible}
+@media (max-width:600px){:root{--name:128px}thead tr:nth-child(-n+2) th.w,thead th.k{text-align:left}header{padding:16px 16px 12px}main,footer{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#icons">Skip to icons</a>
+<header>
+<div class="title">
+<h1>Library</h1>
+<span id="count"></span>
+<input id="q" type="search" placeholder="Search name or keyword" aria-label="Search icons by name or keyword">
+</div>
+<div class="bar">
+<label>Size <input id="size" type="number" min="8" max="512" value="24"></label>
+<label>Colour <select id="mode"><option value="current">currentColor</option><option value="tones">one per tone</option></select></label>
+<span id="tones" hidden>
+<input type="color" value="#1d4ed8" aria-label="Tone 1 colour">
+<input type="color" value="#0f9d77" aria-label="Tone 2 colour">
+<input type="color" value="#d97706" aria-label="Tone 3 colour">
+</span>
+<label>Copy <select id="what"><option value="still">Still</option><option value="animated">Animated</option></select></label>
+<label>Plays <select id="plays"><option value="once">once</option><option value="loop">loop</option><option value="hover">on hover</option></select></label>
+<label class="check"><input id="slow" type="checkbox"> Slow</label>
+<button id="theme" class="btn" type="button" aria-pressed="false">Dark</button>
+</div>
+</header>
+<main id="icons" tabindex="-1">
+<div class="wrap" tabindex="0" role="region" aria-label="Icon table"><table><caption class="sr">Icons in 24 styles. Select a cell to copy its SVG.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button></div>
+</main>
+<p class="sr" role="status" id="live"></p>
+<footer><details><summary>Some icons are redrawn from Lucide (ISC License; parts from Feather, MIT License)</summary><pre><!--LICENSE--></pre></details></footer>
+<script>
+'use strict';
+/*ENGINE*/
+/*ICONS*/
+
+const $ = id => document.getElementById(id);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const colours = () => $('mode').value === 'tones' ? [...$('tones').children].map(i => i.value) : null;
+const tbody = document.querySelector('tbody');
+
+const wrap = document.querySelector('.wrap');
+/* Space, not lines: 'w' opens a weight group (32 px before it), 'k' the sharp half (12 px). */
+const edge = i => i % 6 === 0 ? ' class="w"' : i % 6 === 3 ? ' class="k"' : '';
+document.querySelector('colgroup').innerHTML = '<col class="name">' + VARIANTS.map((v, i) => `<col class="${i % 6 === 0 ? 'w' : i % 6 === 3 ? 'k' : 'c'}">`).join('') + '<col class="kw">';
+document.querySelector('thead').innerHTML =
+  '<tr><th class="name" rowspan="3" scope="col">Icon</th>' + ORDER.map(w => `<th class="w" colspan="6" scope="colgroup"><span>${w[1]}</span></th>`).join('') + '<th class="kw" rowspan="3" scope="col">Keywords</th></tr>' +
+  '<tr>' + ORDER.map(() => CORNERS.map((c, i) => `<th class="${i ? 'k' : 'w'}" colspan="3" scope="colgroup">${cap(c)}</th>`).join('')).join('') + '</tr>' +
+  '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
+const rowHead = (ic, r) => `<button type="button" aria-label="${ic.name}" aria-describedby="d${r}"><b>${ic.name}</b><small class="clamp" id="d${r}">${ic.does}</small></button>`;
+
+const unique = s => { const tail = Math.random().toString(36).slice(2, 6); return s.replace(/\bic-[a-z0-9-]+-[a-z0-9]+-[ckm]\d+\b/g, `$&-${tail}`); };
+const cell = (ic, v, anim = null) => svg(ic, ...v, 32, colours(), anim);
+function fill(tr) {
+  if (tr.dataset.full) return;
+  tr.dataset.full = 1;
+  const r = tr.dataset.i, ic = ICONS[r];
+  tr.innerHTML = `<th scope="row">${rowHead(ic, r)}</th>` + VARIANTS.map((v, i) =>
+    `<td${edge(i)}><button type="button" data-v="${i}" aria-label="Copy ${ic.name}, ${v[0][0]} ${v[1]} ${v[2]}" title="${v[0][0]} ${v[1]} ${v[2]}">${cell(ic, v)}</button></td>`
+  ).join('') + `<td class="kw"><span class="clamp">${ic.keys}</span></td>`;
+}
+/* Rows are filled only near the view: the full table has thousands of cells. */
+const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && fill(e.target)), { root: wrap, rootMargin: '300px' });
+let playing = null, playKey = '';
+function stop() {
+  if (!playing) return;
+  for (const b of playing) if (!b.dataset.busy) b.innerHTML = cell(ICONS[b.closest('tr').dataset.i], VARIANTS[b.dataset.v]);
+  playing = null; playKey = '';
+}
+function play(target) {
+  const tr = target.closest('tr'), b = target.closest('td button'), name = target.closest('th');
+  if (!b && !name) return stop();
+  const key = tr.dataset.i + ':' + (b ? b.dataset.v : 'row');
+  if (key === playKey) return;
+  stop();
+  playKey = key;
+  playing = b ? [b] : [...tr.querySelectorAll('td button')];
+  const anim = { mode: $('plays').value === 'loop' ? 'loop' : 'once', speed: $('slow').checked ? 5 : 1 };
+  for (const x of playing) if (!x.dataset.busy) x.innerHTML = cell(ICONS[tr.dataset.i], VARIANTS[x.dataset.v], anim);
+}
+tbody.addEventListener('pointerover', e => play(e.target));
+tbody.addEventListener('focusin', e => play(e.target));
+tbody.addEventListener('pointerleave', stop);
+tbody.addEventListener('focusout', stop);
+
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  near.disconnect(); playing = null; playKey = '';
+  tbody.innerHTML = ICONS.map((ic, r) => !(ic.name + ', ' + ic.keys).includes(q) ? '' :
+    `<tr data-i="${r}"><th scope="row">${rowHead(ic, r)}</th><td colspan="25"></td></tr>`).join('');
+  const found = tbody.rows.length;
+  $('count').textContent = q ? `${found} of ${ICONS.length} icons` : `${ICONS.length} icons`;
+  wrap.hidden = !found; $('empty').hidden = !!found;
+  $('empty').firstElementChild.textContent = `No icon matches “${$('q').value.trim()}”.`;
+  if (q) $('live').textContent = found ? `${found} of ${ICONS.length} icons` : 'No icon matches';
+  wrap.scrollTop = 0;
+  [...tbody.rows].forEach(tr => near.observe(tr));
+}
+
+/* file:// pages may lack the async clipboard, so fall back to a textarea. */
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    const a = document.createElement('textarea');
+    a.value = text; document.body.append(a); a.select();
+    const ok = document.execCommand('copy'); a.remove(); return ok;
+  }
+}
+tbody.addEventListener('click', async e => {
+  const b = e.target.closest('td button');
+  if (!b) return;
+  const ic = ICONS[b.closest('tr').dataset.i], v = VARIANTS[b.dataset.v];
+  const size = Math.min(512, Math.max(8, +$('size').value || 24));
+  const anim = $('what').value === 'animated' ? { mode: $('plays').value } : null;
+  const text = svg(ic, ...v, size, colours(), anim);
+  const ok = await copy(anim ? unique(text) : text);
+  b.focus();
+  $('live').textContent = ok ? `Copied ${ic.name}, ${v[0][0]} ${v[1]} ${v[2]}` : 'Copy failed';
+  if (b.dataset.busy) return;
+  b.dataset.busy = 1; b.textContent = ok ? 'Copied' : 'Failed';
+  setTimeout(() => { delete b.dataset.busy; b.innerHTML = cell(ic, v); }, 900);
+});
+$('q').addEventListener('input', render);
+$('clear').addEventListener('click', () => { $('q').value = ''; render(); $('q').focus(); });
+wrap.addEventListener('scroll', () => wrap.classList.toggle('under', wrap.scrollLeft > 0), { passive: true });
+$('mode').addEventListener('change', () => { $('tones').hidden = !colours(); render(); });
+$('tones').addEventListener('input', render);
+function theme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('theme').setAttribute('aria-pressed', dark);
+}
+$('theme').addEventListener('click', () => theme(document.documentElement.dataset.theme !== 'dark'));
+
+const params = new URLSearchParams(location.search);
+theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+render();
+/* ?export: every file's text, read by build.py from the dumped DOM. */
+if (params.has('export')) {
+  const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
+  const out = document.createElement('script');
+  out.type = 'application/json'; out.id = 'export';
+  out.textContent = JSON.stringify(ICONS.map(ic => [ic.name, VARIANTS.map(([w, c, t]) =>
+    [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t), svg(ic, w, c, t, 24, null, { mode: 'hover' })])]));
+  document.body.append(out);
+}
+if (params.has('all')) { document.documentElement.classList.add('all'); [...tbody.rows].forEach(fill); }
+if (params.has('strip')) strip(params.get('strip'));
+if (params.has('sheet')) sheet(params.get('sheet'));
+if (params.has('selftest')) selftest();
+
+/* ?strip=<icon>: eight moments of the act in six styles. */
+function strip(name) {
+  const ic = ICONS.find(i => i.name === name);
+  const times = [0, 70, 140, 200, 260, 320, 400, 500];
+  const styles = ['line', 'bold', 'solid'].flatMap(w => ['normal', 'tritone'].map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
+  let k = 0;
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto';
+  document.body.innerHTML = `<b>${name}</b> <small>${ic.does}</small><div style="display:grid;grid-template-columns:90px repeat(8,104px);gap:4px;align-items:center"><span></span>` +
+    times.map(t => `<small>${t} ms</small>`).join('') + styles.map(v => `<small>${v[0][0]} ${v[2]}</small>` + times.map(t => {
+      const id = 'cell' + k++;
+      return `<span id="${id}" style="outline:1px solid var(--line);height:96px;width:96px">` +
+        svg(ic, ...v, 96, null, { mode: 'once' }).replaceAll(`ic-${name}-`, `ic-${name}-${id}-`) +
+        `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
+    }).join('')).join('') + '</div>';
+}
+
+/* ?sheet=<icon,icon> or ?sheet=all: still pictures at 96 px. */
+function sheet(names) {
+  const list = names === 'all' || !names ? ICONS : ICONS.filter(i => names.split(',').includes(i.name));
+  const cols = CORNERS.flatMap(c => TONES.map(t => cap(c) + ' ' + t[1]));
+  const c = 'height:104px;display:flex;align-items:center';
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto';
+  document.body.innerHTML = list.map(i => `<div style="height:460px;display:grid;grid-template-columns:50px repeat(6,110px);grid-template-rows:24px 20px repeat(4,104px)"><b style="grid-column:1/-1">${i.name}</b><span></span>` +
+    cols.map(x => `<small>${x}</small>`).join('') + ORDER.map((w, r) => `<small style="${c}">${w[1]}</small>` + VARIANTS.slice(r * 6, r * 6 + 6).map(v => `<span style="${c}">${svg(i, ...v, 96)}</span>`).join('')).join('') + '</div>').join('');
+}
+
+async function selftest() {
+  const fails = [], check = (ok, what) => { if (!ok && !fails.includes(what)) fails.push(what); };
+  const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/NaN|undefined|§|\[object/.test(s);
+  const total = ICONS.length * 24;
+
+  const all = ICONS.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
+  const bad = all.filter(s => /id=|class=|mask|var\(|style/.test(s) || !parses(s));
+  const distinct = new Set(all).size;
+  check(distinct === total && !bad.length, 'strings');
+  ICONS.forEach((ic, i) => check(new Set(all.slice(i * 24, i * 24 + 24)).size === 24, 'distinct ' + ic.name));
+
+  /* Animated: parse, names, reduced motion, and first and last frame at rest. */
+  const names = new Map(), stage = document.body.appendChild(document.createElement('div'));
+  let animated = 0, frames = 0;
+  for (const ic of ICONS) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
+    const s = svg(ic, ...v, 24, null, { mode }), where = `${ic.name} ${v[0][0]} ${v[1]} ${v[2]} ${mode}`;
+    animated++;
+    check(parses(s) && !/var\(|<script|<animate/.test(s), 'parse ' + where);
+    const css = s.match(/<style>(.*)<\/style>/)[1];
+    const used = [...s.matchAll(/ (?:class|id)="([^"]*)"/g)].map(m => m[1]).concat([...css.matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]));
+    for (const name of used) {
+      check(name.startsWith(`ic-${ic.name}-`), 'prefix ' + name);
+      const content = s.replace(/ (width|height)="24"/g, '');
+      check(!names.has(name) || names.get(name) === content, 'conflict ' + name);
+      names.set(name, content);
+    }
+    const reduced = css.split('@media (prefers-reduced-motion:reduce)')[1] || '';
+    check(/animation:none!important/.test(reduced) && [...s.matchAll(/ class="([^"]*)"/g)].every(m => reduced.includes('.' + m[1])), 'reduced motion ' + where);
+    if (mode !== 'once') continue;
+    stage.innerHTML = s;
+    const anims = stage.getAnimations({ subtree: true });
+    check(anims.length === new Set([...s.matchAll(/ class="([^"]*)"/g)].flatMap((m, i, a) => [m[1] + '#' + a.slice(0, i).filter(x => x[1] === m[1]).length])).size, 'animation count ' + where);
+    for (const t of [0, 500]) {
+      anims.forEach(a => { a.pause(); a.currentTime = t; });
+      for (const a of anims) {
+        const el = a.effect.target, cs = getComputedStyle(el);
+        const rest = el.getAttribute('opacity') === '0' ? 0 : 1;
+        frames++;
+        check(cs.transform === 'none' || cs.transform === 'matrix(1, 0, 0, 1, 0, 0)', `transform ${t} ${where} ${cs.transform}`);
+        check(+cs.opacity === rest, `opacity ${t} ${where}`);
+        check(parseFloat(cs.strokeDashoffset) === 0, `dash ${t} ${where}`);
+      }
+    }
+  }
+  stage.remove();
+
+  [...tbody.rows].forEach(fill);
+  const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
+  check(labels === total, 'labels');
+  const rows = () => [...tbody.rows].map(t => ICONS[t.dataset.i].name).join();
+  fire($('q'), 'podcast'); check(rows() === 'microphone', 'search: ' + rows());
+  fire($('q'), '');        check(rows() === ICONS.map(i => i.name).join(), 'search reset');
+  [...tbody.rows].forEach(fill);
+
+  fire($('q'), 'zzzz'); check(!$('empty').hidden && wrap.hidden && !tbody.rows.length, 'empty state');
+  $('clear').click(); check($('empty').hidden && tbody.rows.length === ICONS.length, 'clear');
+  [...tbody.rows].forEach(fill);
+
+  /* play: one cell, then one row, never two rows */
+  const moving = () => tbody.querySelectorAll('td button:has(style)').length;
+  play(tbody.rows[0].querySelector('td button')); check(moving() === 1, 'play cell');
+  play(tbody.rows[1].querySelector('th button')); check(moving() === 24, 'play row');
+  stop(); check(moving() === 0, 'stop');
+
+  const real = copy;
+  let got;
+  copy = async t => { got = t; return true; };
+  const press = async i => { document.querySelectorAll('td button')[i].click(); await wait(10); };
+  fire($('size'), '48');
+  await press(4);
+  check(got === svg(ICONS[0], ...VARIANTS[4], 48), 'copied still');
+  check(/ width="48" height="48"/.test(got), 'size');
+  check($('live').textContent === 'Copied home, line sharp duotone', 'announce: ' + $('live').textContent);
+  fire($('what'), 'animated', 'change');
+  for (const mode of ['once', 'loop', 'hover']) {
+    fire($('plays'), mode, 'change');
+    await press(5);
+    const plain = svg(ICONS[0], ...VARIANTS[5], 48, null, { mode }), first = got;
+    const strip_ = s => s.replace(/(-[ckm]\d+)-[a-z0-9]{1,4}\b/g, '$1');
+    check(got !== plain && strip_(got) === plain, 'copied ' + mode);
+    await press(5); check(got !== first, 'two copies share names ' + mode);
+    check(mode === 'loop' ? got.includes('infinite') : !got.includes('infinite'), 'loop flag ' + mode);
+    check(mode === 'hover' === got.includes(':hover'), 'hover flag ' + mode);
+  }
+  fire($('what'), 'still', 'change');
+  fire($('mode'), 'tones', 'change');
+  [...$('tones').children].forEach((el, i) => fire(el, ['#ff0000', '#00ff00', '#0000ff'][i]));
+  [...tbody.rows].forEach(fill);
+  await press(2);
+  check(['#ff0000', '#00ff00', '#0000ff'].every(c => got.includes(c)) && !got.includes('currentColor') && !got.includes('opacity'), 'tone colours');
+  copy = real;
+  fire($('mode'), 'current', 'change'); fire($('size'), '24');
+
+  const pixels = async s => {
+    const img = new Image();
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(s);
+    await img.decode();
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    return x.getImageData(0, 0, 32, 32).data;
+  };
+  const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
+  /* The animated picture without its style must look like the still one (masks and hidden actors). */
+  let worst = 0, at = '';
+  for (const ic of ICONS) for (const v of VARIANTS) {
+    const d = diff(await pixels(svg(ic, ...v, 32)), await pixels(svg(ic, ...v, 32, null, { mode: 'once' }).replace(/<style>.*<\/style>/, '')));
+    if (d > worst) { worst = d; at = `${ic.name} ${v[0][0]} ${v[1]} ${v[2]}`; }
+  }
+  check(worst < 2, 'rest pixels ' + at); // a mask edge is anti-aliased a little differently from an evenodd hole
+  let min = Infinity, where = '';
+  for (const ic of ICONS) for (const w of ORDER) for (const k of CORNERS) {
+    const d = diff(await pixels(svg(ic, w, k, 'duotone', 32)), await pixels(svg(ic, w, k, 'tritone', 32)));
+    if (d < min) { min = d; where = `${ic.name} ${w[0]} ${k}`; }
+  }
+  const out = document.createElement('pre');
+  out.id = 'selftest';
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${ICONS.length} icons, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at}), smallest duo/tri diff ${min.toFixed(2)}/255 (${where}) ${fails.slice(0, 12).join('; ')}`;
+  document.body.prepend(out);
+}
+</script>
+</body>
+</html>

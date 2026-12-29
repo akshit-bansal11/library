@@ -1,0 +1,143 @@
+/* Builder: icon data -> SVG string, still or animated. Data format and rules: README.md. */
+const n = v => +v.toFixed(3);
+/* Path through points with corner radius r. A point may carry its own radius as a third value. */
+function P(pts, r = 0, closed = true) {
+  let d = '';
+  pts.forEach((p, i) => {
+    const end = !closed && (i === 0 || i === pts.length - 1);
+    const k = r ? (p[2] ?? r) : 0;
+    if (end || !k) { d += (i ? 'L' : 'M') + n(p[0]) + ' ' + n(p[1]); return; }
+    const toward = q => {
+      const dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy), t = Math.min(k, len / 2) / len;
+      return n(p[0] + dx * t) + ' ' + n(p[1] + dy * t);
+    };
+    d += (i ? 'L' : 'M') + toward(pts[(i - 1 + pts.length) % pts.length]) + 'Q' + p[0] + ' ' + p[1] + ' ' + toward(pts[(i + 1) % pts.length]);
+  });
+  return d + (closed ? 'Z' : '');
+}
+const C = (x, y, r) => `M${n(x - r)} ${y}a${r} ${r} 0 1 0 ${n(2 * r)} 0a${r} ${r} 0 1 0 ${n(-2 * r)} 0Z`;
+const box = (x, y, X, Y, r = 0) => P([[x, y], [X, y], [X, Y], [x, Y]], r);
+const L = (...p) => P(p, 0, false);
+
+const ICONS = [];
+const icon = def => ICONS.push(def);
+
+const WEIGHTS = [['thin', 'Thin', 1], ['line', 'Line', 1.5], ['bold', 'Bold', 2.5], ['solid', 'Solid', 0]];
+const ORDER = [WEIGHTS[1], WEIGHTS[0], WEIGHTS[2], WEIGHTS[3]];
+const CORNERS = ['rounded', 'sharp'];
+const TONES = [['normal', 'Normal'], ['duotone', 'Duo'], ['tritone', 'Tri']];
+const VARIANTS = ORDER.flatMap(w => CORNERS.flatMap(c => TONES.map(t => [w, c, t[0]])));
+/* Opacity by tone: [main, second, third]. FILL is the body behind duo and tri lines. */
+const LINE_OPACITY = { normal: [1, 1, 1], duotone: [1, 1, 1], tritone: [1, .55, .35] };
+const SOLID_OPACITY = { normal: [1, 1, 1], duotone: [.35, 1, 1], tritone: [1, .55, .25] };
+const FILL = { duotone: .25, tritone: .2 };
+
+const ACT = 500, REST = 1500;
+const EASE = { out: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.6,0,.9,.4)', io: 'cubic-bezier(.65,0,.35,1)', linear: 'linear' };
+
+/* One @keyframes rule. A key is [ms, state, ease]; what a state does not name is at rest. */
+function keyframes(name, keys, total) {
+  const uses = (...p) => keys.some(k => p.some(q => q in k[1]));
+  const move = uses('x', 'y', 'r', 'k', 's', 'sx', 'sy'), fade = uses('o'), draw = uses('d');
+  const frame = (at, v, ease) => at + '{' + [
+    move && `transform:translate(${v.x ?? 0}px,${v.y ?? 0}px) rotate(${v.r ?? 0}deg) skewY(${v.k ?? 0}deg) scale(${v.sx ?? v.s ?? 1},${v.sy ?? v.s ?? 1})`,
+    fade && `opacity:${v.o ?? 1}`,
+    draw && `stroke-dashoffset:${n(1 - (v.d ?? 1))}`,
+    ease && `animation-timing-function:${EASE[ease]}`
+  ].filter(Boolean).join(';') + '}';
+  let out = keys.map(([t, v, e]) => frame(n(t / total * 100) + '%', v, e || 'linear')).join('');
+  if (total > ACT) out += frame('100%', keys[keys.length - 1][1]);
+  return `@keyframes ${name}{${out}}`;
+}
+
+/* FNV-1a. It goes into every class, keyframe and mask name, so two different contents never share a name. */
+function hash(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+}
+
+/* anim: null for a still copy, or { mode: 'once' | 'loop' | 'hover', speed } (speed 5 = five times slower). */
+function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
+  const sharp = corner === 'sharp', solid = !weight[2], bold = weight[0] === 'bold';
+  const geo = g => typeof g === 'function' ? g(sharp, bold, tone) : g;
+  const classes = new Map(), masks = [];
+  const moveClass = (move, pivot = [12, 12]) => {
+    const key = move + '@' + pivot;
+    if (!classes.has(key)) classes.set(key, { id: '§c' + classes.size, frames: '§k' + classes.size, move, pivot });
+    return classes.get(key).id;
+  };
+  const wrap = (chain, inner, extra) => chain.reduceRight((body, [move, pivot], i) =>
+    `<g class="${moveClass(move, pivot)}"${extra && i === chain.length - 1 ? ' opacity="0"' : ''}>${body}</g>`, inner);
+  const draws = chain => chain.some(([m]) => ic.moves[m].some(k => 'd' in k[1])) ? ' pathLength="1" stroke-dasharray="1 2"' : '';
+  /* one colour per tone: in solid duo the details take colour 1 and the soft body colour 2 */
+  const paint = t => !colours ? 'currentColor'
+    : solid ? colours[tone === 'duotone' ? (t === 1 ? 1 : 0) : t - 1]
+    : colours[tone === 'tritone' ? t - 1 : 0];
+
+  const layers = { fill: [], 1: [], 2: [], 3: [], extra: [] };
+  const walk = (parts, chain) => {
+    for (const p of parts) {
+      const own = anim && p.move ? [...chain, [p.move, p.pivot]] : chain;
+      if (p.parts) { walk(p.parts, own); continue; }
+      if ((p.extra && !anim) || (p.tones && !p.tones.includes(tone)) || (p.style && p.style !== (solid ? 'solid' : 'line'))) continue;
+      const t = (solid ? p.solidTone : null) ?? p.tone ?? 1;
+      const put = (layer, el) => {
+        if (!p.extra) { layers[layer].push(wrap(own, el)); return; }
+        const opacity = (solid ? SOLID_OPACITY : LINE_OPACITY)[tone][t - 1];
+        const body = wrap(own, el, true);
+        layers.extra.push(opacity < 1 && !colours ? `<g opacity="${opacity}">${body}</g>` : body);
+      };
+      const filled = d => `<path d="${d}" fill="${paint(t)}" fill-rule="evenodd"/>`;
+      const stroked = (d, width) => `<path d="${d}" stroke="${paint(t)}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
+      if (p.fill) put(t, filled(geo(p.fill)));
+      if (solid) {
+        if (!p.solid) continue;
+        let d = geo(p.solid), mask = '';
+        const moving = [];
+        for (const c of p.cuts || []) {
+          if (anim && c.move) moving.push(c); else if (!c.extra) d += geo(c.d);
+        }
+        if (moving.length) {
+          const id = '§m' + masks.length;
+          masks.push(`<mask id="${id}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48"><path d="M-12-12h48v48h-48Z" fill="#fff"/>` +
+            moving.map(c => wrap([[c.move, c.pivot]], `<path d="${geo(c.d)}" fill="#000"/>`, c.extra)).join('') + '</mask>');
+          mask = ` mask="url(#${id})"`;
+        }
+        const el = p.width ? stroked(d, p.width) : filled(d);
+        put(t, mask ? el.replace('<path', '<path' + mask) : el);
+      } else {
+        if (p.body && tone !== 'normal') {
+          layers.fill.push(wrap(own, `<path d="${geo(p.body)}" fill="${!colours ? 'currentColor' : colours[tone === 'duotone' ? 1 : 2]}"/>`));
+        }
+        if (p.line) put(t, stroked(geo(p.line)));
+      }
+    }
+  };
+  walk(ic.parts, []);
+
+  const table = (solid ? SOLID_OPACITY : LINE_OPACITY)[tone];
+  const layer = (items, opacity) => !items.length ? '' : opacity < 1 && !colours ? `<g opacity="${opacity}">${items.join('')}</g>` : items.join('');
+  let body = masks.join('') + (solid ? '' : layer(layers.fill, FILL[tone]));
+  for (const t of solid ? [1, 2, 3] : [3, 2, 1]) body += layer(layers[t], table[t - 1]);
+  body += layers.extra.join('');
+
+  if (anim) {
+    const speed = anim.speed || 1, loop = anim.mode === 'loop';
+    const total = loop ? ACT + REST : ACT;
+    const list = [...classes.values()];
+    const run = c => `animation:${c.frames} ${total * speed}ms ${loop ? 'infinite ' : ''}both`;
+    const css = list.map(c => {
+      const when = anim.mode === 'hover'
+        ? ['svg:hover', 'svg:focus', '.ic-host:hover', '.ic-host:focus', '.ic-host:focus-within'].map(h => `${h} .${c.id}`).join(',')
+        : '.' + c.id;
+      return `.${c.id}{transform-box:view-box;transform-origin:${c.pivot[0]}px ${c.pivot[1]}px}${when}{${run(c)}}` +
+        keyframes(c.frames, ic.moves[c.move], total);
+    }).join('') + `@media (prefers-reduced-motion:reduce){${list.map(c => '.' + c.id).join(',').replace(/^/, 'svg :is(') + ')'}{animation:none!important}}`;
+    body = `<style>${css}</style>` + body;
+    body = body.replaceAll('§', `ic-${ic.name}-${hash(body + (solid ? '' : weight[2]) + sharp)}-`);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none"` +
+    (solid ? '' : ` stroke-width="${weight[2]}"`) +
+    ` stroke-linecap="${sharp ? 'butt' : 'round'}" stroke-linejoin="${sharp ? 'miter' : 'round'}">${body}</svg>`;
+}
