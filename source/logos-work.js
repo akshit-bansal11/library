@@ -237,7 +237,7 @@
     const tap = t => dip({ x: -.2, y: .5 }, t, 90);
 
     add('medishare', 'The sleeves draw back, then the hands shake under the cross and the fingers tap in turn', 'medicine, donation, health, handshake, charity, sharing, cross, logo', [
-      { move: 'x', pivot: [12.05, 6.75], parts: toned(1, 2, tone => ({ line: (s, b) => b ? '' : crossLine(s), fill: (s, b) => b ? cross(s) : '', solid: cross, ...tone })) },
+      { move: 'x', pivot: [12.05, 6.75], parts: toned(1, 2, tone => ({ line: (s, b) => b ? '' : crossLine, fill: (s, b) => b ? cross(s) : '', solid: cross, ...tone })) },
       { move: 'l', parts: sleeve(0) },
       { move: 'r', parts: sleeve(24) },
       { move: 'h', parts: [
