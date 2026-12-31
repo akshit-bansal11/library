@@ -63,7 +63,7 @@ scroll-text|Files|W:ScrollText|The paper rolls up with its lines and unrolls aga
 document-preview|Files|A:docpreview|The page lifts out of its frame to show its lines, then slides back
 book|Files|E:set_book W:BookOpen A:book|A page turns
 bookmark|Files|W:Bookmark A:bookmark R:save-bookmark|The ribbon drops down the page and fills from the top
-paperclip|Files|E:clipboard|A sheet rises into the clip from below, the clip grips it, and the sheet goes down
+paperclip|Files|E:clipboard|The inner loop slides down to open the clip and springs closed
 download|Files|E:set_download W:Download A:download|The arrow drops into the tray and the tray gives
 upload|Files|A:upload|The arrow rises out of the tray and the tray springs back
 trash|Files|E:clear W:Trash2 A:trash R:empty|The lid opens, something drops in and the lid closes
@@ -255,7 +255,7 @@ plus|Controls|A:addtick|The plus turns a quarter turn about the centre with a sm
 minus|Controls|W:Minus|The bar shortens to half, stretches just past its length and settles
 macro|Controls|E:macro|The three lines press in turn like steps being played, then the play mark is pressed
 tap|Controls|E:set_tap|The finger comes down, presses, and two rings leave the tip
-pointer|Controls|E:set_pointer|The arrow draws back, darts to its place and clicks as the click marks burst
+pointer|Controls|E:set_pointer|The arrow dips towards its tip and the click marks flash outward and settle
 pin|Controls|E:set_pin|The pin is pushed in
 usage|Data and AI|E:set_ai_usage|The slice slides out, swells a little and slides home
 chart|Data and AI|A:chart|The bars grow from the floor one after another
@@ -351,7 +351,7 @@ cursor|AI logos|L:cursor|The facet of the cube folds open to the pointer shape
 model-context-protocol|AI logos|L:model-context-protocol|The looped line threads itself from end to end
 c|Code logos|L:c|The C opens like a jaw inside the hexagon and closes
 c-plus-plus|Code logos|L:c-pp|The two plus signs count in one after the other beside the C
-c-sharp|Code logos|L:c-sharp|The four strokes of the sharp are struck beside the C
+c-sharp|Code logos|L:c-sharp|The four strokes of the sharp are struck one after another
 dotnet|Code logos|L:dotnet|The dot drops in and the three letters type after it
 latex|Code logos|L:latex|The hummingbird beats its wing
 markdown|Code logos|L:markdown|The M is pressed like a key and the arrow drops beside it
@@ -361,17 +361,17 @@ javascript|Code logos|L:javascript|The J swings like a hook and the S springs up
 typescript|Code logos|L:typescript|The bar of the T lands, the stem drops and the S springs up
 json|Code logos|L:json|The two halves of the ring chase each other round and lock again
 html5|Code logos|L:html5|The 5 lifts off the shield and stamps back down onto it
-css|Code logos|L:css|The three letters slide up onto the foot of the tile in turn
-css3|Code logos|L:css-old|The 3 writes itself on the shield from the top
+css|Code logos|L:css|The three letters hop up on the foot of the tile in turn
+css3|Code logos|L:css-old|The 3 lifts off the shield and is stamped back onto it
 webgl|Code logos|L:webgl|The orbit turns round the letters
-bash|Code logos|L:bash|The dollar prompt appears on the block's face and the cursor blinks
+bash|Code logos|L:bash|The prompt is typed: a letter appears and the cursor steps along
 powershell|Code logos|L:powershell|The prompt jumps forward and the underscore types
 yt-dlp|Code logos|L:yt-dlp|The prompt jumps, the letters hop and the l drops like a download
-ffmpeg|Code logos|L:ffmpeg L:ffmpeg-wasm|The zigzag scan runs from corner to corner
+ffmpeg|Code logos|L:ffmpeg L:ffmpeg-wasm|A scan runs along the zigzag from corner to corner
 bootstrap|Code logos|L:bootstrap|The two braces squeeze the B and let go
-bun|Code logos|L:bun|The bun blinks and its cheeks puff
-dotenv|Code logos|L:dotenv|The dot lands and ENV types along the foot
-express|Code logos|L:express|The strokes of the x cross in turn after the e
+bun|Code logos|L:bun|The bun squashes, puffs its cheeks and blinks
+dotenv|Code logos|L:dotenv|The dot drops onto the foot of the tile and ENV types after it
+express|Code logos|L:express|The two strokes of the x turn over in turn after the e
 jquery|Code logos|L:jquery|The three waves sweep round one after another
 jwt|Code logos|L:jwt|The spokes pump in and out in turn round the wheel
 magic-ui|Code logos|L:magicui|The M leans like a brush stroke and springs upright
@@ -389,7 +389,7 @@ rolldown|Code logos|L:rolldown|The top chevron rolls down onto the lower one
 shadcn-ui|Code logos|L:shadcn-ui|The two slashes slide along their own line one after the other
 tailwindcss|Code logos|L:tailwindcss|The two waves blow one after the other
 vite|Code logos|L:vite|The bolt strikes down and its lower tip flashes
-hero-ui|Code logos|L:heroui|The U rises like a cup and the I drops beside it
+hero-ui|Code logos|L:heroui|The U rises like a cup and the I drops in beside it
 kibo-ui|Code logos|L:kibo-ui|The lower slab climbs toward the corner and knocks the arrow head
 mintlify|Code logos|L:mintlify|The two leaves fold shut and unfold from the stem corner
 passport-js|Code logos|L:passport-js|The three pieces of the P swing apart and join
@@ -398,15 +398,15 @@ eslint|Code logos|L:eslint|The outer hexagon turns a notch round the still inner
 jest|Code logos|L:jest|The bells on the jester cap swing in turn
 vitest|Code logos|L:vitest|The tick strikes down and flashes back up like a bolt
 postman|Code logos|L:postman|The rocket pen sets off up the disc and comes back
-happy-dom|Code logos|L:happy-dom|The hand's thumb curls up into a smile shape
+happy-dom|Code logos|L:happy-dom|The thumb of the hand curls in and flicks back up
 jsdom|Code logos|L:jsdom|The branches grow out from the root to the two child nodes
 npm|Code logos|L:npm|The n hops out of the box and slots back in
 pnpm|Code logos|L:pnpm|The tiles slot in one after another from the bottom row
-git|Code logos|L:git|A commit runs along the trunk and out onto the branch
+git|Code logos|L:git|The branch grows out from its node and springs back into place
 github|Code logos|L:github E:github|The cat's tail flicks and its ears twitch
-azure-blob|Code logos|L:azure-blob|The binary digits on the page flip one by one
-aws|Code logos|L:aws|The smile arrow draws from left to right under the letters
-firebase|Code logos|L:firebase|The front flame licks up before the back one
+azure-blob|Code logos|L:azure-blob|The four binary digits on the page flip over one by one
+aws|Code logos|L:aws|The three letters hop in turn and the smile arrow grins wider
+firebase|Code logos|L:firebase|The front flame licks up before the back one follows
 render|Code logos|L:render|The round corner rolls up and lands back beside the block
 vercel|Code logos|L:vercel|The triangle presses flat and rises from its base to the tip
 cloudinary|Code logos|L:cloudinary|The three arrows rise into the cloud in turn
@@ -414,12 +414,12 @@ firestore|Code logos|L:firestore|The two folded rows slide down and the last one
 mongodb|Code logos|L:mongodb|The leaf opens from its centre vein and closes
 mysql|Code logos|L:mysql|The dolphin leaps as its body bends and its tail fluke kicks
 postgresql|Code logos|L:postgre-sql R:postgresql|The elephant curls its trunk up and flaps its ear
-database|Code logos|L:sql|The three disks stack down one on another
+database|Code logos|L:sql|The three disks press down one after another and spring back
 supabase|Code logos|L:supabase|The two halves of the bolt slide past each other and lock
 vercel-blob|Code logos|L:vercel-blob|The blob drops a piece into the small disk stack
-cpanel|Code logos|L:c-panel|The c rolls up against the P and its stem drops
-google-cloud|Code logos|L:google-cloud|The cloud's outline draws in three arcs that link up
-clion|Code logos|L:c-lion|The angled plates close in behind the tile and CL types
+cpanel|Code logos|L:c-panel|The c rolls up to the P and the P drops into place
+google-cloud|Code logos|L:google-cloud|The three arcs of the cloud push out in turn and link up again
+clion|Code logos|L:c-lion|The tilted plate behind springs out and closes in while CL types
 intellij-idea|Code logos|L:intellij-idea|The two letters are typed in turn as the cursor bar steps along under them
 pycharm|Code logos|L:py-charm|The plate turns behind the tile while PC types
 webstorm|Code logos|L:web-storm|The plate bursts out from behind the tile while WS types
