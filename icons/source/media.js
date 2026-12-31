@@ -1,6 +1,6 @@
 /* Media, sound, light, time. */
 {
-  const DUO = ['duotone'];
+  const DUO = ['duotone', 'tritone'];
   const R = (s, v) => s ? 0 : v;
   const tri = (a, b, c, r = 1.5) => s => P([a, b, c], R(s, r));
   const rect = (x, y, X, Y, r = 0) => s => box(x, y, X, Y, R(s, r));
@@ -57,6 +57,7 @@
       parts: [
         { move: 'drive', parts: [
           { line: t, body: t },
+          { tone: 3, tones: ['tritone'], style: 'line', fill: low },
           { tones: ['normal'], solid: t },
           { tones: DUO, solid: top },
           { tone: 2, tones: DUO, solid: low }
@@ -103,6 +104,7 @@
       parts: [
         { move: 'box', pivot: [12, 19.5], parts: [
           { line: sq, body: sq },
+          { tone: 3, tones: ['tritone'], style: 'line', fill: lower },
           { tones: ['normal'], solid: sq },
           { tones: DUO, solid: upper },
           { tone: 2, tones: DUO, solid: lower }

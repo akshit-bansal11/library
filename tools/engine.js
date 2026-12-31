@@ -25,10 +25,13 @@ const icon = def => ICONS.push(def);
 const WEIGHTS = [['thin', 'Thin', 1], ['line', 'Line', 1.5], ['bold', 'Bold', 2.5], ['solid', 'Solid', 0]];
 const ORDER = [WEIGHTS[1], WEIGHTS[0], WEIGHTS[2], WEIGHTS[3]];
 const CORNERS = ['rounded', 'sharp'];
-const TONES = [['normal', 'Normal'], ['duotone', 'Duo']];
+const TONES = [['normal', 'Normal'], ['duotone', 'Duo'], ['tritone', 'Tri']];
 const VARIANTS = ORDER.flatMap(w => CORNERS.flatMap(c => TONES.map(t => [w, c, t[0]])));
-/* The soft part of duo (the body behind the lines; tone 1 in solid) without an accent colour. */
+/* Without an accent: opacity by tone. Duo softens the body behind the lines and tone 1 in solid; tri steps all three tones. */
 const SOFT = { line: .25, solid: .35 };
+const TRI = { line: [1, .55, .35], solid: [1, .55, .25], body: .2 };
+/* With an accent in tri: tone 2 is the accent, tone 3 and the body the accent at these strengths. */
+const TRI_ACCENT = { third: .45, body: .3 };
 
 const ACT = 500, REST = 1500;
 const EASE = { out: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.6,0,.9,.4)', io: 'cubic-bezier(.65,0,.35,1)', linear: 'linear' };
@@ -68,11 +71,12 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const wrap = (chain, inner, extra) => chain.reduceRight((body, [move, pivot], i) =>
     `<g class="${moveClass(move, pivot)}"${extra && i === chain.length - 1 ? ' opacity="0"' : ''}>${body}</g>`, inner);
   const draws = chain => chain.some(([m]) => ic.moves[m].some(k => 'd' in k[1])) ? ' pathLength="1" stroke-dasharray="1 2"' : '';
-  const duo = tone === 'duotone', { main, accent } = colours || {};
+  const duo = tone === 'duotone', tri = tone === 'tritone', { main, accent } = colours || {};
   const ink = main || 'currentColor';
-  /* In solid duo tone 1 is the soft part: an accent paints it at full strength. */
-  const paint = t => solid && duo && t === 1 && accent ? accent : ink;
-  const alpha = t => solid && duo && t === 1 && !accent ? SOFT.solid : 1;
+  /* In solid duo tone 1 is the soft part: an accent paints it at full strength. In tri an accent paints tones 2 and 3. */
+  const paint = t => accent && (tri ? t > 1 : solid && duo && t === 1) ? accent : ink;
+  const alpha = t => tri ? (accent ? (t === 3 ? TRI_ACCENT.third : 1) : TRI[solid ? 'solid' : 'line'][t - 1])
+    : solid && duo && t === 1 && !accent ? SOFT.solid : 1;
 
   const layers = { fill: [], 1: [], 2: [], 3: [], extra: [] };
   const walk = (parts, chain) => {
@@ -87,7 +91,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         layers.extra.push(opacity < 1 ? `<g opacity="${opacity}">${body}</g>` : body);
       };
       /* Line styles with an accent: a 'lit' part takes the accent, in place of a 'halo' body that would only ring it. */
-      const colour = p.lit && !solid && duo && accent ? accent : paint(t);
+      const colour = p.lit && !solid && (duo || tri) && accent ? accent : paint(t);
       const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
       const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
       if (p.fill) put(t, filled(geo(p.fill)));
@@ -107,7 +111,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         const el = p.width ? stroked(d, p.width) : filled(d);
         put(t, mask ? el.replace('<path', '<path' + mask) : el);
       } else {
-        if (p.body && duo && !(p.halo && accent)) {
+        if (p.body && (duo || tri) && !(p.halo && accent)) {
           layers.fill.push(wrap(own, `<path d="${geo(p.body)}" fill="${accent || ink}"/>`));
         }
         if (p.line) put(t, stroked(geo(p.line)));
@@ -117,7 +121,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   walk(ic.parts, []);
 
   const layer = (items, opacity) => !items.length ? '' : opacity < 1 ? `<g opacity="${opacity}">${items.join('')}</g>` : items.join('');
-  let body = masks.join('') + (solid ? '' : layer(layers.fill, accent ? 1 : SOFT.line));
+  let body = masks.join('') + (solid ? '' : layer(layers.fill, tri ? (accent ? TRI_ACCENT.body : TRI.body) : accent ? 1 : SOFT.line));
   for (const t of solid ? [1, 2, 3] : [3, 2, 1]) body += layer(layers[t], alpha(t));
   body += layers.extra.join('');
 

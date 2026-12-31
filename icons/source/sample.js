@@ -8,7 +8,7 @@
       { line: house, body: house,
         solid: s => P([[2.5, 9.5, 2], [12, 2, 2], [21.5, 9.5, 2], [21.5, 22, 2], [15, 22, .5], [15, 14, 1.5], [9, 14, 1.5], [9, 22, .5], [2.5, 22, 2]], s ? 0 : 1) },
       { tone: 2, line: (s, b) => P([[b ? 9 : 9.5, 21.5], [b ? 9 : 9.5, 14], [b ? 15 : 14.5, 14], [b ? 15 : 14.5, 21.5]], s ? 0 : 1.5, false) },
-      { tone: 2, tones: ['duotone'], solid: s => P([[9, 22], [9, 14], [15, 14], [15, 22]], s ? 0 : 1.5) },
+      { tone: 2, tones: ['duotone', 'tritone'], solid: s => P([[9, 22], [9, 14], [15, 14], [15, 22]], s ? 0 : 1.5) },
       { tone: 2, solidTone: 3,
         line: (s, b) => b ? L([17.5, 3.5], [17.5, 6.5]) : P([[15.5, 5.5], [15.5, 3.5], [18, 3.5], [18, 7.5]], s ? 0 : .5, false),
         solid: s => P([[16, 2.5], [19, 2.5], [19, 7.53], [16, 5.16]], s ? 0 : .5) },
@@ -42,7 +42,7 @@
         { line: (s, b) => gear(10, b ? 8 : 7.5, s ? 0 : .8), body: s => gear(10, 7.5, s ? 0 : .8),
           solid: s => gear(10, 8, s ? 0 : .8) + C(12, 12, 4.5) },
         { tone: 2, line: (s, b) => C(12, 12, b ? 2.5 : 3.5) },
-        { tone: 2, tones: ['duotone'], solid: C(12, 12, 2.5) }
+        { tone: 2, tones: ['duotone', 'tritone'], solid: C(12, 12, 2.5) }
       ] }
     ],
     /* one tooth is 45 degrees, so the jump back at the very end does not show */
@@ -87,10 +87,11 @@
       { move: 'look', parts: [
         { line: C(10, 10, 7.5), body: C(10, 10, 7.5) },
         { tone: 2, line: L([15.5, 15.5], [21.5, 21.5]) },
-        { tones: ['normal'], solid: lens },
+        { tones: ['normal', 'tritone'], solid: lens },
         { tones: ['duotone'], solid: C(10.5, 10.5, 8.5) },
         { tone: 2, tones: ['duotone'], solid: lens },
         { tone: 2, solid: handle, width: 3.5 },
+        { tone: 3, tones: ['tritone'], solid: C(10.5, 10.5, 5.5) },
         { extra: true, tone: 2, move: 'glint', line: glint, solid: glint, width: 1.5 }
       ] }
     ],
@@ -112,7 +113,7 @@
       { move: 'jolt', parts: [
         { line: body, body, solid: s => box(3.5, 10, 20.5, 21.5, s ? 0 : 3), cuts: [{ d: key }] },
         { tone: 2, line: (s, b) => b ? L([12, 14], [12, 18]) : C(12, 15, 1.5) + L([12, 16.5], [12, 18.5]) },
-        { tone: 3, tones: ['duotone'], solid: key }
+        { tone: 3, tones: ['duotone', 'tritone'], solid: key }
       ] },
       { extra: true, tone: 2, move: 'snap', line: L([3, 8.5], [1.5, 7]) + L([21, 8.5], [22.5, 7]), solid: L([3, 8], [1.5, 6.5]) + L([21, 8], [22.5, 6.5]), width: 1.75 }
     ],
@@ -138,11 +139,11 @@
       { extra: true, tone: 2, style: 'line', move: 'level', pivot: [12, 12.5], fill: level },
       { tone: 2, line: stand + L([12, 18], [12, 21.5]) + L([8, 21.5], [16, 21.5]) },
       { solid: box(8, 2, 16, 15, 4), cuts: [{ d: slot1, move: 'slots' }, { d: slot2, move: 'slots' }, { extra: true, d: level, move: 'level', pivot: [12, 12.5] }] },
-      { extra: true, tone: 3, style: 'solid', tones: ['duotone'], move: 'level', pivot: [12, 12.5], fill: level },
+      { extra: true, tone: 3, style: 'solid', tones: ['duotone', 'tritone'], move: 'level', pivot: [12, 12.5], fill: level },
       { tone: 2, solid: stand + L([12, 18], [12, 20.5]), width: 2.5 },
       { tone: 2, solid: L([7.5, 20.5], [16.5, 20.5]), width: 2.5 },
-      { tone: 3, tones: ['duotone'], solid: slot1, move: 'slots' },
-      { tone: 3, tones: ['duotone'], solid: slot2, move: 'slots' },
+      { tone: 3, tones: ['duotone', 'tritone'], solid: slot1, move: 'slots' },
+      { tone: 3, tones: ['duotone', 'tritone'], solid: slot2, move: 'slots' },
       { extra: true, tone: 2, move: 'near', line: waves[0], solid: waves[0], width: 1.75 },
       { extra: true, tone: 2, move: 'far', line: waves[1], solid: waves[1], width: 1.75 }
     ],
@@ -169,9 +170,9 @@
       { move: 'board', parts: [
         { line: board, body: board, solid: board, cuts: [...xs.map((x, i) => ({ d: cap(x), move: 'k' + i })), { d: space, move: 'bar', pivot: [12, 14.5] }] },
         ...xs.map((x, i) => ({ tone: 2, move: 'k' + i, line: L([x - .75, 9.25], [x + .75, 9.25]) })),
-        ...xs.map((x, i) => ({ tone: 2, tones: ['duotone'], move: 'k' + i, solid: cap(x) })),
+        ...xs.map((x, i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: cap(x) })),
         { tone: 2, move: 'bar', pivot: [12, 14.5], line: L([7.5, 14.5], [16.5, 14.5]) },
-        { tone: 3, tones: ['duotone'], move: 'bar', pivot: [12, 14.5], solid: space }
+        { tone: 3, tones: ['duotone', 'tritone'], move: 'bar', pivot: [12, 14.5], solid: space }
       ] }
     ],
     moves: {
@@ -195,9 +196,9 @@
       { move: 'pad', pivot: [12, 12.75], parts: [
         { line: pad, body: pad, solid: pad, cuts: [{ d: cross, move: 'cross', pivot: [8, 10.75] }, ...buttons.map(([m, x, y]) => ({ d: dot(x, y, 1.35), move: m, pivot: [x, y] }))] },
         { tone: 2, move: 'cross', pivot: [8, 10.75], line: L([8, 8.5], [8, 13]) + L([5.75, 10.75], [10.25, 10.75]) },
-        { tone: 2, tones: ['duotone'], move: 'cross', pivot: [8, 10.75], solid: cross },
+        { tone: 2, tones: ['duotone', 'tritone'], move: 'cross', pivot: [8, 10.75], solid: cross },
         ...buttons.map(([m, x, y]) => ({ tone: 2, move: m, pivot: [x, y], line: dot(x, y, .6) })),
-        ...buttons.map(([m, x, y]) => ({ tone: 3, tones: ['duotone'], move: m, pivot: [x, y], solid: dot(x, y, 1.35) }))
+        ...buttons.map(([m, x, y]) => ({ tone: 3, tones: ['duotone', 'tritone'], move: m, pivot: [x, y], solid: dot(x, y, 1.35) }))
       ] }
     ],
     moves: {
@@ -220,7 +221,7 @@
       { move: 'dip', parts: [
         { line: body, body, solid: body, cuts: [{ d: lens, move: 'lens', pivot: [12, 13] }] },
         { tone: 2, move: 'lens', pivot: [12, 13], line: C(12, 13, 3.5) },
-        { tone: 2, tones: ['duotone'], move: 'lens', pivot: [12, 13], solid: C(12, 13, 2.25) }
+        { tone: 2, tones: ['duotone', 'tritone'], move: 'lens', pivot: [12, 13], solid: C(12, 13, 2.25) }
       ] },
       ...rays.map(([m, d]) => ({ extra: true, tone: 2, solidTone: 1, move: m, line: d, solid: d, width: 1.75 }))
     ],

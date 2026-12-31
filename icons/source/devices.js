@@ -1,6 +1,6 @@
 /* Devices and system, plus the control icons of section D. Format: ../README.md. */
 {
-  const DUO = ['duotone'];
+  const DUO = ['duotone', 'tritone'];
   const rc = (x, y, X, Y, r = 2) => s => box(x, y, X, Y, s ? 0 : r);
   const pl = (pts, r = 1, closed = false) => s => P(pts, s ? 0 : r, closed);
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);

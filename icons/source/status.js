@@ -12,22 +12,25 @@
   };
   const fat = (pts, w) => s => P(thick(pts, w), s ? 0 : w / 3);
   const poly = (pts, r = 1.5) => s => P(pts, s ? 0 : r);
-  /* A bare stroke: line in thin/line/bold, a heavy stroke in solid, a soft backing in duo. */
+  /* A bare stroke: line in thin/line/bold, a heavy stroke in solid, a soft backing in duo and tri. */
   const stroke = (pts, o = {}) => {
     const d = s => P(pts, s ? 0 : 1, false);
     return { line: d, solid: d, width: 4, ...o };
   };
   const plate = s => s ? box(2, 2, 22, 22) : C(12, 12, 10);
-  /* Two arms of one tone are one path (mitred). Solid duo splits them: in sharp each arm runs past the corner by half its width. */
+  /* Two arms of one tone are one path (mitred). Two tones: in sharp each arm runs past the corner by half its width. */
   const corner = (a, b, c, m1, m2, both) => {
-    const past = p => { const l = Math.hypot(b[0] - p[0], b[1] - p[1]); return [n(b[0] + (b[0] - p[0]) / l * 2), n(b[1] + (b[1] - p[1]) / l * 2)]; };
+    const past = (p, h) => { const l = Math.hypot(b[0] - p[0], b[1] - p[1]); return [n(b[0] + (b[0] - p[0]) / l * h), n(b[1] + (b[1] - p[1]) / l * h)]; };
     const whole = P.bind(null, [a, b, c]), d = s => whole(s ? 0 : 1, false);
-    const arm = (end, first) => s => { const q = s ? past(end) : b; return L(...(first ? [end, q] : [q, end])); };
+    const arm = (end, h, first) => (s, bold) => { const q = s ? past(end, h || (bold ? 1.25 : .75)) : b; return L(...(first ? [end, q] : [q, end])); };
+    const split = (style, h, tones) => [
+      { tone: 1, style, tones, move: m1, [style === 'line' ? 'line' : 'solid']: arm(a, h, true), width: 4 },
+      { tone: 2, style, tones, move: m2, [style === 'line' ? 'line' : 'solid']: arm(c, h, false), width: 4 }
+    ];
     return [
-      { style: 'line', move: both, line: d },
+      { style: 'line', tones: ['normal', 'duotone'], move: both, line: d },
       { style: 'solid', tones: ['normal'], move: both, solid: d, width: 4 },
-      { style: 'solid', tones: ['duotone'], move: m1, solid: arm(a, true), width: 4 },
-      { tone: 2, style: 'solid', tones: ['duotone'], move: m2, solid: arm(c, false), width: 4 }
+      ...split('line', 0, ['tritone']), ...split('solid', 2, ['duotone', 'tritone'])
     ];
   };
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
@@ -109,7 +112,7 @@
     add('trash', 'The lid opens, something drops in and the lid closes', 'Lucide trash-2, redrawn', 'delete, remove, bin, garbage, discard, erase, rubbish', [
       { line: s => P([[5.5, 8], [7, 21], [17, 21], [18.5, 8]], s ? 0 : 2, false), body: can, solid: can, cuts: [{ d: slot(10) }, { d: slot(14) }] },
       { tone: 2, style: 'line', line: L([10, 11.5], [10, 17.5]) + L([14, 11.5], [14, 17.5]) },
-      { tone: 3, tones: ['duotone'], style: 'solid', solid: s => slot(10)(s) + slot(14)(s) },
+      { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: s => slot(10)(s) + slot(14)(s) },
       { move: 'lid', pivot: [4, 7.5], parts: [
         { tone: 2, line: lid + 'M9 8V5H15V8', solid: s => box(3, 6, 21, 8, s ? 0 : 1) },
         { tone: 2, style: 'solid', solid: grip, width: 2 }
@@ -140,7 +143,7 @@
     add('file', 'The corner folds over', 'Lucide file', 'document, page, paper, attachment, blank, sheet', [
       { line: sheet, body: sheet, solid: sheet, cuts: [{ d: gap }] },
       { tone: 2, move: 'fold', pivot: [14, 8], line: s => P([[14, 2.5], [14, 8], [19.5, 8]], s ? 0 : 1.5, false), solid: flap },
-      { tone: 3, tones: ['duotone'], style: 'line', move: 'fold', pivot: [14, 8], solid: flap },
+      { tone: 3, tones: ['duotone', 'tritone'], style: 'line', move: 'fold', pivot: [14, 8], solid: flap },
       { extra: true, tone: 2, move: 'tip', pivot: [16.75, 5.25], fill: tip }
     ], { fold: [[0, {}], [40, { o: 0 }], [120, { o: 0, s: 0 }], [180, { s: 0 }, 'out'], [360, { s: 1.15 }, 'io'], [440, {}], [500, {}]],
          tip: hid([40, { o: 1 }], [170, { o: 1 }, 'in'], [300, { o: 1, s: 0 }], [320, { o: 0, s: 0 }]) });
@@ -151,7 +154,7 @@
       { line: sheet, body: sheet, solid: sheet, cuts: [{ d: gap }, ...rows.map(([y, X], i) => ({ d: s => box(8, y - .8, X, y + .8, s ? 0 : .8), move: 'r' + i, pivot: [8, y] }))] },
       { tone: 2, line: s => P([[14, 2.5], [14, 8], [19.5, 8]], s ? 0 : 1.5, false), solid: flap },
       ...rows.map(([y, X], i) => ({ tone: 2, style: 'line', move: 'r' + i, pivot: [8, y], line: L([8.5, y], [X - .5, y]) })),
-      ...rows.map(([y, X], i) => ({ tone: 3, tones: ['duotone'], style: 'solid', move: 'r' + i, pivot: [8, y], solid: s => box(8, y - .8, X, y + .8, s ? 0 : .8) }))
+      ...rows.map(([y, X], i) => ({ tone: 3, tones: ['duotone', 'tritone'], style: 'solid', move: 'r' + i, pivot: [8, y], solid: s => box(8, y - .8, X, y + .8, s ? 0 : .8) }))
     ], Object.fromEntries(rows.map((_, i) => ['r' + i, [[0, {}], [30, { o: 0 }], [60 + i * 110, { o: 0, sx: 0 }], [61 + i * 110, { sx: 0 }], [200 + i * 110, {}], [500, {}]]])));
   }
 
@@ -195,7 +198,7 @@
       { line: env, body: env, style: 'line', move: 'top' },
       { style: 'solid', solid: env, cuts: [{ d: fat(v, 1.75) }] },
       { tone: 2, style: 'line', move: 'top', line: flap },
-      { tone: 2, tones: ['duotone'], style: 'solid', solid: fat(v, 1.75) },
+      { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: fat(v, 1.75) },
       { extra: true, style: 'line', move: 'open', line: pocket },
       { extra: true, tone: 2, style: 'line', move: 'lift', pivot: [12, 7], line: flap },
       /* solid: the flap folds away while the letter is out, so the letter has room */
@@ -217,7 +220,7 @@
       { move: 'pop', pivot: [3, 21], parts: [
         { line: bubble, body: bubble, solid: bubble, cuts: rows.map(([y, X], i) => ({ d: bar(y, X), move: 'r' + i, pivot: [7, y] })) },
         ...rows.map(([y, X], i) => ({ tone: 2, style: 'line', move: 'r' + i, pivot: [7, y], line: L([7.5, y], [X - .5, y]) })),
-        ...rows.map(([y, X], i) => ({ tone: 2, tones: ['duotone'], style: 'solid', move: 'r' + i, pivot: [7, y], solid: bar(y, X) }))
+        ...rows.map(([y, X], i) => ({ tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'r' + i, pivot: [7, y], solid: bar(y, X) }))
       ] }
     ], { pop: [[0, {}], [20, { o: 0 }], [40, { o: 0, s: .3 }, 'out'], [180, { s: 1.06 }, 'io'], [260, {}], [500, {}]],
          r0: [[0, {}], [20, { o: 0 }], [200, { o: 0, sx: 0 }], [201, { sx: 0 }, 'out'], [330, {}], [500, {}]],
@@ -230,7 +233,7 @@
     add('message', 'Three dots type inside the bubble', 'Lucide message-circle, redrawn', 'chat, typing, conversation, text, sms, comment, talk, reply', [
       { line: round, body: round, solid: round, cuts: xs.map((x, i) => ({ d: dot(x, 11.5, 1.5), move: 'd' + i })) },
       ...xs.map((x, i) => ({ tone: 2, style: 'line', move: 'd' + i, fill: (s, b) => dot(x, 11.5, b ? 1.5 : 1.25)(s) })),
-      ...xs.map((x, i) => ({ tone: [2, 2, 3][i], tones: ['duotone'], style: 'solid', move: 'd' + i, solid: dot(x, 11.5, 1.5) }))
+      ...xs.map((x, i) => ({ tone: [2, 2, 3][i], tones: ['duotone', 'tritone'], style: 'solid', move: 'd' + i, solid: dot(x, 11.5, 1.5) }))
     ], Object.fromEntries(xs.map((_, i) => ['d' + i, dip({ y: -3 }, i * 100, 200)])));
   }
 
@@ -239,10 +242,10 @@
     const links = L([8.5, 10.5], [15, 7]) + L([8.5, 13.5], [15, 17]);
     add('share', 'A signal travels from one dot to the other two', 'Lucide share-2, redrawn', 'send, network, social, distribute, link, forward, publish', [
       { tone: 2, style: 'line', line: links },
-      { tone: 2, tones: ['normal'], style: 'solid', solid: links, width: 2 },
+      { tone: 2, tones: ['normal', 'tritone'], style: 'solid', solid: links, width: 2 },
       { tone: 1, tones: ['duotone'], style: 'solid', solid: L([9.9, 9.8], [13.6, 7.7]) + L([9.9, 14.2], [13.6, 16.3]), width: 2 },
       ...nodes.map(([x, y], i) => ({ tone: 1, move: 'n' + i, pivot: [x, y], style: 'line', line: dot(x, y, 3), body: dot(x, y, 3) })),
-      ...nodes.map(([x, y], i) => ({ tone: 1, tones: ['normal'], style: 'solid', move: 'n' + i, pivot: [x, y], solid: dot(x, y, 3.5) })),
+      ...nodes.map(([x, y], i) => ({ tone: 1, tones: ['normal', 'tritone'], style: 'solid', move: 'n' + i, pivot: [x, y], solid: dot(x, y, 3.5) })),
       ...nodes.map(([x, y], i) => ({ tone: 2, tones: ['duotone'], style: 'solid', move: 'n' + i, pivot: [x, y], solid: dot(x, y, 3.5) })),
       ...[1, 2].map(i => ({ extra: true, tone: 2, move: 's' + i, fill: dot(6, 12, 2) }))
     ], { n0: dip({ s: .65 }, 0, 140), n1: dip({ s: 1.35 }, 300, 180), n2: dip({ s: 1.35 }, 300, 180),
@@ -276,7 +279,7 @@
       { move: 'drop', pivot: [12, 18], parts: [
         { line: drop, body: drop, solid: drop, cuts: [{ d: hole }] },
         { tone: 2, style: 'line', line: hole },
-        { tone: 3, tones: ['duotone'], style: 'solid', solid: hole }
+        { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: hole }
       ] }
     ], { drop: [[0, {}, 'io'], [90, { y: -5, o: 0 }], [100, { y: -9, o: 0 }], [130, { y: -7 }, 'in'], [270, { sy: .9 }, 'out'], [330, { y: -1.5 }, 'io'], [420, {}], [500, {}]],
          ring: hid([270, { o: 0 }, 'out'], [290, { o: 1 }, 'out'], [460, { o: 0, sx: 1.6, sy: 1.3 }]) });
@@ -312,7 +315,7 @@
       { style: 'solid', move: 'face', solid: face, cuts: marks.map(m => ({ d: m.cut, move: m.move, pivot: m.pivot })) },
       ...marks.flatMap(m => [
         { tone: 2, style: 'line', move: m.move, pivot: m.pivot, line: m.line, fill: m.fill },
-        { tone: 2, tones: ['duotone'], style: 'solid', move: m.move, pivot: m.pivot, solid: m.cut }
+        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: m.move, pivot: m.pivot, solid: m.cut }
       ])
     ], moves);
     const bar = (y, Y) => s => box(10.75, y, 13.25, Y, s ? 0 : 1.25);
@@ -342,7 +345,7 @@
       { style: 'solid', move: 'face', solid: tri, cuts: [{ d: bar, move: 'mark' }, { d: pt, move: 'mark' }] },
       { tone: 2, move: 'mark', parts: [
         { tone: 2, style: 'line', line: L([12, 9], [12, 14]), fill: (s, b) => dot(12, 17.25, b ? 1.6 : 1.25)(s) },
-        { tone: 2, tones: ['duotone'], style: 'solid', solid: s => bar(s) + pt(s) }
+        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => bar(s) + pt(s) }
       ] }
     ], { tri: draw(30, 230),
          face: [[0, {}], [30, { o: 0 }], [150, { o: 0 }, 'io'], [240, {}], [500, {}]],
@@ -364,7 +367,7 @@
       { style: 'solid', move: 'fade', solid: whole, cuts: [{ d: fat(tick, 2.5), move: 'cut', pivot: [8, 12] }] },
       ...[-1, 1].map(k => ({ extra: true, style: 'solid', move: 'e' + k, fill: half(k) })),
       { tone: 2, style: 'line', move: 'tick', line: s => P(tick, s ? 0 : 1, false) },
-      { tone: 2, tones: ['duotone'], style: 'solid', move: 'cut', pivot: [8, 12], solid: fat(tick, 2.5) }
+      { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'cut', pivot: [8, 12], solid: fat(tick, 2.5) }
     ], {
          'e-1': hid([39, { o: 0 }], [40, { o: 1 }, 'io'], [70, { x: -3 }, 'in'], [220, {}], [255, {}], [260, { o: 0 }]),
          e1: hid([39, { o: 0 }], [40, { o: 1 }, 'io'], [70, { x: 3 }, 'in'], [220, {}], [255, {}], [260, { o: 0 }]),
@@ -377,7 +380,7 @@
     add('shield', 'A band of light passes over the shield', 'Lucide shield, redrawn', 'security, protection, defence, guard, safety, firewall, privacy', [
       { line: whole, body: whole, solid: whole, cuts: [{ d: core }, { extra: true, d: 'M1 16L8 6H11.5L4.5 16Z', move: 'band' }] },
       { tone: 2, style: 'line', line: core },
-      { tone: 2, tones: ['duotone'], style: 'solid', solid: core },
+      { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: core },
       { extra: true, tone: 2, style: 'line', move: 'gleam', line: L([5.5, 11.5], [11, 5]), width: 2 }
     ], { band: hid([40, { o: 1 }, 'io'], [420, { x: 18, y: 4 }], [450, { o: 0, x: 18, y: 4 }]),
          gleam: hid([60, { o: 0 }], [110, { o: 1, x: 1, y: .5 }, 'io'], [350, { x: 9, y: 8 }], [430, { o: 0, x: 9.5, y: 9 }]) });
@@ -392,7 +395,7 @@
         { line: almond, body: almond, solid: almond, cuts: [{ d: iris, move: look }] },
         { tone: 2, style: 'line', move: look, line: C(12, 12, 3) },
         { tone: 2, style: 'solid', move: look, solid: pupil },
-        { tone: 3, tones: ['duotone'], style: 'line', move: look, solid: C(12, 12, 1.5) }
+        { tone: 3, tones: ['duotone', 'tritone'], style: 'line', move: look, solid: C(12, 12, 1.5) }
       ] }
     ];
     add('eye', 'The lid blinks and the pupil looks aside', 'Lucide eye, redrawn', 'view, show, visible, watch, preview, look, reveal, observe',

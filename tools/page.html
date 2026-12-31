@@ -39,7 +39,7 @@ main.more-r::after{border-right-width:1px}
 main.more-b::after{border-bottom-width:1px}
 .wrap{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;scroll-padding:93px 0 0 var(--name)}
 /* Columns share the spare width; icon cells never go below 64 px. */
-table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 16));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 16 * var(--c) + 176px)}
+table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 24));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 24 * var(--c) + 176px)}
 .wrap{--name:216px}
 col.name{width:var(--name)}col.c{width:var(--c)}col.w{width:calc(var(--c) + 32px)}col.k{width:calc(var(--c) + 12px)}col.kw{width:var(--kw)}
 th,td{padding:0;font-weight:400;background:var(--bg);vertical-align:middle;text-align:center}
@@ -118,7 +118,7 @@ header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th bu
 <button class="btn" type="button" popovertarget="licence">Licence</button>
 </header>
 <main id="icons" tabindex="-1">
-<div class="wrap" tabindex="0" role="region" aria-label="Icon table"><table><caption class="sr">Icons in 16 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<div class="wrap" tabindex="0" role="region" aria-label="Icon table"><table><caption class="sr">Icons in 24 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
 <div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button></div>
 </main>
 <div id="pop" popover="manual" role="dialog" aria-labelledby="popname">
@@ -335,7 +335,7 @@ theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefer
 render();
 /* ?export: every file's text, read by build.py from the dumped DOM. */
 if (params.has('export')) {
-  const short = { normal: 'normal', duotone: 'duo' };
+  const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
   const out = document.createElement('script');
   out.type = 'application/json'; out.id = 'export';
   out.textContent = JSON.stringify(ICONS.map(ic => [ic.name, VARIANTS.map(([w, c, t]) =>
@@ -352,7 +352,7 @@ function strip(name) {
   near.disconnect(); // the table goes: nothing left to fill
   const ic = ICONS.find(i => i.name === name);
   const times = [0, 70, 140, 200, 260, 320, 400, 500];
-  const styles = ['line', 'bold', 'solid'].flatMap(w => ['normal', 'duotone'].map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
+  const styles = ['line', 'bold', 'solid'].flatMap(w => TONES.map(t => t[0]).map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
   let k = 0;
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
   document.body.innerHTML = `<b>${name}</b> <small>${ic.does}</small><div style="display:grid;grid-template-columns:90px repeat(8,104px);gap:4px;align-items:center"><span></span>` +
@@ -443,15 +443,15 @@ async function selftest() {
 
   const radio = value => { const r = document.querySelector(`[name=accent][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
   const BLUE = '#2771e7';
-  /* An accent reaches every duo string, still and animated, at full strength, and changes no normal one. */
+  /* An accent reaches every duo and tri string, still and animated, at full strength, and changes no normal one. */
   for (const ic of ICONS) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
     const s = svg(ic, ...v, 24, { accent: BLUE }, anim), where = `${ic.name} ${words(v)}`;
     if (v[2] === 'normal') check(s === svg(ic, ...v, 24, null, anim), 'accent changed normal ' + where);
-    else check(s.includes(BLUE) && !/opacity="0\.(25|35)"/.test(s), 'accent ' + where);
+    else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
   }
   radio(BLUE);
   [...tbody.rows].forEach(fill);
-  check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] === 'duotone')), 'accent in table');
+  check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] !== 'normal')), 'accent in table');
   wrap.scrollTop = 500; wrap.scrollLeft = 100;
   const at = [wrap.scrollTop, wrap.scrollLeft], t0 = performance.now();
   radio(''); radio(BLUE);
@@ -507,19 +507,23 @@ async function selftest() {
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
   /* The animated picture without its style must look like the still one (masks and hidden actors). */
   let worst = 0, at_ = '';
-  for (const ic of ICONS) for (const v of VARIANTS) for (const c of v[2] === 'duotone' ? [null, { accent: BLUE }] : [null]) {
+  for (const ic of ICONS) for (const v of VARIANTS) for (const c of v[2] === 'normal' ? [null] : [null, { accent: BLUE }]) {
     const d = diff(await pixels(svg(ic, ...v, 32, c)), await pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, '')));
     if (d > worst) { worst = d; at_ = `${ic.name} ${words(v)}${c ? ' accent' : ''}`; }
   }
   check(worst < 2, 'rest pixels ' + at_); // a mask edge is anti-aliased a little differently from an evenodd hole
   let min = Infinity, where = '';
   for (const ic of ICONS) for (const w of ORDER) for (const k of CORNERS) {
-    const d = diff(await pixels(svg(ic, w, k, 'normal', 32)), await pixels(svg(ic, w, k, 'duotone', 32)));
-    if (d < min) { min = d; where = `${ic.name} ${w[0]} ${k}`; }
+    const [a, b, c] = await Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))));
+    for (const [pair, x, y] of [['normal/duo', a, b], ['normal/tri', a, c], ['duo/tri', b, c]]) {
+      const d = diff(x, y), what = `${pair} ${ic.name} ${w[0]} ${k}`;
+      check(d > 0, 'same picture ' + what);
+      if (d < min) { min = d; where = what; }
+    }
   }
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${ICONS.length} icons, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest normal/duo diff ${min.toFixed(2)}/255 (${where}) ${fails.slice(0, 12).join('; ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${ICONS.length} icons, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}) ${fails.slice(0, 12).join('; ')}`;
   document.body.prepend(out);
 }
 </script>
