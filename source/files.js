@@ -49,7 +49,7 @@
         { line: front, body: front, solid: front, cuts: [{ d: 'M10 6.5H11.5V11H16V12.5H10Z' }] },
         { tone: 3, line: open([[11.5, 6.5], [11.5, 11], [16, 11]], 1), solid: fl }
       ] }
-    ], { front: [[0, {}, 'io'], [160, { x: -2, y: .5, r: -4 }], [290, { x: -2, y: .5, r: -4 }, 'io'], [420, { x: .4 }, 'io'], [500, {}]],
+    ], { front: [[0, {}, 'io'], [160, { x: -2 }], [290, { x: -2 }, 'io'], [420, { x: .4 }, 'io'], [500, {}]],
          edge: hid([60, { o: 0 }], [150, { o: 1 }], [300, { o: 1 }], [380, { o: 0 }]) });
   }
 
@@ -152,9 +152,9 @@
         [{ line: arrow, mass: arrow, hole: arrow, move: 'ptr', pivot: [9.5, 11] }],
         [{ extra: true, tone: 2, move: 'ray', line: L([7, 11], [8, 11]) + L([9.5, 8.5], [9.5, 9.25]) + L([7.5, 9], [8.25, 9.75]) }],
         [], 'corner'),
-      { ptr: [[0, {}, 'io'], [100, { x: 4.5, y: 3 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
+      { ptr: [[0, {}, 'io'], [100, { x: 3, y: 2 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
         ray: hid([270, { o: 0 }], [290, { o: 1 }], [380, { o: 1 }], [430, { o: 0 }]),
-        corner: [[0, {}], [290, {}, 'out'], [360, { s: 1.35 }, 'io'], [420, { s: .9 }, 'io'], [470, {}], [500, {}]] });
+        corner: [[0, {}], [290, {}, 'out'], [360, { s: 1.12 }, 'io'], [420, { s: .9 }, 'io'], [470, {}], [500, {}]] });
   }
 
   {
@@ -175,7 +175,7 @@
 
   {
     const back = open([[2.5, 20], [2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 11]], 1.75);
-    const front = poly([[2.5, 20], [6, 11], [22, 11], [19, 20]], 1.25);
+    const front = poly([[2.5, 20], [5.75, 11], [21, 11], [18, 20]], 1.25);
     const paper = open([[8, 11], [8, 2.5], [17, 2.5], [17, 11]]);
     add('folder-open', 'The front flap swings wider, a sheet rises from inside and sinks back', 'Lucide folder-open, redrawn', 'directory, browse, expanded, project, contents, view files, unfolded, group', [
       { line: back, body: poly([[2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 20], [2.5, 20]], 1.75), style: 'line' },
@@ -273,7 +273,7 @@
         { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: stitch }
       ] },
       { extra: true, tone: 2, style: 'line', move: 'fill', pivot: [12, 3], fill: tail }
-    ], { drop: [[0, {}, 'io'], [130, { sy: .4 }, 'in'], [270, { sy: 1.04 }, 'io'], [350, { sy: .95 }, 'io'], [430, {}], [500, {}]],
+    ], { drop: [[0, {}, 'io'], [130, { sy: .4 }, 'in'], [270, { sy: 1 }, 'io'], [350, { sy: .9 }, 'io'], [430, {}], [500, {}]],
          fill: hid([200, { o: 0, sy: 0 }], [201, { sy: 0 }, 'io'], [340, {}], [380, {}, 'io'], [480, { sy: 0 }], [481, { o: 0, sy: 0 }]) });
   }
 
