@@ -330,23 +330,27 @@
     ], { l: swing(12), r: swing(-12), in: hid(1000, [100, { o: 0 }], [180, { o: 1 }], [780, { o: 1 }], [860, { o: 0 }]) });
   }
   {
-    const cargo = [[2, 3], [14, 3], [14, 11.5], [2, 11.5]];
-    const cab = [[14, 5.5], [18.5, 5.5], [22, 9], [22, 11.5], [14, 11.5]];
-    const slot = x => B(x - 1.5, 16.85, x + 1.5, 18.15, .6);
+    /* the bottom edge at y 17 has a round arch over each wheel; bold needs a wider one */
+    const arch = b => { const R = b ? 5 : 4.75, dx = Math.sqrt(R * R - 2.25); return { R, dx: n(dx), at: n(18.5 - Math.sqrt(R * R - 12.25)) }; };
+    const cargo = (s, b) => { const { R, dx } = arch(b); return (s ? 'M2 3H13.5V17' : 'M2 4Q2 3 3 3H12.5Q13.5 3 13.5 4V17') + `H${n(7 + dx)}A${R} ${R} 0 0 0 ${n(7 - dx)} 17` + (s ? 'H2Z' : 'Q2 17 2 16.5Z'); };
+    const cab = (s, b) => { const { R, dx, at } = arch(b); return (s ? 'M13.5 7H18L22 11.5V17' : 'M13.5 7H17.5Q18 7 18.4 7.45L21.6 11.05Q22 11.5 22 12V17') + `H${n(17 + dx)}A${R} ${R} 0 0 0 13.5 ${at}`; };
+    const solidCargo = s => (s ? 'M2 2.5H13V17.25' : 'M2 3.5Q2 2.5 3 2.5H12Q13 2.5 13 3.5V17.25') + 'H11.32A4.5 4.5 0 0 0 2.68 17.25H2Z';
+    const solidCab = s => (s ? 'M14.75 6.5H18.5L22.5 11V17.25' : 'M14.75 6.5H18Q18.5 6.5 18.9 6.95L22.1 10.55Q22.5 11 22.5 11.5V17.25') + 'H21.32A4.5 4.5 0 0 0 14.75 14.6Z';
+    const slot = x => B(x - 1, 17.9, x + 1, 19.1, .5);
     const turn = [[0, {}, 'io'], [1100, { r: 1080 }], [1200, { r: 1080 }]];
     /* bold is a filled tyre with its hub cut out, so it never closes into a blob */
     const wheel = (x, m) => ({ parts: [
-      { line: (s, b) => b ? 'M0 0' : C(x, 17.5, 2.5), solid: C(x, 17.5, 3), cuts: [{ d: slot(x), move: m, pivot: [x, 17.5] }] },
-      { style: 'line', move: m, pivot: [x, 17.5], fill: (s, b) => b ? C(x, 17.5, 3.25) + slot(x)(s) : 'M0 0' },
-      { tone: 2, style: 'line', move: m, pivot: [x, 17.5], line: (s, b) => b ? 'M0 0' : L([x - .9, 17.5], [x + .9, 17.5]) }
+      { line: (s, b) => b ? 'M0 0' : C(x, 18.5, 2), solid: C(x, 18.5, 2.75), cuts: [{ d: slot(x), move: m, pivot: [x, 18.5] }] },
+      { style: 'line', move: m, pivot: [x, 18.5], fill: (s, b) => b ? C(x, 18.5, 2.25) + slot(x)(s) : 'M0 0' },
+      { tone: 2, style: 'line', move: m, pivot: [x, 18.5], line: (s, b) => b ? 'M0 0' : L([x - .6, 18.5], [x + .6, 18.5]) }
     ] });
     const mark = i => [[0, { o: 0, x: 0 }], [i * 130, { o: 0 }], [i * 130 + 60, { o: 1 }], [i * 130 + 520, { x: -13, o: 1 }], [i * 130 + 580, { x: -14, o: 0 }], [1200, { o: 0 }]];
     add('delivery', 'The wheels turn and the road marks run past under the truck', 'own', 'truck, shipping, courier, transport, van, freight, dispatch, shipment', 1200, [
       { move: 'bob', parts: [
-        { line: P_(cargo, 1), body: P_(cargo, 1), solid: B(1.75, 2.5, 13.25, 12.25) },
-        { tone: 2, line: O(cab, 1), body: P_(cab, .8), solid: P_([[15, 5], [19, 5], [22.5, 8.5], [22.5, 12.25], [15, 12.25]], .8) }
+        { line: cargo, body: cargo, solid: solidCargo },
+        { tone: 2, line: cab, body: (s, b) => cab(s, b) + 'Z', solid: solidCab }
       ] },
-      wheel(6.5, 'w0'), wheel(17.5, 'w1'),
+      wheel(7, 'w0'), wheel(17, 'w1'),
       ...[0, 1, 2, 3, 4].map(i => ({ extra: true, tone: 2, move: 'm' + i, fill: B(18, 21.75, 21, 22.75, .5) }))
     ], {
       w0: turn, w1: turn,
@@ -374,13 +378,13 @@
         { tone: 3, tones: DUO, style: 'solid', solid: slot }
       ] };
     };
-    const give = [[0, {}], [500, {}, 'out'], [580, { sy: .9, sx: 1.04 }, 'io'], [700, { sy: 1.03 }, 'io'], [780, {}], [1200, {}]];
+    const give = [[0, {}], [500, {}, 'out'], [580, { sy: .9 }, 'io'], [700, { sy: 1.03 }, 'io'], [780, {}], [1200, {}]];
     const star = 'M19 2.5Q19.5 6 22.5 6.5Q19.5 7 19 10.5Q18.5 7 15.5 6.5Q18.5 6 19 2.5Z';
     add('gold-bars', 'The top bar is set on the two below and a glint opens over it', 'own', 'bullion, ingots, treasure, wealth, reserve, investment, money, finance', 1200, [
       bar('a', 2.25, 13.5, 1), bar('b', 13.5, 13.5, 1), bar('top', 7.75, 3, 2),
       { extra: true, tone: 2, move: 'glint', pivot: [19, 6.5], fill: star }
     ], {
-      top: [[0, {}, 'io'], [250, { x: -4, y: -.5, r: -7 }, 'io'], [360, { y: -.5 }, 'in'], [500, { y: 1.5 }, 'out'], [600, { y: -.4 }, 'io'], [720, {}], [1200, {}]],
+      top: [[0, {}, 'io'], [250, { x: -3, y: .25, r: -5 }, 'io'], [360, { y: .25 }, 'in'], [500, { y: 1.5 }, 'out'], [600, { y: -.4 }, 'io'], [720, {}], [1200, {}]],
       a: give, b: give,
       glint: hid(1200, [620, { o: 0, s: 0 }, 'out'], [800, { o: 1, s: 1.05, r: 45 }, 'io'], [940, { o: 1, r: 90 }, 'in'], [1120, { o: 0, s: 0, r: 135 }])
     });
