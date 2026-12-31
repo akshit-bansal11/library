@@ -363,24 +363,21 @@
 
   {
     /* a pencil point beside the stroke, coming down it */
-    const nib = (x, move) => ({ extra: true, tone: 2, move, fill: s => P([[x + 1.5, 4.5], [x + 2.75, .9], [x + 5.5, 3.6]], R(s, .4)) });
-    const write = t => hid([t, { o: 0 }], [t + 30, { o: 1 }, 'io'], [t + 190, { o: 1, y: 15.5 }], [t + 220, { o: 0, y: 15.5 }]);
-    const press = t => moves([t + 40, {}, 'io'], [t + 120, { sy: .9 }, 'out'], [t + 180, { sy: 1.03 }, 'io'], [t + 240, {}]);
+    /* lifts, strikes down, gives and springs back */
+    const strike = t => moves([t + 20, {}, 'io'], [t + 110, { y: -1.75 }, 'in'], [t + 170, { y: .9, sy: .88 }, 'out'], [t + 230, { sy: 1.05 }, 'io'], [t + 280, {}]);
     const bar = (x, o) => run([[x, 4], [x, 20]], { pivot: [x, 20], ...o });
-    add('tally-1', 'A pencil comes down the stroke and the stroke gives as it passes', 'Lucide tally-1, redrawn',
+    add('tally-1', 'The stroke lifts, is struck down, gives and springs back', 'Lucide tally-1, redrawn',
       'count one, mark, score, line, vertical bar, pipe, first', [
         plate,
         { tones: ['normal', 'duotone'], ...bar(12, { move: 'give' }) },
         { tones: ['tritone'], ...bar(12, { move: 'give', tone: 2 }) },
-        nib(12, 'pen')
-      ], { give: press(100), pen: write(100) });
-    add('tally-2', 'A pencil comes down the first stroke and then the second, and each gives as it passes', 'Lucide tally-2, redrawn',
+      ], { give: strike(80) });
+    add('tally-2', 'The first stroke is struck down and then the second, and each gives and springs back', 'Lucide tally-2, redrawn',
       'count two, marks, score, pause, double bar, second', [
         plate,
         bar(9, { move: 'give1' }),
-        bar(15, { move: 'give2', tone: 2 }),
-        nib(9, 'pen1'), nib(15, 'pen2')
-      ], { give1: press(20), pen1: write(20), give2: press(250), pen2: write(250) });
+        bar(15, { move: 'give2', tone: 2 })
+      ], { give1: strike(0), give2: strike(200) });
   }
 
   {

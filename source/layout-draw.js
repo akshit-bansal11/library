@@ -69,10 +69,11 @@
     const moves = {};
     const parts = [3, 10, 17].flatMap((x, i) => {
       const on = i < lit, top = on ? [15, 9, 3][i] : 18.5, r = on ? 1.25 : .75, c = x + 2;
-      const core = y => (sharp) => L([c, sharp ? y : Math.min(y + 1.25, 19.75)], [c, sharp ? 21 : 19.75]);
+      /* bold: a filled bar 5.5 wide, as wide as the line one */
+      const core = y => () => { const t = Math.min(y + 1.25, 19.5); return box(c - 1.5, t, c + 1.5, 19.75) + L([c, t], [c, 19.75]); };
       const bar = y => (sharp, bold) => bold ? core(y)(sharp) : box(x, y, x + 4, 21, R(sharp, r));
       const inner = y => (sharp, bold) => bold ? core(y)(sharp) : box(x + 1.25, y + 1.25, x + 2.75, 19.75, 0);
-      const halo = y => (sharp, bold) => bold ? box(c - 2.25, y, c + 2.25, 21, R(sharp, 2)) : inner(y)(sharp, bold);
+      const halo = y => (sharp, bold) => bold ? box(c - 3.25, y, c + 3.25, 21, R(sharp, 2)) : inner(y)(sharp, bold);
       const h = k => 21 - (21 - top) * k;
       const to = shape => keys3['b' + i].map(([t, v, e]) => [t, 'sy' in v ? { m: shape(h(v.sy)) } : {}, e]);
       moves['b' + i] = to(bar);
@@ -141,11 +142,12 @@
     /* the paths are written large and drawn at .8 so the sweep fits without shrinking */
     const sm = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => n(x * .8 + 1.4) + ' ' + n(y * .8 + .8));
     add('brush', 'The bristles bend along a stroke and leave a band of paint', 'Lucide brush, redrawn', 'paintbrush, paint, draw, art, color, stroke, decorate', [
-      { move: 'sweep', parts: [shape(sm(handle)), shape(sm(tuft), { tone: 2, solidTone: 2, body: undefined, move: 'bend' }), { tones: DUO, style: 'line', tone: 3, fill: dot(7, 15.2, 1.3) }] },
+      { move: 'sweep', parts: [shape(sm(handle)), shape(sm(tuft), { tone: 2, solidTone: 2, body: undefined, move: 'bend' }), { tone: 2, style: 'line', move: 'clot', fill: (s, b) => b ? sm(tuft) : '' }, { tones: DUO, style: 'line', tone: 3, fill: dot(7, 15.2, 1.3) }] },
       { extra: true, tone: 3, move: 'paint', pivot: [4, 21.5], line: L([4, 21.5], [15, 21.5]), solid: L([4, 21.5], [15, 21.5]), width: 3 }
     ], {
       sweep: [[0, {}, io], [220, { x: -.3 }, io], [700, { x: 3 }, io], [1000, {}]],
       bend: [[0, {}], [200, {}, out], [360, { m: sm(bent) }], [660, { m: sm(bent) }, io], [860, {}], [1000, {}]],
+      clot: [[0, {}], [200, {}, out], [360, { m: (s, b) => b ? sm(bent) : '' }], [660, { m: (s, b) => b ? sm(bent) : '' }, io], [860, {}], [1000, {}]],
       paint: hid(1000, [219, { o: 0, sx: 0 }], [220, { sx: 0 }, io], [700, {}], [820, {}], [960, { o: 0 }])
     }, 1000);
   }

@@ -237,10 +237,10 @@
     };
     add('apple-tv', 'The leaf lands on the fruit and the letters t and v hop in turn', 'apple, television, streaming, video, shows, movies, watch, logo',
       tiled([...fruit(12), ...tv]), moves);
-    add('apple-tv-plus', 'The plus spins open beside the apple above the tv letters', 'apple, television, streaming, subscription, shows, movies, premium, logo',
+    add('apple-tv-plus', 'The plus beside the apple turns a quarter and lands', 'apple, television, streaming, subscription, shows, movies, premium, logo',
       tiled([...fruit(7), ...tv,
         glyph([[[14, 7], [21, 7]], [[17.5, 3.5], [17.5, 10.5]]], { w: 2.25, tone: 2, move: 'plus', pivot: [17.5, 7] })]),
-      { ...moves, plus: [[0, {}, 'io'], [200, { s: .35, r: -45 }, 'io'], [520, { s: 1.12, r: 100 }, 'io'], [720, { r: 90 }], [721, {}], [900, {}]] });
+      { ...moves, plus: [[0, {}, 'io'], [420, { r: 102 }, 'io'], [600, { r: 85 }, 'io'], [720, { r: 90 }], [721, {}], [900, {}]] });
   }
 
   {
