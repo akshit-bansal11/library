@@ -101,7 +101,7 @@
 
   {
     const waves = [[[6.25, 8.75], [9.5, 6.75], [14.5, 7], [18, 9]], [[7, 12.75], [9.5, 11.25], [14, 11.5], [16.75, 13.25]], [[7.75, 16.5], [9.75, 15.5], [13, 15.75], [15.25, 17]]];
-    add('spotify', 'The three waves sound one after another, longest first', 'music, streaming, audio, podcast, song, playlist, sound, logo',
+    add('spotify', 'The three waves sound one after another, longest first', 'music, streaming, audio, artist, song, playlist, sound, logo',
       badge(C(12, 12, 10), waves.map((w, i) => st(cub(...w), { w: 2, tone: i === 1 ? 3 : 2, move: 'w' + i, pivot: [12, 17] }))),
       Object.fromEntries([0, 1, 2].map(i => ['w' + i, spring({ y: -1.4, sx: 1.12 }, { y: .4, sx: .95 }, i * 170, 450, 900)])));
   }
@@ -153,7 +153,7 @@
   }
 
   {
-    const anvil = poly([[3, 10], [7.5, 10], [7.5, 9], [22, 9], [22, 12.5], [17.5, 14], [16, 16], [18.5, 21], [6.5, 21], [9, 16], [7, 13]], .75);
+    const anvil = poly([[3, 10], [7.5, 10], [7.5, 9], [22, 9], [22, 12.5], [17.5, 14], [16, 16], [18.5, 21], [6.5, 21], [9, 16], [7, 13], [3, 11]], .75);
     const head = rect(10, 4, 13.5, 7.75, .75);
     const hammer = { extra: true, move: 'strike', pivot: [20, 6] };
     add('curse-forge', 'A hammer strikes the anvil and sparks fly', 'mods, modding, minecraft, addons, games, anvil, forge, logo', [
@@ -165,7 +165,7 @@
       { extra: true, tone: 2, move: 'right', line: 'M15.5 7L18 4.5M16.5 8H20' }
     ], {
       strike: [[0, { o: 0 }], [80, { o: 1, r: 15 }, 'in'], [230, { o: 1 }, 'out'], [360, { o: 1, r: 14 }, 'in'], [500, { o: 1 }, 'out'], [700, { o: 1, r: 13 }], [900, { o: 0 }]],
-      ring: [[0, {}], [230, {}, 'out'], [280, { sy: .9, sx: 1.04 }, 'io'], [370, {}], [500, {}, 'out'], [550, { sy: .9, sx: 1.04 }, 'io'], [640, {}], [900, {}]],
+      ring: [[0, {}], [230, {}, 'out'], [280, { sy: .9 }, 'io'], [370, {}], [500, {}, 'out'], [550, { sy: .9 }, 'io'], [640, {}], [900, {}]],
       left: [[0, { o: 0 }], [500, { o: 0 }], [520, { o: 1, x: 1, y: .5 }, 'out'], [700, { o: 1, x: -1.5, y: -1.5 }], [780, { o: 0, x: -2, y: -1 }], [900, { o: 0 }]],
       right: [[0, { o: 0 }], [500, { o: 0 }], [520, { o: 1, x: -1, y: .5 }, 'out'], [700, { o: 1, x: 1.5, y: -1.5 }], [780, { o: 0, x: 2, y: -1 }], [900, { o: 0 }]]
     });
@@ -233,7 +233,7 @@
     /* a, b: the tops of the two posts */
     const parts = (a, b) => {
       const m = (a + 21) / 2;
-      return [poly([[6, a], [10, m], [10, 21], [6, 21]]), poly([[14, b], [18, b], [18, 21], [14, m]]), poly([[6, a], [10, a], [18, 21], [14, 21]])];
+      return [poly([[6, a], [7, a], [10, m], [10, 21], [6, 21]]), poly([[14, b], [18, b], [18, 21], [17, 21], [14, m]]), poly([[6, a], [10, a], [18, 21], [14, 21]])];
     };
     const rest = parts(3, 3), one = parts(11, 3), two = parts(3, 11);
     const fold = i => [[0, {}, 'io'], [280, { m: one[i] }, 'io'], [520, {}, 'io'], [800, { m: two[i] }, 'io'], [1040, {}], [1100, {}]];
@@ -306,8 +306,8 @@
     add('prime-video', 'The smile arrow reaches under the play mark', 'amazon, prime, streaming, movies, shows, video, watch, logo',
       tiled([
         fl(poly([[9, 3.5], [16.5, 8], [9, 12.5]], 1), { tone: 1, move: 'go', pivot: [12, 8] }),
-        st(smile, { move: 'grin', pivot: [3, 15.75] }),
-        st([[16.5, 16], [21, 15.75], [20.5, 20.25]], { w: 2.25, not: [[smile, 2.25]], move: 'grin', pivot: [3, 15.75] })
+        st(smile, { not: [[[[16.5, 16], [21, 15.75], [20.5, 20.25]], 2.25]], move: 'grin', pivot: [3, 15.75] }),
+        st([[16.5, 16], [21, 15.75], [20.5, 20.25]], { w: 2.25, move: 'grin', pivot: [3, 15.75] })
       ]),
       { grin: [[0, {}, 'io'], [280, { sx: .62, sy: .9 }, 'io'], [600, { sx: 1.02, sy: 1.02 }, 'io'], [820, {}], [900, {}]],
         go: [[0, {}], [260, {}, 'io'], [420, { x: -1.5 }, 'io'], [640, { x: 2 }, 'io'], [860, {}], [900, {}]] });
@@ -339,7 +339,7 @@
 
   {
     const small = d => d.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => n(12 + (x - 12) * .9) + ' ' + n(12 + (y - 12) * .9));
-    const bird = y => () => small(`M22 5.5L19.5 7C18.5 5.5 17.25 4.5 15.5 4.5C13 4.5 11 7 11.75 9.75C8.25 ${9.5 + (y - 5.5) * .4} 5 ${8 + (y - 5.5) * .8} 3 ${y}C1.75 ${9 + (y - 5.5) * .6} 3 14.5 7 16.5C5.5 17.75 4 18.5 2 18.75C4.25 20.25 6.5 20.75 9 20.5C16 20 20.5 14.5 20 8.75Z`);
+    const bird = y => () => small(`M21.75 5.5L19.5 7C18.5 5.5 17.25 4.5 15.5 4.5C13 4.5 11 7 11.75 9.75C8.25 ${9.5 + (y - 5.5) * .4} 5 ${8 + (y - 5.5) * .8} 3 ${y}C1.75 ${9 + (y - 5.5) * .6} 3 14.5 7 16.5C5.5 17.75 4 18.5 2 18.75C4.25 20.25 6.5 20.75 9 20.5C16 20 20.5 14.5 20 8.75L21.75 6.75Z`);
     const wing = w => st(cub([7, 13], [8.5, 15], [11.5, 15.25], [13.5, 13.5], 10), { w: 2, ...w });
     add('twitter', 'The bird beats its wing', 'tweet, social, bird, post, microblog, x, follow, logo',
       badge(bird(5.5), [wing({ move: 'beat', pivot: [13.5, 13.5] })], { move: 'flap' }),
@@ -455,7 +455,7 @@
   {
     const a = cub([4.75, 19], [6.5, 12], [13, 5.5], [18.75, 4.75], 16), b = cub([19.25, 19], [17.5, 12], [11, 5.5], [5.25, 4.75], 16);
     add('xbox', 'The two curved strokes sweep in and cross on the ball', 'microsoft, console, games, gaming, controller, gamepass, sphere, logo',
-      badge(C(12, 12, 10), [st(a, { w: 2.25, move: 'a', pivot: [12, 12] }), st(b, { w: 2.25, not: [[a, 2.25]], tone: 3, move: 'b', pivot: [12, 12] })]),
+      badge(C(12, 12, 10), [st(a, { w: 2.25, move: 'a', pivot: [12, 12] }), st(b, { w: 2.25, not: [[a, 3.4]], tone: 3, move: 'b', pivot: [12, 12] })]),
       { a: [[0, {}, 'io'], [300, { r: -48 }, 'io'], [620, { r: 12 }, 'io'], [800, {}], [900, {}]],
         b: [[0, {}, 'io'], [300, { r: 48 }, 'io'], [620, { r: -12 }, 'io'], [800, {}], [900, {}]] });
   }
