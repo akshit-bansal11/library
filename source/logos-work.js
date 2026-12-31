@@ -159,15 +159,18 @@
       };
     };
     const flag = (x, y, X, Y, mid, notch) => poly([[x, y], [X, y], [X, Y], [mid, notch], [x, Y]]);
-    const inner = flag(9.3, 11.75, 14.55, 19.3, 11.92, 16.95), heavy = flag(9.9, 12.2, 13.95, 19.2, 11.92, 16.7);
-    const trunk = (s, b) => (b ? heavy : inner)(s);
+    /* a sharp miter runs far below its corner, so the sharp outline stops higher to end where the others do */
+    const roundLine = flag(9.3, 11.75, 14.55, 19.3, 11.92, 16.95), sharpLine = flag(9.3, 11.75, 14.55, 18.2, 11.92, 15.8);
+    /* bold is the banner with a banner-shaped opening, 1.5 thick */
+    const opening = flag(10.45, 12.65, 13.4, 16.4, 11.92, 15.1);
+    const trunk = (s, b) => b ? '' : (s ? sharpLine : roundLine)(s);
     const full = flag(8.93, 11.18, 14.91, 19.73, 11.92, 17.05);
     const upper = [[5.8, 6.3, 8.45, 9.9, 1.35], [5.55, 6.15, 8.2, 9.75, 1.45], [5.65, 6.15, 8.9, 10.55, 1.65]];
     const side = [[2.2, 11.8, 7.55, 12.6, 1.35], [2, 11.8, 7.6, 12.65, 1.6], [2, 11.8, 8.5, 12.75, 1.9]];
     const low = [[7.6, 14.9, 5.75, 17.55, 1.1], [7.55, 14.8, 5.5, 17.7, 1.15], [8.07, 14.35, 5.6, 17.68, 1.25]];
     const open_ = t => spring({ s: .55 }, { s: 1.1 }, t, 260);
     add('canopy', 'The leaves unfold in turn from the middle outward', 'leaves, tree, plant, nature, growth, project, green, logo', [
-      ...toned(1, 2, tone => ({ line: trunk, body: trunk, solid: full, ...tone })),
+      ...toned(1, 2, tone => ({ line: trunk, fill: (s, b) => b ? full(s) + opening(s) : '', body: (s, b) => b ? full(s) : trunk(s, b), solid: full, ...tone })),
       leaf('c', 0, [11.92, 4.45, 11.92, 9.95, 1.6], [11.92, 4.3, 11.92, 9.9, 1.75], [11.92, 4.27, 11.92, 10.83, 1.89], 2, 2),
       leaf('u', 0, ...upper, 2, 2), leaf('u', 24.3, ...upper, 3, 1),
       leaf('m', 0, ...side, 2, 2), leaf('m', 24, ...side, 2, 2),
@@ -195,11 +198,11 @@
   {
     const toned = (tri, duo, mk) => [mk({ tones: ['normal', 'tritone'], tone: tri }), mk({ tones: ['duotone'], tone: duo })];
     const cross = poly([[11.3, 4.05], [12.8, 4.05], [12.8, 6], [14.9, 6], [14.9, 7.5], [12.8, 7.5], [12.8, 9.45], [11.3, 9.45], [11.3, 7.5], [9.2, 7.5], [9.2, 6], [11.3, 6]], .15);
-    const crossLine = poly([[10.9, 3.1], [13.2, 3.1], [13.2, 4.55], [14.7, 4.55], [14.7, 6.85], [13.2, 6.85], [13.2, 8.3], [10.9, 8.3], [10.9, 6.85], [9.4, 6.85], [9.4, 4.55], [10.9, 4.55]], .3);
+    const crossLine = 'M12.05 2.4V7.4M9.5 4.9H14.6';
     /* sleeves: k mirrors the left one; thin and line, bold, solid */
     const cuff = (pts, k) => poly(k ? pts.map(([x, y]) => [n(k - x), y]) : pts, .2);
     const cuffs = k => [
-      cuff([[2.15, 8.65], [6.6, 9.9], [4.1, 16.6], [2.65, 16.2]], k),
+      cuff([[2.15, 8.65], [6, 9.9], [4.1, 16.6], [2.65, 16.2]], k),
       cuff([[2, 8.4], [6.55, 9.7], [4, 16.7], [2.5, 16.3]], k),
       cuff([[2, 8.35], [7.07, 9.8], [4.36, 16.93], [2.5, 16.4]], k)
     ];
@@ -212,15 +215,14 @@
     const palm = 'M7.38 10.58H10.46L9.05 13.45Q8.95 13.85 9.4 14.1Q10.6 14.75 11.2 14L12.3 12.35Q12.5 12.12 12.85 12.15H13.3L17.6 16.05Q18.15 16.6 17.75 17.1Q17.3 17.55 16.8 17.15L14.45 14.95Q14.2 14.75 14.05 14.95Q13.9 15.15 14.1 15.35L16.4 17.4Q16.8 17.85 16.4 18.25Q16 18.6 15.5 18.3L12.75 15.85Q12.55 15.7 12.4 15.85Q12.3 16 12.45 16.15L14.8 18.35Q15.2 18.8 14.75 19.2Q14.3 19.5 13.85 19.15L12 17.25Q11.5 16.85 10.95 17.1C10.8 16.2 10 15.8 9.35 16.2C9.3 15.3 8.4 14.8 7.75 15.3C7.6 14.3 6.3 14 5.95 15L5.7 15.55L5.5 15.4ZM12.4 18.15L13.25 19.05Q13.55 19.5 13.2 19.8Q12.8 20.1 12.4 19.85L11.95 19.4Z';
     /* the same, its gaps opened to about 1 for bold */
     const palmBold = 'M7.65 10.7H9.9L8.85 12.9Q8.3 14.2 9.6 14.6Q10.9 15.1 11.6 14.1L12.55 12.75H13.05L17.35 16.6Q17.65 16.95 17.35 17.2Q17.1 17.35 16.8 17.1L14.3 14.75L13.6 15.45L16.1 17.75Q16.4 18.1 16.1 18.3Q15.85 18.45 15.55 18.2L12.6 15.55L11.95 16.25L14.5 18.7Q14.75 19.05 14.45 19.25Q14.2 19.4 13.9 19.1L12.1 17.2Q11.6 16.7 11 16.8C10.8 15.9 10.1 15.5 9.45 15.8C9.3 15 8.5 14.5 7.85 14.9C7.6 14 6.6 13.8 6.1 14.3Z';
-    /* thin and line: each gap is one stroke, and the other hand's lower edge is shared */
-    const palmLine = 'M9.6 10.6H8.3L6.6 14.3Q7.8 13.3 8.3 14.75Q9.6 14.1 10 15.65Q11.2 15.1 11.55 16.6Q12.2 16.4 12.3 17.4L13 19.3Q13.8 20.1 14.4 19.6Q15.1 19 14.6 18.5Q15.5 19.35 16.2 18.7Q16.9 18 16.35 17.35Q17 18 17.65 17.35Q18.3 16.6 17.5 15.9';
-    const slots = 'M16.35 17.35L14.3 15.3M14.6 18.5L12.45 16.4';
+    /* thin and line: one outline round both hands and the thumb line across it */
+    const handLine = 'M8.5 10.9L10.6 10.6Q11.4 10 12.4 10.1L15.4 10.9L16.7 15.3Q17.2 17 15.8 17.6Q15 17.9 14.4 17.2L8.1 13Z';
     /* the other hand, over the top */
     const reach = 'M9.45 13.5L11 10.5Q11.45 9.85 12.3 9.85L16.4 10.72L18.28 15.5L17.9 15.76L13.55 11.85Q13.3 11.68 12.9 11.7H12.3Q12.05 11.75 11.9 12L10.9 13.55Q10.55 14.05 9.9 13.8Z';
     const reachBold = 'M9.55 13.05L11.05 10.45Q11.45 9.95 12.3 9.95L16.1 10.8L17.75 14.9L13.9 11.45Q13.5 11.15 12.9 11.2H12.2Q11.8 11.25 11.55 11.65L10.6 13.15Q10.15 13.55 9.55 13.05Z';
-    const reachLine = 'M9.6 13.4L11 10.75Q11.4 10.1 12.3 10.15L15.8 10.9L17.55 15.9L13.9 12.6Q13.2 12.05 12.5 12.5L11.3 14.1Q10.4 14.8 9.6 13.4Z';
+    const thumbLine = 'M10.6 10.6L9.9 12.3Q10 13.6 11.3 13.2L12.9 12.8L16.7 15.3';
     const hand = (tri, duo, line, bold, solid, soft) => toned(tri, duo, tone => ({
-      line: (s, b) => b ? '' : line, fill: (s, b) => b ? bold : '', ...(soft ? { body: solid } : {}), solid, ...tone
+      line: (s, b) => b ? '' : line, fill: (s, b) => b ? bold : '', ...(soft ? { body: (s, b) => b ? solid : line } : {}), solid, ...tone
     }));
 
     /* a fingertip from (x, y) to (X, Y), r its half width */
@@ -230,7 +232,7 @@
     };
     const tip = (move, line, solid) => ({
       move,
-      parts: toned(2, 2, tone => ({ line: (s, b) => b ? '' : L(...line), fill: (s, b) => b ? pill(...solid, .46) : '', solid: pill(...solid, .6), ...tone }))
+      parts: toned(2, 2, tone => ({ line: (s, b) => b || !line ? '' : L(...line), fill: (s, b) => b ? pill(...solid, .46) : '', solid: pill(...solid, .6), ...tone }))
     });
     const tap = t => dip({ x: -.2, y: .5 }, t, 90);
 
@@ -239,13 +241,12 @@
       { move: 'l', parts: sleeve(0) },
       { move: 'r', parts: sleeve(24) },
       { move: 'h', parts: [
-        ...hand(3, 1, palmLine, palmBold, palm, true),
-        ...toned(3, 1, tone => ({ style: 'line', line: (s, b) => b ? '' : slots, ...tone })),
-        ...hand(2, 2, reachLine, reachBold, reach),
-        tip('f1', [[6.8, 15.5], [6.35, 16.65]], [6.8, 15.4, 6.3, 16.8]),
-        tip('f2', [[8.55, 16.3], [8.05, 17.6]], [8.35, 16.2, 7.75, 17.8]),
-        tip('f3', [[10.3, 17.2], [9.8, 18.5]], [9.95, 17.1, 9.3, 18.7]),
-        tip('f4', [[11.85, 18.3], [11.45, 19.3]], [11.4, 18, 10.85, 19.3])
+        ...hand(2, 1, handLine, palmBold, palm, true),
+        ...hand(2, 2, thumbLine, reachBold, reach),
+        tip('f1', [[8.2, 16.3], [7.7, 17.6]], [6.8, 15.4, 6.3, 16.8]),
+        tip('f2', [[10.5, 17.8], [10, 19.1]], [8.35, 16.2, 7.75, 17.8]),
+        tip('f3', [[12.8, 19.3], [12.3, 20.6]], [9.95, 17.1, 9.3, 18.7]),
+        tip('f4', null, [11.4, 18, 10.85, 19.3])
       ] }
     ], {
       x: spring({ s: .75 }, { s: 1.07 }, 250, 200),
