@@ -449,31 +449,31 @@ buy-me-a-coffee|Work and system logos|L:bu-me-a-coffee|The coffee fills the cup,
 stack-overflow|Work and system logos|L:stack-overflow|The sheets drop onto the stack one by one
 hacker-rank|Work and system logos|L:hacker-rank|The H is typed and the block cursor bounces after it
 leetcode|Work and system logos|L:leetcode|The bracket bends and shoots the dash out of it
-facebook|Social and media logos|L:facebook|The f rises from the foot of the disc and its bar stretches across
+facebook|Social and media logos|L:facebook|The head of the f dips into the disc and springs back up
 instagram|Social and media logos|L:instagram R:camera-instagram|The lens focuses and the flash dot lights
 linkedin|Social and media logos|L:linkedin|The dot drops onto the i and the n arches over from it
 twitter|Social and media logos|L:twitter|The bird beats its wing
 discord|Social and media logos|E:discord|The controller face blinks and its lower edges flick like ears
 youtube|Social and media logos|L:youtube|The play mark is pressed and a progress line runs under it
-youtube-music|Social and media logos|L:youtube-music|The inner ring runs round the play mark like a track
+youtube-music|Social and media logos|L:youtube-music|The thin ring draws in and the play mark beats
 spotify|Social and media logos|L:spotify|The three waves sound one after another, longest first
-apple-music|Social and media logos|L:apple-music|The two heads of the note knock on the beat
-apple-tv|Social and media logos|L:apple-tv|The leaf lands on the fruit and the letters t and v hop in turn
+apple-music|Social and media logos|L:apple-music|The beamed note rocks from foot to foot on the beat
+apple-tv|Social and media logos|L:apple-tv|The leaf lifts off the apple and the letters t and v hop in turn
 apple-tv-plus|Social and media logos|L:apple-tv-plus|The plus beside the apple turns a quarter and lands
-crunchyroll|Social and media logos|L:crunchyroll|The crescent rolls round the eye and the eye looks aside
-disney-plus|Social and media logos|L:disney-plus|The arc shoots over the D and lands on the plus
+crunchyroll|Social and media logos|L:crunchyroll|The crescent sweeps round and the disc rolls its bite after it
+disney-plus|Social and media logos|L:disney-plus|The arc swings over the script D and the plus turns
 hbo-max|Social and media logos|L:hbo-max|The m and a hop, then the strokes of the x swing across each other
 hulu|Social and media logos|L:hulu|The four letters rise in turn like levels
 netflix|Social and media logos|L:netflix|The ribbon folds down the first post and then down the second
 paramount|Social and media logos|L:paramount|The stars flare one after another round the arc over the peak
-peacock|Social and media logos|L:peacock L:peakcock|The feather dots pop out down the side of the P
-prime-video|Social and media logos|L:prime-video|The smile arrow reaches under the play mark
+peacock|Social and media logos|L:peacock L:peakcock|The six feather dots pop out one after another beside the P
+prime-video|Social and media logos|L:prime-video|The words hop and the smile arrow stretches under them
 sky|Social and media logos|L:sky|A light sweeps through the three letters, each swelling as it passes
-epic-games|Social and media logos|L:epic-games|The strokes of the E stack up on the shield
-gog|Social and media logos|L:gog|The three letters lift and click back in one after another
-playstation|Social and media logos|L:playstation|The P leans back and springs upright while the S under it gives
-steam|Social and media logos|L:steam|The crank arm swings the wheel and pushes the rod
-xbox|Social and media logos|L:xbox|The two curved strokes sweep in and cross on the ball
+epic-games|Social and media logos|L:epic-games|The letters of EPIC hop in turn and GAMES follows
+gog|Social and media logos|L:gog|The letters of gog and com lift and click back in turn
+playstation|Social and media logos|L:playstation|The P lifts off and drops back while the two halves of the S part under it
+steam|Social and media logos|L:steam|The crank swings on the wheel and the wheel winds up
+xbox|Social and media logos|L:xbox|The four pieces of the ball draw together and settle
 curse-forge|Social and media logos|L:curse-forge|A hammer strikes the anvil and sparks fly
 ab11|My project logos|L:ab11-logo L:ab11-logo-dot L:akshit-bansal-logo-white L:favicon L:logo-akshitbansal|A pen runs through the signature in writing order and the top dot hops and lands last
 medishare|My project logos|L:medishare|The two hands come apart, meet and shake under the cross
@@ -493,6 +493,6 @@ flowchart|Data and AI|S:screenshot-200601|A pulse runs from the top box down the
 database|Data and AI|L:sql|The three disks press down one after another and spring back
 whiteboard|Drawing and editing|S:screenshot-200848|The pen writes the squiggle across the board and comes to rest in its corner
 hacker-news|Social and media logos|S:screenshot-075942|The arms of the Y open wide and snap back as the Y hops
-peerlist|Social and media logos|S:screenshot-075942|The inner rim pulses out to the badge and the P pops in answer
+peerlist|Social and media logos|S:screenshot-075942|The ring pulses inside the badge and the P pops in answer
 uneed|Social and media logos|S:screenshot-075942|The u dips like a cup and springs back, tossing the sparks off its rim
 reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
