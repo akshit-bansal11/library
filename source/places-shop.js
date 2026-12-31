@@ -93,7 +93,7 @@
       { extra: true, tone: 2, move: 'ring', pivot: [12, 19], line: ring, solid: ring, width: 1.25 },
       { move: 'pin', pivot: [12, 17], parts: [sh(pin, { cuts: [hole.cut] }), ...hole.leaves] }
     ], {
-      pin: [[0, {}, 'io'], [260, { y: -2.5, s: .85 }], [330, { y: -2.5, s: .85 }, 'in'], [470, { sx: 1.12, sy: .86 }, 'out'], [580, { y: -.3, sx: .97, sy: 1.02 }, 'io'], [720, {}], [1000, {}]],
+      pin: [[0, {}, 'io'], [260, { y: -2.5, s: .85 }], [330, { y: -2.5, s: .85 }, 'in'], [470, { sx: 1.12, sy: .86 }, 'out'], [580, { sx: .98, sy: 1.01 }, 'io'], [720, {}], [1000, {}]],
       ring: hid(1000, [470, { o: 0, s: .3 }, 'out'], [520, { o: 1, s: .8 }, 'out'], [850, { o: 0, s: 1.7 }])
     });
   }
@@ -265,7 +265,7 @@
     add('boxes', 'The top box is set down onto the two below', 'own', 'stack, inventory, stock, warehouse, parcels, storage, pile, bulk', 900, [
       one('a', 2, 13.5, 10, 21.5, 1), one('b', 14, 13.5, 22, 21.5, 1), one('top', 7, 2.5, 17, 9.5, 2)
     ], {
-      top: [[0, {}, 'io'], [260, { x: -3.5, y: -.5, r: -6 }, 'io'], [400, { x: 1, y: -.5, r: 4 }, 'in'], [540, { y: 1.6 }, 'out'], [620, { y: -.3, sx: 1.08, sy: .92 }, 'io'], [760, {}], [900, {}]],
+      top: [[0, {}, 'io'], [260, { x: -3.5, r: -4 }, 'io'], [400, { x: 1, r: 3 }, 'in'], [540, { y: 1.6 }, 'out'], [620, { y: -.3, sx: 1.08, sy: .92 }, 'io'], [760, {}], [900, {}]],
       a: give(-.2), b: give(.2)
     });
   }
@@ -396,14 +396,14 @@
     });
   }
   {
-    const zig = [[6, 21.5], [8, 20], [10, 21.5], [12, 20], [14, 21.5], [16, 20], [18, 21.5]];
+    const zig = [[6, 20.75], [8, 19.25], [10, 20.75], [12, 19.25], [14, 20.75], [16, 19.25], [18, 20.75]];
     const paper = O([[6, 3.5], ...zig, [18, 3.5]], .3);
     const rows = [8, 11.75, 15.5];
     const slot = y => B(8.75, y - .75, 15.25, y + .75, .75);
     add('receipt', 'The paper feeds out of the slot line by line', 'Lucide receipt, redrawn', 'bill, invoice, payment, purchase, proof, transaction, slip, expense', 1200, [
       ink(L([2.5, 3], [21.5, 3]), {}, 2.5),
       { move: 'feed', pivot: [12, 3.5], parts: [
-        { line: paper, body: s => paper(s) + 'Z', solid: P_([[5.5, 5.25], [18.5, 5.25], [18.5, 22], [16, 20.25], [14, 22], [12, 20.25], [10, 22], [8, 20.25], [5.5, 22]], .3), cuts: rows.map(y => ({ d: slot(y) })) },
+        { line: paper, body: s => paper(s) + 'Z', solid: P_([[5.5, 5.25], [18.5, 5.25], [18.5, 21.25], [16, 19.5], [14, 21.25], [12, 19.5], [10, 21.25], [8, 19.5], [5.5, 21.25]], .3), cuts: rows.map(y => ({ d: slot(y) })) },
         ...rows.map(y => ({ tone: 2, style: 'line', line: L([9.5, y], [14.5, y]) })),
         ...rows.map(y => ({ tone: 3, tones: DUO, style: 'solid', solid: slot(y) }))
       ] }
@@ -413,7 +413,7 @@
     const bag = P_([[5, 8], [19, 8], [20.5, 21.5], [3.5, 21.5]], 1.5);
     const handle = (a, y) => `M${a} 11V${y}C${a} ${y - 2} ${n(a + (12 - a) * .45)} ${y - 3.5} 12 ${y - 3.5}S${24 - a} ${y - 2} ${24 - a} ${y}V11`;
     const top = (a, y) => `M${a} 8V${y}C${a} ${y - 2} ${n(a + (12 - a) * .45)} ${y - 3.5} 12 ${y - 3.5}S${24 - a} ${y - 2} ${24 - a} ${y}V8`;
-    const fold = f => [[0, {}, 'io'], [180, { m: f(6.5, 7.75) }], [500, { m: f(6.5, 7.75) }, 'io'], [760, { m: f(10.75, 5.75) }, 'io'], [880, { m: f(8, 6.5) }, 'io'], [980, {}], [1100, {}]];
+    const fold = f => [[0, {}, 'io'], [180, { m: f(6.5, 7.75) }], [500, { m: f(6.5, 7.75) }, 'io'], [760, { m: f(10.75, 6.25) }, 'io'], [880, { m: f(8, 6.5) }, 'io'], [980, {}], [1100, {}]];
     const item = B(9.75, 2, 14.25, 6, 1);
     add('shopping-bag', 'An item drops in and the handles fold together', 'own', 'purchase, buy, shop, store, retail, checkout, order, merchandise', 1100, [
       { move: 'bulge', pivot: [12, 21.5], parts: [
@@ -506,7 +506,7 @@
     const leg = x => `M${x} 14.5V17.5a1.5 1.5 0 0 0 3 0V14.5Z`;
     const sleg = x => `M${x} 16H${x + 3}V18a1.5 1.5 0 0 1 -3 0Z`;
     const scute = 'M7.75 9.25H11.75L13.25 12H6.25Z';
-    const hide = a => [[0, {}, 'io'], [320, a], [620, a, 'out'], [860, { sx: 1.1, sy: 1.1 }, 'io'], [960, {}], [1100, {}]];
+    const hide = a => [[0, {}, 'io'], [320, a], [620, a, 'out'], [860, { sx: 1.02, sy: 1.02 }, 'io'], [960, {}], [1100, {}]];
     add('turtle', 'The head and legs draw into the shell and come out again', 'Lucide turtle, redrawn', 'tortoise, slow, animal, reptile, shell, pet, hide, patient', 1100, [
       { move: 'sit', parts: [
         sh(dome, { cuts: [{ d: scute }] }),
