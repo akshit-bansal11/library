@@ -68,7 +68,10 @@ jobs:
       - name: Build the page and the SVG files
         run: python tools/build.py $ICONS
       - name: Check the folders
-        run: python tools/check.py $ICONS
+        run: |
+          if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d / | grep -vxE 'svg|animated'); else names=$ICONS; fi
+          python tools/check.py $names
+          python tools/render.py --contact $names
       - name: Show that the check can fail
         if: ${{ !cancelled() }}
         run: |

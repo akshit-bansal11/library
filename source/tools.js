@@ -193,7 +193,7 @@
       name: 'ellipse', does: 'The outline draws round', src: 'own',
       keys: 'oval, circle, shape, round, draw ellipse, ring, outline, loop',
       parts: [
-        { style: 'line', tone: 2, line: oval, body: oval, move: 'round' },
+        { style: 'line', line: oval, body: oval, move: 'round' },
         /* solid is swept in clockwise: eight extra wedge holes go away one after another */
         { style: 'solid', solid: oval, cuts: [
           ...inner.map(([x, y], i) => ({ d: dot(x, y, 1.75), move: 'h' + i, pivot: [x, y] })),
@@ -624,7 +624,7 @@
         /* bold heads cover their own soft bodies: a disc behind the dot keeps duo apart from normal */
         { move: 'mid', fill: mid, solid: mid, body: (s, b) => dot(12, 12, b ? 4 : 2.25)(s) },
         ...heads.map(([, , h], i) => ({ tone: 2, style: 'solid', move: 'a' + i, solid: poly(h, .8) })),
-        ...heads.map(([, , h], i) => ({ tone: 2, lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
+        ...heads.map(([, , h], i) => ({ lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
       ],
       moves: {
         mid: press(1, { s: .6 }),
@@ -775,18 +775,28 @@
 
   /* scissors: Lucide's two blades, each a handle ring and one straight edge through the rivet at 12,12 */
   {
-    const ring = y => s => s ? box(3, y - 3, 9, y + 3) : C(6, y, 3);
-    /* in sharp the shank leaves the corner of the square handle, not the circle's edge */
-    const upper = s => ring(6)(s) + L(s ? [9, 9] : [8.12, 8.12], [12, 12]) + L([14.8, 14.8], [20, 20]);
-    const lower = s => ring(18)(s) + L([20, 4], s ? [9, 15] : [8.12, 15.88]);
+    const ring = y => C(6, y, 3); /* handles stay round in sharp, as the lens and the shackle do */
+    const shank = y => L([8.12, y], [12, 12]);
+    const upper = shank(8.12) + L([14.8, 14.8], [20, 20]);
+    const lower = L([20, 4], [8.12, 15.88]);
+    /* solid: each blade is a wedge from the rivet to its point */
+    const wedge = m => s => P([[10.6, m(13.4)], [13.4, m(10.6)], [20.75, m(20.75)]], s ? 0 : .8);
     const dashes = L([14.5, 12], [15.75, 12]) + L([17.75, 12], [19, 12]) + L([21, 12], [22.25, 12]);
-    const snip = k => [[0, {}, 'io'], [130, { r: 12 * k }, 'in'], [210, { r: -25 * k }], [280, { r: -25 * k }, 'io'], [360, { r: 8 * k }, 'io'], [480, {}], [500, {}]];
+    /* shut, the blades draw in a little so that handles and points stay inside the picture */
+    const snip = k => [[0, {}, 'io'], [130, { r: 10 * k, s: .95 }, 'in'], [210, { r: -25 * k, s: .85 }], [280, { r: -25 * k, s: .85 }, 'io'], [360, { r: 8 * k, s: .96 }, 'io'], [480, {}], [500, {}]];
+    const up = { move: 'upper', pivot: [12, 12] }, down = { move: 'lower', pivot: [12, 12] };
     icon({
       name: 'scissors', does: 'The blades open and snip shut along a dotted line', src: 'Lucide scissors, redrawn',
       keys: 'cut, snip, trim, clip, crop, shears, divide, coupon',
       parts: [
-        { tone: 1, move: 'upper', pivot: [12, 12], body: ring(6), line: upper, solid: upper, width: 2.5 },
-        { tone: 2, move: 'lower', pivot: [12, 12], body: ring(18), line: lower, solid: lower, width: 2.5 },
+        { ...up, style: 'line', body: ring(6), line: ring(6) + upper },
+        /* the lower ring stays full strength: a soft outline on its own soft body reads as two rings */
+        { ...down, style: 'line', body: ring(18), line: ring(18) },
+        { ...down, tone: 2, style: 'line', line: lower },
+        { ...up, style: 'solid', solid: ring(6) + shank(8.12), width: 3 },
+        { ...up, style: 'solid', solid: wedge(y => y) },
+        { ...down, tone: 2, style: 'solid', solid: ring(18) + shank(15.88), width: 3 },
+        { ...down, tone: 2, style: 'solid', solid: wedge(y => n(24 - y)) },
         { extra: true, tone: 3, move: 'dashes', line: dashes, solid: dashes, width: 1.75 }
       ],
       moves: {

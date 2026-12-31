@@ -380,7 +380,21 @@ if (params.has('export')) {
 if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
+if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
 if (params.has('selftest')) selftest(params.get('selftest'));
+
+/* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
+function contact(names) {
+  near.disconnect();
+  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'tritone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
+  const cols = '150px repeat(9,80px)';
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
+    styles.map(v => `<span>${v[0][0]} ${v[1][0]}. ${v[2].replace('tone', '')}</span>`).join('') + '</div>' +
+    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
+      `<div style="display:grid;grid-template-columns:${cols};height:80px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
+      styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
+}
 
 /* ?strip=<icon>: eight moments of the act in six styles. */
 function strip(name) {
@@ -547,14 +561,14 @@ async function selftest(only) {
   lap('page');
   near.disconnect(); tbody.innerHTML = ''; /* the page checks are done: no table to lay out between pictures */
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 32;
+  canvas.width = canvas.height = 32; /* resized per picture below */
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  const pixels = async s => {
+  const pixels = async (s, side = 32) => {
     const img = new Image();
     img.src = 'data:image/svg+xml,' + encodeURIComponent(s);
     await img.decode();
-    context.clearRect(0, 0, 32, 32); context.drawImage(img, 0, 0);
-    return context.getImageData(0, 0, 32, 32).data;
+    canvas.width = canvas.height = side; context.drawImage(img, 0, 0);
+    return context.getImageData(0, 0, side, side).data;
   };
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
   /* The animated picture without its style must look like the still one (masks and hidden actors). */
@@ -588,9 +602,19 @@ async function selftest(only) {
     check(false, 'on does not move ' + what);
   }));
   lap('switch');
+  /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
+     LEAVES: icons whose animation is meant to leave the picture. */
+  const LEAVES = [];
+  const onEdge = px => { for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if ((x < 2 || y < 2 || x > 93 || y > 93) && px[(y * 96 + x) * 4 + 3] > 32) return true; return false; };
+  const edges = [];
+  for (const ic of SUBJECT) if (!LEAVES.includes(ic.name)) await Promise.all(CORNERS.map(async k => {
+    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) if (onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t), 96))) { edges.push(`${ic.name}(${k} ${t})`); return; }
+  }));
+  check(!edges.length, 'ink on the edge');
+  lap('edges');
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}`;
   document.body.prepend(out);
 }
 </script>
