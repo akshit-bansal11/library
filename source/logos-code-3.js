@@ -418,6 +418,8 @@
     /* the line styles draw the card up to the disks, and the white ring under the arch as one stroke */
     const open = 'M10.5 20.36L4.8 20.36C3.94 20.35 3.36 20.19 2.74 19.56C1.88 18.69 2.01 17.59 2.01 16.48V4.95C2.01 4.13 2.21 3.42 2.82 2.84A2.47 2.47 0 0 1 4.12 2.18C4.4 2.13 4.75 2.12 5.11 2.11H17.63A2.66 2.66 0 0 1 18.97 2.47L19.14 2.58C19.43 2.79 19.68 3.05 19.87 3.36L20.04 3.69C20.16 3.99 20.21 4.31 20.23 4.64C20.25 4.9 20.25 5.17 20.25 5.43V9';
     const arch = 'M16.45 10C15.7 8.6 14.7 7.45 13.35 6.65C12.65 6.25 11.9 6 11.15 6C7.6 6.25 5.1 10.2 5.15 13.55C5.35 15.6 7 16.45 10 16.45H10.5';
+    /* the soft body stops at the same clear gap before the disks as card and arch */
+    const soft = open + 'V10.5H13.5C12.3 10.5 11.6 11.3 11.6 12.5V20.36Z';
     const blob = 'M11.25 6.44C11.15 6.44 11.06 6.44 10.97 6.45C7.76 6.67 5.52 10.58 5.7 13.56C5.73 14.18 5.93 14.84 6.42 15.25C7.47 16.14 9.82 16.04 11.15 16.04Q11.81 16.03 12.48 16.03V14.25C12.48 13.66 12.38 13.01 12.86 12.59C13.7 11.87 15.27 11.55 16.34 11.47C15.89 9.74 14.73 7.93 13.17 7.02C12.62 6.7 11.9 6.46 11.25 6.44Z';
     const can = 'M13.3 14.4C13.3 11.5 22 11.5 22 14.4V19.86C22 22.7 13.3 22.7 13.3 19.86Z';
     const rim = y => `M13.3 ${y}C13.3 ${y + 1.5} 22 ${y + 1.5} 22 ${y}`;
@@ -425,9 +427,9 @@
     const band = 'M22 14.52C21.62 14.7 21.17 14.89 20.77 14.99C18.59 15.54 15.35 15.59 13.3 14.53V16.16C13.3 16.4 13.24 17.16 13.43 17.3C14.47 18.09 16.07 18.2 17.34 18.25C18.62 18.28 20.9 18.13 21.88 17.3L21.98 17.12L22.01 16.23Z';
     const base = 'M22 18.23C21.01 18.72 20.05 18.93 18.95 19.02C17.33 19.15 15.65 19.11 14.1 18.58C13.89 18.51 13.51 18.36 13.32 18.24C13.28 18.46 13.27 20.75 13.36 20.87C13.73 21.39 15.13 21.67 15.76 21.77C17.27 22.02 20.52 21.98 21.79 21.02L21.88 20.95C22.07 20.72 22.01 20.17 22.01 19.86Z';
     add('vercel-blob', 'The blob squeezes and drops a piece into the small disk stack', 'vercel, object storage, files, upload, cloud storage, bucket, data', [
-      { style: 'line', line: open, body: card },
+      { style: 'line', line: open, body: soft },
       { style: 'solid', solid: card },
-      { style: 'line', move: 'blob', pivot: [11, 11.2], line: arch, body: blob },
+      { style: 'line', move: 'blob', pivot: [11, 11.2], line: arch },
       { style: 'solid', move: 'blob', pivot: [11, 11.2], solid: blob },
       { style: 'line', tone: 2, move: 'can', pivot: [17.6, 21.9], line: (s, b) => b ? '' : can + rim(14) + rim(17.6), fill: (s, b) => b ? lid + band + base : '' },
       { style: 'solid', tone: 2, move: 'can', pivot: [17.6, 21.9], solid: lid + band + base },

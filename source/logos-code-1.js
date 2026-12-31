@@ -573,6 +573,9 @@
     const A = h => `${top}L${n(14.72 - h * .7)} ${n(8.24 + h * .7)}C12.93 ${n(6.8 + h)} 10.31 ${n(7.03 + h)} 8.77 ${n(8.73 + h)}L8.5 9L5.02 9.57Z`;
     const B = h => `M19.52 9.61A7.83 7.83 0 0 0 17.16 5.8L${n(14.72 - h * .7)} ${n(8.24 + h * .7)}${right(h)}H11.96L11.53 16.9V19.51L11.96 19.91H16.31C19.43 19.94 21.98 17.45 22 14.33A5.65 5.65 0 0 0 19.52 9.61Z`;
     const Cc = h => `M7.61 19.91H11.96L11.53 19.51V16.9L11.96 ${n(16.44 - h)}H7.61A2.13 2.13 0 0 1 6.72 ${n(16.24 - h)}${lobe}A5.64 5.64 0 0 0 8.77 ${n(8.73 + h)}L8.5 9L5.02 9.57L4.4 9.66C3.1 10.3 2 11.7 2 14.32A5.65 5.65 0 0 0 4.2 18.76C5.19 19.5 6.38 19.92 7.61 19.91Z`;
+    /* opaque patches over the joins of neighbours that share a tone, inside the ring: the foot and the upper left */
+    const join = h => `M11.3 ${n(16.44 - h)}H12.1V19.91H11.3Z`;
+    const corner = h => `M4.6 9.35L5.02 9.3L8.5 8.7L8.77 ${n(8.73 + h)}L8.5 9.25L5.02 9.85L4.45 9.9Z`;
     const lift = (v, t) => rest([t + 1, {}, 'io'], [t + 170, v, 'io'], [t + 330, { x: -v.x * .25, y: -v.y * .25 }, 'io'], [t + 430, {}]);
     const thin = g => (s, b) => b ? '' : g;
     const heavy = g => (s, b) => b ? g : '';
@@ -587,9 +590,11 @@
       { style: 'line', tone: 3, move: 'c', fill: heavy(Cc(.35)) },
       /* slivers over the joins, so that sharp bold in one ink has no hairline */
       { style: 'line', tones: ['normal', 'duotone'], move: 'a', fill: heavy('M17.05 5.69L17.27 5.91L14.6 8.6L14.38 8.38Z') },
-      { style: 'line', tones: ['normal', 'duotone'], move: 'b', fill: heavy('M11.42 16.95H11.65V19.45H11.42Z') },
+      { style: 'line', tones: ['normal', 'duotone'], move: 'b', fill: heavy(join(.35)) },
+      { style: 'line', tones: ['normal', 'duotone'], move: 'a', fill: heavy(corner(.35)) },
       { style: 'solid', tones: ['normal'], move: 'a', solid: 'M17.05 5.69L17.27 5.91L14.82 8.34L14.6 8.12Z' },
-      { style: 'solid', tones: ['normal'], move: 'b', solid: 'M11.42 16.95H11.65V19.45H11.42Z' },
+      { style: 'solid', tones: ['normal', 'duotone'], tone: 2, move: 'b', solid: join(0) },
+      { style: 'solid', tones: ['normal'], move: 'a', solid: corner(0) },
       { style: 'solid', move: 'a', solid: A(0) },
       { style: 'solid', tone: 2, move: 'b', solid: B(0) },
       { style: 'solid', tone: 3, move: 'c', solid: Cc(0) }
