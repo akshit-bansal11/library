@@ -482,7 +482,7 @@ steam|Social and media logos|L:steam|The crank swings on the wheel and the wheel
 xbox|Social and media logos|L:xbox|The four pieces of the ball draw together and settle
 curse-forge|Social and media logos|L:curse-forge|A hammer strikes the anvil and sparks fly
 ab11|My project logos|L:ab11-logo L:ab11-logo-dot L:akshit-bansal-logo-white L:favicon L:logo-akshitbansal|A pen runs through the signature in writing order and the top dot hops and lands last
-medishare|My project logos|L:medishare|The two hands come apart, meet and shake under the cross
+medishare|My project logos|L:medishare|The sleeves draw back, then the hands shake under the cross and the fingers tap in turn
 canopy|My project logos|L:canopy|The leaves unfold in turn from the middle outward
 edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The needle turns round the dial and each tick answers
 flick|My project logos|P:flick|The crossbar flicks right and the dot hops up from the hit and lands
