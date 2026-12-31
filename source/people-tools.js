@@ -69,15 +69,18 @@
     const cut = poly([[7, 20.5], [7, 16], [17, 16], [17, 20.5]], 2.5);
     add('contact', 'The person on the card rises into view, shoulders first, then the head', 'Lucide contact, redrawn',
       'address book, person, profile, vcard, directory, phonebook, people, details', 1000, [
-        { line: card, body: card, solid: card, cuts: [{ d: big, move: 'head', pivot: [12, 11] }, { d: cut, move: 'trunk', pivot: [12, 20.5] }] },
-        ink(L([8, 2], [8, 4]) + L([16, 2], [16, 4])),
-        { tone: 2, style: 'line', move: 'head', pivot: [12, 11], line: head },
-        { tone: 2, style: 'line', move: 'trunk', pivot: [12, 22], line: trunk },
-        inlay(big, { move: 'head', pivot: [12, 11] }),
-        inlay(cut, { move: 'trunk', pivot: [12, 20.5] })
+        { move: 'give', pivot: [12, 22], parts: [
+          { line: card, body: card, solid: card, cuts: [{ d: big, move: 'head', pivot: [12, 11] }, { d: cut, move: 'trunk', pivot: [12, 20.5] }] },
+          ink(L([8, 2], [8, 4]) + L([16, 2], [16, 4])),
+          { tone: 2, style: 'line', move: 'head', pivot: [12, 11], line: head },
+          { tone: 2, style: 'line', move: 'trunk', pivot: [12, 22], line: trunk },
+          inlay(big, { move: 'head', pivot: [12, 11] }),
+          inlay(cut, { move: 'trunk', pivot: [12, 20.5] })
+        ] }
       ], {
-        trunk: [[0, {}, 'io'], [150, { sy: .08 }], [220, { sy: .08 }, 'out'], [430, { sy: 1.15 }, 'io'], [550, {}], [1000, {}]],
-        head: [[0, {}, 'io'], [150, { y: 6, s: .25 }], [400, { y: 6, s: .25 }, 'out'], [650, { y: -1.25, s: 1.08 }, 'io'], [800, { y: .4 }, 'io'], [900, {}], [1000, {}]]
+        trunk: [[0, {}, 'io'], [240, { sy: 1.22 }, 'io'], [460, { sy: .9 }, 'io'], [620, { sy: 1.1 }, 'io'], [800, {}], [1000, {}]],
+        head: [[0, {}, 'io'], [260, { y: -2 }, 'io'], [460, { y: 1.25 }, 'io'], [620, { y: -.75 }, 'io'], [800, {}], [1000, {}]],
+        give: [[0, {}], [380, {}, 'io'], [500, { sx: 1.04, sy: .94 }, 'io'], [660, { sx: .99, sy: 1.01 }, 'io'], [800, {}], [1000, {}]]
       });
   }
 
@@ -119,7 +122,7 @@
   }
 
   {
-    const band = open([[4, 13], [4, 3], [20, 3], [20, 13]], 7);
+    const band = 'M4 13V12a8 8 0 0 1 16 0v1';
     const left = rect(3, 11.5, 7, 17.5, 1.75), right = rect(17, 11.5, 21, 17.5, 1.75);
     const arm = s => s ? 'M19 17.5V20.5H13' : 'M19 17.5Q19 20.5 16 20.5H13';
     const mic = rect(10, 19, 14, 22, 1.5);
@@ -140,17 +143,16 @@
   }
 
   {
-    const front = 'M12 3C14.21 3 16 4.79 16 7C16 9.21 14.21 11 12 11C9.79 11 8 9.21 8 7C8 4.79 9.79 3 12 3Z';
-    const aside = k => {
-      const x = v => n(12 + k * v);
-      return `M${x(1.5)} 3C${x(3.5)} 3 ${x(4.75)} 4.5 ${x(6.5)} 8C${x(5)} 8.75 ${x(4)} 11 ${x(1.5)} 11C${x(-.5)} 11 ${x(-2.25)} 9.21 ${x(-2.25)} 7C${x(-2.25)} 4.79 ${x(-.5)} 3 ${x(1.5)} 3Z`;
-    };
+    const head = C(12, 7, 4);
     const trunk = poly([[4.5, 21], [4.5, 15], [19.5, 15], [19.5, 21]], 5);
-    add('user', 'The head turns aside and back while the shoulders stay still', 'own',
-      'person, account, profile, member, login, avatar, human, me', 1000, [
-        { move: 'turn', line: front, body: front, solid: front },
-        ...two({ line: trunk, body: trunk, solid: trunk }, [poly([[10, 16], [14, 16], [12, 19]], .5)])
-      ], { turn: [[0, {}, 'io'], [280, { m: aside(1) }], [620, { m: aside(1) }, 'io'], [860, {}], [1000, {}]] });
+    add('user', 'The head looks to one side and nods, and the shoulders follow', 'own',
+      'person, account, profile, member, login, avatar, human, me', 1100, [
+        { move: 'look', line: head, body: head, solid: head },
+        { move: 'follow', pivot: [12, 21], parts: two({ line: trunk, body: trunk, solid: trunk }, [poly([[10, 16], [14, 16], [12, 19]], .5)]) }
+      ], {
+        look: [[0, {}, 'io'], [260, { x: 2 }, 'io'], [430, { x: 2, y: 1.75 }, 'io'], [570, { x: 2, y: -.4 }, 'io'], [700, { x: 2 }, 'io'], [900, { x: -.4 }, 'io'], [1000, {}], [1100, {}]],
+        follow: [[0, {}], [120, {}, 'io'], [380, { x: .9 }, 'io'], [520, { x: .9, sy: .9 }, 'io'], [670, { x: .9, sy: 1.05 }, 'io'], [820, { x: .9 }, 'io'], [1000, {}], [1100, {}]]
+      });
   }
 
   {
@@ -201,13 +203,13 @@
     };
     const blade = k => {
       const p = (x, y) => turned(x, y, k * 2 * Math.PI / 3);
-      return `M${p(-1, -1.75)}C${p(-3, -5)} ${p(-3, -10)} ${p(1, -10)}C${p(5, -10)} ${p(4.5, -4)} ${p(1.75, -1)}Z`;
+      return `M${p(-1.5, -2.6)}C${p(-3.5, -5.5)} ${p(-3, -10)} ${p(1, -10)}C${p(5, -10)} ${p(5.5, -4.5)} ${p(2.3, -1.93)}`;
     };
     add('fan', 'The blades spin up round the hub and coast to a stop', 'own',
       'cooling, ventilator, air, blades, cooler, breeze, airflow, spin', 1400, [
         { move: 'spin', parts: [
-          ...[0, 1, 2].map(k => ({ line: blade(k), body: blade(k), solid: blade(k), cuts: [] })),
-          { tone: 2, line: C(12, 12, 2), solid: C(12, 12, 2.5), solidTone: 2 }
+          ...[0, 1, 2].map(k => ({ line: blade(k), body: blade(k) + 'Z', solid: blade(k) + 'Z' })),
+          { tone: 2, line: C(12, 12, 3), solid: C(12, 12, 3), solidTone: 2 }
         ] }
       ], { spin: [[0, {}, 'in'], [450, { r: 270 }, 'linear'], [750, { r: 720 }, 'out'], [1399, { r: 1080 }], [1400, {}]] });
   }
@@ -224,13 +226,12 @@
           { extra: true, d: C(10.25, 19.25, 1.1), move: 'b0', pivot: [10.25, 19.25] }, { extra: true, d: C(13.75, 19.5, 1.1), move: 'b1', pivot: [13.75, 19.5] }] },
         ink(L([8.5, 2], [15.5, 2]), { tone: 1 }),
         { tone: 2, style: 'line', move: 'surf', line: still },
-        patch(join(still, 'L18.5 21H5.5Z'), { tone: 3, style: 'line', move: 'liquid' }),
+        patch((s, b) => b ? box(9.25, 18.6, 14.75, 19.4) : poly([[8.75, 17.75], [15.25, 17.75], [16.5, 20], [7.5, 20]], .5)(s), { tone: 3, style: 'line' }),
         inlay(rect(8.5, 15, 15.5, 16.75, .8), { move: 'rock', pivot: [12, 16] }),
         { extra: true, style: 'line', tone: 2, move: 'b0', pivot: [10.25, 19.25], fill: C(10.25, 19.25, 1) },
         { extra: true, style: 'line', tone: 2, move: 'b1', pivot: [13.75, 19.5], fill: C(13.75, 19.5, 1) }
       ], {
         surf: [[0, {}, 'io'], [240, { m: slosh(15, 14, 17.5, 17) }], [500, { m: slosh(17, 17.5, 14, 15) }], [760, { m: slosh(15.5, 15, 17, 16.5) }], [960, { m: slosh(16.3, 16.5, 15.5, 15.7) }, 'io'], [1100, {}], [1200, {}]],
-        liquid: [[0, {}, 'io'], ...[[240, 15, 14, 17.5, 17], [500, 17, 17.5, 14, 15], [760, 15.5, 15, 17, 16.5], [960, 16.3, 16.5, 15.5, 15.7]].map(([t, ...w]) => [t, { m: slosh(...w) + 'L18.5 21H5.5Z' }, 'io']), [1100, {}], [1200, {}]],
         rock: [[0, {}, 'io'], [240, { r: 9 }, 'io'], [500, { r: -9 }, 'io'], [760, { r: 5 }, 'io'], [960, { r: -2 }, 'io'], [1100, {}], [1200, {}]],
         b0: bubble(-1.25, 100), b1: bubble(1.25, 380)
       });
@@ -253,12 +254,12 @@
           { d: rect(4, 8.4, 20, 9.9, .2) },
           { d: poly([[8.75, 3.9], [10.4, 3.9], [9, 8.4], [7.4, 8.4]], .2) },
           { d: poly([[13.6, 3.9], [15.25, 3.9], [16.6, 8.4], [15, 8.4]], .2) },
-          { d: poly([[7.25, 9.9], [9, 9.9], [12, 18.5], [12, 21]], .2) },
-          { d: poly([[15, 9.9], [16.75, 9.9], [12, 21], [12, 18.5]], .2) },
+          { d: poly([[7.25, 9.9], [9, 9.9], [12, 17.5], [12, 19]], .2) },
+          { d: poly([[15, 9.9], [16.75, 9.9], [12, 19], [12, 17.5]], .2) },
           ...[0, 1, 2].map(k => ({ extra: true, d: glint(k), move: 'g' + k }))
         ] },
-        { tone: 2, style: 'line', line: join(L([2, 9], [22, 9]), s => P([[9.5, 3], [8, 9], [12, s ? 21 : 22], [16, 9], [14.5, 3]], R(s, .3), false)) },
-        patch(poly([[9.5, 10], [14.5, 10], [12, 18]], .3), { tone: 3, style: 'line' }),
+        { tone: 2, style: 'line', line: join(L([2, 9], [22, 9]), (s, b) => b ? L([9.5, 3], [8, 9]) + L([14.5, 3], [16, 9]) : s ? L([9.5, 3], [8, 9], [11.25, 18]) + L([14.5, 3], [16, 9], [12.75, 18]) : P([[9.5, 3], [8, 9], [12, 22], [16, 9], [14.5, 3]], .3, false)) },
+        patch(poly([[10, 11], [14, 11], [12, 16.5]], .3), { tone: 3, style: 'line' }),
         inlay(rect(4, 8.4, 20, 9.9, .2)),
         ...[0, 1, 2].map(k => ({ extra: true, style: 'line', tone: 2, move: 'g' + k, fill: glint(k) })),
         { extra: true, tone: 1, move: 'spark', pivot: [20, 3.5], fill: spark }
@@ -307,30 +308,35 @@
         { tone: 2, fill: C(...c, 1.5) },
         { move: 'arrow', pivot: [20, 4], parts: [{ move: 'quiver', pivot: c, parts: [ink(shaft, {}, 1.75), ink(flights, {}, 1.75)] }] }
       ], {
-        arrow: [[0, {}, 'io'], [200, { s: .3 }], [330, { s: .3 }, 'in'], [480, { s: 1.08 }, 'out'], [560, {}], [1100, {}]],
-        quiver: [[0, {}], [470, {}, 'io'], [540, { r: 5 }, 'io'], [610, { r: -5 }, 'io'], [680, { r: 4 }, 'io'], [750, { r: -2 }, 'io'], [820, {}], [1100, {}]],
+        arrow: [[0, {}, 'io'], [240, { x: 2, y: -2 }], [330, { x: 2, y: -2 }, 'in'], [480, { x: -.9, y: .9 }, 'out'], [580, {}], [1100, {}]],
+        quiver: [[0, {}], [480, {}, 'io'], [550, { r: 5 }, 'io'], [620, { r: -5 }, 'io'], [690, { r: 4 }, 'io'], [750, { r: -2 }, 'io'], [820, {}], [1100, {}]],
         mid: [[0, {}], [470, {}, 'out'], [570, { s: 1.18 }, 'io'], [690, { s: .94 }, 'io'], [790, {}], [1100, {}]],
         outer: [[0, {}], [560, {}, 'out'], [660, { s: 1.02 }, 'io'], [780, { s: .97 }, 'io'], [880, {}], [1100, {}]]
       });
   }
 
   {
+    /* u runs from the nut out through the jaw, v across it; the handle is short enough to turn 30 degrees either way */
+    const N = [14.5, 9.5];
+    const q = (u, v) => `${n(N[0] + (u + v) * Math.SQRT1_2)} ${n(N[1] + (v - u) * Math.SQRT1_2)}`;
+    const shape = (...p) => 'M' + p.map(([u, v]) => q(u, v)).join('L') + 'Z';
     const spanner = s => s
-      ? 'M14.5 6L18 9.5L21.5 6L22 9L20.5 13L17 15L13.5 14.5L6.5 21.5H4.5L2.5 19.5V17.5L9.5 10.5L9 7L11 3.5L15 2L18 2.5Z'
-      : 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z';
-    const hex = P([[20.5, 5.5], [19.5, 7.23], [17.5, 7.23], [16.5, 5.5], [17.5, 3.77], [19.5, 3.77]]);
-    const hole = C(5.5, 18.5, 1.1);
-    add('wrench', 'The jaw grips a nut, turns it a notch and ratchets back', 'Lucide wrench, redrawn',
-      'spanner, repair, fix, tool, maintenance, settings, mechanic, service', 1100, [
-        { move: 'turn', pivot: [18.5, 5.5], parts: [
-          { line: spanner, body: spanner, solid: spanner, cuts: [{ d: hole }] },
-          { tone: 2, style: 'line', fill: hole },
-          inlay(hole)
+      ? shape([5.25, -2.75], [2.5, -6], [-2.5, -6], [-5.6, -2.1], [-11, -2.1], [-12.25, -.9], [-12.25, .9], [-11, 2.1], [-5.6, 2.1], [-2.5, 6], [2.5, 6], [5.25, 2.75], [-1.75, 2.75], [-1.75, -2.75])
+      : `M${q(5.33, -2.75)}A6 6 0 0 0 ${q(-5.62, -2.1)}L${q(-10.4, -2.1)}A2.1 2.1 0 0 0 ${q(-10.4, 2.1)}L${q(-5.62, 2.1)}A6 6 0 0 0 ${q(5.33, 2.75)}L${q(-1.75, 2.75)}L${q(-1.75, -2.75)}Z`;
+    const hex = 'M' + [0, 1, 2, 3, 4, 5].map(k => `${n(N[0] + 2.3 * Math.cos(k * Math.PI / 3))} ${n(N[1] + 2.3 * Math.sin(k * Math.PI / 3))}`).join('L') + 'Z';
+    const dot = C(n(N[0] - 10.4 * Math.SQRT1_2), n(N[1] + 10.4 * Math.SQRT1_2), 1);
+    const grip = shape([-8, -.75], [-4, -.75], [-4, .75], [-8, .75]);
+    add('wrench', 'The jaw grips the nut, turns it a sixth of a turn, lets go and swings back', 'own',
+      'spanner, repair, fix, tool, maintenance, settings, mechanic, service', 1400, [
+        { move: 'turn', pivot: N, parts: [
+          ...two({ line: spanner, body: spanner, solid: spanner, cuts: [{ d: dot }] }, [grip]),
+          { tone: 3, style: 'line', fill: dot },
+          inlay(dot)
         ] },
-        { extra: true, tone: 2, move: 'nut', pivot: [18.5, 5.5], fill: hex }
+        { extra: true, tone: 2, move: 'nut', pivot: N, fill: hex }
       ], {
-        turn: [[0, {}], [180, {}, 'io'], [430, { r: -12, s: .88 }], [560, { r: -12, s: .88 }, 'io'], [760, { r: 3 }, 'io'], [860, {}], [1100, {}]],
-        nut: hid(1100, [30, { o: 0, s: 1.3 }, 'out'], [160, { o: 1 }], [180, {}, 'io'], [430, { r: -60 }], [940, { o: 1, r: -60 }], [1040, { o: 0, r: -60, s: .5 }])
+        turn: [[0, {}, 'io'], [260, { r: -30 }], [380, { r: -30 }, 'io'], [800, { r: 30 }], [920, { r: 30 }, 'io'], [1180, { r: -4 }, 'io'], [1300, {}], [1400, {}]],
+        nut: hid(1400, [150, { o: 0, s: 1.25 }, 'out'], [300, { o: 1 }], [380, {}, 'io'], [800, { r: 60 }], [960, { o: 1, r: 60 }], [1120, { o: 0, r: 60 }])
       });
   }
 
@@ -353,10 +359,10 @@
   {
     const bar = (x, y) => rect(x, y, x + 3, 21, .75);
     const bars = [[4, 13], [10.5, 4], [17, 9]];
-    const grow = t => [[0, {}, 'io'], [200, { sy: .12 }], [t, { sy: .12 }, 'out'], [t + 230, { sy: 1.1 }, 'io'], [t + 330, { sy: .96 }, 'io'], [t + 410, {}], [1100, {}]];
+    const grow = t => [[0, {}, 'io'], [200, { sy: .4 }], [t, { sy: .4 }, 'out'], [t + 230, { sy: 1.1 }, 'io'], [t + 330, { sy: .96 }, 'io'], [t + 410, {}], [1100, {}]];
     add('chart', 'The bars grow from the floor one after another', 'own',
       'bar graph, statistics, analytics, report, data, metrics, growth, columns', 1100, [
-        ...bars.map(([x, y], i) => ({ tone: i === 1 ? 2 : 1, move: 'b' + i, pivot: [x + 1.5, 21], line: bar(x, y), ...(i === 1 ? {} : { body: bar(x, y) }), solid: bar(x - .25, y) })),
+        ...bars.map(([x, y], i) => ({ tone: i === 1 ? 2 : 1, move: 'b' + i, pivot: [x + 1.5, 21], line: (s, b) => b ? L([x + 1.5, y], [x + 1.5, 21]) : bar(x, y)(s), ...(i === 1 ? {} : { body: bar(x, y) }), solid: bar(x - .25, y) })),
         patch(rect(11, 7, 13, 19.5, .4), { tone: 3, style: 'line', move: 'b1', pivot: [12, 21] }),
         ink(L([2, 21], [22, 21]), { tone: 2 }, 2)
       ], { b0: grow(260), b1: grow(410), b2: grow(560) });
@@ -478,27 +484,30 @@
   {
     const big = even(10, 13, 7, 1.5);
     const small = [[19, 5, 3], [19, 19.5, 2.75]];
-    const twinkle = t => [[0, {}], [t, {}, 'io'], [t + 130, { s: .2, r: 45 }, 'out'], [t + 280, { s: 1.25, r: 90 }, 'io'], [t + 380, { r: 90 }], [t + 381, {}], [1100, {}]];
-    add('sparkles', 'The big star closes to a point and opens while the small ones twinkle in turn', 'Lucide sparkles, redrawn',
+    const twinkle = t => [[0, {}], [t, {}, 'io'], [t + 130, { s: .7, r: 45 }, 'out'], [t + 280, { s: 1.35, r: 90 }, 'io'], [t + 420, { r: 90 }], [t + 421, {}], [1100, {}]];
+    add('sparkles', 'The big star turns and swells while the small ones twinkle after it in turn', 'Lucide sparkles, redrawn',
       'ai, magic, shine, new, generate, enhance, clean, stars', 1100, [
         { move: 'big', pivot: [10, 13], parts: two({ line: big, body: big, solid: big }, [even(10, 13, 3, .6)]) },
         ...small.map(([x, y, r], i) => ({ tone: 2, move: 't' + i, pivot: [x, y], fill: even(x, y, r, r * .24) }))
       ], {
-        big: [[0, {}, 'io'], [260, { s: .08, r: -45 }], [340, { s: .08, r: -45 }, 'out'], [560, { s: 1.03 }, 'io'], [680, { s: .97 }, 'io'], [780, {}], [1100, {}]],
-        t0: twinkle(250), t1: twinkle(550)
+        big: [[0, {}, 'io'], [200, { r: -14, s: .9 }, 'io'], [460, { r: 22, s: 1.08 }, 'io'], [640, { r: -6, s: .98 }, 'io'], [800, {}], [1100, {}]],
+        t0: twinkle(330), t1: twinkle(600)
       });
   }
 
   {
-    const shape = reach => star(12, 12, reach, 1.75);
-    const all = shape([8.5, 8.5, 8.5, 8.5]);
-    const step = [[2, 2, 2, 2], [9.5, 2, 2, 2], [8.5, 9.5, 2, 2], [8.5, 8.5, 9.5, 2], [8.5, 8.5, 8.5, 9.5]];
-    add('sparkle', 'The four points draw in to a dot and shoot out one after the other', 'Lucide sparkle, redrawn',
+    const all = star(12, 12, [8.5, 8.5, 8.5, 8.5], 1.75);
+    /* sharp mitres reach further than round joins, so the sharp arms stretch less */
+    const pull = (v, h) => s => {
+      const k = x => s && x > 8.5 ? 8.5 + (x - 8.5) * .3 : x;
+      return star(12, 12, [k(v), k(h), k(v), k(h)], v > 8.5 && h > 8.5 || s ? 1.75 : 1.45)(s);
+    };
+    add('sparkle', 'The four points stretch long and thin one way, then the other', 'Lucide sparkle, redrawn',
       'star, shine, magic, ai, twinkle, glint, new, highlight', 1100, [
         ...two({ move: 'burst', line: all, body: all, solid: all }, [even(12, 12, 3.25, .7), { move: 'core', pivot: [12, 12] }])
       ], {
-        burst: [[0, {}, 'io'], [240, { m: shape(step[0]) }], [300, { m: shape(step[0]) }, 'out'], ...step.slice(1).map((v, i) => [430 + i * 140, { m: shape(v) }, 'out']), [1000, {}], [1100, {}]],
-        core: [[0, {}, 'io'], [240, { s: .3 }], [720, { s: .3 }, 'out'], [900, { s: 1.2 }, 'io'], [1000, {}], [1100, {}]]
+        burst: [[0, {}, 'io'], [240, { m: pull(10.25, 5.5) }, 'io'], [500, { m: pull(5.5, 10.25) }, 'io'], [700, { m: pull(9.4, 7.8) }, 'io'], [860, { m: pull(8.2, 8.8) }, 'io'], [1000, {}], [1100, {}]],
+        core: [[0, {}, 'io'], [240, { s: .7 }, 'io'], [500, { s: .7 }, 'io'], [700, { s: 1.25 }, 'io'], [900, {}], [1100, {}]]
       });
   }
 }
