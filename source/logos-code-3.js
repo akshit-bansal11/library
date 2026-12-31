@@ -481,9 +481,9 @@
     const ring = [[15.25, 7.75], [12.75, 6.25], [9.5, 5.75], [5.75, 7], [3.25, 9.5], [2.5, 12.25], [3.75, 15.25], [6.5, 17.25], [10, 18.25], [13.25, 17.75], [16, 16.25]];
     const curve = sample(ring);
     const letter = (pts, tone, move) => fine(pts, 1.1, { tone, move, pivot: [pts[0][0], 14.5] }, .5);
-    add('webgl', 'The ring draws itself round and the letters hop', 'graphics, 3d, rendering, gpu, canvas, browser, shader, opengl', [
-      { style: 'line', tone: 2, move: 'orbit', line: smooth(ring), body: tube(curve, 3) },
-      { style: 'solid', tone: 2, move: 'orbit', solid: tube(curve, 2.25) },
+    add('webgl', 'The ring swings round the letters and the letters hop', 'graphics, 3d, rendering, gpu, canvas, browser, shader, opengl', [
+      { style: 'line', tone: 2, move: 'orbit', pivot: [10, 12], line: smooth(ring), body: tube(curve, 3) },
+      { style: 'solid', tone: 2, move: 'orbit', pivot: [10, 12], solid: tube(curve, 2.25) },
       ...[
         ...letter([[4.75, 9.75], [6, 14.25], [7, 10.75], [8, 14.25], [9.25, 9.75]], 1, 'g'),
         ...letter([[10.5, 12.5], [12.5, 12.5], [12.25, 11.25], [11, 11.25], [10.25, 12.25], [10.5, 13.75], [11.5, 14.25], [12.5, 13.75]], 1, 'g'),
@@ -492,7 +492,7 @@
         ...letter([[20.75, 9.75], [20.75, 14.25], [22, 14.25]], 3, 'l')
       ]
     ], {
-      orbit: [[0, { d: 1 }], [1, { d: 0 }, 'io'], [520, { d: 1 }], [900, { d: 1 }]],
+      orbit: rest([200, { r: -30 }, 'io'], [480, { r: 22 }, 'io'], [650, { r: -6 }, 'io'], [760, {}]),
       g: hop(380, -1.25), l: hop(520, -1.25)
     });
   }

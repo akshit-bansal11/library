@@ -363,7 +363,7 @@ json|Code logos|L:json|The two halves of the ring chase each other round and loc
 html5|Code logos|L:html5|The 5 lifts off the shield and stamps back down onto it
 css|Code logos|L:css|The three letters hop up on the foot of the tile in turn
 css3|Code logos|L:css-old|The 3 lifts off the shield and is stamped back onto it
-webgl|Code logos|L:webgl|The ring draws itself round and the letters hop
+webgl|Code logos|L:webgl|The ring swings round the letters and the letters hop
 bash|Code logos|L:bash|The prompt is typed: a letter appears and the cursor steps along
 powershell|Code logos|L:powershell|The prompt jumps forward and the underscore types
 yt-dlp|Code logos|L:yt-dlp|The prompt jumps, the letters hop and the l drops like a download
