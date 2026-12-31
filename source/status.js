@@ -491,9 +491,11 @@
 for (const [s, names] of [
   [.84, 'floating'],
   [.86, 'air-mouse highlighter'],
-  [.88, 'bell headphones'],
-  [.9, 'auto-lock camera device-screen-share eraser folder gift home layers mail mouse move pen plug pointer reconnect refresh scroll search shapes share speaker usb'],
-  [.93, 'auto-profile bolt code eye feedback laser-pen link message music paperclip scale tag usage']
+  [.88, 'headphones music'],
+  [.82, 'bell pointer'],
+  [.87, 'message scale'],
+  [.9, 'auto-lock camera device-screen-share eraser folder gift home layers mail mouse move pen plug reconnect refresh scroll search shapes share speaker usb'],
+  [.93, 'auto-profile bolt code eye feedback laser-pen link paperclip tag usage']
 ]) for (const name of names.split(' ')) {
   const ic = ICONS.find(i => i.name === name), act = ic.act || ACT, t = act * .08;
   ic.moves = { ...ic.moves, tuck: [[0, {}, 'out'], [t, { s }], [act - t, { s }, 'io'], [act, {}]] };
