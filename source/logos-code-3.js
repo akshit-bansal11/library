@@ -419,6 +419,8 @@
     const blob = 'M11.25 6.44C11.15 6.44 11.06 6.44 10.97 6.45C7.76 6.67 5.52 10.58 5.7 13.56C5.73 14.18 5.93 14.84 6.42 15.25C7.47 16.14 9.82 16.04 11.15 16.04Q11.81 16.03 12.48 16.03V14.25C12.48 13.66 12.38 13.01 12.86 12.59C13.7 11.87 15.27 11.55 16.34 11.47C15.89 9.74 14.73 7.93 13.17 7.02C12.62 6.7 11.9 6.46 11.25 6.44Z';
     /* the line styles draw the blob smaller, so that it keeps clear of the arch */
     const small = 'M11.21 7.3C11.13 7.3 11.05 7.3 10.98 7.31C8.35 7.49 6.51 10.7 6.66 13.14C6.68 13.65 6.85 14.19 7.25 14.53C8.11 15.26 10.04 15.18 11.13 15.18Q11.67 15.17 12.22 15.17V13.71C12.22 13.22 12.14 12.69 12.53 12.35C13.22 11.76 14.5 11.49 15.38 11.43C15.01 10.01 14.06 8.53 12.78 7.78C12.33 7.52 11.74 7.32 11.21 7.3Z';
+    /* bold fills it, smaller still, inside the wider arch stroke */
+    const tiny = 'M11.16 8.26C11.1 8.26 11.04 8.26 10.99 8.27C9 8.4 7.61 10.83 7.72 12.68C7.74 13.06 7.87 13.47 8.17 13.73C8.82 14.28 10.28 14.22 11.1 14.22Q11.51 14.21 11.93 14.21V13.11C11.93 12.74 11.87 12.34 12.16 12.08C12.68 11.63 13.65 11.43 14.32 11.38C14.04 10.31 13.32 9.19 12.35 8.62C12.01 8.43 11.56 8.28 11.16 8.26Z';
     const can = 'M13.3 14.4C13.3 11.5 22 11.5 22 14.4V19.86C22 22.7 13.3 22.7 13.3 19.86Z';
     const rim = y => `M13.3 ${y}C13.3 ${y + 1.5} 22 ${y + 1.5} 22 ${y}`;
     const lid = 'M17.47 12.24C17.3 12.24 17.14 12.24 16.98 12.25C15.88 12.32 14.24 12.49 13.37 13.26C13.22 13.39 13.42 13.62 13.54 13.69C14.79 14.44 16.96 14.65 18.36 14.52C19.37 14.47 21.13 14.27 21.92 13.53A.22 .22 0 0 0 22 13.36C21.88 13.1 21.31 12.84 21.06 12.75C20 12.37 18.65 12.21 17.47 12.24Z';
@@ -427,7 +429,7 @@
     add('vercel-blob', 'The blob squeezes and drops a piece into the small disk stack', 'vercel, object storage, files, upload, cloud storage, bucket, data', [
       { style: 'line', line: (s, b) => b ? cardBold : card, body: card },
       { style: 'solid', solid: card },
-      { style: 'line', move: 'blob', pivot: [11, 11.2], line: (s, b) => b ? '' : small, fill: (s, b) => b ? small : '', body: small },
+      { style: 'line', move: 'blob', pivot: [11, 11.2], line: (s, b) => b ? '' : small, fill: (s, b) => b ? tiny : '', body: small },
       { style: 'solid', move: 'blob', pivot: [11, 11.2], solid: blob },
       { style: 'line', tone: 2, move: 'can', pivot: [17.6, 21.9], line: (s, b) => b ? '' : can + rim(14) + rim(17.6), fill: (s, b) => b ? lid + band + base : '' },
       { style: 'solid', tone: 2, move: 'can', pivot: [17.6, 21.9], solid: lid + band + base },
