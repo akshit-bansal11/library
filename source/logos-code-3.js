@@ -210,7 +210,7 @@
   add('pycharm', 'The plate turns behind the tile while PC types', 'jetbrains, ide, python, editor, developer, django, code',
     family([
       glyph([[[7.75, 13], [7.75, 8], [9.5, 8], [10.6, 9], [10.6, 9.75], [9.5, 10.75], [7.75, 10.75]]], { w: 1.6, move: 'a', pivot: [9, 10.5] }),
-      glyph([arc(15.8, 10.5, 2.4, 45, 315).reverse()], { w: 1.6, move: 'b', pivot: [15.25, 10.5] }),
+      glyph([arc(15.8, 10.5, 2.4, 135, 405).reverse()], { w: 1.6, move: 'b', pivot: [15.25, 10.5] }),
       glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
     { back: rest([220, { r: -18, s: 1.1 }, 'io'], [440, { r: 5, s: .96 }, 'io'], [640, { r: -3 }, 'io'], [760, {}]), a: pop(150), b: pop(330),
@@ -379,8 +379,7 @@
     const lt = poly([[12, 3.75], [12, 20], [3.25, 20]], .5), rt = poly([[12, 3.75], [20.75, 20], [12, 20]], .5);
     const m = { move: 'up', pivot: [12, 20] };
     add('vercel', 'The triangle presses flat and rises from its base to the tip', 'hosting, deploy, cloud, frontend, platform, nextjs, triangle', [
-      { style: 'line', body: full, line: s => P([[12, 3.75], [3.25, 20], [12, 20]], s ? 0 : 1, false), ...m },
-      { style: 'line', tone: 2, line: s => P([[12, 3.75], [20.75, 20], [12, 20]], s ? 0 : 1, false), ...m },
+      { style: 'line', body: full, line: full, ...m },
       { style: 'solid', tones: ['normal'], solid: full, ...m },
       { style: 'solid', tones: ['duotone', 'tritone'], solid: lt, ...m },
       { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: rt, ...m }
