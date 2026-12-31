@@ -443,7 +443,7 @@
       return (s ? 'M2.5 19L2.5 14.5' : 'M7 19') + puff(s ? [2.5, 14.5] : [7, 19], [6.5, 10], a) + puff([6.5, 10], [18, 11.5], b) +
         puff([18, 11.5], s ? [21.5, 15.25] : [17.5, 19], c) + (s ? 'L21.5 19Z' : 'Z') + (hole ? shine : '');
     };
-    const swell = hole => [[0, {}, 'io'], [110, { m: puffs([.6], hole) }, 'io'], [230, { m: puffs([0, 1.2], hole) }, 'io'], [350, { m: puffs([0, 0, .6], hole) }, 'io'], [460, { m: puffs([], hole) }], [500, {}]];
+    const swell = hole => [[0, {}, 'io'], [110, { m: puffs([.3], hole) }, 'io'], [230, { m: puffs([0, 1.2], hole) }, 'io'], [350, { m: puffs([0, 0, .6], hole) }, 'io'], [460, { m: puffs([], hole) }], [500, {}]];
     add({
       name: 'cloud', does: 'The puffs of the cloud swell one after the other as it gathers', src: 'own',
       keys: 'weather, cloudy, overcast, sky, storage, online, sync, server',
@@ -649,7 +649,7 @@
         { extra: true, tone: 3, move: 'tear', pivot: [21, 10], line: s => page(s) + box(13, 14, 17, 18, R(s, 1)) }
       ],
       moves: {
-        tear: [[0, { o: 0 }], [30, {}, 'in'], [150, { r: 6, y: -2 }, 'out'], [320, { r: 8, y: -5, o: 0 }], [500, { o: 0 }]],
+        tear: [[0, { o: 0 }], [30, {}, 'in'], [150, { r: 3.5, y: -2 }, 'out'], [320, { r: 5, y: -5, o: 0 }], [500, { o: 0 }]],
         next: [[0, {}], [30, { o: 0 }], [220, { o: 0, s: .4 }, 'out'], [360, { s: 1.25 }, 'io'], [440, {}], [500, {}]]
       }
     });
