@@ -57,14 +57,20 @@
   {
     const top = 'M8.47 2.82A8 8 0 0 1 20 10C20 11.18 19.69 12.38 19.19 13.53';
     const low = 'M17.07 17.07C15.44 19.24 13.54 20.98 12.6 21.8Q12 22.3 11.4 21.8C9.54 20.19 4 14.99 4 10A8 8 0 0 1 5.43 5.43';
-    const a = 'M7.14 3.64A8 8 0 0 1 20 10C20 11.7 19.4 13.3 18.36 14.86L14.73 11.23A3 3 0 0 0 10.77 7.27Z';
+    const a = 'M7.14 3.64A8 8 0 0 1 20 10C20 11.7 19.4 13.3 18.36 14.86Z';
     const b = 'M4.31 7.81L14.19 17.69C13.4 19 13 20 12.6 21.8Q12 22.3 11.4 21.8C9.5 20.2 4 15 4 10Q4 8.9 4.31 7.81Z';
-    const part = (m, t) => [[0, {}], [330, {}, 'out'], [400, { x: m * .9, r: m * 3 }, 'io'], [560, { x: -m * .2 }, 'io'], [700, {}], [t, {}]];
+    /* the dot, sliced off where the slash clears it */
+    const dot = 'M10.77 7.27A3 3 0 0 1 14.73 11.23Z';
+    const part = m => [[0, {}], [330, {}, 'out'], [400, { x: m * .9, r: m * 3 }, 'io'], [560, { x: -m * .2 }, 'io'], [700, {}], [800, {}]];
     add('location-off', 'The slash draws back and strikes, knocking the two sides of the pin apart', 'Lucide map-pin-off, redrawn', 'gps off, no location, map, pin, disabled, hidden, place, tracking', 800, [
-      { move: 'a', pivot: [12, 12], parts: [{ line: top, body: a, solid: a }, { line: 'M12.75 7.09A3 3 0 0 1 14.91 9.25' }] },
-      { move: 'b', pivot: [12, 12], parts: [{ line: low, body: b, solid: b }, { line: 'M9.13 9.13A3 3 0 0 0 12.87 12.87' }] },
+      { move: 'a', pivot: [12, 12], parts: [
+        { line: top, body: a, solid: a, cuts: [{ d: dot }] },
+        { tone: 2, style: 'line', fill: dot },
+        { tone: 3, tones: DUO, style: 'solid', solid: dot }
+      ] },
+      { move: 'b', pivot: [12, 12], parts: [{ line: low, body: b, solid: b }] },
       ink(L([3, 3], [21, 21]), { move: 'cut', pivot: [3, 3] })
-    ], { a: part(1, 800), b: part(-1, 800), cut: [[0, {}, 'io'], [220, { s: .35 }], [280, { s: .35 }, 'in'], [360, { s: 1.04 }, 'out'], [440, { s: .98 }, 'io'], [520, {}], [800, {}]] });
+    ], { a: part(1), b: part(-1), cut: [[0, {}, 'io'], [220, { s: .35 }], [280, { s: .35 }, 'in'], [360, { s: 1.04 }, 'out'], [440, { s: .98 }, 'io'], [520, {}], [800, {}]] });
   }
   {
     /* l and r: how far each outer panel is folded in, 0 to 1 */
@@ -176,7 +182,7 @@
     ], {
       ring: [[0, {}, 'io'], [800, { r: 366 }, 'io'], [900, { r: 360 }], [1198, { r: 360 }], [1200, {}]],
       tick: [[0, {}, 'io'], [200, { s: .6 }], [500, { s: .6 }, 'out'], [640, { s: 1.25 }, 'io'], [760, { s: .95 }, 'io'], [860, {}], [1200, {}]],
-      spark: [[0, {}, 'in'], [180, { s: 0 }], [720, { s: 0, r: -90 }, 'out'], [930, { s: 1.2 }, 'io'], [1060, { s: .95 }, 'io'], [1150, {}], [1200, {}]]
+      spark: [[0, {}], [640, {}, 'io'], [860, { r: 55, s: 1.18 }, 'io'], [1030, { r: 90, s: .95 }, 'io'], [1130, { r: 90 }], [1198, { r: 90 }], [1200, {}]]
     });
   }
   {
@@ -255,12 +261,14 @@
     ], { l: lid(open(1)), r: lid(open(-1)), sl: lid(sopen(1)), sr: lid(sopen(-1)) });
   }
   {
-    const notched = (x, y, X, Y) => { const c = (x + X) / 2; return P_([[x, y], [c - 1.25, y], [c - 1.25, y + 3], [c + 1.25, y + 3], [c + 1.25, y], [X, y], [X, Y], [x, Y]], .7); };
-    const one = (m, x, y, X, Y, tone) => ({ move: m, pivot: [(x + X) / 2, Y], parts: [
-      { tone, line: B(x, y, X, Y, 1.5), body: B(x, y, X, Y, 1.5), solid: notched(x - .25, y, X + .25, Y) },
-      { tone: tone === 2 ? 1 : 2, style: 'line', line: L([(x + X) / 2, y], [(x + X) / 2, y + 2.75]) },
-      { tone: 3, tones: DUO, style: 'solid', solid: B((x + X) / 2 - 1.25, y, (x + X) / 2 + 1.25, y + 3, 0) }
-    ] });
+    const one = (m, x, y, X, Y, tone) => {
+      const c = (x + X) / 2, tape = B(c - .9, y + 1.25, c + .9, y + 4.25, .5);
+      return { move: m, pivot: [c, Y], parts: [
+        { tone, line: B(x, y, X, Y, 1.5), body: B(x, y, X, Y, 1.5), solid: B(x - .25, y, X + .25, Y, 1.5), cuts: [{ d: tape }] },
+        { tone: tone === 2 ? 1 : 2, style: 'line', line: L([c, y], [c, y + 2.75]) },
+        { tone: 3, tones: DUO, style: 'solid', solid: tape }
+      ] };
+    };
     const give = x => [[0, {}], [200, {}, 'io'], [300, { x: -x * .3 }], [520, { x: -x * .3 }, 'in'], [620, { x, sy: .9 }, 'out'], [740, { sy: 1.04 }, 'io'], [850, {}], [900, {}]];
     add('boxes', 'The top box is set down onto the two below', 'own', 'stack, inventory, stock, warehouse, parcels, storage, pile, bulk', 900, [
       one('a', 2, 13.5, 10, 21.5, 1), one('b', 14, 13.5, 22, 21.5, 1), one('top', 7, 2.5, 17, 9.5, 2)
@@ -322,25 +330,27 @@
     ], { l: swing(12), r: swing(-12), in: hid(1000, [100, { o: 0 }], [180, { o: 1 }], [780, { o: 1 }], [860, { o: 0 }]) });
   }
   {
-    const cargo = [[4.25, 17], [2, 17], [2, 5], [14, 5], [14, 17], [8.75, 17]];
-    const cab = [[14, 9], [18.5, 9], [22, 13], [22, 17], [19.75, 17]];
-    const slot = x => B(x - 1.25, 16.5, x + 1.25, 17.5, .5);
+    const cargo = [[2, 3], [14, 3], [14, 11.5], [2, 11.5]];
+    const cab = [[14, 5.5], [18.5, 5.5], [22, 9], [22, 11.5], [14, 11.5]];
+    const slot = x => B(x - 1.5, 16.85, x + 1.5, 18.15, .6);
     const turn = [[0, {}, 'io'], [1100, { r: 1080 }], [1200, { r: 1080 }]];
+    /* bold is a filled tyre with its hub cut out, so it never closes into a blob */
     const wheel = (x, m) => ({ parts: [
-      { line: C(x, 17.5, 2.25), solid: C(x, 17.5, 2.6), cuts: [{ d: slot(x), move: m, pivot: [x, 17.5] }] },
-      { tone: 2, style: 'line', move: m, pivot: [x, 17.5], line: (s, b) => b ? `M${x} 17.5h0` : L([x - .7, 17.5], [x + .7, 17.5]) }
+      { line: (s, b) => b ? 'M0 0' : C(x, 17.5, 2.5), solid: C(x, 17.5, 3), cuts: [{ d: slot(x), move: m, pivot: [x, 17.5] }] },
+      { style: 'line', move: m, pivot: [x, 17.5], fill: (s, b) => b ? C(x, 17.5, 3.25) + slot(x)(s) : 'M0 0' },
+      { tone: 2, style: 'line', move: m, pivot: [x, 17.5], line: (s, b) => b ? 'M0 0' : L([x - .9, 17.5], [x + .9, 17.5]) }
     ] });
     const mark = i => [[0, { o: 0, x: 0 }], [i * 130, { o: 0 }], [i * 130 + 60, { o: 1 }], [i * 130 + 520, { x: -13, o: 1 }], [i * 130 + 580, { x: -14, o: 0 }], [1200, { o: 0 }]];
     add('delivery', 'The wheels turn and the road marks run past under the truck', 'own', 'truck, shipping, courier, transport, van, freight, dispatch, shipment', 1200, [
       { move: 'bob', parts: [
-        { line: O(cargo, 1), body: B(2, 5, 14, 17), solid: B(2, 4.5, 13.5, 14.25) },
-        { tone: 2, line: O(cab, 1), body: P_([[14, 9], [18.5, 9], [22, 13], [22, 17], [14, 17]], .8), solid: P_([[15, 8.5], [19, 8.5], [22.5, 12.5], [22.5, 14.25], [15, 14.25]], .8) }
+        { line: P_(cargo, 1), body: P_(cargo, 1), solid: B(1.75, 2.5, 13.25, 12.25) },
+        { tone: 2, line: O(cab, 1), body: P_(cab, .8), solid: P_([[15, 5], [19, 5], [22.5, 8.5], [22.5, 12.25], [15, 12.25]], .8) }
       ] },
       wheel(6.5, 'w0'), wheel(17.5, 'w1'),
-      ...[0, 1, 2, 3, 4].map(i => ({ extra: true, tone: 2, move: 'm' + i, line: L([18, 22], [21, 22]), solid: L([18, 22], [21, 22]), width: 1.5 }))
+      ...[0, 1, 2, 3, 4].map(i => ({ extra: true, tone: 2, move: 'm' + i, fill: B(18, 21.75, 21, 22.75, .5) }))
     ], {
       w0: turn, w1: turn,
-      bob: [[0, {}, 'io'], [200, { y: -.8 }, 'io'], [400, {}, 'io'], [600, { y: -.8 }, 'io'], [800, {}, 'io'], [1000, { y: -.6 }, 'io'], [1200, {}]],
+      bob: [[0, {}, 'io'], [200, { y: -.6 }, 'io'], [400, {}, 'io'], [600, { y: -.6 }, 'io'], [800, {}, 'io'], [1000, { y: -.5 }, 'io'], [1200, {}]],
       ...Object.fromEntries([0, 1, 2, 3, 4].map(i => ['m' + i, mark(i)]))
     });
   }
@@ -356,23 +366,23 @@
     ], { a: way(1), b: way(-1) });
   }
   {
+    const shape = (x, y, X, Y) => P_([[x + 2.25, y], [X - 2.25, y], [X, Y], [x, Y]], 1);
     const bar = (m, x, y, tone) => {
-      const d = s => P([[x + 2, y], [x + 6, y], [x + 8, y + 6], [x, y + 6]], 1);
-      const slot = B(x + 2.75, y + 2.25, x + 5.25, y + 3.75, .75);
-      return { move: m, pivot: [x + 4, y + 6], parts: [
-        { tone, line: d, body: d, solid: d, cuts: [{ d: slot }] },
+      const X = x + 8.5, Y = y + 7.5, slot = B(x + 2.75, y + 3, x + 5.75, y + 4.75, .8);
+      return { move: m, pivot: [x + 4.25, Y], parts: [
+        { tone, line: shape(x, y, X, Y), body: shape(x, y, X, Y), solid: shape(x - .5, y - .75, X + .5, Y + .75), cuts: [{ d: slot }] },
         { tone: 3, tones: DUO, style: 'solid', solid: slot }
       ] };
     };
-    const give = [[0, {}], [500, {}, 'out'], [580, { sy: .88, sx: 1.05 }, 'io'], [700, { sy: 1.03 }, 'io'], [780, {}], [1200, {}]];
-    const star = 'M18.5 2Q19 5 22 5.5Q19 6 18.5 9Q18 6 15 5.5Q18 5 18.5 2Z';
+    const give = [[0, {}], [500, {}, 'out'], [580, { sy: .9, sx: 1.04 }, 'io'], [700, { sy: 1.03 }, 'io'], [780, {}], [1200, {}]];
+    const star = 'M19 2.5Q19.5 6 22.5 6.5Q19.5 7 19 10.5Q18.5 7 15.5 6.5Q18.5 6 19 2.5Z';
     add('gold-bars', 'The top bar is set on the two below and a glint opens over it', 'own', 'bullion, ingots, treasure, wealth, reserve, investment, money, finance', 1200, [
-      bar('a', 2, 15, 1), bar('b', 14, 15, 1), bar('top', 8, 5, 2),
-      { extra: true, tone: 2, move: 'glint', pivot: [18.5, 5.5], fill: star }
+      bar('a', 2, 13.5, 1), bar('b', 13.5, 13.5, 1), bar('top', 7.75, 3, 2),
+      { extra: true, tone: 2, move: 'glint', pivot: [19, 6.5], fill: star }
     ], {
-      top: [[0, {}, 'io'], [250, { x: -4, y: -3, r: -8 }, 'io'], [360, { y: -3 }, 'in'], [500, { y: 1.5 }, 'out'], [600, { y: -.5 }, 'io'], [720, {}], [1200, {}]],
+      top: [[0, {}, 'io'], [250, { x: -4, y: -.5, r: -7 }, 'io'], [360, { y: -.5 }, 'in'], [500, { y: 1.5 }, 'out'], [600, { y: -.4 }, 'io'], [720, {}], [1200, {}]],
       a: give, b: give,
-      glint: hid(1200, [620, { o: 0, s: 0 }, 'out'], [800, { o: 1, s: 1.2, r: 45 }, 'io'], [940, { o: 1, r: 90 }, 'in'], [1120, { o: 0, s: 0, r: 135 }])
+      glint: hid(1200, [620, { o: 0, s: 0 }, 'out'], [800, { o: 1, s: 1.05, r: 45 }, 'io'], [940, { o: 1, r: 90 }, 'in'], [1120, { o: 0, s: 0, r: 135 }])
     });
   }
   {
@@ -413,9 +423,9 @@
     const bag = P_([[5, 8], [19, 8], [20.5, 21.5], [3.5, 21.5]], 1.5);
     const handle = (a, y) => `M${a} 11V${y}C${a} ${y - 2} ${n(a + (12 - a) * .45)} ${y - 3.5} 12 ${y - 3.5}S${24 - a} ${y - 2} ${24 - a} ${y}V11`;
     const top = (a, y) => `M${a} 8V${y}C${a} ${y - 2} ${n(a + (12 - a) * .45)} ${y - 3.5} 12 ${y - 3.5}S${24 - a} ${y - 2} ${24 - a} ${y}V8`;
-    const fold = f => [[0, {}, 'io'], [180, { m: f(6.5, 7.75) }], [500, { m: f(6.5, 7.75) }, 'io'], [760, { m: f(10.75, 6.25) }, 'io'], [880, { m: f(8, 6.5) }, 'io'], [980, {}], [1100, {}]];
+    const fold = f => [[0, {}], [500, {}, 'out'], [620, { m: f(8.5, 5.5) }, 'io'], [760, { m: f(8.5, 7) }, 'io'], [880, {}], [1100, {}]];
     const item = B(9.75, 2, 14.25, 6, 1);
-    add('shopping-bag', 'An item drops in and the handles fold together', 'own', 'purchase, buy, shop, store, retail, checkout, order, merchandise', 1100, [
+    add('shopping-bag', 'An item drops in, the bag gives at the bottom and the handle stretches', 'own', 'purchase, buy, shop, store, retail, checkout, order, merchandise', 1100, [
       { move: 'bulge', pivot: [12, 21.5], parts: [
         sh(bag),
         { tone: 2, style: 'line', move: 'h', line: handle(8.5, 6.5) },
@@ -425,7 +435,7 @@
     ], {
       h: fold(handle), sh: fold(top),
       item: hid(1100, [150, { o: 0 }], [200, { o: 1 }, 'in'], [480, { y: 6, r: 15 }], [560, { o: 0, y: 8, s: .6 }]),
-      bulge: [[0, {}], [500, {}, 'out'], [600, { sx: 1.07, sy: .93 }, 'io'], [720, { sx: .97, sy: 1.03 }, 'io'], [840, {}], [1100, {}]]
+      bulge: [[0, {}], [500, {}, 'out'], [620, { sx: 1.08, sy: .91 }, 'io'], [720, { sx: .97, sy: 1.03 }, 'io'], [840, {}], [1100, {}]]
     });
   }
 
@@ -477,48 +487,50 @@
   }
   {
     const foot = d => `M2 21H${13 + d}C${n(17.4 + d)} 21 ${n(21 + d)} 17.4 ${n(21 + d)} 13V9a2 2 0 1 0 -4 0V13`;
-    const shell = C(9.5, 13, 7.5);
-    const whorl = 'M9.5 13a1.75 1.75 0 0 0 3.5 0a3.5 3.5 0 1 0 -7 0';
-    const ring = 'M4.25 13A5.25 5.25 0 0 1 14.75 13A4 4 0 0 1 6.75 13A2.75 2.75 0 0 1 12.25 13H10.75A1.25 1.25 0 0 0 8.25 13A2.5 2.5 0 0 0 13.25 13A3.75 3.75 0 0 0 5.75 13Z';
-    const go = (a, b) => [[0, {}], [a, {}, 'io'], [a + 300, { x: .8 }], [b, { x: .8 }, 'io'], [b + 300, {}], [1400, {}]];
-    add('snail', 'The feelers stretch, the body reaches forward and the shell is drawn after it', 'Lucide snail, redrawn', 'slow, animal, shell, slug, garden, crawl, delay, mollusc', 1400, [
-      { line: foot(0), solid: foot(0), width: 2.5, move: 'body' },
-      { move: 'shell', parts: [
+    const shell = C(9, 13, 7.25);
+    const whorl = 'M9 13a1.75 1.75 0 0 0 3.5 0a3.5 3.5 0 1 0 -7 0';
+    const ring = 'M3.75 13A5.25 5.25 0 0 1 14.25 13A4 4 0 0 1 6.25 13A2.75 2.75 0 0 1 11.75 13H10.25A1.25 1.25 0 0 0 7.75 13A2.5 2.5 0 0 0 12.75 13A3.75 3.75 0 0 0 5.25 13Z';
+        add('snail', 'The feelers stretch, the body reaches forward and the shell is drawn after it', 'Lucide snail, redrawn', 'slow, animal, shell, slug, garden, crawl, delay, mollusc', 1400, [
+      { line: foot(-1.5), solid: foot(-1.5), width: 2.5, move: 'body' },
+      { move: 'shell', pivot: [9, 13], parts: [
         { line: shell, body: shell, solid: shell, cuts: [{ d: ring }] },
         { tone: 2, style: 'line', line: whorl },
         { tone: 3, tones: DUO, style: 'solid', solid: ring }
       ] },
       { move: 'head', parts: [
-        ink(L([17.75, 7.25], [16.5, 3.5]), { move: 'f1', pivot: [17.75, 7.25] }, 2),
-        ink(L([20.25, 7.25], [21.25, 3.5]), { move: 'f2', pivot: [20.25, 7.25] }, 2)
+        ink(L([16.25, 7.25], [15, 3.5]), { move: 'f1', pivot: [16.25, 7.25] }, 2),
+        ink(L([18.75, 7.25], [19.25, 3.5]), { move: 'f2', pivot: [18.75, 7.25] }, 2)
       ] }
     ], {
-      f1: [[0, {}, 'io'], [200, { s: 1.25, r: -8 }, 'io'], [420, { s: 1.15 }, 'io'], [900, { s: 1.2, r: 6 }, 'io'], [1200, {}], [1400, {}]],
-      f2: [[0, {}], [80, {}, 'io'], [280, { s: 1.15 }, 'io'], [500, { s: 1.1 }, 'io'], [980, { s: 1.1, r: -6 }, 'io'], [1260, {}], [1400, {}]],
-      body: [[0, {}], [250, {}, 'io'], [550, { m: foot(.8) }], [1000, { m: foot(.8) }, 'io'], [1300, {}], [1400, {}]],
-      head: go(250, 1000), shell: go(600, 1050)
+      f1: [[0, {}, 'io'], [300, { r: -28 }, 'io'], [650, { r: 16 }, 'io'], [880, { r: -8 }, 'io'], [1100, { r: 24 }, 'io'], [1260, { r: -8 }, 'io'], [1400, {}]],
+      f2: [[0, {}], [80, {}, 'io'], [380, { r: -28 }, 'io'], [720, { r: 0 }, 'io'], [950, { r: -12 }, 'io'], [1180, { r: 18 }, 'io'], [1320, { r: -5 }, 'io'], [1400, {}]],
+      body: [[0, {}, 'io'], [180, { m: foot(-2) }, 'io'], [560, { m: foot(1.25) }], [900, { m: foot(1.25) }, 'io'], [1300, {}], [1400, {}]],
+      head: [[0, {}, 'io'], [180, { x: -.5 }, 'io'], [560, { x: 2.75 }], [900, { x: 2.75 }, 'io'], [1300, {}], [1400, {}]],
+      shell: [[0, {}], [300, {}, 'io'], [760, { x: 2.2, r: 40 }, 'out'], [960, { x: 2.2, r: 34 }, 'io'], [1350, {}], [1400, {}]]
     });
   }
   {
-    const dome = 'M2.5 14.5C2.5 9 6 5.5 10 5.5S16.5 9 16.5 14.5Z';
-    const head = 'M16 12.5C18 12.5 16.75 8 19.5 8C21 8 22 9.25 22 10.75S21 13.5 19.75 13.5C18.75 13.5 18.5 14.5 16 14.5Z';
+    const dome = 'M2.5 14.5C2.5 9 5.5 5.5 9 5.5S15.5 9 15.5 14.5Z';
+    const head = 'M15.25 12.5C18 12.5 16.75 8 19.5 8C21 8 22 9.25 22 10.75S21 13.5 19.75 13.5C18.75 13.5 18.5 14.5 15.25 14.5Z';
     const eye = C(19.5, 10.5, .9);
     const leg = x => `M${x} 14.5V17.5a1.5 1.5 0 0 0 3 0V14.5Z`;
     const sleg = x => `M${x} 16H${x + 3}V18a1.5 1.5 0 0 1 -3 0Z`;
-    const scute = 'M7.75 9.25H11.75L13.25 12H6.25Z';
+    /* bold: each leg is one thick stroke */
+    const limb = x => (s, b) => b ? L([x + 1.5, 15], [x + 1.5, 18.25]) : leg(x);
+    const scute = 'M7 9.25H11L12.5 12H5.5Z';
     const hide = a => [[0, {}, 'io'], [320, a], [620, a, 'out'], [860, { sx: 1.02, sy: 1.02 }, 'io'], [960, {}], [1100, {}]];
     add('turtle', 'The head and legs draw into the shell and come out again', 'Lucide turtle, redrawn', 'tortoise, slow, animal, reptile, shell, pet, hide, patient', 1100, [
       { move: 'sit', parts: [
         sh(dome, { cuts: [{ d: scute }] }),
-        { tone: 2, style: 'line', line: scute },
+        { tone: 2, style: 'line', line: (s, b) => b ? L([7.5, 10.5], [10.5, 10.5]) : scute },
         { tone: 3, tones: DUO, style: 'solid', solid: scute },
-        { move: 'head', pivot: [16, 13], parts: [
-          { tone: 2, line: head, solid: head, cuts: [{ d: eye }] },
-          { tone: 2, style: 'line', fill: eye },
+        { move: 'head', pivot: [15.5, 13], parts: [
+          { tone: 2, line: (s, b) => b ? 'M0 0' : head, solid: head, cuts: [{ d: eye }] },
+          { tone: 2, style: 'line', fill: (s, b) => b ? head : eye },
           { tone: 3, tones: DUO, style: 'solid', solid: eye }
         ] },
-        { tone: 2, move: 'legs', pivot: [6.5, 14.5], line: leg(5), solid: sleg(5) },
-        { tone: 2, move: 'legs2', pivot: [14.5, 14.5], line: leg(13), solid: sleg(13) },
+        { tone: 2, move: 'legs', pivot: [6, 14.5], line: limb(4.5), solid: sleg(4.5) },
+        { tone: 2, move: 'legs2', pivot: [12.5, 14.5], line: limb(11), solid: sleg(11) },
         ink(L([2.75, 13.5], [2, 15.5]), {}, 2)
       ] }
     ], {
