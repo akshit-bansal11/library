@@ -141,7 +141,7 @@
     for (let i = 0; i < 4; i++) moves['l' + i] = spring({ s: .75 }, { s: 1.18 }, i * 80);
     add('kilo-code', 'The four letters light up in reading order inside the frame', 'kilocode, ai, coding agent, editor extension, letters, developer, assistant, logo', [
       { line: frame, body: frame, solid: frame, cuts: holes(list) },
-      stroke(s => L([5.75, 5.75], [5.75, 10.75]) + P([[10.75, 5.75], [7.5, 8.25], [10.75, 10.75]], s ? 1 : 1.75, false), { tone: 2, move: 'l0', pivot: [8.4, 8.25] }),
+      stroke(s => L([5.75, 5.75], [5.75, 10.75]) + P([[11, 5.75], [8, 8.25], [11, 10.75]], s ? 1 : 1.75, false), { tone: 2, move: 'l0', pivot: [8.4, 8.25] }),
       stroke(L([15.5, 6], [15.5, 10.5]), { tone: 2, move: 'l1', pivot: [15.5, 8.25] }),
       stroke(open([[6, 13.5], [6, 18], [10.5, 18]], 1), { tone: 2, move: 'l2', pivot: [8.25, 15.75] }),
       stroke(rect(13.5, 13.5, 18, 18, 1.75), { tone: 2, move: 'l3', pivot: [15.75, 15.75] }),
@@ -186,10 +186,10 @@
       ] },
       ...['M2.5 20.75q2.4-2 4.75 0', 'M7.25 20.75q2.35 2 4.75 0', 'M12 20.75q2.4-2 4.75 0', 'M16.75 20.75q2.35 2 4.75 0'].map((d, i) => ink(d, { tone: 2, move: 'w' + i }, 2))
     ], {
-      rock: [[0, {}, 'io'], [110, { r: -5 }, 'io'], [250, { r: 4.5 }, 'io'], [370, { r: -2 }, 'io'], [450, {}], [500, {}]],
+      rock: [[0, {}, 'io'], [110, { r: -4 }, 'io'], [250, { r: 3.5 }, 'io'], [370, { r: -2 }, 'io'], [450, {}], [500, {}]],
       main: [[0, {}, 'io'], [130, { sx: .9 }, 'out'], [280, { sx: 1.08 }, 'io'], [430, {}], [500, {}]],
       jib: [[0, {}], [60, {}, 'io'], [180, { sx: .85 }, 'out'], [320, { sx: 1.08 }, 'io'], [450, {}], [500, {}]],
-      w0: dip({ y: -.8 }, 20, 200), w1: dip({ y: -.8 }, 100, 200), w2: dip({ y: -.8 }, 180, 200), w3: dip({ y: -.8 }, 260, 200)
+      w0: dip({ y: -.5 }, 20, 200), w1: dip({ y: -.5 }, 100, 200), w2: dip({ y: -.5 }, 180, 200), w3: dip({ y: -.5 }, 260, 200)
     });
   }
 
@@ -287,7 +287,7 @@
 
   {
     /* three equal bent bands: a side of the middle triangle, a spoke out, two sides of the hexagon to where the next begins */
-    const H = i => polar(9.75, i * 60), T = k => polar(4.25, k * 120 + 40);
+    const H = i => polar(9.75, i * 60), T = k => polar(4.25, k * 120 + 60);
     const arm = k => s => P([T(k + 1), T(k), H(2 * k), H(2 * k + 1), H(2 * k + 2)], s ? .6 : 1.25, false);
     const hex = poly([0, 1, 2, 3, 4, 5].map(H), 1.5);
     /* solid: the same figure cut out of a filled hexagon, each cut stopping short of the next one and of the rim */
