@@ -47,20 +47,29 @@
   }
 
   {
-    const bumps = [[[7.54, 5], [9, 2.25], [14.19, 5]], [[19, 7.54], [21.75, 9], [19, 14.19]], [[16.46, 19], [15, 21.75], [9.81, 19]], [[5, 16.46], [2.25, 15], [5, 9.81]]];
-    const tile = rect(5, 5, 19, 19, 1.5);
+    /* corners of the tilted square behind; only the tips past the front tile are drawn, filled, with clear space */
+    const K = [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + 12.4 * Math.cos(a), 12 + 12.4 * Math.sin(a)]; });
+    const tips = gap => (s, bold) => K.map((k, i) => {
+      const ax = i % 2 ? 0 : 1, line = 12 + (i < 2 ? 1 : -1) * (7 + gap(bold));
+      const cut = q => { const t = (k[ax] - line) / (k[ax] - q[ax]); return [n(k[0] + (q[0] - k[0]) * t), n(k[1] + (q[1] - k[1]) * t)]; };
+      return P([cut(K[(i + 3) % 4]), [n(k[0]), n(k[1])], cut(K[(i + 1) % 4])], s ? 0 : .5);
+    }).join('');
+    const wedges = tips(bold => bold ? 2.25 : 1.75);
+    const serif = [[7, 7.25], [10.75, 7.25], [10.75, 8.75], [9.65, 8.75], [9.65, 12.25], [10.75, 12.25], [10.75, 13.75], [7, 13.75], [7, 12.25], [8.1, 12.25], [8.1, 8.75], [7, 8.75]];
+    const parts = badge(rect(5, 5, 19, 19, 2), [
+      { line: L([7.75, 8], [10, 8]) + L([8.875, 8], [8.875, 13]) + L([7.75, 13], [10, 13]), shape: poly(serif, .2), move: 'i', pivot: [8.875, 13] },
+      letter([[13.75, 8], [16, 8], [16, 11.75], [14.75, 13], [13.5, 13]], { move: 'j', pivot: [15, 13] }, 1.6),
+      letter([[7.75, 16.25], [11, 16.25]], { move: 'bar' }, 1.5)
+    ]).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: rect(5.25, 5.25, 18.75, 18.75, 2) } : p);
     add('intellij-idea', 'The two letters are typed in turn as the cursor bar steps along under them', 'ide, jetbrains, java, editor, kotlin, development, code, logo', [
-      ...bumps.map(b => ({ line: open(b, .75), body: poly(b, .75), solid: poly(b, .75), tone: 3, move: 'back', pivot: [12, 12] })),
-      ...badge(tile, [
-        letter([[8.75, 7.75], [8.75, 12.5]], { move: 'i', pivot: [8.75, 12.5] }, 1.75),
-        letter([[15.25, 7.75], [15.25, 11.25], [14, 12.5], [12.5, 12.5]], { move: 'j', pivot: [14, 12.5] }, 1.75),
-        letter([[8.25, 16.25], [11, 16.25]], { move: 'bar' }, 1.5)
-      ])
+      { style: 'line', tone: 3, move: 'back', fill: wedges },
+      { style: 'solid', tone: 3, move: 'back', solid: tips(() => 1.25) },
+      ...parts
     ], {
       i: spr({ y: 1, sy: .75 }, { y: -.4 }, 40, 260),
-      bar: [[0, {}, 'io'], [260, {}, 'io'], [380, { x: 4.75 }], [640, { x: 4.75 }, 'io'], [800, {}], still()],
+      bar: [[0, {}, 'io'], [260, {}, 'io'], [380, { x: 5 }], [640, { x: 5 }, 'io'], [800, {}], still()],
       j: spr({ y: 1, sy: .75 }, { y: -.4 }, 380, 260),
-      back: spr({ s: .95 }, {}, 420, 420)
+      back: spr({ s: .96 }, { s: 1.01 }, 420, 420)
     });
   }
 
@@ -113,8 +122,8 @@
   }
 
   {
-    const a = 'M10.25 2.75C5.75 3.5 2.5 7.25 2.5 12C2.5 17 6 20.75 10.25 21.5C8.25 19.25 7.25 16.5 7.5 13C7.75 10 8.75 8.25 10.25 7.5Z';
-    const b = 'M13.75 21.25C18.25 20.5 21.5 16.75 21.5 12C21.5 7 18 3.25 13.75 2.5C15.75 4.75 16.75 7.5 16.5 11C16.25 14 15.25 15.75 13.75 16.5Z';
+    const a = 'M10.25 2.75C5.75 3.5 2.5 7.25 2.5 12C2.5 17 5.5 20.25 9.25 21.25L10.25 19.75C8.25 17.75 7.25 16 7.5 13C7.75 10 8.75 8.25 10.25 7.5Z';
+    const b = 'M13.75 21.25C18.25 20.5 21.5 16.75 21.5 12C21.5 7 18.5 3.75 14.75 2.75L13.75 4.25C15.75 6.25 16.75 8 16.5 11C16.25 14 15.25 15.75 13.75 16.5Z';
     add('json', 'The two halves of the ring chase each other round and lock again', 'data, format, braces, serialization, javascript object, config, api, logo', [
       shape(a, { move: 'a' }), shape(b, { tone: 2, move: 'b' })
     ], {
@@ -243,22 +252,28 @@
   }
 
   {
-    const dolphin = (tail = 'C19.25 16 21 17 21.5 18.5L21 19.75C19.5 19 18.5 19.75 17.75 21L16.5 20.75C16 19.5 16 18 16.25 16.5') =>
-      `M3 4.5C5.5 2.5 9.5 3 12.5 4.25L17 3.75C16 5 15.5 6.25 16 7.5C17.5 10 17.75 12.5 18.25 15${tail}C13 16 10.5 14 9.5 11.75C8.5 13 8.75 15 10 16.5C7 15.5 5.75 13 6 10.75C4.5 9 4 6.75 3 4.5Z`;
-    const up = 'C19.25 15.75 19.75 15.5 20.25 14.75L21 16C20.25 16.5 20.75 17.5 20.5 18.75L19.5 19C19 17.75 18 17 16.25 16.5';
-    const down = 'C18.75 16.5 19.5 18.5 19.25 20.5L18 21C17 20.5 16.25 21 15.25 21.5L14.5 20.5C15.25 19.5 15.75 18 16.25 16.5';
-    const eye = C(8.25, 7, 1.1);
-    const kick = f => morph([[220, f(up)], [420, f(down)], [600, f(up)]]);
-    add('mysql', 'The dolphin tail kicks and a splash flies off', 'database, sql, dolphin, relational, data store, tables, backend, logo', [
-      { style: 'line', line: dolphin(), body: dolphin(), move: 'tail' },
-      filled(dolphin() + eye, { move: 'fill' }),
-      { style: 'line', tone: 2, fill: eye },
-      filled(eye, { tone: 2, tones: ['duotone', 'tritone'] }),
-      { extra: true, tone: 2, move: 'splash', line: L([13, 19.5], [11, 21.5]) + L([20.5, 11.5], [21.75, 9.5]), solid: L([13, 19.5], [11, 21.5]) + L([20.5, 11.5], [21.75, 9.5]), width: 1.75 }
+    /* a side view, leaping to the upper left; the tail (from the stalk on) swings about [17.5, 12] by a degrees */
+    const dolphin = (a = 0) => {
+      const c = Math.cos(a * Math.PI / 180), d = Math.sin(a * Math.PI / 180);
+      const T = (x, y) => `${n(17.5 + (x - 17.5) * c - (y - 12) * d)} ${n(12 + (x - 17.5) * d + (y - 12) * c)}`;
+      return 'M2.5 8.25L5.25 6.75C6.5 4.5 9.5 3.25 12.75 4.25C14.5 2.75 16.5 2.25 19 2.75C17.25 3.75 16.75 5.25 17 6.75' +
+        `C19.25 9 20 12 ${T(19, 16)}C${T(19.75, 16.75)} ${T(20.75, 16.75)} ${T(21.5, 16.25)}L${T(21.75, 17.5)}C${T(21.25, 19)} ${T(20.25, 19.75)} ${T(18.75, 19.5)}` +
+        `C${T(18, 20.75)} ${T(17, 21.75)} ${T(15.5, 21.75)}L${T(14.75, 20.75)}C${T(15.75, 20)} ${T(16.5, 19)} ${T(16.75, 17.5)}` +
+        'C17 14.5 16 12.5 14.25 11.5C13 10.75 12 10.5 11 10.75C11 12.75 9.75 14.75 7.5 15.5L6.75 14.5C7.75 13 8 11.5 7.5 10.25C6.5 10 5.75 9.5 5.25 9L2.75 9.5Z';
+    };
+    const eye = C(8.5, 7, 1.1);
+    const kick = f => morph([[240, f(18)], [460, f(-8)], [640, f(9)]]);
+    add('mysql', 'The dolphin leaps as its body bends and its tail fluke kicks', 'database, sql, dolphin, relational, data store, tables, backend, logo', [
+      { move: 'leap', parts: [
+        { style: 'line', line: dolphin(), body: dolphin(), move: 'tail' },
+        filled(dolphin() + eye, { move: 'fill' }),
+        { style: 'line', tone: 2, fill: eye },
+        filled(eye, { tone: 2, tones: ['duotone', 'tritone'] })
+      ] }
     ], {
       tail: kick(t => dolphin(t)),
       fill: kick(t => dolphin(t) + eye),
-      splash: [[0, { o: 0 }], [380, { o: 0, x: .8, y: -.8 }, 'out'], [460, { o: 1 }], [640, { o: 1, x: -.6, y: .6 }], [800, { o: 0, x: -.8, y: .8 }], [900, { o: 0 }]]
+      leap: [[0, {}, 'io'], [180, { y: .5, r: 2 }, 'io'], [430, { x: -.4, y: -.6, r: -4 }, 'io'], [660, { y: .3, r: 1 }, 'io'], [800, {}], still()]
     });
   }
 
@@ -303,12 +318,15 @@
   {
     const moves = {}, cells = [[0, 2], [1, 2], [2, 2], [1, 1], [2, 1], [0, 0], [1, 0], [2, 0]];
     add('pnpm', 'The tiles slot in one after another from the bottom row', 'package manager, node, packages, tiles, blocks, install, monorepo, logo',
+      /* the stroke adds to the tile, so bold draws a smaller path: the gaps stay clear in every weight */
       [plate(rect(2, 2, 22, 22, 2)), ...cells.map(([i, j], k) => {
-        const x = 2.5 + i * 7.25, y = 2.5 + j * 7.25, d = rect(x, y, x + 4.5, y + 4.5, 1), move = 't' + k, pivot = [x + 2.25, y + 2.25];
+        const x = 4.5 + i * 7.5, y = 4.5 + j * 7.5, move = 't' + k;
+        const sq = h => rect(x - h, y - h, x + h, y + h, .75);
+        const d = (s, bold) => sq(bold ? 1.75 : 2.25)(s);
         const low = j === 2 || (i === 1 && j === 1), t = k * 60;
-        moves[move] = spr({ s: .4, y: -.8 }, { s: 1.15 }, t, 380);
-        return { move, pivot, parts: [
-          { line: d, solid: d, tone: low ? 2 : 1 },
+        moves[move] = spr({ s: .4, y: -.8 }, { s: 1.1 }, t, 380);
+        return { move, pivot: [x, y], parts: [
+          { line: d, solid: sq(2.75), tone: low ? 2 : 1 },
           ...(low ? [{ style: 'line', tone: 2, fill: d }] : [])
         ] };
       })], moves);
