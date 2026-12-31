@@ -72,18 +72,26 @@
     });
   }
 
-  /* paperclip: one wire, inner run first, then the outer */
+  /* paperclip: slides onto the edge of a sheet and grips it */
   {
     const inner = 'M16 6L7.6 14.6A2 2 0 0 0 10.4 17.4L18.8 8.8';
     const outer = 'M18.8 8.8A4 4 0 1 0 13.2 3.2L4.8 11.8A6 6 0 1 0 13.3 20.2L21.6 11.7';
+    const sheet = s => P([[4, 22], [4, 13], [20, 13], [20, 22]], R(s, 1.5), false);
     icon({
-      name: 'paperclip', does: 'The wire is bent into a paperclip, inner run first', src: 'Lucide paperclip',
+      name: 'paperclip', does: 'The clip slides onto a sheet of paper and grips it, then the sheet leaves', src: 'Lucide paperclip',
       keys: 'paperclip, attach, attachment, copy, paste, clipboard, clip, file',
+      act: 1000,
       parts: [
-        { tone: 1, move: 'outer', body: outer, line: outer, solid: outer, width: 3.25 },
-        { tone: 2, move: 'inner', line: inner, solid: inner, width: 3 }
+        { move: 'clip', parts: [
+          { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
+          { tone: 2, line: inner, solid: inner, width: 3 }
+        ] },
+        { extra: true, tone: 3, move: 'sheet', line: sheet, solid: sheet, width: 1.75 }
       ],
-      moves: { inner: draw(40, 200), outer: [[0, {}], [20, { o: 0 }], [200, { o: 0, d: 0 }], [230, { d: .05 }, 'io'], [440, {}], [500, {}]] }
+      moves: {
+        clip: [[0, {}, 'io'], [200, { s: .75, y: -2.5 }, 'io'], [440, { s: .75, y: 1.5 }], [760, { s: .75, y: 1.5 }, 'io'], [960, {}], [1000, {}]],
+        sheet: [[0, { o: 0 }], [80, { o: 0, y: 1 }, 'out'], [240, { o: 1 }], [640, { o: 1 }, 'in'], [780, { o: 0, y: 1 }], [1000, { o: 0 }]]
+      }
     });
   }
 

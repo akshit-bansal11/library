@@ -159,9 +159,9 @@
 {
   const board = s => box(2, 4, 22, 20, s ? 0 : 3);
   /* two staggered rows of four over a short space bar; in bold the keys stay 1.5 apart */
-  const keys = [8.2, 12].flatMap((y, row) => [0, 1, 2, 3].map(i => [n(5.7 + 1.2 * row + 3.8 * i), y]));
+  const keys = [8.625, 12.375].flatMap((y, row) => [0, 1, 2, 3].map(i => [5.625 + 1.5 * row + 3.75 * i, y]));
   const key = (x, y, h) => s => box(x - h, y - h, x + h, y + h, s ? 0 : .7);
-  const space = s => box(8.5, 14.75, 15.5, 17.25, s ? 0 : 1);
+  const space = s => box(9, 15, 15, 17.25, s ? 0 : 1);
   const at = [12, 16];
   const press = t => t === 0 ? [[0, {}, 'out'], [40, { y: 1.2 }, 'io'], [100, {}], [500, {}]]
     : [[0, {}], [t, {}, 'out'], [t + 40, { y: 1.2 }, 'io'], [t + 100, {}], [500, {}]];
@@ -170,10 +170,10 @@
     keys: 'keys, typing, type, input, shortcuts, text entry, hotkeys, hardware',
     parts: [
       { move: 'board', parts: [
-        { line: board, body: board, solid: board, cuts: [...keys.map(([x, y], i) => ({ d: key(x, y, 1.15), move: 'k' + i })), { d: space, move: 'bar', pivot: at }] },
+        { line: board, body: board, solid: board, cuts: [...keys.map(([x, y], i) => ({ d: key(x, y, 1.125), move: 'k' + i })), { d: space, move: 'bar', pivot: at }] },
         ...keys.map(([x, y], i) => ({ tone: 2, style: 'line', move: 'k' + i, fill: (s, b) => key(x, y, b ? 1.1 : .85)(s) })),
-        ...keys.map(([x, y], i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: key(x, y, 1.15) })),
-        { tone: 2, move: 'bar', pivot: at, line: L([9.75, 16], [14.25, 16]) },
+        ...keys.map(([x, y], i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: key(x, y, 1.125) })),
+        { tone: 2, move: 'bar', pivot: at, line: L([9.75, 16.125], [14.25, 16.125]) },
         { tone: 3, tones: ['duotone', 'tritone'], move: 'bar', pivot: at, solid: space }
       ] }
     ],
@@ -192,10 +192,10 @@
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
   const buttons = [['b1', 14.75, 12.25], ['b2', 17.5, 9.5]];
   icon({
-    name: 'gamepad', does: 'The pad rocks while the d-pad and then the two buttons are pressed', src: 'Lucide gamepad-2, redrawn',
+    name: 'gamepad', does: 'The d-pad and then the two buttons are pressed', src: 'Lucide gamepad-2, redrawn',
     keys: 'controller, game, joystick, play, gaming, console, d-pad, buttons',
     parts: [
-      { move: 'pad', pivot: [12, 12.75], parts: [
+      { parts: [
         { line: pad, body: pad, solid: pad, cuts: [{ d: cross, move: 'cross', pivot: [8, 10.75] }, ...buttons.map(([m, x, y]) => ({ d: dot(x, y, 1.35), move: m, pivot: [x, y] }))] },
         { tone: 2, move: 'cross', pivot: [8, 10.75], line: L([8, 8.5], [8, 13]) + L([5.75, 10.75], [10.25, 10.75]) },
         { tone: 2, tones: ['duotone', 'tritone'], move: 'cross', pivot: [8, 10.75], solid: cross },
@@ -204,7 +204,6 @@
       ] }
     ],
     moves: {
-      pad: [[0, {}, 'io'], [120, { r: -14 }, 'io'], [260, { r: 12 }, 'io'], [390, { r: -5 }, 'io'], [500, {}]],
       cross: [[0, {}], [60, {}, 'out'], [120, { s: .6 }, 'io'], [200, {}], [500, {}]],
       b1: [[0, {}], [180, {}, 'in'], [230, { s: .3 }, 'out'], [290, { s: 1.4 }, 'io'], [350, {}], [500, {}]],
       b2: [[0, {}], [270, {}, 'in'], [320, { s: .3 }, 'out'], [380, { s: 1.4 }, 'io'], [440, {}], [500, {}]]
