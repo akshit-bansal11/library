@@ -349,7 +349,8 @@
     const outline = d => (s, b) => b ? rim : f(d), solidF = d => (s, b) => b ? inner(d) : '';
     const dip = g => [[0, {}, 'io'], [280, { m: g(2.5) }, 'io'], [560, { m: g(-1.2) }, 'io'], [740, { m: g(.4) }, 'io'], [880, {}], [900, {}]];
     add('facebook', 'The head of the f dips into the disc and springs back up', 'meta, social, network, friends, page, share, follow, logo', [
-      { style: 'line', line: outline(0), body: f(0), move: 'rise' },
+      { style: 'line', body: f(0), move: 'whole' },
+      { style: 'line', line: outline(0), move: 'rise' },
       { style: 'line', tone: 2, fill: solidF(0), move: 'drop' },
       { style: 'solid', solid: f(0), move: 'whole' },
       /* the white of the f, soft, in tri */
@@ -393,14 +394,15 @@
     const band = (a, b) => N(a, b)[2], steps = g => [[0, {}, 'io'], [280, { m: g(8, 2) }, 'io'], [520, {}, 'io'], [800, { m: g(2, 8) }, 'io'], [1040, {}], [1100, {}]];
     const fold = i => [[0, {}, 'io'], [280, { m: N(8, 2)[i] }, 'io'], [520, {}, 'io'], [800, { m: N(2, 8)[i] }, 'io'], [1040, {}], [1100, {}]];
     add('netflix', 'The ribbon folds down the first post and then down the second', 'streaming, movies, series, shows, video, watch, binge, logo', [
-      { style: 'line', line: lines(2, 2, 0), body: out, move: 'all' },
+      { style: 'line', body: out, move: 'shell' },
+      { style: 'line', line: lines(2, 2, 0), move: 'all' },
       { style: 'line', line: lines(2, 2, 1), move: 'edge' },
       { style: 'line', fill: heavy(2, 2, cut), move: 'stubs' },
       { style: 'line', tone: 2, fill: heavy(2, 2, band), move: 'strip' },
       { style: 'solid', solid: posts, move: 'posts' },
       { style: 'solid', tone: 2, solid: ribbon, move: 'ribbon' }
     ], {
-      all: steps((a, b) => lines(a, b, 0)), edge: steps((a, b) => lines(a, b, 1)), ribbon: fold(2), posts: fold(3),
+      shell: fold(0), all: steps((a, b) => lines(a, b, 0)), edge: steps((a, b) => lines(a, b, 1)), ribbon: fold(2), posts: fold(3),
       stubs: steps((a, b) => heavy(a, b, cut)), strip: steps((a, b) => heavy(a, b, band))
     }, 1100);
   }
