@@ -200,7 +200,7 @@
     const small = [[11, 2], [12.4, 2], [18.2, 7.4], [13.7, 12], [18.2, 16.6], [12.4, 22], [11, 22], [11, 14.7], [7.4, 18.2], [6, 16.8], [10.9, 12], [6, 7.2], [7.4, 5.8], [11, 9.3]];
     const k = ([x, y]) => [n(12 + (x - 12) * .8), n(12 + (y - 12) * .8)];
     const glyph = s => P(small.map(k), R(s, .3)) + [[[13, 9.8], [15.5, 7.35], [13, 4.9]], [[13, 19.1], [15.5, 16.65], [13, 14.2]]].map(t => P(t.map(k))).join('');
-    const badge = rect(3.5, 1.5, 20.5, 22.5, 8);
+    const badge = () => box(3.5, 1.5, 20.5, 22.5, 8);
     add('bluetooth', 'A signal dot pulses out of each side of the rune', 'wireless, pairing, connect, radio, device, headphones, signal, rune', [
       { line: rune },
       plate(badge),
@@ -236,7 +236,7 @@
   }
 
   {
-    const arms = [[[12, 7.25], [20.8, 7.25]], [[7.89, 14.375], [3.49, 6.75]], [[16.11, 14.375], [11.71, 22]]];
+    const arms = [[[12, 7.25], [20.5, 7.25]], [[7.89, 14.375], [3.64, 7.01]], [[16.11, 14.375], [11.86, 21.74]]];
     const spin = (x, y, a) => { const c = Math.cos(a), q = Math.sin(a); return n(12 + (x - 12) * c - (y - 12) * q) + ' ' + n(12 + (x - 12) * q + (y - 12) * c); };
     const slits = [0, 1, 2].map(i => { const p = (x, y) => spin(x, y, i * Math.PI * 2 / 3); return `M${p(12, 7)}L${p(20.93, 7)}A10.25 10.25 0 0 1 ${p(21.54, 8.2)}L${p(16.3, 8.2)}A5 5 0 0 0 ${p(12, 7)}Z`; });
     const ring = C(12, 12, 5) + C(12, 12, 3.9);
@@ -256,11 +256,17 @@
     const hook = a => () => `M17.5 6.1C16 6.1 15 7.2 15 8.6C15 10.1 16 10.8 16.9 11.8Q17 12 16.8 12.2L15 ${n(14.1 + a)}Q14.8 ${n(14.3 + a)} 14.6 ${n(14.1 + a)}C13.2 12.6 12.3 11.2 12.3 9.4C12.3 7.2 14 5.5 16.1 5.5Z`;
     const d = swoosh(0, 0), inked = (a, b) => () => swoosh(a, b)() + hook(a)(), two = ['duotone', 'tritone'];
     add('comet', 'The inner and middle hooks stretch in turn like a tail and spring back', 'browser, perplexity, web, internet, meteor, swoosh, tail, logo', [
-      { style: 'line', line: d, body: d, move: 'tail' },
+      { style: 'line', line: (s, b) => b ? '' : d, body: d, move: 'tail' },
+      stroke((s, b) => b ? 'M20.6 7C19 4.2 16.3 2.9 13 2.9C7.5 3 3.7 7.3 3.7 12.6C3.7 15.9 5 18.7 7.5 21' : '', { move: 'f' }),
+      stroke((s, b) => b ? 'M18.6 6.2C17.6 5.6 16.4 5.4 15 5.5C10.8 5.7 8.1 8.2 8.1 11.5C8.1 14 9.3 16 11.3 17.6' : '', { move: 'n' }),
+      stroke((s, b) => b ? 'M16.6 8.2C14.4 8 13 9.6 13.4 11Q13.8 12.1 14.9 12.9' : '', { tone: 2, move: 'head' }),
       { style: 'solid', tones: ['normal'], solid: d, move: 'tail' },
       { style: 'solid', tones: two, solid: inked(0, 0), move: 'cut' },
       { style: 'solid', tones: two, tone: 2, solid: hook(0), move: 'hk' }
-    ], Object.fromEntries([['tail', swoosh], ['cut', inked], ['hk', hook]].map(([k, f]) => [k, [[0, {}, 'io'], [130, { m: f(1.6, 0) }, 'io'], [260, { m: f(-.5, 1.6) }, 'io'], [370, { m: f(0, -.5) }, 'io'], [460, { m: f(0, 0) }], [500, {}]]])));
+    ], {
+      ...Object.fromEntries([['tail', swoosh], ['cut', inked], ['hk', hook]].map(([k, f]) => [k, [[0, {}, 'io'], [130, { m: f(1.6, 0) }, 'io'], [260, { m: f(-.5, 1.6) }, 'io'], [370, { m: f(0, -.5) }, 'io'], [460, { m: f(0, 0) }], [500, {}]]])),
+      f: spring({ r: -3 }, { r: 1 }, 130, 340), n: spring({ r: -6 }, { r: 2 }, 70, 290), head: spring({ s: 1.12 }, { s: .95 }, 0, 260)
+    });
   }
 
   {
@@ -278,8 +284,9 @@
 
   {
     const page = s => s ? 'M2 2H22V17.25L17.25 22H2Z' : 'M3.6 2H20.4Q22 2 22 3.6V17.25L17.25 22H3.6Q2 22 2 20.4V3.6Q2 2 3.6 2Z';
-    const inner = rect(6.75, 6.75, 17.25, 17.25, .4);
-    const three = 'M8.9 9.25H11.3L9.8 11.4C12 11.4 12 14.75 10 14.75Q9.1 14.75 8.7 14.1', one = open([[13, 10.4], [14.75, 9.25], [14.75, 14.75]]);
+    const inner = (s, b) => (b ? rect(5.5, 5.5, 18.5, 18.5, .4) : rect(6.75, 6.75, 17.25, 17.25, .4))(s);
+    const three = (s, b) => b ? 'M8.4 8.9H11.3L9.7 11.5C12.4 11.5 12.4 15.1 10 15.1Q9 15.1 8.5 14.5' : 'M8.9 9.25H11.3L9.8 11.4C12 11.4 12 14.75 10 14.75Q9.1 14.75 8.7 14.1';
+    const one = (s, b) => open(b ? [[13.6, 10.2], [15.4, 8.9], [15.4, 15.1]] : [[13, 10.4], [14.75, 9.25], [14.75, 14.75]])(s, b);
     const fold = poly([[17.25, 17.25], [22, 17.25], [17.25, 22]], .5);
     const at = { tone: 2, move: 'day', pivot: [12, 12] };
     add('google-calendar', 'The date flips over and the folded corner turns down', 'calendar, date, schedule, events, meetings, agenda, 31, logo', [
@@ -489,8 +496,8 @@
     const beak = poly([[10.2, 7.4], [12.2, 6.2], [14.5, 7.3], [12.3, 8.9]], .7);
     const lid = { move: 'blink', pivot: [12, 5.3] };
     add('linux', 'The penguin waddles: its feet tap in turn and its eyes blink', 'penguin, tux, operating system, open source, kernel, terminal, server, logo', [
-      { line: body, body, solid: body, cuts: [...eyes.map(d => ({ d, ...lid })), { d: beak(false) }, { d: belly }] },
-      stroke((s, b) => b ? '' : belly, { tone: 2 }),
+      { line: (s, b) => 'M7.6 14.6C7 12.8 7.5 11.1 8.6 9.7C9.5 8.5 9.7 7.7 9.7 6.6C9.7 4.3 9.8 2 12.2 2C15 2 15.2 4.4 15.15 6.6C15.1 8.2 16 8.9 17 10.3C17.9 11.6 18.1 13 17.8 14.7M10.3 19Q12 19.6 13.7 19.2', body, solid: body, cuts: [...eyes.map(d => ({ d, ...lid })), { d: beak(false) }, { d: belly }] },
+      stroke((s, b) => b ? '' : 'M10.4 9.9C10 11.4 9.3 12.4 9.1 13.9M13.9 9.9C14.2 11.4 15.3 12.5 15.4 14', { tone: 2 }),
       chip(lf, { tone: 2, move: 'lf' }), chip(rf, { tone: 2, move: 'rf' }),
       ...eyes.map(d => ({ style: 'line', tone: 2, ...lid, fill: d })),
       { style: 'line', tone: 2, fill: beak },
@@ -513,7 +520,14 @@
     const moves = {};
     [0, 1, 2, 3].forEach(i => { moves['p' + i] = spring({ s: .7 }, { s: 1.05 }, i * 80, 230); });
     add('windows', 'The four panes light up in turn round the window', 'microsoft, operating system, desktop, pc, panes, start menu, computer, logo',
-      panes.map((p, i) => shape(poly(p, .3), { tone: i % 2 + 1, move: 'p' + i, pivot: [i === 1 || i === 2 ? 17 : 6, i > 1 ? 17 : 7] })), moves);
+      panes.flatMap((p, i) => {
+        const at = { tone: i % 2 + 1, move: 'p' + i, pivot: [i === 1 || i === 2 ? 17 : 6, i > 1 ? 17 : 7] };
+        const big = poly(p.map(([x, y], k) => [n(x + (k === 1 || k === 2 ? .3 : -.3)), n(y + (k > 1 ? .3 : -.3))]), .3);
+        return [
+          { line: (s, b) => b ? '' : poly(p, .3)(s), ...(i % 2 ? {} : { body: poly(p, .3) }), solid: poly(p, .3), ...at },
+          { style: 'line', ...at, fill: (s, b) => b ? big(s) : '' }
+        ];
+      }), moves);
   }
 
   {
