@@ -217,7 +217,7 @@
         { line: shape, body: shape },
         { style: 'solid', solid: shape, cuts: [{ d: rc(4, 8.5, 17, 15.5, 1) }] },
         { extra: true, style: 'line', move: 'fill', pivot: [4, 12], fill: rc(4, 8.5, 17, 15.5, 1) },
-        { extra: true, style: 'solid', move: 'fill', pivot: [4, 12], fill: rc(4, 8.5, 17, 15.5, 1) },
+        { extra: true, tone: 2, style: 'solid', move: 'fill', pivot: [4, 12], fill: rc(4, 8.5, 17, 15.5, 1) },
         { tone: 2, fill: bolt }, nub
       ],
       moves: { fill: [[0, hid], [30, { o: .35, sx: 0 }, 'io'], [340, { o: .35 }], [420, { o: .35 }], [500, hid]] }
@@ -381,18 +381,19 @@
       sl: [[0, {}], [40, hid], [90, { o: 0, d: 0 }], [110, { d: 0 }, 'out'], [300, {}], [340, hid], [390, hid], [400, {}], [500, {}]]
     }
   });
+  /* the same commands as the open ring, its gap almost shut */
+  const shut = 'M13 4.31A8.5 8.5 0 1 1 11 4.31';
   icon({
-    name: 'power', does: 'The ring draws, the stem drops in and a wave goes out', src: 'Lucide power',
+    name: 'power', does: 'The stem is pressed into the ring, the ring closes round it, then both spring back', src: 'Lucide power',
     keys: 'on, off, shutdown, switch, standby, turn off, restart, energy',
+    act: 800,
     parts: [
       { body: C(12, 12.75, 8.5) }, bar('M17.75 6.5A8.5 8.5 0 1 1 6.25 6.5', { tone: 1, move: 'ring' }),
-      bar(L([12, 2.5], [12, 12]), { move: 'stem' }),
-      extra('wave', C(12, 12.5, 8.5), {}, 1)
+      bar(L([12, 2.5], [12, 12]), { move: 'stem' })
     ],
     moves: {
-      ring: [[0, {}], [40, hid], [60, { o: 0, d: 0 }], [80, { d: .02 }, 'io'], [260, {}], [500, {}]],
-      stem: [[0, {}], [40, hid], [220, { o: 0, y: -4 }, 'in'], [310, { y: 1 }, 'io'], [380, {}], [500, {}]],
-      wave: [[0, hid], [310, { o: 0 }], [320, { o: .8 }, 'out'], [470, { o: 0, s: 1.3 }], [500, hid]]
+      ring: [[0, {}, 'io'], [260, { m: shut }], [430, { m: shut }, 'io'], [640, {}], [800, {}]],
+      stem: [[0, {}, 'io'], [240, { y: 3.5 }], [430, { y: 3.5 }, 'io'], [620, { y: -.6 }, 'io'], [760, {}], [800, {}]]
     }
   });
   {

@@ -37,17 +37,18 @@ const ACT = 500, REST = 1500;
 const EASE = { out: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.6,0,.9,.4)', io: 'cubic-bezier(.65,0,.35,1)', linear: 'linear' };
 
 /* One @keyframes rule. A key is [ms, state, ease]; what a state does not name is at rest. */
-function keyframes(name, keys, total) {
+function keyframes(name, keys, act, total, base, geo) {
   const uses = (...p) => keys.some(k => p.some(q => q in k[1]));
   const move = uses('x', 'y', 'r', 'k', 's', 'sx', 'sy'), fade = uses('o'), draw = uses('d');
   const frame = (at, v, ease) => at + '{' + [
     move && `transform:translate(${v.x ?? 0}px,${v.y ?? 0}px) rotate(${v.r ?? 0}deg) skewY(${v.k ?? 0}deg) scale(${v.sx ?? v.s ?? 1},${v.sy ?? v.s ?? 1})`,
     fade && `opacity:${v.o ?? 1}`,
     draw && `stroke-dashoffset:${n(1 - (v.d ?? 1))}`,
+    base !== undefined && `d:path("${'m' in v ? geo(v.m) : base}")`,
     ease && `animation-timing-function:${EASE[ease]}`
   ].filter(Boolean).join(';') + '}';
   let out = keys.map(([t, v, e]) => frame(n(t / total * 100) + '%', v, e || 'linear')).join('');
-  if (total > ACT) out += frame('100%', keys[keys.length - 1][1]);
+  if (keys[keys.length - 1][0] < total) out += frame('100%', keys[keys.length - 1][1]);
   return `@keyframes ${name}{${out}}`;
 }
 
@@ -64,9 +65,9 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const sharp = corner === 'sharp', solid = !weight[2], bold = weight[0] === 'bold';
   const geo = g => typeof g === 'function' ? g(sharp, bold) : g;
   const classes = new Map(), masks = [];
-  const moveClass = (move, pivot = [12, 12]) => {
-    const key = move + '@' + pivot;
-    if (!classes.has(key)) classes.set(key, { id: '§c' + classes.size, frames: '§k' + classes.size, move, pivot });
+  const moveClass = (move, pivot = [12, 12], base) => {
+    const key = move + '@' + pivot + (base === undefined ? '' : '|' + base);
+    if (!classes.has(key)) classes.set(key, { id: '§c' + classes.size, frames: '§k' + classes.size, move, pivot, base });
     return classes.get(key).id;
   };
   const wrap = (chain, inner, extra) => chain.reduceRight((body, [move, pivot], i) =>
@@ -82,7 +83,10 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const layers = { fill: [], 1: [], 2: [], 3: [], extra: [] };
   const walk = (parts, chain) => {
     for (const p of parts) {
-      const own = anim && p.move ? [...chain, [p.move, p.pivot]] : chain;
+      /* A move with `m` (a path) reshapes the leaf itself, so its class goes on the <path>, not on a wrapping group. */
+      const morph = anim && p.move && !p.parts && ic.moves[p.move].some(k => 'm' in k[1]);
+      const own = anim && p.move && !morph ? [...chain, [p.move, p.pivot]] : chain;
+      const shaped = d => morph ? ` class="${moveClass(p.move, p.pivot, d)}"` : '';
       if (p.parts) { walk(p.parts, own); continue; }
       if ((p.extra && !anim) || (p.tones && !p.tones.includes(tone)) || (p.style && p.style !== (solid ? 'solid' : 'line'))) continue;
       const t = (solid ? p.solidTone : null) ?? p.tone ?? 1;
@@ -93,8 +97,8 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
       };
       /* Line styles with an accent: a 'lit' part takes the accent, in place of a 'halo' body that would only ring it. */
       const colour = p.lit && !solid && (duo || tri) && accent ? accent : paint(t);
-      const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
-      const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
+      const filled = d => `<path${shaped(d)} d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
+      const stroked = (d, width) => `<path${shaped(d)} d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
       if (p.fill) put(t, filled(geo(p.fill)));
       if (solid) {
         if (!p.solid) continue;
@@ -113,7 +117,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         put(t, mask ? el.replace('<path', '<path' + mask) : el);
       } else {
         if (p.body && (duo || tri) && !(p.halo && accent)) {
-          layers.fill.push(wrap(own, `<path d="${geo(p.body)}" fill="${accent || ink}"/>`));
+          layers.fill.push(wrap(own, `<path${shaped(geo(p.body))} d="${geo(p.body)}" fill="${accent || ink}"/>`));
         }
         if (p.line) put(t, stroked(geo(p.line)));
       }
@@ -127,8 +131,8 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   body += layers.extra.join('');
 
   if (anim) {
-    const speed = anim.speed || 1, loop = anim.mode === 'loop';
-    const total = loop ? ACT + REST : ACT;
+    const speed = anim.speed || 1, loop = anim.mode === 'loop', act = ic.act || ACT;
+    const total = loop ? act + REST : act;
     const list = [...classes.values()];
     const run = c => `animation:${c.frames} ${total * speed}ms ${loop ? 'infinite ' : ''}both`;
     const css = list.map(c => {
@@ -136,7 +140,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         ? ['svg:hover', 'svg:focus', '.ic-host:hover', '.ic-host:focus', '.ic-host:focus-within'].map(h => `${h} .${c.id}`).join(',')
         : '.' + c.id;
       return `.${c.id}{transform-box:view-box;transform-origin:${c.pivot[0]}px ${c.pivot[1]}px}${when}{${run(c)}}` +
-        keyframes(c.frames, ic.moves[c.move], total);
+        keyframes(c.frames, ic.moves[c.move], act, total, c.base, geo);
     }).join('') + `svg[data-animate=off] :is(${list.map(c => '.' + c.id).join(',')}){animation:none!important}` +
       `@media (prefers-reduced-motion:reduce){${list.map(c => '.' + c.id).join(',').replace(/^/, 'svg :is(') + ')'}{animation:none!important}}`;
     body = `<style>${css}</style>` + body;

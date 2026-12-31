@@ -381,6 +381,7 @@ if (params.has('strip') || params.has('sheet')) document.documentElement.style.o
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
 if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
+if (params.has('motion')) { document.documentElement.style.overflow = 'auto'; motion(params.get('motion')); }
 if (params.has('selftest')) selftest(params.get('selftest'));
 
 /* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
@@ -396,11 +397,28 @@ function contact(names) {
       styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
 }
 
+/* ?motion=<icon,icon>: one row per icon, eight moments of its act in line and solid rounded normal at 64 px. */
+function motion(names) {
+  near.disconnect();
+  const cols = '150px repeat(16,68px)';
+  let k = 0;
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
+    ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => `<span>${w} ${i + 1}</span>`)).join('') + '</div>' +
+    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
+      `<div style="display:grid;grid-template-columns:${cols};height:72px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
+      ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => {
+        const id = 'm' + k++, t = Math.round((ic.act || 500) * (i + .5) / 8);
+        return `<span id="${id}">` + svg(ic, WEIGHTS.find(x => x[0] === w), 'rounded', 'normal', 64, null, { mode: 'once' }).replaceAll(`ic-${ic.name}-`, `ic-${ic.name}-${id}-`) +
+          `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
+      })).join('') + '</div>').join('');
+}
+
 /* ?strip=<icon>: eight moments of the act in six styles. */
 function strip(name) {
   near.disconnect(); // the table goes: nothing left to fill
   const ic = ICONS.find(i => i.name === name);
-  const times = [0, 70, 140, 200, 260, 320, 400, 500];
+  const times = Array.from({ length: 8 }, (_, i) => Math.round((ic.act || 500) * i / 7));
   const styles = ['line', 'bold', 'solid'].flatMap(w => TONES.map(t => t[0]).map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
   let k = 0;
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
@@ -461,13 +479,17 @@ async function selftest(only) {
       check(!names.has(name) || names.get(name) === content, 'conflict ' + name);
       names.set(name, content);
     }
+    /* a path can only morph into one with the same commands */
+    for (const [, block] of css.matchAll(/@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}/g)) {
+      check(new Set([...block.matchAll(/d:path\("([^"]*)"\)/g)].map(m => m[1].replace(/[^A-Za-z]/g, ''))).size < 2, 'morph commands ' + where);
+    }
     const reduced = css.split('@media (prefers-reduced-motion:reduce)')[1] || '';
     check(/animation:none!important/.test(reduced) && [...s.matchAll(/ class="([^"]*)"/g)].every(m => reduced.includes('.' + m[1])), 'reduced motion ' + where);
     if (mode !== 'once') continue;
     stage.innerHTML = s;
     const anims = stage.getAnimations({ subtree: true });
     check(anims.length === new Set([...s.matchAll(/ class="([^"]*)"/g)].flatMap((m, i, a) => [m[1] + '#' + a.slice(0, i).filter(x => x[1] === m[1]).length])).size, 'animation count ' + where);
-    for (const t of [0, 500]) {
+    for (const t of [0, ic.act || 500]) {
       anims.forEach(a => { a.pause(); a.currentTime = t; });
       for (const a of anims) {
         const el = a.effect.target, cs = getComputedStyle(el);
@@ -598,7 +620,7 @@ async function selftest(only) {
     check(file.includes('data-animate="on"'), 'no switch ' + what);
     const off = await pixels(at_ms(file.replace('data-animate="on"', 'data-animate="off"'), 130));
     check(diff(off, rest) < 2, 'off is not the still ' + what);
-    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t)), rest) > 1) return;
+    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t * (ic.act || 500) / 500)), rest) > 1) return;
     check(false, 'on does not move ' + what);
   }));
   lap('switch');
@@ -608,13 +630,17 @@ async function selftest(only) {
   const onEdge = px => { for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if ((x < 2 || y < 2 || x > 93 || y > 93) && px[(y * 96 + x) * 4 + 3] > 32) return true; return false; };
   const edges = [];
   for (const ic of SUBJECT) if (!LEAVES.includes(ic.name)) await Promise.all(CORNERS.map(async k => {
-    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) if (onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t), 96))) { edges.push(`${ic.name}(${k} ${t})`); return; }
+    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) if (onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96))) { edges.push(`${ic.name}(${k} ${t})`); return; }
   }));
   check(!edges.length, 'ink on the edge');
   lap('edges');
+  /* Still-picture parts that are gone within 40 ms of the start: listed for the owner, not failed. */
+  const gone = (ic, parts) => parts.some(p => (!p.extra && p.move && ic.moves[p.move].some(([t, v]) => t <= 40 && v.o === 0)) ||
+    (p.parts && gone(ic, p.parts)) || (p.cuts || []).some(c => !c.extra && c.move && ic.moves[c.move].some(([t, v]) => t <= 40 && v.o === 0)));
+  const vanish = ICONS.filter(ic => gone(ic, ic.parts)).map(ic => ic.name).sort();
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''} VANISH ${vanish.join(' ')}`;
   document.body.prepend(out);
 }
 </script>

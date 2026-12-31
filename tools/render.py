@@ -19,11 +19,12 @@ def shoot(query, width, height, out):
 
 
 def contact_sheets(names):
-    """review/contact-<n>.png: 24 icons each."""
+    """review/contact-<n>.png (stills) and motion-<n>.png (the act), 24 icons each."""
     REVIEW.mkdir(exist_ok=True)
     for n in range(0, len(names), 24):
         part = names[n:n + 24]
         shoot(f"?contact={','.join(part)}&theme=light", 886, 36 + 81 * len(part), REVIEW / f"contact-{n // 24 + 1:02}.png")
+        shoot(f"?motion={','.join(part)}&theme=light", 1254, 36 + 73 * len(part), REVIEW / f"motion-{n // 24 + 1}.png")
 
 
 def main(wanted):
