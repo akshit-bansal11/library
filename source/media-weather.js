@@ -227,18 +227,21 @@
 
   /* vinyl */
   {
-    const c = [9.75, 13.25], disc = C(c[0], c[1], 7.75), label = C(c[0], c[1], 3);
-    const marks = 'M5.25 13.25A4.5 4.5 0 0 1 9.75 8.75M14.25 13.25A4.5 4.5 0 0 1 9.75 17.75';
-    const wedge = 'M4.5 13.25A5.25 5.25 0 0 1 9.75 8V9.5A3.75 3.75 0 0 0 6 13.25ZM15 13.25A5.25 5.25 0 0 1 9.75 18.5V17A3.75 3.75 0 0 0 13.5 13.25Z';
+    const c = [9.75, 13.25], disc = C(c[0], c[1], 7.75);
+    const at = (r, deg) => [n(c[0] + r * Math.cos(deg * Math.PI / 180)), n(c[1] + r * Math.sin(deg * Math.PI / 180))].join(' ');
+    const spans = [[190, 250], [10, 70]];
+    const grooves = spans.map(([a, b]) => `M${at(5, a)}A5 5 0 0 1 ${at(5, b)}`).join('');
+    const wedge = spans.map(([a, b]) => `M${at(5.5, a)}A5.5 5.5 0 0 1 ${at(5.5, b)}L${at(4.25, b)}A4.25 4.25 0 0 0 ${at(4.25, a)}Z`).join('');
     const arm = open([[20.25, 4.5], [20.25, 11.5], [18.25, 15]], 1.5);
     add({
       name: 'vinyl', does: 'The record turns under a still tone arm and its light marks go round', src: 'own',
       keys: 'record player, turntable, album, lp, music, disc, dj, analog',
       parts: [
         { line: disc, body: disc, solid: disc, cuts: [{ d: C(c[0], c[1], 2.75) }, { d: wedge, move: 'spin', pivot: c }] },
-        { tone: 2, style: 'line', line: label },
-        { tone: 2, fill: C(c[0], c[1], 1.25) },
-        { tone: 3, style: 'line', move: 'spin', pivot: c, line: marks },
+        { tone: 2, style: 'line', line: (s, b) => C(c[0], c[1], b ? 2 : 2.5) },
+        { tone: 2, fill: (s, b) => b && !s ? '' : C(c[0], c[1], 1.25) },
+        { tone: 3, style: 'line', move: 'spin', pivot: c, line: (s, b) => b ? '' : grooves },
+        { tone: 3, style: 'line', move: 'spin', pivot: c, fill: (s, b) => b ? wedge : '' },
         { tone: 2, ...stroke(arm, { width: 2 }) },
         { tone: 2, fill: C(20.25, 4.5, 1.75) }
       ],
@@ -246,14 +249,19 @@
     });
   }
 
-  /* equalizer */
+  /* equalizer: bold draws each bar as one thick stroke, so the gaps stay open */
   {
     const bars = [[2.5, 10], [7.75, 3], [13, 13], [18.25, 7]];
     const beat = [[.4, 1.2, .6], [.8, .35, .9], [1.5, .5, 1.2], [.5, 1.1, .4]];
     add({
       name: 'equalizer', does: 'Four bars rise and fall out of step, each from the floor', src: 'own',
       keys: 'audio levels, bars, music, sound, meter, mixer, frequency, playing',
-      parts: bars.map(([x, y], i) => ({ tone: [1, 2, 3, 2][i], move: 'b' + i, pivot: [x + 1.625, 21], line: rect(x, y, x + 3.25, 21, 1.25), solid: rect(x, y, x + 3.25, 21, 1.25), body: inset(quad(x, y, x + 3.25, 21)) })),
+      parts: bars.map(([x, y], i) => ({
+        tone: [1, 2, 3, 2][i], move: 'b' + i, pivot: [x + 1.625, 21],
+        line: (s, b) => b ? L([x + 1.625, y + 1], [x + 1.625, 20]) : box(x, y, x + 3.25, 21, R(s, 1.25)),
+        body: (s, b) => b ? (i ? '' : box(x - .25, y, x + 3.5, 21, R(s, 1.25))) : inset(quad(x, y, x + 3.25, 21))(s, b),
+        solid: rect(x - .25, y, x + 3.5, 21, .75)
+      })),
       moves: Object.fromEntries(beat.map((h, i) => ['b' + i, [[0, {}, 'io'], [100 + i * 15, { sy: h[0] }, 'io'], [220 + i * 15, { sy: h[1] }, 'io'], [340 + i * 15, { sy: h[2] }, 'io'], [480, {}], [500, {}]]]))
     });
   }
@@ -339,20 +347,20 @@
     });
   }
 
-  /* headphones-reel */
+  /* headphones-reel: a hub and four holes; bold is a filled reel, so the holes stay open */
   {
-    const c = [12, 14.5], reel = C(12, 14.5, 4), band = 'M4 15V11A8 8 0 0 1 20 11V15';
-    const holes = [-90, 30, 150].map(d => C(n(12 + 2.1 * Math.cos(d * Math.PI / 180)), n(14.5 + 2.1 * Math.sin(d * Math.PI / 180)), .9)).join('');
+    const c = [12, 14.5], band = 'M4 15V11A8 8 0 0 1 20 11V15';
+    const holes = (r, at, hub) => C(12, 14.5, hub) + [45, 135, 225, 315].map(d => C(n(12 + at * Math.cos(d * Math.PI / 180)), n(14.5 + at * Math.sin(d * Math.PI / 180)), r)).join('');
+    const big = holes(.85, 2.55, .75);
     add({
       name: 'headphones-reel', does: 'The film reel between the ear cups turns', src: 'own',
       keys: 'movie audio, soundtrack, film, cinema, listen, dubbing, media, commentary',
       parts: [
         { tone: 3, ...stroke(band) },
-        shape(rect(2.5, 13, 6.5, 20.5, 1.75)),
-        shape(rect(17.5, 13, 21.5, 20.5, 1.75)),
-        { tone: 2, line: reel, body: (s, b) => C(12, 14.5, b ? 2.75 : 3.25), solid: reel, cuts: [{ d: holes, move: 'turn', pivot: c }] },
-        { tone: 3, style: 'line', move: 'turn', pivot: c, fill: holes },
-        { tone: 3, tones: DUO, style: 'solid', move: 'turn', pivot: c, solid: holes }
+        shape(rect(2, 13, 6, 20.5, 1.75)),
+        shape(rect(18, 13, 22, 20.5, 1.75)),
+        { tone: 2, line: (s, b) => b ? '' : C(12, 14.5, 4.5), body: (s, b) => b ? '' : C(12, 14.5, 3.75), solid: C(12, 14.5, 4.5), cuts: [{ d: big, move: 'turn', pivot: c }] },
+        { tone: 2, style: 'line', move: 'turn', pivot: c, fill: (s, b) => b ? C(12, 14.5, 4) + holes(.75, 2.3, .7) : big }
       ],
       moves: { turn: [[0, {}, 'io'], [460, { r: 360 }], [498, { r: 360 }], [500, {}]] }
     });
@@ -365,22 +373,25 @@
       `A6 6 0 0 1 18 ${y(11.5)}` + (s ? `A3.8 3.8 0 0 1 21.5 ${y(15.25)}V${y(19)}Z` : `A3.8 3.8 0 0 1 17.5 ${y(19)}Z`);
   };
 
-  /* cloud-music */
+  /* cloud-music: the note stays cut out of the cloud and dances inside it */
   {
     const note = 'M11.25 13.1V8.5L16.25 9.75V11.75L13 10.95V15.25A2.25 2.25 0 1 1 11.25 13.1Z';
     const lines = C(10.5, 15, 1.75) + L([12.25, 15], [12.25, 9]) + L([12.25, 9], [15.75, 10.25]);
+    const body = { solid: cloud(0), cuts: [{ d: note, move: 'bob', pivot: [12, 13] }] };
     add({
-      name: 'cloud-music', does: 'The note drops out of the cloud and climbs back in', src: 'own',
+      name: 'cloud-music', does: 'The note sways and bobs inside the cloud, and the cloud gives a little', src: 'own',
       keys: 'streaming, online music, song, upload, sync, audio, library, playlist',
       parts: [
-        { line: cloud(0), body: cloud(0), solid: cloud(0), cuts: [{ d: note, move: 'drop' }] },
-        { tone: 2, style: 'line', move: 'drop', line: lines },
-        { tone: 2, tones: DUO, style: 'solid', move: 'drop', solid: note },
-        { extra: true, tone: 2, tones: ['normal'], style: 'solid', move: 'out', solid: note }
+        { move: 'give', pivot: [12, 19], parts: [
+          { style: 'line', line: cloud(0), body: cloud(0) },
+          { tones: ['normal', 'duotone'], style: 'solid', ...body },
+          { tone: 2, tones: ['tritone'], style: 'solid', ...body }
+        ] },
+        { tone: 2, style: 'line', move: 'bob', pivot: [12, 13], line: lines }
       ],
       moves: {
-        drop: [[0, {}, 'in'], [180, { y: 4.5 }], [260, { y: 4.5 }, 'io'], [420, { y: -1 }, 'io'], [480, {}], [500, {}]],
-        out: [[0, { o: 0 }], [10, {}, 'in'], [180, { y: 4.5 }], [260, { y: 4.5 }, 'io'], [420, { y: -1, o: 0 }], [500, { o: 0 }]]
+        bob: [[0, {}, 'io'], [90, { r: -9, y: -1 }, 'io'], [200, { r: 8, y: .5 }, 'io'], [310, { r: -5, y: -.6 }, 'io'], [420, { r: 2 }, 'io'], [480, {}], [500, {}]],
+        give: [[0, {}], [40, {}, 'io'], [130, { sx: .98, sy: 1.02 }, 'io'], [240, { sx: 1.015, sy: .97 }, 'io'], [350, { sx: .995, sy: 1.01 }, 'io'], [440, {}], [500, {}]]
       }
     });
   }
@@ -490,7 +501,8 @@
 
   /* storm */
   {
-    const line = s => s ? 'M8 16H2.5V11.5A4.5 4.5 0 0 1 6.5 7A6 6 0 0 1 18 8.5A3.8 3.8 0 0 1 21.5 12.25V16H17' : 'M8 16H7A4.5 4.5 0 0 1 6.5 7A6 6 0 0 1 18 8.5A3.8 3.8 0 0 1 17.5 16H17';
+    const line = (s, b) => s ? `M${b ? 6.5 : 8} 16H2.5V11.5A4.5 4.5 0 0 1 6.5 7A6 6 0 0 1 18 8.5A3.8 3.8 0 0 1 21.5 12.25V16H${b ? 18.5 : 17}` : `M${b ? 7 : 8} 16H7A4.5 4.5 0 0 1 6.5 7A6 6 0 0 1 18 8.5A3.8 3.8 0 0 1 17.5 16${b ? '' : 'H17'}`;
+    const small = poly([[13, 11.5], [9.75, 16.75], [12, 16.75], [11, 21.25], [15, 15.25], [12.75, 15.25], [14, 11.5]], .4);
     const notch = P([[11.5, 9.5], [15.5, 9.5], [15, 12.75], [17.75, 12.75], [15.25, 16], [7.5, 16]]);
     const bolt = poly([[12.5, 11], [8.5, 16.75], [11.5, 16.75], [10.5, 21], [15.75, 15], [12.75, 15], [14, 11]], .5);
     add({
@@ -498,7 +510,8 @@
       keys: 'thunder, lightning, weather, thunderstorm, bolt, severe, forecast, power',
       parts: [
         { line, body: cloud(-3), solid: cloud(-3), cuts: [{ d: notch }] },
-        { solidTone: 2, move: 'strike', ...shape(bolt) }
+        { solidTone: 2, move: 'strike', line: (s, b) => b ? '' : bolt(s), body: (s, b) => b ? '' : bolt(s), solid: bolt },
+        { style: 'line', move: 'strike', fill: (s, b) => b ? small(s) : '' }
       ],
       moves: { strike: [[0, {}, 'io'], [130, { y: -3, s: .8 }, 'in'], [200, { y: .25, s: 1.05 }, 'out'], [250, {}], [280, { o: .15 }], [310, { s: 1.05 }], [350, {}], [380, { o: .15 }], [410, { s: 1.05 }], [470, {}], [500, {}]] }
     });
@@ -607,7 +620,8 @@
   {
     const ring = 'M4.5 12A7.5 7.5 0 1 0 12 4.5A7.5 7.5 0 0 0 6.7 6.7';
     const head = open([[6.5, 3.75], [6.7, 6.7], [9.65, 6.5]], .75), disc = C(12, 12, 5);
-    const min = L([12, 12], [12, 7.5]), hr = L([12, 12], [15, 13.6]);
+    const hands = L([12, 7.5], [12, 12], [15, 13.6]);
+    const cut = poly([[11.1, 7.25], [12.9, 7.25], [12.9, 11.5], [15.6, 12.95], [14.75, 14.5], [11.1, 12.55]], .4);
     add({
       name: 'history', does: 'The hands run backward while the arrow winds back round the dial', src: 'Lucide history, redrawn',
       keys: 'recent, past, log, undo, revisions, time, activity, restore',
@@ -615,16 +629,13 @@
         { body: C(12, 12, 7.5) },
         { move: 'wind', ...stroke(ring) },
         { move: 'wind', ...stroke(head) },
-        { solid: disc, cuts: [{ d: bar(12, 12.75, 12, 7.5, 1.75), move: 'min' }, { d: bar(13.4, 12.75, 15, 13.6, 1.75), move: 'hr' }] },
-        { tone: 2, style: 'line', move: 'min', line: min },
-        { tone: 3, style: 'line', move: 'hr', line: hr },
-        { tone: 2, tones: DUO, style: 'solid', move: 'min', solid: bar(12, 12.75, 12, 7.5, 1.75) },
-        { tone: 3, tones: DUO, style: 'solid', move: 'hr', solid: bar(13.4, 12.75, 15, 13.6, 1.75) }
+        { solid: disc, cuts: [{ d: cut, move: 'min' }] },
+        { tone: 2, style: 'line', move: 'min', line: hands },
+        { tone: 2, tones: DUO, style: 'solid', move: 'min', solid: cut }
       ],
       moves: {
         wind: [[0, {}, 'io'], [440, { r: -360 }], [498, { r: -360 }], [500, {}]],
-        min: [[0, {}, 'io'], [420, { r: -720 }], [498, { r: -720 }], [500, {}]],
-        hr: [[0, {}, 'io'], [470, { r: -360 }], [498, { r: -360 }], [500, {}]]
+        min: [[0, {}, 'io'], [470, { r: -360 }], [498, { r: -360 }], [500, {}]]
       }
     });
   }
@@ -634,7 +645,7 @@
   const header = box(3, 8.25, 21, 9.75), hooks = L([8, 2], [8, 6.5]) + L([16, 2], [16, 6.5]);
   const top = [{ line: cal, body: cal }, { line: L([3, 10], [21, 10]) }];
 
-  /* calendar */
+  /* calendar: the top page lifts from the bottom and turns over; the next one, with its date, is already under it */
   {
     const mark = rect(13, 14, 17, 18, 1);
     add({
@@ -642,23 +653,25 @@
       keys: 'date, day, schedule, month, event, planner, agenda, appointment',
       parts: [
         ...top,
-        { solid: cal, cuts: [{ d: header }, { d: mark, move: 'next', pivot: [15, 16] }] },
+        { solid: cal, cuts: [{ d: header }, { d: mark }, { extra: true, d: box(4.5, 19.75, 19.5, 21.25), move: 'edge' }] },
         { tone: 2, ...stroke(hooks, { width: 2 }) },
-        { tone: 2, style: 'line', move: 'next', pivot: [15, 16], line: mark, body: inset(quad(13, 14, 17, 18)) },
-        { tone: 2, tones: DUO, style: 'solid', move: 'next', pivot: [15, 16], solid: mark },
-        { extra: true, tone: 3, move: 'tear', pivot: [21, 10], line: s => page(s) + box(13, 14, 17, 18, R(s, 1)) }
+        { tone: 2, style: 'line', line: mark, body: inset(quad(13, 14, 17, 18)) },
+        { tone: 2, tones: DUO, style: 'solid', solid: mark },
+        { extra: true, tone: 3, style: 'line', move: 'page', pivot: [12, 10], line: s => page(s) + mark(s) },
+        { extra: true, tone: 3, style: 'solid', move: 'over', pivot: [12, 10], solid: page }
       ],
       moves: {
-        tear: [[0, { o: 0 }], [30, {}, 'in'], [150, { r: 3.5, y: -2 }, 'out'], [320, { r: 5, y: -5, o: 0 }], [500, { o: 0 }]],
-        next: [[0, {}], [30, { o: 0 }], [220, { o: 0, s: .4 }, 'out'], [360, { s: 1.25 }, 'io'], [440, {}], [500, {}]]
+        page: [[0, { o: 0 }], [2, {}], [40, {}, 'io'], [200, { sy: 0 }, 'io'], [320, { sy: -.7 }], [380, { sy: -.7 }, 'io'], [470, { sy: 0 }], [472, { sy: 0, o: 0 }], [500, { o: 0 }]],
+        over: [[0, { o: 0 }], [198, { o: 0, sy: 0 }], [200, { sy: 0 }, 'io'], [320, { sy: -.7 }], [380, { sy: -.7 }, 'io'], [470, { sy: 0 }], [472, { sy: 0, o: 0 }], [500, { o: 0 }]],
+        edge: [[0, { o: 0 }], [2, {}], [40, {}, 'io'], [200, { y: -10.25 }], [202, { y: -10.25, o: 0 }], [500, { o: 0 }]]
       }
     });
   }
 
   /* calendar-arrow-down */
   {
-    const arrow = poly([[15.6, 12], [17.4, 12], [17.4, 15.75], [19.5, 15.75], [16.5, 19.75], [13.5, 15.75], [15.6, 15.75]], .4);
-    const down = L([16.5, 12.5], [16.5, 19]) + L([14.25, 16.75], [16.5, 19], [18.75, 16.75]);
+    const arrow = poly([[14.9, 12.5], [16.6, 12.5], [16.6, 15.5], [18.25, 15.5], [15.75, 18.75], [13.25, 15.5], [14.9, 15.5]], .4);
+    const down = L([15.75, 13], [15.75, 17.75]) + L([14, 16], [15.75, 17.75], [17.5, 16]);
     const dots = [[7, 13.5], [11, 13.5], [7, 17.75]];
     const dot = ([x, y]) => s => s ? box(x - 1.25, y - 1.25, x + 1.25, y + 1.25) : C(x, y, 1.35);
     add({
@@ -674,7 +687,7 @@
         ...dots.map((p, i) => ({ tone: 3, tones: DUO, style: 'solid', move: 'm' + i, pivot: p, solid: dot(p) }))
       ],
       moves: {
-        run: [[0, {}, 'io'], [90, { y: -1.5 }, 'io'], [220, { y: 1.75 }, 'io'], [320, { y: -.5 }, 'io'], [400, {}], [500, {}]],
+        run: [[0, {}, 'io'], [90, { y: -.9 }, 'io'], [220, { y: .7 }, 'io'], [320, { y: -.3 }, 'io'], [400, {}], [500, {}]],
         ...Object.fromEntries(dots.map((_, i) => ['m' + i, [[0, {}], [100 + i * 90, {}, 'io'], [170 + i * 90, { s: 1.45 }, 'io'], [250 + i * 90, { s: .9 }, 'io'], [300 + i * 90, {}], [500, {}]]]))
       }
     });
