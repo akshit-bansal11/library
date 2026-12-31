@@ -373,7 +373,7 @@ if (params.has('strip') || params.has('sheet')) document.documentElement.style.o
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
 if (params.has('render')) tiles(params.get('render'));
-if (params.has('selftest')) selftest();
+if (params.has('selftest')) selftest(params.get('selftest'));
 
 /* ?render=<icon>: every tile tools/render.py cuts out of one screenshot. 24 stills at 512 px (8 across), then per style
    a row of the still and 16 moments at 256 px on white, then a magenta mark that proves the whole page was captured. */
@@ -426,24 +426,32 @@ function sheet(names) {
     cols.map(x => `<small>${x}</small>`).join('') + ORDER.map((w, r) => `<small style="${c}">${w[1]}</small>` + VARIANTS.slice(r * PER, r * PER + PER).map(v => `<span style="${c}">${svg(i, ...v, 96, colours())}</span>`).join('')).join('') + '</div>').join('');
 }
 
-async function selftest() {
+/* ?selftest or ?selftest=<icon,icon>: the per-icon checks run for the named icons (all without a list); the page checks run once either way. */
+async function selftest(only) {
+  const wanted = only ? only.split(',') : [];
+  const SUBJECT = only ? ICONS.filter(ic => wanted.includes(ic.name)) : ICONS;
+  const took = [];
+  let since = performance.now();
+  const lap = what => { took.push(`${what} ${((performance.now() - since) / 1000).toFixed(1)} s`); since = performance.now(); };
   const fails = [], check = (ok, what) => { if (!ok && !fails.includes(what)) fails.push(what); };
   const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/NaN|undefined|§|\[object/.test(s);
   const total = ICONS.length * VARIANTS.length;
+  check(!only || SUBJECT.length === wanted.length, 'unknown icon in ' + only);
   check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
 
-  const all = ICONS.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
+  const all = SUBJECT.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
   const bad = all.filter(s => /id=|class=|mask|var\(|style/.test(s) || !parses(s));
   const distinct = new Set(all).size;
-  check(distinct === total && !bad.length, 'strings');
-  ICONS.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
+  check(distinct === all.length && !bad.length, 'strings');
+  SUBJECT.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
 
   /* Animated: parse, names, reduced motion, and first and last frame at rest. */
   const names = new Map(), stage = document.body.appendChild(document.createElement('div'));
   let animated = 0, frames = 0;
-  for (const ic of ICONS) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
+  lap('strings');
+  for (const ic of SUBJECT) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
     const s = svg(ic, ...v, 24, null, { mode }), where = `${ic.name} ${v[0][0]} ${v[1]} ${v[2]} ${mode}`;
     animated++;
     check(parses(s) && !/var\(|<script|<animate/.test(s), 'parse ' + where);
@@ -474,6 +482,7 @@ async function selftest() {
     }
   }
   stage.remove();
+  lap('animated');
 
   iconRows().forEach(fill);
   const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
@@ -496,7 +505,7 @@ async function selftest() {
   const radio = value => { const r = document.querySelector(`[name=accent][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
   const BLUE = '#2771e7';
   /* An accent reaches every duo and tri string, still and animated, at full strength, and changes no normal one. */
-  for (const ic of ICONS) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
+  for (const ic of SUBJECT) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
     const s = svg(ic, ...v, 24, { accent: BLUE }, anim), where = `${ic.name} ${words(v)}`;
     if (v[2] === 'normal') check(s === svg(ic, ...v, 24, null, anim), 'accent changed normal ' + where);
     else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
@@ -549,24 +558,30 @@ async function selftest() {
   copy = real;
   fire($('main'), 'auto', 'change'); radio(''); $('size').value = 24; $('plays').value = 'hover';
 
+  lap('page');
+  near.disconnect(); tbody.innerHTML = ''; /* the page checks are done: no table to lay out between pictures */
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
   const pixels = async s => {
     const img = new Image();
     img.src = 'data:image/svg+xml,' + encodeURIComponent(s);
     await img.decode();
-    const c = document.createElement('canvas'); c.width = c.height = 32;
-    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-    return x.getImageData(0, 0, 32, 32).data;
+    context.clearRect(0, 0, 32, 32); context.drawImage(img, 0, 0);
+    return context.getImageData(0, 0, 32, 32).data;
   };
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
   /* The animated picture without its style must look like the still one (masks and hidden actors). */
   let worst = 0, at_ = '';
-  for (const ic of ICONS) for (const v of VARIANTS) for (const c of v[2] === 'normal' ? [null] : [null, { accent: BLUE }]) {
-    const d = diff(await pixels(svg(ic, ...v, 32, c)), await pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, '')));
+  for (const ic of SUBJECT) await Promise.all(VARIANTS.flatMap(v => (v[2] === 'normal' ? [null] : [null, { accent: BLUE }]).map(async c => {
+    const [still, moving] = await Promise.all([pixels(svg(ic, ...v, 32, c)), pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, ''))]);
+    const d = diff(still, moving);
     if (d > worst) { worst = d; at_ = `${ic.name} ${words(v)}${c ? ' accent' : ''}`; }
-  }
+  })));
   check(worst < 2, 'rest pixels ' + at_); // a mask edge is anti-aliased a little differently from an evenodd hole
   let min = Infinity, where = '';
-  for (const ic of ICONS) for (const w of ORDER) for (const k of CORNERS) {
+  lap('rest pixels');
+  for (const ic of SUBJECT) for (const w of ORDER) for (const k of CORNERS) {
     const [a, b, c] = await Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))));
     for (const [pair, x, y] of [['normal/duo', a, b], ['normal/tri', a, c], ['duo/tri', b, c]]) {
       const d = diff(x, y), what = `${pair} ${ic.name} ${w[0]} ${k}`;
@@ -574,9 +589,10 @@ async function selftest() {
       if (d < min) { min = d; where = what; }
     }
   }
+  lap('tone pixels');
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${ICONS.length} icons, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}) ${fails.slice(0, 12).join('; ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}`;
   document.body.prepend(out);
 }
 </script>

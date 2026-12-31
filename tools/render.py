@@ -125,7 +125,7 @@ def main(wanted):
     REVIEW.mkdir(exist_ok=True)
     for name in names:
         measured(name)
-    if wanted != ["all"]:
+    if 1 < len(names) <= 10:  # a taller sheet than Chrome can shoot would fail
         shoot(f"?sheet={','.join(names)}&theme=light", 760, 16 + 460 * len(names)).save(REVIEW / "proof-sheet.png", optimize=True)
     sizes(names)
 

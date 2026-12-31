@@ -1,7 +1,8 @@
 """Build icons/index.html and each icon's SVG files. Standard library and an installed Chrome; same input, same output.
 
 Usage: python tools/build.py [name ...|all]
-       python tools/build.py --selftest
+       python tools/build.py --selftest [name ...|all]
+       python tools/build.py --shard index count
 """
 import html
 import json
@@ -12,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -88,21 +90,26 @@ def export():
     return json.loads(block[1])
 
 
-def selftest():
-    """The page's own checks; fails unless it says PASS."""
-    dom = run_chrome(PAGE.as_uri() + "?selftest", "--dump-dom", "--virtual-time-budget=600000", "--window-size=1600,1000")
+def selftest(names):
+    """The page's own checks, per-icon ones for the named icons (all without names); fails unless it says PASS."""
+    only = "" if names in ([], ["all"]) else "=" + ",".join(names)
+    start = time.monotonic()
+    dom = run_chrome(PAGE.as_uri() + "?selftest" + only, "--dump-dom", "--virtual-time-budget=600000", "--window-size=1600,1000")
     block = re.search(r'<pre id="selftest">(.*?)</pre>', dom, re.S)
     verdict = html.unescape(block[1]) if block else "selftest did not finish"
     print(verdict)
+    print(f"self-test took {time.monotonic() - start:.0f} s")
     if not verdict.startswith("selftest PASS"):
         raise SystemExit(1)
 
 
 def main(wanted):
     page()
-    if wanted == ["--selftest"]:
-        return selftest()
+    if wanted[:1] == ["--selftest"]:
+        return selftest(wanted[1:])
     drawn = {name: variants for name, _, variants in export()["icons"]}
+    if wanted[:1] == ["--shard"]:  # --shard i count: the names of one share of the drawn icons
+        return print(*sorted(drawn)[int(wanted[1])::int(wanted[2])])
     names = list(drawn) if wanted in ([], ["all"]) else wanted
     for name in names:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name), f"bad icon name: {name}"
