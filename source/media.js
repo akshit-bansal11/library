@@ -114,21 +114,22 @@
 
   /* previous, next */
   for (const [name, dir, does, keys] of [
-    ['previous', -1, 'The arrow jumps left to the bar', 'back, skip back, rewind, last track, media, previous track, start'],
-    ['next', 1, 'The arrow jumps right to the bar', 'skip, forward, next track, media, advance, following, skip ahead']
+    ['previous', -1, 'The triangle pushes left against the bar, which gives and springs back', 'back, skip back, rewind, last track, media, previous track, start'],
+    ['next', 1, 'The triangle pushes right against the bar, which gives and springs back', 'skip, forward, next track, media, advance, following, skip ahead']
   ]) {
     const X = x => 12 + dir * (x - 12);
     const t = tri([X(5), 4.5], [X(16), 12], [X(5), 19.5], 1.75);
     const end = L([X(19), 5], [X(19), 19]);
     icon({
       name, does, src: dir < 0 ? 'Lucide skip-back' : 'Lucide skip-forward', keys,
+      act: 700,
       parts: [
-        { move: 'jump', line: t, body: t, solid: t },
-        { tone: 2, move: 'hit', line: end, solid: end, width: 2.75 }
+        { move: 'push', line: t, body: t, solid: t },
+        { tone: 2, move: 'bar', line: end, solid: end, width: 2.75 }
       ],
       moves: {
-        jump: [[0, {}, 'in'], [110, { x: 3 * dir }], [180, { x: 4.5 * dir }, 'in'], [290, { x: 17 * dir }], [292, { x: 17 * dir, o: 0 }], [300, { x: -17 * dir, o: 0 }], [302, { x: -17 * dir }, 'out'], [440, { x: .6 * dir }, 'io'], [500, {}]],
-        hit: [[0, {}], [110, {}, 'out'], [180, { x: 1.75 * dir }], [260, { x: 1.75 * dir }, 'io'], [350, { x: -.5 * dir }, 'io'], [430, {}], [500, {}]]
+        push: [[0, {}, 'io'], [180, { x: 2.2 * dir }, 'io'], [280, { x: 2.5 * dir }, 'io'], [440, { x: -.7 * dir }, 'io'], [570, { x: .2 * dir }, 'io'], [700, {}]],
+        bar: [[0, {}], [90, {}, 'out'], [280, { x: 2.3 * dir }, 'io'], [440, { x: -.6 * dir }, 'io'], [570, { x: .15 * dir }, 'io'], [700, {}]]
       }
     });
   }
@@ -194,17 +195,20 @@
   {
     const x1 = L([15.5, 9], [21.5, 15]), x2 = L([21.5, 9], [15.5, 15]);
     icon({
-      name: 'volume-mute', does: 'The cross draws and the speaker goes still', src: 'Lucide volume-x',
+      name: 'volume-mute', does: 'The cross folds away, a sound arc leaves, then the cross snaps back', src: 'Lucide volume-x',
       keys: 'mute, silent, no sound, speaker off, quiet, audio off, volume off',
+      act: 800,
       parts: [
-        { line: horn, body: horn, solid: horn },
-        { tone: 2, move: 's1', ...stroke(x1) },
-        { tone: 2, move: 's2', ...stroke(x2) },
-        { extra: true, tone: 3, move: 'last', ...stroke(arc1) }
+        { move: 'cone', pivot: [2.5, 12], line: horn, body: horn, solid: horn },
+        { tone: 2, move: 's1', pivot: [18.5, 12], ...stroke(x1) },
+        { tone: 2, move: 's2', pivot: [18.5, 12], ...stroke(x2) },
+        { extra: true, tone: 3, move: 'last', pivot: [12, 12], ...stroke(arc1) }
       ],
       moves: {
-        s1: drawIn(150, 290), s2: drawIn(270, 420),
-        last: [[0, { o: 0 }], [20, {}], [70, {}, 'in'], [160, { x: -4, sy: .4, o: 0 }], [500, { o: 0 }]]
+        cone: [[0, {}], [220, {}, 'out'], [300, { sx: 1.07 }, 'io'], [430, {}], [800, {}]],
+        s1: [[0, {}, 'io'], [170, { r: 45, s: .45 }, 'in'], [220, { r: 45, s: .05, o: 0 }], [450, { r: 45, s: .05, o: 0 }, 'out'], [500, { r: 30, s: .65 }, 'out'], [620, { r: -4, s: 1.04 }, 'io'], [740, {}], [800, {}]],
+        s2: [[0, {}, 'io'], [170, { r: -45, s: .45 }, 'in'], [220, { r: -45, s: .05, o: 0 }], [450, { r: -45, s: .05, o: 0 }, 'out'], [500, { r: -30, s: .65 }, 'out'], [620, { r: 4, s: 1.04 }, 'io'], [740, {}], [800, {}]],
+        last: [[0, { o: 0 }], [200, { o: 0, x: -2.5, s: .7 }, 'out'], [260, { o: 1, x: -.5, s: .9 }, 'io'], [410, { o: 1, x: 2.5, s: 1.05 }, 'in'], [490, { o: 0, x: 3.8, s: 1.1 }], [510, { o: 0 }], [800, { o: 0 }]]
       }
     });
   }
@@ -216,20 +220,30 @@
     const topHalf = 'M9 5.75V5.5a3 3 0 0 1 6 0V11.75Z';
     const lowHalf = 'M9 9.25L13.25 13.5Q12.7 14 12 14a3 3 0 0 1-3-3Z';
     const legs = L([12, 17.5], [12, 20.75]) + L([8, 21], [16, 21]);
+    const waves = 'M4.25 7.5Q2.5 11 4.25 14.5M19.75 7.5Q21.5 11 19.75 14.5';
     icon({
-      name: 'mic-off', does: 'The slash draws over the microphone', src: 'Lucide mic-off, redrawn',
+      name: 'mic-off', does: 'The slash pulls back, the microphone picks up sound, then the slash strikes again', src: 'Lucide mic-off, redrawn',
       keys: 'mute, microphone off, silent, voice off, no audio, unmute, record',
+      act: 900,
       parts: [
-        { line: cap, body: cap },
-        { line: stand + legs },
-        { solid: topHalf + lowHalf },
-        { solid: 'M5.5 11a6.5 6.5 0 0 0 9.6 5.7M18.5 11a6.5 6.5 0 0 1-.4 2.3', width: 2.25 },
-        { solid: legs, width: 2.25 },
-        { extra: true, style: 'solid', move: 'whole', solid: cap },
-        { extra: true, style: 'solid', move: 'whole', solid: stand, width: 2.25 },
-        { tone: 2, move: 'slash', ...stroke(slash) }
+        { move: 'mic', pivot: [12, 11], parts: [
+          { line: cap, body: cap },
+          { line: stand + legs },
+          { solid: topHalf + lowHalf },
+          { solid: 'M5.5 11a6.5 6.5 0 0 0 9.6 5.7M18.5 11a6.5 6.5 0 0 1-.4 2.3', width: 2.25 },
+          { solid: legs, width: 2.25 },
+          { extra: true, style: 'solid', move: 'whole', solid: cap },
+          { extra: true, style: 'solid', move: 'whole', solid: stand, width: 2.25 }
+        ] },
+        { extra: true, tone: 2, move: 'waves', pivot: [12, 11], ...stroke(waves, { width: 1.75 }) },
+        { tone: 2, move: 'slash', pivot: [3.5, 3.5], ...stroke(slash) }
       ],
-      moves: { slash: drawIn(170, 390), whole: [[0, { o: 0 }], [20, {}], [240, {}], [330, { o: 0 }], [500, { o: 0 }]] }
+      moves: {
+        slash: [[0, {}, 'in'], [180, { d: .05 }], [200, { d: 0, o: 0 }], [520, { d: 0, o: 0 }, 'out'], [550, { d: .15, o: 1 }, 'out'], [720, { d: 1, s: 1.07 }, 'io'], [850, {}], [900, {}]],
+        whole: [[0, { o: 0 }], [110, { o: 0 }], [160, { o: 1 }], [590, { o: 1 }], [650, { o: 0 }], [900, { o: 0 }]],
+        mic: [[0, {}], [210, {}, 'io'], [290, { s: 1.045 }, 'io'], [370, { s: .98 }, 'io'], [450, { s: 1.04 }, 'io'], [530, {}], [900, {}]],
+        waves: [[0, { o: 0 }], [210, { o: 0, sx: .88 }], [260, { o: 1, sx: 1.06 }, 'io'], [340, { o: .45, sx: .95 }, 'io'], [430, { o: 1, sx: 1.08 }, 'io'], [510, { o: 0, sx: 1.1 }], [530, { o: 0 }], [900, { o: 0 }]]
+      }
     });
   }
 
@@ -254,19 +268,23 @@
   {
     const head = C(7, 17.5, 3), stem = s => P([[10, 17.5], [10, 6], [19, 4], [19, 11]], R(s, 1), false);
     const slash = L([3.5, 3.5], [20.5, 20.5]);
+    const wave = 'M20.5 6.5Q22 9 20.5 11.5';
     icon({
-      name: 'hide-media', does: 'The note fades behind a drawn slash', src: 'Lucide music, redrawn',
+      name: 'hide-media', does: 'The slash pulls back, the note dances, then the slash strikes again', src: 'Lucide music, redrawn',
       keys: 'hide player, music off, no media, private, disable music, hidden, mute',
+      act: 900,
       parts: [
-        { move: 'fade', parts: [
+        { move: 'note', pivot: [12, 13], parts: [
           { line: head, body: head, solid: head },
           { tone: 2, ...stroke(stem) }
         ] },
-        { tone: 3, solidTone: 1, move: 'slash', ...stroke(slash) }
+        { extra: true, tone: 2, move: 'wave', pivot: [20, 9], ...stroke(wave, { width: 1.75 }) },
+        { tone: 3, solidTone: 1, move: 'slash', pivot: [3.5, 3.5], ...stroke(slash) }
       ],
       moves: {
-        slash: drawIn(150, 370),
-        fade: [[0, {}], [20, {}], [150, {}, 'io'], [330, { o: .15 }], [420, { o: .15 }, 'io'], [500, {}]]
+        slash: [[0, {}, 'in'], [180, { d: .05 }], [200, { d: 0, o: 0 }], [520, { d: 0, o: 0 }, 'out'], [550, { d: .15, o: 1 }, 'out'], [720, { d: 1, s: 1.07 }, 'io'], [850, {}], [900, {}]],
+        note: [[0, {}], [190, {}, 'io'], [280, { k: 6, y: -.5 }, 'io'], [380, { k: -6, y: .1 }, 'io'], [470, { k: 3, y: -.25 }, 'io'], [540, {}], [900, {}]],
+        wave: [[0, { o: 0 }], [210, { o: 0, x: -.6 }], [260, { o: 1, x: .2 }, 'io'], [360, { o: .5, x: -.1 }, 'io'], [450, { o: 1, x: .3 }, 'io'], [520, { o: 0, x: .4 }], [540, { o: 0 }], [900, { o: 0 }]]
       }
     });
   }
@@ -277,8 +295,9 @@
     const hill = s => P([[4.5, 17.5], [9.5, 12.5], [12, 15], [15.5, 11], [19.5, 17.5]], R(s, .75));
     const ridge = s => P([[5, 18], [9.5, 14], [12, 16], [16, 11.5], [21.5, 16.5]], R(s, 1.5), false);
     icon({
-      name: 'image', does: 'The sun rises over the hills', src: 'Lucide image, redrawn',
+      name: 'image', does: 'The sun sinks behind the hills and rises again', src: 'Lucide image, redrawn',
       keys: 'picture, photo, gallery, wallpaper, artwork, thumbnail, landscape, media',
+      act: 800,
       parts: [
         { line: frame, body: frame, solid: frame, cuts: [{ d: sun, move: 'sun', pivot: [8.5, 9] }, { d: hill }] },
         { tone: 2, line: ridge },
@@ -286,7 +305,7 @@
         { tone: 2, tones: DUO, solid: hill },
         { tone: 3, tones: DUO, move: 'sun', pivot: [8.5, 9], solid: sun }
       ],
-      moves: { sun: [[0, {}], [40, { o: 0 }], [80, { x: -1, y: 7, o: 0, s: .7 }], [120, { x: -1, y: 6, s: .7 }, 'out'], [360, { y: -.8, s: 1.15 }, 'io'], [460, {}], [500, {}]] }
+      moves: { sun: [[0, {}, 'io'], [170, { y: 3.5, s: .95 }, 'in'], [260, { y: 6, s: .85, o: 0 }], [380, { y: 6, s: .85, o: 0 }, 'out'], [480, { y: 3.5, s: .95 }, 'io'], [680, { y: -.7, s: 1.08 }, 'io'], [800, {}]] }
     });
   }
 
@@ -316,18 +335,21 @@
   {
     const moon = 'M19.5 14.5A8.5 8.5 0 0 1 9.5 4.5A8.5 8.5 0 1 0 19.5 14.5Z';
     icon({
-      name: 'moon', does: 'The moon rises along an arc, then two stars come out', src: 'Lucide moon, redrawn',
+      name: 'moon', does: 'The moon rocks like a cradle and the two stars twinkle in turn', src: 'Lucide moon, redrawn',
       keys: 'night, dark mode, sleep, do not disturb, crescent, evening, lunar',
+      act: 800,
       parts: [
-        { move: 'rise', line: moon, body: moon, solid: moon },
-        { move: 'rise', solid: s => s ? '' : moon, width: .75 },
+        { move: 'rock', pivot: [11.5, 13], parts: [
+          { line: moon, body: moon, solid: moon },
+          { solid: s => s ? '' : moon, width: .75 }
+        ] },
         { tone: 2, move: 's1', pivot: [15, 5.5], fill: C(15, 5.5, 1.5) },
         { tone: 2, solidTone: 3, move: 's2', pivot: [20, 9.75], fill: C(20, 9.75, 1.15) }
       ],
       moves: {
-        rise: [[0, {}], [30, { o: 0 }], [60, { o: 0, x: -1.5, y: 1.5 }], [80, { x: -1.5, y: 1.25 }], [180, { x: -1.25, y: 0 }], [320, {}], [500, {}]],
-        s1: [[0, {}], [30, { o: 0 }], [280, { o: 0, s: .6 }, 'out'], [350, { s: 1.2 }, 'io'], [420, {}], [500, {}]],
-        s2: [[0, {}], [30, { o: 0 }], [350, { o: 0, s: .6 }, 'out'], [420, { s: 1.2 }, 'io'], [490, {}], [500, {}]]
+        rock: [[0, {}, 'io'], [180, { r: -12 }, 'io'], [400, { r: 10 }, 'io'], [600, { r: -5 }, 'io'], [740, { r: 2 }, 'io'], [800, {}]],
+        s1: [[0, {}], [120, {}, 'io'], [220, { s: .45, o: .35 }, 'out'], [330, { s: 1.35 }, 'io'], [450, {}], [800, {}]],
+        s2: [[0, {}], [280, {}, 'io'], [380, { s: .45, o: .35 }, 'out'], [490, { s: 1.35 }, 'io'], [620, {}], [800, {}]]
       }
     });
   }
@@ -339,14 +361,29 @@
       const t = (i * 45 - 90) * Math.PI / 180, p = r => [n(Math.round((12 + r * Math.cos(t)) * 4) / 4), n(Math.round((12 + r * Math.sin(t)) * 4) / 4)];
       return s => L(p(s ? 7.25 : 7.75), p(s ? 10.75 : 10.25));
     });
+    const breath = i => {
+      const t = (i * 45 - 90) * Math.PI / 180, cx = Math.cos(t), sy = Math.sin(t);
+      return [
+        [0, {}, 'out'],
+        [120, { x: n(-.35 * cx), y: n(-.35 * sy) }, 'io'],
+        [260, { x: n(.55 * cx), y: n(.55 * sy) }, 'io'],
+        [480, { x: n(-1.6 * cx), y: n(-1.6 * sy) }, 'io'],
+        [698, {}],
+        [700, {}]
+      ];
+    };
     icon({
-      name: 'sun', does: 'The rays grow out in turn', src: 'Lucide sun',
+      name: 'sun', does: 'The ring of rays turns one step while the rays breathe out and in', src: 'Lucide sun',
       keys: 'light, day, brightness, light mode, sunny, weather, daytime',
+      act: 700,
       parts: [
         { line: disc, body: disc, solid: disc },
-        ...rays.map((d, i) => ({ tone: i % 2 ? 3 : 2, move: 'r' + i, ...stroke(d) }))
+        { move: 'turn', pivot: [12, 12], parts: rays.map((d, i) => ({ tone: i % 2 ? 3 : 2, move: 'b' + i, ...stroke(d) })) }
       ],
-      moves: Object.fromEntries(rays.map((_, i) => ['r' + i, drawIn(50 + i * 42, 160 + i * 42)]))
+      moves: {
+        turn: [[0, {}, 'out'], [120, { r: 18 }, 'io'], [260, { r: 24 }, 'io'], [480, { r: 49 }, 'io'], [698, { r: 45 }], [700, {}]],
+        ...Object.fromEntries(rays.map((_, i) => ['b' + i, breath(i)]))
+      }
     });
   }
 
@@ -356,21 +393,32 @@
       : 'M12 4.5A5.75 5.75 0 0 0 8.5 14.75C9.2 15.3 9.5 15.8 9.5 16.5H14.5C14.5 15.8 14.8 15.3 15.5 14.75A5.75 5.75 0 0 0 12 4.5Z';
     const glint = 'M9.5 10.25A2.75 2.75 0 0 1 12 7.75';
     const rays = [s => s ? L([12, .5], [12, 3]) : L([12, 1.25], [12, 2.5]), L([4, 2.75], [5.75, 4.5]), L([20, 2.75], [18.25, 4.5]), L([1.5, 10.25], [3.75, 10.25]), L([22.5, 10.25], [20.25, 10.25])];
+    const ray = (ix, iy, over) => [
+      [0, {}, 'out'],
+      [160, { x: ix * 2, y: iy * 2, d: 2.05 }],
+      [180, { x: ix * 2, y: iy * 2, d: 2.05, o: 0 }],
+      [520, { x: ix * 2, y: iy * 2, d: 2.05, o: 0 }, 'out'],
+      [545, { x: ix * 1.7, y: iy * 1.7, d: 1.85, o: 1 }, 'out'],
+      [730, over ? { x: ix * -.35, y: iy * -.35 } : { x: ix * .75, y: iy * .75, d: 1.05 }, 'io'],
+      [835, over ? {} : { x: ix * .65, y: iy * .65, d: 1.05 }, 'io'],
+      [900, {}]
+    ];
     icon({
-      name: 'bulb', does: 'The light switches on and rays appear', src: 'Lucide lightbulb, redrawn',
+      name: 'bulb', does: 'The light goes off, flickers, and comes back on as the rays push out', src: 'Lucide lightbulb, redrawn',
       keys: 'light, idea, lamp, tip, hint, brightness, lights on, smart home',
+      act: 900,
       parts: [
         { line: glass, body: glass },
         { solid: glass, cuts: [{ d: 'M8.9 10.3A3.1 3.1 0 0 1 12 7.2V8.8A1.5 1.5 0 0 0 10.5 10.3Z', move: 'glow' }] },
         { tone: 2, style: 'line', move: 'glow', line: (s, b) => b ? '' : glint },
         { tone: 2, line: (s, b) => b ? L([9.5, 20.75], [14.5, 20.75]) : L([9.5, 19.25], [14.5, 19.25]) + L([10.5, 22.5], [13.5, 22.5]), solid: L([9.5, 19.25], [14.5, 19.25]) + L([10.5, 22.25], [13.5, 22.25]), width: 1.75 },
         { extra: true, tone: 3, move: 'flash', pivot: [12, 10], fill: C(12, 10.25, 4) },
-        ...rays.map((d, i) => ({ tone: 2, solidTone: 3, move: i ? (i < 3 ? 'r1' : 'r2') : 'r0', ...stroke(d, { width: 1.75 }) }))
+        ...rays.map((d, i) => ({ tone: 2, solidTone: 3, move: 'r' + i, ...stroke(d, { width: 1.75 }) }))
       ],
       moves: {
-        glow: [[0, {}], [30, { o: 0 }], [150, { o: 0 }], [200, {}], [500, {}]],
-        flash: [[0, { o: 0 }], [150, { o: 0, s: .6 }, 'out'], [220, { o: .6, s: 1 }], [300, { o: .6 }], [400, { o: 0 }], [500, { o: 0 }]],
-        r0: drawIn(180, 300), r1: drawIn(240, 360), r2: drawIn(300, 430)
+        glow: [[0, {}], [160, { o: 0 }], [220, { o: 0 }], [260, { o: .5 }], [310, { o: .05 }], [370, { o: .85 }], [430, { o: .05 }], [500, { o: .05 }, 'out'], [570, {}], [900, {}]],
+        flash: [[0, { o: 0 }], [220, { o: 0, s: .75 }], [260, { o: .35, s: .85 }], [310, { o: .05, s: .75 }], [370, { o: .5, s: .95 }], [430, { o: .05, s: .75 }], [500, { o: 0, s: .75 }, 'out'], [570, { o: .7, s: 1.08 }], [700, { o: .4 }], [830, { o: 0 }], [900, { o: 0 }]],
+        r0: ray(0, 1, false), r1: ray(1, 1, true), r2: ray(-1, 1, true), r3: ray(1, 0, false), r4: ray(-1, 0, false)
       }
     });
   }
@@ -380,11 +428,12 @@
     const g1 = 'M3 8.5H11.25A2.5 2.5 0 1 0 8.75 6';
     const g2 = 'M2 12.5H18.25A2.75 2.75 0 1 0 15.5 9.75';
     const g3 = 'M3 16.5H13.5A2.5 2.5 0 1 1 11 19';
-    const go = a => [[0, {}, 'in'], [a, { x: 5, o: 0 }], [a + 10, { o: 0, d: 0 }], [a + 40, { d: .12 }, 'out'], [a + 230, {}], [500, {}]];
-    const fade = a => [[0, {}], [10, { o: 0 }], [a + 230, { o: 0 }], [a + 290, {}], [500, {}]];
+    const run = a => (a ? [[0, {}], [a, {}, 'in']] : [[0, {}, 'in']]).concat([[a + 180, { d: 1.97 }], [a + 195, { d: 2.05, o: 0 }], [a + 225, { d: 0, o: 0 }], [a + 255, { d: .12, o: 1 }, 'out'], [a + 490, {}], [850, {}]]);
+    const curl = a => [[0, {}], [a + 120, {}], [a + 200, { o: 0 }], [a + 410, { o: 0 }], [a + 490, {}], [850, {}]];
     icon({
-      name: 'wind', does: 'Gusts draw through from left to right', src: 'Lucide wind, redrawn',
+      name: 'wind', does: 'Each gust runs out at its curl and the next follows in, one line after another', src: 'Lucide wind, redrawn',
       keys: 'air, breeze, weather, fan, airflow, gust, blow, cooling',
+      act: 850,
       parts: [
         { move: 'c0', body: C(11.25, 6, 2.5) },
         { move: 'c1', body: C(18.25, 9.75, 2.75) },
@@ -393,7 +442,7 @@
         { tone: 2, move: 'w0', ...stroke(g1) },
         { tone: 3, move: 'w2', ...stroke(g3) }
       ],
-      moves: { w0: go(80), w1: go(130), w2: go(180), c0: fade(80), c1: fade(130), c2: fade(180) }
+      moves: { w0: run(0), w1: run(130), w2: run(260), c0: curl(0), c1: curl(130), c2: curl(260) }
     });
   }
 
@@ -401,22 +450,23 @@
   {
     const phone = rect(7.5, 3.5, 16.5, 20.5, 2.5), slot = rect(10, 5.5, 14, 7, .75);
     const near = [4, 20].map(x => (s, b) => L([b ? 3.75 + (x - 4) * 1.03125 : x, 8], [b ? 3.75 + (x - 4) * 1.03125 : x, 16])), far = [1.25, 22.75].map(x => (s, b) => b ? '' : L([x, 10], [x, 14]));
-    const out = (a, x) => [[0, {}], [30, { o: 0 }], [a, { o: 0, x: -x }, 'out'], [a + 90, {}], [a + 160, { x: x * .7, o: 0 }], [a + 170, { o: 0, x: -x }, 'out'], [a + 250, {}], [500, {}]];
+    const beat = (d, dir) => [[0, {}], [d, {}, 'out'], [d + 90, { x: dir, sy: 1.12 }, 'io'], [d + 200, {}], [d + 290, { x: dir * .75, sy: 1.08 }, 'io'], [d + 410, {}], [700, {}]];
     icon({
-      name: 'vibrate', does: 'The phone buzzes left and right and the side marks leave outward', src: 'Lucide vibrate, redrawn',
+      name: 'vibrate', does: 'The phone buzzes and the side marks beat outward', src: 'Lucide vibrate, redrawn',
       keys: 'haptics, buzz, vibration, silent, phone, rumble, feedback, shake',
+      act: 700,
       parts: [
         { move: 'buzz', parts: [
           { line: phone, body: phone, solid: phone, cuts: [{ d: slot }] },
           { tone: 2, style: 'line', line: L([11, 17.5], [13, 17.5]) },
           { tone: 2, tones: DUO, style: 'solid', solid: slot }
         ] },
-        { tone: 2, move: 'nl', ...stroke(near[0], { width: 2 }) }, { tone: 2, move: 'nr', ...stroke(near[1], { width: 2 }) },
-        { tone: 3, move: 'fl', ...stroke(far[0], { width: 1.5 }) }, { tone: 3, move: 'fr', ...stroke(far[1], { width: 1.5 }) }
+        { tone: 2, move: 'nl', pivot: [4, 12], ...stroke(near[0], { width: 2 }) }, { tone: 2, move: 'nr', pivot: [20, 12], ...stroke(near[1], { width: 2 }) },
+        { tone: 3, move: 'fl', pivot: [1.25, 12], ...stroke(far[0], { width: 1.5 }) }, { tone: 3, move: 'fr', pivot: [22.75, 12], ...stroke(far[1], { width: 1.5 }) }
       ],
       moves: {
-        buzz: [[0, {}], [40, { x: -1.3 }], [90, { x: 1.3 }], [140, { x: -1.3 }], [190, { x: 1.3 }], [240, { x: -1 }], [290, { x: 1 }], [340, { x: -.5 }], [390, {}], [500, {}]],
-        nl: out(60, -1.5), nr: out(60, 1.5), fl: out(130, -.75), fr: out(130, .75)
+        buzz: [[0, {}, 'io'], [55, { x: -1.1 }, 'io'], [120, { x: 1.1 }, 'io'], [185, { x: -1.1 }, 'io'], [250, { x: 1.1 }, 'io'], [320, { x: -.85 }, 'io'], [390, { x: .85 }, 'io'], [465, { x: -.45 }, 'io'], [540, { x: .25 }, 'io'], [630, {}], [700, {}]],
+        nl: beat(40, -1.25), nr: beat(40, 1.25), fl: beat(110, -.7), fr: beat(110, .7)
       }
     });
   }
@@ -509,24 +559,41 @@
     const body = rect(3, 4.5, 21, 21.5, 3), page = rect(3, 10, 21, 21.5, 2);
     const tick = L([8.25, 15.5], [11, 18.25], [16, 13.25]);
     const cutTick = s => P([[7.25, 15.5], [8.75, 14], [11, 16.25], [15.25, 12], [16.75, 13.5], [11, 19.25]], R(s, .5));
+    const arm1 = s => P([[7.25, 15.5], [8.75, 14], [11, 16.25, 0], [11, 19.25, 0]], R(s, .5));
+    const arm2 = s => P([[11, 16.25, 0], [15.25, 12], [16.75, 13.5], [11, 19.25, 0]], R(s, .5));
     const hooks = L([8, 2], [8, 6.5]) + L([16, 2], [16, 6.5]);
     icon({
-      name: 'calendar-check', does: 'A page flips over, then the tick draws', src: 'Lucide calendar-check, redrawn',
+      name: 'calendar-check', does: 'The page with its tick turns up and over, then the new page\'s tick strikes', src: 'Lucide calendar-check, redrawn',
       keys: 'date, schedule, event done, updated, booked, appointment, planned, attendance',
+      act: 950,
       parts: [
         { line: body, body },
         { line: L([3, 10], [21, 10]) },
-        { solid: body, cuts: [{ d: box(3, 8.25, 21, 9.75) }, { d: cutTick, move: 'gone' }, { extra: true, d: box(5, 18.75, 19, 20.25), move: 'leaf' }] },
+        { solid: body, cuts: [
+          { d: box(3, 8.25, 21, 9.75) },
+          { d: cutTick, move: 'gone', pivot: [12, 10] },
+          { extra: true, d: box(5, 18.75, 19, 20.25), move: 'leaf' },
+          { extra: true, d: rect(4.25, 10, 19.75, 20.5, 1.5), move: 'flipOver', pivot: [12, 10] },
+          { extra: true, d: arm1, move: 'st1', pivot: [8, 14.75] },
+          { extra: true, d: arm2, move: 'st2', pivot: [11, 17.75] }
+        ] },
         { tone: 2, ...stroke(hooks, { width: 2 }) },
-        { tone: 2, style: 'line', move: 'tick', line: tick },
-        { tone: 2, style: 'solid', tones: DUO, move: 'gone', solid: cutTick },
-        { extra: true, tone: 3, move: 'flip', pivot: [12, 10], line: page },
+        { tone: 2, style: 'line', move: 'tick', pivot: [12, 10], line: tick },
+        { tone: 2, style: 'solid', tones: DUO, move: 'gone', pivot: [12, 10], solid: cutTick },
+        { extra: true, tone: 2, style: 'solid', tones: DUO, move: 'st1', pivot: [8, 14.75], solid: arm1 },
+        { extra: true, tone: 2, style: 'solid', tones: DUO, move: 'st2', pivot: [11, 17.75], solid: arm2 },
+        { extra: true, tone: 3, style: 'line', move: 'flipLine', pivot: [12, 10], line: page },
+        { extra: true, tone: 3, solidTone: 1, style: 'solid', move: 'flipOver', pivot: [12, 10], solid: page, width: 1.75 },
+        { extra: true, tone: 2, style: 'solid', move: 'flipOver', pivot: [12, 10], solid: cutTick }
       ],
       moves: {
-        flip: [[0, { o: 0 }], [30, {}], [80, {}, 'in'], [250, { sy: .04 }], [270, { sy: .04, o: 0 }], [500, { o: 0 }]],
-        tick: drawIn(270, 430),
-        leaf: [[0, { o: 0 }], [30, {}], [80, {}, 'in'], [250, { y: -8 }], [270, { y: -8, o: 0 }], [500, { o: 0 }]],
-        gone: [[0, {}], [30, { o: 0 }], [270, { o: 0 }], [380, {}], [500, {}]]
+        flipLine: [[0, { o: 0 }], [30, { o: 1 }], [80, {}, 'in'], [220, { sy: .02 }], [360, { sy: -.65 }], [430, { sy: -.65, o: 0 }], [450, { o: 0 }], [950, { o: 0 }]],
+        flipOver: [[0, { o: 0 }], [215, { o: 0, sy: .02 }], [220, { o: 1, sy: .02 }, 'out'], [360, { o: 1, sy: -.65 }], [430, { o: 0, sy: -.65 }], [450, { o: 0 }], [950, { o: 0 }]],
+        tick: [[0, {}, 'in'], [220, { sy: .02 }], [360, { sy: -.65 }], [430, { sy: -.65, o: 0 }], [460, { o: 0, d: 0 }], [510, { o: 1, d: .12 }, 'out'], [720, { s: 1.07 }, 'io'], [860, {}], [950, {}]],
+        leaf: [[0, { o: 0 }], [20, { o: 1 }], [220, { y: -9.5 }], [240, { y: -9.5, o: 0 }], [260, { o: 0 }], [950, { o: 0 }]],
+        gone: [[0, {}, 'in'], [220, { sy: .02 }], [240, { sy: .02, o: 0 }], [780, { o: 0 }], [782, {}], [950, {}]],
+        st1: [[0, { o: 0 }], [460, { o: 0, s: .1 }], [485, { o: 1, s: .25 }, 'out'], [585, { o: 1 }], [780, { o: 1 }], [782, { o: 0 }], [950, { o: 0 }]],
+        st2: [[0, { o: 0 }], [565, { o: 0, s: .1 }], [585, { o: 1, s: .25 }, 'out'], [710, { o: 1, s: 1.08 }, 'io'], [780, { o: 1 }], [782, { o: 0 }], [950, { o: 0 }]]
       }
     });
   }
@@ -535,19 +602,20 @@
   {
     const front = rect(10, 3.5, 22, 20.5, 2.5), mid = L([6, 5], [6, 19]), far = L([2, 7], [2, 17]);
     icon({
-      name: 'presenter', does: 'The front slide shrinks into the bar behind and a new slide comes in', src: 'Lucide gallery-horizontal-end',
+      name: 'presenter', does: 'The front slide moves left behind the bars as the next one comes forward', src: 'Lucide gallery-horizontal-end',
       keys: 'slides, presentation, next slide, deck, slideshow, clicker, keynote, talk',
+      act: 850,
       parts: [
-        { move: 'front', line: front, body: front, solid: front },
-        { extra: true, move: 'old', pivot: [16, 12], line: front, solid: front },
-        { tone: 2, move: 'mid', ...stroke(mid, { width: 2.25 }) },
-        { tone: 3, move: 'far', ...stroke(far, { width: 2.25 }) }
+        { move: 'front', pivot: [16, 12], line: front, body: front, solid: front },
+        { extra: true, move: 'next', pivot: [16, 12], line: front, solid: front },
+        { tone: 2, move: 'mid', pivot: [6, 12], ...stroke(mid, { width: 2.25 }) },
+        { tone: 3, move: 'far', pivot: [2, 12], ...stroke(far, { width: 2.25 }) }
       ],
       moves: {
-        front: [[0, {}], [10, { x: 15, o: 0 }], [130, { x: 15, o: 0 }], [132, { x: 14 }, 'out'], [380, { x: -.8 }, 'io'], [460, {}], [500, {}]],
-        old: [[0, { o: 0 }], [10, {}, 'io'], [290, { x: -10, sx: .12, sy: .82 }], [292, { x: -10, sx: .12, sy: .82, o: 0 }], [500, { o: 0 }]],
-        mid: [[0, {}, 'io'], [290, { x: -4, sy: .714 }], [292, {}], [500, {}]],
-        far: [[0, {}, 'in'], [200, { x: -4, o: 0 }], [290, { o: 0 }], [292, {}], [500, {}]]
+        front: [[0, {}, 'io'], [340, { x: -11.5, sx: .15, sy: .58 }, 'in'], [390, { x: -11.5, sx: .15, sy: .58, o: 0 }], [630, { o: 0 }], [665, {}], [850, {}]],
+        next: [[0, { o: 0 }], [190, { o: 0, x: -9, sx: .16, sy: .82 }], [230, { x: -9, sx: .16, sy: .82 }, 'out'], [560, { x: -.2, sx: .97, sy: 1.03 }, 'io'], [665, {}], [690, { o: 0 }], [850, { o: 0 }]],
+        mid: [[0, {}], [200, {}, 'io'], [460, { x: 2.2, sy: 1.08 }, 'io'], [740, {}], [850, {}]],
+        far: [[0, {}], [220, {}, 'io'], [480, { x: 2.2, sy: 1.15 }, 'io'], [760, {}], [850, {}]]
       }
     });
   }
@@ -557,20 +625,24 @@
     const l1 = L([3, 5], [21, 5]), l2 = L([3, 12], [10.5, 12]), l3 = L([3, 19], [10.5, 19]);
     const play = tri([14, 11.5], [20, 15.5], [14, 19.5], 1);
     icon({
-      name: 'macro', does: 'Three lines draw in turn, then the play mark slides in and fills', src: 'Lucide list-video',
+      name: 'macro', does: 'The three lines press in turn like steps being played, then the play mark is pressed', src: 'Lucide list-video',
       keys: 'script, automation, sequence, run list, shortcut, routine, commands, playlist',
+      act: 850,
       parts: [
         { body: rect(1.25, 2, 22.75, 22, 3.5) },
-        { move: 'd1', ...stroke(l1),  },
-        { move: 'd2', ...stroke(l2) },
-        { move: 'd3', ...stroke(l3) },
-        { tone: 2, move: 'go', ...stroke(play, { width: 1.5 }) },
-        { tone: 2, move: 'full', fill: play }
+        { move: 'd1', pivot: [12, 5], ...stroke(l1) },
+        { move: 'd2', pivot: [6.75, 12], ...stroke(l2) },
+        { move: 'd3', pivot: [6.75, 19], ...stroke(l3) },
+        { move: 'play', pivot: [16.5, 15.5], parts: [
+          { tone: 2, ...stroke(play, { width: 1.5 }) },
+          { tone: 2, fill: play }
+        ] }
       ],
       moves: {
-        d1: drawIn(40, 140), d2: drawIn(110, 210), d3: drawIn(180, 280),
-        go: [[0, {}], [20, { o: 0 }], [270, { o: 0, x: -11 }], [290, { x: -11 }, 'out'], [420, { x: .7 }, 'io'], [480, {}], [500, {}]],
-        full: [[0, {}], [20, { o: 0 }], [410, { o: 0 }], [460, {}], [500, {}]]
+        d1: [[0, {}, 'out'], [90, { y: 1, sx: .92 }, 'io'], [210, { y: -.25, sx: 1.03 }, 'io'], [300, {}], [850, {}]],
+        d2: [[0, {}], [140, {}, 'out'], [230, { y: 1, sx: .9 }, 'io'], [350, { y: -.25, sx: 1.03 }, 'io'], [440, {}], [850, {}]],
+        d3: [[0, {}], [280, {}, 'out'], [370, { y: 1, sx: .9 }, 'io'], [490, { y: -.25, sx: 1.03 }, 'io'], [580, {}], [850, {}]],
+        play: [[0, {}], [450, {}, 'io'], [570, { s: .78 }, 'io'], [720, { s: 1.08 }, 'io'], [830, {}], [850, {}]]
       }
     });
   }
