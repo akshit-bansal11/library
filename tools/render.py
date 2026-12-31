@@ -3,7 +3,6 @@
 Usage: python tools/render.py name ...|all
 """
 import os
-import re
 import shutil
 import sys
 import tempfile
@@ -72,11 +71,14 @@ def render(name):
 
 
 def tree_memory():
-    """MB held (PSS) by this process and everything it started, Chrome included. Linux only, else 0."""
-    parents, total = {}, 0
+    """MB held by this process and everything it started, Chrome included: private pages of each plus the largest shared part.
+
+    Linux only, else 0. It reads statm, which costs next to nothing; smaps_rollup walks every mapping and locks it.
+    """
+    parents, private, shared = {}, 0, 0
     for stat in Path("/proc").glob("[0-9]*/stat"):
         try:
-            parents[int(stat.parent.name)] = int(stat.read_text().rsplit(")", 1)[1].split()[1])
+            parents[int(stat.parent.name)] = int(stat.read_text(errors="replace").rsplit(")", 1)[1].split()[1])
         except OSError:
             pass
     for pid in parents:
@@ -85,10 +87,11 @@ def tree_memory():
             up = parents[up]
         if up == os.getpid():
             try:
-                total += int(re.search(r"^Pss:\s+(\d+)", Path(f"/proc/{pid}/smaps_rollup").read_text(), re.M)[1])
-            except (OSError, TypeError):
+                resident, common = map(int, Path(f"/proc/{pid}/statm").read_text().split()[1:3])
+                private, shared = private + resident - common, max(shared, common)
+            except (OSError, ValueError):
                 pass
-    return total / 1024
+    return (private + shared) * os.sysconf("SC_PAGE_SIZE") / 1048576 if parents else 0
 
 
 def measured(name):
@@ -96,7 +99,7 @@ def measured(name):
     peak, done = [0.0], threading.Event()
 
     def sample():
-        while not done.wait(0.1):
+        while not done.wait(0.25):
             peak[0] = max(peak[0], tree_memory())
 
     sampler = threading.Thread(target=sample)
