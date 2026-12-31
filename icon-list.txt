@@ -484,3 +484,7 @@ edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The pointer
 # From the owner's screenshots, 2026-12-31 (own drawing of the idea, not a trace)
 flowchart|Data and AI|S:screenshot-200601|A signal drops from the top box into the diamond, which decides, then loops round to the lower box
 whiteboard|Drawing and editing|S:screenshot-200848|The pen writes the squiggle across the board and comes to rest in its corner
+hacker-news|Social and media logos|S:screenshot-075942|The two arms of the Y run down and meet, then the stem drops
+peerlist|Social and media logos|S:screenshot-075942|The P draws inside the badge and the inner rim runs round after it
+uneed|Social and media logos|S:screenshot-075942|The U fills like a cup and the spark marks jump off its rim
+reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
