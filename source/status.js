@@ -56,14 +56,48 @@
     stroke([[18.5, 5.5], [5.5, 18.5]], { tone: 2, move: 'b' })
   ], { a: draw(30, 220), b: [[0, {}], [20, { o: 0 }], [200, { o: 0, d: 0 }], [230, { d: .1 }, 'io'], [420, {}], [500, {}]] });
 
-  for (const [name, a, b, c, x, y, keys] of [
-    ['chevron-left', [15, 5], [8, 12], [15, 19], -1, 0, 'back, previous, arrow left, return, collapse, less, caret'],
-    ['chevron-right', [9, 5], [16, 12], [9, 19], 1, 0, 'next, forward, arrow right, more, open, expand, caret'],
-    ['chevron-down', [5, 9], [12, 16], [19, 9], 0, 1, 'dropdown, expand, arrow down, show more, open, menu, caret']
+  /* Chevrons bend: every leaf morphs from its own path through the same poses of the three points. */
+  const bent = (name, does, keys, act, poses) => {
+    const rest = poses[0][1];
+    const whole = q => s => P(q, s ? 0 : 1, false);
+    const arm = (first, h) => q => (s, bold) => {
+      const [a, b, c] = q, end = first ? a : c, l = Math.hypot(b[0] - end[0], b[1] - end[1]), k = h || (bold ? 1.25 : .75);
+      const tip = s ? [n(b[0] + (b[0] - end[0]) / l * k), n(b[1] + (b[1] - end[1]) / l * k)] : b;
+      return L(...(first ? [end, tip] : [tip, end]));
+    };
+    const moves = {};
+    /* one leaf: its path at rest, and a move that takes it through the poses */
+    const leaf = (id, shape, key, more) => {
+      moves[id] = poses.map(([t, q, e]) => [t, q === rest ? {} : { m: shape(q) }, e]);
+      return { move: id, [key]: shape(rest), ...more };
+    };
+    icon({ name, does, src: 'Lucide ' + name, keys, act, moves, parts: [
+      leaf('body', q => s => P(q, s ? 0 : 1.5), 'body', {}),
+      leaf('line', whole, 'line', { style: 'line', tones: ['normal', 'duotone'] }),
+      leaf('solid', whole, 'solid', { style: 'solid', tones: ['normal'], width: 4 }),
+      leaf('la', arm(true, 0), 'line', { style: 'line', tones: ['tritone'] }),
+      leaf('lc', arm(false, 0), 'line', { tone: 2, style: 'line', tones: ['tritone'] }),
+      leaf('sa', arm(true, 2), 'solid', { style: 'solid', tones: ['duotone', 'tritone'], width: 4 }),
+      leaf('sc', arm(false, 2), 'solid', { tone: 2, style: 'solid', tones: ['duotone', 'tritone'], width: 4 })
+    ] });
+  };
+  for (const [name, x, keys] of [
+    ['chevron-left', -1, 'back, previous, arrow left, return, collapse, less, caret'],
+    ['chevron-right', 1, 'next, forward, arrow right, more, open, expand, caret']
   ]) {
-    add(name, 'The chevron leaves and a new one comes in from behind', 'Lucide ' + name, keys, [
-      { body: s => P([a, b, c], s ? 0 : 1.5) }, ...corner(a, b, c, 'go', 'go', 'go')
-    ], { go: [[0, {}, 'in'], [200, { x: 11 * x, y: 11 * y, o: 0 }], [210, { x: -11 * x, y: -11 * y, o: 0 }, 'out'], [420, { x: x * .8, y: y * .8 }, 'io'], [500, {}]] });
+    /* ends and tip, each moved along the way the chevron points */
+    const pose = (ends, tip) => [[12 - 3 * x + ends * x, 5], [12 + 4 * x + tip * x, 12], [12 - 3 * x + ends * x, 19]];
+    const rest = pose(0, 0);
+    bent(name, `The tip leads ${x < 0 ? 'left' : 'right'} and the arms follow, twice`, keys, 800, [
+      [0, rest, 'io'], [160, pose(0, 3), 'io'], [320, pose(3, 3), 'io'], [470, rest, 'io'], [580, pose(0, 1.5), 'io'], [690, pose(1.5, 1.5), 'io'], [800, rest]
+    ]);
+  }
+  {
+    const pose = (ends, tip) => [[5, ends], [12, tip], [19, ends]];
+    const rest = pose(9, 16);
+    bent('chevron-down', 'The arms fold flat, then bend down again and settle, like a menu opening', 'dropdown, expand, arrow down, show more, open, menu, caret', 700, [
+      [0, rest, 'io'], [200, pose(12.5, 12.5), 'io'], [420, pose(8, 17), 'io'], [560, pose(9.4, 15.6), 'io'], [700, rest]
+    ]);
   }
 
   const dots = (x, y, r, sr, extra) => [

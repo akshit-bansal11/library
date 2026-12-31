@@ -42,7 +42,7 @@ Add the name to `icon-list.txt`, then an `icon({ name, does, src, keys, parts, m
 
 - `name`: lower case and hyphens. `does`: one sentence on the animation. `src`: `own` or `Lucide <name>`. `keys`: 6 to 12 search words.
 - `parts`: groups `{ move, pivot, parts }` or leaves with `line` (thin, line, bold), `body` (soft fill in duo and tri), `solid`, `fill`, `cuts`, `tone`, `tones` (any of `'normal'`, `'duotone'`, `'tritone'`), `style`, `extra` (only in the animation), `halo` (with an accent, leave this soft body out) and `lit` (with an accent, paint this part in it in line styles). `tone` 1 (default) is the part that goes soft in solid duo; in tri, 1, 2 and 3 step from strong to soft; 3 sits under 1 and 2 in line styles and over them in solid. Geometry is a path string or `(sharp, bold) => string`; helpers `P`, `C`, `box`, `L`.
-- `moves`: `[[ms, state, ease], ...]` from 0 to 500 ms; state `x y r s sx sy k o d`; unnamed values are at rest; ease `out`, `in`, `io`.
+- `moves`: `[[ms, state, ease], ...]` from 0 to `act` ms (optional, 400 to 1400, default 500); state `x y r s sx sy k o d`, and `m`, a path the leaf morphs into (same commands as its own path); unnamed values are at rest; ease `out`, `in`, `io`.
 - Draw on a 24 grid, live area 2 to 22. The animation acts out the icon's job and starts and ends on the still picture.
 
 ## Build and check
