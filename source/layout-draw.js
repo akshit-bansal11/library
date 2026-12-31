@@ -68,14 +68,19 @@
   const signal = (name, does, lit, keys3, keys) => {
     const moves = {};
     const parts = [3, 10, 17].flatMap((x, i) => {
-      const on = i < lit, top = on ? [15, 9, 3][i] : 18.5, r = on ? 1.25 : .75;
-      const d = rc(x, top, x + 4, 21, r);
+      const on = i < lit, top = on ? [15, 9, 3][i] : 18.5, r = on ? 1.25 : .75, c = x + 2;
+      const core = y => (sharp) => L([c, sharp ? y : Math.min(y + 1.25, 19.75)], [c, sharp ? 21 : 19.75]);
+      const bar = y => (sharp, bold) => bold ? core(y)(sharp) : box(x, y, x + 4, 21, R(sharp, r));
+      const inner = y => (sharp, bold) => bold ? core(y)(sharp) : box(x + 1.25, y + 1.25, x + 2.75, 19.75, 0);
+      const halo = y => (sharp, bold) => bold ? box(c - 2.25, y, c + 2.25, 21, R(sharp, 2)) : inner(y)(sharp, bold);
       const h = k => 21 - (21 - top) * k;
       const to = shape => keys3['b' + i].map(([t, v, e]) => [t, 'sy' in v ? { m: shape(h(v.sy)) } : {}, e]);
-      moves['b' + i] = to(y => rc(x, y, x + 4, 21, r));
-      if (on) moves['i' + i] = to(y => rc(x + 1.25, y + 1.25, x + 2.75, 19.75, 0));
-      return [{ line: d, solid: d, tone: on ? i + 1 : 3, solidTone: on ? (lit === 1 ? 2 : i + 1) : (lit === 1 ? 1 : 3), move: 'b' + i },
-        ...(on ? [{ body: rc(x + 1.25, top + 1.25, x + 2.75, 19.75, 0), move: 'i' + i }] : [])];
+      moves['b' + i] = to(bar);
+      moves['i' + i] = to(inner);
+      moves['h' + i] = to(halo);
+      return [{ line: bar(top), solid: rc(x, top, x + 4, 21, r), tone: on ? i + 1 : 3, solidTone: on ? (lit === 1 ? 2 : i + 1) : (lit === 1 ? 1 : 3), move: 'b' + i },
+        { tones: ['duotone'], body: halo(top), move: 'h' + i },
+        ...(on ? [{ tones: ['tritone'], body: inner(top), move: 'i' + i }] : [])];
     });
     add(name, does, 'Lucide ' + name + ', redrawn', keys, parts, moves, 1000);
   };
@@ -133,32 +138,46 @@
     const handle = 'M9.5 11.5L17 4Q18.6 2.5 20.2 4Q21.6 5.6 20.2 7.2L12.7 14.7Z';
     const tuft = 'M7 14.5C5.2 14.5 4 16 4 17.5C4 19 2 19.5 2.5 20C3.5 21 5 21.5 6.5 21.5C8.6 21.5 10.2 19.8 10.2 17.6C10.2 15.8 8.8 14.5 7 14.5Z';
     const bent = 'M7 14.5C5.2 14.5 3.6 15.6 3 17C2.4 18.3 .8 17.8 1.2 18.8C2.2 20.4 3.8 21.2 5.5 21.3C8 21.5 10.2 19.8 10.2 17.6C10.2 15.8 8.8 14.5 7 14.5Z';
+    /* the paths are written large and drawn at .8 so the sweep fits without shrinking */
+    const sm = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => n(x * .8 + 1.4) + ' ' + n(y * .8 + .8));
     add('brush', 'The bristles bend along a stroke and leave a band of paint', 'Lucide brush, redrawn', 'paintbrush, paint, draw, art, color, stroke, decorate', [
-      { move: 'sweep', parts: [shape(handle), shape(tuft, { tone: 2, solidTone: 2, body: undefined, move: 'bend' }), { tones: DUO, style: 'line', tone: 3, fill: dot(7, 18, 1.5) }] },
-      { extra: true, tone: 3, move: 'paint', pivot: [3, 21.5], line: L([3, 21.5], [15, 21.5]), solid: L([3, 21.5], [15, 21.5]), width: 3 }
+      { move: 'sweep', parts: [shape(sm(handle)), shape(sm(tuft), { tone: 2, solidTone: 2, body: undefined, move: 'bend' }), { tones: DUO, style: 'line', tone: 3, fill: dot(7, 15.2, 1.3) }] },
+      { extra: true, tone: 3, move: 'paint', pivot: [4, 21.5], line: L([4, 21.5], [15, 21.5]), solid: L([4, 21.5], [15, 21.5]), width: 3 }
     ], {
-      sweep: [[0, {}, io], [220, { s: .75, x: -1.5, y: -1.5 }, io], [700, { s: .75, x: 2.5, y: -1.5 }, io], [1000, {}]],
-      bend: [[0, {}], [200, {}, out], [360, { m: bent }], [660, { m: bent }, io], [860, {}], [1000, {}]],
+      sweep: [[0, {}, io], [220, { x: -.8 }, io], [700, { x: 3.2 }, io], [1000, {}]],
+      bend: [[0, {}], [200, {}, out], [360, { m: sm(bent) }], [660, { m: sm(bent) }, io], [860, {}], [1000, {}]],
       paint: hid(1000, [219, { o: 0, sx: 0 }], [220, { sx: 0 }, io], [700, {}], [820, {}], [960, { o: 0 }])
     }, 1000);
   }
   {
-    const vane = 'M6 19Q5 19 5 18V11.5Q5 10.8 5.6 10L11.8 3.8Q14.5 1.5 18 3Q21.5 5.5 20.3 9.5Q20 10.8 19 11.8L13 18Q12.2 19 11 19Z';
-    const sharp = 'M5 19V10.5L11.8 3.8H18.5L20.3 9.5L12.5 19Z';
-    const barb = (i, a, b) => ({ cut: { d: P([[a[0], a[1] - .75], [b[0], b[1] - .75], [b[0], b[1] + .75], [a[0], a[1] + .75]], 0), move: 'f' + i, pivot: a },
-      leaves: [{ tone: 3, move: 'f' + i, pivot: a, line: L(a, b) }] });
-    const barbs = [barb(0, [14, 7.5], [18, 7.5]), barb(1, [11, 11], [16.5, 11]), barb(2, [10, 15], [15, 15])];
-    const ruffle = i => [[0, {}], [i * 130, {}, out], [i * 130 + 170, { r: -32 }, io], [i * 130 + 360, { r: 14 }, io], [i * 130 + 520, {}], [900, {}]];
-    add('feather', 'The barbs ruffle open from the tip down and smooth flat', 'Lucide feather, redrawn', 'quill, plume, light, write, bird, soft, lightweight', [
-      shape(s => s ? sharp : vane, { cuts: barbs.map(b => b.cut) }), ...barbs.flatMap(b => b.leaves),
-      ink(L([2.5, 21.5], [6, 18]))
-    ], { f0: ruffle(0), f1: ruffle(1), f2: ruffle(2) }, 900);
+    /* a quill: two slits in the vane's edge, a rib that runs on as the shaft; the bent pose has the same commands */
+    const vane = 'M20.5 3C12.5 3 7 7 6 13L8.8 13.6L5.8 15.4L5.5 17.5L8 18.5C10.5 18.3 12.5 17.5 14 16.5L12.5 14L17 13.8C19.3 11.5 20.8 8 20.5 3Z';
+    const bent = 'M21 5.5C13.5 3.5 7 7 6 13L8.8 13.6L5.8 15.4L5.5 17.5L8 18.5C10.5 18.3 12.5 17.5 14 16.5L12.5 14L17 13.8C19.8 12 21.5 9.5 21 5.5Z';
+    const rib = 'M3 21Q9 11.5 18 6', ribBent = 'M3 21Q9 11.5 18.5 7.5';
+    const slot = 'M7.6 15.6Q11 9.8 17.2 6L17.8 7Q12 10.8 9 16.5Z';
+    const mark = L([3, 22.3], [9, 22.3]);
+    const flex = (a, b) => [[0, {}], [160, {}, io], [360, { m: a }, io], [520, {}, io], [660, { m: a }, io], [820, { m: b }, io], [960, {}], [1100, {}]];
+    const back = 'M20.3 2.3C12 3 7 7 6 13L8.8 13.6L5.8 15.4L5.5 17.5L8 18.5C10.5 18.3 12.5 17.5 14 16.5L12.5 14L17 13.8C19.1 11.2 20.4 7.5 20.3 2.3Z';
+    add('feather', 'The quill writes a small stroke, its tip bending and springing back', 'own', 'quill, plume, light, write, bird, soft, lightweight', [
+      { move: 'write', parts: [
+        { line: vane, body: vane, solid: vane, move: 'bend', cuts: [{ d: slot, move: 'rib', pivot: [7.6, 15.6] }] },
+        { tone: 2, style: 'line', move: 'ribline', line: rib },
+        ink(L([3, 21], [6.5, 16.8]), { style: 'solid' }, 2.25),
+        { tone: 2, tones: DUO, style: 'solid', move: 'rib', pivot: [7.6, 15.6], solid: slot }
+      ] },
+      { extra: true, tone: 3, move: 'mark', pivot: [3, 22.3], line: mark, solid: mark, width: 1.75 }
+    ], {
+      write: [[0, {}, io], [160, { x: -1 }, io], [360, { x: 1 }, io], [520, { x: -.3 }, io], [700, { x: 1 }, io], [960, {}], [1100, {}]],
+      bend: flex(bent, back), ribline: flex(ribBent, 'M3 21Q9 11.5 17.8 5.5'),
+      rib: [[0, {}], [160, {}, io], [360, { r: 6 }, io], [520, {}, io], [660, { r: 6 }, io], [820, { r: -2 }, io], [960, {}], [1100, {}]],
+      mark: hid(1100, [159, { o: 0, sx: 0 }], [160, { sx: 0 }, io], [700, {}], [880, {}], [1040, { o: 0 }])
+    }, 1100);
   }
   {
-    const arc = 'M4.5 12A7.5 7.5 0 1 0 6.7 6.7', head = pl([[3.5, 3.25], [3.25, 10.25], [10.25, 10]], .75);
+    const arc = 'M5.25 12A6.75 6.75 0 1 0 7.23 7.23', head = pl([[4.5, 4.3], [4.3, 10.25], [10.25, 10]], .75);
     add('rotate-ccw', 'The ring unwinds anticlockwise behind its arrowhead and winds up again', 'Lucide rotate-ccw, redrawn', 'undo, counterclockwise, turn left, reset, revert, anticlockwise, restore', [
-      { move: 'spin', parts: [{ line: arc, solid: arc, width: 3.5, body: C(12, 12, 6.25) }, { tone: 2, fill: head }] }
-    ], { spin: [[0, {}, io], [180, { r: 40, s: .82 }, io], [760, { r: -372, s: .82 }, io], [899, { r: -360 }], [900, {}]] }, 900);
+      { move: 'spin', parts: [{ line: arc, solid: arc, width: 3.5, body: C(12, 12, 5.5) }, { tone: 2, fill: head }] }
+    ], { spin: [[0, {}, io], [180, { r: 40 }, io], [760, { r: -372 }, io], [899, { r: -360 }], [900, {}]] }, 900);
   }
   const flip = (name, does, keys, turn, pivot, a, b, dash) => add(name, does, 'Lucide ' + name + '-2, redrawn', keys, [
     shape(a, { move: 'fold', pivot }), { line: b, solid: b, width: 1.5, tone: 3, solidTone: 2 },
@@ -187,7 +206,7 @@
     add('combine', 'Two squares slide over each other and join into one shape', 'own', 'merge, union, join, unite, boolean, group, shapes', [
       { move: 'a', parts: [{ move: 'gone', parts: [shape(a)] }] },
       { move: 'b', parts: [{ move: 'gone', parts: [shape(b, { tone: 2 , body: rc(14.75, 14.75, 20.25, 20.25, .5), solidTone: 2 })] }] },
-      ink(L([15, 4], [20, 4], [20, 9]), { tone: 3, style: 'line' }, 2), ink(L([4, 15], [4, 20], [9, 20]), { tone: 3, style: 'line' }, 2),
+      ink(L([15, 4], [20, 4], [20, 9]), { tone: 3 }, 2), ink(L([4, 15], [4, 20], [9, 20]), { tone: 3 }, 2),
       { extra: true, move: 'one', pivot: [12, 12], line: one, solid: one }
     ], {
       a: slide(3), b: slide(-3), gone,
@@ -206,38 +225,47 @@
     }, 1100);
   }
   {
-    const barrel = pl([[3, 17], [4, 13.5], [14.5, 3], [19, 7.5], [8.5, 18]], 1.2);
-    add('pen-line', 'The pen runs along the baseline and the line grows behind its tip', 'Lucide pen-line, redrawn', 'write, edit, signature, compose, underline, draft, rename', [
-      { move: 'pen', pivot: [3, 18], parts: [shape(barrel, { cuts: [{ d: pl([[12, 7.2], [13.2, 6], [16, 8.8], [14.8, 10]], 0) }] }), ink(L([12.5, 5], [17, 9.5]), { style: 'line' }, 2)] },
-      ink(L([12, 21], [21.5, 21])),
-      { extra: true, tone: 2, move: 'trail', pivot: [3, 21], line: L([3, 21], [12, 21]), solid: L([3, 21], [12, 21]), width: 2.5 }
+    const barrel = pl([[3, 20], [3.8, 17.2], [12.2, 8.8], [15.8, 12.4], [7.4, 20.8]], 1.2);
+    const line = L([3, 22], [22, 22]);
+    add('pen-line', 'The pen runs along the line, then comes back', 'Lucide pen-line, redrawn', 'write, edit, signature, compose, underline, draft, rename', [
+      { move: 'pen', parts: [shape(barrel, { cuts: [{ d: pl([[9.6, 12.4], [10.6, 11.4], [13.2, 14], [12.2, 15]], 0) }] }), ink(L([10.2, 10.8], [13.8, 14.4]), { style: 'line' }, 2)] },
+      ink(line, {}, 2)
     ], {
-      pen: [[0, {}, io], [200, { y: 3, s: .65 }, io], [700, { x: 8, y: 3, s: .65 }, io], [1000, {}]],
-      trail: hid(1000, [199, { o: 0, sx: 0 }], [200, { sx: 0 }, io], [700, {}], [820, {}], [950, { o: 0 }])
+      pen: [[0, {}, io], [180, { x: -.5, y: -.6 }, io], [620, { x: 6.2 }, io], [700, { x: 5.8, y: -.6 }, io], [1000, {}]]
     }, 1000);
   }
   {
-    const pencil = pl([[3, 3], [7.5, 3.5], [18, 14], [19, 19], [14, 18], [3.5, 7.5]], 1.5);
-    const star = pl([[18, 2], [19.3, 5.7], [22, 7], [19.3, 8.3], [18, 12], [16.7, 8.3], [14, 7], [16.7, 5.7]], .4);
-    const m = L([13, 21.5], [20.5, 21.5]);
+    const pencil = pl([[3, 7], [7.2, 7.4], [15.2, 15.4], [16, 20], [11.4, 19.2], [3.4, 11.2]], 1.5);
+    const star = pl([[17.5, 3], [18.6, 5.9], [21.5, 7], [18.6, 8.1], [17.5, 11], [16.4, 8.1], [13.5, 7], [16.4, 5.9]], .4);
+    const m = L([14.8, 22], [21, 22]);
     add('pencil-sparkle', 'The pencil makes a short stroke and a sparkle opens at its end', 'own', 'magic pencil, ai writing, enhance, generate, rewrite, smart edit, draw', [
-      { move: 'write', pivot: [19, 19], parts: [shape(pencil, { cuts: [{ d: pl([[13.3, 15.4], [15.4, 13.3], [16.4, 14.3], [14.3, 16.4]], 0) }] }), ink(L([13.5, 17], [17, 13.5]), { style: 'line' }, 2)] },
-      { tone: 2, line: star, solid: star, move: 'star', pivot: [18, 7] },
-      { extra: true, tone: 3, move: 'mark', pivot: [13, 21.5], line: m, solid: m, width: 2 }
+      { move: 'write', parts: [shape(pencil, { cuts: [{ d: pl([[10.6, 15.2], [12.4, 13.4], [13.4, 14.4], [11.6, 16.2]], 0) }] }), ink(L([10.8, 17], [14, 13.8]), { style: 'line' }, 2)] },
+      { tone: 2, line: star, solid: star, move: 'star', pivot: [17.5, 7] },
+      { extra: true, tone: 3, move: 'mark', pivot: [14.8, 22], line: m, solid: m, width: 2 }
     ], {
-      write: [[0, {}, io], [180, { x: -6, y: 2, s: .7 }, io], [500, { x: 1.5, y: 2, s: .7 }, io], [700, {}], [1100, {}]],
+      write: [[0, {}, io], [180, { x: -1.2, y: 1 }, io], [500, { x: 5, y: 1 }, io], [700, {}], [1100, {}]],
       mark: hid(1100, [179, { o: 0, sx: 0 }], [180, { sx: 0 }, io], [500, {}], [760, {}], [900, { o: 0 }]),
-      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: .9, r: 180 }], [761, { s: .9 }, io], [960, {}], [1100, {}]]
+      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: 1.08, r: 180 }], [761, { s: 1.08 }, io], [960, {}], [1100, {}]]
     }, 1100);
   }
   {
     const board = 'M14 3H5Q2.5 3 2.5 5.5V18.5Q2.5 21 5 21H19Q21.5 21 21.5 18.5V10';
     const sh = 'M14 3H2.5V21H21.5V10';
     const sq = 'M6 15C7.5 10 10 10 10 13C10 16 12.5 16 14.5 12';
+    const full = pl([[2.5, 3], [13, 3], [13, 11], [21.5, 11], [21.5, 21], [2.5, 21]], 2);
+    const pts = [[6, 15], [7, 12.4], [8.6, 11.2], [9.9, 12.2], [10.2, 14.4], [11.3, 15.4], [12.8, 14.6], [14.4, 12.6]];
+    const side = k => pts.map((p, i) => {
+      const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, pts.length - 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return [n(p[0] - k * (b[1] - a[1]) / l), n(p[1] + k * (b[0] - a[0]) / l)];
+    });
+    const groove = pl([...side(.9), ...side(-.9).reverse()], .5);
     const nib = pl([[14.5, 9.5], [15, 7], [19.5, 2.5], [21.5, 4.5], [17, 9]], .5);
+    const halo = pl([[13, 11], [13.5, 6], [19.5, .5], [23.5, 4.5], [18, 10.5]], 1);
     add('whiteboard', 'The pen writes the squiggle across the board and comes to rest in its corner', 'own', 'board, sketch, brainstorm, teaching, draw, collaborate, meeting, canvas', [
-      { line: s => s ? sh : board, body: s => box(4, 4.5, 13, 19.5, R(s, 1.5)), solid: s => s ? sh : board, width: 2.75 },
-      ink(sq, { tone: 2 }, 2),
+      { style: 'line', line: s => s ? sh : board, body: s => box(4, 4.5, 13, 19.5, R(s, 1.5)) },
+      { style: 'solid', solid: full, cuts: [{ d: groove }, { extra: true, d: halo, move: 'pen' }] },
+      { tone: 2, style: 'line', line: sq },
+      { tone: 2, style: 'solid', tones: DUO, solid: groove },
       { move: 'pen', parts: blk(nib, { tone: 3, solidTone: 2 }) }
     ], {
       pen: [[0, {}, io], [260, { x: -8.5, y: 5.5 }, io], [400, { x: -6.5, y: 1.5 }, io], [520, { x: -4.5, y: 3.5 }, io], [660, { x: -2.5, y: 5 }, io], [800, { x: 0, y: 2.5 }, io], [1060, { y: -.6 }, io], [1100, {}]]
@@ -284,37 +312,56 @@
   }
   {
     const field = ln([14, 8], [19.5, 8], [21.5, 8], [21.5, 20], [2.5, 20], [2.5, 8], [4, 8]);
-    const label = rc(5.5, 6.25, 12.5, 9.75, 1);
-    const ch = x => ({ extra: true, tone: 3, move: 't' + x, fill: rc(x, 13, x + 2, 15, .5) });
+    const full = pl([[2.5, 8], [4, 8], [4, 11], [14, 11], [14, 8], [21.5, 8], [21.5, 20], [2.5, 20]], 1.25);
+    const label = rc(5.5, 6.25, 12.5, 9.75, 1), caret = rc(5.25, 12.5, 6.75, 16.5, .5);
+    const at = x => rc(x, 13, x + 2, 15, .5);
     const typed = d => hid(1100, [d, { o: 0 }], [d + 1, { o: 1 }], [960, {}], [1040, { o: 0 }]);
     add('float-label', 'The label climbs to the top of the field as a cursor types below it', 'own', 'text field, input, form, floating label, placeholder, type', [
-      { line: field, solid: field, width: 2.25, body: rc(4, 11, 20, 18.5, 1) },
+      { style: 'line', line: field, body: rc(4, 11, 20, 18.5, 1) },
+      { style: 'solid', solid: full, cuts: [{ d: rc(4.25, 4, 13.75, 11, 1), extra: true, move: 'label' }, { d: caret, move: 'cur' }, ...[9, 12, 15].map(x => ({ d: at(x), extra: true, move: 't' + x }))] },
       { move: 'label', parts: blk(label) },
-      ink(L([6, 12], [6, 16]), { move: 'cur', tone: 1 }, 2),
-      ch(6), ch(9), ch(12)
+      { tone: 1, style: 'line', move: 'cur', line: L([6, 13], [6, 16]) },
+      { tone: 2, style: 'solid', tones: DUO, move: 'cur', solid: caret },
+      ...[9, 12, 15].map(x => ({ extra: true, tone: 3, style: 'line', move: 't' + x, fill: at(x) }))
     ], {
       label: [[0, {}, io], [200, { y: 7.75 }], [360, { y: 7.75 }, io], [620, { y: -1 }, io], [760, {}], [1100, {}]],
       cur: [[0, {}, io], [200, { x: 0 }], [640, {}], [641, { x: 3 }], [740, { x: 3 }], [741, { x: 6 }], [840, { x: 6 }], [841, { x: 9 }], [980, { x: 9 }, io], [1100, {}]],
-      t6: typed(640), t9: typed(740), t12: typed(840)
+      t9: typed(640), t12: typed(740), t15: typed(840)
     }, 1100);
   }
   {
     const main = rc(6.5, 4, 17.5, 16, 2), lft = rc(2.5, 6, 3, 14, .25), rgt = rc(21, 6, 21.5, 14, .25);
-    const slab = (d, move, more = {}) => ({ line: d, solid: d, width: 1.5, move, ...more });
+    const mainS = rc(5.75, 3.25, 18.25, 16.75, 2.5), lftS = rc(1.75, 5.25, 3.75, 14.75, .75), rgtS = rc(20.25, 5.25, 22.25, 14.75, .75);
+    const slab = (d, ds, move, more = {}) => [{ style: 'line', line: d, move, ...more }, { style: 'solid', solid: ds, move: move && move + 'S', ...more }];
     const end = m => [[0, {}, io], [600, { m }], [999, { m }], [1000, {}]];
     add('carousel', 'The slides move on one place and the dot below follows', 'own', 'slider, slideshow, gallery, swipe, slides, banner, next slide', [
-      slab(main, 'main'), { body: main, move: 'main' },
-      slab(rgt, 'next', { tone: 2 }), { move: 'old', parts: [slab(lft, undefined, { tone: 3 })] },
-      { extra: true, move: 'new', line: rgt, solid: rgt, width: 1.5, tone: 3 },
+      ...slab(main, mainS, 'main'), { body: main, move: 'main' },
+      ...slab(rgt, rgtS, 'next', { tone: 2 }), { move: 'old', parts: slab(lft, lftS, undefined, { tone: 3 }) },
+      ...slab(rgt, rgtS, undefined, { tone: 3 }).map(l => ({ extra: true, ...l, move: 'new' })),
       ...blk(rc(6.75, 18.75, 10.75, 21.25, 1.25), { move: 'on', tone: 1 }),
       ...blk(dot(14, 20, 1.25), { move: 'off', tone: 3 }), ...blk(dot(17.75, 20, 1.25), { tone: 3 })
     ], {
-      main: end(lft), next: end(main),
+      main: end(lft), mainS: end(lftS), next: end(main), nextS: end(mainS),
       old: [[0, {}, out], [300, { o: 0 }], [999, { o: 0 }], [1000, {}]],
       new: hid(1000, [300, { o: 0, x: 1 }, out], [600, {}], [999, {}]),
       on: [[0, {}, io], [600, { x: 5.75 }], [999, { x: 5.75 }], [1000, {}]],
       off: [[0, {}, io], [600, { x: -5.25 }], [999, { x: -5.25 }], [1000, {}]]
     }, 1000);
+  }
+  {
+    const main = rc(3, 7, 21, 17, 2), top = rc(3.5, 2.5, 20.5, 3, .25), bot = rc(3.5, 21, 20.5, 21.5, .25);
+    const mainS = rc(2.25, 6.25, 21.75, 17.75, 2.5), topS = rc(2.75, 1.75, 21.25, 3.75, .75), botS = rc(2.75, 20.25, 21.25, 22.25, .75);
+    const slab = (d, ds, move, more = {}) => [{ style: 'line', line: d, move, ...more }, { style: 'solid', solid: ds, move: move && move + 'S', ...more }];
+    const end = m => [[0, {}, io], [600, { m }], [899, { m }], [900, {}]];
+    add('gallery-vertical', 'The middle slide scrolls up and the next one takes its place', 'Lucide gallery-vertical, redrawn', 'slides, stack, carousel, vertical scroll, photos, feed', [
+      ...slab(main, mainS, 'main'), { body: main, move: 'main' }, ...slab(bot, botS, 'next', { tone: 2 }),
+      { move: 'old', parts: slab(top, topS, undefined, { tone: 3 }) },
+      ...slab(bot, botS, undefined, { tone: 3 }).map(l => ({ extra: true, ...l, move: 'new' }))
+    ], {
+      main: end(top), mainS: end(topS), next: end(main), nextS: end(mainS),
+      old: [[0, {}, out], [300, { o: 0, y: -1 }], [899, { o: 0 }], [900, {}]],
+      new: hid(900, [300, { o: 0, y: 1 }, out], [600, {}], [899, {}])
+    }, 900);
   }
   {
     const tiles = [[3, 3], [14, 3], [3, 14], [14, 14]];
@@ -382,13 +429,10 @@
     ] };
   };
   const diag = (keys, s) => keys.map(([t, v, e]) => [t, v ? { x: s[0] * v, y: s[1] * v } : {}, e]);
-  {
-    const shoot = d => [[0, 0, io], [200 + d, -3.5, out], [460 + d, 1, io], [600 + d, 0], [1000, 0]];
-    add('expand', 'Arrows shoot from the centre to the corners, one diagonal after the other', 'Lucide expand, redrawn', 'full screen, enlarge, spread, grow, zoom out, four arrows', [
-      { body: rc(8, 8, 16, 16, 1.5) },
-      ...Q.map(([x, y], i) => arrow([12 + x * 3, 12 + y * 3], [12 + x * 9, 12 + y * 9], 'a' + i))
-    ], Object.fromEntries(Q.map((q, i) => ['a' + i, diag(shoot(i % 2 ? 250 : 0), q)])), 1000);
-  }
+  add('expand', 'Four arrows push out from the centre together, overshoot and settle', 'Lucide expand, redrawn', 'full screen, enlarge, spread, grow, zoom out, four arrows', [
+    { body: rc(8, 8, 16, 16, 1.5) },
+    ...Q.map(([x, y], i) => arrow([12 + x * 3, 12 + y * 3], [12 + x * 9, 12 + y * 9], 'a' + i))
+  ], Object.fromEntries(Q.map((q, i) => ['a' + i, diag([[0, 0, io], [220, -1, io], [520, 1.2, io], [720, -.3, io], [900, 0]], q)])), 900);
   {
     add('shrink', 'Arrows drive in from the corners and squeeze a dot at the centre', 'Lucide shrink, redrawn', 'compress, reduce, exit full screen, squeeze, zoom in, four arrows', [
       { body: C(12, 12, 4) },
