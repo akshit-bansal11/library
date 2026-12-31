@@ -6,29 +6,31 @@ Open `icons/index.html` (double click) to see every icon in its 24 styles by cat
 
 ```
 icons/index.html   the page (generated)
-icons/<name>/      75 files per icon (generated)
+icons/<name>/      25 SVG files per icon (generated)
 source/            drawings
 icon-list.txt      approved icons: name | category | sources | animation
 tools/             engine.js, page.html, build.py, render.py, check.py
 ```
 
-`icons/svg/`, `icons/animated/`, the root `index.html` and `tools/built.txt` are the old layout. Nothing writes them now; they stay until the whole library is rendered and checked.
+`icons/svg/`, `icons/animated/`, the root `index.html` and `tools/built.txt` are the old layout. Nothing writes them now; they stay until the whole library is checked.
 
 ## Use a file
 
-`icons/<name>/<name>-<weight>-<corners>-<tone>.<svg|png|gif>`
+`icons/<name>/<name>-<weight>-<corners>-<tone>.svg`
 
 - weight: `thin`, `line`, `bold`, `solid`
 - corners: `rounded`, `sharp`
 - tone: `normal`, `duo` (with a soft second part), `tri` (three strengths)
 
-`<name>.svg`, `<name>.png` and `<name>.gif` are the default style, `line-rounded-normal`.
+`<name>.svg` is the default style, `line-rounded-normal`.
 
-- SVG: still, uses `currentColor`. Paste the content into HTML to colour it with CSS `color`. Inside `<img>` it is always black.
-- PNG: still, 512 x 512, black on a transparent background.
-- GIF: 256 x 256 on white, loops, rests on the still picture for one second between plays.
+Each file is the animated icon: it loops, resting on the still picture for more than a second between plays, also inside `<img>`, and stays still when the system asks for reduced motion.
 
-The animated SVG comes only from the page: click a cell, choose hover, once or loop next to "Copy animated SVG". A hover copy **does not move inside `<img>`**. To play on hover of a parent, give the parent the class `ic-host`. Each copy adds a random suffix to its names, so two copies in one page stay apart.
+**To turn the animation off, change one attribute on the root `<svg>`: `data-animate="on"` to `data-animate="off"`.** In a page, `svg.setAttribute('data-animate', 'off')` does the same for an inline icon. Off shows the still picture.
+
+A clean still SVG, without any style, comes from the page: click a cell, then "Copy still SVG". The animated copy there can play on hover, once or loop, and carries `data-animate` as the page's Animation button is set. To play a hover copy when its parent is hovered, give the parent the class `ic-host`.
+
+Files use `currentColor`. Paste the content into HTML to colour it with CSS `color`; inside `<img>` it is always black. Each copy from the page adds a random suffix to its names, so two copies in one page stay apart. The files do not: paste the same solid file twice into one page and both share one mask.
 
 ## Colours
 
@@ -43,7 +45,7 @@ Add the name to `icon-list.txt`, then an `icon({ name, does, src, keys, parts, m
 - `moves`: `[[ms, state, ease], ...]` from 0 to 500 ms; state `x y r s sx sy k o d`; unnamed values are at rest; ease `out`, `in`, `io`.
 - Draw on a 24 grid, live area 2 to 22. The animation acts out the icon's job and starts and ends on the still picture.
 
-## Build, render, check
+## Build and check
 
 Run the `render` workflow with the icon names, or `all`:
 
@@ -51,11 +53,11 @@ Run the `render` workflow with the icon names, or `all`:
 gh workflow run render.yml --ref <branch> -f icons="camera lock"
 ```
 
-It builds the page and SVG files, runs the page's self-test (per-icon checks for the icons of that job only), renders PNG and GIF, checks the folders and uploads an artifact with the folders, `icons/index.html` and `review/` pictures (sheets of all styles, strips of the animation). A run for `all` renders in 8 jobs at once, and one last job joins and checks them.
+It builds the page and the SVG files, runs the page's self-test (per-icon checks for the named icons), takes review pictures (sheets of all styles, strips of the animation), checks the folders and uploads an artifact with the folders, `icons/index.html` and `review/`. A run for `all` splits the self-test and pictures over 8 jobs, and one last job joins and checks them.
 
 Download the artifact with `gh run download <run id> -n icons` in the repo root, look at the pictures, and commit the folders and the page with the source. The artifact is kept for one day; `review/` is not committed.
 
-The page alone needs no Pillow: `python tools/build.py [names]` (Python 3.9 or newer and Chrome; set `CHROME` if it is not found). `icons/index.html?strip=<name>` and `?sheet=<name>` show one icon.
+To build on your own machine: `python tools/build.py [names]` (Python 3.9 or newer and Chrome; set `CHROME` if it is not found). `icons/index.html?strip=<name>` and `?sheet=<name>` show one icon.
 
 ## Licence
 

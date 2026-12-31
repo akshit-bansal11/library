@@ -115,6 +115,7 @@ header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th bu
 <label><input type="radio" name="accent" value="custom" id="custom"> Custom</label>
 <input id="accentc" type="color" value="#0f9d77" aria-label="Custom accent colour">
 </div>
+<button id="anim" class="btn" type="button" aria-pressed="true">Animation on</button>
 <label class="check"><input id="slow" type="checkbox"> Slow</label>
 <button id="theme" class="btn" type="button" aria-pressed="false">Dark</button>
 <button class="btn" type="button" popovertarget="licence">Licence</button>
@@ -191,7 +192,7 @@ function empty(tr) {
 }
 /* Rows are filled only near the view: the full table has thousands of cells. */
 const near = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? fill : empty)(e.target)), { root: wrap, rootMargin: '600px' });
-let playing = null, playKey = '';
+let playing = null, playKey = '', animate = true; /* the header's Animation button */
 function stop() {
   if (!playing) return;
   for (const b of playing) b.innerHTML = cell(ICONS[b.closest('tr').dataset.i], VARIANTS[b.dataset.v]);
@@ -199,7 +200,7 @@ function stop() {
 }
 function play(target) {
   const tr = target.closest('tr'), b = target.closest('td button'), name = target.closest('th');
-  if (!tr.dataset.i || (!b && !name)) return stop();
+  if (!animate || !tr.dataset.i || (!b && !name)) return stop();
   const key = tr.dataset.i + ':' + (b ? b.dataset.v : 'row');
   if (key === playKey) return;
   stop();
@@ -242,7 +243,7 @@ async function copy(text) {
 /* The popup: one per page, moved to whichever cell was chosen. */
 const pop = $('pop'), preview = $('preview');
 let open = null; // { cell, ic, v }
-const show = () => { preview.innerHTML = svg(open.ic, ...open.v, 96, colours(), { mode: 'once', speed: $('slow').checked ? 5 : 1 }); };
+const show = () => { preview.innerHTML = svg(open.ic, ...open.v, 96, colours(), { mode: 'once', speed: $('slow').checked ? 5 : 1, off: !animate }); };
 function place() {
   const c = open.cell.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   const clamp = (x, max) => Math.max(8, Math.min(x, max - 8));
@@ -283,7 +284,7 @@ const unique = s => { const tail = Math.random().toString(36).slice(2, 6); retur
 for (const id of ['still', 'animated']) $(id).addEventListener('click', async () => {
   const button = $(id), { ic, v } = open;
   const size = Math.min(512, Math.max(8, +$('size').value || 24));
-  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: $('plays').value }));
+  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: $('plays').value, off: !animate }));
   const ok = await copy(text);
   $('refused').hidden = ok;
   if (!ok) {
@@ -354,17 +355,24 @@ function theme(dark) {
   $('theme').setAttribute('aria-pressed', dark);
 }
 $('theme').addEventListener('click', () => theme(document.documentElement.dataset.theme !== 'dark'));
+$('anim').addEventListener('click', () => {
+  animate = !animate;
+  $('anim').setAttribute('aria-pressed', animate);
+  $('anim').textContent = animate ? 'Animation on' : 'Animation off';
+  stop(); if (open) show();
+});
 
 const params = new URLSearchParams(location.search);
 theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 render();
-/* ?export: names, keywords, still files and table rows, read by build.py and check.py from the dumped DOM. */
+/* ?export: names, keywords, the files and table rows, read by build.py and check.py from the dumped DOM. */
 if (params.has('export')) {
   const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
   const out = document.createElement('script');
   out.type = 'application/json'; out.id = 'export';
   out.textContent = JSON.stringify({
-    icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) => [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t)])]),
+    icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) =>
+      [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t, 24, null, { mode: 'loop' })])]),
     rows: iconRows().map(tr => ICONS[tr.dataset.i].name)
   });
   document.body.append(out);
@@ -372,31 +380,7 @@ if (params.has('export')) {
 if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
-if (params.has('render')) tiles(params.get('render'));
 if (params.has('selftest')) selftest(params.get('selftest'));
-
-/* ?render=<icon>: every tile tools/render.py cuts out of one screenshot. 24 stills at 512 px (8 across), then per style
-   a row of the still and 16 moments at 256 px on white, then a magenta mark that proves the whole page was captured. */
-function tiles(name) {
-  near.disconnect();
-  const ic = ICONS.find(i => i.name === name);
-  const at = (x, y, side, inner, more = '', id = '') =>
-    `<div${id && ` id="${id}"`} style="position:absolute;left:${x}px;top:${y}px;width:${side}px;height:${side}px;${more}">${inner}</div>`;
-  let out = '<style>body svg{display:block}</style>';
-  VARIANTS.forEach((v, i) => { out += at(i % 8 * 512, Math.floor(i / 8) * 512, 512, svg(ic, ...v, 512)); });
-  VARIANTS.forEach((v, i) => {
-    const y = 1536 + i * 256;
-    out += at(0, y, 256, svg(ic, ...v, 256), 'background:#fff');
-    for (let f = 1; f <= 16; f++) {
-      const id = `f${i}-${f}`;
-      out += at(f * 256, y, 256, svg(ic, ...v, 256, null, { mode: 'once' }).replaceAll(`ic-${name}-`, `ic-${name}-${id}-`) +
-        `<style>#${id} *{animation-delay:-${f * 30}ms!important;animation-play-state:paused!important}</style>`, 'background:#fff', id);
-    }
-  });
-  document.documentElement.style.cssText = 'overflow:hidden;background:transparent';
-  document.body.style.cssText = 'margin:0;padding:0;display:block;height:auto;background:transparent;color:#000';
-  document.body.innerHTML = out + at(4336, 7680, 16, '', 'background:#f0f');
-}
 
 /* ?strip=<icon>: eight moments of the act in six styles. */
 function strip(name) {
@@ -501,6 +485,8 @@ async function selftest(only) {
   play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
   play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
   stop(); check(moving() === 0, 'stop');
+  $('anim').click(); play(iconRows()[0].querySelector('td button')); check(moving() === 0, 'animation off');
+  $('anim').click(); check(animate, 'animation on again');
 
   const radio = value => { const r = document.querySelector(`[name=accent][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
   const BLUE = '#2771e7';
@@ -590,6 +576,18 @@ async function selftest(only) {
     }
   }
   lap('tone pixels');
+  /* Each file: "off" looks like the still picture even mid-act, and "on" differs from rest at some moment. */
+  const at_ms = (s, t) => s.replace(/<\/svg>$/, `<style>*{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></svg>`);
+  const seen = (a, z) => a.filter((x, i) => i % 4 === 3 && Math.abs(x - z[i]) > 32).length;
+  for (const ic of SUBJECT) await Promise.all(VARIANTS.map(async v => {
+    const file = svg(ic, ...v, 32, null, { mode: 'loop' }), what = `${ic.name} ${words(v)}`, rest = await pixels(svg(ic, ...v, 32));
+    check(file.includes('data-animate="on"'), 'no switch ' + what);
+    const off = await pixels(at_ms(file.replace('data-animate="on"', 'data-animate="off"'), 130));
+    check(diff(off, rest) < 2, 'off is not the still ' + what);
+    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t)), rest) > 1) return;
+    check(false, 'on does not move ' + what);
+  }));
+  lap('switch');
   const out = document.createElement('pre');
   out.id = 'selftest';
   out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}`;
