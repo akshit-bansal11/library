@@ -111,8 +111,9 @@
     });
     const tab = rect(7.75, 15, 10.75, 19, 1.25);
     add('file-archive', 'The zip pulls up the page, opening the teeth, then runs down and closes them', 'Lucide file-archive, redrawn', 'zip, compressed, tar, rar, package, bundle, zipper, backup',
-      page([...teeth, { line: tab, hole: tab, move: 'pull' }]),
+      page([...teeth, { line: tab, hole: tab, move: 'pull' }]).map(p => /^t[1-3]$/.test(p.move) ? { move: 'h' + p.move[1], parts: [p] } : p),
       { ...Object.fromEntries(teeth.map((_, i) => ['t' + i, [[0, {}], [40 + (3 - i) * 40, {}, 'out'], [100 + (3 - i) * 40, { x: i % 2 ? .75 : -.75 }], [260 + i * 40, { x: i % 2 ? .75 : -.75 }, 'io'], [330 + i * 40, {}], [500, {}]]])),
+        ...Object.fromEntries([[1, 150, 350], [2, 100, 360], [3, 50, 390]].map(([i, a, b]) => ['h' + i, [[0, {}], [a - 20, {}], [a, { o: 0 }], [b, { o: 0 }], [b + 20, {}], [500, {}]]])),
         pull: [[0, {}, 'io'], [220, { y: -8.5 }], [260, { y: -8.5 }, 'io'], [430, { y: 1.2 }, 'io'], [500, {}]] });
   }
 
@@ -147,7 +148,7 @@
 
   {
     const pencil = poly([[13.25, 18.5], [13.75, 16.5], [15.75, 14.25], [17, 15.5], [15.25, 18]], .5);
-    const rows = [[10.25, 16], [17.75, 10.5]];
+    const rows = [[10.25, 16], [17.75, 11]];
     add('file-edit', 'The pencil runs along the short line and writes it again', 'own', 'revise, modify, change, rewrite, document, pencil, update, amend',
       page(
         [...rows.map(([y, X], i) => ({ line: L([8.5, y], [X - .25, y]), hole: rect(8, y - .8, X, y + .8, .8), move: i ? 'last' : undefined, pivot: [8, y] })), { line: pencil, hole: pencil, move: 'rub' }]),
@@ -156,7 +157,7 @@
   }
 
   {
-    const arrow = poly([[10, 12], [15, 14], [12.75, 14.9], [11.9, 17]], .5);
+    const arrow = s => P(s ? [[10.75, 12.5], [14.25, 14], [12.75, 14.6], [12.25, 16]] : [[10, 12], [15, 14], [12.75, 14.9], [11.9, 17]], s ? 0 : .5);
     add('file-click', 'The pointer moves onto the page and clicks, and the page corner answers', 'own', 'open, select, choose, pointer, cursor, document, launch, press',
       page(
         [{ line: arrow, mass: arrow, hole: arrow, move: 'ptr', pivot: [10, 12] }],
@@ -168,15 +169,15 @@
   }
 
   {
-    const pencil = poly([[14.5, 18.5], [14.5, 16.75], [15.6, 13.75], [17, 14.25], [16, 17.5]], .4);
-    const trunk = [[8.75, 13], [10.25, 13], [10.25, 16.25], [11.75, 18.75], [10.5, 19.5], [9.5, 17.8], [8.5, 19.5], [7.25, 18.75], [8.75, 16.25]];
+    const pencil = poly([[14.25, 18.25], [14.25, 16.5], [15.25, 14], [16.5, 14.5], [15.75, 17.25]], .4);
+    const trunk = [[9, 13], [10.5, 13], [10.5, 16], [11.75, 18], [10.5, 18.75], [9.75, 17.4], [9, 18.75], [7.75, 18], [9, 16]];
     const arm = (x, X) => rect(x, 13.9, X, 15.4, .4);
     add('file-sketch', 'The pencil makes short strokes beside the figure while its arm waves once', 'own', 'drawing, doodle, design, illustration, draft, figure, artwork, rough',
       page(
         [
-          { line: C(9.5, 11.25, 1.2), hole: C(9.5, 11.25, 1.7) },
-          { line: L([9.5, 13], [9.5, 16.5]) + L([8, 18.75], [9.5, 16.5], [11, 18.75]), hole: poly(trunk, .3) },
-          { line: L([8, 14.65], [11, 14.65]), hole: join(arm(7.25, 8.75), arm(10.25, 11.75)), move: 'arm', pivot: [9.5, 14.65] },
+          { line: C(9.75, 11, 1.1), hole: C(9.75, 11, 1.6) },
+          { line: L([9.75, 13], [9.75, 16]) + L([8.75, 18], [9.75, 16], [10.75, 18]), hole: poly(trunk, .3) },
+          { line: L([8.5, 14.65], [11, 14.65]), hole: join(arm(7.75, 9), arm(10.5, 11.75)), move: 'arm', pivot: [9.75, 14.65] },
           { line: pencil, hole: pencil, move: 'pen' }
         ]),
       { arm: [[0, {}], [90, {}, 'io'], [180, { r: -32 }, 'io'], [280, { r: 24 }, 'io'], [370, { r: -14 }, 'io'], [440, {}], [500, {}]],
@@ -304,18 +305,18 @@
     const can = poly([[5.5, 13.5], [18.5, 13.5], [17.25, 21.5], [6.75, 21.5]], 2);
     const slot = x => rect(x - .9, 15.25, x + .9, 19.75, .9);
     const grip = [[9.5, 5.3], [9.5, 2.75], [14, 2.5], [14, 5]];
-    const balls = [C(9, 11, 1.75), C(14.75, 10.75, 2)];
+    const paper = poly([[7.5, 12], [8, 9.25], [10.5, 8], [13.5, 8.75], [14.5, 11], [12.5, 12.25]], .5);
     add('trash-full', 'The lid presses down, the paper gives under it and pushes the lid back up', 'own', 'bin full, garbage, waste, rubbish, deleted items, recycle, clear out, overflow', [
       { line: open([[5, 13.5], [6.5, 21], [17.5, 21], [19, 13.5]], 2), body: can, solid: can, cuts: [{ d: slot(10) }, { d: slot(14) }] },
       { tone: 2, style: 'line', line: L([10, 16], [10, 18.5]) + L([14, 16], [14, 18.5]) },
       { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: join(slot(10), slot(14)) },
-      ...balls.map(ball => ({ solidTone: 3, move: 'give', pivot: [12, 13], line: ball, body: ball, solid: ball })),
+      { solidTone: 3, move: 'give', pivot: [11, 12.5], line: paper, body: paper, solid: paper },
       { move: 'lid', parts: [
         { tone: 2, style: 'line', line: L([3.5, 5.75], [20.5, 4.5]) + L(...grip) },
         { tone: 2, style: 'solid', solid: fat([[3.5, 5.75], [20.5, 4.5]], 2) },
         { tone: 2, style: 'solid', solid: open(grip), width: 1.75 }
       ] }
-    ], { lid: [[0, {}, 'io'], [90, { y: -.75 }, 'in'], [200, { y: 3.25 }, 'io'], [260, { y: 3.25 }, 'out'], [360, { y: -1 }, 'io'], [430, { y: .4 }, 'io'], [500, {}]],
+    ], { lid: [[0, {}, 'io'], [90, { y: -.25 }, 'in'], [200, { y: 3.25 }, 'io'], [260, { y: 3.25 }, 'out'], [360, { y: -.5 }, 'io'], [430, { y: .3 }, 'io'], [500, {}]],
          give: [[0, {}], [110, {}, 'io'], [200, { sy: .55, sx: 1.12 }, 'io'], [260, { sy: .55, sx: 1.12 }, 'out'], [360, { sy: 1.12, sx: .95 }, 'io'], [440, {}], [500, {}]] });
   }
 
