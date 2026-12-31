@@ -415,15 +415,16 @@
     }
   });
   {
-    const ring = 'M17.48 6.52A7.75 7.75 0 1 1 6.52 6.52';
-    const head = pl([[4.4, 5], [8.6, 4.4], [8, 8.6]], .75, true);
+    const ring = 'M17.48 6.52A7.75 7.75 0 1 1 5.29 8.13';
+    const head = pl([[2.75, 6.75], [7.5, 4.25], [7.75, 9.5]], .75, true);
+    const tip = pl([[2, 6.25], [7.9, 3.5], [8.5, 10]], .75, true);
     icon({
       name: 'restart', does: 'The stem is pressed in, the arrow ring runs round once and the stem comes back up', src: 'own',
       keys: 'reboot, restart computer, power cycle, start again, relaunch, shutdown, system, reset',
       act: 900,
       parts: [
         { body: C(12, 12, 7.75) },
-        { move: 'spin', parts: [bar(ring, { tone: 1 }), { tone: 1, style: 'line', line: head, fill: head }, { tone: 1, style: 'solid', solid: head }] },
+        { move: 'spin', parts: [bar(ring, { tone: 1 }), { tone: 1, style: 'line', line: head, fill: head }, { tone: 1, style: 'solid', solid: tip }] },
         bar(L([12, 3], [12, 11.5]), { move: 'stem' })
       ],
       moves: {
