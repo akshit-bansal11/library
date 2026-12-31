@@ -22,16 +22,16 @@
 
   { /* flick: a broken f, a crossbar through the break and a dot */
     const hook = (top, end) => s => s ? `M6.5 ${end}V${top}H15.2V${n(top + 4.1)}H10.6V${end}Z`
-      : `M6.5 ${end}V${n(top + 6.1)}A6.1 6.1 0 0 1 12.6 ${top}H13.15A2.05 2.05 0 0 1 13.15 ${n(top + 4.1)}H12.6A2 2 0 0 0 10.6 ${n(top + 6.1)}V${end}Z`;
+      : `M6.5 ${end}V${n(top + 5.5)}A5.5 5.5 0 0 1 12 ${top}H13.15A2.05 2.05 0 0 1 13.15 ${n(top + 4.1)}H12A1.4 1.4 0 0 0 10.6 ${n(top + 5.5)}V${end}Z`;
     const stem = (from, to) => s => s ? `M6.5 ${from}H10.6V${to}H6.5Z` : `M6.5 ${from}H10.6V${n(to - 2.05)}A2.05 2.05 0 0 1 6.5 ${n(to - 2.05)}Z`;
     const bar = (y, Y) => s => {
       const r = n((Y - y) / 2);
       return s ? `M2.45 ${y}H20.2V${Y}H2.45Z` : `M${n(2.45 + r)} ${y}H${n(20.2 - r)}A${r} ${r} 0 0 1 ${n(20.2 - r)} ${Y}H${n(2.45 + r)}A${r} ${r} 0 0 1 ${n(2.45 + r)} ${y}Z`;
     };
     add('flick', 'The crossbar flicks right and the dot hops up from the hit and lands', 'letter f, crossbar, dot, gesture, swipe, flick, project, logo', [
-      ...shape((s, b) => hook(2.25, b ? 7.5 : 8.25)(s), hook(2, 8.6)),
-      ...shape((s, b) => stem(b ? 17 : 16.25, 21.75)(s), stem(15.9, 22)),
-      ...chip((s, b) => bar(b ? 10.5 : 10.25, b ? 14 : 14.25)(s), bar(10.15, 14.35), { tone: 2, move: 'bar' }),
+      ...shape((s, b) => hook(2.25, b ? 8 : 8.5)(s), hook(2, 8.6)),
+      ...shape((s, b) => stem(b ? 16.75 : 16.25, 21.75)(s), stem(15.9, 22)),
+      ...chip((s, b) => bar(b ? 10.75 : 10.5, b ? 13.75 : 14)(s), bar(10.15, 14.35), { tone: 2, move: 'bar' }),
       ...chip(C(19.5, 4.25, 2), C(19.5, 4.1, 2.1), { tone: 2, move: 'dot' })
     ], {
       bar: seq([130, { x: -1.2 }, 'in'], [230, { x: 1.5 }, 'out'], [360, { x: -.35 }, 'io'], [450, {}]),
@@ -50,10 +50,10 @@
     const parts = [], moves = { hub: seq([520, {}, 'io'], [650, { s: .7 }, 'io'], [760, { s: 1.08 }, 'io'], [840, {}]) };
     [...Array(8)].forEach((_, i) => {
       const mid = 22.5 + i * 45, move = 'p' + i, t = i * 60;
-      const arc = (s, b) => { const h = b ? 11.5 : 14.5; return `M${at(mid - h, 9.25)}A9.25 9.25 0 0 1 ${at(mid + h, 9.25)}`; };
-      const ring = s => sector(mid, 19, s);
+      const arc = (s, b) => { const h = s ? 17 : b ? 11.5 : 14.5; return `M${at(mid - h, 8.75)}A8.75 8.75 0 0 1 ${at(mid + h, 8.75)}`; };
+      const ring = s => sector(mid, 19, s), soft = s => sector(mid, 17, s);
       moves[move] = pulse({ x: n(.85 * Math.cos(mid * Math.PI / 180)), y: n(.85 * Math.sin(mid * Math.PI / 180)) }, t, 240);
-      parts.push({ style: 'line', body: ring, move });
+      parts.push({ style: 'line', body: soft, move });
       for (const [tones, tone] of [[['normal', 'duotone'], 1], [['tritone'], i % 2 ? 3 : 1]]) {
         parts.push({ style: 'line', line: arc, tone, tones, move }, { style: 'solid', solid: ring, tone, tones, move });
       }
@@ -67,23 +67,25 @@
     const face = pts => s => P(pts, s ? 0 : .8);
     const keyhole = (x, y, k) => {
       const at = (a, b) => `${n(x + a * k)} ${n(y + b * k)}`;
-      return s => `M${at(-.52, 1.19)}L${at(-1.04, 4.3)}L${at(1.04, 3.1)}L${at(.52, .59)}` +
-        (s ? `L${at(1.6, -.6)}L${at(1.1, -1.9)}L${at(-.9, -1.4)}L${at(-1.6, .1)}Z` : `A${n(2.08 * k)} ${n(1.2 * k)} -60 1 0 ${at(-.52, 1.19)}Z`);
+      return `M${at(-.52, 1.19)}L${at(-1.04, 4.3)}L${at(1.04, 3.1)}L${at(.52, .59)}A${n(2.08 * k)} ${n(1.2 * k)} -60 1 0 ${at(-.52, 1.19)}Z`;
     };
     const key = { move: 'key', pivot: [16.3, 14.6] };
-    const top = [[12, 2.75], [20.25, 7.25], [12, 11.75], [3.75, 7.25]];
+    /* the two sharp corners at the sides are eased, or their mitres would spike out of the cube */
+    const cap = s => { const r = s ? .9 : .8, q = s ? .001 : .8; return P([[12, 2.75], [20.25, 7.25, r], [12, 11.75], [3.75, 7.25, r]], q); };
     const left = [[3.75, 7.25], [12, 11.75], [12, 21.15], [3.75, 16.65]], right = [[12, 11.75], [20.25, 7.25], [20.25, 16.65], [12, 21.15]];
     const sRight = face([[12.4, 12.23], [20.66, 7.46], [20.66, 17], [12.4, 21.77]]);
     add('salted', 'The keyhole turns a little like a lock, then the top face lifts and snaps shut', 'cube, keyhole, lock, box, isometric, security, project, logo', [
-      { style: 'line', line: face(left), body: face(left), tone: 3 },
-      { style: 'line', line: face(right), body: face(right), tone: 2 },
-      { style: 'line', line: face(top), body: face(top), move: 'top' },
-      { style: 'line', fill: (s, b) => keyhole(16.2, b ? 13.4 : 13.6, b ? .8 : .9)(s), ...key },
+      { style: 'line', body: face(left) },
+      { style: 'line', body: face(right) },
+      { style: 'line', line: s => P([[3.75, 7.25], [3.75, 16.65], [12, 21.15], [20.25, 16.65], [20.25, 7.25]], s ? 0 : .8, false) },
+      { style: 'line', line: L([12, 11.75], [12, 21.15]), tone: 3 },
+      { style: 'line', line: cap, body: cap, tone: 2, move: 'top' },
+      { style: 'line', fill: (s, b) => keyhole(16.2, b ? 13.4 : 13.6, b ? .8 : .9), ...key },
       { style: 'solid', solid: face([[12, 2], [20.26, 6.77], [12, 11.54], [3.74, 6.77]]), move: 'top' },
       { style: 'solid', tone: 3, solid: face([[3.34, 7.46], [11.6, 12.23], [11.6, 21.77], [3.34, 17]]) },
       { style: 'solid', tone: 2, solid: sRight, cuts: [{ d: keyhole(16.33, 14.2, 1), ...key }] }
     ], {
-      key: seq([120, {}, 'io'], [260, { r: 55 }, 'io'], [340, { r: 55 }, 'io'], [460, {}]),
+      key: seq([120, {}, 'io'], [260, { r: 35 }, 'io'], [340, { r: 35 }, 'io'], [460, {}]),
       top: seq([430, {}, 'out'], [600, { y: -.75 }, 'io'], [660, { y: -.75 }, 'in'], [720, { y: .35 }, 'out'], [800, {}])
     });
   }
@@ -145,7 +147,7 @@
 
   { /* tessera: nine tiles, the top right one in the accent */
     const grid = (at, w, r) => (x, y) => s => box(at[x], at[y], n(at[x] + w), n(at[y] + w), s ? 0 : r);
-    const thin = grid([2.5, 9.5, 16.5], 5, 1.3), bold = grid([2.25, 9.75, 17.25], 4.5, 1.2), full = grid([2, 9.25, 16.5], 5.5, 1.4);
+    const thin = grid([2.5, 9.5, 16.5], 5, 1.3), bold = grid([2.25, 10, 17.75], 4, 1.2), full = grid([2, 9.25, 16.5], 5.5, 1.4);
     const parts = [];
     for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) {
       const step = x + y === 2 ? y : -1; /* place on the diagonal from the accent tile to the far corner */
