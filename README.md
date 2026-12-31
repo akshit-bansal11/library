@@ -51,7 +51,7 @@ Run the `render` workflow with the icon names, or `all`:
 gh workflow run render.yml --ref <branch> -f icons="camera lock"
 ```
 
-It builds the page and SVG files, runs the page's self-test, renders PNG and GIF, checks the folders and uploads an artifact with the folders, `icons/index.html` and `review/` pictures (sheets of all styles, strips of the animation).
+It builds the page and SVG files, runs the page's self-test (per-icon checks for the icons of that job only), renders PNG and GIF, checks the folders and uploads an artifact with the folders, `icons/index.html` and `review/` pictures (sheets of all styles, strips of the animation). A run for `all` renders in 8 jobs at once, and one last job joins and checks them.
 
 Download the artifact with `gh run download <run id> -n icons` in the repo root, look at the pictures, and commit the folders and the page with the source. The artifact is kept for one day; `review/` is not committed.
 
