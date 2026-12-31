@@ -203,7 +203,7 @@
     const stem = [[13.25, 22], [13.25, 10], ...cub([13.25, 10], [13.25, 8], [14.25, 7], [16.25, 7], 8).slice(1)];
     add('facebook', 'The f rises from the foot of the disc and its bar stretches across', 'meta, social, network, friends, page, share, follow, logo',
       badge(C(12, 12, 10), [
-        st(stem, { w: 2.5, move: 'rise', pivot: [13.25, 22] }),
+        st(stem, { w: 2.5, shape: tube([[13.25, 21.6], ...stem.slice(1)], 2.5, true), move: 'rise', pivot: [13.25, 22] }),
         st([[9.5, 13.25], [16.5, 13.25]], { w: 2.5, not: [[stem, 2.5]], move: 'bar', pivot: [13.25, 13.25] })
       ]),
       { rise: [[0, {}, 'io'], [260, { sy: .5 }, 'io'], [560, { sy: 1.1 }, 'io'], [760, {}], [900, {}]],
@@ -340,7 +340,7 @@
 
   {
     const small = d => d.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => n(12 + (x - 12) * .9) + ' ' + n(12 + (y - 12) * .9));
-    const bird = y => () => small(`M21.75 5.5L19.5 7C18.5 5.5 17.25 4.5 15.5 4.5C13 4.5 11 7 11.75 9.75C8.25 ${9.5 + (y - 5.5) * .4} 5 ${8 + (y - 5.5) * .8} 3 ${y}C1.75 ${9 + (y - 5.5) * .6} 3 14.5 7 16.5C5.5 17.75 4 18.5 2 18.75C4.25 20.25 6.5 20.75 9 20.5C16 20 20.5 14.5 20 8.75L21.75 6.75Z`);
+    const bird = y => () => small(`M21.75 5.5L19.5 7C18.5 5.5 17.25 4.5 15.5 4.5C13 4.5 11 7 11.75 9.75C8.25 ${9.5 + (y - 5.5) * .4} 5 ${8 + (y - 5.5) * .8} 3 ${y}C1.75 ${9 + (y - 5.5) * .6} 3 14.5 7 16.5C5.5 17.75 4 18.5 2.25 18.25L2.25 19.25C4.25 20.25 6.5 20.75 9 20.5C16 20 20.5 14.5 20 8.75L21.75 6.75Z`);
     const wing = w => st(cub([7, 13], [8.5, 15], [11.5, 15.25], [13.5, 13.5], 10), { w: 2, ...w });
     add('twitter', 'The bird beats its wing', 'tweet, social, bird, post, microblog, x, follow, logo',
       badge(bird(5.5), [wing({ move: 'beat', pivot: [13.5, 13.5] })], { move: 'flap' }),
@@ -447,15 +447,16 @@
       badge(C(12, 12, 10), [
         { line: C(15, 9, 3), shape: ring(15, 9, 4, 2.25) },
         { line: C(8.5, 15, 2.25), shape: ring(8.5, 15, 3.1, 1.5), tone: 3, ...swing },
-        st([[2.75, 12.6], [8.5, 15], [12.75, 11]], { shape: s => tube([[2.75, 12.6], [5.3, 13.65]], 1.8, false, true)(s) + tube([[11, 12.65], [12, 11.7]], 1.8, true, true)(s), tone: 3, ...swing })
+        st([[2.75, 12.6], [8.5, 15], [12.75, 11]], { shape: s => tube([[3.4, 12.85], [5.3, 13.65]], 1.8, false, true)(s) + tube([[11, 12.65], [12, 11.7]], 1.8, true, true)(s), tone: 3, ...swing })
       ]),
       { crank: [[0, {}, 'io'], [240, { r: -16 }, 'io'], [430, { r: 8 }, 'io'], [620, { r: -12 }, 'io'], [760, { r: 4 }, 'io'], [900, {}]] });
   }
 
   {
     const a = cub([4.75, 19], [6.5, 12], [13, 5.5], [18.75, 4.75], 16), b = cub([19.25, 19], [17.5, 12], [11, 5.5], [5.25, 4.75], 16);
+    const inside = ([x, y]) => Math.hypot(x - 12, y - 12) <= 8.6;
     add('xbox', 'The two curved strokes sweep in and cross on the ball', 'microsoft, console, games, gaming, controller, gamepass, sphere, logo',
-      badge(C(12, 12, 10), [st(a, { w: 2.25, move: 'a', pivot: [12, 12] }), st(b, { w: 2.25, not: [[a, 3.4]], tone: 3, move: 'b', pivot: [12, 12] })]),
+      badge(C(12, 12, 10), [st(a, { w: 2.25, cut: a.filter(inside), move: 'a', pivot: [12, 12] }), st(b, { w: 2.25, cut: b.filter(inside), not: [[a, 3.4]], tone: 3, move: 'b', pivot: [12, 12] })]),
       { a: [[0, {}, 'io'], [300, { r: -48 }, 'io'], [620, { r: 12 }, 'io'], [800, {}], [900, {}]],
         b: [[0, {}, 'io'], [300, { r: 48 }, 'io'], [620, { r: -12 }, 'io'], [800, {}], [900, {}]] });
   }
