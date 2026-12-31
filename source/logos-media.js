@@ -227,7 +227,7 @@
     const body = 'M8.1 9.4C7.3 9.35 6.6 9.9 6.2 9.9C5.8 9.9 5.2 9.45 4.5 9.45C3.65 9.45 2.85 9.95 2.4 10.7C1.55 12.2 2.2 14.5 3.05 15.8C3.5 16.4 4 17.1 4.65 17.05C5.3 17.05 5.55 16.65 6.3 16.65C7.1 16.65 7.3 17.05 8 17.05C8.65 17 9.15 16.4 9.55 15.8C10.05 15.1 10.25 14.4 10.25 14.35C10.25 14.35 8.9 13.85 8.9 12.3C8.9 11 9.95 10.4 10 10.35C9.4 9.55 8.55 9.45 8.1 9.4Z';
     const leaf = 'M7.6 8.6C7.95 8.15 8.2 7.55 8.1 7C7.6 7 7 7.35 6.65 7.75C6.3 8.15 6.05 8.75 6.1 9.3C6.7 9.35 7.25 9 7.6 8.6Z';
     add('apple-tv', 'The leaf lifts off the apple and the letters t and v hop in turn', 'apple, television, streaming, video, shows, movies, watch, logo', [
-      mark(body, { move: 'fruit', pivot: [6.25, 17] }),
+      ...slim(body, { move: 'fruit', pivot: [6.25, 17] }),
       ...slim(leaf, { move: 'leaf', pivot: [7, 9] }),
       pen('M12.75 8.25V14.25C12.75 15.6 13.4 15.9 14.5 15.7M11.4 10.5H14.6', 1.3, { tone: 2, move: 't', pivot: [13, 16] }),
       pen('M16.1 10.4L18.95 16.5L21.8 10.4', 1.3, { tone: 3, move: 'v', pivot: [19, 16.5] })
@@ -274,13 +274,13 @@
   }
 
   {
-    const anvil = 'M17.3 9.7C17.3 9.7 21.35 9.1 22 7.2H15.75V5.7H2L3.7 7.65V9.7C3.7 9.7 8 9.45 9.65 10.75C11.9 12.85 7.1 15.7 7.1 15.7L6.25 18.45C7.55 17.2 10 15.6 14.5 15.7C12.8 16.25 11.05 17.1 9.7 18.45H18.8L17.95 15.7C17.95 15.7 11.35 11.75 17.3 9.7Z';
+    const anvil = scale('M17.3 9.7C17.3 9.7 21.35 9.1 22 7.2L15.75 7.2L15.75 5.7L2 5.7L3.7 7.65L3.7 9.7C3.7 9.7 8 9.45 9.65 10.75C11.9 12.85 7.1 15.7 7.1 15.7L6.25 18.45C7.55 17.2 10 15.6 14.5 15.7C12.8 16.25 11.05 17.1 9.7 18.45L18.8 18.45L17.95 15.7C17.95 15.7 11.35 11.75 17.3 9.7Z', .93);
     const hammer = { extra: true, move: 'strike', pivot: [21, 4] };
     add('curse-forge', 'A hammer strikes the anvil and sparks fly', 'mods, modding, minecraft, addons, games, anvil, forge, logo', [
-      { style: 'line', line: anvil, body: anvil, move: 'ring', pivot: [12, 18.5] },
+      ...slim(anvil, { move: 'ring', pivot: [12, 18.5] }).map(q => ({ ...q, style: 'line' })),
       /* the horned top and the foot below it, parted where the waist begins */
-      { style: 'solid', solid: 'M9.65 10.75C8 9.45 3.7 9.7 3.7 9.7V7.65L2 5.7H15.75V7.2H22C21.35 9.1 17.3 9.7 17.3 9.7C15.2 10.4 14.4 11.4 14.3 12.3H10.4C10.3 11.7 10.1 11.1 9.65 10.75Z', move: 'ring', pivot: [12, 18.5] },
-      { style: 'solid', tone: 2, solid: 'M10.4 12.3H14.3C14.2 14.3 17.95 15.7 17.95 15.7L18.8 18.45H9.7C11.05 17.1 12.8 16.25 14.5 15.7C10 15.6 7.55 17.2 6.25 18.45L7.1 15.7C7.1 15.7 10.6 13.65 10.4 12.3Z', move: 'ring', pivot: [12, 18.5] },
+      { style: 'solid', solid: scale('M9.65 10.75C8 9.45 3.7 9.7 3.7 9.7L3.7 7.65L2 5.7L15.75 5.7L15.75 7.2L22 7.2C21.35 9.1 17.3 9.7 17.3 9.7C15.2 10.4 14.4 11.4 14.3 12.3L10.4 12.3C10.3 11.7 10.1 11.1 9.65 10.75Z', .93), move: 'ring', pivot: [12, 18.5] },
+      { style: 'solid', tone: 2, solid: scale('M10.4 12.3L14.3 12.3C14.2 14.3 17.95 15.7 17.95 15.7L18.8 18.45L9.7 18.45C11.05 17.1 12.8 16.25 14.5 15.7C10 15.6 7.55 17.2 6.25 18.45L7.1 15.7C7.1 15.7 10.6 13.65 10.4 12.3Z', .93), move: 'ring', pivot: [12, 18.5] },
       { ...hammer, fill: box(9, 2.25, 12.5, 5, .5) },
       { ...hammer, tone: 2, line: 'M12.5 3.6H20', solid: 'M12.5 3.6H20', width: 1.75 },
       { extra: true, tone: 2, move: 'left', line: 'M7 4.25L4.5 3M5.5 13H3', solid: 'M7 4.25L4.5 3M5.5 13H3', width: 1.5 },
@@ -314,7 +314,7 @@
       pen(plus, 1.1, { tone: 2, move: 'plus', pivot: [19, 12.45] })
     ], {
       bend: [[0, {}, 'io'], [200, { m: swoop(9) }, 'io'], [420, { m: swoop(3.5) }, 'io'], [620, { m: swoop(7.5) }, 'io'], [780, {}], [900, {}]],
-      plus: [[0, {}], [380, {}, 'out'], [560, { s: 1.2, r: 90 }, 'io'], [760, { s: .9, r: 90 }, 'io'], [860, { r: 90 }], [861, {}], [900, {}]]
+      plus: [[0, {}], [380, {}, 'out'], [560, { s: 1.02, r: 90 }, 'io'], [760, { s: .9, r: 90 }, 'io'], [860, { r: 90 }], [861, {}], [900, {}]]
     });
   }
 
@@ -392,15 +392,25 @@
     const click = t => [[0, {}], [t + 1, {}, 'out'], [t + 180, { y: -1.25 }, 'in'], [t + 320, { y: .5 }, 'out'], [t + 430, {}], [1000, {}]];
     const frame = box(2.4, 3.8, 21.6, 20.2, .3);
     const g = x => `M${n(x + 3.6)} 6.1H${x}V9.6H${n(x + 3.6)}V6.1V11.9H${x}`;
-    const let_ = (d, tone, i) => pen(d, 1.2, { tone, move: 'k' + i, pivot: [12, 12] });
+    /* each letter: its path, and the same strokes as point lists for bold */
+    const bands = (list, w) => s => list.map(q => tube(q, w, true, true)(s)).join('');
+    const let_ = (d, tone, i) => {
+      const lines = d.split('M').filter(Boolean).map(part => {
+        let at = [0, 0];
+        const pts = [...part.matchAll(/([HVL]?)\s*([\d.]+)(?: ([\d.]+))?/g)].map(([, c, a, b]) => at = c === 'H' ? [+a, at[1]] : c === 'V' ? [at[0], +a] : [+a, +b]);
+        return part.endsWith('Z') ? [...pts, pts[0]] : pts;
+      });
+      const o = { tone, move: 'k' + i, pivot: [12, 12] };
+      return [{ line: (s, b) => b ? '' : d, solid: d, width: 1.2, ...o }, { style: 'line', fill: (s, b) => b ? bands(lines, 1.35)(s) : '', ...o }];
+    };
     add('gog', 'The letters of gog and com lift and click back in turn', 'games, store, galaxy, pc, gaming, library, drm, logo', [
       mark(frame, { solid: frame, width: 1.2, tone: 2 }),
-      let_(g(4.3), 1, 0),
-      let_('M10.2 6.1H13.8V9.6H10.2Z', 1, 1),
-      let_(g(16.1), 1, 2),
-      let_('M7.7 14.4H4.3V18.1H7.7', 3, 0),
-      let_('M9.6 14.4H12.9V18.1H9.6Z', 3, 1),
-      let_('M14.9 18.1V14.4H20V18.1M17.45 14.4V18.1', 3, 2)
+      ...let_(g(4.3), 1, 0),
+      ...let_('M10.2 6.1H13.8V9.6H10.2Z', 1, 1),
+      ...let_(g(16.1), 1, 2),
+      ...let_('M7.7 14.4H4.3V18.1H7.7', 3, 0),
+      ...let_('M9.6 14.4H12.9V18.1H9.6Z', 3, 1),
+      ...let_('M14.9 18.1V14.4H20V18.1M17.45 14.4V18.1', 3, 2)
     ], { k0: click(0), k1: click(220), k2: click(440) }, 1000);
   }
 
@@ -419,11 +429,17 @@
   {
     const smile = d => `M4.4 16.5C9.2 ${n(19.6 + d)} 14.4 ${n(19.9 + d)} 19 17.3`;
     const dot = (x, y) => C(x, y, .35);
-    const word = (d, o) => pen(d, 1.15, o);
+    const word = (d, lines, o) => [{ line: (s, b) => b ? '' : d, solid: d, width: 1.15, ...o },
+      { style: 'line', fill: (s, b) => b ? lines.map(q => tube(q, 1.3)(s)).join('') : '', ...o }];
+    const oval_ = (x, y, rx, ry, a0 = 0, a1 = 360) => arc(0, 0, 1, a0, a1, 12).map(([u, v]) => [n(x + u * rx), n(y + v * ry)]);
+    const prime = [[[3, 11.2], [3, 6.2]], oval_(4.4, 7.7, 1.4, 1.6), [[7.7, 9.2], [7.7, 6.2]], [[7.7, 7.1], [8.4, 6.2], [9.3, 6.1]], [[11, 9.2], [11, 6.2]], [[10.95, 4.4], [11.05, 4.4]],
+      [[12.7, 9.2], [12.7, 6.2]], [[12.7, 6.9], [13.7, 6], [14.8, 7.3], [14.8, 9.2]], [[14.8, 6.9], [15.8, 6], [16.9, 7.3], [16.9, 9.2]], [[18.6, 7.7], [21.3, 7.7], ...oval_(19.95, 7.6, 1.35, 1.6, 90, -240).slice(1)]];
+    const video = [[[3, 11.6], [4.5, 14.6], [6, 11.6]], [[7.8, 14.6], [7.8, 11.6]], [[7.75, 9.9], [7.85, 9.9]], [[12.5, 9.9], [12.5, 14.6]], oval_(11.05, 13.05, 1.45, 1.6),
+      [[14.3, 13.1], [17, 13.1], ...oval_(15.65, 13, 1.35, 1.6, 90, -240).slice(1)], oval_(20.2, 13.1, 1.5, 1.6)];
     add('prime-video', 'The words hop and the smile arrow stretches under them', 'amazon, prime, streaming, movies, shows, video, watch, logo', [
       { style: 'line', body: 'M3 6.8C4 5.7 5.9 5.9 5.9 7.6S4 9.4 3 8.8Z' },
-      word('M3 11.2V6.2M3 6.8C4 5.7 5.9 5.9 5.9 7.6S4 9.4 3 8.8M7.7 9.2V6.2M7.7 7.1C8.1 6.2 8.7 6 9.3 6.1M11 9.2V6.2M12.7 9.2V6.2M12.7 6.9C13.3 5.9 14.8 5.8 14.8 7.3V9.2M14.8 6.9C15.4 5.9 16.9 5.8 16.9 7.3V9.2M18.6 7.7H21.3C21.3 5.6 18.6 5.6 18.6 7.7C18.6 9.4 20.4 9.6 21.2 8.8' + dot(11, 4.4), { move: 'one' }),
-      word('M3 11.6L4.5 14.6L6 11.6M7.8 14.6V11.6M12.5 9.9V14.6M12.5 12C11.6 11.2 9.6 11.3 9.6 13.1S11.5 15 12.5 14.1M14.3 13.1H17C17 11 14.3 11 14.3 13.1C14.3 14.8 16.1 15 16.9 14.2M18.7 13.1a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z' + dot(7.8, 9.9), { tone: 3, move: 'two' }),
+      ...word('M3 11.2V6.2M3 6.8C4 5.7 5.9 5.9 5.9 7.6S4 9.4 3 8.8M7.7 9.2V6.2M7.7 7.1C8.1 6.2 8.7 6 9.3 6.1M11 9.2V6.2M12.7 9.2V6.2M12.7 6.9C13.3 5.9 14.8 5.8 14.8 7.3V9.2M14.8 6.9C15.4 5.9 16.9 5.8 16.9 7.3V9.2M18.6 7.7H21.3C21.3 5.6 18.6 5.6 18.6 7.7C18.6 9.4 20.4 9.6 21.2 8.8' + dot(11, 4.4), prime, { move: 'one' }),
+      ...word('M3 11.6L4.5 14.6L6 11.6M7.8 14.6V11.6M12.5 9.9V14.6M12.5 12C11.6 11.2 9.6 11.3 9.6 13.1S11.5 15 12.5 14.1M14.3 13.1H17C17 11 14.3 11 14.3 13.1C14.3 14.8 16.1 15 16.9 14.2M18.7 13.1a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z' + dot(7.8, 9.9), video, { tone: 3, move: 'two' }),
       pen(smile(0), 1.4, { tone: 2, move: 'grin' }),
       pen('M17 16.6C18.6 16.1 20 16.2 20.1 16.7C20.2 17.6 19.7 18.9 19 19.6', 1.2, { tone: 2, move: 'head', pivot: [19, 17] })
     ], {
@@ -463,10 +479,10 @@
     const body = 'C20.75 7.4 21.45 6.65 22 5.8';
     const head = `M22 5.8C21.3 6.1 20.5 6.3 19.6 6.4C20.5 5.9 21.2 5.1 21.5 4.1C20.7 4.6 19.8 4.9 18.9 5.1C18.1 4.3 17 3.9 15.8 3.9C13.5 3.9 11.7 5.7 11.7 8C11.7 8.3 11.7 8.6 11.8 8.9`;
     const feathers = w => `C8.4 8.8 5.4 ${n(7.1 + w / 2)} 3.4 ${n(4.6 + w)}C3 5.2 2.8 5.9 2.8 ${n(6.7 + w)}C2.8 8.1 3.5 9.35 4.6 10.1C3.9 10.1 3.3 9.9 2.75 9.6C2.75 11.6 4.2 13.3 6.1 13.65C5.7 13.75 5.35 13.8 4.9 13.8C4.7 13.8 4.4 13.8 4.2 13.75C4.7 15.35 6.25 16.55 8.05 16.6`;
-    const tail = 'C6.65 17.7 4.9 18.35 3 18.35H2C3.8 19.5 5.9 20.2 8.3 20.2C15.85 20.2 19.95 13.95 19.95 8.5V8';
-    const bird = w => head + feathers(w) + tail + body + 'Z';
-    const wing = w => 'M11.8 8.9' + feathers(w) + 'Z';
-    const rest = head + 'L8.05 16.6' + tail + body + 'Z';
+    const tail = 'C6.65 17.7 4.9 18.35 3 18.35L2 18.35C3.8 19.5 5.9 20.2 8.3 20.2C15.85 20.2 19.95 13.95 19.95 8.5L19.95 8';
+    const bird = w => scale(head + feathers(w) + tail + body + 'Z', .93);
+    const wing = w => scale('M11.8 8.9' + feathers(w) + 'Z', .93);
+    const rest = scale(head + 'L8.05 16.6' + tail + body + 'Z', .93);
     add('twitter', 'The bird beats its wing', 'tweet, social, bird, post, microblog, x, follow, logo', [
       { style: 'line', line: bird(0), body: bird(0), move: 'flap' },
       { style: 'solid', solid: wing(0), tone: 2, move: 'wing' },
@@ -595,10 +611,11 @@
     const knob = 'M7.1 16.7L8.3 17.2C9.1 17.5 10 17.1 10.3 16.3C10.7 15.5 10.3 14.6 9.5 14.3L8.2 13.8C8.7 13.6 9.3 13.6 9.8 13.8C10.3 14 10.7 14.4 10.9 14.9C11.1 15.5 11.1 16 10.9 16.6C10.5 17.6 9.2 18.2 8.2 17.7C7.7 17.5 7.3 17.1 7.1 16.7Z';
     const wheel = { move: 'wheel', pivot: [15.3, 9.4] }, crank = { move: 'crank', pivot: [15.3, 9.4] };
     add('steam', 'The crank swings on the wheel and the wheel winds up', 'games, store, valve, pc, gaming, library, engine, logo', [
-      mark(disc),
-      { style: 'line', tone: 2, line: C(15.3, 9.4, 1.9), ...wheel },
+      ...slim(disc),
+      { style: 'line', tone: 2, line: (s, b) => b ? '' : C(15.3, 9.4, 1.9), ...wheel },
+      { style: 'line', tone: 2, fill: (s, b) => b ? ring(15.3, 9.4, 2.5, 1.2) : '', ...wheel },
       { style: 'solid', tone: 2, solid: ring(15.3, 9.4, 2.6, 1.7), ...wheel },
-      { tone: 3, solid: knob, line: knob, ...crank }
+      ...slim(knob, { tone: 3, ...crank })
     ], {
       wheel: spring({ s: .55 }, { s: 1.15 }, 150, 550),
       crank: [[0, {}, 'io'], [240, { r: -12 }, 'io'], [430, { r: 6 }, 'io'], [620, { r: -8 }, 'io'], [760, { r: 3 }, 'io'], [900, {}]]
