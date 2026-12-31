@@ -48,7 +48,7 @@
     const toeR = s => s ? 'M20 14V7.5Q20 4.5 17 4.5T14 7.5L15.25 14Z'
       : 'M20 13V7.5C20 5.7 18.7 4.5 17 4.5S14 5.7 14 7.5C14 9.5 15.25 11 15.25 13Q15.25 14 16.25 14H19Q20 14 20 13Z';
     const foot = (m, t, h, tone, pivot) => ({ move: m, pivot, parts: [sh(t, { tone }), sh(h, { tone })] });
-    const step = (t) => [[0, {}], [t, {}, 'out'], [t + 180, { y: -2, s: 1.08 }, 'in'], [t + 300, { y: .5, s: .9 }, 'out'], [t + 420, { s: 1.04 }, 'io'], [t + 500, {}], [1100, {}]];
+    const step = (t) => [[0, {}], [t, {}, 'out'], [t + 180, { y: -1, s: .84 }, 'in'], [t + 300, { y: .4, s: 1.03 }, 'out'], [t + 420, { s: .97 }, 'io'], [t + 500, {}], [1100, {}]];
     add('footprints', 'The left foot lifts and stamps, then the right one does the same', 'Lucide footprints, redrawn', 'steps, walk, track, trail, path, hike, visit, pedestrian', 1100, [
       foot('l', toe(4, 2.5), heel(4.25, 15.5), 1, [7, 12]),
       foot('r', toeR, heel(15.25, 17.5), 2, [17, 14])
@@ -59,7 +59,7 @@
     const low = 'M17.07 17.07C15.44 19.24 13.54 20.98 12.6 21.8Q12 22.3 11.4 21.8C9.54 20.19 4 14.99 4 10A8 8 0 0 1 5.43 5.43';
     const a = 'M7.14 3.64A8 8 0 0 1 20 10C20 11.7 19.4 13.3 18.36 14.86L14.73 11.23A3 3 0 0 0 10.77 7.27Z';
     const b = 'M4.31 7.81L14.19 17.69C13.4 19 13 20 12.6 21.8Q12 22.3 11.4 21.8C9.5 20.2 4 15 4 10Q4 8.9 4.31 7.81Z';
-    const part = (m, t) => [[0, {}], [330, {}, 'out'], [400, { x: m * .9, y: -m * .9, r: m * 5 }, 'io'], [560, { x: -m * .2, y: m * .2 }, 'io'], [700, {}], [t, {}]];
+    const part = (m, t) => [[0, {}], [330, {}, 'out'], [400, { x: m * .9, r: m * 3 }, 'io'], [560, { x: -m * .2 }, 'io'], [700, {}], [t, {}]];
     add('location-off', 'The slash draws back and strikes, knocking the two sides of the pin apart', 'Lucide map-pin-off, redrawn', 'gps off, no location, map, pin, disabled, hidden, place, tracking', 800, [
       { move: 'a', pivot: [12, 12], parts: [{ line: top, body: a, solid: a }, { line: 'M12.75 7.09A3 3 0 0 1 14.91 9.25' }] },
       { move: 'b', pivot: [12, 12], parts: [{ line: low, body: b, solid: b }, { line: 'M9.13 9.13A3 3 0 0 0 12.87 12.87' }] },
@@ -93,7 +93,7 @@
       { extra: true, tone: 2, move: 'ring', pivot: [12, 19], line: ring, solid: ring, width: 1.25 },
       { move: 'pin', pivot: [12, 17], parts: [sh(pin, { cuts: [hole.cut] }), ...hole.leaves] }
     ], {
-      pin: [[0, {}, 'io'], [260, { y: -3, s: .85 }], [330, { y: -3, s: .85 }, 'in'], [470, { sx: 1.12, sy: .86 }, 'out'], [580, { y: -1, sx: .96, sy: 1.04 }, 'io'], [720, {}], [1000, {}]],
+      pin: [[0, {}, 'io'], [260, { y: -2.5, s: .85 }], [330, { y: -2.5, s: .85 }, 'in'], [470, { sx: 1.12, sy: .86 }, 'out'], [580, { y: -.3, sx: .97, sy: 1.02 }, 'io'], [720, {}], [1000, {}]],
       ring: hid(1000, [470, { o: 0, s: .3 }, 'out'], [520, { o: 1, s: .8 }, 'out'], [850, { o: 0, s: 1.7 }])
     });
   }
@@ -113,7 +113,7 @@
       { extra: true, tone: 2, move: 'dot', pivot: [6, 19], fill: C(6, 19, 1.9) }
     ], {
       dot: [[0, { o: 0 }], [99, { o: 0, s: 0 }], ...way.map((p, i) => [Math.round(100 + 950 * at[i] / len), { x: n(p[0] - 6), y: p[1] - 19 }]), [1180, { x: 12, y: -14, s: 0 }], [1200, { x: 12, y: -14, o: 0 }], [1201, { o: 0 }], [1400, { o: 0 }]],
-      end: [[0, {}], [1040, {}, 'out'], [1140, { s: 1.3 }, 'io'], [1260, { s: .92 }, 'io'], [1350, {}], [1400, {}]]
+      end: [[0, {}], [1040, {}, 'out'], [1140, { s: .7 }, 'io'], [1260, { s: 1.05 }, 'io'], [1350, {}], [1400, {}]]
     });
   }
 
@@ -239,11 +239,11 @@
     const hex = P_([[12, 2.5], [20.5, 7.25], [20.5, 16.75], [12, 21.5], [3.5, 16.75], [3.5, 7.25]], 1);
     const face = pts => P_(pts, .6);
     /* one lid flap; the free corner swings from the middle of the top to (x, y) */
-    const flap = (k, x, y) => s => P([[12 - 8.5 * k, 7.25], [12, 2.5], [x, y]], R(s, .8));
+    const flap = (k, x, y) => s => P([[12 - 8.5 * k, 7.25], [12, 2.5], [x, y]], 1.2);
     const sflap = (k, a, b, x, y) => s => P([[12 - a * k, 6.9], [12 - .75 * k, b], [x, y]], R(s, .5));
     const lid = f => [[0, {}, 'io'], [300, { m: f(1) }, 'out'], [380, { m: f(.85) }, 'io'], [460, { m: f(1) }], [540, { m: f(1) }, 'in'], [740, {}, 'out'], [820, { m: f(.12) }, 'in'], [900, {}], [1000, {}]];
     const side = k => k > 0 ? 'l' : 'r';
-    const open = k => t => flap(k, t === 1 ? (k > 0 ? 3 : 21) : n(12 - k * (9 * t)), t === 1 ? 1.5 : n(12 - 10.5 * t));
+    const open = k => t => flap(k, t === 1 ? (k > 0 ? 3 : 21) : n(12 - k * (9 * t)), t === 1 ? 2.75 : n(12 - 9.25 * t));
     const sopen = k => t => sflap(k, 7.75, 3, n(12 - k * (.75 + 8 * t)), n(10.7 - 9.2 * t));
     add('box', 'The lid flaps swing open and drop shut', 'Lucide box, redrawn', 'carton, cube, crate, storage, product, parcel, object, 3d', 1000, [
       { line: hex, body: hex },
@@ -265,28 +265,28 @@
     add('boxes', 'The top box is set down onto the two below', 'own', 'stack, inventory, stock, warehouse, parcels, storage, pile, bulk', 900, [
       one('a', 2, 13.5, 10, 21.5, 1), one('b', 14, 13.5, 22, 21.5, 1), one('top', 7, 2.5, 17, 9.5, 2)
     ], {
-      top: [[0, {}, 'io'], [260, { x: -3.5, y: -.75, r: -9 }, 'io'], [400, { x: 1, y: -.75, r: 4 }, 'in'], [540, { y: 1.6 }, 'out'], [620, { y: -.3, sx: 1.08, sy: .92 }, 'io'], [760, {}], [900, {}]],
-      a: give(-.7), b: give(.7)
+      top: [[0, {}, 'io'], [260, { x: -3.5, y: -.5, r: -6 }, 'io'], [400, { x: 1, y: -.5, r: 4 }, 'in'], [540, { y: 1.6 }, 'out'], [620, { y: -.3, sx: 1.08, sy: .92 }, 'io'], [760, {}], [900, {}]],
+      a: give(-.2), b: give(.2)
     });
   }
   {
     const card = B(2.5, 11, 14.5, 20.5, 2);
     const chip = inner(B(5, 13.5, 8.5, 16.5, .75), B(5.5, 14, 8, 16, .5));
-    const waves = ['M15 6.5A3.5 3.5 0 0 1 18.5 10', 'M15 2.5A7.5 7.5 0 0 1 22.5 10'];
-    const pulse = t => [[0, {}], [t, {}, 'out'], [t + 120, { s: 1.0, x: .9, y: -.9 }, 'io'], [t + 260, { x: -.2, y: .2 }, 'io'], [t + 340, {}], [1100, {}]];
+    const waves = ['M15 6.5A3.5 3.5 0 0 1 18.5 10', 'M15 3A7 7 0 0 1 22 10'];
+    const pulse = t => [[0, {}], [t, {}, 'out'], [t + 120, { s: .7 }, 'io'], [t + 260, { s: 1.03 }, 'io'], [t + 340, {}], [1100, {}]];
     add('card-tap', 'The card moves up to the reader and the waves answer', 'own', 'contactless, payment, nfc, pay, tap to pay, transit, wireless, credit card', 1100, [
       { move: 'card', pivot: [8.5, 16], parts: [sh(card, { cuts: [chip.cut] }), ...chip.leaves] },
-      ...waves.map((d, i) => ink(d, { move: 'w' + i }, 2.5))
+      ...waves.map((d, i) => ink(d, { move: 'w' + i, pivot: [15, 10] }, 2.5))
     ], {
       card: [[0, {}, 'io'], [180, { x: -.5, y: 1 }, 'io'], [420, { x: 1, y: -3.5, r: -6 }, 'io'], [480, { x: 1, y: -3, r: -6 }], [650, { x: 1, y: -3, r: -6 }, 'io'], [920, { x: -.3, y: .4 }, 'io'], [1020, {}], [1100, {}]],
       w0: pulse(440), w1: pulse(560)
     });
   }
   {
-    const basket = P_([[5.25, 7], [21.5, 7], [19, 15.5], [7.5, 15.5]], 1);
+    const basket = s => P([[5.25, 7], [21, 7], [18.5, 15.5], [7.5, 15.5]], 1);
     const slot = x => B(x, 9, x + 1.5, 13.5, .75);
-    const item = B(10.75, 1.5, 15.25, 6, 1);
-    const roll = [[0, {}], [450, {}, 'io'], [560, { y: .9 }, 'io'], [640, {}, 'io'], [830, { x: 1.2 }, 'io'], [1000, {}], [1100, {}]];
+    const item = B(10.75, 2, 15.25, 6, 1);
+    const roll = [[0, {}], [450, {}, 'io'], [560, { y: .9 }, 'io'], [640, {}, 'io'], [830, { x: .5 }, 'io'], [1000, {}], [1100, {}]];
     const wheel = x => ({ move: 'roll', parts: [
       { line: C(x, 20, 1.5), solid: C(x, 20, 2.1) },
       { extra: true, tone: 2, move: x < 12 ? 'w0' : 'w1', pivot: [x, 20], fill: C(x, 18.5, .9) }
@@ -301,7 +301,7 @@
       ] },
       wheel(9), wheel(17.5)
     ], {
-      item: hid(1100, [30, { o: 0, y: -.5 }], [120, { o: 1 }, 'in'], [450, { y: 6.5, r: 12 }], [540, { o: 0, y: 7.5, s: .6 }]),
+      item: hid(1100, [30, { o: 0 }], [120, { o: 1 }, 'in'], [450, { y: 6.5, r: 12 }], [540, { o: 0, y: 7.5, s: .6 }]),
       roll, w0: turn, w1: turn
     });
   }
@@ -357,7 +357,7 @@
   }
   {
     const bar = (m, x, y, tone) => {
-      const d = P_([[x + 2, y], [x + 6, y], [x + 8, y + 6], [x, y + 6]], 1);
+      const d = s => P([[x + 2, y], [x + 6, y], [x + 8, y + 6], [x, y + 6]], 1);
       const slot = B(x + 2.75, y + 2.25, x + 5.25, y + 3.75, .75);
       return { move: m, pivot: [x + 4, y + 6], parts: [
         { tone, line: d, body: d, solid: d, cuts: [{ d: slot }] },
@@ -377,9 +377,9 @@
   }
   {
     const front = B(3, 8, 21, 21, 1.5);
-    const flap = k => (x, y, X, Y) => s => P([[12 - 6 * k, 3], [x, y], [X, Y], [12 - 9 * k, 8]], R(s, .7));
+    const flap = k => (x, y, X, Y) => s => P([[12 - 6 * k, 3], [x, y], [X, Y], [12 - 9 * k, 8]], 1);
     const shut = k => flap(k)(12 - 2 * k, 3, 12 - 2 * k, 8);
-    const open = k => t => flap(k)(n(12 - k * 8.5 * t), n(3 - 1.75 * t), n(12 - k * 10.5 * t), n(8 - 2.5 * t));
+    const open = k => t => flap(k)(n(12 - k * (2 + 7.5 * t)), n(3 - .25 * t), n(12 - k * (2 + 8 * t)), n(8 - 2.5 * t));
     const lid = f => [[0, {}, 'io'], [260, { m: f(1) }], [420, { m: f(1) }, 'in'], [600, {}, 'out'], [680, { m: f(.12) }, 'in'], [760, {}], [1200, {}]];
     const tape = P_([[10, 3], [10, 13.5], [14, 13.5], [14, 3]], 1);
     add('package', 'The two flaps fold shut and the tape runs down the middle', 'own', 'parcel, shipment, delivery, order, carton, tape, unboxing, mail', 1200, [
@@ -407,14 +407,14 @@
         ...rows.map(y => ({ tone: 2, style: 'line', line: L([9.5, y], [14.5, y]) })),
         ...rows.map(y => ({ tone: 3, tones: DUO, style: 'solid', solid: slot(y) }))
       ] }
-    ], { feed: [[0, {}, 'io'], [200, { sy: .2 }], [300, { sy: .2 }, 'out'], [420, { sy: .47 }], [520, { sy: .47 }, 'out'], [640, { sy: .7 }], [740, { sy: .7 }, 'out'], [860, { sy: .87 }], [930, { sy: .87 }, 'out'], [1050, { sy: 1.04 }, 'io'], [1140, {}], [1200, {}]] });
+    ], { feed: [[0, {}, 'io'], [200, { sy: .2 }], [300, { sy: .2 }, 'out'], [420, { sy: .47 }], [520, { sy: .47 }, 'out'], [640, { sy: .7 }], [740, { sy: .7 }, 'out'], [860, { sy: .87 }], [930, { sy: .87 }, 'out'], [1050, {}, 'io'], [1140, {}], [1200, {}]] });
   }
   {
     const bag = P_([[5, 8], [19, 8], [20.5, 21.5], [3.5, 21.5]], 1.5);
     const handle = (a, y) => `M${a} 11V${y}C${a} ${y - 2} ${n(a + (12 - a) * .45)} ${y - 3.5} 12 ${y - 3.5}S${24 - a} ${y - 2} ${24 - a} ${y}V11`;
     const top = (a, y) => `M${a} 8V${y}C${a} ${y - 2} ${n(a + (12 - a) * .45)} ${y - 3.5} 12 ${y - 3.5}S${24 - a} ${y - 2} ${24 - a} ${y}V8`;
     const fold = f => [[0, {}, 'io'], [180, { m: f(6.5, 7.75) }], [500, { m: f(6.5, 7.75) }, 'io'], [760, { m: f(10.75, 5.75) }, 'io'], [880, { m: f(8, 6.5) }, 'io'], [980, {}], [1100, {}]];
-    const item = B(9.75, 1, 14.25, 5.5, 1);
+    const item = B(9.75, 2, 14.25, 6, 1);
     add('shopping-bag', 'An item drops in and the handles fold together', 'own', 'purchase, buy, shop, store, retail, checkout, order, merchandise', 1100, [
       { move: 'bulge', pivot: [12, 21.5], parts: [
         sh(bag),
@@ -434,14 +434,14 @@
     const fruit = 'M12 20.75C13.5 20.75 14.75 22 16 22C19 22 22 15 22 11.75A4.9 4.9 0 0 0 17 7C14.8 7 13 8.5 12 9C11 8.5 9.2 7 7 7A4.9 4.9 0 0 0 2 11.75C2 15 5 22 8 22C9.25 22 10.5 20.75 12 20.75Z';
     const glint = 'M5.25 12.5C5.25 11.25 6.25 10.25 7.5 10.25';
     const cut = 'M4.75 12.75C4.75 11 6 9.75 7.75 9.75a.75 .75 0 0 1 0 1.5C6.9 11.25 6.25 11.9 6.25 12.75a.75 .75 0 0 1 -1.5 0Z';
-    const leaf = 'M12.25 5.5C12.25 2.75 14.25 1.5 17.5 1.5C17.5 4.25 15.5 5.5 12.25 5.5Z';
+    const leaf = 'M12.25 6C12.25 3.75 14 2.25 17.25 2.25C17.25 4.75 15.25 6 12.25 6Z';
     add('apple', 'The leaf flutters on its stem while the fruit hangs still', 'Lucide apple, redrawn', 'fruit, food, healthy, fresh, snack, orchard, nutrition, diet', 1000, [
       sh(fruit, { cuts: [{ d: cut }] }),
       { tone: 2, style: 'line', line: glint },
       { tone: 3, tones: DUO, style: 'solid', solid: cut },
-      ink('M12 8.5Q12 6.5 12.25 5.5', {}, 1.75),
-      { tone: 2, move: 'leaf', pivot: [12.25, 5.5], line: leaf, solid: leaf }
-    ], { leaf: [[0, {}, 'io'], [140, { r: -30, sy: .8 }, 'io'], [280, { r: 20 }, 'io'], [400, { r: -22, sy: .65 }, 'io'], [520, { r: 16 }, 'io'], [640, { r: -12, sy: .85 }, 'io'], [760, { r: 7 }, 'io'], [880, { r: -3 }, 'io'], [1000, {}]] });
+      ink('M12 8.5Q12 7 12.25 6', {}, 1.75),
+      { tone: 2, move: 'leaf', pivot: [12.25, 6], line: leaf, solid: leaf }
+    ], { leaf: [[0, {}, 'io'], [140, { r: -16, sy: .75 }, 'io'], [280, { r: 20 }, 'io'], [400, { r: -12, sy: .65 }, 'io'], [520, { r: 16 }, 'io'], [640, { r: -8, sy: .85 }, 'io'], [760, { r: 7 }, 'io'], [880, { r: -3 }, 'io'], [1000, {}]] });
   }
   {
     const flame = (x, y) => `M8.5 14.5C10 14.5 11 13.4 11 12C11 10.6 10.5 10 10 9C8.9 6.9 9.8 5 ${x} ${y}C${n(12 + (x - 12) * .4 + .5)} ${n(y + 2.5)} 14 7.9 16 9.5C18 11.1 19 13 19 15C19 18.9 15.9 22 12 22S5 18.9 5 15C5 13.8 5.4 12.7 6 12C6 13.4 7 14.5 8.5 14.5Z`;
@@ -451,7 +451,7 @@
       { tone: 2, style: 'line', move: 'core', pivot: [12, 20], line: core },
       { tone: 3, tones: DUO, style: 'solid', move: 'core', pivot: [12, 20], solid: core }
     ], {
-      tip: [[0, {}, 'io'], [150, { m: flame(14.5, 3.5) }, 'io'], [300, { m: flame(10.5, 1.5) }, 'io'], [430, { m: flame(13.75, 2.5) }, 'io'], [580, { m: flame(10, 2.75) }, 'io'], [720, { m: flame(13.5, 1.25) }, 'io'], [880, { m: flame(11, 3.25) }, 'io'], [1100, {}]],
+      tip: [[0, {}, 'io'], [150, { m: flame(14, 3.25) }, 'io'], [300, { m: flame(10.75, 3) }, 'io'], [430, { m: flame(13.5, 3) }, 'io'], [580, { m: flame(10.5, 3.25) }, 'io'], [720, { m: flame(13.25, 3) }, 'io'], [880, { m: flame(11, 3.25) }, 'io'], [1100, {}]],
       core: [[0, {}, 'io'], [180, { sy: .75, sx: 1.1 }, 'io'], [420, { sy: 1.55, sx: .85, k: 8 }, 'io'], [580, { sy: 1.1, k: -8 }, 'io'], [750, { sy: 1.4, sx: .9, k: 5 }, 'io'], [950, { sy: .9 }, 'io'], [1100, {}]]
     });
   }
@@ -480,7 +480,7 @@
     const shell = C(9.5, 13, 7.5);
     const whorl = 'M9.5 13a1.75 1.75 0 0 0 3.5 0a3.5 3.5 0 1 0 -7 0';
     const ring = 'M4.25 13A5.25 5.25 0 0 1 14.75 13A4 4 0 0 1 6.75 13A2.75 2.75 0 0 1 12.25 13H10.75A1.25 1.25 0 0 0 8.25 13A2.5 2.5 0 0 0 13.25 13A3.75 3.75 0 0 0 5.75 13Z';
-    const go = (a, b) => [[0, {}], [a, {}, 'io'], [a + 300, { x: 1.3 }], [b, { x: 1.3 }, 'io'], [b + 300, {}], [1400, {}]];
+    const go = (a, b) => [[0, {}], [a, {}, 'io'], [a + 300, { x: .8 }], [b, { x: .8 }, 'io'], [b + 300, {}], [1400, {}]];
     add('snail', 'The feelers stretch, the body reaches forward and the shell is drawn after it', 'Lucide snail, redrawn', 'slow, animal, shell, slug, garden, crawl, delay, mollusc', 1400, [
       { line: foot(0), solid: foot(0), width: 2.5, move: 'body' },
       { move: 'shell', parts: [
@@ -490,19 +490,19 @@
       ] },
       { move: 'head', parts: [
         ink(L([17.75, 7.25], [16.5, 3.5]), { move: 'f1', pivot: [17.75, 7.25] }, 2),
-        ink(L([20.25, 7.25], [21.5, 3.5]), { move: 'f2', pivot: [20.25, 7.25] }, 2)
+        ink(L([20.25, 7.25], [21.25, 3.5]), { move: 'f2', pivot: [20.25, 7.25] }, 2)
       ] }
     ], {
-      f1: [[0, {}, 'io'], [200, { s: 1.4, r: -10 }, 'io'], [420, { s: 1.15 }, 'io'], [900, { s: 1.2, r: 6 }, 'io'], [1200, {}], [1400, {}]],
-      f2: [[0, {}], [80, {}, 'io'], [280, { s: 1.35, r: 10 }, 'io'], [500, { s: 1.1 }, 'io'], [980, { s: 1.2, r: -6 }, 'io'], [1260, {}], [1400, {}]],
-      body: [[0, {}], [250, {}, 'io'], [550, { m: foot(1.3) }], [1000, { m: foot(1.3) }, 'io'], [1300, {}], [1400, {}]],
+      f1: [[0, {}, 'io'], [200, { s: 1.25, r: -8 }, 'io'], [420, { s: 1.15 }, 'io'], [900, { s: 1.2, r: 6 }, 'io'], [1200, {}], [1400, {}]],
+      f2: [[0, {}], [80, {}, 'io'], [280, { s: 1.15 }, 'io'], [500, { s: 1.1 }, 'io'], [980, { s: 1.1, r: -6 }, 'io'], [1260, {}], [1400, {}]],
+      body: [[0, {}], [250, {}, 'io'], [550, { m: foot(.8) }], [1000, { m: foot(.8) }, 'io'], [1300, {}], [1400, {}]],
       head: go(250, 1000), shell: go(600, 1050)
     });
   }
   {
     const dome = 'M2.5 14.5C2.5 9 6 5.5 10 5.5S16.5 9 16.5 14.5Z';
-    const head = 'M16 12.5C18 12.5 17 8 20 8C21.5 8 22.5 9.25 22.5 10.75S21.5 13.5 20.25 13.5C19 13.5 19 14.5 16 14.5Z';
-    const eye = C(20, 10.5, .9);
+    const head = 'M16 12.5C18 12.5 16.75 8 19.5 8C21 8 22 9.25 22 10.75S21 13.5 19.75 13.5C18.75 13.5 18.5 14.5 16 14.5Z';
+    const eye = C(19.5, 10.5, .9);
     const leg = x => `M${x} 14.5V17.5a1.5 1.5 0 0 0 3 0V14.5Z`;
     const sleg = x => `M${x} 16H${x + 3}V18a1.5 1.5 0 0 1 -3 0Z`;
     const scute = 'M7.75 9.25H11.75L13.25 12H6.25Z';
@@ -519,7 +519,7 @@
         ] },
         { tone: 2, move: 'legs', pivot: [6.5, 14.5], line: leg(5), solid: sleg(5) },
         { tone: 2, move: 'legs2', pivot: [14.5, 14.5], line: leg(13), solid: sleg(13) },
-        ink(L([2.5, 13.5], [1.5, 15.5]), {}, 2)
+        ink(L([2.75, 13.5], [2, 15.5]), {}, 2)
       ] }
     ], {
       head: hide({ sx: 0 }), legs: hide({ sy: 0 }), legs2: hide({ sy: 0 }),
