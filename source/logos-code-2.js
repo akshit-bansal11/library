@@ -70,19 +70,28 @@
     const gap = rect(5.35, 5.35, 18.65, 18.65, 1.25);
     const serif = [[7.45, 7.3], [9.75, 7.3], [9.75, 8.15], [9.1, 8.15], [9.1, 11.1], [9.75, 11.1], [9.75, 11.95], [7.45, 11.95], [7.45, 11.1], [8.1, 11.1], [8.1, 8.15], [7.45, 8.15]];
     const hook = 'M12.6 7.3H13.65V10.4C13.65 11.5 13 12.05 12 12.05C11.3 12.05 10.8 11.8 10.45 11.35L11.1 10.6C11.35 10.9 11.65 11.1 11.95 11.1C12.4 11.1 12.6 10.8 12.6 10.3Z';
+    /* bold: square and letters as one path, so the letters can still be typed; dy of the I and J, dx of the bar */
+    const block = P([[6.4, 6.4], [17.6, 6.4], [17.6, 17.6], [6.4, 17.6]], 1);
+    const typed = (i = 0, x = 0, j = 0) => block +
+      `M7.8 ${8 + i}H10.8V${9.1 + i}H9.9V${11.6 + i}H10.8V${12.7 + i}H7.8V${11.6 + i}H8.7V${9.1 + i}H7.8Z` +
+      `M13.5 ${8 + j}H15V${11 + j}C15 ${12.1 + j} 14.2 ${12.8 + j} 13.1 ${12.8 + j}C12.4 ${12.8 + j} 11.8 ${12.5 + j} 11.5 ${12 + j}L12.4 ${11.1 + j}C12.6 ${11.4 + j} 12.8 ${11.5 + j} 13.1 ${11.5 + j}C13.4 ${11.5 + j} 13.5 ${11.3 + j} 13.5 ${10.9 + j}Z` +
+      `M${7.8 + x} 14.6H${12.4 + x}V15.9H${7.8 + x}Z`;
     add('intellij-idea', 'The two letters are typed in turn as the cursor bar steps along under them', 'ide, jetbrains, java, editor, kotlin, development, code, logo', [
-      { style: 'line', tone: 3, move: 'back', line: splash, body: splash },
+      { style: 'line', tone: 3, move: 'back', line: unbold(splash), body: unbold(splash) },
+      { style: 'line', tone: 3, move: 'back', fill: (s, bold) => bold ? splash(s, bold) + gap(s, bold) : '' },
+      { style: 'line', fill: (s, bold) => bold ? typed() : '', body: (s, bold) => bold ? block : '', move: 'ty' },
       { style: 'solid', tone: 3, move: 'back', solid: splash, cuts: [{ d: gap }] },
       ...badge(rect(6, 6, 18, 18, .75), [
         { line: (s, bold) => bold ? L([8.4, 8], [8.4, 11.4]) : L([7.9, 7.8], [9.4, 7.8]) + L([8.65, 7.8], [8.65, 11.5]) + L([7.9, 11.5], [9.4, 11.5]), shape: poly(serif, .15), move: 'i', pivot: [8.6, 11.9] },
         { line: 'M13.1 7.8V10.4C13.1 11.2 12.7 11.55 12 11.55C11.5 11.55 11.2 11.35 10.9 11', shape: hook, move: 'j', pivot: [13.1, 11.9] },
         { line: L([7.9, 16.25], [11.6, 16.25]), shape: rect(7.4, 15.85, 12.1, 16.65), move: 'bar' }
-      ])
+      ]).map(p => p.style === 'line' && p.line ? { ...p, line: unbold(p.line), body: p.body && unbold(p.body) } : p)
     ], {
       i: spr({ y: 1, sy: .75 }, { y: -.4 }, 40, 260),
       bar: [[0, {}, 'io'], [260, {}, 'io'], [380, { x: 4 }], [640, { x: 4 }, 'io'], [800, {}], still()],
       j: spr({ y: 1, sy: .75 }, { y: -.4 }, 380, 260),
-      back: spr({ s: .97 }, { s: 1.01 }, 420, 420)
+      back: spr({ s: .97 }, { s: 1.01 }, 420, 420),
+      ty: morph([[140, typed(.7)], [260, typed()], [380, typed(0, 3.5)], [520, typed(0, 3.5, .7)], [640, typed(0, 3.5)]])
     });
   }
 
@@ -124,7 +133,12 @@
     ];
     const sweep = t => [[0, {}], ...(t ? [[t, {}, 'io']] : []), [t + 200, { r: 6 }, 'io'], [t + 420, { r: -2 }, 'io'], [t + 560, {}], ...(t + 560 < 900 ? [still()] : [])];
     add('jquery', 'The three waves sweep round one after another', 'javascript, library, dom, waves, swoosh, frontend, script, logo',
-      moon.map(([d, tone, move]) => ({ line: d, body: d, solid: d, tone, move, pivot: [15, 9] })),
+      [...moon.map(([d, tone, move]) => ({ line: unbold(d), body: d, solid: d, tone, move, pivot: [15, 9] })),
+        ...[
+          'M4.65 5.15C3.1 7.1 2 9 2 11.1C2 17 6.9 21.6 12.9 21.6C16.8 21.6 20 19.5 21.5 16.25C19.8 17.6 17.4 18.5 14.8 18.5C9 18.5 4.5 13.8 4.5 8.7C4.5 7.4 4.55 6.2 4.65 5.15Z',
+          'M9.8 3.3C8.5 4.8 7.8 6.2 7.8 7.9C7.8 11.9 11 15.4 15.6 15.4C18.9 15.4 21.1 13.8 22 11.25C20.8 12.2 19 13 17 13C13 13 9.7 9.9 9.7 6.2C9.7 5.1 9.7 4.1 9.8 3.3Z',
+          'M13.95 2.4C13.2 3.3 12.75 4.2 12.75 5.2C12.75 7.7 15 9.9 17.75 9.9C19.6 9.9 20.9 8.9 21.45 7.6C20.7 8 19.8 8.2 18.7 8.2C16.2 8.2 14.2 6.4 14.2 4.3C14.2 3.6 14.1 3 13.95 2.4Z'
+        ].map((d, i) => ({ style: 'line', fill: (s, bold) => bold ? d : '', tone: moon[i][1], move: moon[i][2], pivot: [15, 9] }))],
       { a: sweep(0), b: sweep(140), c: sweep(280) });
   }
 
@@ -134,13 +148,17 @@
     const tree = (w = 0) => `M10.55 5.8H13.6C13.55 7.1 13.4 8.3 13.05 9.25C16.4 11.05 ${19 + w / 2} 13.8 ${20.6 + w * .3} ${16.9 - w * .3}L${18.2 + w} 18.2L${16.75 + w} 16.25L${14.9 + w} 19L${12.35 + w} 17.3L${14.6 + w / 2} 13.95L11.65 12L${9.65 - w / 2} 14.05L${11.8 - w} 17.3L${9.25 - w} 19L${7.45 - w} 16.35L${5.85 - w} 18.2L${3.4 - w * .3} ${16.9 - w * .3}C${5 - w / 2} 13.5 8 11.5 9.6 9.5C10.2 8.6 10.5 7.2 10.55 5.8Z`;
     /* the hexagon as one string, so the solid shape can morph with the tree */
     const whole = P([[12, 2], [20.9, 7.2], [20.9, 16.8], [12, 22], [3.1, 16.8], [3.1, 7.2]], 1.5);
+    /* the same tree with the gap between its inner feet opened, for bold */
+    const wide = w => tree(w).replace(/12\.35|11\.8(?= 17\.3)|([0-9.]+)(?= 17\.3L)/g, v => n(+v > 12 ? +v + .45 : +v - .45));
     const spread = f => morph([[220, f(.6)], [460, f(-.4)], [640, f(.2)]]);
     add('jsdom', 'The two branches of the tree spread apart and settle', 'testing, dom, node tree, headless browser, javascript, hexagon, simulation, logo', [
-      { style: 'line', line: hex, body: hex },
-      { style: 'line', tone: 2, line: tree(), move: 't' },
+      { style: 'line', line: unbold(hex), body: hex },
+      { style: 'line', tone: 2, line: unbold(tree()), move: 't' },
+      { style: 'line', fill: (s, bold) => bold ? whole + wide() : '', move: 'bh' },
+      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: (s, bold) => bold ? wide() : '', move: 'bt' },
       { style: 'solid', solid: whole + tree(), move: 'h' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: tree(), move: 't' }
-    ], { t: spread(tree), h: spread(w => whole + tree(w)) });
+    ], { t: spread(tree), h: spread(w => whole + tree(w)), bt: spread(wide), bh: spread(w => whole + wide(w)) });
   }
 
   {
@@ -165,11 +183,16 @@
 
   {
     /* ten rays, each cut to a point towards the middle */
-    const moves = {}, parts = [plate(C(12, 12, 8))];
+    const moves = {}, parts = [];
     for (let k = 0; k < 10; k++) {
       const ray = [[10.55, 2.25], [13.45, 2.25], [13.5, 7.1], [12, 9.1], [10.5, 7.1]].map(p => rot(p, [12, 12], k * 36));
       const d = poly(ray, .25), move = 'k' + k, tone = 1 + k % 3;
-      parts.push({ style: 'line', line: unbold(d), tone, move }, { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }, filled(d, { tone, move }));
+      const slim = poly([[11.2, 2.25], [12.8, 2.25], [12.8, 5.6], [12, 6.4], [11.2, 5.6]].map(p => rot(p, [12, 12], k * 36)), .25);
+      parts.push({ style: 'line', tones: ['normal', 'duotone'], line: unbold(d), body: d, tone, move },
+        { style: 'line', tones: ['tritone'], line: unbold(slim), tone, move },
+        /* in duo every other ray is left soft in bold */
+        { style: 'line', tones: k % 2 ? ['normal', 'tritone'] : undefined, tone, move, fill: (s, bold) => bold ? d(s, bold) : '' },
+        filled(d, { tone, move }));
       const [x, y] = rot([0, -1], [0, 0], k * 36);
       moves[move] = spr({ x: n(-x * 1.2), y: n(-y * 1.2) }, { x: n(x * .15), y: n(y * .15) }, k * 55, 340);
     }
@@ -296,7 +319,7 @@
     const dot = C(20.3, 10.25, 1.6);
     const slide = t => spr({ x: -.4 }, { x: .4 }, t, 450);
     add('motion', 'The slanted bars dash forward one after another and the dot shoots ahead', 'animation, framer, react, bars, speed, transitions, library, logo', [
-      ...bars.flatMap(([d, move, tone]) => [shape(d, { tone, move, line: unbold(d) }), { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }]),
+      ...bars.flatMap(([d, move, tone], i) => [shape(d, { tone, move, line: unbold(L([3.6 + i * 4.3, 15], [7.3 + i * 4.3, 8.9])) }), { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }]),
       { move: 'dot', line: dot, body: dot, solid: dot, tone: 2 },
       { style: 'line', tone: 2, move: 'dot', fill: (s, bold) => bold ? dot : '' }
     ], { a: slide(0), b: slide(80), c: slide(160), dot: spr({ x: -1 }, { x: .2 }, 250, 500) });
@@ -315,7 +338,7 @@
       { move: 'leap', parts: [
         { style: 'line', body: dolphin().slice(0, dolphin().indexOf('C' + rot([17.2, 15], [16, 14.5], 0).join(' '))) + 'Z' },
         { style: 'line', line: dolphin(), move: 'tail' },
-        { style: 'solid', solid: dolphin(), width: 1.1, move: 'tail' },
+        { style: 'solid', solid: dolphin(), width: 2.1, move: 'tail' },
         { style: 'line', tone: 2, fill: eye },
         filled(eye, { tone: 2 })
       ] }
@@ -382,14 +405,14 @@
     const moves = {}, cells = [[0, 2], [1, 2], [2, 2], [1, 1], [2, 1], [0, 0], [1, 0], [2, 0]];
     add('pnpm', 'The tiles slot in one after another from the bottom row', 'package manager, node, packages, tiles, blocks, install, monorepo, logo',
       /* the stroke adds to the tile, so bold draws a smaller path: the gaps stay clear in every weight */
-      [plate(rect(2, 2, 22, 22, 2)), ...cells.map(([i, j], k) => {
+      [...cells.map(([i, j], k) => {
         const x = 4.5 + i * 7.5, y = 4.5 + j * 7.5, move = 't' + k;
         const sq = h => rect(x - h, y - h, x + h, y + h, .75);
         const d = (s, bold) => sq(bold ? 1.75 : 2.25)(s);
         const low = j === 2 || (i === 1 && j === 1), t = k * 60;
         moves[move] = spr({ s: .4, y: -.8 }, { s: 1.1 }, t, 380);
         return { move, pivot: [x, y], parts: [
-          { line: d, solid: sq(2.75), tone: low ? 2 : 1 },
+          { line: d, body: d, solid: sq(2.75), tone: low ? 2 : 1 },
           ...(low ? [{ style: 'line', tone: 2, fill: d }] : [])
         ] };
       })], moves);
@@ -399,15 +422,23 @@
     const tri = tip([[12, 2.6], [20.6, 16.1], [3.4, 16.1]], .25);
     const sq = rect(8.2, 8.2, 16.2, 16.1, .25);
     const inner = C(12.2, 12.15, 3.5), outer = C(12, 12, 9.75);
+    /* bold: each part is a filled band, thinner than the bold stroke, so they stay apart */
+    const heavy = (d, more) => ({ style: 'line', fill: (s, bold) => bold ? d : '', ...more });
+    const outTri = [[12, 3.4], [19.2, 17.2], [4.8, 17.2]];
+    const inTri = outTri.map(([x, y]) => [n(12 + (x - 12) * .74), n(12.84 + (y - 12.84) * .74)]);
     add('postcss', 'The triangle rocks and the square turns a quarter round the inner circle', 'css, styles, processor, plugins, shapes, build tool, frontend, logo', [
-      { style: 'line', line: outer, body: outer },
-      { style: 'line', tone: 2, line: tri, move: 'tri' },
-      { style: 'line', tone: 3, line: sq, move: 'sq' },
-      { style: 'line', tone: 2, line: inner },
-      { style: 'solid', solid: outer, width: 1.6 },
-      { style: 'solid', solid: tri, width: 1.4, tone: 2, move: 'tri' },
-      { style: 'solid', solid: sq, width: 1.4, tone: 3, move: 'sq' },
-      { style: 'solid', solid: inner, width: 1.2, tone: 2 }
+      { style: 'line', line: unbold(outer), body: outer },
+      { style: 'line', tone: 2, line: unbold(tri), move: 'tri' },
+      { style: 'line', tone: 3, line: unbold(sq), move: 'sq' },
+      { style: 'line', tone: 2, line: unbold(inner) },
+      heavy(C(12, 12, 10.9) + C(12, 12, 9.2)),
+      heavy(P(outTri, .2) + P(inTri, .1), { tone: 2, move: 'tri' }),
+      heavy(box(8, 7.9, 16, 15.9, .25) + box(9.15, 9.05, 14.85, 14.75), { tone: 3, move: 'sq' }),
+      heavy(C(12, 11.9, 1.8), { tone: 2 }),
+      { style: 'solid', solid: outer, width: 2 },
+      { style: 'solid', solid: tri, width: 2, tone: 2, move: 'tri' },
+      { style: 'solid', solid: sq, width: 2, tone: 3, move: 'sq' },
+      { style: 'solid', solid: C(12, 12.15, 1.6), width: 2, tone: 2 }
     ], {
       tri: spr({ r: 9 }, { r: -5 }, 0, 700),
       sq: [[0, {}, 'io'], [700, { r: 90 }], [701, {}], still()]
@@ -431,32 +462,40 @@
       [[8.5, 7.7], [9, 7.35], [9.7, 7.15], [10.2, 7.15], [11.3, 7.15], [11.7, 8], [11.7, 10], [11.7, 11.5], [10.8, 12.7], [10.65, 13.6]],
       [[14.15, 2.7], [16.3, 3.4], [17.8, 5], [18.55, 7.1], [18.5, 8.5], [18.35, 8.9], [18.4, 9.5], [18.45, 10.6], [18.8, 11.5], [17.95, 13.35]],
       [[18, 7.1], [17, 7], [15.9, 7.3], [15.95, 8.4], [16, 10], [17, 11.6], [18.2, 13.8]]
-    ].map(p => band(curve(p, 5), .8)(true));
+    ];
+    const slits = w => gaps.map(p => band(curve(p, 5), w)(true));
     const eyes = C(10.35, 8.15, .55) + C(17.2, 8, .55);
+    const heavy = x => sil(x) + slits(1.15).join('') + C(10.35, 8.15, .75) + C(17.2, 8, .75);
     const sway = f => morph([[220, f(1)], [440, f(-.8)], [640, f(.4)]]);
     add('postgresql', 'The elephant swings its trunk from side to side', 'database, sql, postgres, elephant, relational, data store, backend, logo', [
-      { style: 'line', body: sil(), line: ears[0] + ears[1] + face },
-      { style: 'line', line: tusks },
-      { style: 'line', line: trunk(), move: 'trunk' },
-      { style: 'solid', solid: sil(), cuts: [...gaps, eyes].map(d => ({ d })), move: 'sil' },
-      { style: 'line', fill: eyes },
+      { style: 'line', body: sil(), line: unbold(ears[0] + ears[1] + face) },
+      { style: 'line', line: unbold(tusks) },
+      { style: 'line', line: unbold(trunk()), move: 'trunk' },
+      { style: 'line', fill: (s, bold) => bold ? heavy() : '', move: 'bsil' },
+      { style: 'solid', solid: sil(), cuts: [...slits(.8), eyes].map(d => ({ d })), move: 'sil' },
+      { style: 'line', fill: unbold(eyes) },
       filled(eyes, { tone: 2, tones: ['duotone', 'tritone'] })
     ], {
       trunk: sway(t => trunk(t)),
-      sil: sway(t => sil(t) + gaps.join('') + eyes)
+      sil: sway(t => sil(t) + slits(.8).join('') + eyes),
+      bsil: sway(heavy)
     });
   }
 
   {
     const body = 'M14.8 8.2C15.6 7.9 16.3 8.7 16 9.5C15.2 11.5 12.5 14 8.3 16.7L8.4 17.9L5.9 17.7L7.1 16.5L10.2 13.2L9.1 12.75L10.3 11.5L11.4 11.7C12.6 10.2 14 8.5 14.8 8.2Z';
     const head = C(16.75, 7.25, 1.9);
+    /* the rocket at three quarters, about a point low and left, to clear the bold ring and its own head */
+    const small = body.replace(/([0-9.]+) ([0-9.]+)/g, (m, x, y) => `${n(10.5 + (x - 10.5) * .75)} ${n(13.5 + (y - 13.5) * .75)}`);
     const wedge = 'M16.55 7.45L17.75 6.25Q18.5 7.25 17.75 8.6Z';
     const go = t => [[0, {}], ...(t ? [[t, {}, 'io']] : []), [t + 200, { x: -.5, y: .5 }, 'in'], [t + 380, { x: .7, y: -.7 }, 'out'], [t + 620, {}, 'io'], ...(t + 620 < 900 ? [still()] : [])];
     add('postman', 'The rocket sets off up the disc and comes back', 'api, testing, http, requests, rest client, rocket, developer, logo',
-      badge(C(12, 12, 10), [
-        { line: body, shape: body, move: 'nib' },
-        { line: head + 'M17.9 6.1L16.6 7.35L17.9 8.6', shape: head, tone: 3, move: 'head' }
+      [...badge(C(12, 12, 10), [
+        { line: unbold(body), shape: body, move: 'nib' },
+        { line: unbold(head + 'M17.9 6.1L16.6 7.35L17.9 8.6'), shape: head, tone: 3, move: 'head' }
       ]),
+        { style: 'line', move: 'nib', fill: (s, bold) => bold ? small : '' },
+        { style: 'line', tone: 3, move: 'head', fill: (s, bold) => bold ? C(15.8, 8.2, 1.6) : '' }],
       { nib: go(0), head: go(80) });
   }
 }
