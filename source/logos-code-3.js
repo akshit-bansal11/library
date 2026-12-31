@@ -210,18 +210,17 @@
   {
     /* the JetBrains splash behind a square black tile, one outline for each product */
     const jet = (splash, letters) => {
-      const parts = badge(rect(5.5, 5.5, 18.5, 18.5), letters);
-      /* bold strokes would close the letters, so bold fills their narrower solid shape */
-      const bold = parts.filter(p => p.style === 'line' && !p.body).map((p, i) => {
-        const d = letters[i], shape = form(d);
-        return [{ ...p, line: (s, b) => b ? '' : at(d.line, s, b) }, { style: 'line', tone: p.tone, move: p.move, pivot: p.pivot, fill: (s, b) => b ? shape(s) : '' }];
-      });
-      let k = 0;
-      const back = poly(fit(splash, .95), .5), holed = s => back(s) + box(4.75, 4.75, 19.25, 19.25);
+      const tile = rect(5.5, 5.5, 18.5, 18.5), back = poly(fit(splash, .95), .5);
+      /* bold strokes would close the letters, so bold fills the splash and the tile and cuts both free */
+      const block = rect(5.75, 5.75, 18.25, 18.25), holes = cutsOf(letters)[0].d;
+      const unbold = d => (s, b) => b ? '' : at(d, s, b);
+      const inBold = d => (s, b) => b ? d(s) : '';
       return [
-        { style: 'line', tone: 2, move: 'back', line: back, body: back },
-        { style: 'solid', tone: 3, move: 'back', solid: holed },
-        ...parts.flatMap(p => p.style === 'line' && !p.body ? bold[k++] : [p])
+        { style: 'line', tone: 2, move: 'back', line: unbold(back), body: unbold(back) },
+        { style: 'line', tone: 2, move: 'back', fill: inBold(s => back(s) + box(4.8, 4.8, 19.2, 19.2)) },
+        { style: 'solid', tone: 3, move: 'back', solid: s => back(s) + box(4.75, 4.75, 19.25, 19.25) },
+        { style: 'line', fill: inBold(s => block(s) + holes(s)) },
+        ...badge(tile, letters).map(p => p.style !== 'line' ? p : { ...p, line: unbold(p.line), body: p.body && ((s, b) => b ? block(s) : tile(s)) })
       ];
     };
     const bar = glyph([[[7.75, 16.25], [11.5, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] });
@@ -480,17 +479,16 @@
   {
     const ring = [[15.25, 7.75], [12.75, 6.25], [9.5, 5.75], [5.75, 7], [3.25, 9.5], [2.5, 12.25], [3.75, 15.25], [6.5, 17.25], [10, 18.25], [13.25, 17.75], [16, 16.25]];
     const curve = sample(ring);
-    const letter = (pts, tone, move) => fine(pts, 1.1, { tone, move, pivot: [pts[0][0], 14.5] }, .5);
+    const letter = (pts, tone, move) => fine(pts, 1.1, { tone, move, width: 1, pivot: [pts[0][0], 14.5] }, .5);
     add('webgl', 'The ring swings round the letters and the letters hop', 'graphics, 3d, rendering, gpu, canvas, browser, shader, opengl', [
       { style: 'line', tone: 2, move: 'orbit', pivot: [10, 12], line: smooth(ring), body: tube(curve, 3) },
       { style: 'solid', tone: 2, move: 'orbit', pivot: [10, 12], solid: tube(curve, 2.25) },
       ...[
-        ...letter([[4.75, 9.75], [6, 14.25], [7, 10.75], [8, 14.25], [9.25, 9.75]], 1, 'g'),
-        ...letter([[10.5, 12.5], [12.5, 12.5], [12.25, 11.25], [11, 11.25], [10.25, 12.25], [10.5, 13.75], [11.5, 14.25], [12.5, 13.75]], 1, 'g'),
-        ...letter([[13.75, 9.25], [13.75, 14.25], [15, 14.25], [15.75, 13.25], [15.5, 11.75], [14.75, 11.25], [13.75, 12]], 1, 'g'),
-        ...letter([[19, 10.25], [17.5, 9.75], [16.75, 10.75], [16.75, 13.25], [17.75, 14.25], [19, 13.75], [19, 12.25], [18, 12.25]], 3, 'l'),
-        ...letter([[20.75, 9.75], [20.75, 14.25], [22, 14.25]], 3, 'l')
-      ]
+        ...letter([[4.25, 9.25], [5.25, 14.75], [6, 10.5], [6.75, 14.75], [7.75, 9.25]], 1, 'g'),
+      ...letter([[9.5, 12.75], [11.5, 12.75], [11.5, 11.75], [10.9, 11.1], [10.1, 11.1], [9.5, 11.75], [9.5, 14], [10.2, 14.75], [11.5, 14.5]], 1, 'g'),
+      ...letter([[13, 9.25], [13, 14.75], [14.25, 14.75], [14.9, 14], [14.9, 11.9], [14.25, 11.25], [13, 11.5]], 1, 'g'),
+      ...letter([[19, 10], [18.25, 9.25], [17.25, 9.25], [16.5, 10.25], [16.5, 13.75], [17.25, 14.75], [18.25, 14.75], [19, 14], [19, 12.25], [17.75, 12.25]], 3, 'l'),
+      ...letter([[20.5, 9.25], [20.5, 14.75], [22, 14.75]], 3, 'l')
     ], {
       orbit: rest([200, { r: -30 }, 'io'], [480, { r: 22 }, 'io'], [650, { r: -6 }, 'io'], [760, {}]),
       g: hop(380, -1.25), l: hop(520, -1.25)
