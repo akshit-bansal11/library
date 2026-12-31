@@ -161,7 +161,7 @@
       { style: 'line', tone: 2, tones: ['tritone'], fill: inBold(wide()), move: 'bt' },
       { style: 'solid', solid: whole + tree(), move: 'h' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: tree(), move: 't' }
-    ], { t: spread(tree), h: spread(w => whole + tree(w)), bt: spread(w => inBold(wide(w))), bh: spread(w => inBold(whole + wide(w))) });
+    ], { t: spread(w => unbold(tree(w))), h: spread(w => whole + tree(w)), bt: spread(w => inBold(wide(w))), bh: spread(w => inBold(whole + wide(w))) });
   }
 
   {
@@ -479,7 +479,7 @@
       { style: 'line', fill: unbold(eyes) },
       filled(eyes, { tone: 2, tones: ['duotone', 'tritone'] })
     ], {
-      trunk: sway(t => trunk(t)),
+      trunk: sway(t => unbold(trunk(t))),
       sil: sway(t => sil(t) + slits(.8).join('') + eyes),
       bsil: sway(t => inBold(heavy(t)))
     });
