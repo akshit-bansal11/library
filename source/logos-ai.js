@@ -135,7 +135,7 @@
       p1: dip({ s: 1.3 }, 0, 120), p2: dip({ s: 1.3 }, 230, 120)
     };
     add('claude-brain', 'Signals run along the folds from node to node', 'anthropic, ai, thinking, memory, neural, reasoning, mind, nodes', [
-      shape(brain, { cuts: holes(cut.slice(0, 1)).concat(cut.slice(1).map(([d]) => ({ d }))) }),
+      shape(brain, { cuts: holes(cut) }),
       stroke(open(split)),
       ...traces.map(t => stroke(open(t, .5), { tone: 2 })),
       ...nodes.map((p, i) => ({ style: 'line', tone: 2, move: 'p' + (i % 2 + 1), pivot: p, fill: dot(p[0], p[1], 1.05) })),
@@ -146,7 +146,7 @@
   }
 
   {
-    const f = fit(12, 11.76, 19.2 / 24);
+    const f = fit(12, 11.76, 18.7 / 24);
     const a = poly([[6.57, 3.52], [10.33, 3.52], [16.9, 20], [13.23, 20], [11.89, 16.54], [5.01, 16.54], [3.67, 20], [0, 20]].map(p => f(p)), .25);
     const eye = poly([[10.7, 13.47], [8.45, 7.68], [6.2, 13.47]].map(p => f(p)), .2);
     const sl = poly([[13.82, 3.52], [17.42, 3.52], [24, 20], [20.4, 20]].map(p => f(p)), .25);
@@ -230,7 +230,7 @@
   }
 
   {
-    const f = fit(349, 291.5, 19 / 698);
+    const f = fit(349, 291.5, 18.4 / 698);
     const d = str => f.d(str);
     const big = pick(d('M102.7 9C231 64 408 217 440 421C292 361 179 393 100.3 441.6C220 289 166 116 102.7 9Z'), d('M102.7 9C231 64 408 217 440 421C292 361 179 393 100.3 441.6C220 289 166 116 102.7 9Z'));
     const jib = d('M289.4 80C390 111 530 259 578 418C552 408 532 397.5 495.4 407C460 277 396 154 289.4 80Z');
@@ -348,7 +348,7 @@
   }
 
   {
-    const f = fit(256, 249, 19 / 511);
+    const f = fit(256, 249, 18.2 / 511);
     const up = f.d('M0 205C15 205 55 198 85 180C120 158 140 135 190 108C255 72 310 76 357 76L357 33L511 121L357 210L357 166C320 166 280 166 240 190C215 205 200 218 175 249C200 280 215 293 240 308C280 332 320 332 357 332L357 288L508 376L357 465L357 422C310 422 255 426 190 390C140 363 120 340 85 318C55 300 15 294 0 294Z');
     const tipU = f.d('M357 33L511 121L357 210Z'), tipD = f.d('M357 288L508 376L357 465Z');
     const trunk = f.d('M0 205C15 205 55 198 85 180C120 158 140 135 190 108C255 72 310 76 357 76L357 166C320 166 280 166 240 190C215 205 200 218 175 249C200 280 215 293 240 308C280 332 320 332 357 332L357 422C310 422 255 426 190 390C140 363 120 340 85 318C55 300 15 294 0 294Z');
@@ -376,9 +376,9 @@
     const tri = q([[15.47, 9.77], [12, 15.88], [8.5, 9.8]]);
     const full = s => outer(s) + hole(s) + tri(s);
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
-      { line: s => outer(s) + hole(s), body: full, solid: full },
-      { style: 'line', tone: 2, move: 'a', line: tri },
-      { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, move: 'a', solid: tri }
+      { line: s => outer(s) + hole(s), body: full, solid: s => outer(s) + hole(s) },
+      { style: 'line', tone: 2, move: 'a', line: tri, pivot: [12, 11.1] },
+      { style: 'solid', tone: 2, move: 'a', pivot: [12, 11.1], solid: tri }
     ], { a: [[0, {}], [20, {}, 'io'], [180, { r: 130 }, 'io'], [320, { r: 120 }], [321, {}], [500, {}]] });
   }
 
@@ -411,7 +411,7 @@
   }
 
   {
-    const f = fit(421, 297.5, 19 / 481);
+    const f = fit(421, 297.5, 18.2 / 481);
     const q = pts => poly(pts.map(p => f(p)), .25);
     add('xai', 'The long stroke slashes down across the short one', 'grok, ai, company, letters, slash, elon musk, research lab, logo', [
       shape(q([[202, 538], [303.5, 538], [354, 466], [303, 393]]), { move: 'hit' }),
@@ -429,6 +429,8 @@
     const low = f.d('M395 634L736 381C753 369 776 374 784 393C826 494 808 616 724 700C641 784 525 802 419 760L304 814C469 928 671 900 797 773C897 673 928 536 899 413C857 231 909 159 1024 0L883 142L395 634Z');
     const high = f.d('M325 695C206 581 227 404 328 302C403 226 527 195 634 241L749 187C729 172 702 156 671 144C533 87 368 115 255 228C147 337 113 504 172 647C215 753 144 829 72 905C46 932 21 959 0 987Z');
     add('grok', 'The slash cuts through the ring from below and the two halves part a little', 'xai, ai, chat, assistant, ring, slashed circle, chatbot, logo', [
+      /* the soft part is the disc the ring encloses: a body under the bold ring alone would not show */
+      { style: 'line', body: C(12, 12, 6.5) },
       shape(high, { move: 'u' }),
       shape(low, { tone: 2, move: 'd' })
     ], {
@@ -473,11 +475,11 @@
     };
     const list = [[star(9.25, 10.4, 4.75), 's1', [9.25, 10.4]], [star(15.85, 7.55, 3), 's2', [15.85, 7.55]], [star(15.85, 14.1, 2), 's3', [15.85, 14.1]], [rect(4.75, 17.3, 19.3, 19.4, .5), 'bar', [12, 18.35]]];
     add('genspark', 'The stars twinkle in turn over the bar as it fills', 'ai, agent, search, sparkles, stars, assistant, workspace, logo', [
-      { line: frame, body: frame, solid: frame, cuts: holes(list) },
-      ...list.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move, pivot, fill: d })),
-      ...inlay(list)
+      { line: frame, body: frame, solid: frame, cuts: holes(list).map(c => c.move === 's3' ? { d: c.d } : c) },
+      ...list.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move: move === 's3' ? undefined : move, pivot, fill: d })),
+      ...inlay(list.map(([d, move, pivot]) => [d, move === 's3' ? undefined : move, pivot]))
     ], {
-      s1: dip({ s: .35, r: 45 }, 20, 200), s2: dip({ s: .3, r: 45 }, 150, 200), s3: dip({ s: .3, r: 45 }, 260, 200),
+      s1: dip({ s: .35, r: 45 }, 20, 200), s2: dip({ s: .3, r: 45 }, 150, 200),
       bar: [[0, {}], [90, { sx: .35 }, 'io'], [140, { sx: .35 }, 'io'], [420, {}], [500, {}]]
     });
   }
