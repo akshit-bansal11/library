@@ -31,7 +31,7 @@
         { move: 'sway', parts: [
           { line: h1 + h2, body: h1 + h2, solid: h1 + h2 },
           { tone: 2, line: stems },
-          { tone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
+          { solidTone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
           { tone: 2, tones: DUO, style: 'line', fill: (s, b) => b ? plate : '' },
           { tone: 2, solid: beam },
           { tone: 2, solid: L([7.75, 9], [7.75, 18]) + L([17.75, 7], [17.75, 16]), width: 2 }
@@ -46,16 +46,17 @@
     });
   }
 
-  /* play */
+  /* play: pressed like a real button */
   {
     const t = tri([6.5, 4], [20, 12], [6.5, 20], 2);
     const top = s => P([[6.5, 4, R(s, 2)], [20, 12, R(s, 2)], [6.5, 12, 0]], R(s, 2));
     const low = s => P([[6.5, 12, 0], [20, 12, R(s, 2)], [6.5, 20, R(s, 2)]], R(s, 2));
     icon({
-      name: 'play', does: 'The triangle drives out to the right and a new one drives in from the left', src: 'Lucide play, redrawn',
+      name: 'play', does: 'The triangle is pressed in and springs back like a play button', src: 'Lucide play, redrawn',
       keys: 'start, run, resume, video, media, begin, watch, player',
+      act: 600,
       parts: [
-        { move: 'drive', parts: [
+        { move: 'press', pivot: [11, 12], parts: [
           { line: t, body: t },
           { tone: 3, tones: ['tritone'], style: 'line', fill: low },
           { tones: ['normal'], solid: t },
@@ -63,58 +64,51 @@
           { tone: 2, tones: DUO, solid: low }
         ] }
       ],
-      moves: { drive: [[0, {}, 'in'], [180, { x: 19 }], [182, { x: 19, o: 0 }], [200, { x: -21, o: 0 }], [202, { x: -21 }, 'out'], [400, { x: 1.2 }, 'io'], [500, {}]] }
+      moves: { press: [[0, {}, 'io'], [180, { s: .82 }, 'io'], [390, { s: 1.08 }, 'io'], [600, {}]] }
     });
   }
 
-  /* pause */
+  /* a shape at rest that becomes another, holds and comes back */
+  const become = to => [[0, {}, 'io'], [380, { m: to }], [640, { m: to }, 'io'], [1020, {}], [1100, {}]];
+
+  /* pause: each bar becomes its half of the play triangle */
   {
     const a = rect(5.5, 4, 10, 20, 1.5), b = rect(14, 4, 18.5, 20, 1.5);
     const h1 = s => P([[6, 4], [11.5, 7.44], [11.5, 16.56], [6, 20]], R(s, 1.25));
-    const h2 = s => P([[11.5, 7.44], [18.8, 12], [11.5, 16.56]], R(s, 1.25));
+    /* the point is written twice so that both shapes have four corners */
+    const h2 = s => P([[11.5, 7.44], [18.8, 12], [18.8, 12.01], [11.5, 16.56]], R(s, 1.25));
     icon({
-      name: 'pause', does: 'The play triangle splits into the two bars', src: 'Lucide pause',
+      name: 'pause', does: 'The bars turn into the play triangle and back', src: 'Lucide pause',
       keys: 'hold, wait, break, media, video, suspend, freeze, player',
+      act: 1100,
       parts: [
-        { move: 'bars', parts: [
-          { line: a, body: a, solid: a },
-          { tone: 2, line: b, body: b, solid: b }
-        ] },
-        { extra: true, move: 'left', pivot: [8.75, 12], line: h1, solid: h1 },
-        { extra: true, tone: 2, move: 'right', pivot: [15.2, 12], line: h2, solid: h2 }
+        { move: 'left', line: a, body: a, solid: a },
+        { solidTone: 2, move: 'right', line: b, body: b, solid: b }
       ],
-      moves: {
-        bars: [[0, {}], [20, { o: 0 }], [330, { o: 0 }], [390, {}], [500, {}]],
-        left: [[0, { o: 0 }], [20, {}], [190, {}, 'io'], [340, { x: -1, sx: .82 }], [400, { x: -1, sx: .82, o: 0 }], [500, { o: 0 }]],
-        right: [[0, { o: 0 }], [20, {}], [190, {}, 'io'], [340, { x: 1.05, sx: .62, sy: 1.7 }], [400, { x: 1.05, sx: .62, sy: 1.7, o: 0 }], [500, { o: 0 }]]
-      }
+      moves: { left: become(h1), right: become(h2) }
     });
   }
 
-  /* stop */
+  /* stop: the square becomes the play triangle */
   {
     const sq = rect(4.5, 4.5, 19.5, 19.5, 3);
-    const upper = s => s ? 'M4.5 4.5H19.5V19.5Z' : 'M5.25 5.25Q6 4.5 7.5 4.5H16.5Q19.5 4.5 19.5 7.5V16.5Q19.5 18 18.75 18.75Z';
-    const lower = s => s ? 'M4.5 4.5L19.5 19.5H4.5Z' : 'M5.25 5.25L18.75 18.75Q18 19.5 16.5 19.5H7.5Q4.5 19.5 4.5 16.5V7.5Q4.5 6 5.25 5.25Z';
-    const xs = [5.5, 9.75, 14.25, 18.5];
-    const hs = [[.45, 1, .3, .75], [.9, .35, .8, .4], [.5, .7, 1, .9], [1, .5, .45, .6]];
+    const upper = s => P([[4.5, 4.5], [19.5, 4.5], [19.5, 19.5]], R(s, 2.5));
+    const lower = s => P([[4.5, 4.5], [19.5, 19.5], [4.5, 19.5]], R(s, 2.5));
+    const whole = s => P([[6.5, 4], [20, 12], [20, 12.01], [6.5, 20]], R(s, 2));
+    const top = s => P([[6.5, 4], [20, 12], [6.5, 12]], R(s, 1));
+    const bottom = s => P([[6.5, 12], [20, 12], [6.5, 20]], R(s, 1));
     icon({
-      name: 'stop', does: 'Sound bars fall flat and close into the square', src: 'Lucide square, redrawn',
+      name: 'stop', does: 'The square turns into the play triangle and back', src: 'Lucide square, redrawn',
       keys: 'halt, end, finish, media, recording, square, terminate, player',
+      act: 1100,
       parts: [
-        { move: 'box', pivot: [12, 19.5], parts: [
-          { line: sq, body: sq },
-          { tone: 3, tones: ['tritone'], style: 'line', fill: lower },
-          { tones: ['normal'], solid: sq },
-          { tones: DUO, solid: upper },
-          { tone: 2, tones: DUO, solid: lower }
-        ] },
-        ...xs.map((x, i) => ({ extra: true, tone: i % 2 ? 2 : 1, move: 'b' + i, pivot: [12, 19.5], line: L([x, 19.5], [x, 5]), solid: L([x, 19.5], [x, 5]), width: 2.5 }))
+        { move: 'whole', line: sq, body: sq },
+        { tone: 3, tones: ['tritone'], style: 'line', move: 'bottom', fill: lower },
+        { tones: ['normal'], move: 'whole', solid: sq },
+        { tones: DUO, move: 'top', solid: upper },
+        { tone: 2, tones: DUO, move: 'bottom', solid: lower }
       ],
-      moves: {
-        box: [[0, {}], [20, { o: 0 }], [290, { o: 0, sy: .12 }], [292, { sy: .12 }, 'out'], [430, { sy: 1.04 }, 'io'], [500, {}]],
-        ...Object.fromEntries(hs.map((h, i) => ['b' + i, [[0, { o: 0 }], [22, { sy: h[0] }, 'io'], [90, { sy: h[1] }, 'io'], [160, { sy: h[2] }, 'io'], [220, { sy: h[3] }, 'in'], [300, { sy: .08 }], [330, { sy: .08, o: 0 }], [500, { o: 0 }]]]))
-      }
+      moves: { whole: become(whole), top: become(top), bottom: become(bottom) }
     });
   }
 
@@ -600,7 +594,7 @@
           { tone: 2, style: 'line', fill: (s, b) => b ? fin1(s) + 'Z' : '' },
           { tone: 2, line: (s, b) => b ? '' : fin2(s), solid: s => fin2(s) + 'Z' },
           { tone: 2, style: 'line', fill: (s, b) => b ? fin2(s) + 'Z' : '' },
-          { tone: 3, move: 'fire', pivot: [7, 17], line: flame, body: flame, solid: flame }
+          { solidTone: 3, move: 'fire', pivot: [7, 17], line: flame, body: flame, solid: flame }
         ] }
       ],
       moves: {
