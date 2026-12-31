@@ -81,7 +81,7 @@
       { style: 'solid', tone: 2, solid: poly([[5.5, 9.75], [12.5, 9.75], [18.5, 15.25], [5.5, 15.25]], .6) },
       { line: poly([[6, 14.75], [12, 14.75], [12, 20]], .8), move: 'low', pivot: [12, 14.75] },
       { style: 'solid', move: 'low', pivot: [12, 14.75], solid: poly([[5.75, 16.5], [12.25, 16.5], [12.25, 22]], .6) }
-    ], { top: spring({ sy: .15 }, { sy: 1.05 }, 0, 320), low: spring({ sy: .2 }, { sy: 1.05 }, 120, 320) });
+    ], { top: spring({ sy: .45 }, { sy: 1.05 }, 0, 320), low: spring({ sy: .5 }, { sy: 1.05 }, 120, 320) });
   }
 
   {
@@ -145,7 +145,7 @@
   }
 
   {
-    const trunk = poly([[9.25, 12], [14.75, 12], [14.75, 21], [12, 18.5], [9.25, 21]], .6);
+    const trunk = poly([[9.25, 12], [14.75, 12], [14.75, 20.25], [12, 17.75], [9.25, 20.25]], .6);
     const crown = 'M12 2.5Q15.25 5.5 12 9Q8.75 5.5 12 2.5Z';
     const side = k => { const X = x => 12 + k * x; return `M${X(3)} 11.5Q${X(6)} 7.25 ${X(10)} 9.25Q${X(7.5)} 14 ${X(3)} 11.5Z`; };
     const low = k => { const X = x => 12 + k * x; return `M${X(5)} 15.5Q${X(9.25)} 14.25 ${X(9.75)} 18.5Q${X(5.5)} 20 ${X(5)} 15.5Z`; };
@@ -300,7 +300,7 @@
   }
 
   {
-    const front = poly([[3.5, 7.5], [16, 7.5], [16, 16.5], [8, 16.5], [3.5, 20.5]], 1.5);
+    const front = poly([[3.5, 7.5], [16, 7.5], [16, 16.5], [8, 16.5], [3.5, 19.75]], 1.5);
     const rear = [[8, 4.5], [8, 2.5], [21.5, 2.5], [21.5, 14], [19, 14]];
     const xs = [6, 9.25, 12.5];
     add('google-chat', 'The front bubble slides out and types its answer', 'chat, messages, conversation, bubbles, team, reply, workspace, logo', [
@@ -325,7 +325,7 @@
       chip(fold, { tone: 2, move: 'fold', pivot: [8, 10], solid: poly([[2, 9.75], [7.75, 4], [7.75, 9.75]], .4) }),
       shape(lens, { tone: 2, move: 'lens', pivot: [15, 12], solid: poly([[16.5, 9.5], [21.5, 6], [21.5, 18], [16.5, 14.5]], .8) })
     ], {
-      lens: [[0, {}, 'io'], [130, { sx: .2, sy: .7 }, 'io'], [170, { sx: .2, sy: .7 }, 'out'], [310, { sx: 1.07 }, 'io'], [400, {}], [500, {}]],
+      lens: [[0, {}, 'io'], [130, { sx: .55, sy: .85 }, 'io'], [170, { sx: .55, sy: .85 }, 'out'], [310, { sx: 1.07 }, 'io'], [400, {}], [500, {}]],
       fold: spring({ s: .55 }, { s: 1.12 }, 250, 220)
     });
   }
@@ -382,7 +382,7 @@
       { extra: true, style: 'line', tone: 2, move: 'run', fill: C(start[0], start[1], 2) }
     ], {
       run,
-      bar: [[0, {}], [230, {}, 'io'], [310, { sx: .2 }, 'io'], [390, { sx: 1.1 }, 'io'], [450, {}], [500, {}]]
+      bar: [[0, {}], [230, {}, 'io'], [310, { sx: .5 }, 'io'], [390, { sx: 1.1 }, 'io'], [450, {}], [500, {}]]
     });
   }
 
@@ -411,7 +411,7 @@
     add('microsoft-office', 'The folded door swings open and shut', 'office, productivity, documents, microsoft 365, suite, work, apps, logo', [
       shape(frame),
       shape(door, { tone: 2, move: 'door', pivot: [20, 12] })
-    ], { door: [[0, {}, 'io'], [160, { sx: .25, k: -14 }, 'io'], [230, { sx: .25, k: -14 }, 'io'], [370, { sx: 1.1 }, 'io'], [440, {}], [500, {}]] });
+    ], { door: [[0, {}, 'io'], [160, { sx: .65, k: -8 }, 'io'], [230, { sx: .65, k: -8 }, 'io'], [370, { sx: 1.1 }, 'io'], [440, {}], [500, {}]] });
   }
 
   {
@@ -532,6 +532,6 @@
       { style: 'solid', move: 'r2', solid: annulus(10.5, 8.25) },
       { style: 'solid', tone: 2, move: 'r1', solid: annulus(6.5, 4.5) },
       { style: 'solid', move: 'r0', solid: C(12, 12, 2.75) }
-    ], { r0: spring({ s: .55 }, { s: 1.45 }, 0, 220), r1: spring({ s: .86 }, { s: 1.18 }, 100, 260), r2: spring({ s: .94 }, { s: 1.04 }, 210, 270) });
+    ], { r0: spring({ s: .55 }, { s: 1.3 }, 0, 220), r1: spring({ s: .9 }, { s: 1.08 }, 100, 260), r2: spring({ s: .94 }, { s: 1.04 }, 210, 270) });
   }
 }
