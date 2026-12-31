@@ -118,6 +118,15 @@
     ] }
   ], { turn: [[0, {}, 'io'], [290, { r: 102 }, 'io'], [430, { r: 90 }], [498, { r: 90 }], [500, {}]] });
 
+  {
+    const bar = (x, X) => [[x, 12], [X, 12]];
+    const short = L(...bar(8.25, 15.75)), long = L(...bar(3.75, 20.25));
+    add('minus', 'The bar shortens to half, stretches just past its length and settles', 'Lucide minus, redrawn', 'subtract, remove, less, decrease, collapse, zoom out, reduce', [
+      { body: plate },
+      stroke(bar(4.5, 19.5), { tone: 2, move: 'bar' })
+    ], { bar: [[0, {}, 'io'], [180, { m: short }, 'io'], [360, { m: long }, 'io'], [460, {}], [500, {}]] });
+  }
+
   add('grip', 'The dots shift up and down as when dragged', 'Lucide grip-vertical, redrawn', 'drag, handle, reorder, move, sort, grab, rearrange',
     [{ body: s => box(5, 1.5, 19, 22.5, s ? 0 : 5) }, ...[9, 15].flatMap((x, i) => [5, 12, 19].flatMap(y => dots(x, y, 1.5, 2, { tone: i + 1, move: 'c' + i })))],
     { c0: [[0, {}, 'io'], [130, { y: -2.5 }, 'io'], [320, { y: 2.5 }, 'io'], [460, {}], [500, {}]],
