@@ -235,7 +235,7 @@
   {
     const hex = poly([[12, 2], [20.8, 7.3], [20.8, 16.7], [12, 22], [3.2, 16.7], [3.2, 7.3]], 1.5);
     const face = poly([[12.2, 12.4], [20.8, 7.3], [20.8, 16.7], [12, 22], [12, 12.8]], .8);
-    const dollar = glyph([[[17, 13.2], [15.6, 12.9], [14.5, 14], [14.8, 15.4], [16.5, 15.9], [17, 17.1], [15.9, 18.5], [14.4, 18.8]], [[16.3, 11.9], [15.1, 19.9]]], { w: 1.1, move: 'd', pivot: [15.7, 15.8] });
+    const dollar = glyph([[[17.3, 13.3], [15.6, 12.9], [14.2, 14.1], [14.6, 15.5], [16.6, 16.1], [17.1, 17.4], [15.8, 18.8], [13.9, 19]], [[16.2, 11.6], [14.8, 20]]], { w: 1.1, move: 'd', pivot: [15.7, 15.8] });
     const cur = glyph([[[17.9, 17.1], [19.3, 16.3]]], { w: 1.2, move: 'cur', pivot: [18.6, 16.7] });
     add('bash', 'The prompt is typed: a letter appears and the cursor steps along', 'shell, terminal, command line, console, unix, script, prompt, linux', [
       { line: hex, solid: hex, width: 1.3 },
@@ -243,8 +243,8 @@
       { style: 'line', line: 'M20.6 7.4L12.4 12.3Q12 12.6 12 13.2V21.8' },
       { style: 'solid', tone: 2, solid: face, cuts: cutsOf([dollar, cur]) },
       ...bolden([dollar, cur].map(lineOf), 0, [
-        s => bS(13.6, 12.6, 17.8, 18.8)(s) + bBox(15, 11.2, 16.4, 12.6)(s) + bBox(15, 18.8, 16.4, 20.2)(s),
-        bBox(18.4, 15.8, 20, 17.4)
+        bS(13.4, 12.8, 17.2, 19),
+        bBox(17.8, 16.6, 19.4, 18.2)
       ])
     ], { d: pop(0, 1.15, 320), cur: rest([300, {}, 'out'], [380, { x: .8 }], [700, { x: .8 }, 'io'], [820, {}]) });
   }
@@ -297,7 +297,7 @@
 
     const ring = (x, ro, ri) => ({ line: cee(x, ro, ri), shape: () => cee(x, ro, ri), move: 'c', pivot: [x, 12] });
     const boldRing = (x, ro, ri) => () => cee(x, ro, ri);
-    const plus = (x, i) => glyph([[[x - 1, 12], [x + 1, 12]], [[x, 11], [x, 13]]], { w: 1.2, move: 'p' + i, pivot: [x, 12] });
+    const plus = (x, i) => glyph([[[x - 1.25, 12], [x + 1.25, 12]], [[x, 10.75], [x, 13.25]]], { w: 1.2, move: 'p' + i, pivot: [x, 12] });
     const boldPlus = x => { const a = 1.6, h = .65, y = 12; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .2); };
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
       bolden(badge(hexagon, [ring(9.9, 5.4, 2.6), plus(14.8, 0), plus(18.4, 1)]), 2, [boldRing(9.9, 5.6, 2.5), boldPlus(14.6), boldPlus(18.3)]),
@@ -320,7 +320,7 @@
       glyph([[[8.5, 15.4], [11.5, 15.4]]], { w: 1.4, move: 'bar', pivot: [8.5, 15.4] })
     ];
     const bold = [
-      flat([[11.8, 7.6], [8, 7.6], [8, 12.8], [11.8, 12.8], [11.8, 11.2], [9.6, 11.2], [9.6, 9.2], [11.8, 9.2]]),
+      () => 'M' + [...arc(10.2, 10.1, 2.8, 135, 405), ...arc(10.2, 10.1, 1.3, 405, 135)].map(p => p.join(' ')).join('L') + 'Z',
       flat([[12.8, 7.6], [14.4, 7.6], [14.4, 11.2], [16.2, 11.2], [16.2, 12.8], [12.8, 12.8]], .3),
       bBox(8, 14.6, 11.8, 16.2)
     ];
@@ -442,7 +442,7 @@
       S(e, 1.5, { move: 'e', pivot: [7, 16.5] }),
       { style: 'line', move: 'e', pivot: [7, 16.5], body: 'M2.6 11.3H11.2C11.2 8.8 9.4 7.2 7 7.2C4.3 7.2 2.6 9.3 2.6 11.3Z' },
       slash([13.8, 7.5], [21.2, 16.7], 'x0'), slash([21.2, 7.5], [13.8, 16.7], 'x1')
-    ], { e: hop(0), x0: rest([220, {}, 'io'], [480, { r: 190 }, 'io'], [560, { r: 180 }]), x1: rest([420, {}, 'io'], [700, { r: -190 }, 'io'], [780, { r: -180 }]) });
+    ], { e: hop(0), x0: rest([220, {}, 'io'], [350, { r: 95, s: .72 }, 'io'], [480, { r: 190 }, 'io'], [560, { r: 180 }]), x1: rest([420, {}, 'io'], [560, { r: -95, s: .72 }, 'io'], [700, { r: -190 }, 'io'], [780, { r: -180 }]) });
   }
 
   /* ffmpeg: the zigzag band, outlined; two tones split across the top bar */
@@ -468,7 +468,7 @@
 
   /* firebase: the flame with its left lobe, and the leaf inside */
   {
-    const out = s => s ? 'M12.4 2L8.9 6.7L8.2 10.1L5.05 10.1C4.4 11.2 4 12.5 4 13.9C4 18 7.6 22 12 22C16.4 22 20 18.6 20 14.3C20 12.4 19.2 10.9 18.2 9.6Z'
+    const out = s => s ? 'M12.4 3L8.9 6.7L8.2 10.1L5.05 10.1C4.4 11.2 4 12.5 4 13.9C4 18 7.6 22 12 22C16.4 22 20 18.6 20 14.3C20 12.4 19.2 10.9 18.2 9.6Z'
       : 'M12.4 2C10.8 3.3 9.6 4.8 8.9 6.7C8.5 7.8 8.2 8.9 8.2 10.1C7.2 9.9 6 9.9 5.05 10.1C4.4 11.2 4 12.5 4 13.9C4 18 7.6 22 12 22C16.4 22 20 18.6 20 14.3C20 12.4 19.2 10.9 18.2 9.6C16.3 7.1 14.4 4.6 12.4 2Z';
     const leaf = 'M8.2 10.1C11.2 10.9 13.1 13.4 12.95 16.2C12.9 17.4 12.5 18.4 11.8 19.3C9.3 17 8 13.8 8.2 10.1Z';
     add('firebase', 'The front flame licks up before the back one follows', 'google, backend, flame, database, hosting, auth, baas, serverless',
@@ -480,25 +480,27 @@
   /* firestore: two chevron rows and the half tail under the right side */
   {
     const row = y => poly([[3, y + 4], [12, y], [21, y + 4], [21, y + 8], [12, y + 4], [3, y + 8]], .4);
-    const tail = poly([[12, 18], [15.4, 16.5], [19.9, 18.5], [12, 22]], .4);
-    const press = (t, down = 1.1) => rest([t + 1, {}, 'io'], [t + 170, { y: -.5 }, 'io'], [t + 340, { y: down }, 'io'], [t + 480, {}]);
+    const tail = poly([[12, 18], [15.4, 16.6], [19.7, 18.4], [12, 21.4]], .4);
+    const press = (t, down = 1.1) => rest([t + 1, {}, 'io'], [t + 170, { y: -.2 }, 'io'], [t + 340, { y: down }, 'io'], [t + 480, {}]);
     const part = (d, tone, move) => ({ line: d, body: d, solid: d, tone, move });
     add('firestore', 'The two folded rows slide down and the last one tucks under', 'google, firebase, database, nosql, documents, collections, cloud, realtime', [
-      part(row(2), 1, 'a'), part(row(9), 2, 'b'), part(tail, 3, 'c')
-    ], { a: press(0), b: press(130), c: press(260, .2) });
+      part(row(2.3), 1, 'a'), part(row(9.3), 2, 'b'), part(tail, 3, 'c')
+    ], { a: press(0), b: press(130), c: press(260, 0) });
   }
 
   /* git */
-  add('git', 'The branch grows out from its node and springs back into place', 'version control, commit, branch, repository, merge, source code, vcs',
-    badge(s => P([[12, 2], [22, 12], [12, 22], [2, 12]], s ? .5 : 1.75), [
-      st([[9.5, 5.6], [11.9, 8]], { w: 1.5 }),
-      st([[12, 8], [12, 16.2]], { w: 1.4 }),
-      fl(C(12, 8.1, 1.7), { move: 'n0', pivot: [12, 8.1] }),
-      fl(C(12, 16.3, 1.7), { move: 'n1', pivot: [12, 16.3] }),
-      { line: 'M12.2 8.3L15.6 11.8', shape: tube([[12.2, 8.3], [15.6, 11.8]], 1.4), move: 'br', pivot: [12, 8.1] },
-      fl(C(16, 12.2, 1.7), { move: 'br', pivot: [12, 8.1] })
-    ]),
-    { n0: pop(0, 1.3), br: rest([180, { s: .7 }, 'io'], [460, { s: 1.15 }, 'io'], [620, { s: .95 }, 'io'], [740, {}]), n1: pop(560, 1.3) });
+  {
+    /* every part is a glyph, so that where they overlap the cut stays one hole */
+    const node = (x, y, move, pivot = [x, y]) => ({ fill: C(x, y, 1.7), pg: () => [[arc(x, y, 1.7, 0, 360).slice(0, -1)]], move, pivot });
+    const bar = (p, q, o = {}) => glyph([[p, q]], { w: 1.45, ...o });
+    add('git', 'The branch grows out from its node and springs back into place', 'version control, commit, branch, repository, merge, source code, vcs',
+      badge(s => P([[12, 2], [22, 12], [12, 22], [2, 12]], s ? .5 : 1.75), [
+        bar([9.5, 5.6], [11.9, 8]), bar([12, 8], [12, 16.2]),
+        node(12, 8.1, 'n0'), node(12, 16.3, 'n1'),
+        bar([12.2, 8.3], [15.8, 12], { move: 'br', pivot: [12, 8.1] }), node(16, 12.2, 'br', [12, 8.1])
+      ]),
+      { n0: pop(0, 1.3), br: rest([180, { s: .7 }, 'io'], [460, { s: 1.15 }, 'io'], [620, { s: .95 }, 'io'], [740, {}]), n1: pop(560, 1.3) });
+  }
 
   /* github: the round mark with the cat left open in it, tail and all */
   {
@@ -511,6 +513,7 @@
       { style: 'line', move: 'thin', line: thin(0, 0) },
       { style: 'line', move: 'all', body: mark() },
       { style: 'line', move: 'fat', fill: fat(0, 0) },
+      { style: 'line', move: 'hole', body: hole() },
       { style: 'solid', move: 'all', solid: mark() },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], move: 'hole', solid: hole() }
     ], { thin: steps(thin), fat: steps(fat), all: steps((t, e) => mark(t, e)), hole: steps((t, e) => hole(t, e)) });
