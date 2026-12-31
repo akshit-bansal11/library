@@ -268,7 +268,7 @@
       parts: [
         { move: 'push', parts: [
           ...framed(rc(8, 2.5, 16, 9, .75), holes),
-          { tone: 2, line: grip, body: grip, solid: grip },
+          { solidTone: 2, line: grip, body: grip, solid: grip },
           bar(L([12, 18.5], [12, 21]), { tone: 1 })
         ] },
         extra('click', L([5, 5], [2.5, 3.5]) + L([19, 5], [21.5, 3.5]))
@@ -297,7 +297,7 @@
       name: 'link', does: 'The two links slide together and lock', src: 'Lucide link, redrawn',
       keys: 'chain, url, hyperlink, connect, attach, pair, address, joined',
       parts: [
-        bar(a, { tone: 1, move: 'a', body: a }), bar(b, { move: 'b', body: b }),
+        bar(a, { tone: 1, move: 'a', body: a }), bar(b, { tone: 1, solidTone: 2, move: 'b', body: b }),
         extra('lock', L([6, 6], [4, 4]) + L([18, 18], [20, 20]))
       ],
       moves: {
@@ -312,7 +312,7 @@
       keys: 'disconnect, broken link, unpair, detach, remove link, break, separate, unchain',
       parts: [
         bar(u, { tone: 1, move: 'a', halo: true, lit: true, body: 'M19.4 13.9L21.2 12.1A6.5 6.5 0 0 0 12 2.9L10.2 4.6L13 7.4L14.8 5.7A2.5 2.5 0 0 1 18.4 9.3L16.6 11.1Z' }),
-        bar(v, { move: 'b', halo: true, body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
+        bar(v, { tone: 1, solidTone: 2, move: 'b', halo: true, body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
         bar(L([8, 2], [8, 5]), { move: 'brk' }, 2), bar(L([2, 8], [5, 8]), { move: 'brk' }, 2),
         bar(L([16, 19], [16, 22]), { move: 'brk' }, 2), bar(L([19, 16], [22, 16]), { move: 'brk' }, 2)
       ],
@@ -506,7 +506,7 @@
   {
     const pan = (x, move) => {
       const bowl = s => s ? `M${x - 3.75} 13.5H${x + 3.75}L${x} 18Z` : `M${x - 3.75} 13.5H${x + 3.75}a3.75 3.75 0 0 1-7.5 0Z`;
-      return { move, parts: [bar(L([x, 7], [x, 13.5]), {}, 1.5), { tone: 2, line: bowl, body: bowl, solid: bowl }] };
+      return { move, parts: [bar(L([x, 7], [x, 13.5]), {}, 1.5), { solidTone: 2, line: bowl, body: bowl, solid: bowl }] };
     };
     icon({
       name: 'scale', does: 'The pans tip one way, then the other, and balance', src: 'Lucide scale, redrawn',
@@ -590,7 +590,7 @@
     keys: 'exchange, switch, reverse, transfer, invert, trade, flip, two way',
     parts: [
       { move: 'r', parts: [bar(L([3, 7.5], [20, 7.5]), { tone: 1 }), bar(pl([[15.5, 3], [20, 7.5], [15.5, 12]]), { tone: 1, lit: true, body: 'M15.5 3L20 7.5L15.5 12Z' })] },
-      { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { lit: true, body: 'M8.5 12L4 16.5L8.5 21Z' })] }
+      { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { tone: 1, solidTone: 2, lit: true, body: 'M8.5 12L4 16.5L8.5 21Z' })] }
     ],
     moves: {
       r: [[0, {}, 'in'], [200, { x: 16, o: 0 }], [201, { x: -16, o: 0 }, 'out'], [430, {}], [500, {}]],
@@ -606,7 +606,7 @@
         const t = i === 3 ? 2 : 1, o = { move: 'd' + i, pivot: [x, y] };
         const cut = S([[x + 2, y - 2], [x, y]], 1.75), d = C(x, y, 4.25);
         return { tone: t, parts: [
-          { tone: t, line: d, body: d, solid: d, cuts: [{ d: cut, ...o }] },
+          { solidTone: t, line: d, body: d, solid: d, cuts: [{ d: cut, ...o }] },
           { tone: t, line: (s, b) => L([x + (b ? 1 : 1.75), y - (b ? 1 : 1.75)], [x, y]), ...o },
           { tone: t === 2 ? 1 : 2, tones: DUO, solid: cut, ...o }] };
       }),

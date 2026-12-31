@@ -115,10 +115,10 @@
         { tone: 2, line: (s, b) => b ? L([12, 14], [12, 18]) : C(12, 15, 1.5) + L([12, 16.5], [12, 18.5]) },
         { tone: 3, tones: ['duotone', 'tritone'], solid: key }
       ] },
-      { extra: true, tone: 2, move: 'snap', line: L([3, 8.5], [1.5, 7]) + L([21, 8.5], [22.5, 7]), solid: L([3, 8], [1.5, 6.5]) + L([21, 8], [22.5, 6.5]), width: 1.75 }
+      { extra: true, tone: 2, move: 'snap', line: L([3.5, 8.5], [2.25, 7.25]) + L([20.5, 8.5], [21.75, 7.25]), solid: L([3.5, 8], [2.25, 6.75]) + L([20.5, 8], [21.75, 6.75]), width: 1.75 }
     ],
     moves: {
-      shackle: [[0, {}, 'out'], [150, { y: -1.2, r: 24 }, 'io'], [270, { y: -1, r: 20 }, 'in'], [330, { y: .8 }, 'io'], [420, {}], [500, {}]],
+      shackle: [[0, {}, 'out'], [150, { y: -.8, r: 16, sy: .8 }, 'io'], [270, { y: -.7, r: 14, sy: .82 }, 'in'], [330, { y: .8 }, 'io'], [420, {}], [500, {}]],
       jolt: [[0, {}], [320, {}, 'out'], [360, { y: 1 }, 'io'], [430, { y: -.3 }, 'io'], [500, {}]],
       snap: [[0, { o: 0 }], [325, { o: 0, y: 1 }, 'out'], [345, { o: 1 }], [420, { o: 1 }], [490, { o: 0, y: -.5 }], [500, { o: 0 }]]
     }
@@ -157,28 +157,30 @@
 }
 
 {
-  const board = s => box(2, 5, 22, 19, s ? 0 : 3);
-  const cap = x => s => box(x - 1.25, 8, x + 1.25, 10.5, s ? 0 : .75);
-  const space = s => box(7, 13.25, 17, 15.75, s ? 0 : 1);
-  const xs = [6.5, 12, 17.5];
-  const press = t => t === 0 ? [[0, {}, 'out'], [50, { y: 2.25 }, 'io'], [130, {}], [500, {}]]
-    : [[0, {}], [t, {}, 'out'], [t + 50, { y: 2.25 }, 'io'], [t + 130, {}], [500, {}]];
+  const board = s => box(2, 4, 22, 20, s ? 0 : 3);
+  /* two staggered rows of four over a short space bar; in bold the keys stay 1.5 apart */
+  const keys = [8.2, 12].flatMap((y, row) => [0, 1, 2, 3].map(i => [n(5.7 + 1.2 * row + 3.8 * i), y]));
+  const key = (x, y, h) => s => box(x - h, y - h, x + h, y + h, s ? 0 : .7);
+  const space = s => box(8.5, 14.75, 15.5, 17.25, s ? 0 : 1);
+  const at = [12, 16];
+  const press = t => t === 0 ? [[0, {}, 'out'], [40, { y: 1.2 }, 'io'], [100, {}], [500, {}]]
+    : [[0, {}], [t, {}, 'out'], [t + 40, { y: 1.2 }, 'io'], [t + 100, {}], [500, {}]];
   icon({
-    name: 'keyboard', does: 'Three keys go down one after another, then the space bar', src: 'own',
+    name: 'keyboard', does: 'The keys go down one after another, then the space bar', src: 'own',
     keys: 'keys, typing, type, input, shortcuts, text entry, hotkeys, hardware',
     parts: [
       { move: 'board', parts: [
-        { line: board, body: board, solid: board, cuts: [...xs.map((x, i) => ({ d: cap(x), move: 'k' + i })), { d: space, move: 'bar', pivot: [12, 14.5] }] },
-        ...xs.map((x, i) => ({ tone: 2, move: 'k' + i, line: L([x - .75, 9.25], [x + .75, 9.25]) })),
-        ...xs.map((x, i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: cap(x) })),
-        { tone: 2, move: 'bar', pivot: [12, 14.5], line: L([7.5, 14.5], [16.5, 14.5]) },
-        { tone: 3, tones: ['duotone', 'tritone'], move: 'bar', pivot: [12, 14.5], solid: space }
+        { line: board, body: board, solid: board, cuts: [...keys.map(([x, y], i) => ({ d: key(x, y, 1.15), move: 'k' + i })), { d: space, move: 'bar', pivot: at }] },
+        ...keys.map(([x, y], i) => ({ tone: 2, style: 'line', move: 'k' + i, fill: (s, b) => key(x, y, b ? 1.1 : .85)(s) })),
+        ...keys.map(([x, y], i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: key(x, y, 1.15) })),
+        { tone: 2, move: 'bar', pivot: at, line: L([9.75, 16], [14.25, 16]) },
+        { tone: 3, tones: ['duotone', 'tritone'], move: 'bar', pivot: at, solid: space }
       ] }
     ],
     moves: {
-      k0: press(0), k1: press(70), k2: press(140),
-      bar: [[0, {}], [220, {}, 'out'], [280, { y: 2, sx: 1.18 }, 'io'], [380, { y: -.4 }, 'io'], [500, {}]],
-      board: [[0, {}], [230, {}, 'out'], [290, { y: 1.2 }, 'io'], [380, { y: -.4 }, 'io'], [460, {}], [500, {}]]
+      ...Object.fromEntries(keys.map((k, i) => ['k' + i, press(i * 30)])),
+      bar: [[0, {}], [300, {}, 'out'], [360, { y: 1.5, sx: 1.15 }, 'io'], [440, { y: -.3 }, 'io'], [500, {}]],
+      board: [[0, {}], [310, {}, 'out'], [370, { y: 1.2 }, 'io'], [440, { y: -.4 }, 'io'], [480, {}], [500, {}]]
     }
   });
 }

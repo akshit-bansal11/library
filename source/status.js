@@ -117,9 +117,9 @@
         { tone: 2, line: lid + 'M9 8V5H15V8', solid: s => box(3, 6, 21, 8, s ? 0 : 1) },
         { tone: 2, style: 'solid', solid: grip, width: 2 }
       ] },
-      { extra: true, tone: 2, move: 'item', fill: s => box(12.5, 2, 17, 6.5, s ? 0 : 1) }
-    ], { lid: [[0, {}, 'out'], [110, { r: -21 }], [330, { r: -21 }, 'in'], [400, {}, 'out'], [440, { r: -5 }, 'io'], [500, {}]],
-         item: hid([80, { o: 0, x: 2, y: -2 }], [130, { x: 1, y: 0 }, 'in'], [300, { x: -2, y: 12, s: .8 }], [330, { o: 0, x: -2, y: 13 }]) });
+      { extra: true, tone: 2, move: 'item', fill: s => box(18.5, 5.5, 21.5, 8, s ? 0 : .8) }
+    ], { lid: [[0, {}, 'out'], [110, { r: -18, y: .7 }], [330, { r: -18, y: .7 }, 'in'], [400, {}, 'out'], [440, { r: -5 }, 'io'], [500, {}]],
+         item: hid([80, { o: 0, x: 1 }], [130, {}, 'in'], [200, { x: -4, y: 3 }], [300, { x: -6, y: 11 }], [330, { o: 0, x: -6, y: 11.5 }]) });
   }
 
   {
@@ -167,7 +167,7 @@
       { line: back, body: back, style: 'line' },
       { style: 'solid', solid: s => P([[2.5, 4], [9, 4], [11.5, 7], [21.5, 7], [21.5, 10], [2.5, 10]], s ? 0 : 1) },
       { extra: true, tone: 2, move: 'paper', pivot: [16, 7], line: paper, solid: paper, width: 1.75 },
-      { tone: 2, style: 'line', move: 'shut', line: L([2.5, 11], [21.5, 11]), body: front },
+      { style: 'line', move: 'shut', line: L([2.5, 11], [21.5, 11]), body: front },
       { tone: 2, style: 'solid', move: 'shut', solid: front },
       { extra: true, style: 'solid', move: 'front', pivot: [12, 20], solid: poly([[2.5, 9], [21.5, 9], [21.5, 11], [5.25, 11], [2.5, 17]], .5) },
       { extra: true, tone: 2, style: 'solid', move: 'front', pivot: [12, 20], solid: poly([[2.5, 20], [6, 12], [23, 12], [20, 20]], 1.25) },
@@ -183,7 +183,7 @@
     const leaf = poly([[12, 7], [15, 4.5], [21.5, 4], [21.5, 18], [15, 18.5], [12, 20.5]], 2);
     add('book', 'A page turns', 'Lucide book-open', 'read, library, guide, manual, documentation, pages, study, learn', [
       { line: half(-1), body: half(-1), solid: half(-1) },
-      { tone: 2, line: half(1), body: half(1), solid: half(1) },
+      { solidTone: 2, line: half(1), body: half(1), solid: half(1) },
       { extra: true, tone: 2, move: 'turn', pivot: [12, 12], line: leaf, fill: s => P([[12, 7], [15, 4.5], [20, 2], [20, 15], [15, 18], [12, 20.5]], s ? 0 : 2) }
     ], { turn: hid([40, { o: 1 }, 'in'], [230, { sx: .05 }, 'out'], [430, { sx: -1 }], [480, { o: 0, sx: -1 }]) });
   }
@@ -291,7 +291,7 @@
       { move: 'bump', parts: [
         { line: s => s ? 'M12 6H3V21H18V12' : 'M12 6H7Q3 6 3 10V17Q3 21 7 21H14Q18 21 18 17V12', body: tile, solid: s => s ? 'M3 6H11.5V12.5H18V21H3Z' : 'M3 10Q3 6 7 6H11.75A6 6 0 0 0 18 12.25V17Q18 21 14 21H7Q3 21 3 17Z' }
       ] },
-      { tone: 2, move: 'badge', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 3), solid: dot(17.5, 6.5, 4), body: dot(17.5, 6.5, 3) },
+      { solidTone: 2, move: 'badge', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 3), solid: dot(17.5, 6.5, 4), body: dot(17.5, 6.5, 3) },
       { extra: true, tone: 2, move: 'ring', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 4), solid: dot(17.5, 6.5, 4), width: 1 }
     ], { badge: [[0, {}], [30, { o: 0 }], [90, { o: 0, s: 0 }], [91, { s: 0 }, 'out'], [240, { s: 1.35 }, 'io'], [340, {}], [500, {}]],
          bump: dip({ x: -.75, y: .75 }, 200, 180),

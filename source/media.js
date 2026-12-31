@@ -31,7 +31,7 @@
         { move: 'sway', parts: [
           { line: h1 + h2, body: h1 + h2, solid: h1 + h2 },
           { tone: 2, line: stems },
-          { tone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
+          { solidTone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
           { tone: 2, tones: DUO, style: 'line', fill: (s, b) => b ? plate : '' },
           { tone: 2, solid: beam },
           { tone: 2, solid: L([7.75, 9], [7.75, 18]) + L([17.75, 7], [17.75, 16]), width: 2 }
@@ -78,7 +78,7 @@
       parts: [
         { move: 'bars', parts: [
           { line: a, body: a, solid: a },
-          { tone: 2, line: b, body: b, solid: b }
+          { solidTone: 2, line: b, body: b, solid: b }
         ] },
         { extra: true, move: 'left', pivot: [8.75, 12], line: h1, solid: h1 },
         { extra: true, tone: 2, move: 'right', pivot: [15.2, 12], line: h2, solid: h2 }
@@ -600,7 +600,7 @@
           { tone: 2, style: 'line', fill: (s, b) => b ? fin1(s) + 'Z' : '' },
           { tone: 2, line: (s, b) => b ? '' : fin2(s), solid: s => fin2(s) + 'Z' },
           { tone: 2, style: 'line', fill: (s, b) => b ? fin2(s) + 'Z' : '' },
-          { tone: 3, move: 'fire', pivot: [7, 17], line: flame, body: flame, solid: flame }
+          { solidTone: 3, move: 'fire', pivot: [7, 17], line: flame, body: flame, solid: flame }
         ] }
       ],
       moves: {
