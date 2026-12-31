@@ -481,3 +481,6 @@ medishare|My project logos|L:medishare|The two hands meet and shake under the cr
 canopy|My project logos|L:canopy|The leaves unfold one by one from the middle outward
 edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The pointer line turns round the dial and the edge ticks answer
 # Skipped: F:\resources\icons\Screenshot 2024-03-28 165035.png is a photo of a contact bar, not an icon.
+# From the owner's screenshots, 2026-12-31 (own drawing of the idea, not a trace)
+flowchart|Data and AI|S:screenshot-200601|A signal drops from the top box into the diamond, which decides, then loops round to the lower box
+whiteboard|Drawing and editing|S:screenshot-200848|The pen writes the squiggle across the board and comes to rest in its corner
