@@ -371,19 +371,6 @@
         return ['t' + i, [[0, {}, io], [360, { m: row }], [640, { m: row }, io], [1000, {}], [1100, {}]]]; })), 1100);
   }
   {
-    const main = rc(3, 7, 21, 17, 2), top = rc(3.5, 2.5, 20.5, 3, .25), bot = rc(3.5, 21, 20.5, 21.5, .25);
-    const slab = (d, more) => ({ line: d, solid: d, width: 1.5, ...more });
-    const end = m => [[0, {}, io], [600, { m }], [899, { m }], [900, {}]];
-    add('gallery-vertical', 'The middle slide scrolls up and the next one takes its place', 'Lucide gallery-vertical, redrawn', 'slides, stack, carousel, vertical scroll, photos, feed', [
-      slab(main, { move: 'main' }), { body: main, move: 'main' }, slab(bot, { tone: 2, move: 'next' }),
-      { move: 'old', parts: [slab(top, { tone: 3 })] }, { extra: true, ...slab(bot, { tone: 3, move: 'new' }) }
-    ], {
-      main: end(top), next: end(main),
-      old: [[0, {}, out], [300, { o: 0, y: -1 }], [899, { o: 0 }], [900, {}]],
-      new: hid(900, [300, { o: 0, y: 1 }, out], [600, {}], [899, {}])
-    }, 900);
-  }
-  {
     const tall = rc(6, 2.5, 18, 21.5, 2.5), wide = rc(2.5, 8, 21.5, 20, 2.5), high = rc(6.5, 2, 17.5, 21.5, 2.5);
     add('rectangle-vertical', 'A wide frame narrows and rises into an upright one', 'Lucide rectangle-vertical, redrawn', 'portrait, shape, frame, orientation, upright, box, aspect', [
       shape(tall, { move: 'f', cuts: [{ d: dot(12, 17.5, 1.5), move: 'still' }] }), { tone: 2, style: 'line', fill: dot(12, 17.5, 1.25) }, { tone: 2, tones: DUO, solid: dot(12, 17.5, 1.5) }
