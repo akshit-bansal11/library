@@ -460,8 +460,8 @@
     /* upright arrows: the top one as drawn, the bottom one mirrored */
     const press = (m, move) => ({ move, parts: [
       ink(L([12, m(2)], [12, m(6.5)])),
-      { tone: 2, style: 'line', line: ln([9.25, m(4.25)], [12, m(7)], [14.75, m(4.25)]) },
-      { tone: 2, style: 'solid', solid: pl([[8.75, m(3.75)], [15.25, m(3.75)], [12, m(7.25)]], .75) }
+      { tone: 2, style: 'line', line: ln([8, m(3.25)], [12, m(6.75)], [16, m(3.25)]) },
+      { tone: 2, style: 'solid', solid: pl([[8, m(3.5)], [16, m(3.5)], [12, m(7.5)]], .75) }
     ] });
     add('compress', 'The two arrows press in, the block gets thinner under them, then springs back', 'own', 'reduce size, minify, make smaller, squeeze, compact, optimise, shrink file, zip', [
       shape(rc(3, 10, 21, 14, 1.5), { tone: 1, move: 'block' }),
