@@ -257,7 +257,8 @@
     const thin = (a, c) => (s, b) => b ? 'M0 0' : swoosh(a, c)();
     const d = swoosh(0, 0), inked = (a, b) => () => swoosh(a, b)() + hook(a)(), two = ['duotone', 'tritone'];
     add('comet', 'The inner and middle hooks stretch in turn like a tail and spring back', 'browser, perplexity, web, internet, meteor, swoosh, tail, logo', [
-      { style: 'line', line: (s, b) => b ? 'M0 0' : d(), body: d, move: 'ln' },
+      { style: 'line', body: d, move: 'tail' },
+      { style: 'line', line: (s, b) => b ? 'M0 0' : d(), move: 'ln' },
       stroke((s, b) => b ? 'M20.6 7C19 4.2 16.3 2.9 13 2.9C7.5 3 3.7 7.3 3.7 12.6C3.7 15.9 5 18.7 7.5 21' : '', { move: 'f' }),
       stroke((s, b) => b ? 'M18.6 6.2C17.6 5.6 16.4 5.4 15 5.5C10.8 5.7 8.1 8.2 8.1 11.5C8.1 14 9.3 16 11.3 17.6' : '', { move: 'n' }),
       stroke((s, b) => b ? 'M16.6 8.2C14.4 8 13 9.6 13.4 11Q13.8 12.1 14.9 12.9' : '', { tone: 2, move: 'head' }),
