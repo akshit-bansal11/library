@@ -1,0 +1,89 @@
+"""PNG and GIF for each icon, plus review pictures. Runs in GitHub Actions after build.py. Needs Pillow and Chrome.
+
+Usage: python tools/render.py name ...|all
+"""
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image
+
+from build import ICONS, PAGE, PLAIN, ROOT, STYLES, run_chrome
+
+REVIEW = ROOT / "review"
+WIDTH, HEIGHT = 4352, 7696  # the ?render page in page.html
+FRAMES = 16
+LEVELS = 32  # black ink on white, so one grey ramp is the palette of every GIF
+PALETTE = bytes(v for i in range(LEVELS) for v in [round(i * 255 / (LEVELS - 1))] * 3)
+TO_LEVEL = [round(v * (LEVELS - 1) / 255) for v in range(256)]
+
+
+def shoot(query, width, height, *flags):
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "shot.png"
+        # The window is taller than the page: headless Chrome may keep part of it for itself.
+        run_chrome(PAGE.as_uri() + query, f"--screenshot={out}", f"--window-size={width},{height + 200}",
+                   "--force-device-scale-factor=1", "--hide-scrollbars", "--virtual-time-budget=10000", *flags)
+        with Image.open(out) as shot:
+            if shot.width != width or shot.height < height:
+                raise SystemExit(f"wrong screenshot size {shot.size} for {query}, wanted {width}x{height}")
+            return shot.convert("RGBA").crop((0, 0, width, height))
+
+
+def tile(shot, x, y, side):
+    return shot.crop((x, y, x + side, y + side))
+
+
+def grey(shot, x, y, what):
+    """A 256 px GIF frame."""
+    frame = tile(shot, x, y, 256).convert("L")
+    if frame.getextrema()[0] == 255:
+        raise SystemExit(f"blank tile: {what}")
+    frame = frame.point(TO_LEVEL)
+    frame.putpalette(PALETTE)
+    return frame
+
+
+def render(name):
+    shot = shoot(f"?render={name}&theme=light", WIDTH, HEIGHT, "--default-background-color=00000000")
+    if shot.getpixel((WIDTH - 8, HEIGHT - 8)) != (255, 0, 255, 255):
+        raise SystemExit(f"{name}: the render page did not finish")
+    folder = ICONS / name
+    for i, style in enumerate(STYLES):
+        still = tile(shot, i % 8 * 512, i // 8 * 512, 512)
+        if not still.getchannel("A").getbbox():
+            raise SystemExit(f"blank tile: {name} {style} png")
+        still.convert("LA").save(folder / f"{name}-{style}.png", optimize=True)
+        frames = [grey(shot, f * 256, 1536 + i * 256, f"{name} {style} frame {f}") for f in range(FRAMES + 1)]
+        frames[0].save(folder / f"{name}-{style}.gif", save_all=True, append_images=frames[1:],
+                       duration=[1000] + [30] * FRAMES, loop=0, optimize=True)
+    for ext in ("png", "gif"):
+        shutil.copyfile(folder / f"{name}-{PLAIN}.{ext}", folder / f"{name}.{ext}")
+    shoot(f"?sheet={name}&theme=light", 760, 484).save(REVIEW / f"{name}-sheet.png", optimize=True)
+    shoot(f"?strip={name}&theme=light", 980, 1000).save(REVIEW / f"{name}-strip.png", optimize=True)
+
+
+def sizes(names):
+    for ext in ("svg", "png", "gif"):
+        total, count = 0, 0
+        for name in names:
+            files = [f.stat().st_size for f in (ICONS / name).glob(f"*.{ext}")]
+            print(f"size {ext} {name}: {len(files)} files, average {sum(files) / len(files):.0f} B, total {sum(files)} B")
+            total, count = total + sum(files), count + len(files)
+        print(f"size {ext} ALL: {count} files, average {total / count:.0f} B, total {total} B")
+
+
+def main(wanted):
+    names = sorted(d.name for d in ICONS.iterdir() if (d / f"{d.name}.svg").is_file()) if wanted == ["all"] else wanted
+    REVIEW.mkdir(exist_ok=True)
+    for name in names:
+        render(name)
+        print(f"rendered {name}", flush=True)
+    if wanted != ["all"]:
+        shoot(f"?sheet={','.join(names)}&theme=light", 760, 16 + 460 * len(names)).save(REVIEW / "proof-sheet.png", optimize=True)
+    sizes(names)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

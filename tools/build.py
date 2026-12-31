@@ -17,6 +17,7 @@ ROOT = TOOLS.parent
 ICONS = ROOT / "icons"
 PAGE = ICONS / "index.html"
 PLAIN = "line-rounded-normal"  # the default style, also written as <name>.svg
+STYLES = [f"{w}-{c}-{t}" for w in ("line", "thin", "bold", "solid") for c in ("rounded", "sharp") for t in ("normal", "duo", "tri")]  # the page's VARIANTS order
 ORDER = ["sample", "devices", "media", "tools", "status"]
 
 

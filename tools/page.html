@@ -372,7 +372,31 @@ if (params.has('export')) {
 if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
+if (params.has('render')) tiles(params.get('render'));
 if (params.has('selftest')) selftest();
+
+/* ?render=<icon>: every tile tools/render.py cuts out of one screenshot. 24 stills at 512 px (8 across), then per style
+   a row of the still and 16 moments at 256 px on white, then a magenta mark that proves the whole page was captured. */
+function tiles(name) {
+  near.disconnect();
+  const ic = ICONS.find(i => i.name === name);
+  const at = (x, y, side, inner, more = '', id = '') =>
+    `<div${id && ` id="${id}"`} style="position:absolute;left:${x}px;top:${y}px;width:${side}px;height:${side}px;${more}">${inner}</div>`;
+  let out = '<style>body svg{display:block}</style>';
+  VARIANTS.forEach((v, i) => { out += at(i % 8 * 512, Math.floor(i / 8) * 512, 512, svg(ic, ...v, 512)); });
+  VARIANTS.forEach((v, i) => {
+    const y = 1536 + i * 256;
+    out += at(0, y, 256, svg(ic, ...v, 256), 'background:#fff');
+    for (let f = 1; f <= 16; f++) {
+      const id = `f${i}-${f}`;
+      out += at(f * 256, y, 256, svg(ic, ...v, 256, null, { mode: 'once' }).replaceAll(`ic-${name}-`, `ic-${name}-${id}-`) +
+        `<style>#${id} *{animation-delay:-${f * 30}ms!important;animation-play-state:paused!important}</style>`, 'background:#fff', id);
+    }
+  });
+  document.documentElement.style.cssText = 'overflow:hidden;background:transparent';
+  document.body.style.cssText = 'margin:0;padding:0;display:block;height:auto;background:transparent;color:#000';
+  document.body.innerHTML = out + at(4336, 7680, 16, '', 'background:#f0f');
+}
 
 /* ?strip=<icon>: eight moments of the act in six styles. */
 function strip(name) {
