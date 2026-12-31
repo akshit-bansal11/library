@@ -12,11 +12,14 @@ There are 483 icons, drawn in one hand. Each has 24 styles, and every one is an 
 
 Double click `icons/index.html`. It opens in the browser and needs no server.
 
-- Search by name or keyword. The table fills the window, grouped by category.
-- Point at a cell, or at an icon's name, to play it. `Slow` plays it five times slower.
-- `Colour` sets the main colour, and `Accent` sets a second one for duo and tri.
-- `Animation on` / `Animation off` switches the animation.
-- Click a cell for the copy popup. Set the size, then `Copy still SVG` or `Copy animated SVG`. An animated copy plays on hover, once or in a loop.
+- The gallery shows every icon, grouped by category. The list on the left filters it: all, general, brand, my logos, or one category. On a narrow window the list is the `Show` menu.
+- Search by name or keyword. `/` jumps to the search field and `Escape` clears it.
+- `Weight`, `Corners` and `Tone` change the style of the whole gallery.
+- Point at a tile to play it. The arrow keys move between tiles.
+- The panel on the right shows the chosen icon: all 24 styles, `Colour` and `Accent` (for duo and tri), size, speed, `Copy SVG` and `Copy animated SVG`. An animated copy plays on hover, once or in a loop. On a narrow window the panel opens from the bottom.
+- `Table` shows one icon per row with all 24 styles side by side. Click a cell to open the panel.
+- `Animation` switches the animation, and the sun or moon button switches the theme.
+- Brand icons carry a `Brand` mark: every category ending in "logos", except My project logos. They are redrawn in this library's style, and each name and mark belongs to its owner.
 
 ## Files
 

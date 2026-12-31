@@ -414,7 +414,6 @@ firestore|Code logos|L:firestore|The two folded rows slide down and the last one
 mongodb|Code logos|L:mongodb|The leaf opens from its centre vein and closes
 mysql|Code logos|L:mysql|The dolphin leaps as its body bends and its tail fluke kicks
 postgresql|Code logos|L:postgre-sql R:postgresql|The elephant curls its trunk up and flaps its ear
-database|Code logos|L:sql|The three disks press down one after another and spring back
 supabase|Code logos|L:supabase|The two halves of the bolt slide past each other and lock
 vercel-blob|Code logos|L:vercel-blob|The blob drops a piece into the small disk stack
 cpanel|Code logos|L:c-panel|The c rolls up to the P and the P drops into place
@@ -483,6 +482,7 @@ edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The needle 
 # Skipped: one screenshot in own icon folder is a photo of a contact bar, not an icon.
 # From the owner's screenshots, 2026-12-31 (own drawing of the idea, not a trace)
 flowchart|Data and AI|S:screenshot-200601|A pulse runs from the top box down the branches and each box gives as it arrives
+database|Data and AI|L:sql|The three disks press down one after another and spring back
 whiteboard|Drawing and editing|S:screenshot-200848|The pen writes the squiggle across the board and comes to rest in its corner
 hacker-news|Social and media logos|S:screenshot-075942|The arms of the Y open wide and snap back as the Y hops
 peerlist|Social and media logos|S:screenshot-075942|The inner rim pulses out to the badge and the P pops in answer
