@@ -207,23 +207,46 @@
       Object.fromEntries(off.map((x, i) => ['r' + i, rest([150, { x }, 'io'], [260 + i * 90, { x }, 'in'], [350 + i * 90, { x: -x * .12 }, 'io'], [430 + i * 90, {}])])));
   }
 
-  add('pycharm', 'The plate turns behind the tile while PC types', 'jetbrains, ide, python, editor, developer, django, code',
-    family([
-      glyph([[[7.75, 13], [7.75, 8], [9.5, 8], [10.6, 9], [10.6, 9.75], [9.5, 10.75], [7.75, 10.75]]], { w: 1.6, move: 'a', pivot: [9, 10.5] }),
-      glyph([arc(15.8, 10.5, 2.4, 135, 405).reverse()], { w: 1.6, move: 'b', pivot: [15.25, 10.5] }),
-      glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
-    ]),
-    { back: rest([220, { r: -18, s: 1.1 }, 'io'], [440, { r: 5, s: .96 }, 'io'], [640, { r: -3 }, 'io'], [760, {}]), a: pop(150), b: pop(330),
-      bar: rest([520, {}, 'io'], [650, { x: 4.5 }], [730, { x: 4.5 }, 'io'], [860, {}]) });
+  {
+    /* the tilted square behind, as in intellij-idea: only the tips past the front tile, filled, with clear space */
+    const K = [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + 12.4 * Math.cos(a), 12 + 12.4 * Math.sin(a)]; });
+    const tips = gap => (s, bold) => K.map((k, i) => {
+      const ax = i % 2 ? 0 : 1, line = 12 + (i < 2 ? 1 : -1) * (7 + gap(bold));
+      const cut = q => { const t = (k[ax] - line) / (k[ax] - q[ax]); return [n(k[0] + (q[0] - k[0]) * t), n(k[1] + (q[1] - k[1]) * t)]; };
+      return P([cut(K[(i + 3) % 4]), [n(k[0]), n(k[1])], cut(K[(i + 1) % 4])], s ? 0 : .5);
+    }).join('');
+    const jet = letters => {
+      const parts = badge(rect(5, 5, 19, 19, 2), letters).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: rect(5.25, 5.25, 18.75, 18.75, 2) } : p);
+      /* bold strokes would close the letters, so bold fills their narrower solid shape */
+      const bold = parts.filter(p => p.style === 'line' && !p.body).map((p, i) => {
+        const d = letters[i], shape = form(d);
+        return [{ ...p, line: (s, b) => b ? '' : at(d.line, s, b) }, { style: 'line', tone: p.tone, move: p.move, pivot: p.pivot, fill: (s, b) => b ? shape(s) : '' }];
+      });
+      let k = 0;
+      return [
+        { style: 'line', tone: 3, move: 'back', fill: tips(b => b ? 2.25 : 1.75) },
+        { style: 'solid', tone: 3, move: 'back', solid: tips(() => 1.25) },
+        ...parts.flatMap(p => p.style === 'line' && !p.body ? bold[k++] : [p])
+      ];
+    };
+    const bar = glyph([[[7.75, 16.25], [11.5, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] });
+    const typed = rest([520, {}, 'io'], [650, { x: 4.75 }], [730, { x: 4.75 }, 'io'], [860, {}]);
 
-  add('webstorm', 'The plate bursts out from behind the tile while WS types', 'jetbrains, ide, javascript, typescript, editor, developer, web',
-    family([
-      glyph([[[7, 8], [8, 13], [9.25, 9.5], [10.5, 13], [11.5, 8]]], { w: 1.5, move: 'a', pivot: [9.25, 13] }),
-      glyph([[[16.75, 8.5], [15.75, 8], [14.5, 8], [13.75, 9], [14.25, 10.25], [16.25, 10.9], [16.75, 12], [15.9, 13], [14.5, 13], [13.6, 12.5]]], { w: 1.5, move: 'b', pivot: [15.25, 13] }),
-      glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
-    ]),
-    { back: rest([140, { s: .86 }, 'in'], [300, { s: 1.16, r: -15 }, 'out'], [460, { s: .95 }, 'io'], [580, { s: 1.06, r: -6 }, 'io'], [700, {}]), a: pop(320), b: pop(470),
-      bar: rest([600, {}, 'io'], [720, { x: 4.5 }], [780, { x: 4.5 }, 'io'], [880, {}]) });
+    const outer = [[7, 7.25], [10.25, 7.25], [11.25, 8.25], [11.25, 10.25], [10.25, 11.25], [8.75, 11.25], [8.75, 13.5], [7, 13.5]];
+    const counter = [[8.75, 8.85], [8.75, 9.65], [9.6, 9.65], [9.6, 8.85]];
+    const pe = { line: L([7.75, 13], [7.75, 8], [9.9, 8], [10.5, 8.6], [10.5, 9.9], [9.9, 10.5], [7.75, 10.5]), shape: s => P(outer, s ? 0 : .3) + P(counter, 0), move: 'a', pivot: [9, 10.5] };
+    add('pycharm', 'The plate turns behind the tile while PC types', 'jetbrains, ide, python, editor, developer, django, code',
+      jet([pe, glyph([arc(15.25, 10.4, 2.4, 135, 405).reverse()], { w: 1.7, move: 'b', pivot: [15.25, 10.4] }), bar]),
+      { back: rest([220, { r: -6, s: .93 }, 'io'], [440, { r: 4 }, 'io'], [640, { r: -2 }, 'io'], [760, {}]), a: pop(150, 1.15), b: pop(330, 1.15), bar: typed });
+
+    add('webstorm', 'The plate bursts out from behind the tile while WS types', 'jetbrains, ide, javascript, typescript, editor, developer, web',
+      jet([
+        glyph([[[7, 7.75], [8.1, 13], [9.25, 9.25], [10.4, 13], [11.5, 7.75]]], { w: 1.5, move: 'a', pivot: [9.25, 13] }),
+        glyph([[[16.9, 8.5], [15.9, 7.9], [14.4, 7.9], [13.5, 9], [14.1, 10.2], [16.3, 10.9], [17, 12], [16, 13.1], [14.4, 13.1], [13.3, 12.5]]], { w: 1.6, move: 'b', pivot: [15.25, 13] }),
+        bar
+      ]),
+      { back: rest([160, { s: .9 }, 'in'], [320, { s: 1.02, r: -4 }, 'out'], [460, { s: .93 }, 'io'], [580, { s: 1.02 }, 'io'], [700, {}]), a: pop(320, 1.12), b: pop(470, 1.12), bar: typed });
+  }
 
   {
     const top = poly([[6, 2], [14, 2], [14, 10], [6, 10], [6, 16], [2, 16], [2, 6], [6, 6]], 2.5);
@@ -254,17 +277,25 @@
   }
 
   {
-    const ring = a => {
-      const t = a * Math.PI / 180, x = n(10.25 * Math.cos(t)), y = n(10.25 * Math.sin(t));
-      return `M${n(12 - x)} ${n(12 - y)}A10.25 4 ${a} 1 0 ${n(12 + x)} ${n(12 + y)}A10.25 4 ${a} 1 0 ${n(12 - x)} ${n(12 - y)}Z`;
+    const oval = (a, rx, ry) => {
+      const t = a * Math.PI / 180, x = n(rx * Math.cos(t)), y = n(rx * Math.sin(t));
+      return `M${n(12 - x)} ${n(12 - y)}A${rx} ${ry} ${a} 1 0 ${n(12 + x)} ${n(12 + y)}A${rx} ${ry} ${a} 1 0 ${n(12 - x)} ${n(12 - y)}Z`;
     };
     const turn = (t, r) => rest([t + 1, {}, 'io'], [t + 620, { r: r * 1.04 }, 'io'], [t + 720, { r }], [899, { r }]);
     add('react', 'The core pulses and the three rings turn past each other', 'javascript, library, frontend, ui, atom, components, orbit, jsx', [
       { style: 'line', body: C(12, 12, 4.5) },
-      ...[0, 60, 120].map((a, i) => open(ring(a), { tone: i + 1, move: 'o' + i }, 1.75)),
-      { fill: C(12, 12, 2), solid: C(12, 12, 2.75), move: 'core' }
+      ...[0, 60, 120].flatMap((a, i) => {
+        const d = oval(a, 10, 4.1), m = { tone: i + 1, move: 'o' + i };
+        return [
+          { style: 'line', line: (s, b) => b ? '' : d, ...m },
+          { style: 'line', fill: (s, b) => b ? oval(a, 10.8, 4.9) + oval(a, 9.2, 3.3) : '', ...m },
+          { style: 'solid', solid: d, width: 1.75, ...m }
+        ];
+      }),
+      { style: 'line', fill: (s, b) => C(12, 12, b ? 1.75 : 2), move: 'core' },
+      { style: 'solid', solid: C(12, 12, 2.5), move: 'core' }
     ], { o0: turn(0, 180), o1: turn(70, -180), o2: turn(140, 180),
-      core: rest([160, { s: 1.5 }, 'io'], [320, { s: .8 }, 'io'], [480, { s: 1.35 }, 'io'], [660, {}]) });
+      core: rest([160, { s: 1.45 }, 'io'], [320, { s: .8 }, 'io'], [480, { s: 1.3 }, 'io'], [660, {}]) });
   }
 
   {
@@ -274,7 +305,7 @@
     const bump = t => rest([t + 1, {}, 'out'], [t + 90, { s: 1.4 }, 'io'], [t + 220, {}]);
     add('react-router', 'A signal hops from dot to dot along the route', 'routing, navigation, react, links, path, pages, remix, url', [
       { style: 'line', body: P([at[1], at[2], at[3]], 0) },
-      open(L(at[1], at[2], at[3]), { tone: 3 }, 2),
+      open(L(at[1], at[2]) + L(at[2], at[3]), { tone: 3 }, 2),
       dot(0, 2), dot(1, 1), dot(2, 1), dot(3, 1),
       dotX(at[0][0], at[0][1], 2.75, 'sig')
     ], {
@@ -286,20 +317,22 @@
   {
     const turn = (p, a) => {
       const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
-      return [n(12 + p[0] * c - p[1] * s), n(12 + p[0] * s + p[1] * c)];
+      return [n(12 + (p[0] - 12) * c - (p[1] - 12.75) * s), n(12.75 + (p[0] - 12) * s + (p[1] - 12.75) * c)];
     };
-    const arm = [[-5.5, 0], [-7.5, -13], [9.9, -9.9], [6.8, -1.8]];
+    /* the arc: centre 4 above the common centre, from -45 to 150 degrees clockwise from the top */
+    const on = a => [n(12 + 6.25 * Math.sin(a * Math.PI / 180)), n(8.75 - 6.25 * Math.cos(a * Math.PI / 180))];
     const parts = [], moves = {};
     [0, 1, 2].forEach(i => {
-      const p = arm.map(q => turn(q, i * 120)), home = p[0], next = turn(arm[0], (i + 1) * 120);
-      const way = [...cub(...p, 6).slice(1), next];
-      parts.push(open(`M${p[0]}C${p[1]} ${p[2]} ${p[3]}`, { tone: i + 1, move: 'a' + i }, 2.25));
-      parts.push({ fill: C(home[0], home[1], 2), solid: C(home[0], home[1], 2.5), tone: 1, move: 'd' + i, pivot: home });
-      moves['d' + i] = [[0, {}, 'in'], ...way.map((q, k) => [90 + k * 90, { x: n(q[0] - home[0]), y: n(q[1] - home[1]) }]), [899, { x: n(next[0] - home[0]), y: n(next[1] - home[1]) }], [900, {}]];
-      moves['a' + i] = rest([i * 150 + 1, {}, 'io'], [i * 150 + 160, { s: 1.09 }, 'io'], [i * 150 + 340, {}]);
+      const from = turn(on(-45), i * 120), to = turn(on(150), i * 120), next = turn(on(-45), (i + 1) * 120);
+      const way = [...[-6, 33, 72, 111, 150].map(a => turn(on(a), i * 120)), next];
+      parts.push(open(`M${from}A6.25 6.25 0 1 1 ${to}`, { tone: i + 1, move: 'a' + i }, 2.25));
+      parts.push({ fill: C(from[0], from[1], 2), solid: C(from[0], from[1], 2.4), move: 'd' + i, pivot: from });
+      moves['d' + i] = [[0, {}, 'in'], ...way.map((q, k) => [90 + k * 100, { x: n(q[0] - from[0]), y: n(q[1] - from[1]) }]),
+        [899, { x: n(next[0] - from[0]), y: n(next[1] - from[1]) }], [900, {}]];
+      moves['a' + i] = rest([i * 150 + 1, {}, 'io'], [i * 150 + 160, { s: 1.07 }, 'io'], [i * 150 + 340, {}]);
     });
     add('redux', 'The three loops swell in turn, each passing its dot on', 'state management, store, react, javascript, reducer, flux, loops, data', [
-      { style: 'line', body: C(12, 12, 6) }, ...parts
+      { style: 'line', body: C(12, 12.75, 4.5) }, ...parts
     ], moves);
   }
 
@@ -339,13 +372,16 @@
     ], .84), { a: slide(0, 1), b: slide(220, -1) });
   }
 
-  add('supabase', 'The two halves of the bolt slide past each other and lock', 'database, backend, postgres, auth, storage, realtime, baas, sql', [
-    shape(s => P([[9.75, 3], [9.75, 15], [3, 15]], s ? .8 : 1.75), { move: 'a' }),
-    shape(s => P([[14.25, 21], [14.25, 9], [21, 9]], s ? .8 : 1.75), { tone: 2, move: 'b' })
-  ], {
-    a: rest([250, { y: 5 }, 'io'], [500, { y: -.75, x: .5 }, 'io'], [640, { y: .4 }, 'io'], [760, {}]),
-    b: rest([250, { y: -5 }, 'io'], [500, { y: .75, x: -.5 }, 'io'], [640, { y: -.4 }, 'io'], [760, {}])
-  });
+  {
+    const half = pts => s => P(pts, s ? .8 : 1.5);
+    add('supabase', 'The two halves of the bolt slide past each other and lock', 'database, backend, postgres, auth, storage, realtime, baas, sql', [
+      shape(half([[12, 2.5], [12, 15], [2.75, 15]]), { move: 'a' }),
+      shape(half([[12, 9], [21.25, 9], [12, 21.5]]), { tone: 2, move: 'b' })
+    ], {
+      a: rest([260, { y: 2.25 }, 'io'], [420, { y: 2.25 }, 'in'], [540, { y: -.6 }, 'out'], [660, { y: .25 }, 'io'], [760, {}]),
+      b: rest([260, { y: -2.25 }, 'io'], [420, { y: -2.25 }, 'in'], [540, { y: .6 }, 'out'], [660, { y: -.25 }, 'io'], [760, {}])
+    });
+  }
 
   {
     /* the tailwind wave, from the 24 grid of its mark into two offset rows */
@@ -456,10 +492,10 @@
   }
 
   add('yt-dlp', 'The prompt jumps, the letters hop and the l drops like a download', 'youtube, downloader, video, command line, terminal, media, prompt, cli', free([
-    glyph([[[3, 3.5], [5.75, 6], [3, 8.5]]], { w: 1.9, tone: 2, move: 'go', pivot: [4.5, 6] }),
-    glyph([arc(5.25, 14.5, 2.75, 112, 428), [[8, 5.5], [8, 17.25]]], { w: 1.9, tone: 1, move: 'd', pivot: [6, 17.25] }),
-    glyph([[[12, 5.5], [12, 17.25]]], { w: 1.9, tone: 3, move: 'l', pivot: [12, 17.25] }),
-    glyph([arc(18.75, 14.5, 2.75, 292, 608), [[16, 11.75], [16, 20.75]]], { w: 1.9, tone: 1, move: 'p', pivot: [18, 14.5] })
+    glyph([[[3.75, 3.5], [5.5, 5.25], [3.75, 7]]], { w: 1.8, tone: 2, move: 'go', pivot: [4.5, 5.25] }),
+    glyph([arc(5.25, 15.75, 2.75, 112, 428), [[8, 8.5], [8, 18.5]]], { w: 1.9, tone: 1, move: 'd', pivot: [6, 18.5] }),
+    glyph([[[12, 6.75], [12, 18.5]]], { w: 1.9, tone: 3, move: 'l', pivot: [12, 18.5] }),
+    glyph([arc(18.75, 15.75, 2.75, 292, 608), [[16, 13], [16, 21.5]]], { w: 1.9, tone: 1, move: 'p', pivot: [18, 15.75] })
   ], .92), { go: rest([120, { x: -1 }, 'io'], [240, { x: 1.75 }, 'io'], [360, {}]), d: hop(180, -2), p: hop(330, -2),
     l: rest([400, {}, 'io'], [540, { y: -2.5 }, 'in'], [660, { y: 2.5 }, 'out'], [770, { y: -.6 }, 'io'], [860, {}]) });
 }
