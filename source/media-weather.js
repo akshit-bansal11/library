@@ -653,7 +653,7 @@
       keys: 'date, day, schedule, month, event, planner, agenda, appointment',
       parts: [
         ...top,
-        { solid: cal, cuts: [{ d: header }, { d: mark }, { extra: true, d: box(4.5, 19.75, 19.5, 21.25), move: 'edge' }] },
+        { solid: cal, cuts: [{ d: header }, { d: mark }, { extra: true, d: box(4.5, 19.75, 19.5, 21.25), move: 'edge' }, { extra: true, d: mark, move: 'over', pivot: [12, 10] }] },
         { tone: 2, ...stroke(hooks, { width: 2 }) },
         { tone: 2, style: 'line', line: mark, body: inset(quad(13, 14, 17, 18)) },
         { tone: 2, tones: DUO, style: 'solid', solid: mark },
