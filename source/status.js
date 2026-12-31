@@ -118,6 +118,16 @@
     ] }
   ], { turn: [[0, {}, 'io'], [290, { r: 102 }, 'io'], [430, { r: 90 }], [498, { r: 90 }], [500, {}]] });
 
+  {
+    const bar = (x, X) => [[x, 12], [X, 12]];
+    const short = L(...bar(8.25, 15.75)), long = L(...bar(3.75, 20.25));
+    add('minus', 'The bar shortens to half, stretches just past its length and settles', 'Lucide minus, redrawn', 'subtract, remove, less, decrease, collapse, zoom out, reduce', [
+      { body: plate },
+      stroke(bar(4.5, 19.5), { tones: ['normal', 'duotone'], move: 'bar' }),
+      stroke(bar(4.5, 19.5), { tones: ['tritone'], tone: 2, move: 'bar' })
+    ], { bar: [[0, {}, 'io'], [180, { m: short }, 'io'], [360, { m: long }, 'io'], [460, {}], [500, {}]] });
+  }
+
   add('grip', 'The dots shift up and down as when dragged', 'Lucide grip-vertical, redrawn', 'drag, handle, reorder, move, sort, grab, rearrange',
     [{ body: s => box(5, 1.5, 19, 22.5, s ? 0 : 5) }, ...[9, 15].flatMap((x, i) => [5, 12, 19].flatMap(y => dots(x, y, 1.5, 2, { tone: i + 1, move: 'c' + i })))],
     { c0: [[0, {}, 'io'], [130, { y: -2.5 }, 'io'], [320, { y: 2.5 }, 'io'], [460, {}], [500, {}]],
@@ -125,21 +135,26 @@
 
   {
     const arc = 'M19.5 12A7.5 7.5 0 1 1 17.3 6.7', head = poly([[20.5, 3.25], [20.75, 10.25], [13.75, 10]], .75);
+    const inner = poly([[19.25, 4.75], [19.5, 10], [14.25, 10]], .75);
     add('refresh', 'The arrow goes round once', 'Lucide rotate-cw', 'reload, sync, update, retry, rotate, again, redo', [
       { move: 'spin', parts: [
         { line: arc, solid: arc, width: 3.5, body: C(12, 12, 7.5) },
-        { tone: 2, fill: head }
+        { tone: 2, fill: head, move: 'head' }
       ] }
-    ], { spin: [[0, {}, 'io'], [498, { r: 360 }], [500, {}]] });
+    ], { spin: [[0, {}, 'io'], [498, { r: 360 }], [500, {}]],
+      head: [[0, {}], [80, { m: inner }, 'io'], [420, { m: inner }, 'io'], [498, {}], [500, {}]] });
   }
   {
-    /* point symmetric, so half a turn looks like rest */
+    /* point symmetric, so half a turn looks like rest; the heads draw in while they turn */
     const a = s => 'M4 11A8 8 0 0 1 18 7' + P([[18, 3], [18, 7], [14, 7]], s ? 0 : 1, false);
     const z = s => 'M20 13A8 8 0 0 1 6 17' + P([[6, 21], [6, 17], [10, 17]], s ? 0 : 1, false);
+    const ta = s => 'M4 11A8 8 0 0 1 18 7' + P([[18, 4], [18, 7], [15, 7]], s ? 0 : 1, false);
+    const tz = s => 'M20 13A8 8 0 0 1 6 17' + P([[6, 20], [6, 17], [9, 17]], s ? 0 : 1, false);
+    const pull = m => [[0, {}], [80, { m }, 'io'], [340, { m }, 'io'], [420, {}], [500, {}]];
     add('reconnect', 'Both arrows chase each other half a turn', 'Lucide refresh-cw, redrawn', 'connect again, relink, sync, retry, restore, connection, pair', [
-      { move: 'spin', parts: [a, z].map(d => ({ line: d, solid: d, width: 3 })) },
+      { move: 'spin', parts: [a, z].map((d, i) => ({ line: d, solid: d, width: 3, move: 'h' + i })) },
       { tone: 2, line: dot(12, 12, 1.75), solid: dot(12, 12, 2.75), body: C(12, 12, 8) }
-    ], { spin: [[0, {}, 'io'], [420, { r: 180 }], [498, { r: 180 }], [500, {}]] });
+    ], { spin: [[0, {}, 'io'], [420, { r: 180 }], [498, { r: 180 }], [500, {}]], h0: pull(ta), h1: pull(tz) });
   }
 
   {
@@ -207,8 +222,8 @@
   {
     const back = poly([[2.5, 4], [9, 4], [11.5, 7], [21.5, 7], [21.5, 20], [2.5, 20]], 1.75);
     const front = poly([[2.5, 11], [21.5, 11], [21.5, 20], [2.5, 20]], 1.75);
-    const paper = s => P([[12.5, 7], [12.5, 1.5], [20, 1.5], [20, 7]], s ? 0 : 1, false) + L([14.5, 4.25], [18, 4.25]);
-    const open = poly([[2.5, 20], [6, 12], [23, 12], [20, 20]], 1.25);
+    const paper = s => P([[12.5, 7], [12.5, 2], [20, 2], [20, 7]], s ? 0 : 1, false) + L([14.5, 4.5], [18, 4.5]);
+    const open = poly([[2.5, 20], [5.5, 12], [21.5, 12], [19.5, 20]], 1.25);
     add('folder', 'The front opens forward and a sheet peeks out', 'Lucide folder, redrawn', 'directory, files, collection, project, open, archive, group', [
       { line: back, body: back, style: 'line' },
       { style: 'solid', solid: s => P([[2.5, 4], [9, 4], [11.5, 7], [21.5, 7], [21.5, 10], [2.5, 10]], s ? 0 : 1) },
@@ -216,7 +231,7 @@
       { style: 'line', move: 'shut', line: L([2.5, 11], [21.5, 11]), body: front },
       { tone: 2, style: 'solid', move: 'shut', solid: front },
       { extra: true, style: 'solid', move: 'front', pivot: [12, 20], solid: poly([[2.5, 9], [21.5, 9], [21.5, 11], [5.25, 11], [2.5, 17]], .5) },
-      { extra: true, tone: 2, style: 'solid', move: 'front', pivot: [12, 20], solid: poly([[2.5, 20], [6, 12], [23, 12], [20, 20]], 1.25) },
+      { extra: true, tone: 2, style: 'solid', move: 'front', pivot: [12, 20], solid: open },
       { extra: true, tone: 2, style: 'line', move: 'front', pivot: [12, 20], line: open }
     ], {
          shut: [[0, {}], [40, { o: 0 }], [430, { o: 0 }], [480, {}], [500, {}]],
@@ -253,8 +268,8 @@
       { extra: true, tone: 2, style: 'solid', move: 'letter', pivot: [12, 7], solid: s => box(6, 1, 18, 5.5, s ? 0 : 1) + box(8.5, 2.75, 15.5, 3.75) }
     ], { top: [[0, {}], [159, {}], [160, { o: 0 }], [379, { o: 0 }], [380, {}], [500, {}]],
          open: hid([159, { o: 0 }], [160, { o: 1 }], [379, { o: 1 }], [380, { o: 0 }]),
-         lift: hid([20, { o: 1 }, 'in'], [80, { sy: 0 }, 'out'], [160, { sy: -.8 }], [380, { sy: -.8 }, 'in'], [430, { sy: 0 }, 'out'], [485, {}]),
-         fold: hid([20, { o: 1 }, 'in'], [80, { sy: 0 }, 'out'], [145, { sy: -.6 }], [170, { o: 0, sy: -.8 }], [365, { o: 0, sy: -.8 }], [385, { sy: -.6 }, 'in'], [430, { sy: 0 }, 'out'], [485, {}]),
+         lift: hid([20, { o: 1 }, 'in'], [80, { sy: 0 }, 'out'], [160, { sy: -.6 }], [380, { sy: -.6 }, 'in'], [430, { sy: 0 }, 'out'], [485, {}]),
+         fold: hid([20, { o: 1 }, 'in'], [80, { sy: 0 }, 'out'], [145, { sy: -.45 }], [170, { o: 0, sy: -.6 }], [365, { o: 0, sy: -.6 }], [385, { sy: -.45 }, 'in'], [430, { sy: 0 }, 'out'], [485, {}]),
          letter: hid([159, { o: 0, sy: .2 }], [170, { sy: .3 }, 'out'], [260, {}], [320, {}, 'in'], [375, { sy: .2 }], [380, { o: 0, sy: .2 }]) });
   }
 
@@ -293,7 +308,7 @@
       ...nodes.map(([x, y], i) => ({ tone: 1, tones: ['normal', 'tritone'], style: 'solid', move: 'n' + i, pivot: [x, y], solid: dot(x, y, 3.5) })),
       ...nodes.map(([x, y], i) => ({ tone: 2, tones: ['duotone'], style: 'solid', move: 'n' + i, pivot: [x, y], solid: dot(x, y, 3.5) })),
       ...[1, 2].map(i => ({ extra: true, tone: 2, move: 's' + i, fill: dot(6, 12, 2) }))
-    ], { n0: dip({ s: .65 }, 0, 140), n1: dip({ s: 1.35 }, 300, 180), n2: dip({ s: 1.35 }, 300, 180),
+    ], { n0: dip({ s: .65 }, 0, 140), n1: dip({ s: 1.18 }, 300, 180), n2: dip({ s: 1.18 }, 300, 180),
          s1: hid([60, { o: 0 }], [80, { o: 1 }, 'io'], [320, { x: 11.5, y: -6.5 }], [340, { o: 0, x: 11.5, y: -6.5 }]),
          s2: hid([60, { o: 0 }], [80, { o: 1 }, 'io'], [320, { x: 11.5, y: 6.5 }], [340, { o: 0, x: 11.5, y: 6.5 }]) });
   }

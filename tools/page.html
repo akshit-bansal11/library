@@ -627,10 +627,14 @@ async function selftest(only) {
   /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
      LEAVES: icons whose animation is meant to leave the picture. */
   const LEAVES = [];
-  const onEdge = px => { for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if ((x < 2 || y < 2 || x > 93 || y > 93) && px[(y * 96 + x) * 4 + 3] > 32) return true; return false; };
+  /* The sides (LTRB) with ink in the outermost half unit. */
+  const onEdge = px => { const hit = new Set(); for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (px[(y * 96 + x) * 4 + 3] > 32) { if (x < 2) hit.add('L'); if (y < 2) hit.add('T'); if (x > 93) hit.add('R'); if (y > 93) hit.add('B'); } return [...hit].join(''); };
   const edges = [];
   for (const ic of SUBJECT) if (!LEAVES.includes(ic.name)) await Promise.all(CORNERS.map(async k => {
-    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) if (onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96))) { edges.push(`${ic.name}(${k} ${t})`); return; }
+    const found = [], rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
+    if (rest) found.push(`still:${rest}`);
+    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) { const hit = onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96)); if (hit) found.push(`${t}:${hit}`); }
+    if (found.length) edges.push(`${ic.name}(${k} ${found.join(' ')})`);
   }));
   check(!edges.length, 'ink on the edge');
   lap('edges');
