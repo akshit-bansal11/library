@@ -103,6 +103,10 @@ Company logos are redrawn in this library's own style. They are not the brands' 
 
 ## Licence
 
-Some icons are redrawn from Lucide: see [LICENSE-Lucide.txt](LICENSE-Lucide.txt).
+The library is under the MIT License: see [LICENSE](LICENSE). Use it anywhere, and keep the copyright notice.
 
-The icons redrawn from Lucide are marked by `src` in the source files.
+Some icons are redrawn from Lucide and stay under its licence: see [LICENSE-Lucide.txt](LICENSE-Lucide.txt).
+
+They are marked by `src` in the source files.
+
+The licence covers the drawings, not the logos and names they show. Those belong to their owners.
