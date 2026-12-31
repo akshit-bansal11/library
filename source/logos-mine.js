@@ -77,7 +77,7 @@
     add('salted', 'The keyhole turns a little like a lock, then the top face lifts and snaps shut', 'cube, keyhole, lock, box, isometric, security, project, logo', [
       { style: 'line', body: face(left) },
       { style: 'line', body: face(right) },
-      { style: 'line', line: s => P([[3.75, 7.25], [3.75, 16.65], [12, 21.15], [20.25, 16.65], [20.25, 7.25]], s ? 0 : .8, false) },
+      { style: 'line', line: s => P([[3.75, 7.6], [3.75, 16.65], [12, 21.15], [20.25, 16.65], [20.25, 7.6]], s ? 0 : .8, false) },
       { style: 'line', line: L([12, 11.75], [12, 21.15]), tone: 3 },
       { style: 'line', line: cap, body: cap, tone: 2, move: 'top' },
       { style: 'line', fill: (s, b) => keyhole(16.2, b ? 13.4 : 13.6, b ? .8 : .9), ...key },
@@ -147,7 +147,7 @@
 
   { /* tessera: nine tiles, the top right one in the accent */
     const grid = (at, w, r) => (x, y) => s => box(at[x], at[y], n(at[x] + w), n(at[y] + w), s ? 0 : r);
-    const thin = grid([2.5, 9.5, 16.5], 5, 1.3), bold = grid([2.25, 10, 17.75], 4, 1.2), full = grid([2, 9.25, 16.5], 5.5, 1.4);
+    const thin = grid([2.5, 9.5, 16.5], 5, 1.3), bold = grid([2.25, 10, 17.75], 4, .5), full = grid([2, 9.25, 16.5], 5.5, 1.4);
     const parts = [];
     for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) {
       const step = x + y === 2 ? y : -1; /* place on the diagonal from the accent tile to the far corner */
