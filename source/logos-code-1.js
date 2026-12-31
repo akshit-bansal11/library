@@ -588,6 +588,8 @@
       /* slivers over the joins, so that sharp bold in one ink has no hairline */
       { style: 'line', tones: ['normal', 'duotone'], move: 'a', fill: heavy('M17.05 5.69L17.27 5.91L14.6 8.6L14.38 8.38Z') },
       { style: 'line', tones: ['normal', 'duotone'], move: 'b', fill: heavy('M11.42 16.95H11.65V19.45H11.42Z') },
+      { style: 'solid', tones: ['normal'], move: 'a', solid: 'M17.05 5.69L17.27 5.91L14.82 8.34L14.6 8.12Z' },
+      { style: 'solid', tones: ['normal'], move: 'b', solid: 'M11.42 16.95H11.65V19.45H11.42Z' },
       { style: 'solid', move: 'a', solid: A(0) },
       { style: 'solid', tone: 2, move: 'b', solid: B(0) },
       { style: 'solid', tone: 3, move: 'c', solid: Cc(0) }
@@ -615,7 +617,7 @@
       { style: 'line', move: 'up', fill: heavy(-.2)(0, 0) }, { style: 'line', move: 'down', fill: heavy(.2)(0, 0) },
       { style: 'solid', move: 'fill', solid: s => hand(0, 0)(s) + pad },
       { style: 'line', tone: 2, fill: (s, b) => b ? '' : pad },
-      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: (s, b) => b ? pad : '' },
+      { style: 'line', tone: 2, tones: ['tritone'], fill: (s, b) => b ? pad : '' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: pad }
     ], { line: curl, soft: keys((x, y) => hand(x, y)), up: keys(heavy(-.2)), down: keys(heavy(.2)), fill: keys((x, y) => s => hand(x, y)(s) + pad) });
   }
