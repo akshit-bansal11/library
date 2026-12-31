@@ -262,10 +262,10 @@
     const cee = glyph([arc(8.75, 12, 3.4, 135, 405).reverse()], { w: 2, move: 'c', pivot: [8.75, 12] });
     const plus = (y, i) => glyph([[[14.6, y], [18.4, y]], [[16.5, y - 1.9], [16.5, y + 1.9]]], { w: 1.6, move: 'p' + i, pivot: [16.5, y] });
     /* C: the same letter, bigger and centred, in two halves hinged at its back */
-    const half = (a0, a1, move) => glyph([arc(12.5, 12, 5.25, a0, a1)], { w: 2.5, move, pivot: [7.25, 12] });
+    const half = (a0, a1, move) => glyph([arc(12.5, 12, 4.75, a0, a1)], { w: 2.5, move, pivot: [7.75, 12] });
     const jaw = r => rest([220, { r }, 'io'], [400, { r }, 'in'], [520, { r: -r * .15 }, 'out'], [640, {}]);
     add('c', 'The C opens like a jaw inside the hexagon and closes', 'c language, programming language, compiler, systems, native, code, letter',
-      badge(hexagon, [half(270, 405, 'up'), half(135, 270, 'down')]), { up: jaw(-18), down: jaw(18) });
+      badge(hexagon, [half(270, 405, 'up'), half(135, 270, 'down')]), { up: jaw(-10), down: jaw(10) });
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
       badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]),
       { c: pop(0, 1.1), p0: rest([150, {}, 'io'], [300, { s: 1.45, r: 90 }, 'io'], [420, { r: 90 }]), p1: rest([420, {}, 'io'], [570, { s: 1.45, r: 90 }, 'io'], [690, { r: 90 }]) });
