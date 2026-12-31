@@ -33,6 +33,7 @@
   ];
   const add = (name, does, keys, parts, moves, act = 900) => icon({ name, does, src: 'own', keys, act, parts, moves });
   const still = (act = 900) => [act, {}];
+  const unbold = d => (s, bold) => bold ? '' : at(d, s, bold);
   /* a polygon with acute points: in sharp bold they are eased, or the mitre would spike off the grid */
   const tip = (pts, r = .5) => (s, bold) => P(pts, s ? (bold ? .6 : 0) : r);
   /* points along a chain of cubics [start, c1, c2, end, c1, c2, end, ...] */
@@ -167,7 +168,7 @@
     for (let k = 0; k < 10; k++) {
       const ray = [[10.55, 2.25], [13.45, 2.25], [13.5, 7.1], [12, 9.1], [10.5, 7.1]].map(p => rot(p, [12, 12], k * 36));
       const d = poly(ray, .25), move = 'k' + k, tone = 1 + k % 3;
-      parts.push({ style: 'line', line: d, tone, move }, { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }, filled(d, { tone, move }));
+      parts.push({ style: 'line', line: unbold(d), tone, move }, { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }, filled(d, { tone, move }));
       const [x, y] = rot([0, -1], [0, 0], k * 36);
       moves[move] = spr({ x: n(-x * 1.2), y: n(-y * 1.2) }, { x: n(x * .15), y: n(y * .15) }, k * 55, 340);
     }
@@ -230,7 +231,8 @@
     const main = poly([[2, 3.35], [9.15, 7], [16.3, 3.35], [16.3, 13.45], [12.6, 15.6], [12.6, 16.25], [14.9, 17.4], [19.15, 14.95], [19.15, 11.1], [22, 9.9], [22, 16.65], [14.9, 20.65], [9.15, 17.4], [9.15, 14.15], [13.45, 11.7], [13.45, 8.25], [9.15, 10.25], [4.9, 8.15], [4.9, 14.6], [2, 13.1]], .4);
     const dot = poly([[19.25, 4.6], [22, 3.3], [22, 6.3], [19.25, 7.6]], .4);
     add('material-ui', 'The square dot hops up and drops back as the M ribbon presses down', 'mui, react, components, google design, ui kit, ribbon, frontend, logo', [
-      shape(main, { move: 'a' }), shape(dot, { tone: 2, move: 'b' }),
+      shape(main, { move: 'a', line: unbold(main) }), shape(dot, { tone: 2, move: 'b', line: unbold(dot) }),
+      { style: 'line', move: 'a', fill: (s, bold) => bold ? main(s, bold) : '' },
       { style: 'line', move: 'b', fill: (s, bold) => bold ? dot(s, bold) : '' }
     ], {
       a: spr({ y: .6 }, { y: -.3 }, 240, 500),
@@ -293,7 +295,7 @@
     const dot = C(20.3, 10.25, 1.6);
     const slide = t => spr({ x: -.4 }, { x: .4 }, t, 450);
     add('motion', 'The slanted bars dash forward one after another and the dot shoots ahead', 'animation, framer, react, bars, speed, transitions, library, logo', [
-      ...bars.flatMap(([d, move, tone]) => [shape(d, { tone, move }), { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }]),
+      ...bars.flatMap(([d, move, tone]) => [shape(d, { tone, move, line: unbold(d) }), { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }]),
       { move: 'dot', line: dot, body: dot, solid: dot, tone: 2 },
       { style: 'line', tone: 2, move: 'dot', fill: (s, bold) => bold ? dot : '' }
     ], { a: slide(0), b: slide(80), c: slide(160), dot: spr({ x: -1 }, { x: .2 }, 250, 500) });
@@ -355,9 +357,8 @@
   add('npm', 'The n hops out of the box and slots back in', 'package manager, node, registry, packages, javascript, box, install, logo', (() => {
     const tile = rect(2, 2, 22, 22, 1);
     const en = poly([[4.15, 4.15], [19.85, 4.15], [19.85, 19.85], [15.9, 19.85], [15.9, 8.1], [11.95, 8.1], [11.95, 19.85], [4.15, 19.85]], .25);
-    /* drawn a little inside in bold, so the rim of the box stays clear */
-    const thin = poly([[5, 5], [19, 5], [19, 19], [16.5, 19], [16.5, 8], [11, 8], [11, 19], [5, 19]], .25);
-    return badge(tile, [{ line: (s, bold) => bold ? thin(s) : en(s), shape: en, move: 'n', pivot: [12, 19.85] }]);
+    return [...badge(tile, [{ line: unbold(en), shape: en, move: 'n', pivot: [12, 19.85] }]),
+      { style: 'line', move: 'n', pivot: [12, 19.85], fill: (s, bold) => bold ? en(s, bold) : '' }];
   })(),
     { n: [[0, {}, 'io'], [150, { sy: .9 }, 'io'], [360, { y: -1, s: 1.04 }, 'in'], [540, { y: .3, sy: .95 }, 'out'], [670, { y: -.3 }, 'io'], [800, {}], still()] });
 
