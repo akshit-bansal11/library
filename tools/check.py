@@ -13,7 +13,6 @@ from pathlib import Path
 
 from build import ICONS, STYLES, export, icon_list
 
-OLD = {"svg", "animated"}  # the old layout, kept until the whole library is checked
 KEBAB = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 KEYFRAMES = re.compile(r"@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}")
 LOCAL = ("F:" + chr(92), "C:" + chr(92) + "Users", "file:///")  # a published file never names this machine
@@ -69,7 +68,7 @@ def check(root, names, data, listed):
     for source in (listed, list(keys)):
         fails["names"] += [f"duplicate {n}" for n, c in Counter(source).items() if c > 1]
         fails["names"] += [f"not kebab-case: {n}" for n in source if not KEBAB.fullmatch(n)]
-    folders = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in OLD)
+    folders = sorted(d.name for d in root.iterdir() if d.is_dir())
     fails["folders"] = [f for f in folders if f not in listed]
     page = root / "index.html"
     if page.is_file():
