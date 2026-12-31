@@ -103,7 +103,7 @@
   const glyph = (lines, o = {}) => {
     const of = typeof lines === 'function' ? lines : () => lines, first = strokes;
     strokes += of(false).length;
-    return { line: s => of(s).map(l => P(l, 0, false)).join(''), pg: s => of(s).map((l, i) => [band(l, (o.w || 2) + (first + i) % 11 * .004, s)]), ...o };
+    return { line: (s, b) => of(s, b).map(l => P(l, 0, false)).join(''), pg: s => of(s).map((l, i) => [band(l, (o.w || 2) + (first + i) % 11 * .004, s)]), ...o };
   };
   /* a path or a point scaled about the middle of the tile */
   const sp = (p, k) => [n(12 + (p[0] - 12) * k), n(12 + (p[1] - 12) * k)];
@@ -165,11 +165,12 @@
       for (const p of [...loop, loop[0]]) if (out(p)) run.push(p); else { if (run.length > 1) runs.push(run.filter((q, k) => k % 8 === 0 || k === run.length - 1 || corner.some(c => Math.hypot(q[0] - c[0], q[1] - c[1]) < .08))); run = []; }
       return runs;
     };
-    const front = rect(5, 5, 19, 19, 2.5);
+    const front = (s, b) => rect(5, 5, 19, 19, 2.5)(s);
+    const slim = rect(5.5, 5.5, 18.5, 18.5, 2);
     return [
       { style: 'line', tone: 3, move: 'back', line: tips(7).map(r => P(r, 0, false)).join('') },
-      { style: 'solid', tone: 3, move: 'back', solid: tips(8.25).map(r => P(r, 0)).join('') },
-      ...badge(front, letters, more)
+      { style: 'solid', tone: 3, move: 'back', solid: tips(7.6).map(r => P(r, 0)).join('') },
+      ...badge(front, letters, more).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: slim } : p)
     ];
   };
   const hexagon = poly([[12, 2], [21, 7], [21, 17], [12, 22], [3, 17], [3, 7]], 1.5);
@@ -228,12 +229,12 @@
 
   /* bootstrap */
   {
-    const o = (s, b) => s ? 'M5 3H19V9Q19.25 12 22 12Q19.25 12 19 15V21H5V15Q4.75 12 2 12Q4.75 12 5 9Z'
-      : 'M7.5 3H16.5C18.25 3 19 4 19 6V9C19 11 20.25 12 22 12C20.25 12 19 13 19 15V18C19 20 18.25 21 16.5 21H7.5C5.75 21 5 20 5 18V15C5 13 3.75 12 2 12C3.75 12 5 11 5 9V6C5 4 5.75 3 7.5 3Z';
+    const o = (s, b) => s ? 'M5 3H19V9Q19.25 12 21.5 12Q19.25 12 19 15V21H5V15Q4.75 12 2.5 12Q4.75 12 5 9Z'
+      : 'M7.5 3H16.5C18.25 3 19 4 19 6V9C19 11 20.25 12 21.75 12C20.25 12 19 13 19 15V18C19 20 18.25 21 16.5 21H7.5C5.75 21 5 20 5 18V15C5 13 3.75 12 2.25 12C3.75 12 5 11 5 9V6C5 4 5.75 3 7.5 3Z';
     add('bootstrap', 'The two braces squeeze the B and let go', 'css framework, responsive, frontend, braces, ui kit, web, grid, twitter',
       badge(o, [glyph([[[9.25, 7.25], [9.25, 16.75]], [[9.25, 7.25], [12.5, 7.25], [14, 8.25], [14, 10.5], [12.5, 11.75], [9.25, 11.75]], [[12.5, 11.75], [14.5, 12.75], [14.75, 14.75], [13, 16.75], [9.25, 16.75]]], { w: 1.75, move: 'b', pivot: [12, 12] })], { move: 'sq' }),
-      { sq: rest([200, { sx: .84 }, 'io'], [280, { sx: .84 }, 'io'], [520, { sx: 1.07 }, 'io'], [680, {}]),
-        b: rest([200, { sx: .85, sy: 1.08 }, 'io'], [280, { sx: .85, sy: 1.08 }, 'io'], [540, { sx: 1.1, sy: .96 }, 'io'], [720, {}]) });
+      { sq: rest([200, { sx: .84 }, 'io'], [280, { sx: .84 }, 'io'], [520, { sx: 1.02 }, 'io'], [680, {}]),
+        b: rest([200, { sx: .85, sy: 1.08 }, 'io'], [280, { sx: .85, sy: 1.08 }, 'io'], [540, { sx: 1.05, sy: .96 }, 'io'], [720, {}]) });
   }
 
   /* bun */
@@ -247,13 +248,13 @@
         fl(mouth, { tone: 3, move: 'mouth', pivot: [12, 15.25] }),
         st([[12.25, 6.25], [13.5, 7.75], [13.25, 9.75]], { w: 1.6 })
       ], { move: 'puff', pivot: [12, 21] }),
-      { puff: rest([160, { sx: 1.05, sy: .88 }, 'io'], [360, { sx: .96, sy: 1.07 }, 'io'], [520, { sx: 1.03, sy: .97 }, 'io'], [640, {}]),
+      { puff: rest([160, { sx: 1.01, sy: .88 }, 'io'], [360, { sx: .96, sy: 1.07 }, 'io'], [520, { sx: 1.01, sy: .97 }, 'io'], [640, {}]),
         eye: rest([480, {}, 'io'], [560, { sy: .12 }, 'io'], [650, {}]), mouth: rest([140, { s: .7 }, 'io'], [380, { s: 1.35 }, 'io'], [600, {}]) });
   }
 
   /* c-plus-plus, c-sharp */
   {
-    const cee = glyph([arc(8.75, 12, 3.4, 45, 315).reverse()], { w: 2, move: 'c', pivot: [8.75, 12] });
+    const cee = glyph([arc(8.75, 12, 3.4, 135, 405).reverse()], { w: 2, move: 'c', pivot: [8.75, 12] });
     const plus = (y, i) => glyph([[[14.6, y], [18.4, y]], [[16.5, y - 1.9], [16.5, y + 1.9]]], { w: 1.6, move: 'p' + i, pivot: [16.5, y] });
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
       badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]),
@@ -267,11 +268,11 @@
   /* clion */
   add('clion', 'The tilted plate behind springs out and closes in while CL types', 'jetbrains, ide, c, cpp, editor, developer, cmake',
     family([
-      glyph([arc(9.4, 10.5, 2.4, 45, 315).reverse()], { w: 1.6, move: 'a', pivot: [9, 10.5] }),
+      glyph([arc(9.4, 10.5, 2.4, 135, 405).reverse()], { w: 1.6, move: 'a', pivot: [9, 10.5] }),
       glyph([[[14, 8], [14, 13], [16.75, 13]]], { w: 1.6, move: 'b', pivot: [15.25, 13] }),
       glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
-    { back: rest([200, { s: 1.1 }, 'io'], [300, { s: 1.1 }, 'in'], [460, { s: .97 }, 'io'], [580, {}]), a: pop(380), b: pop(520),
+    { back: rest([200, { s: 1.04 }, 'io'], [300, { s: 1.04 }, 'in'], [460, { s: .97 }, 'io'], [580, {}]), a: pop(380), b: pop(520),
       bar: rest([640, {}, 'io'], [740, { x: 4.5 }], [800, { x: 4.5 }, 'io'], [880, {}]) });
 
   /* cloudinary */
@@ -294,33 +295,36 @@
   /* css3 */
   add('css3', 'The 3 lifts off the shield and is stamped back onto it', 'stylesheet, web, style, frontend, html, shield, design',
     badge(poly([[3, 2], [21, 2], [19.25, 19], [12, 22], [4.75, 19]], 1.25), [
-      glyph([[[8.5, 6.75], [15.5, 6.75], [15, 11.25], [9.5, 11.25]], [[15, 11.25], [14.5, 16], [12, 17], [9.25, 16]]], { w: 2, move: 'three', pivot: [12, 12] })
+      glyph([[[8.75, 7.25], [10.5, 6.5], [13.5, 6.5], [15.25, 7.75], [15.25, 9.75], [13.25, 11.5], [10.75, 11.5]], [[13.25, 11.5], [15.5, 13], [15.5, 15.25], [13.25, 17], [10.75, 17], [8.75, 16]]], { w: 2, move: 'three', pivot: [12, 12] })
     ], { move: 'give', pivot: [12, 22] }),
     { three: rest([220, { s: 1.22, y: -.8 }, 'in'], [380, { s: .85 }, 'out'], [520, { s: 1.06 }, 'io'], [660, {}]),
-      give: rest([370, {}, 'out'], [460, { sx: 1.04, sy: .94 }, 'io'], [600, { sy: 1.02 }, 'io'], [720, {}]) });
+      give: rest([370, {}, 'out'], [460, { sx: 1.04, sy: .94 }, 'io'], [720, {}]) });
 
   /* css, dotenv, dotnet: letters on a tile */
   const cee = (x, w, y, Y) => [[x + w, y + .8], [x + w * .6, y], [x + w * .25, y], [x, y + 1.5], [x, Y - 1.5], [x + w * .25, Y], [x + w * .6, Y], [x + w, Y - .8]];
   const ess = (x, w, y, Y) => { const m = (y + Y) / 2; return [[x + w, y + .7], [x + w * .65, y], [x + w * .25, y], [x, y + 1.2], [x, m - 1], [x + w * .25, m], [x + w * .75, m], [x + w, m + 1], [x + w, Y - 1.2], [x + w * .75, Y], [x + w * .35, Y], [x, Y - .7]]; };
   const letter = (lines, i, x, y) => glyph(lines, { w: 1.55, move: 'l' + i, pivot: [x, y] });
   add('css', 'The three letters hop up on the foot of the tile in turn', 'stylesheet, web, style, frontend, cascading, design, html',
-    badge(rect(2, 2, 22, 22, 2.5), [cee, ess, ess].map((f, i) => letter([f(5 + i * 5.62, 2.75, 10.75, 18.25)], i, 6.4 + i * 5.62, 18))),
+    badge(rect(2, 2, 22, 22, 2.5), [cee, ess, ess].map((f, i) => letter((s, b) => [b ? f(4.9 + i * 5.9, 2.4, 10.5, 18.25) : f(5 + i * 5.62, 2.75, 10.75, 18.25)], i, 6.4 + i * 5.62, 18))),
     { l0: hop(0, -3, 450), l1: hop(150, -3, 450), l2: hop(300, -3, 450) });
 
   const ee = (x, w, y, Y) => [[[x + w, y], [x, y], [x, Y], [x + w, Y]], [[x, (y + Y) / 2], [x + w * .85, (y + Y) / 2]]];
-  const en = (x, w, y, Y) => [[[x, Y], [x, y], [x + w, Y], [x + w, y]]];
+  const en = (x, w, y, Y) => [[[x, Y], [x, y]], [[x, y], [x + w, Y]], [[x + w, Y], [x + w, y]]];
+  /* bold leaves the dot out and spreads narrower letters over the room it frees */
   const word = (name, does, keys, frame, y, Y, list) => {
-    const dotAt = { fill: C(4.9, Y - .2, 1.15), shape: C(4.9, Y - .2, 1.15), move: 'dot', pivot: [4.9, Y] };
-    add(name, does, keys, badge(frame, [dotAt, ...list.map(([lines, x], i) => letter(lines, i, x, Y))]), {
+    const spot = (s, b) => b ? '' : C(4.9, Y - .2, 1.15);
+    add(name, does, keys, badge(frame, [{ fill: spot, shape: spot, move: 'dot', pivot: [4.9, Y] },
+      ...list.map(([make, x, wide, narrow], i) => letter((s, b) => make(...(b ? narrow : wide), y, Y), i, x, Y))]), {
       dot: rest([150, { y: -7 }, 'in'], [280, { sx: 1.35, sy: .7 }, 'out'], [400, {}]),
-      l0: pop(330, 1.2), l1: pop(440, 1.2), l2: pop(550, 1.2)
+      l0: pop(330, 1.15), l1: pop(440, 1.15), l2: pop(550, 1.15)
     });
   };
+  const vee = (x, w, y, Y) => [[[x, y], [x + w / 2, Y]], [[x + w / 2, Y], [x + w, y]]];
+  const tee = (x, w, y, Y) => [[[x, y], [x + w, y]], [[x + w / 2, y], [x + w / 2, Y]]];
   word('dotenv', 'The dot drops onto the foot of the tile and ENV types after it', 'environment variables, config, secrets, settings, env file, node, keys',
-    rect(2, 2, 22, 22, 2), 11.5, 18.25, [[ee(7.4, 2.4, 11.5, 18.25), 8.6], [en(11.9, 2.9, 11.5, 18.25), 13.35],
-      [[[[16.75, 11.5], [18.25, 18.25], [19.75, 11.5]]], 18.25]]);
+    rect(2, 2, 22, 22, 2), 11, 18.25, [[ee, 8.6, [7.4, 2.4], [5.25, 2]], [en, 13.35, [11.9, 2.9], [10.5, 3]], [vee, 18.25, [16.75, 3], [16.5, 3]]]);
   word('dotnet', 'The dot drops in and the three letters type after it', 'net, microsoft, csharp, framework, runtime, platform, clr',
-    tile, 8.5, 15.5, [[en(7.4, 2.6, 8.5, 15.5), 8.7], [ee(12.1, 2.3, 8.5, 15.5), 13.25], [[[[16.4, 8.5], [20, 8.5]], [[18.2, 8.5], [18.2, 15.5]]], 18.2]]);
+    tile, 8.25, 15.75, [[en, 8.7, [7.4, 2.6], [5, 3]], [ee, 13.25, [12.1, 2.3], [11.25, 2]], [tee, 18.2, [16.4, 3.6], [16.25, 3.5]]]);
 
   /* database */
   {
@@ -328,7 +332,7 @@
     const arcDown = y => `M4 ${y}C4 ${y + 3.67} 20 ${y + 3.67} 20 ${y}`;
     const sides = y => `M4 ${y}L4 19M20 ${y}L20 19`;
     const slice = (a, b) => `M4 ${a}C4 ${a + 3.67} 20 ${a + 3.67} 20 ${a}L20 ${b}C20 ${b + 3.67} 4 ${b + 3.67} 4 ${b}Z`;
-    const press = (v, t) => rest([t + 1, {}, 'io'], [t + 180, v, 'io'], [t + 340, { y: -v.y * .35 }, 'io'], [t + 460, {}]);
+    const press = (v, t) => rest([t + 1, {}, 'io'], [t + 180, v, 'io'], [t + 340, { y: -v.y * .2 }, 'io'], [t + 460, {}]);
     add('database', 'The three disks press down one after another and spring back', 'sql, storage, data, server, records, table, cylinder, query', [
       plate(`M4 5.5C4 1.5 20 1.5 20 5.5V19C20 23 4 23 4 19Z`),
       { style: 'line', tone: 1, move: 't', line: ell(5, 2.75) },
@@ -347,21 +351,21 @@
   /* eslint */
   {
     const hex = (r, a0) => [0, 1, 2, 3, 4, 5].map(i => { const a = (a0 + i * 60) * Math.PI / 180; return [n(12 + r * Math.sin(a)), n(12 - r * Math.cos(a))]; });
-    const out = poly(hex(10.75, 90), 1.5), hole = poly(hex(7.25, 90), 1), core = poly(hex(4.25, 0), .5);
+    const out = poly(hex(10.25, 90), 1.5), hole = poly(hex(6.9, 90), 1), core = poly(hex(4.25, 0), .5);
     add('eslint', 'The outer hexagon turns a notch round the still inner one, like a nut', 'linter, lint, javascript, code quality, static analysis, hexagon, rules', [
       { move: 'nut', line: out, body: s => out(s) + core(s) },
       { tone: 2, style: 'line', line: core },
       { style: 'solid', move: 'nut', solid: s => out(s) + hole(s) },
       { style: 'solid', tone: 2, solid: core }
-    ], { nut: [[0, {}, 'io'], [200, { r: -12 }, 'io'], [560, { r: 66 }, 'io'], [720, { r: 60 }], [900, { r: 60 }]] });
+    ], { nut: [[0, {}, 'io'], [200, { r: -12 }, 'io'], [560, { r: 66 }, 'io'], [720, { r: 60 }], [899, { r: 60 }], [900, {}]] });
   }
 
   /* express */
   {
-    const slash = (a, b, move) => glyph([[a, b]], { w: 1.75, move, pivot: [17.5, 12.25] });
+    const slash = (a, b, move) => glyph([[a, b]], { w: 1.75, move, pivot: [17.375, 12.25] });
     add('express', 'The two strokes of the x turn over in turn after the e', 'node, web framework, server, backend, api, javascript, middleware, routing', free([
       glyph([[[3, 12.25], [11.25, 12.25]], arc(7.1, 12.25, 4.15, -230, 90).reverse()], { w: 1.75, move: 'e', pivot: [7.1, 16.5] }),
-      slash([14, 8], [21, 16.5], 'x0'), slash([21, 8], [14, 16.5], 'x1')
+      slash([14.5, 8.75], [20.25, 15.75], 'x0'), slash([20.25, 8.75], [14.5, 15.75], 'x1')
     ], .88), { e: hop(0), x0: rest([220, {}, 'io'], [480, { r: 190 }, 'io'], [560, { r: 180 }]), x1: rest([420, {}, 'io'], [700, { r: -190 }, 'io'], [780, { r: -180 }]) });
   }
 
@@ -373,8 +377,10 @@
     const path = pts.map((p, i) => { walked += len[i]; return [n(60 + 760 * walked / all), { x: n(p[0] - 3.25), y: n(p[1] - 3.5) }]; });
     add('ffmpeg', 'A scan runs along the zigzag from corner to corner', 'video, audio, converter, codec, encoder, transcode, media, streaming', [
       plate(rect(2, 2, 22, 22, 4)),
-      { style: 'line', line: s => P(pts, s ? 0 : 1, false) },
-      { style: 'solid', solid: tube(pts, 3) },
+      { style: 'line', line: s => P(pts.slice(0, 6), s ? 0 : 1, false) },
+      { style: 'line', tone: 2, line: s => P(pts.slice(5), s ? 0 : 1, false) },
+      { style: 'solid', solid: tube(pts.slice(0, 6), 3) },
+      { style: 'solid', tone: 2, solid: tube(pts.slice(5), 3) },
       { extra: true, tone: 2, move: 'scan', fill: C(3.25, 3.5, 2.4) }
     ], { scan: travel(900, ...path) });
   }
@@ -386,23 +392,25 @@
     add('firebase', 'The front flame licks up before the back one follows', 'google, backend, flame, database, hosting, auth, baas, serverless',
       badge(out, [fl(inner, { move: 'front', pivot: [12, 19.5] })], { move: 'back', pivot: [12, 22] }),
       { front: rest([220, { sy: 1.28, sx: .9 }, 'io'], [400, { sy: .85, sx: 1.08 }, 'io'], [560, { sy: 1.1 }, 'io'], [700, {}]),
-        back: rest([200, {}, 'io'], [380, { sy: 1.07, sx: .95 }, 'io'], [560, { sy: .96, sx: 1.03 }, 'io'], [720, {}]) });
+        back: rest([200, {}, 'io'], [380, { sy: 1.02, sx: .95 }, 'io'], [560, { sy: .96, sx: 1.03 }, 'io'], [720, {}]) });
   }
 
   /* firestore */
   {
-    const row = y => poly([[3, y + 5.5], [12, y], [21, y + 5.5], [21, y + 9], [12, y + 3.5], [3, y + 9]], .6);
+    const band3 = y => poly([[3, y + 5.5], [12, y], [21, y + 5.5], [21, y + 9], [12, y + 3.5], [3, y + 9]], .6);
+    /* bold closes the band up, so there a row is one stroke */
+    const row = y => (s, b) => b ? P([[3, y + 7], [12, y + 1.75], [21, y + 7]], s ? 0 : .6, false) : band3(y)(s);
     const tail = poly([[12, 16.5], [16.5, 19.25], [12, 22], [7.5, 19.25]], .6);
-    const press = t => rest([t + 1, {}, 'io'], [t + 170, { y: -1 }, 'io'], [t + 340, { y: 1.1 }, 'io'], [t + 480, {}]);
-    const part = (d, tone, move) => ({ line: d, ...(tone > 1 ? {} : { body: d }), solid: d, tone, move });
+    const press = t => rest([t + 1, {}, 'io'], [t + 170, { y: -.5 }, 'io'], [t + 340, { y: 1.1 }, 'io'], [t + 480, {}]);
+    const part = (d, tone, move, full = d) => ({ line: d, ...(tone > 1 ? {} : { body: full }), solid: full, tone, move });
     add('firestore', 'The two folded rows slide down and the last one tucks under', 'google, firebase, database, nosql, documents, collections, cloud, realtime', [
-      part(row(2.25), 1, 'a'), part(row(9.25), 2, 'b'), part(tail, 3, 'c')
+      part(row(2.25), 1, 'a', band3(2.25)), part(row(9.25), 2, 'b', band3(9.25)), part(tail, 3, 'c')
     ], { a: press(0), b: press(130), c: press(260) });
   }
 
   /* git */
   add('git', 'The branch grows out from its node and springs back into place', 'version control, commit, branch, repository, merge, source code, vcs',
-    badge(poly([[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]], 2.5), [
+    badge(s => P([[12, 2], [22, 12], [12, 22], [2, 12]], s ? 1.5 : 2.5), [
       st([[10, 10.25], [10, 14.25]], { w: 1.6 }),
       fl(C(10, 8.25, 1.9), { move: 'n0', pivot: [10, 8.25] }),
       fl(C(10, 16.25, 1.9), { move: 'n1', pivot: [10, 16.25] }),
@@ -425,7 +433,7 @@
 
   /* google-cloud */
   {
-    const a = 'M5.5 11C6 6.5 8.75 3.5 12 3.5C15.25 3.5 18 6.5 18.5 11', b = 'C20.75 11 22.25 13.25 22.25 15.75C22.25 18.5 20.25 20.5 17.5 20.5L12 20.5', c = 'L6.5 20.5C3.75 20.5 1.75 18.5 1.75 15.75C1.75 13.25 3.25 11 5.5 11';
+    const a = 'M5.5 11C6 6.5 8.75 3.5 12 3.5C15.25 3.5 18 6.5 18.5 11', b = 'C20.75 11 21.75 13.25 21.75 15.75C21.75 18.5 20.25 20.5 17.5 20.5L12 20.5', c = 'L6.5 20.5C3.75 20.5 2.25 18.5 2.25 15.75C2.25 13.25 3.25 11 5.5 11';
     const i = [[9.25, 13], [14.75, 13], [12, 16.5]];
     const ia = 'C14.5 8.5 9.5 8.5 9.25 13', ib = 'C16.5 13 17 14.25 17 15C17 16 16 16.5 15 16.5L12 16.5', ic = 'L9 16.5C8 16.5 7 16 7 15C7 14 8 13 9.25 13';
     const A = a + 'L14.75 13' + ia + 'Z';
@@ -441,23 +449,26 @@
       { style: 'solid', move: 'a', solid: A },
       { style: 'solid', tone: 2, move: 'b', solid: B },
       { style: 'solid', tone: 3, move: 'c', solid: Cc }
-    ], { a: lift({ x: 0, y: -1.5 }, 0), b: lift({ x: .5, y: 1 }, 190), c: lift({ x: -.5, y: 1 }, 380) });
+    ], { a: lift({ x: 0, y: -1.5 }, 0), b: lift({ x: .2, y: 1 }, 190), c: lift({ x: -.2, y: 1 }, 380) });
   }
 
   /* happy-dom */
   {
     const hand = (x, y) => s => `M3 17.5C9 16.5 14 13.5 ${16.75 + x} ${6.5 + y}C${17.5 + x} ${4 + y} ${21.5 + x} ${3.5 + y} ${21.5 + x} ${6.5 + y}C${21.5 + x} ${8.25 + y} 20 10 18.75 11.5C21 13.25 22 14.75 22 16.5C22 19 20.25 20.5 18 20.5C15.5 20.5 14 18.5 12.5 16.5C9.5 18.75 6.5 20 3.75 20C2 20 1.75 18 3 17.5Z`;
+    const crease = tube([[14.75, 14.5], [15.75, 16], [17.25, 17], [19, 17.25]], 1.5);
     const curl = rest([1, {}, 'io'], [260, { m: hand(-3.5, 1.25) }, 'io'], [360, { m: hand(-3.5, 1.25) }, 'io'], [580, { m: hand(.6, -.7) }, 'io'], [720, { m: hand(0, 0) }]);
     add('happy-dom', 'The thumb of the hand curls in and flicks back up', 'testing, dom, browser, simulation, vitest, jest, headless, javascript', [
       { move: 'line', line: hand(0, 0) }, { move: 'soft', style: 'line', body: hand(0, 0) },
-      { style: 'solid', move: 'line', solid: hand(0, 0) }
+      { style: 'solid', move: 'line', solid: hand(0, 0), cuts: [{ d: crease }] },
+      { style: 'line', tone: 2, line: 'M14.75 14.5Q16.25 17.25 19 17.25' },
+      { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: crease }
     ], { line: curl, soft: curl });
   }
 
   /* hero-ui */
   add('hero-ui', 'The U rises like a cup and the I drops in beside it', 'react, component library, ui kit, nextui, tailwind, frontend, design system',
     badge(tile, [
-      glyph([[[6, 7], [6, 13.5], ...arc(9.25, 13.5, 3.25, 270, 90), [12.5, 7]]], { w: 2, move: 'u', pivot: [9.25, 17] }),
+      glyph([[[6, 7], ...arc(9.25, 13.5, 3.25, 270, 90), [12.5, 7]]], { w: 2, move: 'u', pivot: [9.25, 17] }),
       glyph([[[17, 7], [17, 17]]], { w: 2, move: 'i', pivot: [17, 17] })
     ]),
     { u: rest([200, { y: 1.5, sy: .85 }, 'io'], [400, { y: -2 }, 'io'], [560, { y: .5 }, 'io'], [680, {}]),
