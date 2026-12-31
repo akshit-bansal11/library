@@ -145,11 +145,11 @@
   {
     const hex = poly([[12, 2], [20.9, 7.2], [20.9, 16.8], [12, 22], [3.1, 16.8], [3.1, 7.2]], 1.5);
     /* the forked tree; w spreads its two branches */
-    const tree = (w = 0) => `M10.55 5.8H13.6C13.55 7.1 13.4 8.3 13.05 9.25C16.4 11.05 ${19 + w / 2} 13.8 ${20.6 + w * .3} ${16.9 - w * .3}L${18.2 + w} 18.2L${16.75 + w} 16.25L${14.9 + w} 19L${12.35 + w} 17.3L${14.6 + w / 2} 13.95L11.65 12L${9.65 - w / 2} 14.05L${11.8 - w} 17.3L${9.25 - w} 19L${7.45 - w} 16.35L${5.85 - w} 18.2L${3.4 - w * .3} ${16.9 - w * .3}C${5 - w / 2} 13.5 8 11.5 9.6 9.5C10.2 8.6 10.5 7.2 10.55 5.8Z`;
+    const tree = (w = 0, g = 0) => `M10.55 5.8H13.6C13.55 7.1 13.4 8.3 13.05 9.25C16.4 11.05 ${19 + w / 2} 13.8 ${20.6 + w * .3} ${16.9 - w * .3}L${18.2 + w} 18.2L${16.75 + w} 16.25L${14.9 + w} 19L${12.35 + w + g} 17.3L${14.6 + w / 2} 13.95L11.65 12L${9.65 - w / 2} 14.05L${11.8 - w - g} 17.3L${9.25 - w} 19L${7.45 - w} 16.35L${5.85 - w} 18.2L${3.4 - w * .3} ${16.9 - w * .3}C${5 - w / 2} 13.5 8 11.5 9.6 9.5C10.2 8.6 10.5 7.2 10.55 5.8Z`;
     /* the hexagon as one string, so the solid shape can morph with the tree */
     const whole = P([[12, 2], [20.9, 7.2], [20.9, 16.8], [12, 22], [3.1, 16.8], [3.1, 7.2]], 1.5);
     /* the same tree with the gap between its inner feet opened, for bold */
-    const wide = w => tree(w).replace(/12\.35|11\.8(?= 17\.3)|([0-9.]+)(?= 17\.3L)/g, v => n(+v > 12 ? +v + .45 : +v - .45));
+    const wide = w => tree(w, .45);
     const spread = f => morph([[220, f(.6)], [460, f(-.4)], [640, f(.2)]]);
     add('jsdom', 'The two branches of the tree spread apart and settle', 'testing, dom, node tree, headless browser, javascript, hexagon, simulation, logo', [
       { style: 'line', line: unbold(hex), body: hex },
