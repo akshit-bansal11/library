@@ -253,20 +253,18 @@
     const face = poly([[12.2, 12.4], [20.8, 7.3], [20.8, 16.7], [12, 22], [12, 12.8]], .8);
     const dollar = glyph([[[17.3, 13.3], [15.6, 12.9], [14.2, 14.1], [14.6, 15.5], [16.6, 16.1], [17.1, 17.4], [15.8, 18.8], [13.9, 19]], [[16.2, 11.6], [14.8, 20]]], { w: 1.1, move: 'd', pivot: [15.7, 15.8] });
     const cur = glyph([[[17.9, 17.1], [19.3, 16.3]]], { w: 1.2, move: 'cur', pivot: [18.6, 16.7] });
-    /* bold: the same dollar, set higher in the filled face; the cursor is a part of the same path, so it steps by morphing */
+    /* line, thin and bold: the dollar cut out of the filled face, set higher than in solid; the cursor is a part of the same path, so it steps by morphing */
     const big = [[[17.5, 12.4], [15.9, 12], [14.6, 13.1], [14.9, 14.5], [16.8, 15.1], [17.3, 16.3], [16.1, 17.5], [14.3, 17.7]], [[16.5, 10.3], [15.2, 19.4]]];
     const money = q => union(big.map((l, i) => [band(l, 1.15 + i * .004, q)]));
     const step = dx => q => union([[band([[18.4 + dx, 15.7], [19.1 + dx, 15.3]], 1.1, q)]]);
-    const filled = dx => (q, b) => b ? face(q) + money(q) + step(dx)(q) : '';
+    const filled = dx => q => face(q) + money(q) + step(dx)(q);
     add('bash', 'The prompt is typed: a letter appears and the cursor steps along', 'shell, terminal, command line, console, unix, script, prompt, linux', [
       { line: hex, solid: hex, width: 1.3 },
       { style: 'line', body: face },
-      { style: 'line', line: (q, b) => b ? '' : 'M20.6 7.4L12.4 12.3Q12 12.6 12 13.2V21.8' },
       { style: 'line', tone: 2, tones: ['normal', 'tritone'], move: 'bcur', fill: filled(0) },
-      { style: 'line', tones: ['duotone'], move: 'd', pivot: [15.7, 15], fill: (q, b) => b ? money(q) : '' },
-      { style: 'line', tones: ['duotone'], move: 'cur', fill: (q, b) => b ? step(0)(q) : '' },
+      { style: 'line', tones: ['duotone'], move: 'd', pivot: [15.7, 15], fill: money },
+      { style: 'line', tones: ['duotone'], move: 'cur', fill: step(0) },
       { style: 'solid', tone: 2, solid: face, cuts: cutsOf([dollar, cur]) },
-      ...[dollar, cur].map(lineOf).map(p => ({ ...p, line: (q, b) => b ? '' : at(p.line, q, b) }))
     ], { d: pop(0, 1.15, 320), cur: rest([300, {}, 'out'], [380, { x: .8 }], [700, { x: .8 }, 'io'], [820, {}]),
       bcur: rest([300, {}, 'out'], [380, { m: filled(.4) }], [700, { m: filled(.4) }, 'io'], [820, { m: filled(0) }]) });
   }
