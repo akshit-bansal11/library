@@ -157,7 +157,7 @@
       stroke(left, beatL), stroke(right, { tone: 2, ...beatR }),
       { style: 'solid', ...beatL, solid: lobeL },
       { style: 'solid', tone: 2, ...beatR, solid: lobeR }
-    ], { a: dip({ sy: 1.09, sx: 1.03 }, 40, 180), b: dip({ sy: 1.1, sx: 1.04 }, 230, 180) });
+    ], { a: dip({ sy: 1.04, sx: 1.04 }, 40, 180), b: dip({ sy: 1.06, sx: 1.02 }, 230, 180) });
   }
 
   {
@@ -274,15 +274,15 @@
   }
 
   {
-    const arm = k => open([polar(9.5, k * 120 - 30), polar(9.5, k * 120 + 30), polar(5.5, k * 120 + 222)], 1.25);
+    const arm = k => s => P([polar(9, k * 120 - 30), polar(9, k * 120 + 30), polar(5, k * 120 + 222)], s ? .8 : 1.5, false);
     const tri = r => poly([0, 1, 2].map(k => polar(r, k * 120 + 60)), .6);
     const hex = poly([0, 1, 2, 3, 4, 5].map(k => polar(10.25, k * 60 + 30)), 1.5);
-    const elbow = k => polar(9.5, k * 120 + 30);
+    const elbow = k => polar(9, k * 120 + 30);
     const slits = [0, 1, 2].map(k => [band([polar(4.5, k * 120 + 5), polar(8, k * 120 + 42)], 1.6), 'a' + k, elbow(k)]);
     const moves = {};
-    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 9 }, 'io'], [220 + k * 60, { r: -4 }, 'io'], [320 + k * 60, {}], [500, {}]];
+    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 6 }, 'io'], [220 + k * 60, { r: -3 }, 'io'], [320 + k * 60, {}], [500, {}]];
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
-      plate(tri(3)),
+      plate(poly([0, 1, 2, 3, 4, 5].map(k => polar(7.5, k * 60 + 30)), 1)),
       ...[0, 1, 2].map(k => stroke(arm(k), { tone: k === 2 ? 2 : 1, move: 'a' + k, pivot: elbow(k) })),
       { style: 'solid', solid: s => hex(s) + tri(3.75)(s), cuts: holes(slits) },
       ...inlay([[tri(2.75)]])
