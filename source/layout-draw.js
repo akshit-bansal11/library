@@ -181,6 +181,12 @@
       { move: 'spin', parts: [{ line: arc, solid: arc, width: 3.5, body: C(12, 12, 5.5) }, { tone: 2, fill: head }] }
     ], { spin: [[0, {}, io], [180, { r: 40 }, io], [760, { r: -372 }, io], [899, { r: -360 }], [900, {}]] }, 900);
   }
+  {
+    const arc = 'M18.75 12A6.75 6.75 0 1 1 16.77 7.23', head = pl([[19.5, 4.3], [19.7, 10.25], [13.75, 10]], .75);
+    add('rotate-cw', 'The ring unwinds clockwise behind its arrowhead and winds up again', 'Lucide rotate-cw, redrawn', 'redo, clockwise, turn right, rotate right, 90 degrees, quarter turn, spin', [
+      { move: 'spin', parts: [{ line: arc, solid: arc, width: 3.5, body: C(12, 12, 5.5) }, { tone: 2, fill: head }] }
+    ], { spin: [[0, {}, io], [180, { r: -40 }, io], [760, { r: 372 }, io], [899, { r: 360 }], [900, {}]] }, 900);
+  }
   const flip = (name, does, keys, turn, pivot, a, b, dash) => add(name, does, 'Lucide ' + name + '-2, redrawn', keys, [
     shape(a, { move: 'fold', pivot }), { line: b, solid: b, width: 1.5, tone: 3, solidTone: 2 },
     ...dash.map(d => ink(d, { tone: 2 }, 1.75))
@@ -450,4 +456,20 @@
     a: diag([[0, 0, io], [260, -1, inn], [480, 1.1, out], [580, .6, io], [800, 0], [900, 0]], [-1, 1]),
     b: diag([[0, 0, io], [260, -1, inn], [480, 1.1, out], [580, .6, io], [800, 0], [900, 0]], [1, -1])
   }, 900);
+  {
+    /* upright arrows: the top one as drawn, the bottom one mirrored */
+    const press = (m, move) => ({ move, parts: [
+      ink(L([12, m(2.25)], [12, m(6.25)])),
+      { tone: 2, style: 'line', line: ln([8.75, m(3.5)], [12, m(6.75)], [15.25, m(3.5)]) },
+      { tone: 2, style: 'solid', solid: pl([[8.5, m(3.25)], [15.5, m(3.25)], [12, m(7.25)]], .75) }
+    ] });
+    add('compress', 'The two arrows press in, the block gets thinner under them, then springs back', 'own', 'reduce size, minify, make smaller, squeeze, compact, optimise, shrink file, zip', [
+      shape(rc(3, 10, 21, 14, 1.5), { tone: 1, move: 'block' }),
+      press(y => y, 'top'), press(y => 24 - y, 'bottom')
+    ], {
+      block: [[0, {}, io], [300, { m: rc(2.5, 11.25, 21.5, 12.75, .75) }], [500, { m: rc(2.5, 11.25, 21.5, 12.75, .75) }, io], [680, { m: rc(3.25, 9.5, 20.75, 14.5, 1.75) }, io], [800, {}], [900, {}]],
+      top: [[0, {}, io], [300, { y: 1.25 }], [500, { y: 1.25 }, io], [680, { y: -.5 }, io], [800, {}], [900, {}]],
+      bottom: [[0, {}, io], [300, { y: -1.25 }], [500, { y: -1.25 }, io], [680, { y: .5 }, io], [800, {}], [900, {}]]
+    }, 900);
+  }
 }

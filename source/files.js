@@ -63,6 +63,18 @@
          edge: hid([50, { o: 0 }], [130, { o: 1 }], [310, { o: 1 }], [380, { o: 0 }]) });
   }
 
+  {
+    const pts = [[8.25, 15], [11, 17.75], [16, 12.25]];
+    add('keep-pages', 'The tick draws itself on the page and the corner gives a small nod', 'Lucide file-check, redrawn', 'keep pages, choose pages, selected, extract, approved, document, pdf, checked',
+      page([
+        { line: open(pts), move: 'tick' },
+        { hole: fat(pts, 2), move: 'grow', pivot: [8.25, 15] }
+      ], [], [], 'corner'),
+      { tick: [[0, {}, 'io'], [100, { d: 0 }], [140, { d: 0 }, 'io'], [360, {}], [500, {}]],
+        grow: [[0, {}, 'io'], [100, { s: 0 }], [140, { s: 0 }, 'out'], [360, { s: 1.08 }, 'io'], [420, {}], [500, {}]],
+        corner: [[0, {}], [330, {}, 'io'], [390, { s: .8 }, 'io'], [450, { s: 1.06 }, 'io'], [490, {}], [500, {}]] });
+  }
+
   add('file-down', 'The arrow drops down the page and lands on its foot', 'Lucide file-down, redrawn', 'download, export, receive, get, save, document, arrow, incoming',
     page([
       { line: join(L([12.25, 10.5], [12.25, 16]), open([[9.25, 13], [12.25, 16], [15.25, 13]])), hole: poly([[11.25, 10], [13.25, 10], [13.25, 13], [15.75, 13], [12.25, 16.75], [8.75, 13], [11.25, 13]], .5), move: 'arrow' },

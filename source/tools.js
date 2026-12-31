@@ -404,6 +404,35 @@
     });
   }
 
+  /* greyscale: three steps, empty, hatched and filled */
+  {
+    const square = rect(3, 3, 21, 21, 3);
+    const full = s => s ? box(15, 3, 21, 21) : 'M15 3H18Q21 3 21 6V18Q21 21 18 21H15Z';
+    const hatch = s => L([9.5, 10], [14.5, 5]) + L([9.5, 15], [14.5, 10]) + L([9.5, 20], [14.5, 15]);
+    const slits = s => [4.75, 8.875, 13].map(y => P([[10, y + 4], [14, y], [14, y + 2.25], [10, y + 6.25]])).join('');
+    const hole = rect(4.75, 4.75, 9, 19.25, 1.5);
+    const mid = rect(9, 4.75, 15, 19.25, 0), end = rect(15, 4.75, 19.25, 19.25, 1.5);
+    const DUO = ['duotone', 'tritone'];
+    icon({
+      name: 'greyscale', does: 'The colour drains step by step from left to right, then the steps come back', src: 'own',
+      keys: 'grayscale, black and white, desaturate, remove colour, monochrome, shades, gradient steps, filter',
+      act: 1200,
+      parts: [
+        shape(square, { cuts: [{ d: hole }, { d: slits }, { extra: true, d: mid, move: 'wipeMid', pivot: [9, 12] }, { extra: true, d: end, move: 'wipeEnd', pivot: [15, 12] }] }),
+        { tone: 3, style: 'line', move: 'mid', pivot: [15, 12], line: hatch },
+        { tone: 3, tones: DUO, style: 'solid', move: 'mid', pivot: [15, 12], solid: slits },
+        { tone: 2, style: 'line', move: 'end', pivot: [21, 12], fill: full },
+        { tone: 2, tones: DUO, style: 'solid', move: 'end', pivot: [21, 12], solid: full }
+      ],
+      moves: {
+        mid: [[0, {}], [80, {}, 'io'], [320, { sx: 0, o: 0 }], [760, { sx: 0, o: 0 }, 'io'], [960, {}], [1200, {}]],
+        end: [[0, {}], [340, {}, 'io'], [580, { sx: 0, o: 0 }], [920, { sx: 0, o: 0 }, 'io'], [1140, {}], [1200, {}]],
+        wipeMid: [[0, { o: 0, sx: 0 }], [80, { sx: 0 }, 'io'], [320, {}], [760, {}, 'io'], [960, { sx: 0 }], [961, { o: 0, sx: 0 }], [1200, { o: 0, sx: 0 }]],
+        wipeEnd: [[0, { o: 0, sx: 0 }], [340, { sx: 0 }, 'io'], [580, {}], [920, {}, 'io'], [1140, { sx: 0 }], [1141, { o: 0, sx: 0 }], [1200, { o: 0, sx: 0 }]]
+      }
+    });
+  }
+
   {
     const drop = s => s ? 'M12 2.5C8 8 5.5 11 5.5 14.5A6.5 6.5 0 0 0 18.5 14.5C18.5 11 16 8 12 2.5Z'
       : 'M11 4.25Q12 3 13 4.25C16.25 8.25 18.5 11.25 18.5 14.5A6.5 6.5 0 0 1 5.5 14.5C5.5 11.25 7.75 8.25 11 4.25Z';

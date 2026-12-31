@@ -23,6 +23,7 @@ bolt|Devices|E:battery_bolt W:Zap|The bolt jabs down, sparks leave its tip, and 
 usb|Devices||The plug pushes in
 plug|Devices||The plug meets the socket with a small spark
 power|Devices|E:power W:Power|The stem is pressed into the ring, the ring closes round it, then both spring back
+restart|Devices|W:restart|The stem is pressed in, the arrow ring runs round once and the stem comes back up
 power-off|Devices|W:PowerOff|The slash strikes down through the ring and the stem drops out of its gap, then slots back
 vibrate|Devices|E:set_vibrate|The phone buzzes and the side marks beat outward
 volume-keys|Devices|E:set_volume_keys|The upper key goes in and the plus reacts, then the lower key and the minus
@@ -42,6 +43,7 @@ reconnect|Connection|E:set_reconnect W:RefreshCw A:refresh|Both arrows chase eac
 globe|Connection|E:set_globe W:Globe|The meridians travel round as the globe turns
 qr-code|Connection|E:scan_qr_code|A scan line sweeps the code and the corners close in
 file|Files|E:file|The corner peels open toward the top right and folds back, smoothly
+keep-pages|Files|W:FileCheck|The tick draws itself on the page and the corner gives a small nod
 docs|Files|E:set_docs W:FileText|The page stays while each line shrinks to its left end and writes out again, one after another
 files|Files|W:Files|The two sheets slide apart, back up and front down, then close
 file-down|Files|W:FileDown|The arrow drops down the page and lands on its foot
@@ -97,6 +99,7 @@ annotate|Drawing and editing|E:annotate|The line runs out ahead, then the pen wr
 sign|Drawing and editing|E:sign|The old signature runs out ahead and a new one writes itself above the line
 undo|Drawing and editing|E:undo W:Undo2|The head pulls left and the tail unwinds round the bend, then springs back
 rotate-ccw|Drawing and editing|W:RotateCcw|The ring unwinds anticlockwise behind its arrowhead and winds up again
+rotate-cw|Drawing and editing|W:RotateCw|The ring unwinds clockwise behind its arrowhead and winds up again
 flip-horizontal|Drawing and editing|W:FlipHorizontal2|The left half folds over the centre line onto the right half and back
 flip-vertical|Drawing and editing|W:FlipVertical2|The top half folds down over the centre line onto the lower half and back
 crop|Drawing and editing|W:Crop|The two crop corners slide inward and the cut-off edges fall away
@@ -105,6 +108,7 @@ combine|Drawing and editing|W:Combine|Two squares slide over each other and join
 resize|Drawing and editing|W:Scaling|The corner handle is dragged outward and the inner frame stretches after it
 palette|Drawing and editing|E:set_palette W:Palette|The paint dots are dabbed in turn, pressing in and springing up
 opacity|Drawing and editing|E:set_opacity|The drop empties and fills back to half
+greyscale|Drawing and editing|W:greyscale|The colour drains step by step from left to right, then the steps come back
 shapes|Drawing and editing|E:set_shapes W:Shapes|Circle, square and triangle change places
 laser|Drawing and editing|E:tool_laser E:set_laser|The beam fires in pulses and the dot and splash marks flare at each hit
 laser-pen|Drawing and editing|E:tool_laser_pen|The button is pressed, the beam fires, and the dot flares
@@ -172,6 +176,7 @@ sound-wave|Media and sound|W:AudioWaveform|A swell travels along the line from l
 volume-up|Media and sound|E:volume_up W:Volume2 A:volume|Sound arcs leave the speaker one after another
 volume-down|Media and sound|E:volume_down|The outer sound shrinks back to one arc
 volume-mute|Media and sound|W:VolumeX|The cross folds away, a sound arc leaves, then the cross snaps back
+mono|Media and sound|W:mono|The cone pushes once and the single bar beside it grows and settles
 microphone|Media and sound|E:mic W:Mic A:mic|The sound level in the capsule rises and falls as someone speaks
 mic-off|Media and sound|A:mute|The slash pulls back, the microphone picks up sound, then the slash strikes again
 captions|Media and sound|W:Captions|Each word pops up in turn as it is spoken
@@ -284,6 +289,7 @@ rabbit|Nature|W:Rabbit|The ears prick up one after the other and the nose twitch
 grid-2x2|Layout and windows|W:Grid2x2|The cross lines slide apart and back, so the four panes trade size
 message-square|People and messages|W:MessageSquare R:mode-comment|The tail flicks out of the box and a typed line runs across
 collapse|Layout and windows|W:Minimize2|Two arrows drive toward each other along the diagonal and stop short of touching
+compress|Layout and windows|W:compress|The two arrows press in, the block gets thinner under them, then springs back
 box|Shopping and delivery|W:Box|The lid flaps swing open and drop shut
 sparkle|Data and AI|W:Sparkle|The four points stretch long and thin one way, then the other
 file-music|Files|W:FileMusic|The note on the page bounces on its stem as a beat plays

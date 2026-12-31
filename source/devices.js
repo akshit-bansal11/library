@@ -180,6 +180,23 @@
     });
   }
   {
+    const tw = ins(dot(9, 6.5, .5), dot(9, 6.5, 1.25));
+    tw.leaves[0] = { tone: 2, style: 'line', fill: dot(9, 6.5, 1.1) };
+    const cone = ins(C(9, 14.5, 3.25), C(9, 14.5, 3.75), { move: 'cone', pivot: [9, 14.5] });
+    icon({
+      name: 'mono', does: 'The cone pushes once and the single bar beside it grows and settles', src: 'Lucide speaker, redrawn',
+      keys: 'one channel, monaural, single speaker, sound, audio, downmix, output, not stereo',
+      parts: [
+        ...framed(rc(2.5, 2.5, 15.5, 21.5, 2.5), [tw, cone]),
+        bar(L([20.25, 11], [20.25, 18]), { move: 'mark', pivot: [20.25, 14.5] })
+      ],
+      moves: {
+        cone: [[0, {}, 'in'], [90, { s: .7 }, 'out'], [170, { s: 1.3 }, 'io'], [290, { s: .95 }, 'io'], [370, {}], [500, {}]],
+        mark: [[0, {}], [120, {}, 'out'], [220, { sy: 1.6 }, 'io'], [330, { sy: .8 }, 'io'], [420, {}], [500, {}]]
+      }
+    });
+  }
+  {
     const led = ins(C(16.5, 14, 1.25), C(16.5, 14, 1.75), { move: 'led', pivot: [16.5, 14] }, 3);
     const slot = ins(L([6.5, 14], [10.5, 14]), S([[6, 14], [11, 14]], 1.75));
     icon({
@@ -397,6 +414,24 @@
       stem: [[0, {}, 'io'], [240, { y: 3.5 }], [430, { y: 3.5 }, 'io'], [620, { y: -.6 }, 'io'], [760, {}], [800, {}]]
     }
   });
+  {
+    const ring = 'M17.48 6.52A7.75 7.75 0 1 1 6.52 6.52';
+    const head = pl([[4.4, 5], [8.6, 4.4], [8, 8.6]], .75, true);
+    icon({
+      name: 'restart', does: 'The stem is pressed in, the arrow ring runs round once and the stem comes back up', src: 'own',
+      keys: 'reboot, restart computer, power cycle, start again, relaunch, shutdown, system, reset',
+      act: 900,
+      parts: [
+        { body: C(12, 12, 7.75) },
+        { move: 'spin', parts: [bar(ring, { tone: 1 }), { tone: 1, style: 'line', line: head, fill: head }, { tone: 1, style: 'solid', solid: head }] },
+        bar(L([12, 3], [12, 11.5]), { move: 'stem' })
+      ],
+      moves: {
+        stem: [[0, {}, 'io'], [160, { y: 3 }], [620, { y: 3 }, 'io'], [780, { y: -.6 }, 'io'], [860, {}], [900, {}]],
+        spin: [[0, {}], [140, {}, 'io'], [400, { r: 180, s: .9 }, 'io'], [660, { r: 360 }], [900, { r: 360 }]]
+      }
+    });
+  }
   {
     const line = ins(L([3, 14.5], [21, 14.5]), S([[3, 14.5], [21, 14.5]], 1.25));
     const mid = ins(L([12, 15], [12, 20]), rc(11.375, 15.125, 12.625, 20, 0));
