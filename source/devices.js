@@ -416,7 +416,7 @@
   });
   {
     const ring = 'M17.48 6.52A7.75 7.75 0 1 1 5.29 8.13';
-    const head = pl([[2.75, 6.75], [7.5, 4.25], [7.75, 9.5]], .75, true);
+    const head = pl([[3.6, 6.75], [7.6, 4.5], [7.8, 9.25]], .75, true);
     const tip = pl([[2, 6.25], [7.9, 3.5], [8.5, 10]], .75, true);
     icon({
       name: 'restart', does: 'The stem is pressed in, the arrow ring runs round once and the stem comes back up', src: 'own',
