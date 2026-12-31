@@ -771,4 +771,27 @@
       }
     });
   }
+
+  /* scissors: Lucide's two blades, each a handle ring and one straight edge through the rivet at 12,12 */
+  {
+    const ring = y => s => s ? box(3, y - 3, 9, y + 3) : C(6, y, 3);
+    /* in sharp the shank leaves the corner of the square handle, not the circle's edge */
+    const upper = s => ring(6)(s) + L(s ? [9, 9] : [8.12, 8.12], [12, 12]) + L([14.8, 14.8], [20, 20]);
+    const lower = s => ring(18)(s) + L([20, 4], s ? [9, 15] : [8.12, 15.88]);
+    const dashes = L([14.5, 12], [15.75, 12]) + L([17.75, 12], [19, 12]) + L([21, 12], [22.25, 12]);
+    const snip = k => [[0, {}, 'io'], [130, { r: 12 * k }, 'in'], [210, { r: -25 * k }], [280, { r: -25 * k }, 'io'], [360, { r: 8 * k }, 'io'], [480, {}], [500, {}]];
+    icon({
+      name: 'scissors', does: 'The blades open and snip shut along a dotted line', src: 'Lucide scissors, redrawn',
+      keys: 'cut, snip, trim, clip, crop, shears, divide, coupon',
+      parts: [
+        { tone: 1, move: 'upper', pivot: [12, 12], body: ring(6), line: upper, solid: upper, width: 2.5 },
+        { tone: 2, move: 'lower', pivot: [12, 12], body: ring(18), line: lower, solid: lower, width: 2.5 },
+        { extra: true, tone: 3, move: 'dashes', line: dashes, solid: dashes, width: 1.75 }
+      ],
+      moves: {
+        upper: snip(1), lower: snip(-1),
+        dashes: [[0, { o: 0 }], [60, { o: 1 }], [360, { o: 1 }], [440, { o: 0 }], [500, { o: 0 }]]
+      }
+    });
+  }
 }
