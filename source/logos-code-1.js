@@ -253,16 +253,22 @@
     const face = poly([[12.2, 12.4], [20.8, 7.3], [20.8, 16.7], [12, 22], [12, 12.8]], .8);
     const dollar = glyph([[[17.3, 13.3], [15.6, 12.9], [14.2, 14.1], [14.6, 15.5], [16.6, 16.1], [17.1, 17.4], [15.8, 18.8], [13.9, 19]], [[16.2, 11.6], [14.8, 20]]], { w: 1.1, move: 'd', pivot: [15.7, 15.8] });
     const cur = glyph([[[17.9, 17.1], [19.3, 16.3]]], { w: 1.2, move: 'cur', pivot: [18.6, 16.7] });
+    /* bold: the same dollar, set higher in the filled face; the cursor is a part of the same path, so it steps by morphing */
+    const big = [[[17.5, 12.4], [15.9, 12], [14.6, 13.1], [14.9, 14.5], [16.8, 15.1], [17.3, 16.3], [16.1, 17.5], [14.3, 17.7]], [[16.5, 10.3], [15.2, 19.4]]];
+    const money = q => union(big.map((l, i) => [band(l, 1.15 + i * .004, q)]));
+    const step = dx => q => union([[band([[18.4 + dx, 15.7], [19.1 + dx, 15.3]], 1.1, q)]]);
+    const filled = dx => (q, b) => b ? face(q) + money(q) + step(dx)(q) : '';
     add('bash', 'The prompt is typed: a letter appears and the cursor steps along', 'shell, terminal, command line, console, unix, script, prompt, linux', [
       { line: hex, solid: hex, width: 1.3 },
       { style: 'line', body: face },
-      { style: 'line', line: 'M20.6 7.4L12.4 12.3Q12 12.6 12 13.2V21.8' },
+      { style: 'line', line: (q, b) => b ? '' : 'M20.6 7.4L12.4 12.3Q12 12.6 12 13.2V21.8' },
+      { style: 'line', tone: 2, tones: ['normal', 'tritone'], move: 'bcur', fill: filled(0) },
+      { style: 'line', tones: ['duotone'], move: 'd', pivot: [15.7, 15], fill: (q, b) => b ? money(q) : '' },
+      { style: 'line', tones: ['duotone'], move: 'cur', fill: (q, b) => b ? step(0)(q) : '' },
       { style: 'solid', tone: 2, solid: face, cuts: cutsOf([dollar, cur]) },
-      ...bolden([dollar, cur].map(lineOf), 0, [
-        bS(13.4, 12.8, 17.2, 19),
-        bBox(17.8, 16.6, 19.4, 18.2)
-      ])
-    ], { d: pop(0, 1.15, 320), cur: rest([300, {}, 'out'], [380, { x: .8 }], [700, { x: .8 }, 'io'], [820, {}]) });
+      ...[dollar, cur].map(lineOf).map(p => ({ ...p, line: (q, b) => b ? '' : at(p.line, q, b) }))
+    ], { d: pop(0, 1.15, 320), cur: rest([300, {}, 'out'], [380, { x: .8 }], [700, { x: .8 }, 'io'], [820, {}]),
+      bcur: rest([300, {}, 'out'], [380, { m: filled(.4) }], [700, { m: filled(.4) }, 'io'], [820, { m: filled(0) }]) });
   }
 
   /* bootstrap */
@@ -315,9 +321,10 @@
     const boldRing = (x, ro, ri) => () => cee(x, ro, ri);
     const stroke = (x, r) => { const k = r * Math.SQRT1_2; return `M${n(x + k)} ${n(12 + k)}A${r} ${r} 0 1 1 ${n(x + k)} ${n(12 - k)}`; };
     /* puts another line, about its own pivot, in place of the one at parts[i] */
-    const relined = (parts, list) => parts.map((p, i) => list[i] ? { ...p, pivot: [list[i][1], 12], line: (s, b) => b ? '' : list[i][0] } : p);
-    const cross = x => `M${n(x - 1.1)} 12H${n(x + 1.1)}M${x} 10.9V13.1`;
-    const plus = (x, i) => glyph([[[x - 1.15, 12], [x + 1.15, 12]], [[x, 10.85], [x, 13.15]]], { w: 1.2, move: 'p' + i, pivot: [x, 12] });
+    const relined = (parts, list) => parts.map((p, i) => list[i] ? { ...p, pivot: [list[i][1], 12], line: (s, b) => b ? '' : at(list[i][0], s, b) } : p);
+    const cross = x => s => { const h = arm(s, 1.1); return `M${n(x - h)} 12H${n(x + h)}M${x} ${n(12 - h)}V${n(12 + h)}`; };
+    const arm = (s, a) => s ? 1.6 : a;
+    const plus = (x, i) => glyph(s => { const h = arm(s, 1.15); return [[[x - h, 12], [x + h, 12]], [[x, 12 - h], [x, 12 + h]]]; }, { w: 1.2, move: 'p' + i, pivot: [x, 12] });
     const boldPlus = x => { const a = 1.55, h = .65, y = 12; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .2); };
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
       relined(bolden(badge(hexagon, [ring(8.9, 4.7, 2.3), plus(14.3, 0), plus(18.3, 1)]), 2, [boldRing(9, 4.9, 2.2), boldPlus(14.5), boldPlus(18.3)]),
