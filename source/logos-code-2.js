@@ -81,7 +81,8 @@
     add('intellij-idea', 'The two letters are typed in turn as the cursor bar steps along under them', 'ide, jetbrains, java, editor, kotlin, development, code, logo', [
       { style: 'line', tone: 3, move: 'back', line: unbold(splash), body: unbold(splash) },
       { style: 'line', tone: 3, move: 'back', fill: (s, bold) => bold ? splash(s, bold) + gap(s, bold) : '' },
-      { style: 'line', fill: inBold(typed()), body: inBold(block), move: 'ty' },
+      { style: 'line', fill: inBold(typed()), move: 'ty' },
+      { style: 'line', body: inBold(block) },
       { style: 'solid', tone: 3, move: 'back', solid: splash, cuts: [{ d: gap }] },
       ...badge(rect(6, 6, 18, 18, .75), [
         { line: (s, bold) => bold ? L([8.4, 8], [8.4, 11.4]) : L([7.9, 7.8], [9.4, 7.8]) + L([8.65, 7.8], [8.65, 11.5]) + L([7.9, 11.5], [9.4, 11.5]), shape: poly(serif, .15), move: 'i', pivot: [8.6, 11.9] },
