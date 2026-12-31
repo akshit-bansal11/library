@@ -405,8 +405,8 @@
   }
 
   add('vite', 'The bolt strikes down and its lower tip flashes', 'build tool, dev server, bundler, frontend, fast, javascript, lightning', [
-    ...[{ style: 'line', line: poly([[3, 3.25], [21, 3.25], [12, 21]], 2), body: poly([[3, 3.25], [21, 3.25], [12, 21]], 2) }],
-    { style: 'solid', solid: poly([[3, 3.25], [21, 3.25], [12, 21]], 2), cuts: [{ d: poly([[10.5, 5.5], [15.25, 5.5], [13.5, 9.25], [16, 9.25], [10.75, 16.5], [11.5, 11.75], [8.75, 11.75]], .4), move: 'zap', pivot: [12, 5.5] }] },
+    ...[{ style: 'line', line: poly([[3, 3.25], [21, 3.25], [12, 20.5]], 2), body: poly([[3, 3.25], [21, 3.25], [12, 20.5]], 2) }],
+    { style: 'solid', solid: poly([[3, 3.25], [21, 3.25], [12, 20.5]], 2), cuts: [{ d: poly([[10.5, 5.5], [15.25, 5.5], [13.5, 9.25], [16, 9.25], [10.75, 16.5], [11.5, 11.75], [8.75, 11.75]], .4), move: 'zap', pivot: [12, 5.5] }] },
     ...[{ style: 'line', tone: 2 }, { style: 'solid', tone: 2, tones: ['duotone', 'tritone'] }].map(o => ({
       ...o, fill: poly([[10.5, 5.75], [15.25, 5.75], [13.5, 9.25], [16, 9.25], [10.75, 16.5], [11.5, 11.75], [8.75, 11.75]], .4), move: 'zap', pivot: [12, 5.5] })),
     spark('l', L([8, 20.5], [4.5, 21.75]) + L([6.5, 17], [3, 17])),
@@ -436,13 +436,13 @@
     const d = (x, tip) => s => code(x, tip, s);
     const ribbon = x => s => P([[16.5, 2], [16.5, 7.75], [11, 12], [16.5, 16.25], [16.5, 22], [7.5 + x, 13.75], [4 + x, 16.5], [2 + x, 15], [5.25 + x, 12], [2 + x, 9], [4 + x, 7.5], [7.5 + x, 10.25]], s ? 0 : .5);
     const panel = poly([[16.5, 2], [22, 4.5], [22, 19.5], [16.5, 22]], .5);
-    const fold = [[0, {}, 'io'], [200, { m: d(3, 11) }, 'io'], [380, { m: d(-.25, 11) }, 'io'], [480, { m: d(0, 11) }, 'io'], [640, { m: d(0, 15.75) }, 'io'], [820, {}], [900, {}]];
+    const fold = [[0, {}, 'io'], [200, { m: d(3, 11) }, 'io'], [380, { m: d(0, 11) }, 'io'], [480, { m: d(0, 11) }, 'io'], [640, { m: d(0, 15.75) }, 'io'], [820, {}], [900, {}]];
     add('vs-code', 'The ribbon folds in from the left and the side panel shuts', 'visual studio code, editor, ide, microsoft, developer, code, text editor', [
       { style: 'line', line: d(0, 11), body: d(0, 11), move: 'fold' },
       { style: 'solid', tones: ['normal'], solid: d(0, 11), move: 'fold' },
       { style: 'solid', tones: ['duotone', 'tritone'], solid: ribbon(0), move: 'side' },
       { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: panel }
-    ], { fold, side: [[0, {}, 'io'], [200, { m: ribbon(3) }, 'io'], [380, { m: ribbon(-.25) }, 'io'], [480, { m: ribbon(0) }, 'io'], [640, {}], [900, {}]] });
+    ], { fold, side: [[0, {}, 'io'], [200, { m: ribbon(3) }, 'io'], [380, { m: ribbon(0) }, 'io'], [480, { m: ribbon(0) }, 'io'], [640, {}], [900, {}]] });
   }
 
   {
@@ -458,9 +458,9 @@
 
   add('yt-dlp', 'The prompt jumps, the letters hop and the l drops like a download', 'youtube, downloader, video, command line, terminal, media, prompt, cli', free([
     glyph([[[3, 3.5], [5.75, 6], [3, 8.5]]], { w: 1.9, tone: 2, move: 'go', pivot: [4.5, 6] }),
-    glyph([arc(5.25, 14.5, 2.75, 0, 360), [[8, 5.5], [8, 17.25]]], { w: 1.9, tone: 1, move: 'd', pivot: [6, 17.25] }),
+    glyph([arc(5.25, 14.5, 2.75, 112, 428), [[8, 5.5], [8, 17.25]]], { w: 1.9, tone: 1, move: 'd', pivot: [6, 17.25] }),
     glyph([[[12, 5.5], [12, 17.25]]], { w: 1.9, tone: 3, move: 'l', pivot: [12, 17.25] }),
-    glyph([arc(18.75, 14.5, 2.75, 0, 360), [[16, 11.75], [16, 20.75]]], { w: 1.9, tone: 1, move: 'p', pivot: [18, 14.5] })
+    glyph([arc(18.75, 14.5, 2.75, 292, 608), [[16, 11.75], [16, 20.75]]], { w: 1.9, tone: 1, move: 'p', pivot: [18, 14.5] })
   ], .92), { go: rest([120, { x: -1 }, 'io'], [240, { x: 1.75 }, 'io'], [360, {}]), d: hop(180, -2), p: hop(330, -2),
     l: rest([400, {}, 'io'], [540, { y: -2.5 }, 'in'], [660, { y: 2.5 }, 'out'], [770, { y: -.6 }, 'io'], [860, {}]) });
 }
