@@ -53,7 +53,7 @@
     const near = 'M13 7Q17.5 7 17.5 11.5', far = 'M13 3Q21.5 3 21.5 11.5';
     const ring = t => hid(1000, [t, { o: 0, x: -2.5, y: 2.5, s: .6 }, 'out'], [t + 80, { o: 1, x: -1, y: 1 }, 'out'], [t + 260, { o: 1 }], [t + 380, { o: 1, x: .5, y: -.5 }], [t + 470, { o: 0, x: .8, y: -.8 }]);
     const shake = [[0, {}, 'io']];
-    [-6, 6, -6, 6, -4, 4, -2].forEach((r, i) => shake.push([90 + i * 90, { r }, 'io']));
+    [-6, 6, -6, 6, -4, 4, -2].forEach((r, i) => shake.push([90 + i * 90, { r, s: .94 }, 'io']));
     add('call', 'The handset shakes as it rings while two ring marks leave the earpiece', 'own',
       'phone, telephone, dial, ring, contact, voice, handset, support line', 1000, [
         { move: 'shake', pivot: [10, 14], parts: two({ line: set, body: set, solid: set }, [ear], [mouth]) },
@@ -82,15 +82,16 @@
   }
 
   {
-    const bubble = (x, y) => s => s ? `M21 17H7L${Math.max(x, 3)} ${Math.min(y, 21)}V3H21Z` : `M21 15Q21 17 19 17H7L${x} ${y}V5Q3 3 5 3H19Q21 3 21 5Z`;
+    const bubble = (x, y) => s => s ? `M21 17H7L${Math.max(x, 3.5)} ${Math.min(y, 20)}V3H21Z` : `M21 15Q21 17 19 17H7L${x} ${y}V5Q3 3 5 3H19Q21 3 21 5Z`;
     const rest = bubble(3, 21);
     const typed = L([7.5, 10], [16.5, 10]);
     add('message-square', 'The tail flicks out of the box and a typed line runs across', 'Lucide message-square, redrawn',
       'chat, comment, speech bubble, reply, text, conversation, sms, discussion', 1100, [
-        ...two({ move: 'tail', line: rest, body: rest, solid: rest, cuts: [{ extra: true, d: rect(7, 8.9, 17, 11.1, 1), move: 'type', pivot: [7, 10] }] }, [poly([[4.5, 13], [7.5, 15.5], [4.5, 17]], .4)]),
+        ...two({ move: 'tail', line: rest, body: rest, solid: rest, cuts: [{ extra: true, d: rect(7, 8.9, 17, 11.1, 1), move: 'type', pivot: [7, 10] }] }, [poly([[4.5, 13], [7.5, 15.5], [4.5, 17]], .4), { move: 'hold' }]),
         { extra: true, tone: 2, style: 'line', move: 'type', pivot: [7.5, 10], line: typed }
       ], {
         tail: [[0, {}, 'io'], [120, { m: bubble(5.5, 18.5) }, 'out'], [260, { m: bubble(1.9, 22.2) }, 'io'], [380, { m: bubble(3.8, 20.4) }, 'io'], [480, {}], [1100, {}]],
+        hold: [[0, {}], [1100, {}]],
         type: hid(1100, [330, { o: 0, sx: 0 }], [340, { sx: 0 }, 'linear'], [480, { sx: .34 }], [540, { sx: .34 }], [640, { sx: .67 }], [700, { sx: .67 }], [800, {}], [960, {}], [1060, { o: 0 }])
       });
   }
@@ -153,7 +154,7 @@
   }
 
   {
-    const bubble = poly([[2.5, 3], [21.5, 3], [21.5, 17.5], [11.5, 17.5], [5.5, 21.5], [6.5, 17.5], [2.5, 17.5]], 3);
+    const bubble = s => P([[2.5, 3], [21.5, 3], [21.5, 17.5], [11.5, 17.5], s ? [6, 20.25] : [5.5, 21.5], [6.5, 17.5], [2.5, 17.5]], R(s, 3));
     const why = s => P([[6.5, 7], [9, 10.25], [11.5, 7]], 0, false) + L([9, 10.25], [9, 13.75]);
     const bang = L([16, 6.75], [16, 10]), dot = C(16, 13.5, 1.25);
     const fatY = poly([[5.25, 6.75], [7.25, 6.25], [9, 8.75], [10.75, 6.25], [12.75, 6.75], [10, 10.75], [10, 14], [8, 14], [8, 10.75]], .4);
@@ -236,7 +237,7 @@
   }
 
   {
-    const stone = s => P([[6, 3], [18, 3], [22, 9], [12, s ? 21.25 : 22], [2, 9]], R(s, 1));
+    const stone = s => P([[6, 3], [18, 3], [s ? 21.25 : 22, 9], [12, s ? 21 : 22], [s ? 2.75 : 2, 9]], R(s, 1));
     const facets = [
       poly([[5.75, 5], [7.5, 5], [6.5, 8], [3.75, 8]], .3),
       poly([[11, 5], [13, 5], [14, 8], [10, 8]], .3),
@@ -288,7 +289,7 @@
 
   {
     const c = [11, 13];
-    const outer = C(...c, 9), mid = C(...c, 4.75);
+    const outer = C(...c, 8.75), mid = C(...c, 4.75);
     const shaft = L(c, [19.5, 4.5]);
     const flights = L([18, 3.5], [18, 6], [20.5, 6]);
     const gap = poly([[10, 12], [17.5, 4.5], [17.5, 2], [19, 2], [19, 3], [20, 2], [22, 4], [21, 5], [22, 5], [22, 6.5], [19.5, 6.5], [12, 14]], .3);
@@ -303,7 +304,7 @@
         arrow: [[0, {}, 'io'], [200, { s: .3 }], [330, { s: .3 }, 'in'], [480, { s: 1.08 }, 'out'], [560, {}], [1100, {}]],
         quiver: [[0, {}], [470, {}, 'io'], [540, { r: 5 }, 'io'], [610, { r: -5 }, 'io'], [680, { r: 4 }, 'io'], [750, { r: -2 }, 'io'], [820, {}], [1100, {}]],
         mid: [[0, {}], [470, {}, 'out'], [570, { s: 1.18 }, 'io'], [690, { s: .94 }, 'io'], [790, {}], [1100, {}]],
-        outer: [[0, {}], [560, {}, 'out'], [660, { s: 1.04 }, 'io'], [780, { s: .97 }, 'io'], [880, {}], [1100, {}]]
+        outer: [[0, {}], [560, {}, 'out'], [660, { s: 1.02 }, 'io'], [780, { s: .97 }, 'io'], [880, {}], [1100, {}]]
       });
   }
 
@@ -329,8 +330,9 @@
 
   /* data and AI */
   {
-    const spikes = open([[6, 12], [9, 3.5], [15, 20.5], [18, 12]], .5);
-    const under = join(poly([[6, 12], [9, 3.5], [12, 12]], .3), poly([[12, 12], [15, 20.5], [18, 12]], .3));
+    const tall = (s, y) => s ? 12 + (y - 12) * .82 : y;
+    const spikes = s => P([[6, 12], [9, tall(s, 3.5)], [15, tall(s, 20.5)], [18, 12]], R(s, .5), false);
+    const under = s => P([[6, 12], [9, tall(s, 3.5)], [12, 12]], R(s, .3)) + P([[12, 12], [15, tall(s, 20.5)], [18, 12]], R(s, .3));
     add('activity', 'A pulse runs along the trace and the beat jumps as it passes', 'Lucide activity, redrawn',
       'heartbeat, pulse, monitor, health, live, vitals, status, performance', 1100, [
         { move: 'beat', parts: [{ line: spikes, body: under }, ink(spikes, { tone: 1, style: 'solid' })] },
