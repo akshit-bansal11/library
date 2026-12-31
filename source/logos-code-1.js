@@ -194,24 +194,12 @@
     const a = [arc(4.9, 10.6, 1.8, 0, 360), [[6.7, 8.5], [6.7, 12.4]], [[3.1, 7], [4.8, 6.3], [6.2, 6.8], [6.7, 8.5]]];
     const w = [[[9.1, 6.4], [10.6, 12.2], [12.3, 6.6], [14, 12.2], [15.5, 6.4]]];
     const s = [[[21.2, 7], [19.6, 6.4], [18, 6.9], [17.9, 8.4], [19.3, 9.2], [20.9, 9.9], [21.2, 11.1], [20, 12.2], [18.6, 12.3], [17.3, 11.5]]];
-    const boldA = flat([[2, 5], [7.6, 5], [7.6, 13], [2, 13], [2, 8.2], [5.8, 8.2], [5.8, 6.6], [2, 6.6]]);
-    const bold = [
-      q => boldA(q) + 'M3.7 9.8V11.4H5.8V9.8Z',
-      flat([[8.3, 5], [10, 5], [10.75, 9.8], [11.45, 5], [13.15, 5], [13.85, 9.8], [14.6, 5], [16.3, 5], [14.9, 13], [13.2, 13], [12.3, 8.2], [11.4, 13], [9.7, 13]], .25),
-      bS(17.2, 5, 22, 13)
-    ];
-    const letter = (lines, i, x) => {
-      const d = lines.map(l => P(l, 0, false)).join('');
-      return [
-        S((q, b) => b ? '' : d, 1.7, { move: 'l' + i, pivot: [x, 9.5] }),
-        { style: 'line', move: 'l' + i, pivot: [x, 9.5], fill: (q, b) => b ? bold[i](q) : '' },
-      ];
-    };
+    const letter = (lines, i, x) => S(lines.map(l => P(l, 0, false)).join(''), 1.7, { move: 'l' + i, pivot: [x, 9.5] });
     const smile = P(cub([2.6, 14.6], [7, 18.6], [13.5, 18.8], [18.6, 16.2]), 0, false);
     const head = q => P([[18.4, 14.6], [21.3, 14.5], [20.6, 17.6]], R(q, .8), false);
     add('aws', 'The three letters hop in turn and the smile arrow grins wider', 'amazon, cloud, web services, hosting, server, infrastructure, smile', [
       { style: 'line', move: 'l0', pivot: [4.9, 9.5], body: C(4.9, 10.6, 1.8) },
-      ...letter(a, 0, 4.9), ...letter(w, 1, 12.3), ...letter(s, 2, 19.3),
+      letter(a, 0, 4.9), letter(w, 1, 12.3), letter(s, 2, 19.3),
       S(smile, 1.8, { tone: 2, move: 'grin', pivot: [12, 16] }),
       S(head, 1.8, { tone: 2, move: 'grin', pivot: [12, 16] }),
       { style: 'line', move: 'grin', pivot: [12, 16], body: 'M18.4 14.6L21.3 14.5L20.6 17.6Z' }
@@ -297,10 +285,10 @@
 
     const ring = (x, ro, ri) => ({ line: cee(x, ro, ri), shape: () => cee(x, ro, ri), move: 'c', pivot: [x, 12] });
     const boldRing = (x, ro, ri) => () => cee(x, ro, ri);
-    const plus = (x, i) => glyph([[[x - 1.25, 12], [x + 1.25, 12]], [[x, 10.75], [x, 13.25]]], { w: 1.2, move: 'p' + i, pivot: [x, 12] });
-    const boldPlus = x => { const a = 1.6, h = .65, y = 12; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .2); };
+    const plus = (x, i) => glyph([[[x - 1.15, 12], [x + 1.15, 12]], [[x, 10.85], [x, 13.15]]], { w: 1.2, move: 'p' + i, pivot: [x, 12] });
+    const boldPlus = x => { const a = 1.55, h = .65, y = 12; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .2); };
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
-      bolden(badge(hexagon, [ring(9.9, 5.4, 2.6), plus(14.8, 0), plus(18.4, 1)]), 2, [boldRing(9.9, 5.6, 2.5), boldPlus(14.6), boldPlus(18.3)]),
+      bolden(badge(hexagon, [ring(8.9, 4.7, 2.3), plus(14.3, 0), plus(18.3, 1)]), 2, [boldRing(9, 4.9, 2.2), boldPlus(14.5), boldPlus(18.3)]),
       { c: pop(0, 1.05), p0: rest([150, {}, 'io'], [300, { s: 1.35, r: 90 }, 'io'], [420, { r: 90 }]), p1: rest([420, {}, 'io'], [570, { s: 1.35, r: 90 }, 'io'], [690, { r: 90 }]) });
     const bar = (pts, move) => glyph([pts], { w: 1.2, move, pivot: [17, 12] });
     add('c-sharp', 'The four strokes of the sharp are struck one after another', 'csharp, dotnet, programming language, microsoft, code, hash, sharp',
@@ -359,9 +347,9 @@
 
   /* css3 */
   {
-    const three = s => P([[6.45, 5.7], [17.5, 5.7], [16.55, 16.55], [12, 18.1], [7.5, 16.8], [7.2, 13.45], [9.4, 13.45], [9.55, 15.2], [12, 15.9], [14.45, 15.2], [14.7, 12.35], [7.1, 12.35], [6.9, 10.15], [14.9, 10.15], [15.1, 7.9], [6.65, 7.9]], s ? 0 : .3);
+    const three = glyph([[[7, 6.8], [16.3, 6.8], [15.45, 15.9], [12, 17], [8.45, 15.9], [8.3, 14.2]], [[8, 11.2], [15.9, 11.2]]], { w: 1.8, move: 'three', pivot: [12, 12] });
     add('css3', 'The 3 lifts off the shield and is stamped back onto it', 'stylesheet, web, style, frontend, html, shield, design', [
-      ...bolden(badge(poly([[3.2, 2], [20.8, 2], [19.2, 20], [12, 22], [4.8, 20]], 1), [{ line: three, shape: three, move: 'three', pivot: [12, 12] }], { move: 'give', pivot: [12, 22] }), 2, [three])
+      ...bolden(badge(poly([[3.2, 2], [20.8, 2], [19.2, 20], [12, 22], [4.8, 20]], 1), [three], { move: 'give', pivot: [12, 22] }), 2, [s => P([[6.2, 5.6], [17.6, 5.6], [16.5, 16.7], [12, 18.2], [7.4, 16.8], [7.2, 13.8], [9.4, 13.8], [9.55, 15.2], [12, 16], [14.4, 15.2], [14.65, 12.4], [7.1, 12.4], [6.9, 10.1], [14.85, 10.1], [15.05, 7.9], [6.4, 7.9]], s ? 0 : .3)])
     ], { three: rest([220, { s: 1.12, y: -.8 }, 'in'], [380, { s: .85 }, 'out'], [520, { s: 1.05 }, 'io'], [660, {}]),
       give: rest([370, {}, 'out'], [460, { sx: 1.03, sy: .95 }, 'io'], [720, {}]) });
   }
@@ -376,7 +364,7 @@
     { l0: hop(0, -3, 450), l1: hop(150, -3, 450), l2: hop(300, -3, 450) });
 
   const ee = (x, w, y, Y) => [[[x + w, y], [x, y], [x, Y], [x + w, Y]], [[x, (y + Y) / 2], [x + w * .85, (y + Y) / 2]]];
-  const en = (x, w, y, Y) => [[[x, Y], [x, y]], [[x, y], [x + w, Y]], [[x + w, Y], [x + w, y]]];
+  const en = (x, w, y, Y) => [[[x, y], [x + w, Y]], [[x, Y], [x, y]], [[x + w, Y], [x + w, y]]];
   /* bold letters are filled and a little taller */
   const word = (name, does, keys, y, Y, list, dot, bold) => {
     const spot = C(dot, Y - .2, 1);
