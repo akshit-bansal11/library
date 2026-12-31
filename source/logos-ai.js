@@ -146,10 +146,19 @@
     ], moves);
   }
 
-  add('lovable', 'The two lobes swell one after the other like a heartbeat', 'ai, app builder, heart, vibe coding, web apps, love, generator, logo', [
-    shape(pick('M3.5 20V8.5a5.25 5.25 0 0 1 10.5 0V21H4.5Q3.5 21 3.5 20Z', 'M3.5 21V8.5a5.25 5.25 0 0 1 10.5 0V21Z'), { move: 'a', pivot: [8.75, 12] }),
-    shape(pick('M14 9.5h1.75a5.75 5.75 0 0 1 0 11.5H14Z', 'M14 9.5h1.75a5.75 5.75 0 0 1 5.75 5.75V21H14Z'), { tone: 2, move: 'b', pivot: [16.5, 15.25] })
-  ], { a: dip({ s: 1.09 }, 40, 180), b: dip({ s: 1.12 }, 230, 180) });
+  {
+    const left = pick('M3.5 20V8.5a5.25 5.25 0 0 1 10.5 0V9.5', 'M3.5 21V8.5a5.25 5.25 0 0 1 10.5 0V9.5');
+    const right = pick('M14 9.5h1.75a5.75 5.75 0 0 1 0 11.5H4.5Q3.5 21 3.5 20', 'M14 9.5h1.75a5.75 5.75 0 0 1 5.75 5.75V21H3.5');
+    const lobeL = pick('M3.5 20V8.5a5.25 5.25 0 0 1 10.5 0V21H4.5Q3.5 21 3.5 20Z', 'M3.5 21V8.5a5.25 5.25 0 0 1 10.5 0V21Z');
+    const lobeR = pick('M14 9.5h1.75a5.75 5.75 0 0 1 0 11.5H14Z', 'M14 9.5h1.75a5.75 5.75 0 0 1 5.75 5.75V21H14Z');
+    const beatL = { move: 'a', pivot: [8.75, 21] }, beatR = { move: 'b', pivot: [14, 21] };
+    add('lovable', 'The two lobes swell one after the other like a heartbeat', 'ai, app builder, heart, vibe coding, web apps, love, generator, logo', [
+      plate('M5.5 8.5a3.25 3.25 0 0 1 6.5 0v3h3.75a3.75 3.75 0 0 1 0 7.5H5.5Z'),
+      stroke(left, beatL), stroke(right, { tone: 2, ...beatR }),
+      { style: 'solid', ...beatL, solid: lobeL },
+      { style: 'solid', tone: 2, ...beatR, solid: lobeR }
+    ], { a: dip({ sy: 1.09, sx: 1.03 }, 40, 180), b: dip({ sy: 1.1, sx: 1.04 }, 230, 180) });
+  }
 
   {
     const palm = pick('M5 11V15.5a6.5 6.5 0 0 0 6.5 6.5h2.5a6.5 6.5 0 0 0 6.5-6.5V13.5', 'M5 11V16.5Q6 22 12.75 22T20.5 13.5');
@@ -265,17 +274,18 @@
   }
 
   {
-    const arm = k => open([[3.5, 8.5], [15.5, 8.5], [19, 14.5]].map(p => turn(p, k * 120)), 1.5);
-    const corners = r => poly([0, 1, 2].map(k => turn(turn([15.5, 8.5], k * 120), 0)).map(([x, y]) => [n(12 + (x - 12) * r), n(12 + (y - 12) * r)]), .75);
-    const hex = poly([0, 1, 2, 3, 4, 5].map(k => polar(10.5, k * 60 + 30)), 1.5);
-    const slits = [0, 1, 2].map(k => [band([[16.75, 8.15], [18.75, 7.6]].map(p => turn(p, k * 120)), 1.6), 'a' + k, turn([15.5, 8.5], k * 120)]);
+    const arm = k => open([polar(9.5, k * 120 - 30), polar(9.5, k * 120 + 30), polar(5.5, k * 120 + 222)], 1.25);
+    const tri = r => poly([0, 1, 2].map(k => polar(r, k * 120 + 60)), .6);
+    const hex = poly([0, 1, 2, 3, 4, 5].map(k => polar(10.25, k * 60 + 30)), 1.5);
+    const elbow = k => polar(9.5, k * 120 + 30);
+    const slits = [0, 1, 2].map(k => [band([polar(4.5, k * 120 + 5), polar(8, k * 120 + 42)], 1.6), 'a' + k, elbow(k)]);
     const moves = {};
-    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 10 }, 'io'], [220 + k * 60, { r: -4 }, 'io'], [320 + k * 60, {}], [500, {}]];
+    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 9 }, 'io'], [220 + k * 60, { r: -4 }, 'io'], [320 + k * 60, {}], [500, {}]];
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
-      plate(corners(.6)),
-      ...[0, 1, 2].map(k => stroke(arm(k), { tone: k === 2 ? 2 : 1, move: 'a' + k, pivot: turn([15.5, 8.5], k * 120) })),
-      { style: 'solid', solid: s => hex(s) + corners(1)(s), cuts: holes(slits) },
-      ...inlay([[corners(.55)]])
+      plate(tri(3)),
+      ...[0, 1, 2].map(k => stroke(arm(k), { tone: k === 2 ? 2 : 1, move: 'a' + k, pivot: elbow(k) })),
+      { style: 'solid', solid: s => hex(s) + tri(3.75)(s), cuts: holes(slits) },
+      ...inlay([[tri(2.75)]])
     ], moves);
   }
 
