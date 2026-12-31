@@ -403,7 +403,7 @@
   /* git */
   add('git', 'The branch grows out from its node and springs back into place', 'version control, commit, branch, repository, merge, source code, vcs',
     badge(poly([[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]], 2.5), [
-      st([[10, 10.25], [10, 14.25]], { w: 1.6, move: 'trunk' }),
+      st([[10, 10.25], [10, 14.25]], { w: 1.6 }),
       fl(C(10, 8.25, 1.9), { move: 'n0', pivot: [10, 8.25] }),
       fl(C(10, 16.25, 1.9), { move: 'n1', pivot: [10, 16.25] }),
       { line: 'M11.5 9.5L13.75 11.75', shape: tube([[11.55, 9.8], [13.75, 12]], 1.5), move: 'br', pivot: [10, 8.25] },
