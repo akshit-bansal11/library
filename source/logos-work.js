@@ -163,7 +163,7 @@
     const trunk = (s, b) => (b ? heavy : inner)(s);
     const full = flag(8.93, 11.18, 14.91, 19.73, 11.92, 17.05);
     const upper = [[5.8, 6.3, 8.45, 9.9, 1.35], [5.55, 6.15, 8.2, 9.75, 1.45], [5.65, 6.15, 8.9, 10.55, 1.65]];
-    const side = [[2.2, 11.8, 7.55, 12.6, 1.5], [2, 11.8, 7.6, 12.65, 1.6], [2, 11.8, 8.5, 12.75, 1.9]];
+    const side = [[2.2, 11.8, 7.55, 12.6, 1.35], [2, 11.8, 7.6, 12.65, 1.6], [2, 11.8, 8.5, 12.75, 1.9]];
     const low = [[7.6, 14.9, 5.75, 17.55, 1.1], [7.55, 14.8, 5.5, 17.7, 1.15], [8.07, 14.35, 5.6, 17.68, 1.25]];
     const open_ = t => spring({ s: .55 }, { s: 1.1 }, t, 260);
     add('canopy', 'The leaves unfold in turn from the middle outward', 'leaves, tree, plant, nature, growth, project, green, logo', [
