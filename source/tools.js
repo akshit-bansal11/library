@@ -77,22 +77,19 @@
   /* paperclip: a sheet rises into it from below and the clip grips it */
   {
     const inner = 'M16 6L7.6 14.6A2 2 0 0 0 10.4 17.4L18.8 8.8';
-    const outer = 'M18.8 8.8A4 4 0 1 0 13.2 3.2L4.8 11.8A6 6 0 1 0 13.3 20.2L21.6 11.7';
-    const sheet = s => P([[4.5, 21.5], [4.5, 13], [19.5, 13], [19.5, 21.5]], R(s, 1.5), false);
+    /* the inner loop further down its length, and a little back up for the spring */
+    const open = 'M16 6L6.8 15.4A2 2 0 0 0 9.6 18.2L18.8 8.8', over = 'M16 6L7.9 14.3A2 2 0 0 0 10.7 17.1L18.8 8.8';
+    const outer = 'M18.8 8.8A3.9 3.9 0 1 0 13.2 3.2L4.8 11.8A5.9 5.9 0 1 0 13.3 20.2L21.6 11.7';
     icon({
-      name: 'paperclip', does: 'A sheet rises into the clip from below, the clip grips it, and the sheet goes down', src: 'Lucide paperclip',
+      name: 'paperclip', does: 'The inner loop slides down to open the clip and springs closed', src: 'Lucide paperclip',
       keys: 'paperclip, attach, attachment, copy, paste, clipboard, clip, file',
-      act: 950,
+      act: 800,
       parts: [
-        { move: 'clip', pivot: [12, 12], parts: [
-          { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
-          { tone: 2, line: inner, solid: inner, width: 3 }
-        ] },
-        { extra: true, tone: 3, move: 'sheet', pivot: [12, 21.5], line: sheet, solid: sheet, width: 1.75 }
+        { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
+        { tone: 2, line: inner, solid: inner, width: 3, move: 'open' }
       ],
       moves: {
-        clip: [[0, {}], [280, {}, 'out'], [390, { sx: .92, sy: .96, y: .2 }, 'io'], [540, { sx: .92, sy: .96, y: .2 }, 'io'], [670, { sx: 1.02, sy: 1.01 }, 'io'], [790, {}], [950, {}]],
-        sheet: [[0, { o: 0 }], [49, { o: 0 }], [50, { o: 0, y: .5, sy: .2 }, 'out'], [120, { o: 1, y: .3, sy: .5 }, 'out'], [290, { o: 1, y: -.75, sy: 1.03 }, 'io'], [350, { o: 1, y: -.5 }], [410, { o: 1, y: -.25, sy: .97 }], [560, { o: 1, y: -.35, sy: .99 }, 'in'], [840, { o: 0, y: .5, sy: .2 }], [850, { o: 0 }], [950, { o: 0 }]]
+        open: [[0, {}], [80, {}, 'io'], [330, { m: open }, 'io'], [460, { m: open }, 'in'], [580, { m: over }, 'out'], [700, {}], [800, {}]]
       }
     });
   }
@@ -286,10 +283,10 @@
   }
 
   {
-    const body = poly([[2, 18.5], [10, 10.5], [13.5, 14], [5.5, 22]], 1.5);
-    const button = dot(7.75, 16.25, 1.25);
-    const beam = L([13.25, 10.75], [15.75, 8.25]);
-    const bt = { move: 'btn', pivot: [7.75, 16.25] };
+    const body = poly([[2.35, 18.15], [10.35, 10.15], [13.85, 13.65], [5.85, 21.65]], 1.5);
+    const button = dot(8.1, 15.9, 1.25);
+    const beam = L([13.6, 10.4], [16, 8]);
+    const bt = { move: 'btn', pivot: [8.1, 15.9] };
     icon({
       name: 'laser-pen', does: 'The button is pressed, the beam fires, and the dot flares', src: 'own',
       keys: 'laser pointer, pointer pen, presentation, beam, remote, red dot, stylus, present',
@@ -305,7 +302,7 @@
       ],
       moves: {
         btn: [[0, {}, 'out'], [100, { s: .4 }, 'io'], [210, { s: 1.15 }, 'io'], [300, {}], [750, {}]],
-        kick: [[0, {}], [140, {}, 'out'], [200, { x: -.15, y: .15 }, 'io'], [340, {}], [750, {}]],
+        kick: [[0, {}], [140, {}, 'out'], [200, { x: -.05, y: .05 }, 'io'], [340, {}], [750, {}]],
         beam: [[0, {}], [140, {}, 'in'], [265, { d: 1.92 }], [280, { d: 2.04, o: 0 }], [320, { o: 0, d: 0 }], [345, { d: .08 }, 'out'], [510, {}], [750, {}]],
         land: [[0, {}], [250, {}, 'out'], [320, { s: 1.15 }, 'io'], [420, {}], [470, {}, 'out'], [550, { s: 1.35 }, 'io'], [670, { s: .94 }, 'io'], [750, {}]]
       }
@@ -370,7 +367,7 @@
   {
     /* a little inside the real centres, so a visiting shape stays off the edge */
     const spots = [[12, 6.75], [16, 17], [7.75, 17]];
-    const tri = poly([[12, 2.5], [17, 10.5], [7, 10.5]], 1.2);
+    const tri = s => P([[12, s ? 3 : 2.5], [17, 10.5], [7, 10.5]], R(s, 1.2));
     const squ = rect(3, 13.5, 10, 20.5, 1.5);
     const circle = s => C(17.25, 17, 3.75);
     /* each shape visits the other two places and comes home */
@@ -577,7 +574,7 @@
   }
 
   {
-    const top = poly([[12, 2.5], [21.5, 7.5], [12, 12.5], [2.5, 7.5]], 1.5);
+    const top = s => P([[12, 2.5], [s ? 20.75 : 21.5, 7.5], [12, 12.5], [s ? 3.25 : 2.5, 7.5]], R(s, 1.5));
     const chev = y => s => s ? L([3, y], [12, y + 4.75], [21, y]) : P([[3, y], [12, y + 4.75], [21, y]], 1.5, false);
     icon({
       name: 'layers', does: 'The top sheet lifts and the others follow', src: 'Lucide layers',
@@ -791,20 +788,20 @@
   }
 
   {
-    const cursor = poly([[9, 9], [21.5, 13.5], [16, 15.5], [14, 21.5]], 1);
-    const ticks = L([9, 1.5], [9, 5.5]) + L([1.5, 9], [5.5, 9]) + L([3.5, 3.5], [6.25, 6.25]) + L([14.5, 3.5], [11.75, 6.25]) + L([3.5, 14.5], [6.25, 11.75]);
+    /* sharp is drawn a little shorter, so its two acute tips stay inside */
+    const cursor = s => P(s ? [[9, 9], [19.8, 13], [15.25, 15], [13, 19.8]] : [[9, 9], [21.5, 13.5], [16, 15.5], [14, 21.5]], R(s, 1));
+    const ticks = L([9, 2.25], [9, 5.5]) + L([2.25, 9], [5.5, 9]) + L([4, 4], [6.25, 6.25]) + L([14, 4], [11.75, 6.25]) + L([4, 14], [6.25, 11.75]);
     icon({
-      name: 'pointer', does: 'The arrow draws back, darts to its place and clicks as the click marks burst', src: 'own',
+      name: 'pointer', does: 'The arrow dips towards its tip and the click marks flash outward and settle', src: 'own',
       keys: 'cursor, click, mouse pointer, select, arrow cursor, gestures, point, interact',
       act: 750,
       parts: [
-        { move: 'drawback', pivot: [21.5, 21.5], parts: [shape(cursor, { move: 'come', pivot: [9, 9] })] },
+        shape(cursor, { move: 'dip' }),
         ink(ticks, { move: 'click', pivot: [9, 9] }, 2)
       ],
       moves: {
-        drawback: [[0, {}, 'io'], [200, { x: .65, y: .65, s: .9 }, 'in'], [310, {}], [750, {}]],
-        come: [[0, {}], [290, {}, 'out'], [360, { s: .76 }, 'io'], [460, { s: 1.04 }, 'io'], [560, {}], [750, {}]],
-        click: [[0, {}, 'in'], [140, { s: .45, o: 0 }], [340, { s: .45, o: 0 }, 'out'], [370, { s: .65, o: 1 }, 'out'], [510, {}], [750, {}]]
+        dip: [[0, {}, 'in'], [130, { x: -1.25, y: -1.25 }, 'out'], [300, { x: .2, y: .2 }, 'io'], [420, {}], [750, {}]],
+        click: [[0, {}], [130, {}, 'io'], [200, { s: .65 }, 'out'], [360, { s: 1.07 }, 'io'], [480, {}], [750, {}]]
       }
     });
   }

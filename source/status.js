@@ -274,7 +274,7 @@
   }
 
   {
-    const bubble = s => s ? 'M3 3.5H21V17H9L3 21.5Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
+    const bubble = s => s ? 'M3 3.5H21V17H9L3 20.9Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
     const rows = [[8.5, 17], [12, 13.5]];
     const bar = (y, X) => s => box(7, y - .9, X, y + .9, s ? 0 : .9);
     add('feedback', 'The bubble stays while each line shrinks to its left end and writes out again, one after another', 'own', 'comment, review, opinion, suggestion, speech bubble, reply, report', [
@@ -288,7 +288,7 @@
   }
   {
     const bowl = 'M12 3C17.5 3 21.5 6.75 21.5 11.5S17.5 20 12 20Q10 20 ';
-    const round = s => bowl + (s ? '8 19L2 22L4.5 15.5' : '8.5 19.4L4.25 21.1Q2.25 21.9 2.9 20L4.5 16') + 'Q2.5 14 2.5 11.5C2.5 6.75 6.5 3 12 3Z';
+    const round = s => bowl + (s ? '8 19L2.75 21L4.5 15.5' : '8.5 19.4L4.25 21.1Q2.25 21.9 2.9 20L4.5 16') + 'Q2.5 14 2.5 11.5C2.5 6.75 6.5 3 12 3Z';
     const xs = [7.5, 12, 16.5];
     add('message', 'Three dots type inside the bubble', 'Lucide message-circle, redrawn', 'chat, typing, conversation, text, sms, comment, talk, reply', [
       { line: round, body: round, solid: round, cuts: xs.map((x, i) => ({ d: dot(x, 11.5, 1.5), move: 'd' + i })) },
@@ -455,9 +455,11 @@
     const almond = s => s ? 'M1.5 12C5 7 8.5 5 12 5S19 7 22.5 12C19 17 15.5 19 12 19S5 17 1.5 12Z'
       : 'M2.4 11.2C5 7.2 8.3 5 12 5S19 7.2 21.6 11.2Q22.1 12 21.6 12.8C19 16.8 15.7 19 12 19S5 16.8 2.4 12.8Q1.9 12 2.4 11.2Z';
     const iris = C(12, 12, 4), pupil = C(12, 12, 2);
+    /* the open eye's sharp tips stop short, so their points stay inside */
+    const wide = s => s ? 'M2.1 12C5.4 7 8.7 5 12 5S18.6 7 21.9 12C18.6 17 15.3 19 12 19S5.4 17 2.1 12Z' : almond(s);
     const eye = (lid, look) => [
       { move: lid, parts: [
-        { line: almond, body: almond, solid: almond, cuts: [{ d: iris, move: look }] },
+        { line: wide, body: wide, solid: wide, cuts: [{ d: iris, move: look }] },
         { tone: 2, style: 'line', move: look, line: C(12, 12, 3) },
         { tone: 2, style: 'solid', move: look, solid: pupil },
         { tone: 3, tones: ['duotone', 'tritone'], style: 'line', move: look, solid: C(12, 12, 1.5) }
