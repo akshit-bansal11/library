@@ -174,6 +174,12 @@
   ];
   /* a letter or a thin stroke of a mark: a centre line, filled out in solid, its own weight as the soft body */
   const mark = (pts, w, more = {}, r = .6) => ({ line: s => P(pts, R(s, r), false), body: tube(pts, w + .75), solid: tube(pts, w), ...more });
+  const fine = (pts, w, more, r) => {
+    const m = mark(pts, w, more, r);
+    return [{ ...m, style: 'line', line: (s, b) => b ? '' : m.line(s), solid: undefined },
+      { style: 'line', tone: m.tone, move: m.move, pivot: m.pivot, fill: (s, b) => b ? tube(pts, w + .4)(s) : '' },
+      { style: 'solid', tone: m.tone, move: m.move, pivot: m.pivot, solid: m.solid }];
+  };
   /* a smooth curve through the points (Catmull-Rom) */
   const smooth = pts => pts.slice(1).reduce((d, c, i) => {
     const b = pts[i], a = pts[i - 1] || b, e = pts[i + 2] || c;
@@ -255,8 +261,8 @@
   {
     const half = 'M11.5 9.25V22A6.375 6.375 0 0 1 11.5 9.25Z';
     add('radix-ui', 'The dot rolls over to the square and the half disc fans open under them', 'components, primitives, react, ui kit, headless, design system, accessible', [
-      shape(rect(5.25, 2, 11.5, 8.5), { move: 'sq', pivot: [8.4, 8.5] }),
-      shape(C(15.75, 5.25, 3.25), { tone: 2, move: 'dot', pivot: [15.75, 5.25] }),
+      shape(rect(5.25, 2, 11.25, 8.25), { move: 'sq', pivot: [8.25, 8.25] }),
+      shape(C(16, 5.25, 3), { tone: 2, move: 'dot', pivot: [16, 5.25] }),
       shape(half, { tone: 3, move: 'fan', pivot: [11.5, 15.6] })
     ], {
       dot: rest([240, { x: -1 }, 'in'], [330, { x: -.6 }, 'io'], [520, { x: .5 }, 'io'], [660, {}]),
@@ -288,14 +294,14 @@
   }
 
   {
-    const at = [[4.1, 16.4], [8, 12.1], [19.8, 16.4]];
+    const at = [[4.4, 16.4], [8, 12.1], [19.6, 16.4]];
     const blob = 'M17.5 10C16 9.5 14.75 9.75 14.5 8C14.25 6 13 5.25 12 5.25C11 5.25 10.25 6.25 10.25 7.5C10.25 9 11.75 9.75 13.25 10C14.25 10.25 14.75 11 14.75 12C14.75 13 14.25 14 13 14.25C11 14.5 10 15 10 16.5C10 17.75 11 18.75 12 18.75C13.75 18.75 14.25 17.5 14.5 16C14.75 14.5 15.75 14.25 16.75 14C18.25 13.75 19 13 19 12C19 11 18.5 10.25 17.5 10Z';
     const dot = (i, tone) => [
       shape(C(at[i][0], at[i][1], 2), { tone, move: 'd' + i, pivot: at[i] }),
       { style: 'line', tone, move: 'd' + i, pivot: at[i], fill: (s, b) => b ? C(at[i][0], at[i][1], 2) : '' }
     ];
     const go = i => [[at[1], [12, 7.5], [14.75, 12]][i][0] - at[0][0], [at[1], [12, 7.5], [14.75, 12]][i][1] - at[0][1]];
-    const bump = t => rest([t + 1, {}, 'out'], [t + 90, { s: 1.2 }, 'io'], [t + 220, {}]);
+    const bump = t => rest([t + 1, {}, 'out'], [t + 90, { s: 1.1 }, 'io'], [t + 220, {}]);
     add('react-router', 'A signal hops from dot to dot and up the winding route', 'routing, navigation, react, links, path, pages, remix, url', [
       shape(blob, { move: 'way', pivot: [14.5, 12] }),
       ...dot(0, 2), ...dot(1, 2), ...dot(2, 2),
@@ -378,13 +384,12 @@
 
   {
     /* the two waves of the mark, filled, so they stand as their outlines; bold fills them */
-    const top = 'M12 5.75C9.25 5.75 7.5 7.25 6.75 10.25C7.75 8.75 9 8.25 10.5 8.75C12.5 9.25 13 12.5 17 12.5C19.75 12.5 21.5 11 21.75 8C21.25 9.5 20 10 18.5 9.5C16.5 9 16 5.75 12 5.75Z';
-    const low = 'M7 12C4.25 12 2.5 13.5 2.25 16.5C2.75 15 4 14.5 5.5 15C7.5 15.5 8 18.75 12 18.75C14.75 18.75 16.5 17.25 17.25 14.25C16.25 15.75 15 16.25 13.5 15.75C11.5 15.25 11 12 7 12Z';
+    const top = 'M12 5.25C9.25 5.25 7.5 6.75 6.75 9.75C7.75 8.25 9 7.75 10.5 8.25C12.5 8.75 13 12 17 12C19.75 12 21.5 10.5 21.75 7.5C21.25 9 20 9.5 18.5 9C16.5 8.5 16 5.25 12 5.25Z';
+    const low = 'M7 12.5C4.25 12.5 2.5 14 2.25 17C2.75 15.5 4 15 5.5 15.5C7.5 16 8 19.25 12 19.25C14.75 19.25 16.5 17.75 17.25 14.75C16.25 16.25 15 16.75 13.5 16.25C11.5 15.75 11 12.5 7 12.5Z';
     const blow = (t, a, b) => rest([t + 1, {}, 'io'], [t + 180, { x: a, k: -3 }, 'io'], [t + 380, { x: b, k: 2, y: -.6 }, 'io'], [t + 540, { k: -1 }, 'io'], [t + 660, {}]);
     add('tailwindcss', 'The two waves blow one after the other', 'css framework, styling, utility classes, frontend, wind, design, waves',
       [[top, 1, 'a', [14.5, 9]], [low, 2, 'b', [9.5, 15.5]]].flatMap(([d, tone, move, pivot]) => [
         { style: 'line', tone, move, pivot, line: d, ...(tone > 1 ? {} : { body: d }) },
-        { style: 'line', tone, move, pivot, fill: (s, b) => b && tone > 1 ? d : '' },
         { style: 'solid', tone, move, pivot, solid: d }
       ]), { a: blow(0, -.4, 0), b: blow(150, 0, .4) });
   }
@@ -431,8 +436,8 @@
   {
     const bolt = [[6.5, 2.5], [19.25, 2.5], [15.75, 7.5], [16.75, 9], [22, 9], [12, 21.5], [12, 15.75], [5.75, 15.75], [9.75, 10], [9, 9], [2, 9]];
     add('vite', 'The bolt strikes down and its lower tip flashes', 'build tool, dev server, bundler, frontend, fast, javascript, lightning', [
-      ...split(poly(fit(bolt, .92), .75), poly(fit([[6.5, 2.5], [19.25, 2.5], [15.75, 7.5], [16.75, 9], [22, 9], [19, 12.25], [8.25, 12.25], [9.75, 10], [9, 9], [2, 9]], .92), .5),
-        poly(fit([[19, 12.25], [12, 21.5], [12, 15.75], [5.75, 15.75], [8.25, 12.25]], .92), .5), { move: 'zap', pivot: [12, 2.5] }),
+      ...split(poly(fit(bolt, .87), .75), poly(fit([[6.5, 2.5], [19.25, 2.5], [15.75, 7.5], [16.75, 9], [22, 9], [19, 12.25], [8.25, 12.25], [9.75, 10], [9, 9], [2, 9]], .87), .5),
+        poly(fit([[19, 12.25], [12, 21.5], [12, 15.75], [5.75, 15.75], [8.25, 12.25]], .87), .5), { move: 'zap', pivot: [12, 2.5] }),
       spark('l', L([8, 20.5], [4.5, 21.75]) + L([6.5, 18], [3, 18])),
       spark('r', L([16, 20.5], [19.5, 21.75]) + L([17.5, 18], [21, 18]))
     ], {
@@ -473,16 +478,16 @@
   {
     const ring = [[15.25, 7.75], [12.75, 6.25], [9.5, 5.75], [5.75, 7], [3.25, 9.5], [2.5, 12.25], [3.75, 15.25], [6.5, 17.25], [10, 18.25], [13.25, 17.75], [16, 16.25]];
     const curve = sample(ring);
-    const letter = (pts, tone, move) => mark(pts, 1.1, { tone, move, pivot: [pts[0][0], 14.5] }, .5);
+    const letter = (pts, tone, move) => fine(pts, 1.1, { tone, move, pivot: [pts[0][0], 14.5] }, .5);
     add('webgl', 'The ring draws itself round and the letters hop', 'graphics, 3d, rendering, gpu, canvas, browser, shader, opengl', [
       { style: 'line', tone: 2, move: 'orbit', line: smooth(ring), body: tube(curve, 3) },
       { style: 'solid', tone: 2, move: 'orbit', solid: tube(curve, 2.25) },
       ...[
-        letter([[4.75, 9.75], [6, 14.25], [7, 10.75], [8, 14.25], [9.25, 9.75]], 1, 'g'),
-        letter([[10.5, 12.5], [12.5, 12.5], [12.25, 11.25], [11, 11.25], [10.25, 12.25], [10.5, 13.75], [11.5, 14.25], [12.5, 13.75]], 1, 'g'),
-        letter([[13.75, 9.25], [13.75, 14.25], [15, 14.25], [15.75, 13.25], [15.5, 11.75], [14.75, 11.25], [13.75, 12]], 1, 'g'),
-        letter([[19, 10.25], [17.5, 9.75], [16.75, 10.75], [16.75, 13.25], [17.75, 14.25], [19, 13.75], [19, 12.25], [18, 12.25]], 3, 'l'),
-        letter([[20.75, 9.75], [20.75, 14.25], [22, 14.25]], 3, 'l')
+        ...letter([[4.75, 9.75], [6, 14.25], [7, 10.75], [8, 14.25], [9.25, 9.75]], 1, 'g'),
+        ...letter([[10.5, 12.5], [12.5, 12.5], [12.25, 11.25], [11, 11.25], [10.25, 12.25], [10.5, 13.75], [11.5, 14.25], [12.5, 13.75]], 1, 'g'),
+        ...letter([[13.75, 9.25], [13.75, 14.25], [15, 14.25], [15.75, 13.25], [15.5, 11.75], [14.75, 11.25], [13.75, 12]], 1, 'g'),
+        ...letter([[19, 10.25], [17.5, 9.75], [16.75, 10.75], [16.75, 13.25], [17.75, 14.25], [19, 13.75], [19, 12.25], [18, 12.25]], 3, 'l'),
+        ...letter([[20.75, 9.75], [20.75, 14.25], [22, 14.25]], 3, 'l')
       ]
     ], {
       orbit: [[0, { d: 1 }], [1, { d: 0 }, 'io'], [520, { d: 1 }], [900, { d: 1 }]],
@@ -493,13 +498,13 @@
   {
     const d = [[13.5, 6.25], [12.4, 15.25]], bowl = [[12.75, 10.25], [11.5, 9.25], [10.25, 10], [9.75, 12], [9.75, 14], [10.75, 15.25], [12.4, 14]];
     add('yt-dlp', 'The prompt jumps, the letters hop and the l drops like a download', 'youtube, downloader, video, command line, terminal, media, prompt, cli', [
-      mark([[2.25, 9], [5, 11.5], [2.25, 14]], 1.75, { tone: 2, move: 'go', pivot: [3.5, 11.5] }, 0),
-      mark([[5, 17], [8.25, 17]], 1.75, { tone: 2, move: 'go', pivot: [3.5, 11.5] }),
-      mark(d, 1.75, { tone: 1, move: 'd', pivot: [11, 15.25] }),
-      mark(bowl, 1.75, { tone: 1, move: 'd', pivot: [11, 15.25] }),
-      mark([[14.5, 6.25], [16, 6.25], [14.75, 15.25], [16.25, 15.25]], 1.75, { tone: 3, move: 'l', pivot: [15, 15.25] }),
-      mark([[19, 9.25], [17.75, 18]], 1.75, { tone: 1, move: 'p', pivot: [19, 12] }),
-      mark([[18.75, 10.75], [20.25, 9.25], [21.75, 10], [21.75, 12.5], [20.75, 14.75], [19.25, 15.25], [18.25, 14]], 1.75, { tone: 1, move: 'p', pivot: [19, 12] })
+      mark([[2.25, 9], [5, 11.5], [2.25, 14]], 1.6, { tone: 2, move: 'go', pivot: [3.5, 11.5] }, 0),
+      mark([[5, 17], [8.25, 17]], 1.6, { tone: 2, move: 'go', pivot: [3.5, 11.5] }),
+      ...fine(d, 1.6, { tone: 1, move: 'd', pivot: [11, 15.25] }, .6),
+      ...fine(bowl, 1.6, { tone: 1, move: 'd', pivot: [11, 15.25] }, .6),
+      ...fine([[14.5, 6.25], [16, 6.25], [14.75, 15.25], [16.25, 15.25]], 1.6, { tone: 3, move: 'l', pivot: [15, 15.25] }, .6),
+      ...fine([[19, 9.25], [17.75, 18]], 1.6, { tone: 1, move: 'p', pivot: [19, 12] }, .6),
+      ...fine([[18.75, 10.75], [20.25, 9.25], [21.75, 10], [21.75, 12.5], [20.75, 14.75], [19.25, 15.25], [18.25, 14]], 1.6, { tone: 1, move: 'p', pivot: [19, 12] }, .6)
     ], { go: rest([120, { x: -.5 }, 'io'], [240, { x: 1 }, 'io'], [360, {}]), d: hop(180, -2), p: hop(330, -2),
       l: rest([400, {}, 'io'], [540, { y: -2.5 }, 'in'], [660, { y: 1.5 }, 'out'], [770, { y: -.6 }, 'io'], [860, {}]) });
   }
