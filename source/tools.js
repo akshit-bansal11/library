@@ -125,17 +125,18 @@
     const tip = poly([[8, 11], [13, 16], [10.5, 17], [6, 17.5], [7, 13]], .5);
     const mark = L([4, 21], [11, 21]);
     icon({
-      name: 'highlighter', does: 'The marker drags a wide band', src: 'Lucide highlighter, redrawn',
+      name: 'highlighter', does: 'The marker goes over the line once and it thickens behind the tip', src: 'Lucide highlighter, redrawn',
       keys: 'marker, highlight, emphasize, mark text, fluorescent, annotate text, stabilo pen, study',
       parts: [
         { move: 'drag', parts: [shape(barrel), ...fillAll(tip)] },
         /* line styles cannot set a stroke width, so the band is three strokes drawn together */
-        ...[20.25, 21, 21.75].map(y => ({ tone: 2, style: 'line', move: 'band', line: L([4, y], [11, y]) })),
-        ink(mark, { style: 'solid', move: 'band' }, 3)
+        ...[20.25, 21, 21.75].map(y => ({ tone: 2, style: 'line', line: L([4, y], [11, y]) })),
+        ink(mark, { style: 'solid' }, 3),
+        ink(L([4, 19.75], [11, 19.75]), { extra: true, move: 'wet' }, 1.5)
       ],
       moves: {
-        drag: [[0, {}, 'io'], [90, { x: -4 }], [370, { x: 2.5 }, 'io'], [470, {}], [500, {}]],
-        band: [[0, {}], [40, { o: 0 }], [90, { o: 0, d: 0 }], [120, { d: .11 }], [370, {}], [500, {}]]
+        drag: [[0, {}, 'io'], [90, { x: -4, y: 2.25 }, 'io'], [370, { x: 1.75, y: 2.25 }, 'io'], [470, {}], [500, {}]],
+        wet: [[0, { o: 0, d: 0 }], [90, { d: 0 }, 'io'], [370, {}], [430, {}, 'io'], [490, { o: 0, y: 1.25 }], [500, { o: 0 }]]
       }
     });
   }
@@ -472,19 +473,17 @@
     const label = poly([[3, 3], [12.5, 3], [21.5, 12], [12, 21.5], [3, 12.5]], 1.75);
     const price = [[10, 15], [11.25, 13.75], [12.5, 12.5], [13.75, 11.25], [15, 10]];
     const moves = {
-      swing: [[0, {}, 'io'], [100, { r: 14 }, 'io'], [220, { r: -10 }, 'io'], [330, { r: 5 }, 'io'], [430, {}], [500, {}]],
-      price: draw(160, 380)
+      swing: [[0, {}, 'io'], [100, { r: 14 }, 'io'], [220, { r: -10 }, 'io'], [330, { r: 5 }, 'io'], [430, {}], [500, {}]]
     };
-    for (let i = 0; i < 4; i++) moves['p' + i] = [[0, {}], [30, { o: 0 }], [180 + i * 55, { o: 0 }], [210 + i * 55, {}], [500, {}]];
     icon({
-      name: 'tag', does: 'The tag swings from its hole and the price line writes itself', src: 'Lucide tag, redrawn',
+      name: 'tag', does: 'The tag swings from its hole and settles', src: 'Lucide tag, redrawn',
       keys: 'label, price, sale, category, sticker, discount, badge, mark',
       parts: [
         { move: 'swing', pivot: [7.75, 7.75], parts: [
-          shape(label, { cuts: [{ d: dot(7.75, 7.75, 1.75) }, ...[0, 1, 2, 3].map(i => ({ d: s => band(price, 2, s)[i], move: 'p' + i }))] }),
+          shape(label, { cuts: [{ d: dot(7.75, 7.75, 1.75) }, ...[0, 1, 2, 3].map(i => ({ d: s => band(price, 2, s)[i] }))] }),
           { tone: 2, style: 'line', fill: dot(7.75, 7.75, 1.4) },
-          ink(L(price[0], price[4]), { style: 'line', move: 'price' }),
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => band(price, 2, s).join('') + g(dot(7.75, 7.75, 1.75), s), move: 'price' }
+          ink(L(price[0], price[4]), { style: 'line' }),
+          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => band(price, 2, s).join('') + g(dot(7.75, 7.75, 1.75), s) }
         ] }
       ],
       moves

@@ -422,16 +422,16 @@
     const wheel = ins(L([12, 12.5], [12, 15]), S([[12, 12], [12, 15.5]], 2));
     const w1 = 'M7 7Q12 3.5 17 7', w2 = 'M4.5 4Q12 -1 19.5 4';
     icon({
-      name: 'air-mouse', does: 'The hand-held mouse tilts and its waves follow', src: 'own',
+      name: 'air-mouse', does: 'The hand-held mouse tilts while its waves pulse outward one after the other', src: 'own',
       keys: 'remote, gyroscope, motion, wireless, pointer, presenter, tilt, controller',
       parts: [
         { move: 'tilt', pivot: [12, 19], parts: framed(s => s ? 'M7.5 12.5Q12 5.5 16.5 12.5V18.5Q12 25.5 7.5 18.5Z' : box(7.5, 9, 16.5, 22, 4.5), [wheel]) },
-        bar(w1, { move: 'w1' }, 2), bar(w2, { move: 'w2' }, 2)
+        bar(w1, { move: 'w1', pivot: [12, 5.25] }, 2), bar(w2, { move: 'w2', pivot: [12, 1.5] }, 2)
       ],
       moves: {
         tilt: [[0, {}, 'io'], [120, { r: -24 }, 'io'], [280, { r: 24 }, 'io'], [400, { r: -6 }, 'io'], [480, {}], [500, {}]],
-        w1: [[0, {}], [40, hid], [100, { o: 0, x: -2 }, 'out'], [180, { x: -2 }, 'io'], [330, { x: 2 }, 'io'], [460, {}], [500, {}]],
-        w2: [[0, {}], [40, hid], [160, { o: 0, x: -2 }, 'out'], [240, { x: -2 }, 'io'], [390, { x: 2 }, 'io'], [470, {}], [500, {}]]
+        w1: [[0, {}], [30, {}, 'out'], [110, { y: -.8, s: 1.15 }, 'io'], [200, {}], [240, {}, 'out'], [320, { y: -.8, s: 1.15 }, 'io'], [410, {}], [500, {}]],
+        w2: [[0, {}], [110, {}, 'out'], [190, { s: 1.14 }, 'io'], [280, {}], [320, {}, 'out'], [400, { s: 1.14 }, 'io'], [490, {}], [500, {}]]
       }
     });
   }
