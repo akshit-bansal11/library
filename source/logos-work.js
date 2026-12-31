@@ -332,15 +332,17 @@
   }
 
   {
-    const dotc = C(5, 18.9, 2.6), mid = rect(9.5, 11.75, 14.5, 21.5, 2.4), tall = rect(16.75, 2.5, 21.5, 21.5, 2.3);
+    const dotc = C(5.45, 19.52, 2.47), mid = rect(9.55, 9.55, 14.49, 22, 2.47), tall = rect(16.08, 2, 21.03, 22, 2.47);
+    /* the outlines sit half a stroke inside, so that their outer edge is the logo's and the gaps stay */
+    const inset = (part, d) => ({ ...part, line: (s, b) => b ? '' : d(s) });
     add('google-analytics', 'The dot hops and the two bars rise in turn', 'analytics, statistics, traffic, chart, metrics, reports, website data, logo', [
-      chip(dotc, { move: 'd' }),
-      chip(mid, { tone: 2, move: 'm', pivot: [12, 21.5] }),
-      chip(tall, { move: 't', pivot: [19, 21.5] })
+      inset(chip(dotc, { move: 'd' }), () => C(5.45, 19.52, 1.72)),
+      inset(chip(mid, { tone: 2, move: 'm', pivot: [12, 22] }), rect(10.3, 10.3, 13.74, 21.25, 1.72)),
+      inset(chip(tall, { move: 't', pivot: [18.5, 22] }), rect(16.83, 2.75, 20.28, 21.25, 1.72))
     ], {
       d: [[0, {}, 'out'], [70, { y: -3 }, 'in'], [140, { y: .5 }, 'out'], [190, {}], [500, {}]],
-      m: spring({ sy: .45 }, { sy: 1.1 }, 100, 240),
-      t: spring({ sy: .4 }, { sy: 1.04 }, 200, 270)
+      m: spring({ sy: .45 }, { sy: 1.08 }, 100, 240),
+      t: spring({ sy: .4 }, { sy: 1.02 }, 200, 270)
     });
   }
 
