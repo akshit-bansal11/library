@@ -72,7 +72,7 @@
     };
     const key = { move: 'key', pivot: [16.3, 14.6] };
     const top = [[12, 2.75], [20.25, 7.25], [12, 11.75], [3.75, 7.25]];
-    const left = [[3.75, 7.25], [12, 11.75], [12, 21.5], [3.75, 17]], right = [[12, 11.75], [20.25, 7.25], [20.25, 17], [12, 21.5]];
+    const left = [[3.75, 7.25], [12, 11.75], [12, 21.15], [3.75, 16.65]], right = [[12, 11.75], [20.25, 7.25], [20.25, 16.65], [12, 21.15]];
     const sRight = face([[12.4, 12.23], [20.66, 7.46], [20.66, 17], [12.4, 21.77]]);
     add('salted', 'The keyhole turns a little like a lock, then the top face lifts and snaps shut', 'cube, keyhole, lock, box, isometric, security, project, logo', [
       { style: 'line', line: face(left), body: face(left), tone: 3 },
