@@ -86,7 +86,7 @@
         if (!shapes.some((other, j) => j !== i && inside(other, mid))) segs.push([at(cuts[h]), at(t)]);
       });
     })));
-    let d = '';
+    const loops = [];
     while (segs.length) {
       const loop = segs.pop().slice();
       for (;;) {
@@ -99,9 +99,15 @@
         if (at < 0) break;
         loop.push(segs.splice(at, 1)[0][1 - flip]);
       }
-      if (loop.length > 2) d += 'M' + loop.map(q => n(q[0]) + ' ' + n(q[1])).join('L') + 'Z';
+      if (loop.length > 2) loops.push(loop);
     }
-    return d;
+    return loops.map(loop => {
+      const mid = [(loop[0][0] + loop[1][0]) / 2, (loop[0][1] + loop[1][1]) / 2];
+      const hole = loops.filter(other => other !== loop && inside([other], mid)).length % 2;
+      const area = loop.reduce((sum, a, i) => { const b = loop[(i + 1) % loop.length]; return sum + a[0] * b[1] - b[0] * a[1]; }, 0);
+      const turned = (area < 0) !== !!hole ? loop.slice().reverse() : loop;
+      return 'M' + turned.map(q => n(q[0]) + ' ' + n(q[1])).join('L') + 'Z';
+    }).join('');
   };
   /* the same band as `tube`, as points */
   const band = (pts, w, s) => {
@@ -121,7 +127,12 @@
     return [...a, ...cap(pts[pts.length - 1], a[a.length - 1]), ...b, ...cap(pts[0], b[b.length - 1])];
   };
   /* widths differ by a hair, so that no two edges lie on each other */
-  const glyph = (lines, o = {}) => ({ line: lines.map(l => P(l, 0, false)).join(''), pg: s => lines.map((l, i) => [band(l, (o.w || 2) + i * .006, s)]), ...o });
+  let strokes = 0;
+  const glyph = (lines, o = {}) => {
+    const of = typeof lines === 'function' ? lines : () => lines, first = strokes;
+    strokes += of(false).length;
+    return { line: s => of(s).map(l => P(l, 0, false)).join(''), pg: s => of(s).map((l, i) => [band(l, (o.w || 2) + (first + i) % 11 * .004, s)]), ...o };
+  };
   const oval = (x, y, rx, ry) => Array.from({ length: 32 }, (_, i) => [x + rx * Math.cos(i * Math.PI / 16), y + ry * Math.sin(i * Math.PI / 16)]);
   /* a path or a point scaled about the middle of the tile */
   const sp = (p, k) => [n(12 + (p[0] - 12) * k), n(12 + (p[1] - 12) * k)];
@@ -296,7 +307,7 @@
     const stem = [[13.25, 22], [13.25, 10], ...cub([13.25, 10], [13.25, 8], [14.25, 7], [16.25, 7], 8).slice(1)];
     add('facebook', 'The f rises from the foot of the disc and its bar stretches across', 'meta, social, network, friends, page, share, follow, logo',
       badge(C(12, 12, 10), [
-        glyph([[[13.25, 20.75], ...stem.slice(1)]], { w: 2.5, move: 'rise', pivot: [13.25, 22] }),
+        glyph([[[13.25, 20.75], ...stem.slice(1)]], { w: 2.5, line: P(stem, 0, false), move: 'rise', pivot: [13.25, 22] }),
         glyph([[[9.5, 13.25], [16.5, 13.25]]], { w: 2.5, move: 'bar', pivot: [13.25, 13.25] })
       ]),
       { rise: [[0, {}, 'io'], [260, { sy: .5 }, 'io'], [560, { sy: 1.1 }, 'io'], [760, {}], [900, {}]],
@@ -356,7 +367,7 @@
   }
 
   {
-    const swing = r => [[0, {}], [420, {}, 'io'], [860, { r }], [861, {}], [1000, {}]];
+    const swing = [[0, {}], [420, {}, 'io'], [640, { sx: -1, y: -.5 }, 'io'], [860, {}], [1000, {}]];
     const arch = x => [...cub([x, 11.5], [x, 7.5], [x + 3, 7.5], [x + 3, 11.5], 12), [x + 3, 16]];
     const bowl = a => arc(12.25, 12.75, 2.25, a, a + 190, 16).map(([x, y]) => [x, n(12.75 + (y - 12.75) * 1.33)]);
     add('hbo-max', 'The m and a hop, then the strokes of the x swing across each other', 'max, streaming, movies, shows, series, warner, video, logo',
@@ -365,7 +376,7 @@
         glyph([bowl(0), bowl(180), [[14.5, 9.25], [14.5, 16]]], { w: 1.9, tone: 3, move: 'a', pivot: [12.25, 16] }),
         glyph([[[17.5, 9.5], [22, 15.75]]], { w: 2, move: 'x1', pivot: [19.75, 12.625] }),
         glyph([[[22, 9.5], [17.5, 15.75]]], { w: 2, move: 'x2', pivot: [19.75, 12.625] })
-      ]), { m: spring({ y: -1.75 }, { y: .4 }, 0, 360, 1000), a: spring({ y: -1.75 }, { y: .4 }, 200, 360, 1000), x1: swing(180), x2: swing(-180) }, 1000);
+      ]), { m: spring({ y: -1.75 }, { y: .4 }, 0, 360, 1000), a: spring({ y: -1.75 }, { y: .4 }, 200, 360, 1000), x1: swing, x2: swing }, 1000);
   }
 
   {
@@ -443,7 +454,7 @@
     const bar = (y, i) => glyph([[[8.75, y], [i === 1 ? 14.25 : 15.5, y]]], { move: 'b' + i, pivot: [8.75, y] });
     const stack = t => [[0, {}], [t + 1, {}, 'io'], [t + 150, { sx: .15, y: -1 }, 'io'], [t + 340, { sx: 1.2 }, 'io'], [t + 470, {}], [900, {}]];
     add('epic-games', 'The strokes of the E stack up on the shield', 'games, store, launcher, unreal, fortnite, pc, gaming, logo',
-      badge(shield, [glyph([[[8.75, 6], [8.75, 15.5]]], { tone: 3 }), bar(15.5, 0), bar(10.75, 1), bar(6, 2)]),
+      badge(shield, [glyph(s => [[[8.75, s ? 5 : 6], [8.75, s ? 16.5 : 15.5]]], { tone: 3 }), bar(15.5, 0), bar(10.75, 1), bar(6, 2)]),
       { b0: stack(0), b1: stack(180), b2: stack(360) });
   }
 
