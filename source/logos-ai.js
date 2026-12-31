@@ -184,7 +184,7 @@
         shape(jib, { move: 'jib', pivot: [17.75, 11] }),
         shape(hull, { tone: 2 })
       ] },
-      ...['M2.5 21.25q2.4-2 4.75 0', 'M7.25 21.25q2.35 2 4.75 0', 'M12 21.25q2.4-2 4.75 0', 'M16.75 21.25q2.35 2 4.75 0'].map((d, i) => ink(d, { tone: 2, move: 'w' + i }, 2))
+      ...['M2.5 20.75q2.4-2 4.75 0', 'M7.25 20.75q2.35 2 4.75 0', 'M12 20.75q2.4-2 4.75 0', 'M16.75 20.75q2.35 2 4.75 0'].map((d, i) => ink(d, { tone: 2, move: 'w' + i }, 2))
     ], {
       rock: [[0, {}, 'io'], [110, { r: -5 }, 'io'], [250, { r: 4.5 }, 'io'], [370, { r: -2 }, 'io'], [450, {}], [500, {}]],
       main: [[0, {}, 'io'], [130, { sx: .9 }, 'out'], [280, { sx: 1.08 }, 'io'], [430, {}], [500, {}]],
@@ -297,7 +297,7 @@
     for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 6 }, 'io'], [220 + k * 60, { r: -3 }, 'io'], [320 + k * 60, {}], [500, {}]];
     const middle = poly([0, 1, 2].map(T), .5);
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
-      plate(middle),
+      plate(poly([0, 1, 2, 3, 4, 5].map(i => polar(7.75, i * 60)), 1)),
       ...[0, 1, 2].map(k => stroke(arm(k), { tone: k === 2 ? 2 : 1, move: 'a' + k, pivot: H(2 * k) })),
       { style: 'solid', solid: hex, cuts: holes(slits) },
       ...inlay(slits.slice(2))
