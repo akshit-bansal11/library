@@ -159,7 +159,7 @@
      two letters on the row y 8..13 (x 7.5..10.5 and 13.75..16.75) and a short bar at y 16.25. */
   const family = (letters, more) => {
     const corners = reach => [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + reach * Math.cos(a), 12 + reach * Math.sin(a)]; });
-    const ringOf = corner =>  = corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
+    const ringOf = corner => corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
     const tips = (m, s) => {
       const corner = corners(s ? 11 : 11.3), ring = ringOf(corner);
       const out = p => Math.abs(p[0] - 12) > m || Math.abs(p[1] - 12) > m;
@@ -255,10 +255,15 @@
         eye: rest([480, {}, 'io'], [560, { sy: .12 }, 'io'], [650, {}]), mouth: rest([140, { s: .7 }, 'io'], [380, { s: 1.35 }, 'io'], [600, {}]) });
   }
 
-  /* c-plus-plus, c-sharp */
+  /* c, c-plus-plus, c-sharp */
   {
     const cee = glyph([arc(8.75, 12, 3.4, 135, 405).reverse()], { w: 2, move: 'c', pivot: [8.75, 12] });
     const plus = (y, i) => glyph([[[14.6, y], [18.4, y]], [[16.5, y - 1.9], [16.5, y + 1.9]]], { w: 1.6, move: 'p' + i, pivot: [16.5, y] });
+    /* C: the same letter, bigger and centred, in two halves hinged at its back */
+    const half = (a0, a1, move) => glyph([arc(12.5, 12, 5.25, a0, a1)], { w: 2.5, move, pivot: [7.25, 12] });
+    const jaw = r => rest([220, { r }, 'io'], [400, { r }, 'in'], [520, { r: -r * .15 }, 'out'], [640, {}]);
+    add('c', 'The C opens like a jaw inside the hexagon and closes', 'c language, programming language, compiler, systems, native, code, letter',
+      badge(hexagon, [half(270, 405, 'up'), half(135, 270, 'down')]), { up: jaw(-18), down: jaw(18) });
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
       badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]),
       { c: pop(0, 1.1), p0: rest([150, {}, 'io'], [300, { s: 1.45, r: 90 }, 'io'], [420, { r: 90 }]), p1: rest([420, {}, 'io'], [570, { s: 1.45, r: 90 }, 'io'], [690, { r: 90 }]) });
