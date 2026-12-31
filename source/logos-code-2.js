@@ -28,7 +28,7 @@
   const badge = (o, list, more = {}) => [
     { style: 'line', line: o, body: o, ...more },
     { style: 'solid', solid: o, cuts: list.map(d => ({ d: d.shape, move: d.move, pivot: d.pivot })), ...more },
-    ...list.map(d => stroke(d.line, { tone: d.tone || 2, move: d.move, pivot: d.pivot })),
+    ...list.map(d => ({ style: 'line', tone: d.tone || 2, move: d.move, pivot: d.pivot, ...(d.dot ? { fill: d.dot } : { line: d.line }) })),
     ...list.map(d => filled(d.shape, { tone: Math.max(2, d.tone || 2), tones: ['duotone', 'tritone'], move: d.move, pivot: d.pivot }))
   ];
   const add = (name, does, keys, parts, moves, act = 900) => icon({ name, does, src: 'own', keys, act, parts, moves });
@@ -41,9 +41,9 @@
   {
     const five = [[15.75, 7.25], [8.75, 7.25], [8.75, 11.5], [15.25, 11.5], [14.75, 16], [12, 17], [9.25, 16]];
     add('html5', 'The 5 lifts off the shield and stamps back down onto it', 'web, markup, shield, frontend, hypertext, page, code, logo',
-      badge(poly([[3.5, 2.5], [20.5, 2.5], [19, 19], [12, 21.5], [5, 19]], 1), [letter(five, { move: 'five', pivot: [12, 17] })]).map((p, i) => i < 2 ? { move: 'shield', parts: [p] } : p),
+      badge(poly([[3.5, 2.5], [20.5, 2.5], [19, 18.75], [12, 21], [5, 18.75]], 1), [letter(five, { move: 'five', pivot: [12, 17] })]).map((p, i) => i < 2 ? { move: 'shield', parts: [p] } : p),
       { five: [[0, {}, 'io'], [260, { y: -1.25, s: 1.12 }, 'in'], [420, { y: .5, sy: .88, sx: 1.06 }, 'out'], [580, { y: -.4 }, 'io'], [720, {}], still()],
-        shield: [[0, {}], [390, {}, 'out'], [470, { y: .8 }, 'io'], [640, {}], still()] });
+        shield: [[0, {}], [390, {}, 'out'], [470, { y: .5 }, 'io'], [640, {}], still()] });
   }
 
   {
@@ -60,7 +60,7 @@
       i: spr({ y: 1, sy: .75 }, { y: -.4 }, 40, 260),
       bar: [[0, {}, 'io'], [260, {}, 'io'], [380, { x: 4.75 }], [640, { x: 4.75 }, 'io'], [800, {}], still()],
       j: spr({ y: 1, sy: .75 }, { y: -.4 }, 380, 260),
-      back: spr({ s: .97 }, { s: 1.04 }, 420, 420)
+      back: spr({ s: .97 }, { s: 1.015 }, 420, 420)
     });
   }
 
@@ -73,17 +73,18 @@
       s: spr({ sy: .7, sx: 1.08 }, { sy: 1.1, y: -.6 }, 300, 500) });
 
   {
-    const cap = (a = 0, b = 0, c = 0) => s => P([[6.25, 16.75], [4.5 + a, 8.5], [9, 12.5], [12 + b, 5.5], [15, 12.5], [19.5 + c, 8.5], [17.75, 16.75]], R(s, 1));
+    /* a floppy three-horned hat: a, b, c move the left, middle and right tips */
+    const cap = (a = 0, b = 0, c = 0) => `M6.75 17C7 14 6 11.5 ${4 + a} 11.5C${5 + a} 7.5 9 8 10.5 11.5C10.5 9 ${11 + b} 6.5 ${12 + b} 5C${13 + b} 6.5 13.5 9 13.5 11.5C15 8 ${19 + c} 7.5 ${20 + c} 11.5C18 11.5 17 14 17.25 17Z`;
     const bell = (x, y, move) => ({ tone: 2, move, fill: C(x, y, 1.75) });
-    add('jest', 'The bells on the jester cap swing in turn', 'testing, test runner, jester, unit tests, javascript, cap, bells, logo', [
+    add('jest', 'The bells on the jester cap swing in turn', 'testing, test runner, jester, unit tests, javascript, hat, bells, logo', [
       { line: cap(), body: cap(), solid: cap(), move: 'cap' },
-      { line: L([6.25, 20.75], [17.75, 20.75]), solid: rect(5.25, 19, 18.75, 22, .75), tone: 2 },
-      bell(4.5, 6.75, 'a'), bell(12, 3.75, 'b'), bell(19.5, 6.75, 'c')
+      { line: L([6.25, 20.5], [17.75, 20.5]), solid: rect(5.5, 18.75, 18.5, 21.75, .75), tone: 2 },
+      bell(3.75, 12.5, 'a'), bell(12, 3.75, 'b'), bell(20.25, 12.5, 'c')
     ], {
-      cap: morph([[150, cap(-1.75, 0, 0)], [300, cap(1.25, -1.75, 0)], [450, cap(0, 1.75, -1.75)], [600, cap(0, -.75, 1.75)], [710, cap(0, 0, -.75)]]),
-      a: [[0, {}, 'io'], [150, { x: -1.75 }, 'io'], [300, { x: 1.25 }, 'io'], [450, {}, 'io'], [600, {}, 'io'], [710, {}, 'io'], [820, {}], still()],
+      cap: morph([[150, cap(1.5, 0, 0)], [300, cap(-.75, -1.75, 0)], [450, cap(0, 1.75, -1.5)], [600, cap(0, -.75, .75)], [710, cap(0, 0, -.5)]]),
+      a: [[0, {}, 'io'], [150, { x: 1.5 }, 'io'], [300, { x: -.75 }, 'io'], [450, {}, 'io'], [600, {}, 'io'], [710, {}, 'io'], [820, {}], still()],
       b: [[0, {}, 'io'], [150, {}, 'io'], [300, { x: -1.75 }, 'io'], [450, { x: 1.75 }, 'io'], [600, { x: -.75 }, 'io'], [710, {}, 'io'], [820, {}], still()],
-      c: [[0, {}, 'io'], [150, {}, 'io'], [300, {}, 'io'], [450, { x: -1.75 }, 'io'], [600, { x: 1.75 }, 'io'], [710, { x: -.75 }, 'io'], [820, {}], still()]
+      c: [[0, {}, 'io'], [150, {}, 'io'], [300, {}, 'io'], [450, { x: -1.5 }, 'io'], [600, { x: .75 }, 'io'], [710, { x: -.5 }, 'io'], [820, {}], still()]
     });
   }
 
@@ -101,13 +102,13 @@
   {
     const hex = poly([[12, 2.25], [20.5, 7.1], [20.5, 16.9], [12, 21.75], [3.5, 16.9], [3.5, 7.1]], 1.5);
     const link = x => letter([[12 + x * .9, 9.3], [12 + x * 3.2, 14]], { move: 'link', pivot: [12, 7.5] }, 1.5);
-    const node = (x, y, r, move) => mark(C(x, y, r), { move, pivot: [x, y] });
+    const node = (x, y, r, move) => mark(C(x, y, r), { dot: C(x, y, r), move, pivot: [x, y] });
     const parts = badge(hex, [link(-1), link(1), node(12, 7.5, 1.9, 'root'), node(7.75, 16, 1.75, 'l'), node(16.25, 16, 1.75, 'r')]);
     const grow = (x, y) => [[0, {}, 'io'], [200, { x, y }, 'io'], [520, { x: -x * .15, y: -y * .15 }, 'io'], [700, {}], still()];
     add('jsdom', 'The branches grow out from the root to the two child nodes', 'testing, dom, node tree, headless browser, javascript, hexagon, simulation, logo', parts, {
       root: spr({ s: 1.3 }, { s: .9 }, 0, 400),
-      link: [[0, {}, 'io'], [200, { s: .5 }, 'io'], [520, { s: 1.08 }, 'io'], [700, {}], still()],
-      l: grow(2, -4), r: grow(-2, -4)
+      link: [[0, {}, 'io'], [200, { s: .72 }, 'io'], [520, { s: 1.07 }, 'io'], [700, {}], still()],
+      l: grow(1.2, -2.4), r: grow(-1.2, -2.4)
     });
   }
 
@@ -118,7 +119,7 @@
       shape(a, { move: 'a' }), shape(b, { tone: 2, move: 'b' })
     ], {
       a: [[0, {}, 'io'], [760, { r: 360 }], [761, {}], still()],
-      b: [[0, {}], [90, {}, 'io'], [850, { r: 360 }], [851, {}], still()]
+      b: [[0, {}], [35, {}, 'io'], [795, { r: 360 }], [796, {}], still()]
     });
   }
 
@@ -140,14 +141,14 @@
     shape(poly([[3, 16.5], [9, 10.5], [13.5, 15], [7.5, 21]], 1), { move: 'slab' }),
     shape(poly([[6.5, 3], [21, 3], [21, 17.5], [16.5, 13], [16.5, 7.5], [11, 7.5]], .75), { tone: 2, move: 'head' })
   ], {
-    slab: [[0, {}, 'io'], [240, { x: -1, y: 1 }, 'in'], [420, { x: 2, y: -2 }, 'out'], [600, { x: -.3, y: .3 }, 'io'], [740, {}], still()],
+    slab: [[0, {}, 'io'], [240, { x: -.5, y: .5 }, 'in'], [420, { x: 2, y: -2 }, 'out'], [600, { x: -.3, y: .3 }, 'io'], [740, {}], still()],
     head: [[0, {}], [400, {}, 'out'], [500, { x: .7, y: -.7 }, 'io'], [720, {}], still()]
   });
 
   {
-    const up = 'M11.5 13C9 8.5 6 5 2.75 3.5C3 8 4.5 12.5 8 15.25';
-    const down = 'M11.5 13C8 11 5 11.25 2.5 13C3.5 15.25 5.5 16.25 8 15.25';
-    const bird = 'M15.5 9.5C13 9.5 10.5 12 8 15.25L3 21L9.5 19.5C14.5 19.5 18.5 16.5 18.5 12.25C18.5 10.5 17 9.5 15.5 9.5Z';
+    const up = 'M11.5 13C9 8.5 6.5 5.5 4.75 3.75L3.5 4.75C3.5 9 5 12.5 8 15.25';
+    const down = 'M11.5 13C8 11 5.5 11 3.25 12L3 13.5C4 15.5 5.5 16.25 8 15.25';
+    const bird = 'M15.5 9.5C13 9.5 10.5 12 8 15.25L3.25 19.75L4.5 21L9.5 19.5C14.5 19.5 18.5 16.5 18.5 12.25C18.5 10.5 17 9.5 15.5 9.5Z';
     const eye = C(15.5, 12.5, 1);
     add('latex', 'The hummingbird beats its wing', 'typesetting, tex, document, paper, bird, science, writing, logo', [
       { move: 'bob', parts: [
@@ -155,11 +156,12 @@
         { style: 'line', tone: 2, fill: eye },
         filled(eye, { tone: 2, tones: ['duotone', 'tritone'] }),
         stroke(up, { tone: 2, move: 'wing' }),
-        filled(up + 'L11.5 13Z', { tone: 2, move: 'wing' }),
+        filled(up + 'L11.5 13Z', { tone: 2, move: 'wingf' }),
         { line: L([18.25, 11.25], [21.75, 10]), solid: L([18, 11.25], [22, 10]), width: 1.75, tone: 2 }
       ] }
     ], {
       wing: morph([[130, down], [260, up], [390, down], [520, up], [650, down]]),
+      wingf: morph([[130, down + 'L11.5 13Z'], [260, up + 'L11.5 13Z'], [390, down + 'L11.5 13Z'], [520, up + 'L11.5 13Z'], [650, down + 'L11.5 13Z']]),
       bob: [[0, {}, 'io'], [130, { y: -1 }, 'io'], [260, {}, 'io'], [390, { y: -1 }, 'io'], [520, {}, 'io'], [650, { y: -.7 }, 'io'], [820, {}], still()]
     });
   }
@@ -210,8 +212,8 @@
     add('mintlify', 'The two leaves fold shut and unfold from the stem corner', 'documentation, docs, leaf, api reference, developer, writing, knowledge base, logo', [
       shape(a, { tone: 2, move: 'a', pivot: [6, 18.5] }), shape(b, { move: 'b', pivot: [6, 18.5] })
     ], {
-      a: spr({ r: 24 }, { r: -5 }, 0, 700),
-      b: spr({ r: -14 }, { r: 5 }, 80, 700)
+      a: spr({ r: 14 }, { r: -4 }, 0, 700),
+      b: spr({ r: -9 }, { r: 4 }, 80, 700)
     });
   }
 
@@ -241,18 +243,21 @@
   }
 
   {
-    const dolphin = (tail = 'C19.25 16 21 17 21.5 19.5C19.5 18.75 18.5 19.5 17.25 21.5C16 19.5 16 18 16.25 16.5') =>
+    const dolphin = (tail = 'C19.25 16 21 17 21.5 18.5L21 19.75C19.5 19 18.5 19.75 17.75 21L16.5 20.75C16 19.5 16 18 16.25 16.5') =>
       `M3 4.5C5.5 2.5 9.5 3 12.5 4.25L17 3.75C16 5 15.5 6.25 16 7.5C17.5 10 17.75 12.5 18.25 15${tail}C13 16 10.5 14 9.5 11.75C8.5 13 8.75 15 10 16.5C7 15.5 5.75 13 6 10.75C4.5 9 4 6.75 3 4.5Z`;
-    const up = 'C19.5 15.5 21 15.5 22 13.5C21 15.5 21.5 17 21.5 19.5C19.75 17.75 18 17 16.25 16.5';
-    const down = 'C18.75 16.5 19.5 18.5 19.5 21.5C18 20.5 16.5 21 14.5 22C14.75 20 15.5 18 16.25 16.5';
+    const up = 'C19.5 15.5 20.5 15 21.25 14L22 15.25C21 16 21.5 17 21.25 18.75L20 19C19.25 17.75 18 17 16.25 16.5';
+    const down = 'C18.75 16.5 19.5 18.5 19.25 20.5L18 21C17 20.5 16.25 21 15.25 21.5L14.5 20.5C15.25 19.5 15.75 18 16.25 16.5';
     const eye = C(8.25, 7, 1.1);
+    const kick = f => morph([[220, f(up)], [420, f(down)], [600, f(up)]]);
     add('mysql', 'The dolphin tail kicks and a splash flies off', 'database, sql, dolphin, relational, data store, tables, backend, logo', [
-      { line: dolphin(), body: dolphin(), solid: dolphin(), cuts: [{ d: eye }], move: 'tail' },
+      { style: 'line', line: dolphin(), body: dolphin(), move: 'tail' },
+      filled(dolphin() + eye, { move: 'fill' }),
       { style: 'line', tone: 2, fill: eye },
       filled(eye, { tone: 2, tones: ['duotone', 'tritone'] }),
       { extra: true, tone: 2, move: 'splash', line: L([13, 19.5], [11, 21.5]) + L([20.5, 11.5], [21.75, 9.5]), solid: L([13, 19.5], [11, 21.5]) + L([20.5, 11.5], [21.75, 9.5]), width: 1.75 }
     ], {
-      tail: morph([[220, dolphin(up)], [420, dolphin(down)], [600, dolphin(up)]]),
+      tail: kick(t => dolphin(t)),
+      fill: kick(t => dolphin(t) + eye),
       splash: [[0, { o: 0 }], [380, { o: 0, x: .8, y: -.8 }, 'out'], [460, { o: 1 }], [640, { o: 1, x: -.6, y: .6 }], [800, { o: 0, x: -.8, y: .8 }], [900, { o: 0 }]]
     });
   }
@@ -282,16 +287,16 @@
 
   {
     const eyeless = (move, pts) => shape(poly(pts, .75), { move, pivot: [12, 11] });
-    const bowl = 'M3.25 11A8.75 8.75 0 0 1 9.75 2.55V7.9A3.5 3.5 0 0 0 8.5 11Z';
-    const side = 'M13.5 2.4A8.75 8.75 0 0 1 13.5 19.6V14.2A3.5 3.5 0 0 0 13.5 7.8Z';
+    const bowl = 'M3.25 11A8.75 8.75 0 0 1 9.5 2.6V8.55A3.5 3.5 0 0 0 8.5 11Z';
+    const side = 'M13 2.3A8.75 8.75 0 0 1 13 19.7V14.35A3.5 3.5 0 0 0 13 7.65Z';
     add('passport-js', 'The three pieces of the P swing apart and join', 'authentication, login, node, middleware, oauth, sign in, identity, logo', [
-      eyeless('s', [[3.25, 14.5], [8.5, 14.5], [8.5, 20.75], [3.25, 20.75]]),
+      eyeless('s', [[3.25, 14.5], [8.5, 14.5], [8.5, 20], [3.25, 20]]),
       shape(bowl, { tone: 2, move: 'b', pivot: [8, 8] }),
       shape(side, { move: 'r', pivot: [12, 11] })
     ], {
-      s: spr({ y: 1, r: -10 }, { y: -.6 }, 0, 600),
+      s: spr({ y: .7, r: -6 }, { y: -.6 }, 0, 600),
       b: spr({ x: -1, y: -.8, r: -10 }, { x: .4, y: .3 }, 110, 600),
-      r: spr({ x: 1.4, r: 9 }, { x: -.5 }, 220, 600)
+      r: spr({ x: 1, r: 8 }, { x: -.5 }, 220, 600)
     });
   }
 
@@ -310,12 +315,18 @@
   }
 
   {
-    const tri = poly([[12, 2.25], [20.45, 16.88], [3.55, 16.88]], .5);
-    const sq = (s, bold) => bold ? box(10.75, 11, 13.25, 13.5, R(s, .5)) : box(9.75, 9.75, 14.25, 14.25, R(s, .5));
+    const tri = poly([[12, 3.1], [19.71, 16.45], [4.29, 16.45]], .5);
+    /* the cut: an outer triangle and an inner one wound the other way */
+    const slot = s => poly([[12, 3.5], [19.36, 16.25], [4.64, 16.25]], .25)(s) + poly([[12, 6.75], [7.45, 14.62], [16.55, 14.62]], .25)(s);
+    const sq = (s, bold) => bold ? box(10.75, 10.75, 13.25, 13.25, R(s, .5)) : box(10, 10, 14, 14, R(s, .5));
+    const core = rect(10.25, 10.25, 13.75, 13.75, .25);
     add('postcss', 'The triangle and the square turn inside the circle one after the other', 'css, styles, processor, plugins, shapes, build tool, frontend, logo', [
-      { line: C(12, 12, 9.75), body: C(12, 12, 9.75), solid: C(12, 12, 10.5) + C(12, 12, 8.75) },
-      { line: tri, solid: s => [[[12, 2.25], [20.45, 16.88]], [[20.45, 16.88], [3.55, 16.88]], [[3.55, 16.88], [12, 2.25]]].map(e => L(...e)).join(''), width: 1.75, tone: 2, move: 'tri' },
-      { line: sq, solid: rect(9.5, 9.5, 14.5, 14.5, .5), tone: 3, move: 'sq' },
+      { style: 'line', line: C(12, 12, 9.75), body: C(12, 12, 9.75) },
+      stroke(tri, { tone: 2, move: 'tri' }),
+      stroke(sq, { tone: 3, move: 'sq' }),
+      { style: 'solid', solid: C(12, 12, 10.25), cuts: [{ d: slot, move: 'tri' }, { d: core, move: 'sq' }] },
+      filled(slot, { tone: 2, tones: ['duotone', 'tritone'], move: 'tri' }),
+      filled(core, { tone: 3, tones: ['duotone', 'tritone'], move: 'sq' })
     ], {
       tri: [[0, {}, 'io'], [600, { r: 120 }], [601, {}], still()],
       sq: [[0, {}], [250, {}, 'io'], [820, { r: -90 }], [821, {}], still()]
@@ -323,18 +334,21 @@
   }
 
   {
-    const head = (trunk = 'L18 18C18 19.5 19.5 20 21.5 19C20.5 22 14.5 23 14 18.5') =>
+    const head = (trunk = 'L18 18C18 19.25 19.25 19.75 20.75 18.75L21.75 19.75C20.25 22 14.5 23 14 18.5') =>
       `M9.5 4.5C12 2.5 17 2.5 19 4.5C21.5 7 21.5 11.5 18.25 14.5${trunk}L13.75 14.5C11.75 14 10.5 12.5 10.5 10.5C10.25 8 9.5 6 9.5 4.5Z`;
-    const curl = 'L18 17C18 18.5 20 18 21.75 15C23 19.5 15.5 23.5 14 18.5';
+    const curl = 'L18 17C18 18.25 19.25 18 20.25 15.75L21.75 16.25C21.75 20.5 15.5 22.75 14 18.5';
     const ear = 'M9.5 4.5C6 2.5 2.5 4.5 2.5 9C2.5 13.5 4.5 17 7.5 17C9.5 17 10.5 15.5 10.5 13.5V10.5C10.25 8 9.5 6 9.5 4.5Z';
     const eye = C(15, 9, 1.2);
+    const curls = f => morph([[300, f(curl)], [500, f(curl)]]);
     add('postgresql', 'The elephant curls its trunk up and flaps its ear', 'database, sql, postgres, elephant, relational, data store, backend, logo', [
       shape(ear, { tone: 2, move: 'ear', pivot: [10.5, 10] }),
-      { line: head(), body: head(), solid: head(), cuts: [{ d: eye }], move: 'trunk' },
+      { style: 'line', line: head(), body: head(), move: 'trunk' },
+      filled(head() + eye, { move: 'fill' }),
       { style: 'line', tone: 2, fill: eye },
       filled(eye, { tone: 2, tones: ['duotone', 'tritone'] })
     ], {
-      trunk: morph([[300, head(curl)], [500, head(curl)]]),
+      trunk: curls(t => head(t)),
+      fill: curls(t => head(t) + eye),
       ear: [[0, {}, 'io'], [180, { sx: .72 }, 'io'], [340, { sx: 1.08 }, 'io'], [500, { sx: .78 }, 'io'], [660, { sx: 1.03 }, 'io'], [800, {}], still()]
     });
   }
@@ -345,7 +359,7 @@
     add('postman', 'The rocket pen sets off up the disc and comes back', 'api, testing, http, requests, rest client, rocket, developer, logo',
       badge(C(12, 12, 10), [
         mark(nib, { move: 'nib' }),
-        mark(C(16.25, 7.75, 2), { tone: 3, move: 'head' })
+        mark(C(16.25, 7.75, 2), { dot: C(16.25, 7.75, 2), tone: 3, move: 'head' })
       ]),
       { nib: go(0), head: go(80) });
   }
