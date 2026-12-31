@@ -172,12 +172,16 @@
     const A = 'M11.98 16.89C16.41 22.92 20.74 15.2 20.73 10.56C20.72 5.08 15.16 2.01 11.98 2.01C6.87 2.01 2 6.24 2 12.02C2 18.44 7.58 22 11.98 22C10.98 21.86 7.67 21.15 7.62 13.5C7.59 8.34 9.31 6.27 11.97 7.18C12.03 7.2 14.91 8.34 14.91 12.05C14.91 15.74 11.98 16.89 11.98 16.89Z';
     const B = 'M11.98 7.18C9.05 6.17 5.47 8.58 5.47 13.4C5.47 21.28 11.31 22 12.02 22C17.13 22 22 17.78 22 12C22 5.57 16.42 2.01 12.02 2.01C13.24 1.84 18.59 3.33 18.59 10.64C18.59 15.41 14.59 18.01 12 16.9C11.94 16.87 9.06 15.74 9.06 12.03C9.06 8.33 11.98 7.18 11.98 7.18Z';
     const ring = C(12, 12, 10);
+    /* solid in one ink parts the two arms by a clear gap along each curve */
+    const gapUp = 'M12 2C13.24 1.84 18.59 3.33 18.59 10.64C18.59 15.41 14.59 18.01 12 16.9L12 17.75C15.2 19.1 19.4 16 19.4 10.64C19.4 5.2 16.4 2.6 13.4 2.1Z';
+    const gapDown = 'M12 22C10.98 21.86 7.67 21.15 7.62 13.5C7.59 8.34 9.31 6.27 11.97 7.18L11.97 6.35C8.6 5.4 6.8 8.4 6.82 13.5C6.87 18.8 8.6 21.3 10.6 21.9Z';
     add('json', 'The two curves of the twisted ring slide round and lock again', 'data, format, braces, serialization, javascript object, config, api, logo', [
       { style: 'line', line: ring + hole, body: ring + hole },
       { style: 'line', tone: 2, line: up, move: 'a' },
       { style: 'line', tone: 2, line: down, move: 'b' },
-      { style: 'solid', solid: A, move: 'a' },
-      { style: 'solid', tone: 2, solid: B, move: 'b' }
+      { style: 'solid', tones: ['normal'], solid: ring + hole, cuts: [{ d: gapUp, move: 'a' }, { d: gapDown, move: 'b' }] },
+      { style: 'solid', tones: ['duotone', 'tritone'], solid: A, move: 'a' },
+      { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: B, move: 'b' }
     ], {
       a: spr({ r: 14 }, { r: -5 }, 0, 600),
       b: spr({ r: 14 }, { r: -5 }, 120, 600)

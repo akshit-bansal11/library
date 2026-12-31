@@ -561,22 +561,36 @@
   {
     /* the four pieces of the owner's file: red arc, blue side, green and yellow foot */
     const top = 'M3.85 10L4.4 9.66C4.71 8.5 5.3 7.38 6.1 6.49C8.95 3.25 13.99 2.92 17.16 5.8';
-    const side = 'A7.83 7.83 0 0 1 19.52 9.61A5.65 5.65 0 0 1 22 14.33C21.98 17.45 19.43 19.94 16.31 19.91H11.96';
-    const foot = 'H7.61C6.38 19.92 5.19 19.5 4.2 18.76A5.65 5.65 0 0 1 2 14.32C2 11.7 3.1 10.3 4.4 9.66';
-    const inner = 'M8.77 8.73C10.31 7.03 12.93 6.8 14.72 8.24A4.34 4.34 0 0 1 16.31 11.68V12.12C17.51 12.12 18.48 13.09 18.48 14.29C18.48 15.49 17.51 16.44 16.31 16.44H7.61A2.13 2.13 0 0 1 6.72 16.24C5.63 15.75 5.15 14.46 5.64 13.37C6.13 12.28 7.42 11.79 8.51 12.28A2.17 2.17 0 0 1 9.6 13.37L12.12 10.85A5.64 5.64 0 0 0 8.77 8.73Z';
-    const A = top + 'L17.04 6.54L15.3 8.27L14.72 8.24C12.93 6.8 10.31 7.03 8.77 8.73L8.5 9L5.02 9.57Z';
-    const B = 'M19.52 9.61A7.83 7.83 0 0 0 17.16 5.8L14.72 8.24A4.34 4.34 0 0 1 16.31 11.68V12.12C17.51 12.12 18.48 13.09 18.48 14.29C18.48 15.49 17.51 16.44 16.31 16.44H11.96L11.53 16.9V19.51L11.96 19.91H16.31C19.43 19.94 21.98 17.45 22 14.33A5.65 5.65 0 0 0 19.52 9.61Z';
-    const Cc = 'M7.61 19.91H11.96V16.44H7.61A2.13 2.13 0 0 1 6.72 16.24C5.63 15.75 5.15 14.46 5.64 13.37C6.13 12.28 7.42 11.79 8.51 12.28A2.17 2.17 0 0 1 9.6 13.37L12.12 10.85A5.64 5.64 0 0 0 7.61 8.63C4.5 8.65 1.98 11.2 2 14.32A5.65 5.65 0 0 0 4.2 18.76C5.19 19.5 6.38 19.92 7.61 19.91Z';
+    /* side and foot share the second tone and run past each other, so their join shows neither a dot nor a seam */
+    const side = 'M16.7 5.45L17.16 5.8A7.83 7.83 0 0 1 19.52 9.61A5.65 5.65 0 0 1 22 14.33C21.98 17.45 19.43 19.94 16.31 19.91H11.4';
+    const foot = 'M11.96 19.91H7.61C6.38 19.92 5.19 19.5 4.2 18.76A5.65 5.65 0 0 1 2 14.32C2 11.7 3.1 10.3 4.4 9.66';
+    const rim = 'M3.85 10L4.4 9.66C4.71 8.5 5.3 7.38 6.1 6.49C8.95 3.25 13.99 2.92 17.16 5.8A7.83 7.83 0 0 1 19.52 9.61A5.65 5.65 0 0 1 22 14.33C21.98 17.45 19.43 19.94 16.31 19.91H7.61C6.38 19.92 5.19 19.5 4.2 18.76A5.65 5.65 0 0 1 2 14.32C2 11.7 3.1 10.3 4.4 9.66Z';
+    /* h narrows the hole, which makes bold the ring of solid, a little heavier */
+    const curve = h => `C10.31 ${n(7.03 + h)} 12.93 ${n(6.8 + h)} ${n(14.72 - h * .7)} ${n(8.24 + h * .7)}`;
+    const right = h => `A4.34 4.34 0 0 1 ${n(16.31 - h)} 11.68V${n(12.12 + h)}C${n(17.51 - h / 2)} ${n(12.12 + h)} ${n(18.48 - h)} ${n(13.09 + h / 2)} ${n(18.48 - h)} 14.29C${n(18.48 - h)} ${n(15.49 - h / 2)} ${n(17.51 - h / 2)} ${n(16.44 - h)} 16.31 ${n(16.44 - h)}`;
+    const lobe = 'C5.63 15.75 5.15 14.46 5.64 13.37C6.13 12.28 7.42 11.79 8.51 12.28A2.17 2.17 0 0 1 9.6 13.37L12.12 10.85';
+    const inner = h => `M8.77 ${n(8.73 + h)}${curve(h)}${right(h)}H7.61A2.13 2.13 0 0 1 6.72 ${n(16.24 - h)}${lobe}A5.64 5.64 0 0 0 8.77 ${n(8.73 + h)}Z`;
+    const A = h => `${top}L${n(14.72 - h * .7)} ${n(8.24 + h * .7)}C12.93 ${n(6.8 + h)} 10.31 ${n(7.03 + h)} 8.77 ${n(8.73 + h)}L8.5 9L5.02 9.57Z`;
+    const B = h => `M19.52 9.61A7.83 7.83 0 0 0 17.16 5.8L${n(14.72 - h * .7)} ${n(8.24 + h * .7)}${right(h)}H11.96L11.53 16.9V19.51L11.96 19.91H16.31C19.43 19.94 21.98 17.45 22 14.33A5.65 5.65 0 0 0 19.52 9.61Z`;
+    const Cc = h => `M7.61 19.91H11.96L11.53 19.51V16.9L11.96 ${n(16.44 - h)}H7.61A2.13 2.13 0 0 1 6.72 ${n(16.24 - h)}${lobe}A5.64 5.64 0 0 0 8.77 ${n(8.73 + h)}L8.5 9L5.02 9.57L4.4 9.66C3.1 10.3 2 11.7 2 14.32A5.65 5.65 0 0 0 4.2 18.76C5.19 19.5 6.38 19.92 7.61 19.91Z`;
     const lift = (v, t) => rest([t + 1, {}, 'io'], [t + 170, v, 'io'], [t + 330, { x: -v.x * .25, y: -v.y * .25 }, 'io'], [t + 430, {}]);
+    const thin = g => (s, b) => b ? '' : g;
+    const heavy = g => (s, b) => b ? g : '';
     add('google-cloud', 'The three arcs of the cloud push out in turn and link up again', 'gcp, google, cloud platform, hosting, compute, infrastructure, server', [
-      { style: 'line', body: top + side + foot + 'Z' + inner },
-      { style: 'line', move: 'a', line: top },
-      { style: 'line', tone: 2, move: 'b', line: 'M17.16 5.8' + side },
-      { style: 'line', tone: 3, move: 'c', line: 'M11.96 19.91' + foot },
-      { style: 'line', line: inner },
-      { style: 'solid', move: 'a', solid: A },
-      { style: 'solid', tone: 2, move: 'b', solid: B },
-      { style: 'solid', tone: 3, move: 'c', solid: Cc }
+      { style: 'line', body: (s, b) => rim + inner(b ? .35 : 0) },
+      { style: 'line', tone: 2, move: 'b', line: thin(side) },
+      { style: 'line', tone: 2, move: 'c', line: thin(foot) },
+      { style: 'line', move: 'a', line: thin(top) },
+      { style: 'line', tone: 3, line: thin(inner(0)) },
+      { style: 'line', move: 'a', fill: heavy(A(.35)) },
+      { style: 'line', tone: 2, move: 'b', fill: heavy(B(.35)) },
+      { style: 'line', tone: 3, move: 'c', fill: heavy(Cc(.35)) },
+      /* slivers over the joins, so that sharp bold in one ink has no hairline */
+      { style: 'line', tones: ['normal', 'duotone'], move: 'a', fill: heavy('M17.05 5.69L17.27 5.91L14.6 8.6L14.38 8.38Z') },
+      { style: 'line', tones: ['normal', 'duotone'], move: 'b', fill: heavy('M11.42 16.95H11.65V19.45H11.42Z') },
+      { style: 'solid', move: 'a', solid: A(0) },
+      { style: 'solid', tone: 2, move: 'b', solid: B(0) },
+      { style: 'solid', tone: 3, move: 'c', solid: Cc(0) }
     ], { a: lift({ x: 0, y: -1.5 }, 0), b: lift({ x: .2, y: 1 }, 190), c: lift({ x: -.2, y: 1 }, 380) });
   }
 
@@ -588,13 +602,22 @@
       return `M${p(19.43, 5.65)}C${p(20.27, 5.59)} ${p(20.5, 6.12)} ${p(20.56, 6.83)}C${p(20.6, 7.3)} ${p(20.66, 7.29)} ${p(20.43, 7.74)}C${p(20.13, 8.3, .5)} ${p(19.81, 8.82, .25)} 19.47 9.36C19.73 9.66 20.2 10.1 20.5 10.39C21.36 11.23 21.64 12.18 21.75 13.32C21.99 15.89 19.81 17.56 17.37 17.09C16.57 16.93 15.99 16.75 15.35 16.2C14.88 15.79 14.45 15.31 13.97 14.91C13.67 15.15 13.15 15.43 12.81 15.63C11.05 16.65 9.35 17.22 7.39 17.69C6.3 17.89 3.38 18.39 2.5 17.84C2.27 17.69 2.1 17.47 2.04 17.2C1.98 16.9 2.02 16.59 2.2 16.33C2.31 16.17 2.47 16.03 2.67 15.96C3.08 15.83 4.06 15.83 4.53 15.79C5.13 15.74 5.72 15.66 6.3 15.55A17.3 17.3 0 0 0 16.97 8.74C17.33 8.25 17.6 7.8 ${p(17.95, 7.23, .25)}C${p(18.36, 6.49, .5)} ${p(18.51, 5.81)} ${p(19.43, 5.65)}Z`;
     };
     const pad = 'M17.88 10.33C18.34 10.75 19.47 11.7 19.73 12.2C20.65 13.95 19.06 15.91 17.1 15.31C16.92 15.24 16.63 15.11 16.48 14.98C15.93 14.51 15.31 13.94 14.8 13.42C15.95 12.56 16.97 11.43 17.88 10.33Z';
-    const curl = rest([1, {}, 'io'], [260, { m: hand(-3.5, 1.25) }, 'io'], [360, { m: hand(-3.5, 1.25) }, 'io'], [580, { m: hand(.6, -.7) }, 'io'], [720, { m: hand(0, 0) }]);
+    /* a path of absolute commands moved by (x, y); copies moved apart and laid together draw it heavier */
+    const shift = (d, x, y) => d.replace(/([MLHVCA])([^MLHVCAZ]*)/g, (_, c, rest) => c + rest.match(/-?(\d*\.)?\d+/g).map(Number).map((v, i) =>
+      c === 'H' ? n(v + x) : c === 'V' ? n(v + y) : c !== 'A' ? n(v + (i % 2 ? y : x)) : i % 7 < 5 ? v : n(v + (i % 7 === 6 ? y : x))).join(' '));
+    const keys = m => rest([1, {}, 'io'], [260, { m: m(-3.5, 1.25) }, 'io'], [360, { m: m(-3.5, 1.25) }, 'io'], [580, { m: m(.6, -.7) }, 'io'], [720, { m: m(0, 0) }]);
+    const thin = (x, y) => (s, b) => b ? '' : hand(x, y)(s);
+    /* bold is the solid hand, a little heavier: two copies of it moved apart */
+    const heavy = k => (x, y) => (s, b) => b ? shift(hand(x, y)(s) + pad, k, k) : '';
+    const curl = keys(thin);
     add('happy-dom', 'The thumb of the hand curls in and flicks back up', 'testing, dom, browser, simulation, vitest, jest, headless, javascript', [
-      { move: 'line', line: hand(0, 0) }, { move: 'soft', style: 'line', body: hand(0, 0) },
+      { move: 'line', line: thin(0, 0) }, { move: 'soft', style: 'line', body: hand(0, 0) },
+      { style: 'line', move: 'up', fill: heavy(-.2)(0, 0) }, { style: 'line', move: 'down', fill: heavy(.2)(0, 0) },
       { style: 'solid', move: 'fill', solid: s => hand(0, 0)(s) + pad },
-      { style: 'line', tone: 2, fill: pad },
+      { style: 'line', tone: 2, fill: (s, b) => b ? '' : pad },
+      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: (s, b) => b ? pad : '' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: pad }
-    ], { line: curl, soft: curl, fill: curl.map(([t, v, e]) => [t, v.m ? { m: s => v.m(s) + pad } : v, e]) });
+    ], { line: curl, soft: keys((x, y) => hand(x, y)), up: keys(heavy(-.2)), down: keys(heavy(.2)), fill: keys((x, y) => s => hand(x, y)(s) + pad) });
   }
 
   /* hero-ui */

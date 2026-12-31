@@ -91,7 +91,7 @@
 
   {
     /* the knot of the owner's file: six strokes for the line styles, its own outline and seven openings for solid */
-    const arm = k => `M${turn([10.25, 20.3], k * 60).join(' ')}A4.4 4.4 0 0 0 ${turn([17.45, 17.3], k * 60).join(' ')}L${turn([17.45, 12.34], k * 60).join(' ')}L${turn([11.1, 8.7], k * 60).join(' ')}`;
+    const arm = k => `M${turn([10.25, 20.3], k * 60).join(' ')}A4.4 4.4 0 0 0 ${turn([17.45, 17.3], k * 60).join(' ')}L${turn([17.45, 12.34], k * 60).join(' ')}L${turn([11.99, 9.21], k * 60).join(' ')}`;
     const outer = 'M20.57 10.19A4.98 4.98 0 0 0 20.14 6.09C19.05 4.19 16.85 3.22 14.71 3.68A4.98 4.98 0 0 0 10.95 2C8.76 2 6.82 3.41 6.15 5.49A4.98 4.98 0 0 0 2.81 7.91C1.71 9.8 1.96 12.19 3.43 13.81A4.98 4.98 0 0 0 3.86 17.91C4.95 19.81 7.15 20.78 9.29 20.32A4.98 4.98 0 0 0 13.05 22C15.24 22.01 17.18 20.59 17.86 18.51A4.98 4.98 0 0 0 21.19 16.09C22.29 14.2 22.04 11.81 20.57 10.19Z';
     const open = [
       'M13.05 20.69A3.74 3.74 0 0 1 10.65 19.82L10.77 19.76L14.75 17.46A.65 .65 0 0 0 15.08 16.89V11.28L16.76 12.25L16.79 12.3V16.94C16.79 19.01 15.12 20.69 13.05 20.69Z',
@@ -102,11 +102,19 @@
       'M8.92 12.72L7.24 11.75L7.2 11.7V7.05C7.21 4.98 8.88 3.31 10.95 3.31C11.83 3.31 12.68 3.62 13.35 4.18L13.23 4.24L9.25 6.54A.65 .65 0 0 0 8.92 7.11Z'
     ];
     const hex = 'M9.83 10.75L12 9.5L14.17 10.75V13.25L12 14.5L9.83 13.25Z';
+    /* a path of absolute commands moved by (x, y); copies moved apart and laid together draw it heavier */
+    const shift = (d, x, y) => d.replace(/([MLHVCA])([^MLHVCAZ]*)/g, (_, c, rest) => c + rest.match(/-?(\d*\.)?\d+/g).map(Number).map((v, i) =>
+      c === 'H' ? n(v + x) : c === 'V' ? n(v + y) : c !== 'A' ? n(v + (i % 2 ? y : x)) : i % 7 < 5 ? v : n(v + (i % 7 === 6 ? y : x))).join(' '));
+    /* bold is the drawing of solid, heavier by three copies moved apart; a stroke would close the loops */
+    const knot = outer + hex + open.join('');
+    const bold = [[.35, 0], [-.18, .3], [-.18, -.3]].map(([x, y]) => ({ style: 'line', move: 'a0', fill: (s, b) => b ? shift(knot, x, y) : '' }));
     const moves = {};
     for (let k = 0; k < 6; k++) moves['a' + k] = dip({ s: .92, r: 6 }, k * 55, 180);
     add('chatgpt', 'The six loops of the knot tighten one after another round the centre', 'openai, ai, assistant, chat, gpt, knot, language model, logo', [
       plate(outer),
-      ...[0, 1, 2, 3, 4, 5].map(k => stroke(arm(k), { tone: k % 2 + 1, move: 'a' + k })),
+      ...[0, 1, 2, 3, 4, 5].map(k => ({ style: 'line', tone: k % 2 + 1, move: 'a' + k, line: (s, b) => b ? '' : arm(k) })),
+      ...bold,
+      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: (s, b) => b ? hex : '' },
       { style: 'solid', solid: outer + hex, cuts: holes(open.map((d, k) => [d, 'a' + k])) },
       ...inlay([[hex]])
     ], moves);
