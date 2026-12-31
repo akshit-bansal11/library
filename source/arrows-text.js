@@ -411,7 +411,7 @@
     const rim = dy => path([[3.5, 7 + dy], [12, 11.5 + dy], [20.5, 7 + dy]], 1);
     const post = dy => L([12, 11.5 + dy], [12, 21.25]);
     const top = dy => poly([[12, 2 + dy], [21, 6.75 + dy], [12, 11.25 + dy], [3, 6.75 + dy]], .75);
-    const side = k => dy => poly([[12 - 8.5 * k, Math.min(8.5 + dy, 17.4)], [12 - .75 * k, Math.min(12.6 + dy, 21.25)], [12 - .75 * k, 21.25], [12 - 8.5 * k, 17.4]], .75);
+    const side = k => dy => poly([[12 - 8.5 * k, Math.min(8.5 + dy, 17.39)], [12 - .75 * k, Math.min(12.6 + dy, 21.24)], [12 - .75 * k, 21.25], [12 - 8.5 * k, 17.4]], .75);
     const sink = g => moves([20, {}, 'io'], [120, { m: g(9) }], [190, { m: g(9) }, 'io'], [370, { m: g(-.4) }, 'io'], [440, {}]);
     add('cuboid', 'The top face lifts and the sides grow up under it', 'Lucide cuboid, redrawn',
       'box, block, 3d, cube, volume, solid shape, brick, geometry', [
