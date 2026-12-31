@@ -621,7 +621,8 @@
       name: 'move', does: 'Four arrows push outward', src: 'Lucide move, redrawn',
       keys: 'drag, reposition, arrange, layout, position, pan, arrows, relocate',
       parts: [
-        { move: 'mid', fill: mid, solid: mid },
+        /* bold heads cover their own soft bodies: a disc behind the dot keeps duo apart from normal */
+        { move: 'mid', fill: mid, solid: mid, body: (s, b) => dot(12, 12, b ? 4 : 2.25)(s) },
         ...heads.map(([, , h], i) => ({ tone: 2, style: 'solid', move: 'a' + i, solid: poly(h, .8) })),
         ...heads.map(([, , h], i) => ({ tone: 2, lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
       ],
