@@ -35,7 +35,12 @@
     ]),
     ...extra
   ];
-  const add = (name, does, src, keys, parts, moves) => icon({ name, does, src, keys, parts, moves });
+  /* moves are written on a 500 ms beat and stretched to the act; two or more steps get the longer one */
+  const LONG = ['archive', 'clipboard', 'file-archive', 'file-sketch', 'file-edit', 'file-pen', 'file-click', 'file-type', 'file-spreadsheet', 'file-audio', 'scroll-text', 'document-preview', 'folder-open', 'trash-full', 'save', 'cloud-plus'];
+  const add = (name, does, src, keys, parts, moves) => {
+    const act = LONG.includes(name) ? 1000 : 750;
+    icon({ name, does, src, keys, parts, act, moves: Object.fromEntries(Object.entries(moves).map(([m, k]) => [m, k.map(([t, v, e]) => [Math.round(t * act / 500), v, e])])) });
+  };
 
   {
     const front = poly([[4, 6.5], [11.5, 6.5], [16, 11], [16, 21.5], [4, 21.5]], 1.75);
@@ -152,9 +157,9 @@
         [{ line: arrow, mass: arrow, hole: arrow, move: 'ptr', pivot: [9.5, 11] }],
         [{ extra: true, tone: 2, move: 'ray', line: L([7, 11], [8, 11]) + L([9.5, 8.5], [9.5, 9.25]) + L([7.5, 9], [8.25, 9.75]) }],
         [], 'corner'),
-      { ptr: [[0, {}, 'io'], [100, { x: 3, y: 2 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
+      { ptr: [[0, {}, 'io'], [100, { x: 2, y: 1.25 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
         ray: hid([270, { o: 0 }], [290, { o: 1 }], [380, { o: 1 }], [430, { o: 0 }]),
-        corner: [[0, {}], [290, {}, 'out'], [360, { s: 1.12 }, 'io'], [420, { s: .9 }, 'io'], [470, {}], [500, {}]] });
+        corner: [[0, {}], [290, {}, 'out'], [360, { s: 1.06 }, 'io'], [420, { s: .9 }, 'io'], [470, {}], [500, {}]] });
   }
 
   {
