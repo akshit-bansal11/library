@@ -363,7 +363,7 @@ json|Code logos|L:json|The two curves of the twisted ring slide round and lock a
 html5|Code logos|L:html5|The 5 lifts off the shield and stamps back down onto it
 css|Code logos|L:css|The three letters hop up on the foot of the tile in turn
 css3|Code logos|L:css-old|The 3 lifts off the shield and is stamped back onto it
-webgl|Code logos|L:webgl|The orbit turns round the letters
+webgl|Code logos|L:webgl|The ring swings round the letters and the letters hop
 bash|Code logos|L:bash|The prompt is typed: a letter appears and the cursor steps along
 powershell|Code logos|L:powershell|The prompt jumps forward and the underscore types
 yt-dlp|Code logos|L:yt-dlp|The prompt jumps, the letters hop and the l drops like a download
@@ -382,10 +382,10 @@ nodejs|Code logos|L:nodejs|The two folds slide across the hexagon and back
 postcss|Code logos|L:postcss|The triangle rocks and the square turns a quarter round the inner circle
 radix-ui|Code logos|L:radix-ui|The dot rolls over to the square and the half disc fans open under them
 react|Code logos|L:react R:react|The core pulses and the three rings turn past each other
-react-router|Code logos|L:reactrouter|A signal hops from dot to dot along the route
+react-router|Code logos|L:reactrouter|A signal hops from dot to dot and up the winding route
 redux|Code logos|L:redux|The three loops swell in turn, each passing its dot on
-remix|Code logos|L:remix|The strokes of the R slide in from the left and the foot drops
-rolldown|Code logos|L:rolldown|The top chevron rolls down onto the lower one
+remix|Code logos|L:remix|The R slides in from the left and the lower bar drops into place
+rolldown|Code logos|L:rolldown|The top of the arrow presses into its head and springs back
 shadcn-ui|Code logos|L:shadcn-ui|The two slashes slide along their own line one after the other
 tailwindcss|Code logos|L:tailwindcss|The two waves blow one after the other
 vite|Code logos|L:vite|The bolt strikes down and its lower tip flashes
@@ -407,7 +407,7 @@ github|Code logos|L:github E:github|The cat's tail flicks and its ears twitch
 azure-blob|Code logos|L:azure-blob|The four binary digits on the page flip over one by one
 aws|Code logos|L:aws|The three letters hop in turn and the smile arrow grins wider
 firebase|Code logos|L:firebase|The front flame licks up before the back one follows
-render|Code logos|L:render|The round corner rolls up and lands back beside the block
+render|Code logos|L:render|The round top swells up and settles back over the block
 vercel|Code logos|L:vercel|The triangle presses flat and rises from its base to the tip
 cloudinary|Code logos|L:cloudinary|The three arrows rise into the cloud in turn
 firestore|Code logos|L:firestore|The two folded rows slide down and the last one tucks under
@@ -415,7 +415,7 @@ mongodb|Code logos|L:mongodb|The leaf opens from its centre vein and closes
 mysql|Code logos|L:mysql|The dolphin leaps and its tail fluke kicks
 postgresql|Code logos|L:postgre-sql R:postgresql|The elephant swings its trunk from side to side
 supabase|Code logos|L:supabase|The two halves of the bolt slide past each other and lock
-vercel-blob|Code logos|L:vercel-blob|The blob drops a piece into the small disk stack
+vercel-blob|Code logos|L:vercel-blob|The blob squeezes and drops a piece into the small disk stack
 cpanel|Code logos|L:c-panel|The c rolls up to the P and the P drops into place
 google-cloud|Code logos|L:google-cloud|The three arcs of the cloud push out in turn and link up again
 clion|Code logos|L:c-lion|The splash behind springs out and closes in while CL types
