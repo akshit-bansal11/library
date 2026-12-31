@@ -198,12 +198,17 @@
     const s = [[[21.2, 7], [19.6, 6.4], [18, 6.9], [17.9, 8.4], [19.3, 9.2], [20.9, 9.9], [21.2, 11.1], [20, 12.2], [18.6, 12.3], [17.3, 11.5]]];
     const heavy = [
       [arc(4.5, 10.6, 1.8, 0, 180, 12), arc(4.5, 10.6, 1.8, 180, 360, 12), [[2.7, 7], [4.4, 6.3], [5.8, 6.8], [6.3, 8.5], [6.3, 12.4]]],
-      [chamfer([[9.4, 6.4], [10.8, 12.2], [12.3, 6.8], [13.8, 12.2], [15.2, 6.4]], .55)],
+      [[[9.4, 6.4], [10.8, 12], [12.3, 6.8], [13.8, 12], [15.2, 6.4]]],
       [s[0].map(([x, y]) => [n(18 + (x - 17.3) * .92), y])]
     ];
     const letter = (lines, i, x) => {
       const d = lines.map(l => P(l, 0, false)).join(''), at = { move: 'l' + i, pivot: [x, 9.5] };
-      const fat = q => union(heavy[i].map((l, j) => [band(l, 1.9 + j * .004, q)]));
+      /* one band per segment: a band folding over itself would leave specks. Flat ends reach past a joint to close it. */
+      const fat = q => union(heavy[i].flatMap(l => l.length > 9 ? [l] : l.slice(1).map((b, k) => {
+        const a = l[k], e = q ? .45 / Math.hypot(b[0] - a[0], b[1] - a[1]) : 0;
+        const past = (u, v, on) => on ? [u[0] + (u[0] - v[0]) * e, u[1] + (u[1] - v[1]) * e] : u;
+        return [past(a, b, k > 0), past(b, a, k < l.length - 2)];
+      })).map((l, j) => [band(l, 1.9 + j * .004, q)]));
       return [
         { ...at, style: 'line', line: (q, b) => b ? '' : d },
         { ...at, style: 'line', fill: (q, b) => b ? fat(q) : '' },
