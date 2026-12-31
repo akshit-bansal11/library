@@ -257,7 +257,7 @@
           { d: poly([[15, 9.9], [16.75, 9.9], [12, 21], [12, 18.5]], .2) },
           ...[0, 1, 2].map(k => ({ extra: true, d: glint(k), move: 'g' + k }))
         ] },
-        { tone: 2, style: 'line', line: join(L([2, 9], [22, 9]), open([[9.5, 3], [8, 9], [12, 22], [16, 9], [14.5, 3]], .3)) },
+        { tone: 2, style: 'line', line: join(L([2, 9], [22, 9]), s => P([[9.5, 3], [8, 9], [12, s ? 21 : 22], [16, 9], [14.5, 3]], R(s, .3), false)) },
         patch(poly([[9.5, 10], [14.5, 10], [12, 18]], .3), { tone: 3, style: 'line' }),
         inlay(rect(4, 8.4, 20, 9.9, .2)),
         ...[0, 1, 2].map(k => ({ extra: true, style: 'line', tone: 2, move: 'g' + k, fill: glint(k) })),
@@ -292,12 +292,18 @@
     const outer = C(...c, 8.75), mid = C(...c, 4.75);
     const shaft = L(c, [19.5, 4.5]);
     const flights = L([18, 3.5], [18, 6], [20.5, 6]);
-    const gap = poly([[10, 12], [17.5, 4.5], [17.5, 2], [19, 2], [19, 3], [20, 2], [22, 4], [21, 5], [22, 5], [22, 6.5], [19.5, 6.5], [12, 14]], .3);
+    const at = (rad, deg) => `${n(c[0] + rad * Math.cos(deg * Math.PI / 180))} ${n(c[1] + rad * Math.sin(deg * Math.PI / 180))}`;
+    /* a ring open around 45 degrees up and right, 1.9 units each side of the shaft */
+    const sector = (out, in_) => {
+      const a = rad => Math.asin(1.9 / rad) * 180 / Math.PI;
+      return `M${at(out, a(out) - 45)}A${out} ${out} 0 1 1 ${at(out, -45 - a(out))}L${at(in_, -45 - a(in_))}A${in_} ${in_} 0 1 0 ${at(in_, a(in_) - 45)}Z`;
+    };
     add('target', 'The arrow flies in and hits the centre, and the rings quiver outward', 'own',
       'goal, aim, bullseye, objective, focus, accuracy, dartboard, mission', 1100, [
         { line: outer, body: outer, move: 'outer', pivot: c, style: 'line' },
         { tone: 3, line: mid, move: 'mid', pivot: c, style: 'line' },
-        { style: 'solid', solid: C(...c, 10), cuts: [{ d: C(...c, 7.25), move: 'mid', pivot: c }, { d: C(...c, 5), move: 'mid', pivot: c }, { d: C(...c, 2.75) }, { d: gap, move: 'arrow', pivot: [20, 4] }] },
+        { style: 'solid', move: 'outer', pivot: c, solid: sector(10, 7.25) },
+        { style: 'solid', move: 'mid', pivot: c, solid: sector(5, 2.75) },
         { tone: 2, fill: C(...c, 1.5) },
         { move: 'arrow', pivot: [20, 4], parts: [{ move: 'quiver', pivot: c, parts: [ink(shaft, {}, 1.75), ink(flights, {}, 1.75)] }] }
       ], {
