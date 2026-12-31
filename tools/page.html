@@ -452,7 +452,7 @@ async function selftest(only) {
   const fails = [], check = (ok, what) => { if (!ok && !fails.includes(what)) fails.push(what); };
   const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/NaN|undefined|§|\[object/.test(s);
+  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|§|\[object/.test(s);
   const total = ICONS.length * VARIANTS.length;
   check(!only || SUBJECT.length === wanted.length, 'unknown icon in ' + only);
   check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
