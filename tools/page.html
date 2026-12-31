@@ -39,7 +39,7 @@ main.more-r::after{border-right-width:1px}
 main.more-b::after{border-bottom-width:1px}
 .wrap{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;scroll-padding:93px 0 0 var(--name)}
 /* Columns share the spare width; icon cells never go below 64 px. */
-table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 16));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 16 * var(--c) + 176px)}
+table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 24));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 24 * var(--c) + 176px)}
 .wrap{--name:216px}
 col.name{width:var(--name)}col.c{width:var(--c)}col.w{width:calc(var(--c) + 32px)}col.k{width:calc(var(--c) + 12px)}col.kw{width:var(--kw)}
 th,td{padding:0;font-weight:400;background:var(--bg);vertical-align:middle;text-align:center}
@@ -62,6 +62,8 @@ tbody th b{display:block;font-weight:600;overflow-wrap:anywhere}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 tbody th small{font-size:12px;line-height:16px;color:var(--mut)}
 td.kw .clamp{font-size:13px;line-height:18px;color:var(--mut)}
+tbody tr.cat th{position:static;height:44px;padding:14px 0 4px;text-align:left;font-size:15px;font-weight:600}
+tr.cat span{position:sticky;left:24px}
 td button{display:grid;place-items:center;width:64px;height:72px;margin:0 auto;border:0;border-radius:6px;background:none;cursor:pointer;padding:0}
 td button:hover,td button:focus-visible,td button[aria-expanded=true]{background:var(--soft)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
@@ -113,12 +115,13 @@ header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th bu
 <label><input type="radio" name="accent" value="custom" id="custom"> Custom</label>
 <input id="accentc" type="color" value="#0f9d77" aria-label="Custom accent colour">
 </div>
+<button id="anim" class="btn" type="button" aria-pressed="true">Animation on</button>
 <label class="check"><input id="slow" type="checkbox"> Slow</label>
 <button id="theme" class="btn" type="button" aria-pressed="false">Dark</button>
 <button class="btn" type="button" popovertarget="licence">Licence</button>
 </header>
 <main id="icons" tabindex="-1">
-<div class="wrap" tabindex="0" role="region" aria-label="Icon table"><table><caption class="sr">Icons in 16 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<div class="wrap" tabindex="0" role="region" aria-label="Icon table"><table><caption class="sr">Icons in 24 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
 <div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button></div>
 </main>
 <div id="pop" popover="manual" role="dialog" aria-labelledby="popname">
@@ -135,6 +138,7 @@ header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th bu
 <script>
 'use strict';
 /*ENGINE*/
+/*LIST*/
 /*ICONS*/
 
 const $ = id => document.getElementById(id);
@@ -158,7 +162,19 @@ document.querySelector('thead').innerHTML =
   '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
 const rowHead = (ic, r) => `<button type="button" aria-label="${ic.name}" aria-describedby="d${r}"><b>${ic.name}</b><small class="clamp" id="d${r}">${ic.does}</small></button>`;
 
+/* Table order: categories as they first appear in LIST (icon-list.txt), icons as listed. Icons not drawn yet are left out. */
+const byName = new Map(ICONS.map((ic, i) => [ic.name, i]));
+const GROUPS = new Map();
+for (const [name, category] of LIST) {
+  if (!GROUPS.has(category)) GROUPS.set(category, []);
+  if (byName.has(name)) GROUPS.get(category).push(byName.get(name));
+}
+const ORDERED = [...GROUPS.values()].flat();
+const iconRows = () => [...tbody.querySelectorAll('tr[data-i]')];
+
 const cell = (ic, v, anim = null) => svg(ic, ...v, 32, colours(), anim);
+/* A row without its cells; the name button keeps the row's height. */
+const blank = r => `<th scope="row">${rowHead(ICONS[r], r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
 function fill(tr) {
   if (tr.dataset.full) return;
   tr.dataset.full = 1;
@@ -167,9 +183,16 @@ function fill(tr) {
     `<td${edge(i)}><button type="button" data-v="${i}" aria-haspopup="dialog" aria-label="${ic.name}, ${words(v)}" title="${words(v)}">${cell(ic, v)}</button></td>`
   ).join('') + `<td class="kw"><span class="clamp">${ic.keys}</span></td>`;
 }
+/* Empties a row that left the view, unless it holds the focus or the popup's cell. */
+function empty(tr) {
+  if (!tr.dataset.full || tr.contains(document.activeElement) || (open && tr.contains(open.cell))) return;
+  if (playing && tr.contains(playing[0])) { playing = null; playKey = ''; }
+  delete tr.dataset.full;
+  tr.innerHTML = blank(tr.dataset.i);
+}
 /* Rows are filled only near the view: the full table has thousands of cells. */
-const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && fill(e.target)), { root: wrap, rootMargin: '300px' });
-let playing = null, playKey = '';
+const near = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? fill : empty)(e.target)), { root: wrap, rootMargin: '600px' });
+let playing = null, playKey = '', animate = true; /* the header's Animation button */
 function stop() {
   if (!playing) return;
   for (const b of playing) b.innerHTML = cell(ICONS[b.closest('tr').dataset.i], VARIANTS[b.dataset.v]);
@@ -177,7 +200,7 @@ function stop() {
 }
 function play(target) {
   const tr = target.closest('tr'), b = target.closest('td button'), name = target.closest('th');
-  if (!b && !name) return stop();
+  if (!animate || !tr.dataset.i || (!b && !name)) return stop();
   const key = tr.dataset.i + ':' + (b ? b.dataset.v : 'row');
   if (key === playKey) return;
   stop();
@@ -194,15 +217,18 @@ tbody.addEventListener('focusout', stop);
 function render() {
   const q = $('q').value.trim().toLowerCase();
   closePop(false); near.disconnect(); playing = null; playKey = '';
-  tbody.innerHTML = ICONS.map((ic, r) => !(ic.name + ', ' + ic.keys).includes(q) ? '' :
-    `<tr data-i="${r}"><th scope="row">${rowHead(ic, r)}</th><td colspan="${VARIANTS.length + 1}"></td></tr>`).join('');
-  const found = tbody.rows.length;
-  $('count').textContent = q ? `${found} of ${ICONS.length} icons` : `${ICONS.length} icons`;
+  tbody.innerHTML = [...GROUPS].map(([category, ids]) => {
+    const hits = ids.filter(r => (ICONS[r].name + ', ' + ICONS[r].keys).includes(q));
+    return !hits.length ? '' : `<tr class="cat"><th colspan="${VARIANTS.length + 2}" scope="colgroup"><span>${category}</span></th></tr>` +
+      hits.map(r => `<tr data-i="${r}">${blank(r)}</tr>`).join('');
+  }).join('');
+  const found = iconRows().length;
+  $('count').textContent = q ? `${found} of ${ORDERED.length} icons` : `${ORDERED.length} icons`;
   wrap.hidden = !found; $('empty').hidden = !!found;
   $('empty').firstElementChild.textContent = `No icon matches “${$('q').value.trim()}”.`;
-  if (q) $('live').textContent = found ? `${found} of ${ICONS.length} icons` : 'No icon matches';
+  if (q) $('live').textContent = found ? `${found} of ${ORDERED.length} icons` : 'No icon matches';
   wrap.scrollTop = 0;
-  [...tbody.rows].forEach(tr => near.observe(tr));
+  iconRows().forEach(tr => near.observe(tr));
   edges();
 }
 
@@ -217,7 +243,7 @@ async function copy(text) {
 /* The popup: one per page, moved to whichever cell was chosen. */
 const pop = $('pop'), preview = $('preview');
 let open = null; // { cell, ic, v }
-const show = () => { preview.innerHTML = svg(open.ic, ...open.v, 96, colours(), { mode: 'once', speed: $('slow').checked ? 5 : 1 }); };
+const show = () => { preview.innerHTML = svg(open.ic, ...open.v, 96, colours(), { mode: 'once', speed: $('slow').checked ? 5 : 1, off: !animate }); };
 function place() {
   const c = open.cell.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   const clamp = (x, max) => Math.max(8, Math.min(x, max - 8));
@@ -258,7 +284,7 @@ const unique = s => { const tail = Math.random().toString(36).slice(2, 6); retur
 for (const id of ['still', 'animated']) $(id).addEventListener('click', async () => {
   const button = $(id), { ic, v } = open;
   const size = Math.min(512, Math.max(8, +$('size').value || 24));
-  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: $('plays').value }));
+  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: $('plays').value, off: !animate }));
   const ok = await copy(text);
   $('refused').hidden = ok;
   if (!ok) {
@@ -306,7 +332,7 @@ function repaint() {
     } else {
       /* out of sight: empty it, and it is filled again when it comes near */
       delete tr.dataset.full;
-      tr.innerHTML = `<th scope="row">${rowHead(ICONS[tr.dataset.i], tr.dataset.i)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
+      tr.innerHTML = blank(tr.dataset.i);
       near.unobserve(tr); near.observe(tr);
     }
   }
@@ -329,30 +355,71 @@ function theme(dark) {
   $('theme').setAttribute('aria-pressed', dark);
 }
 $('theme').addEventListener('click', () => theme(document.documentElement.dataset.theme !== 'dark'));
+$('anim').addEventListener('click', () => {
+  animate = !animate;
+  $('anim').setAttribute('aria-pressed', animate);
+  $('anim').textContent = animate ? 'Animation on' : 'Animation off';
+  stop(); if (open) show();
+});
 
 const params = new URLSearchParams(location.search);
 theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 render();
-/* ?export: every file's text, read by build.py from the dumped DOM. */
+/* ?export: names, keywords, the files and table rows, read by build.py and check.py from the dumped DOM. */
 if (params.has('export')) {
-  const short = { normal: 'normal', duotone: 'duo' };
+  const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
   const out = document.createElement('script');
   out.type = 'application/json'; out.id = 'export';
-  out.textContent = JSON.stringify(ICONS.map(ic => [ic.name, VARIANTS.map(([w, c, t]) =>
-    [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t), svg(ic, w, c, t, 24, null, { mode: 'hover' })])]));
+  out.textContent = JSON.stringify({
+    icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) =>
+      [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t, 24, null, { mode: 'loop' })])]),
+    rows: iconRows().map(tr => ICONS[tr.dataset.i].name)
+  });
   document.body.append(out);
 }
 if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
-if (params.has('selftest')) selftest();
+if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
+if (params.has('motion')) { document.documentElement.style.overflow = 'auto'; motion(params.get('motion')); }
+if (params.has('selftest')) selftest(params.get('selftest'));
+
+/* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
+function contact(names) {
+  near.disconnect();
+  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'tritone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
+  const cols = '150px repeat(9,80px)';
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
+    styles.map(v => `<span>${v[0][0]} ${v[1][0]}. ${v[2].replace('tone', '')}</span>`).join('') + '</div>' +
+    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
+      `<div style="display:grid;grid-template-columns:${cols};height:80px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
+      styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
+}
+
+/* ?motion=<icon,icon>: one row per icon, eight moments of its act in line and solid rounded normal at 64 px. */
+function motion(names) {
+  near.disconnect();
+  const cols = '150px repeat(16,68px)';
+  let k = 0;
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
+    ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => `<span>${w} ${i + 1}</span>`)).join('') + '</div>' +
+    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
+      `<div style="display:grid;grid-template-columns:${cols};height:72px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
+      ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => {
+        const id = 'm' + k++, t = Math.round((ic.act || 500) * (i + .5) / 8);
+        return `<span id="${id}">` + svg(ic, WEIGHTS.find(x => x[0] === w), 'rounded', 'normal', 64, null, { mode: 'once' }).replaceAll(`ic-${ic.name}-`, `ic-${ic.name}-${id}-`) +
+          `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
+      })).join('') + '</div>').join('');
+}
 
 /* ?strip=<icon>: eight moments of the act in six styles. */
 function strip(name) {
   near.disconnect(); // the table goes: nothing left to fill
   const ic = ICONS.find(i => i.name === name);
-  const times = [0, 70, 140, 200, 260, 320, 400, 500];
-  const styles = ['line', 'bold', 'solid'].flatMap(w => ['normal', 'duotone'].map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
+  const times = Array.from({ length: 8 }, (_, i) => Math.round((ic.act || 500) * i / 7));
+  const styles = ['line', 'bold', 'solid'].flatMap(w => TONES.map(t => t[0]).map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
   let k = 0;
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
   document.body.innerHTML = `<b>${name}</b> <small>${ic.does}</small><div style="display:grid;grid-template-columns:90px repeat(8,104px);gap:4px;align-items:center"><span></span>` +
@@ -375,23 +442,32 @@ function sheet(names) {
     cols.map(x => `<small>${x}</small>`).join('') + ORDER.map((w, r) => `<small style="${c}">${w[1]}</small>` + VARIANTS.slice(r * PER, r * PER + PER).map(v => `<span style="${c}">${svg(i, ...v, 96, colours())}</span>`).join('')).join('') + '</div>').join('');
 }
 
-async function selftest() {
+/* ?selftest or ?selftest=<icon,icon>: the per-icon checks run for the named icons (all without a list); the page checks run once either way. */
+async function selftest(only) {
+  const wanted = only ? only.split(',') : [];
+  const SUBJECT = only ? ICONS.filter(ic => wanted.includes(ic.name)) : ICONS;
+  const took = [];
+  let since = performance.now();
+  const lap = what => { took.push(`${what} ${((performance.now() - since) / 1000).toFixed(1)} s`); since = performance.now(); };
   const fails = [], check = (ok, what) => { if (!ok && !fails.includes(what)) fails.push(what); };
   const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/NaN|undefined|§|\[object/.test(s);
+  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|§|\[object/.test(s);
   const total = ICONS.length * VARIANTS.length;
+  check(!only || SUBJECT.length === wanted.length, 'unknown icon in ' + only);
+  check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
 
-  const all = ICONS.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
+  const all = SUBJECT.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
   const bad = all.filter(s => /id=|class=|mask|var\(|style/.test(s) || !parses(s));
   const distinct = new Set(all).size;
-  check(distinct === total && !bad.length, 'strings');
-  ICONS.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
+  check(distinct === all.length && !bad.length, 'strings');
+  SUBJECT.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
 
   /* Animated: parse, names, reduced motion, and first and last frame at rest. */
   const names = new Map(), stage = document.body.appendChild(document.createElement('div'));
   let animated = 0, frames = 0;
-  for (const ic of ICONS) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
+  lap('strings');
+  for (const ic of SUBJECT) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
     const s = svg(ic, ...v, 24, null, { mode }), where = `${ic.name} ${v[0][0]} ${v[1]} ${v[2]} ${mode}`;
     animated++;
     check(parses(s) && !/var\(|<script|<animate/.test(s), 'parse ' + where);
@@ -403,13 +479,17 @@ async function selftest() {
       check(!names.has(name) || names.get(name) === content, 'conflict ' + name);
       names.set(name, content);
     }
+    /* a path can only morph into one with the same commands */
+    for (const [, block] of css.matchAll(/@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}/g)) {
+      check(new Set([...block.matchAll(/d:path\("([^"]*)"\)/g)].map(m => m[1].replace(/[^A-Za-z]/g, ''))).size < 2, 'morph commands ' + where);
+    }
     const reduced = css.split('@media (prefers-reduced-motion:reduce)')[1] || '';
     check(/animation:none!important/.test(reduced) && [...s.matchAll(/ class="([^"]*)"/g)].every(m => reduced.includes('.' + m[1])), 'reduced motion ' + where);
     if (mode !== 'once') continue;
     stage.innerHTML = s;
     const anims = stage.getAnimations({ subtree: true });
     check(anims.length === new Set([...s.matchAll(/ class="([^"]*)"/g)].flatMap((m, i, a) => [m[1] + '#' + a.slice(0, i).filter(x => x[1] === m[1]).length])).size, 'animation count ' + where);
-    for (const t of [0, 500]) {
+    for (const t of [0, ic.act || 500]) {
       anims.forEach(a => { a.pause(); a.currentTime = t; });
       for (const a of anims) {
         const el = a.effect.target, cs = getComputedStyle(el);
@@ -422,36 +502,39 @@ async function selftest() {
     }
   }
   stage.remove();
+  lap('animated');
 
-  [...tbody.rows].forEach(fill);
+  iconRows().forEach(fill);
   const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
   check(labels === total, 'labels');
-  const rows = () => [...tbody.rows].map(t => ICONS[t.dataset.i].name).join();
+  const rows = () => iconRows().map(t => ICONS[t.dataset.i].name).join();
   fire($('q'), 'podcast'); check(rows() === 'microphone', 'search: ' + rows());
-  fire($('q'), '');        check(rows() === ICONS.map(i => i.name).join(), 'search reset');
-  [...tbody.rows].forEach(fill);
+  fire($('q'), '');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
+  iconRows().forEach(fill);
 
-  fire($('q'), 'zzzz'); check(!$('empty').hidden && wrap.hidden && !tbody.rows.length, 'empty state');
-  $('clear').click(); check($('empty').hidden && tbody.rows.length === ICONS.length, 'clear');
-  [...tbody.rows].forEach(fill);
+  fire($('q'), 'zzzz'); check(!$('empty').hidden && wrap.hidden && !iconRows().length, 'empty state');
+  $('clear').click(); check($('empty').hidden && iconRows().length === ORDERED.length, 'clear');
+  iconRows().forEach(fill);
 
   /* play: one cell, then one row, never two rows */
   const moving = () => tbody.querySelectorAll('td button:has(style)').length;
-  play(tbody.rows[0].querySelector('td button')); check(moving() === 1, 'play cell');
-  play(tbody.rows[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
+  play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
+  play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
   stop(); check(moving() === 0, 'stop');
+  $('anim').click(); play(iconRows()[0].querySelector('td button')); check(moving() === 0, 'animation off');
+  $('anim').click(); check(animate, 'animation on again');
 
   const radio = value => { const r = document.querySelector(`[name=accent][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
   const BLUE = '#2771e7';
-  /* An accent reaches every duo string, still and animated, at full strength, and changes no normal one. */
-  for (const ic of ICONS) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
+  /* An accent reaches every duo and tri string, still and animated, at full strength, and changes no normal one. */
+  for (const ic of SUBJECT) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
     const s = svg(ic, ...v, 24, { accent: BLUE }, anim), where = `${ic.name} ${words(v)}`;
     if (v[2] === 'normal') check(s === svg(ic, ...v, 24, null, anim), 'accent changed normal ' + where);
-    else check(s.includes(BLUE) && !/opacity="0\.(25|35)"/.test(s), 'accent ' + where);
+    else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
   }
   radio(BLUE);
-  [...tbody.rows].forEach(fill);
-  check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] === 'duotone')), 'accent in table');
+  iconRows().forEach(fill);
+  check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] !== 'normal')), 'accent in table');
   wrap.scrollTop = 500; wrap.scrollLeft = 100;
   const at = [wrap.scrollTop, wrap.scrollLeft], t0 = performance.now();
   radio(''); radio(BLUE);
@@ -464,30 +547,31 @@ async function selftest() {
   let got;
   copy = async t => { got = t; return true; };
   const press = async id => { got = null; $(id).click(); await wait(10); };
-  const cells = () => tbody.rows[0].querySelectorAll('td button');
+  const cells = () => { fill(iconRows()[0]); return iconRows()[0].querySelectorAll('td button'); };
+  const first_ = ICONS[ORDERED[0]];
   const plain = s => s.replace(/(-[ckm]\d+)-[a-z0-9]{1,4}\b/g, '$1');
   cells()[1].focus(); cells()[1].click();
   check(pop.matches(':popover-open') && pop.contains(document.activeElement), 'popup opens');
-  check($('popname').textContent === 'home, line rounded duo', 'popup name: ' + $('popname').textContent);
+  check($('popname').textContent === `${first_.name}, line rounded duo`, 'popup name: ' + $('popname').textContent);
   check(preview.innerHTML.includes('<style>') && preview.innerHTML.includes(BLUE), 'preview');
   for (const [accent, main, size] of [['', null, 24], [BLUE, null, 48], [BLUE, '#ff0000', 48]]) {
     fire($('main'), main ? 'custom' : 'auto', 'change'); if (main) fire($('mainc'), main);
     radio(accent); $('size').value = size;
     cells()[1].click();
     const c = { main, accent: accent || null }, v = VARIANTS[1], tag = `${accent} ${main} ${size}`;
-    await press('still'); check(got === svg(ICONS[0], ...v, size, c), 'copied still ' + tag);
+    await press('still'); check(got === svg(first_, ...v, size, c), 'copied still ' + tag);
     for (const mode of ['hover', 'once', 'loop']) {
       $('plays').value = mode;
       await press('animated');
       const first = got;
-      check(first !== svg(ICONS[0], ...v, size, c, { mode }) && plain(first) === svg(ICONS[0], ...v, size, c, { mode }), `copied ${mode} ${tag}`);
+      check(first !== svg(first_, ...v, size, c, { mode }) && plain(first) === svg(first_, ...v, size, c, { mode }), `copied ${mode} ${tag}`);
       await press('animated'); check(got !== first, 'two copies share names ' + mode);
     }
   }
-  check($('animated').textContent === 'Copied' && $('live').textContent === 'Copied animated home, line rounded duo', 'announce: ' + $('live').textContent);
+  check($('animated').textContent === 'Copied' && $('live').textContent === `Copied animated ${first_.name}, line rounded duo`, 'announce: ' + $('live').textContent);
   copy = async () => false;
   await press('still');
-  check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(ICONS[0], ...VARIANTS[1], 48, colours()), 'refused');
+  check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(first_, ...VARIANTS[1], 48, colours()), 'refused');
   document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   check(!pop.matches(':popover-open') && document.activeElement === cells()[1], 'Esc returns focus');
   cells()[0].click(); $('close').click(); check(document.activeElement === cells()[0] && !open, 'close button');
@@ -496,30 +580,71 @@ async function selftest() {
   copy = real;
   fire($('main'), 'auto', 'change'); radio(''); $('size').value = 24; $('plays').value = 'hover';
 
-  const pixels = async s => {
+  lap('page');
+  near.disconnect(); tbody.innerHTML = ''; /* the page checks are done: no table to lay out between pictures */
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32; /* resized per picture below */
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  const pixels = async (s, side = 32) => {
     const img = new Image();
     img.src = 'data:image/svg+xml,' + encodeURIComponent(s);
     await img.decode();
-    const c = document.createElement('canvas'); c.width = c.height = 32;
-    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-    return x.getImageData(0, 0, 32, 32).data;
+    canvas.width = canvas.height = side; context.drawImage(img, 0, 0);
+    return context.getImageData(0, 0, side, side).data;
   };
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
   /* The animated picture without its style must look like the still one (masks and hidden actors). */
   let worst = 0, at_ = '';
-  for (const ic of ICONS) for (const v of VARIANTS) for (const c of v[2] === 'duotone' ? [null, { accent: BLUE }] : [null]) {
-    const d = diff(await pixels(svg(ic, ...v, 32, c)), await pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, '')));
+  for (const ic of SUBJECT) await Promise.all(VARIANTS.flatMap(v => (v[2] === 'normal' ? [null] : [null, { accent: BLUE }]).map(async c => {
+    const [still, moving] = await Promise.all([pixels(svg(ic, ...v, 32, c)), pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, ''))]);
+    const d = diff(still, moving);
     if (d > worst) { worst = d; at_ = `${ic.name} ${words(v)}${c ? ' accent' : ''}`; }
-  }
+  })));
   check(worst < 2, 'rest pixels ' + at_); // a mask edge is anti-aliased a little differently from an evenodd hole
   let min = Infinity, where = '';
-  for (const ic of ICONS) for (const w of ORDER) for (const k of CORNERS) {
-    const d = diff(await pixels(svg(ic, w, k, 'normal', 32)), await pixels(svg(ic, w, k, 'duotone', 32)));
-    if (d < min) { min = d; where = `${ic.name} ${w[0]} ${k}`; }
+  lap('rest pixels');
+  for (const ic of SUBJECT) for (const w of ORDER) for (const k of CORNERS) {
+    const [a, b, c] = await Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))));
+    for (const [pair, x, y] of [['normal/duo', a, b], ['normal/tri', a, c], ['duo/tri', b, c]]) {
+      const d = diff(x, y), what = `${pair} ${ic.name} ${w[0]} ${k}`;
+      check(d > 0, 'same picture ' + what);
+      if (d < min) { min = d; where = what; }
+    }
   }
+  lap('tone pixels');
+  /* Each file: "off" looks like the still picture even mid-act, and "on" differs from rest at some moment. */
+  const at_ms = (s, t) => s.replace(/<\/svg>$/, `<style>*{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></svg>`);
+  const seen = (a, z) => a.filter((x, i) => i % 4 === 3 && Math.abs(x - z[i]) > 32).length;
+  for (const ic of SUBJECT) await Promise.all(VARIANTS.map(async v => {
+    const file = svg(ic, ...v, 32, null, { mode: 'loop' }), what = `${ic.name} ${words(v)}`, rest = await pixels(svg(ic, ...v, 32));
+    check(file.includes('data-animate="on"'), 'no switch ' + what);
+    const off = await pixels(at_ms(file.replace('data-animate="on"', 'data-animate="off"'), 130));
+    check(diff(off, rest) < 2, 'off is not the still ' + what);
+    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t * (ic.act || 500) / 500)), rest) > 1) return;
+    check(false, 'on does not move ' + what);
+  }));
+  lap('switch');
+  /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
+     LEAVES: icons whose animation is meant to leave the picture; only their still picture is checked. */
+  const LEAVES = ['rocket', 'send'];
+  /* The sides (LTRB) with ink in the outermost half unit. */
+  const onEdge = px => { const hit = new Set(); for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (px[(y * 96 + x) * 4 + 3] > 32) { if (x < 2) hit.add('L'); if (y < 2) hit.add('T'); if (x > 93) hit.add('R'); if (y > 93) hit.add('B'); } return [...hit].join(''); };
+  const edges = [];
+  for (const ic of SUBJECT) await Promise.all(CORNERS.map(async k => {
+    const found = [], rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
+    if (rest) found.push(`still:${rest}`);
+    for (const t of LEAVES.includes(ic.name) ? [] : [40, 100, 160, 220, 280, 340, 400, 460]) { const hit = onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96)); if (hit) found.push(`${t}:${hit}`); }
+    if (found.length) edges.push(`${ic.name}(${k} ${found.join(' ')})`);
+  }));
+  check(!edges.length, 'ink on the edge');
+  lap('edges');
+  /* Still-picture parts that are gone within 40 ms of the start: listed for the owner, not failed. */
+  const gone = (ic, parts) => parts.some(p => (!p.extra && p.move && ic.moves[p.move].some(([t, v]) => t <= 40 && v.o === 0)) ||
+    (p.parts && gone(ic, p.parts)) || (p.cuts || []).some(c => !c.extra && c.move && ic.moves[c.move].some(([t, v]) => t <= 40 && v.o === 0)));
+  const vanish = ICONS.filter(ic => gone(ic, ic.parts)).map(ic => ic.name).sort();
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${ICONS.length} icons, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest normal/duo diff ${min.toFixed(2)}/255 (${where}) ${fails.slice(0, 12).join('; ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''} VANISH ${vanish.join(' ')}`;
   document.body.prepend(out);
 }
 </script>

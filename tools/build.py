@@ -1,4 +1,9 @@
-"""Build index.html, then icons/svg and icons/animated. Standard library and an installed Chrome; same input, same output."""
+"""Build icons/index.html and each icon's SVG files, animated with an on/off switch. Standard library and an installed Chrome; same input, same output.
+
+Usage: python tools/build.py [name ...|all]
+       python tools/build.py --selftest [name ...|all]
+       python tools/build.py --shard index count
+"""
 import html
 import json
 import os
@@ -6,12 +11,16 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 ICONS = ROOT / "icons"
-MADE = TOOLS / "built.txt"  # the files the last build made: only these are ever removed
+PAGE = ICONS / "index.html"
+PLAIN = "line-rounded-normal"  # the default style, also written as <name>.svg
+STYLES = [f"{w}-{c}-{t}" for w in ("line", "thin", "bold", "solid") for c in ("rounded", "sharp") for t in ("normal", "duo", "tri")]  # the page's VARIANTS order
 ORDER = ["sample", "devices", "media", "tools", "status"]
 
 
@@ -26,20 +35,27 @@ def write(path, text):
         path.write_bytes(data)
 
 
+def icon_list():
+    """(name, category) for every approved icon, in file order."""
+    rows = [line.split("|") for line in read(ROOT / "icon-list.txt").splitlines() if "|" in line and not line.startswith("#")]
+    return [(r[0].strip(), r[1].strip()) for r in rows]
+
+
 def page():
     sources = sorted(
-        (ICONS / "source").glob("*.js"),
+        (ROOT / "source").glob("*.js"),
         key=lambda p: (ORDER.index(p.stem) if p.stem in ORDER else len(ORDER), p.stem),
     )
     text = read(TOOLS / "page.html")
     for marker, part in (
         ("<!--LICENSE-->", html.escape(read(ROOT / "LICENSE-Lucide.txt").strip(), quote=False)),
         ("/*ENGINE*/", read(TOOLS / "engine.js").strip()),
+        ("/*LIST*/", "const LIST = " + json.dumps(icon_list()) + ";"),
         ("/*ICONS*/", "\n".join(read(p).strip() for p in sources)),
     ):
         assert text.count(marker) == 1, marker
         text = text.replace(marker, part)
-    write(ROOT / "index.html", text)
+    write(PAGE, text)
 
 
 def chrome():
@@ -53,42 +69,57 @@ def chrome():
     return found
 
 
-def export():
+def run_chrome(url, *flags):
+    """One headless Chrome run; fails on a non-zero exit. Returns stdout."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        dom = subprocess.run(
-            [chrome(), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
-             "--dump-dom", (ROOT / "index.html").as_uri() + "?export"],
-            capture_output=True, check=True, timeout=300,
-        ).stdout.decode("utf-8")
+        args = [chrome(), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", *flags]
+        if os.environ.get("CI"):
+            args.append("--no-sandbox")  # the runner's user namespaces are restricted; the page is our own
+        done = subprocess.run([*args, url], capture_output=True, timeout=900)
+    if done.returncode:
+        raise SystemExit(f"Chrome failed ({done.returncode}) on {url}\n{done.stderr.decode(errors='replace')[-2000:]}")
+    return done.stdout.decode("utf-8")
+
+
+def export():
+    """{"icons": [[name, keywords, [[style, still svg], ...]]], "rows": [names with a table row]}."""
+    dom = run_chrome(PAGE.as_uri() + "?export", "--dump-dom")
     block = re.search(r'<script type="application/json" id="export">(.*?)</script>', dom, re.S)
     if not block:
-        raise SystemExit("export failed: an icon file has an error; open index.html?export and read the console")
+        raise SystemExit("export failed: an icon file has an error; open icons/index.html?export and read the console")
     return json.loads(block[1])
 
 
-def main():
+def selftest(names):
+    """The page's own checks, per-icon ones for the named icons (all without names); fails unless it says PASS."""
+    only = "" if names in ([], ["all"]) else "=" + ",".join(names)
+    start = time.monotonic()
+    dom = run_chrome(PAGE.as_uri() + "?selftest" + only, "--dump-dom", "--virtual-time-budget=600000", "--window-size=1600,1000")
+    block = re.search(r'<pre id="selftest">(.*?)</pre>', dom, re.S)
+    verdict = html.unescape(block[1]) if block else "selftest did not finish"
+    print(verdict)
+    print(f"self-test took {time.monotonic() - start:.0f} s")
+    if not verdict.startswith("selftest PASS"):
+        raise SystemExit(1)
+
+
+def main(wanted):
     page()
-    files = {}
-    icons = export()
-    for name, variants in icons:
+    if wanted[:1] == ["--selftest"]:
+        return selftest(wanted[1:])
+    drawn = {name: variants for name, _, variants in export()["icons"]}
+    if wanted[:1] == ["--shard"]:  # --shard i count: the names of one share of the drawn icons
+        return print(*sorted(drawn)[int(wanted[1])::int(wanted[2])])
+    names = list(drawn) if wanted in ([], ["all"]) else wanted
+    for name in names:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name), f"bad icon name: {name}"
-        assert f"svg/{name}/line-rounded-normal.svg" not in files, f"two icons named {name}"
-        for style, still, animated in variants:
-            files[f"svg/{name}/{style}.svg"] = still
-            files[f"animated/{name}/{style}.svg"] = animated
-    for path, text in files.items():
-        write(ICONS / path, text)
-    old = read(MADE).split() if MADE.exists() else []
-    for path in sorted(set(old) - set(files)):
-        target = (ICONS / path).resolve()
-        if not any(target.is_relative_to(ICONS / d) for d in ("svg", "animated")):
-            continue
-        target.unlink(missing_ok=True)
-        if target.parent.is_dir() and not any(target.parent.iterdir()):
-            target.parent.rmdir()
-    write(MADE, "".join(p + "\n" for p in sorted(files)))
-    print(f"index.html: {(ROOT / 'index.html').stat().st_size} bytes; {len(icons)} icons, {len(files)} svg files")
+        assert name in drawn, f"not drawn: {name}"
+        for style, text in drawn[name]:
+            write(ICONS / name / f"{name}-{style}.svg", text)
+            if style == PLAIN:
+                write(ICONS / name / f"{name}.svg", text)
+    print(f"icons/index.html: {PAGE.stat().st_size} bytes; {len(drawn)} icons drawn, {len(names)} folders of svg written")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
