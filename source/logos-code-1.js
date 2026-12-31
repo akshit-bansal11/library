@@ -381,7 +381,7 @@
   const word = (name, does, keys, y, Y, list, dot, bold) => {
     const spot = C(dot, Y - .2, 1);
     add(name, does, keys, bolden(badge(rect(2, 2, 22, 22, 1), [{ fill: spot, shape: spot, move: 'dot', pivot: [dot, Y] },
-      ...list.map(([make, x, wide], i) => letter(make(x, wide, y, Y), i, x + wide / 2, Y))]), 2, [C(4.9, Y + .2, 1.1), ...bold]), {
+      ...list.map(([make, x, wide], i) => letter(make(x, wide, y, Y), i, x + wide / 2, Y))]), 2, [() => C(4.9, Y + .2, 1.1), ...bold]), {
       dot: rest([150, { y: -7 }, 'in'], [280, { sx: 1.35, sy: .7 }, 'out'], [400, {}]),
       l0: pop(330, 1.12), l1: pop(440, 1.12), l2: pop(550, 1.12)
     });
