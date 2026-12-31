@@ -59,21 +59,30 @@
     ink(L([12, 2.5], [12, 7]), { move: 'stem' }),
     ink(L([3, 3], [21, 21]), { tone: 3, move: 'slash' })
   ], {
-    slash: [[0, {}, io], [220, { x: -2, y: -2 }, inn], [360, { x: 1.2, y: 1.2 }, io], [500, {}], [1000, {}]],
+    slash: [[0, {}, io], [220, { x: -1, y: -1 }, inn], [360, { x: 1.2, y: 1.2 }, io], [500, {}], [1000, {}]],
     stem: [[0, {}], [330, {}, inn], [520, { y: 7 }, out], [620, { y: 6 }, io], [880, { y: -.8 }, io], [1000, {}]]
   }, 1000);
 
   /* ---- signal: three bars; an unlit bar is a short stub ---- */
-  const signal = (name, does, lit, moves, keys) => add(name, does, 'Lucide ' + name + ', redrawn', keys, [3, 10, 17].flatMap((x, i) => {
-    const on = i < lit, top = on ? [15, 9, 3][i] : 18.5, m = { move: 'b' + i, pivot: [x + 2, 21] };
-    const d = rc(x, top, x + 4, 21, on ? 1.25 : .75);
-    return [{ line: d, solid: d, tone: on ? i + 1 : 3, solidTone: on ? (lit === 1 ? 2 : i + 1) : (lit === 1 ? 1 : 3), ...m },
-      ...(on ? [{ body: rc(x + 1.25, top + 1.25, x + 2.75, 19.75, 0), ...m }] : [])];
-  }), moves, 1000);
+  /* keys give sy, a height factor; the bar morphs to that height so its stroke keeps its width */
+  const signal = (name, does, lit, keys3, keys) => {
+    const moves = {};
+    const parts = [3, 10, 17].flatMap((x, i) => {
+      const on = i < lit, top = on ? [15, 9, 3][i] : 18.5, r = on ? 1.25 : .75;
+      const d = rc(x, top, x + 4, 21, r);
+      const h = k => 21 - (21 - top) * k;
+      const to = shape => keys3['b' + i].map(([t, v, e]) => [t, 'sy' in v ? { m: shape(h(v.sy)) } : {}, e]);
+      moves['b' + i] = to(y => rc(x, y, x + 4, 21, r));
+      if (on) moves['i' + i] = to(y => rc(x + 1.25, y + 1.25, x + 2.75, 19.75, 0));
+      return [{ line: d, solid: d, tone: on ? i + 1 : 3, solidTone: on ? (lit === 1 ? 2 : i + 1) : (lit === 1 ? 1 : 3), move: 'b' + i },
+        ...(on ? [{ body: rc(x + 1.25, top + 1.25, x + 2.75, 19.75, 0), move: 'i' + i }] : [])];
+    });
+    add(name, does, 'Lucide ' + name + ', redrawn', keys, parts, moves, 1000);
+  };
   const still = [[0, {}], [1000, {}]];
-  const rise = d => [[0, {}, io], [160, { sy: .25 }], [200 + d, { sy: .25 }, out], [430 + d, { sy: 1.12 }, io], [560 + d, {}], [1000, {}]];
+  const rise = d => [[0, {}, io], [160, { sy: .25 }], [200 + d, { sy: .25 }, out], [430 + d, { sy: 1.05 }, io], [560 + d, {}], [1000, {}]];
   signal('signal-low', 'The single bar sinks and struggles back up', 1, {
-    b0: [[0, {}, io], [220, { sy: .3 }, out], [400, { sy: .75 }, io], [500, { sy: .5 }, out], [680, { sy: .9 }, io], [760, { sy: .75 }, out], [900, { sy: 1.1 }, io], [1000, {}]], b1: still, b2: still
+    b0: [[0, {}, io], [220, { sy: .3 }, out], [400, { sy: .75 }, io], [500, { sy: .5 }, out], [680, { sy: .9 }, io], [760, { sy: .75 }, out], [900, { sy: 1.05 }, io], [1000, {}]], b1: still, b2: still
   }, 'weak, reception, network, cellular, bars, poor, one bar, coverage');
   signal('signal-medium', 'Two bars rise in turn, then a third tries and falls back', 2, {
     b0: rise(0), b1: rise(150),
@@ -86,8 +95,8 @@
   /* ---- connection ---- */
   {
     const pair = (a, b, m, t) => [a, b].map(d => ink(d, { tone: t, move: m, pivot: [12, 9] }));
-    const wave = d => [[0, {}], [d, {}, out], [d + 150, { s: .7 }, out], [d + 400, { s: 1.14 }, io], [d + 550, {}], [1000, {}]];
-    add('broadcast', 'Waves leave the mast on both sides, the inner pair first', 'own', 'radio, antenna, transmit, live, signal, station, stream, podcast', [
+    const wave = d => [[0, {}], [d, {}, out], [d + 150, { s: .7 }, out], [d + 400, { s: 1.06 }, io], [d + 550, {}], [1000, {}]];
+    add('broadcast', 'Waves leave the mast on both sides, the inner pair first', 'own', 'radio, antenna, transmit, live, signal, station, stream, on air', [
       shape(pl([[12, 10], [16, 21.5], [8, 21.5]], 1)),
       ...blk(dot(12, 9, 2), { tone: 1 }),
       ...pair('M8.5 12.5A5 5 0 0 1 8.5 5.5', 'M15.5 5.5A5 5 0 0 1 15.5 12.5', 'w0', 2),
@@ -110,7 +119,7 @@
   }
   {
     const node = (x, y, m, t) => shape(rc(x, y, x + 6, y + 6, 1.25), { tone: 1, solidTone: t, move: m, pivot: [x + 3, y + 3] });
-    const pop = d => [[0, {}], [d, {}, out], [d + 130, { s: 1.25 }, io], [d + 260, { s: .94 }, io], [d + 340, {}], [1100, {}]];
+    const pop = d => [[0, {}], [d, {}, out], [d + 130, { s: 1.08 }, io], [d + 260, { s: .94 }, io], [d + 340, {}], [1100, {}]];
     const run = x => hid(1100, [200, { o: 0 }], [201, { o: 1 }, io], [420, { y: 4 }, io], [600, { x, y: 4 }, io], [760, { x, y: 8 }], [761, { o: 0, x, y: 8 }]);
     add('network', 'A signal leaves the top box, runs down the lines and lights the two boxes below', 'Lucide network, redrawn', 'nodes, topology, lan, hierarchy, connections, servers, tree', [
       node(9, 2, 'top', 1), node(2, 16, 'low', 2), node(16, 16, 'low2', 3),
@@ -128,7 +137,7 @@
       { move: 'sweep', parts: [shape(handle), shape(tuft, { tone: 2, solidTone: 2, body: undefined, move: 'bend' }), { tones: DUO, style: 'line', tone: 3, fill: dot(7, 18, 1.5) }] },
       { extra: true, tone: 3, move: 'paint', pivot: [3, 21.5], line: L([3, 21.5], [15, 21.5]), solid: L([3, 21.5], [15, 21.5]), width: 3 }
     ], {
-      sweep: [[0, {}, io], [220, { s: .75, x: -2.5, y: -1.5 }, io], [700, { s: .75, x: 4, y: -1.5 }, io], [1000, {}]],
+      sweep: [[0, {}, io], [220, { s: .75, x: -1.5, y: -1.5 }, io], [700, { s: .75, x: 2.5, y: -1.5 }, io], [1000, {}]],
       bend: [[0, {}], [200, {}, out], [360, { m: bent }], [660, { m: bent }, io], [860, {}], [1000, {}]],
       paint: hid(1000, [219, { o: 0, sx: 0 }], [220, { sx: 0 }, io], [700, {}], [820, {}], [960, { o: 0 }])
     }, 1000);
@@ -149,7 +158,7 @@
     const arc = 'M4.5 12A7.5 7.5 0 1 0 6.7 6.7', head = pl([[3.5, 3.25], [3.25, 10.25], [10.25, 10]], .75);
     add('rotate-ccw', 'The ring unwinds anticlockwise behind its arrowhead and winds up again', 'Lucide rotate-ccw, redrawn', 'undo, counterclockwise, turn left, reset, revert, anticlockwise, restore', [
       { move: 'spin', parts: [{ line: arc, solid: arc, width: 3.5, body: C(12, 12, 6.25) }, { tone: 2, fill: head }] }
-    ], { spin: [[0, {}, io], [180, { r: 40 }, io], [760, { r: -372 }, io], [899, { r: -360 }], [900, {}]] }, 900);
+    ], { spin: [[0, {}, io], [180, { r: 40, s: .82 }, io], [760, { r: -372, s: .82 }, io], [899, { r: -360 }], [900, {}]] }, 900);
   }
   const flip = (name, does, keys, turn, pivot, a, b, dash) => add(name, does, 'Lucide ' + name + '-2, redrawn', keys, [
     shape(a, { move: 'fold', pivot }), { line: b, solid: b, width: 1.5, tone: 3, solidTone: 2 },
@@ -165,7 +174,8 @@
     ink(ln([2.5, 6], [18, 6], [18, 21.5]), { move: 'b' }),
     ...[[6, 2.5, 6, 4, 'u'], [2.5, 6, 4, 6, 'l'], [18, 20, 18, 21.5, 'd'], [20, 18, 21.5, 18, 'r']].map(([a, b, c, d, m]) => ({ extra: true, tone: 3, move: m, line: L([a, b], [c, d]), solid: L([a, b], [c, d]), width: 2.5 }))
   ], {
-    a: go(1000, { x: 2.5, y: -2.5 }, { x: 2.5, y: -2.5 }, .35, .7), b: go(1000, { x: -2.5, y: 2.5 }, { x: -2.5, y: 2.5 }, .35, .7),
+    a: go(1000, { m: ln([8.5, 2.5], [8.5, 15.5], [21.5, 15.5]) }, { m: ln([8.5, 2.5], [8.5, 15.5], [21.5, 15.5]) }, .35, .7),
+    b: go(1000, { m: ln([2.5, 8.5], [15.5, 8.5], [15.5, 21.5]) }, { m: ln([2.5, 8.5], [15.5, 8.5], [15.5, 21.5]) }, .35, .7),
     ...Object.fromEntries([['u', 0, -1], ['l', -1, 0], ['d', 0, 1], ['r', 1, 0]].map(([m, x, y]) => [m,
       hid(1000, [340, { o: 0 }], [350, { o: 1 }, inn], [700, { o: 0, x: x * .5, y: y * .5 + 1.5, r: 0 }])]))
   }, 1000);
@@ -198,11 +208,11 @@
   {
     const barrel = pl([[3, 17], [4, 13.5], [14.5, 3], [19, 7.5], [8.5, 18]], 1.2);
     add('pen-line', 'The pen runs along the baseline and the line grows behind its tip', 'Lucide pen-line, redrawn', 'write, edit, signature, compose, underline, draft, rename', [
-      { move: 'pen', parts: [shape(barrel, { cuts: [{ d: pl([[12, 7.2], [13.2, 6], [16, 8.8], [14.8, 10]], 0) }] }), ink(L([12.5, 5], [17, 9.5]), { style: 'line' }, 2)] },
-      ink(L([12, 21], [21.5, 21]), { tone: 1 }),
+      { move: 'pen', pivot: [3, 18], parts: [shape(barrel, { cuts: [{ d: pl([[12, 7.2], [13.2, 6], [16, 8.8], [14.8, 10]], 0) }] }), ink(L([12.5, 5], [17, 9.5]), { style: 'line' }, 2)] },
+      ink(L([12, 21], [21.5, 21])),
       { extra: true, tone: 2, move: 'trail', pivot: [3, 21], line: L([3, 21], [12, 21]), solid: L([3, 21], [12, 21]), width: 2.5 }
     ], {
-      pen: [[0, {}, io], [200, { y: 3 }, io], [700, { x: 8, y: 3 }, io], [1000, {}]],
+      pen: [[0, {}, io], [200, { y: 3, s: .65 }, io], [700, { x: 8, y: 3, s: .65 }, io], [1000, {}]],
       trail: hid(1000, [199, { o: 0, sx: 0 }], [200, { sx: 0 }, io], [700, {}], [820, {}], [950, { o: 0 }])
     }, 1000);
   }
@@ -211,13 +221,13 @@
     const star = pl([[18, 2], [19.3, 5.7], [22, 7], [19.3, 8.3], [18, 12], [16.7, 8.3], [14, 7], [16.7, 5.7]], .4);
     const m = L([13, 21.5], [20.5, 21.5]);
     add('pencil-sparkle', 'The pencil makes a short stroke and a sparkle opens at its end', 'own', 'magic pencil, ai writing, enhance, generate, rewrite, smart edit, draw', [
-      { move: 'write', parts: [shape(pencil, { cuts: [{ d: pl([[13.3, 15.4], [15.4, 13.3], [16.4, 14.3], [14.3, 16.4]], 0) }] }), ink(L([13.5, 17], [17, 13.5]), { style: 'line' }, 2)] },
+      { move: 'write', pivot: [19, 19], parts: [shape(pencil, { cuts: [{ d: pl([[13.3, 15.4], [15.4, 13.3], [16.4, 14.3], [14.3, 16.4]], 0) }] }), ink(L([13.5, 17], [17, 13.5]), { style: 'line' }, 2)] },
       { tone: 2, line: star, solid: star, move: 'star', pivot: [18, 7] },
       { extra: true, tone: 3, move: 'mark', pivot: [13, 21.5], line: m, solid: m, width: 2 }
     ], {
-      write: [[0, {}, io], [180, { x: -6, y: 2 }, io], [500, { x: 1.5, y: 2 }, io], [700, {}], [1100, {}]],
+      write: [[0, {}, io], [180, { x: -6, y: 2, s: .7 }, io], [500, { x: 1.5, y: 2, s: .7 }, io], [700, {}], [1100, {}]],
       mark: hid(1100, [179, { o: 0, sx: 0 }], [180, { sx: 0 }, io], [500, {}], [760, {}], [900, { o: 0 }]),
-      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: 1.08, r: 90 }], [761, { s: 1.08 }, io], [960, {}], [1100, {}]]
+      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: 1.03, r: 90 }], [761, { s: 1.03 }, io], [960, {}], [1100, {}]]
     }, 1100);
   }
   {
@@ -327,9 +337,9 @@
     }, 900);
   }
   {
-    const tall = rc(6, 2.5, 18, 21.5, 2.5), wide = rc(2.5, 8, 21.5, 20, 2.5), high = rc(6.5, 1.5, 17.5, 21.5, 2.5);
+    const tall = rc(6, 2.5, 18, 21.5, 2.5), wide = rc(2.5, 8, 21.5, 20, 2.5), high = rc(6.5, 2, 17.5, 21.5, 2.5);
     add('rectangle-vertical', 'A wide frame narrows and rises into an upright one', 'Lucide rectangle-vertical, redrawn', 'portrait, shape, frame, orientation, upright, box, aspect', [
-      shape(tall, { move: 'f' }), { tone: 2, tones: DUO, style: 'line', fill: dot(12, 18, 1.5) }
+      shape(tall, { move: 'f', cuts: [{ d: dot(12, 17.5, 1.5) }] }), { tone: 2, style: 'line', fill: dot(12, 17.5, 1.25) }, { tone: 2, tones: DUO, solid: dot(12, 17.5, 1.5) }
     ], { f: [[0, {}, io], [300, { m: wide }], [440, { m: wide }, io], [720, { m: high }, io], [900, {}]] }, 900);
   }
   {
@@ -340,8 +350,8 @@
       ...tri([[7, 8], [3, 12], [7, 16]], { move: 'l' }), ...tri([[17, 8], [21, 12], [17, 16]], { move: 'r' })
     ], {
       div: [[0, {}, io], [280, { x: -3 }, io], [700, { x: 3 }, io], [1000, {}]],
-      l: [[0, {}, io], [300, { x: -2 }, io], [500, {}], [1000, {}]],
-      r: [[0, {}], [420, {}, io], [720, { x: 2 }, io], [940, {}], [1000, {}]]
+      l: [[0, {}, io], [300, { x: -.8 }, io], [500, {}], [1000, {}]],
+      r: [[0, {}], [420, {}, io], [720, { x: .8 }, io], [940, {}], [1000, {}]]
     }, 1000);
   }
 
@@ -353,13 +363,13 @@
     ...marks(9.5, -5, 'c'), shape(rc(8, 8, 16, 16, 1.5), { tone: 1, move: 'win' })
   ], {
     win: [[0, {}, io], [140, { m: rc(9, 9, 15, 15, 1.5) }, io], [460, { m: rc(4.5, 4.5, 19.5, 19.5, 2) }, io], [580, { m: rc(5.5, 5.5, 18.5, 18.5, 2) }], [700, { m: rc(5.5, 5.5, 18.5, 18.5, 2) }, io], [900, {}]],
-    ...each('c', [[0, 0, io], [360, 0, out], [480, 1, io], [640, 0], [900, 0]])
+    ...each('c', [[0, 0, io], [360, 0, out], [480, .4, io], [640, 0], [900, 0]])
   }, 900);
   add('minimize', 'The four corner marks fold inward and press the window down to small', 'Lucide minimize, redrawn', 'exit full screen, reduce, window, shrink view, restore down, smaller', [
     ...marks(6, 3.5, 'c'), shape(rc(10, 10, 14, 14, .75), { tone: 1, move: 'win' })
   ], {
     win: [[0, {}, io], [240, { m: rc(8.25, 8.25, 15.75, 15.75, 1.5) }, inn], [500, { m: rc(10.75, 10.75, 13.25, 13.25, .75) }, io], [700, {}], [900, {}]],
-    ...each('c', [[0, 0, io], [240, 1.5, inn], [500, -1.25, io], [700, 0], [900, 0]])
+    ...each('c', [[0, 0, io], [240, .5, inn], [500, -1.25, io], [700, 0], [900, 0]])
   }, 900);
 
   /* arrows along the diagonals: tail, tip, and the two arms of the head */
@@ -404,7 +414,7 @@
     { body: C(12, 12, 8) },
     arrow([20.5, 3.5], [13.5, 10.5], 'a'), arrow([3.5, 20.5], [10.5, 13.5], 'b')
   ], {
-    a: diag([[0, 0, io], [260, -2, inn], [480, 1.1, out], [580, .6, io], [800, 0], [900, 0]], [-1, 1]),
-    b: diag([[0, 0, io], [260, -2, inn], [480, 1.1, out], [580, .6, io], [800, 0], [900, 0]], [1, -1])
+    a: diag([[0, 0, io], [260, -1, inn], [480, 1.1, out], [580, .6, io], [800, 0], [900, 0]], [-1, 1]),
+    b: diag([[0, 0, io], [260, -1, inn], [480, 1.1, out], [580, .6, io], [800, 0], [900, 0]], [1, -1])
   }, 900);
 }
