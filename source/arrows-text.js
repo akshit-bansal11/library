@@ -40,7 +40,7 @@
       { style: 'line', move: 'shaft', pivot: [4, 12], line: L([4, 12], [19, 12]) },
       shaftSolid([4, 12], [13.5, 12], { move: 'shaft', pivot: [4, 12] }),
       ...head([[12, 5], [19, 12], [12, 19]], { tone: 2, move: 'head' })
-    ], { head: moves([20, {}, 'out'], [150, { x: 2.5 }], [300, { x: 2.5 }, 'io'], [440, {}]),
+    ], { head: moves([20, {}, 'out'], [150, { x: 2.5 }], [300, { x: 2.5 }, 'io'], [420, { x: -.5 }, 'io'], [480, {}]),
          shaft: moves([20, {}, 'out'], [150, { sx: 1.16 }, 'io'], [300, { x: 2.5 }, 'io'], [440, {}]) });
 
   add('arrow-down', 'The head drops first and the shaft pours down after it', 'Lucide arrow-down, redrawn',
@@ -49,7 +49,7 @@
       { style: 'line', move: 'shaft', pivot: [12, 4], line: L([12, 4], [12, 19]) },
       shaftSolid([12, 4], [12, 13.5], { move: 'shaft', pivot: [12, 4] }),
       ...head([[5, 12], [12, 19], [19, 12]], { tone: 2, move: 'head' })
-    ], { head: moves([20, {}, 'in'], [130, { y: 2.5 }], [340, { y: 2.5 }, 'io'], [460, {}]),
+    ], { head: moves([20, {}, 'in'], [130, { y: 2.5 }], [340, { y: 2.5 }, 'io'], [430, { y: -.5 }, 'io'], [490, {}]),
          shaft: moves([120, {}, 'in'], [270, { sy: 1.167 }], [340, { sy: 1.167 }, 'io'], [460, {}]) });
 
   add('arrow-right-to-line', 'The arrow runs up to the end line and the line quivers from the stop', 'Lucide arrow-right-to-line, redrawn',
@@ -134,13 +134,13 @@
       'M14 6H17.25C20.75 6 20.75 12 17.25 12C21.75 12 21.75 18 17.25 18H14Z',
       L([14, 12], [17.25, 12])
     ];
-    const strike = t => moves([20, { o: 0 }], [t, { o: 0, sy: .1, r: -30 }], [t + 1, { sy: .1, r: -30 }, 'in'], [t + 110, { sy: 1.12 }, 'io'], [t + 180, {}]);
+    const strike = t => moves([t || 1, {}, 'out'], [t + 110, { y: -2.5, r: -16 }, 'in'], [t + 180, { y: .75, sy: .88 }, 'out'], [t + 240, { sy: 1.04 }, 'io'], [t + 280, {}]);
     add('case-upper', 'The two capitals are struck onto the line one after the other, like typebars', 'Lucide case-upper, redrawn',
       'uppercase, capitals, caps lock, all caps, letter case, typography, transform text', [
         plate,
         { move: 'a', pivot: [7, 18], parts: bigA(7) },
         { move: 'b', pivot: [17, 18], parts: B.map(d => ink(d, { tone: 2, width: 2.25 })) }
-      ], { a: strike(50), b: strike(240) });
+      ], { a: strike(0), b: strike(200) });
   }
 
   {
@@ -157,7 +157,7 @@
     'text alignment, flush left, justify, paragraph, format, editor, ragged right', [
       plate,
       ...[[6, 19], [12, 13], [18, 16]].map(([y, X], i) => run([[3, y], [X, y]], { tone: i + 1, width: 3, move: 'l' + i }))
-    ], { l0: moves([110, { x: 2 }, 'io'], [300, {}]), l1: moves([110, { x: 7 }], [170, { x: 7 }, 'io'], [390, {}]), l2: moves([110, { x: 5 }], [250, { x: 5 }, 'io'], [470, {}]) });
+    ], { l0: moves([110, { x: 2 }, 'io'], [300, { x: -.4 }, 'io'], [380, {}]), l1: moves([110, { x: 7 }], [170, { x: 7 }, 'io'], [390, {}]), l2: moves([110, { x: 5 }], [250, { x: 5 }, 'io'], [470, {}]) });
 
   add('indent', 'The arrow pushes the text lines one step to the right', 'Lucide indent-increase, redrawn',
     'increase indent, tab, nest, paragraph, format, shift right, editor, margin', [
@@ -170,44 +170,45 @@
   {
     const one = path([[3.5, 5.25], [5.5, 4], [5.5, 10]], .5);
     const two = 'M3.5 15.25C4.5 13.5 7.25 14 7.25 15.75C7.25 17 5.5 18 3.5 20H7.5';
-    const count = t => moves([20, { o: 0 }], [t, { o: 0, y: -1.5 }], [t + 1, { y: -1.5 }, 'out'], [t + 90, {}]);
-    add('list-ordered', 'The numbers count in from the top and each line writes itself after its number', 'Lucide list-ordered, redrawn',
+    const count = t => moves([t, {}, 'out'], [t + 70, { y: -1.5 }, 'in'], [t + 140, { y: .5 }, 'io'], [t + 200, {}]);
+    const answer = t => moves([t, {}, 'io'], [t + 90, { sx: .55 }, 'out'], [t + 180, { sx: 1.05 }, 'io'], [t + 230, {}]);
+    add('list-ordered', 'The numbers tick down the list and each line answers its number', 'Lucide list-ordered, redrawn',
       'numbered list, steps, sequence, ranking, ol, editor, format, order', [
         plate,
         ink(one, { tone: 2, width: 2.25, move: 'n1' }),
         ink(two, { tone: 2, width: 2.25, move: 'n2' }),
-        run([[11.5, 7], [21, 7]], { width: 3, move: 'l1' }),
-        run([[11.5, 17], [21, 17]], { width: 3, move: 'l2' })
-      ], { n1: count(40), l1: draw(140, 260), n2: count(240), l2: draw(340, 460) });
+        run([[11.5, 7], [20.5, 7]], { width: 3, move: 'l1', pivot: [11.5, 7] }),
+        run([[11.5, 17], [20.5, 17]], { width: 3, move: 'l2', pivot: [11.5, 17] })
+      ], { n1: count(20), l1: answer(90), n2: count(200), l2: answer(260) });
   }
 
   {
-    const unfold = t => moves([20, { o: 0 }], [t, { o: 0, sx: 0 }], [t + 1, { sx: 0 }, 'out'], [t + 130, {}]);
-    add('list-tree', 'The branches grow down from the parent and each child line unfolds', 'Lucide list-tree, redrawn',
+    const fold = (v, back, t) => moves([150, v, 'io'], [t, v, 'in'], [t + 120, back, 'io'], [t + 180, {}]);
+    add('list-tree', 'The child lines fold up under the parent and drop back down their branches', 'Lucide list-tree, redrawn',
       'tree view, hierarchy, outline, nested, folder structure, subitems, parent child', [
         plate,
         run([[8, 5], [21, 5]], { width: 3 }),
-        run([[4, 4], [4, 12], [8, 12]], { tone: 2, width: 2.5, move: 'b1' }),
-        run([[4, 12], [4, 19], [8, 19]], { tone: 2, width: 2.5, move: 'b2' }),
+        run([[4, 4], [4, 12], [8, 12]], { tone: 2, width: 2.5, move: 'b1', pivot: [4, 4] }),
+        run([[4, 12], [4, 19], [8, 19]], { tone: 2, width: 2.5, move: 'b2', pivot: [4, 4] }),
         run([[12.5, 12], [21, 12]], { tone: 3, width: 3, move: 'c1', pivot: [12.5, 12] }),
         run([[12.5, 19], [21, 19]], { tone: 3, width: 3, move: 'c2', pivot: [12.5, 19] })
-      ], { b1: draw(40, 190), c1: unfold(190), b2: draw(200, 340), c2: unfold(340) });
+      ], { b1: fold({ sy: .55 }, { sy: 1.08 }, 210), c1: fold({ y: -3.6 }, { y: .6 }, 210),
+         b2: fold({ sy: .55 }, { sy: 1.05 }, 280), c2: fold({ y: -6.75 }, { y: .75 }, 280) });
   }
 
   add('sort-az', 'A and Z change places while the arrow runs down beside them', 'Lucide arrow-down-a-z, redrawn',
     'alphabetical, order by name, ascending, arrange, letters, a to z, ranking', [
       plate,
-      { move: 'arrow', parts: [
-        { style: 'line', line: L([7, 4], [7, 20]) },
-        shaftSolid([7, 4], [7, 16]),
-        ...head([[3, 16], [7, 20], [11, 16]])
-      ] },
+      { style: 'line', move: 'shaft', pivot: [7, 4], line: L([7, 4], [7, 20]) },
+      shaftSolid([7, 4], [7, 16], { move: 'shaft', pivot: [7, 4] }),
+      ...head([[3, 16], [7, 20], [11, 16]], { move: 'arrow' }),
       { move: 'a', parts: [
         ink(path([[14.5, 10.5], [17.5, 3.5], [20.5, 10.5]]), { tone: 2, width: 2.25 }),
         ink(L([15.6, 8], [19.4, 8]), { tone: 2, width: 1.5 })
       ] },
       ink(path([[15, 13.5], [20, 13.5], [15, 20.5], [20, 20.5]], .5), { tone: 3, width: 2.25, move: 'z' })
-    ], { arrow: moves([20, {}, 'in'], [180, { y: 1.5, o: 0 }], [190, { y: -1.5, o: 0 }, 'out'], [380, {}]),
+    ], { arrow: moves([60, {}, 'io'], [240, { y: 1.5 }], [300, { y: 1.5 }, 'io'], [400, { y: -.4 }, 'io'], [460, {}]),
+         shaft: moves([60, {}, 'io'], [240, { sy: 1.094 }], [300, { sy: 1.094 }, 'io'], [400, { sy: .975 }, 'io'], [460, {}]),
          a: moves([60, {}, 'io'], [150, { x: 1, y: 5 }, 'io'], [240, { y: 10 }], [300, { y: 10 }, 'io'], [380, { x: 1, y: 5 }, 'io'], [460, {}]),
          z: moves([60, {}, 'io'], [150, { x: -3, y: -5 }, 'io'], [240, { y: -10 }], [300, { y: -10 }, 'io'], [380, { x: -3, y: -5 }, 'io'], [460, {}]) });
 
@@ -314,28 +315,30 @@
 
   {
     const ring = 'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18Z';
-    add('circle', 'A point sweeps round the centre like a drawing compass and leaves the circle behind', 'Lucide circle, redrawn',
+    add('circle', 'A compass arm swings once round the centre, tracing over the circle', 'Lucide circle, redrawn',
       'shape, round, ring, outline, loop, geometry, record, o', [
         { style: 'line', tones: ['normal', 'duotone'], move: 'ring', line: ring },
         { style: 'line', tones: ['tritone'], move: 'ring', line: 'M3 12a9 9 0 0 1 18 0' },
         { style: 'line', tones: ['tritone'], tone: 2, move: 'ring', line: 'M21 12a9 9 0 0 1-18 0' },
         { style: 'line', move: 'ring', body: C(12, 12, 7.75) },
-        { style: 'solid', tones: ['normal', 'duotone'], move: 'fill', solid: C(12, 12, 10) },
+        { style: 'solid', tones: ['normal', 'duotone'], move: 'fill', solid: C(12, 12, 10), cuts: [{ extra: true, d: 'M11.25 3h1.5v9h-1.5Z', move: 'arm' }] },
         { style: 'solid', tones: ['duotone'], tone: 2, move: 'ring', solid: ring, width: 2 },
-        { style: 'solid', tones: ['tritone'], tone: 3, move: 'fill', solid: C(12, 12, 10) },
+        { style: 'solid', tones: ['tritone'], tone: 3, move: 'fill', solid: C(12, 12, 10), cuts: [{ extra: true, d: 'M11.25 3h1.5v9h-1.5Z', move: 'arm' }] },
         { style: 'solid', tones: ['tritone'], tone: 2, move: 'ring', solid: ring, width: 2 },
         { style: 'solid', tones: ['tritone'], move: 'fill', solid: C(12, 12, 4.5) },
+        { extra: true, tone: 2, style: 'line', move: 'arm', line: L([12, 12], [12, 3]) },
         { extra: true, tone: 2, move: 'point', fill: C(12, 3, 2) },
-        { extra: true, tone: 2, move: 'pin', fill: C(12, 12, 1.5) }
-      ], { ring: moves([20, { o: 0 }], [40, { o: 0, d: 0 }], [41, { d: 0 }, 'io'], [420, {}]),
-           fill: moves([20, { o: 0 }], [360, { o: 0 }], [440, {}]),
-           point: hid([40, { o: 1 }, 'io'], [420, { r: 360 }], [450, { o: 0, r: 360 }]),
-           pin: hid([40, { o: 1 }], [420, { o: 1 }], [470, { o: 0 }]) });
+        { extra: true, tone: 2, move: 'pin', fill: C(12, 12, 1.75) }
+      ], { ring: moves([330, {}, 'out'], [400, { s: 1.04 }, 'io'], [470, {}]),
+           fill: moves([330, {}, 'out'], [400, { s: 1.04 }, 'io'], [470, {}]),
+           arm: hid([40, { o: 1 }, 'io'], [400, { o: 1, r: 360 }], [460, { o: 0, r: 360 }]),
+           point: hid([40, { o: 1 }, 'io'], [400, { o: 1, r: 360 }], [460, { o: 0, r: 360 }]),
+           pin: hid([40, { o: 1 }], [400, { o: 1 }], [460, { o: 0 }]) });
   }
 
   {
     const core = (r, o) => ({ style: 'line', line: dot(12, 12, r), fill: dot(12, 12, r), move: 'drop', pivot: [12, 12 + r], ...o });
-    add('dot', 'A drop falls from above, lands flat and rounds up into the dot', 'Lucide dot, redrawn',
+    add('dot', 'The dot hops up, falls, lands flat and rounds up again', 'Lucide dot, redrawn',
       'point, bullet, period, full stop, marker, status, small circle', [
         plate,
         core(3, { tones: ['normal', 'duotone'] }),
@@ -344,7 +347,7 @@
         { style: 'solid', tones: ['duotone'], solid: dot(12, 12, 9) },
         { style: 'solid', tones: ['tritone'], tone: 3, solid: dot(12, 12, 9) },
         { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, move: 'drop', pivot: [12, 16.5], solid: dot(12, 12, 4.5) }
-      ], { drop: moves([60, { o: 0, s: .5 }], [70, { o: 0, y: -4, sx: .6, sy: 1.15 }], [90, { y: -3.75, sx: .7, sy: 1.18 }, 'in'], [230, { y: 1, sx: 1.5, sy: .45 }, 'out'], [320, { y: -1, sx: .85, sy: 1.15 }, 'io'], [400, { sx: 1.08, sy: .93 }, 'io'], [460, {}]) });
+      ], { drop: moves([50, { sx: 1.2, sy: .8 }, 'out'], [160, { y: -4, sx: .85, sy: 1.15 }, 'in'], [260, { y: .75, sx: 1.45, sy: .5 }, 'out'], [340, { y: -1.25, sx: .9, sy: 1.1 }, 'io'], [410, { sx: 1.1, sy: .9 }, 'io'], [480, {}]) });
   }
 
   add('equal', 'The two bars start at different lengths and slide until they match', 'Lucide equal, redrawn',
@@ -374,14 +377,14 @@
   {
     const face = (pts, o) => ({ line: poly(pts, 1.25), body: poly(o.tone > 1 ? inset(pts, .7) : pts, 1.25), ...o, style: 'line' });
     const fill = (pts, o) => ({ solid: poly(pts, .75), ...o, style: 'solid' });
-    const rise = (t, pivot) => moves([20, { o: 0 }], [t, { o: 0, sy: 0 }], [t + 1, { sy: 0 }, 'out'], [t + 180, { sy: 1.01 }, 'io'], [t + 250, {}]);
+    const rise = t => moves([t, {}, 'io'], [t + 110, { sy: .3 }], [t + 140, { sy: .3 }, 'io'], [t + 270, { sy: 1.01 }, 'io'], [t + 320, {}]);
     add('pyramid', 'The faces rise from the base and meet at the tip', 'Lucide pyramid, redrawn',
       'triangle, solid shape, 3d, egypt, hierarchy, levels, geometry', [
         face([[12, 2.5], [12, 21.5], [2.5, 16]], { move: 'l', pivot: [12, 19] }),
         face([[12, 2.5], [21.5, 16], [12, 21.5]], { tone: 2, move: 'r', pivot: [12, 19] }),
         fill([[11.25, 2.5], [11.25, 21.5], [2, 16]], { move: 'l', pivot: [12, 19] }),
         fill([[12.75, 2.5], [22, 16], [12.75, 21.5]], { tone: 2, move: 'r', pivot: [12, 19] })
-      ], { l: rise(50), r: rise(200) });
+      ], { l: rise(20), r: rise(160) });
 
     const grow = moves([100, { sy: .08 }, 'io'], [180, { sy: .08 }, 'io'], [390, { sy: 1.08 }, 'io'], [460, {}]);
     add('cuboid', 'The top face lifts and the sides grow up under it', 'Lucide cuboid, redrawn',
