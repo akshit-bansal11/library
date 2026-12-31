@@ -2,9 +2,13 @@
 
 Usage: python tools/render.py name ...|all
 """
+import os
+import re
 import shutil
 import sys
 import tempfile
+import threading
+import time
 from pathlib import Path
 
 from PIL import Image
@@ -64,6 +68,45 @@ def render(name):
     shoot(f"?strip={name}&theme=light", 980, 1000).save(REVIEW / f"{name}-strip.png", optimize=True)
 
 
+def tree_memory():
+    """MB held (PSS) by this process and everything it started, Chrome included. Linux only, else 0."""
+    parents, total = {}, 0
+    for stat in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            parents[int(stat.parent.name)] = int(stat.read_text().rsplit(")", 1)[1].split()[1])
+        except OSError:
+            pass
+    for pid in parents:
+        up = pid
+        while up in parents and up != os.getpid():
+            up = parents[up]
+        if up == os.getpid():
+            try:
+                total += int(re.search(r"^Pss:\s+(\d+)", Path(f"/proc/{pid}/smaps_rollup").read_text(), re.M)[1])
+            except (OSError, TypeError):
+                pass
+    return total / 1024
+
+
+def measured(name):
+    """Renders one icon and prints its seconds and peak memory."""
+    peak, done = [0.0], threading.Event()
+
+    def sample():
+        while not done.wait(0.1):
+            peak[0] = max(peak[0], tree_memory())
+
+    sampler = threading.Thread(target=sample)
+    sampler.start()
+    start = time.monotonic()
+    try:
+        measured(name)
+    finally:
+        done.set()
+        sampler.join()
+    print(f"rendered {name}: {time.monotonic() - start:.1f} s, peak {peak[0]:.0f} MB (Python, Pillow and Chrome)", flush=True)
+
+
 def sizes(names):
     for ext in ("svg", "png", "gif"):
         total, count = 0, 0
@@ -78,8 +121,7 @@ def main(wanted):
     names = sorted(d.name for d in ICONS.iterdir() if (d / f"{d.name}.svg").is_file()) if wanted == ["all"] else wanted
     REVIEW.mkdir(exist_ok=True)
     for name in names:
-        render(name)
-        print(f"rendered {name}", flush=True)
+        measured(name)
     if wanted != ["all"]:
         shoot(f"?sheet={','.join(names)}&theme=light", 760, 16 + 460 * len(names)).save(REVIEW / "proof-sheet.png", optimize=True)
     sizes(names)

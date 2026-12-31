@@ -1,2 +1,6 @@
 __pycache__/
 review/
+# Rendered output stays local: run the render workflow and download the artifact.
+icons/*
+!icons/svg/
+!icons/animated/

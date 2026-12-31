@@ -44,7 +44,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: icons
-          retention-days: 7
+          retention-days: 1
           path: |
             icons/
             review/

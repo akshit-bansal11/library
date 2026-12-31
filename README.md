@@ -5,8 +5,8 @@ A plain library of assets. Icons for now; buttons, cards and others will get the
 Open `icons/index.html` (double click) to see every icon in its 24 styles by category, search, pick colours, and click a cell to copy the still or the animated SVG.
 
 ```
-icons/index.html   the page (generated)
-icons/<name>/      75 files per icon (generated)
+icons/index.html   the page (rendered, not in git)
+icons/<name>/      75 files per icon (rendered, not in git)
 source/            drawings
 icon-list.txt      approved icons: name | category | sources | animation
 tools/             engine.js, page.html, build.py, render.py, check.py
@@ -51,7 +51,9 @@ Run the `render` workflow with the icon names, or `all`:
 gh workflow run render.yml --ref <branch> -f icons="camera lock"
 ```
 
-It builds the page and SVG files, runs the page's self-test, renders PNG and GIF, checks the folders and uploads an artifact with the folders, `icons/index.html` and `review/` pictures (sheets of all styles, strips of the animation). Download it, look at the pictures, and commit the folders and the page with the source. `review/` is not committed.
+It builds the page and SVG files, runs the page's self-test, renders PNG and GIF, checks the folders and uploads an artifact with the folders, `icons/index.html` and `review/` pictures (sheets of all styles, strips of the animation).
+
+Rendered files are never committed: git holds only the sources and tools. To get them again, run the workflow, then `gh run download <run id> -n icons` in the repo root and look at the pictures. The artifact is kept for one day.
 
 The page alone needs no Pillow: `python tools/build.py [names]` (Python 3.9 or newer and Chrome; set `CHROME` if it is not found). `icons/index.html?strip=<name>` and `?sheet=<name>` show one icon.
 
