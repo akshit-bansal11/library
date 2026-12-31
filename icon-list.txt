@@ -429,23 +429,23 @@ canva|Design logos|L:canva|A pen nib runs along the C as it is written
 illustrator|Design logos|L:illustrator|A pen point traces the A and the dot of the i drops into place
 photoshop|Design logos|L:photoshop|The P is stamped down and the s hops in after it
 chrome|Work and system logos|L:chrome|The three outer sectors turn a third round the still centre
-comet|Work and system logos|L:comet|The tail streaks sweep in behind the head, longest last
+comet|Work and system logos|L:comet|The inner and middle hooks stretch in turn like a tail and spring back
 zen-browser|Work and system logos|L:zen-browser|A calm ripple leaves the centre through the rings
-linux|Work and system logos|L:linux|The penguin waddles: its flippers lift, its feet tap and its eyes blink
+linux|Work and system logos|L:linux|The penguin waddles: its feet tap in turn and its eyes blink
 windows|Work and system logos|L:windows|The four panes light up in turn round the window
 bluetooth|Work and system logos|E:bluetooth|A signal dot pulses out of each side of the rune
-google|Work and system logos|L:google|A search dot runs round the G and the bar slides in to meet it
+google|Work and system logos|L:google|A search dot runs once round the inside of the G
 google-analytics|Work and system logos|L:google-analytics|The dot hops and the two bars rise in turn
 google-calendar|Work and system logos|L:google-calendar|The date flips over and the folded corner turns down
-google-chat|Work and system logos|L:google-chat|The front bubble slides out and types its answer
-google-meet|Work and system logos|L:google-meet|The lens side swings open from the camera body
-google-sheets|Work and system logos|L:google-sheets|A column and then a row of the table are resized
-google-slides|Work and system logos|L:google-slides|A play triangle lights up on the slide and goes out
-google-maps|Work and system logos|L:googlemaps|The pin hops while its colour segments turn round the eye
+google-chat|Work and system logos|L:google-chat|The two bubbles part and meet again
+google-meet|Work and system logos|L:google-meet|The lens edge swings out from the window and the fold flaps
+google-sheets|Work and system logos|L:google-sheets|The three rows of the table squeeze in turn
+google-slides|Work and system logos|L:google-slides|The slide in the middle of the frame widens and springs back
+google-maps|Work and system logos|L:googlemaps|The pin hops and its eye blinks
 microsoft-office|Work and system logos|L:microsoft-office|The folded door swings open and shut
-notion|Work and system logos|L:notion|A pen writes the N on the cover of the block
-stripe|Work and system logos|L:stripe|The bar is swiped along the slant like a card and comes back
-buy-me-a-coffee|Work and system logos|L:bu-me-a-coffee|The coffee fills the cup, the lid taps and the steam rises
+notion|Work and system logos|L:notion|The N lifts off the cover of the block and is stamped back
+stripe|Work and system logos|L:stripe|The slant tips the other way like a swiped card and springs back
+buy-me-a-coffee|Work and system logos|L:bu-me-a-coffee|The coffee fills the cup and the lid lifts and taps back
 stack-overflow|Work and system logos|L:stack-overflow|The sheets drop onto the stack one by one
 hacker-rank|Work and system logos|L:hacker-rank|The H is typed and the block cursor bounces after it
 leetcode|Work and system logos|L:leetcode|The bracket bends and shoots the dash out of it
