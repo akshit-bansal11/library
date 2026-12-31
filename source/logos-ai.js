@@ -405,8 +405,8 @@
   {
     const frame = rect(2, 2, 22, 22, 5);
     const list = [
-      [band([[5.5, 11.5], [10.5, 6.5], [12.5, 6], [14, 7.5], [13.5, 9.5], [9, 14]], 1.7), 'sa', [10, 10]],
-      [band([[15.75, 9.75], [17.5, 10.5], [18, 12.25], [17, 14], [13, 18], [14, 19.5]], 1.7), 'sb', [15.5, 14.5]]
+      [band([[5.5, 11.5], [10.5, 6.5], [12.5, 6], [14, 7.5], [13.5, 9.5], [9, 14]], 1.7)],
+      [band([[15.75, 9.75], [17.5, 10.5], [18, 12.25], [17, 14], [13, 18], [14, 19.5]], 1.7)]
     ];
     add('model-context-protocol', 'The looped line threads itself from end to end', 'mcp, anthropic, ai tools, integration, connector, standard, context, logo', [
       plate(C(12, 12, 7)),
