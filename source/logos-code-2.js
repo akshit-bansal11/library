@@ -73,7 +73,7 @@
       { style: 'line', tone: 3, move: 'back', line: splash, body: splash },
       { style: 'solid', tone: 3, move: 'back', solid: splash, cuts: [{ d: gap }] },
       ...badge(rect(6, 6, 18, 18, .75), [
-        { line: L([7.9, 7.8], [9.4, 7.8]) + L([8.65, 7.8], [8.65, 11.5]) + L([7.9, 11.5], [9.4, 11.5]), shape: poly(serif, .15), move: 'i', pivot: [8.6, 11.9] },
+        { line: (s, bold) => bold ? L([8.4, 8], [8.4, 11.4]) : L([7.9, 7.8], [9.4, 7.8]) + L([8.65, 7.8], [8.65, 11.5]) + L([7.9, 11.5], [9.4, 11.5]), shape: poly(serif, .15), move: 'i', pivot: [8.6, 11.9] },
         { line: 'M13.1 7.8V10.4C13.1 11.2 12.7 11.55 12 11.55C11.5 11.55 11.2 11.35 10.9 11', shape: hook, move: 'j', pivot: [13.1, 11.9] },
         { line: L([7.9, 16.25], [11.6, 16.25]), shape: rect(7.4, 15.85, 12.1, 16.65), move: 'bar' }
       ])
@@ -181,7 +181,7 @@
   ], {
     p: [[0, {}, 'io'], [240, { s: .9 }, 'in'], [420, { x: 1.5, y: -1.5 }, 'out'], [600, { s: .97 }, 'io'], [740, {}], still()],
     q: [[0, {}], [60, {}, 'io'], [300, { s: .9 }, 'in'], [480, { x: 1.5, y: -1.5 }, 'out'], [660, { s: .97 }, 'io'], [800, {}], still()],
-    head: [[0, {}], [420, {}, 'out'], [520, { x: -.6, y: .6 }, 'io'], [720, {}], still()]
+    head: [[0, {}], [420, {}, 'out'], [520, { x: -.2, y: .2 }, 'io'], [720, {}], still()]
   });
 
   {
@@ -307,10 +307,10 @@
         `C${T(17.2, 15)} ${T(18.6, 15.3)} ${T(20.7, 17.45)}C${T(19.8, 17.7)} ${T(18.6, 17.6)} ${T(17.65, 18.1)}C${T(18.7, 20.1)} ${T(20, 19.8)} ${T(21.5, 21.5)}`;
     };
     const eye = 'M6 5.6C6.7 5.5 7.1 6 7.05 6.5L6.8 6.85C6.6 6.3 6.4 6 6 5.6Z';
-    const kick = f => morph([[240, f(-9)], [460, f(4)], [640, f(-4)]]);
+    const kick = f => morph([[240, f(7)], [460, f(-3)], [640, f(3)]]);
     add('mysql', 'The dolphin leaps and its tail fluke kicks', 'database, sql, dolphin, relational, data store, tables, backend, logo', [
       { move: 'leap', parts: [
-        { style: 'line', body: dolphin() + 'Z', move: 'shade' },
+        { style: 'line', body: dolphin().slice(0, dolphin().indexOf('C' + rot([17.2, 15], [16, 14.5], 0).join(' '))) + 'Z' },
         { style: 'line', line: dolphin(), move: 'tail' },
         { style: 'solid', solid: dolphin(), width: 1.1, move: 'tail' },
         { style: 'line', tone: 2, fill: eye },
@@ -318,7 +318,6 @@
       ] }
     ], {
       tail: kick(t => dolphin(t)),
-      shade: kick(t => dolphin(t) + 'Z'),
       leap: [[0, {}, 'io'], [180, { y: .3 }, 'io'], [430, { y: -.4 }, 'io'], [660, { y: .2 }, 'io'], [800, {}], still()]
     });
   }
