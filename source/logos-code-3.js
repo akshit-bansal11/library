@@ -189,10 +189,10 @@
   const open = (d, more = {}, w = 2.25) => ({ line: d, solid: d, width: w, ...more });
   const dotX = (x, y, r, move) => ({ extra: true, tone: 2, move, fill: C(x, y, r) });
   const spark = (move, d) => ({ extra: true, tone: 2, move, line: d, solid: d, width: 1.75 });
-  const flash = (a, b) => [[0, { o: 0 }], [a, { o: 0, s: .6 }, 'out'], [a + 80, { o: 1, s: 1.15 }, 'io'], [b, { o: 1 }, 'in'], [b + 90, { o: 0 }], [900, { o: 0 }]];
+  const flash = (a, b) => [[0, { o: 0 }], [a, { o: 0, s: .6 }, 'out'], [a + 80, { o: 1 }, 'io'], [b, { o: 1 }, 'in'], [b + 90, { o: 0 }], [900, { o: 0 }]];
 
   add('powershell', 'The prompt jumps forward and the underscore types', 'shell, terminal, microsoft, command line, script, console, prompt, windows',
-    badge(poly([[6, 4], [22, 4], [18, 20], [2, 20]], 2), [
+    badge(poly([[6, 4], [21, 4], [17, 20], [3, 20]], 2), [
       glyph([[[8.25, 8], [12.25, 12], [7.25, 16]]], { w: 2.25, move: 'go', pivot: [10, 12] }),
       glyph([[[12.5, 16], [16, 16]]], { w: 2, tone: 3, move: 'u', pivot: [12.5, 16] })
     ]),
@@ -201,7 +201,7 @@
 
   {
     const rows = [[[3, 10], [13.5, 21]], [[3, 17]], [[7, 12], [15.5, 21]], [[7, 19]], [[3, 13]]];
-    const off = [1.5, 4.5, -4, -5, 7];
+    const off = [1, 4.5, -4, -5, 7];
     add('prettier', 'Ragged lines snap into even rows from top to bottom', 'code formatter, formatting, lint, style, tidy, indentation, lines, editor',
       free(rows.flatMap((row, i) => row.map(([a, b]) => glyph([[[a, 3.5 + i * 4.25], [b, 3.5 + i * 4.25]]], { w: 2.25, tone: i % 3 + 1, move: 'r' + i }))), .84),
       Object.fromEntries(off.map((x, i) => ['r' + i, rest([150, { x }, 'io'], [260 + i * 90, { x }, 'in'], [350 + i * 90, { x: -x * .12 }, 'io'], [430 + i * 90, {}])])));
@@ -213,7 +213,7 @@
       glyph([arc(15.8, 10.5, 2.4, 45, 315).reverse()], { w: 1.6, move: 'b', pivot: [15.25, 10.5] }),
       glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
-    { back: rest([220, { r: 14, s: 1.1 }, 'io'], [440, { r: -9, s: 1.08 }, 'io'], [640, { r: 3 }, 'io'], [760, {}]), a: pop(150), b: pop(330),
+    { back: rest([220, { r: -18, s: 1.1 }, 'io'], [440, { r: 5, s: .96 }, 'io'], [640, { r: -3 }, 'io'], [760, {}]), a: pop(150), b: pop(330),
       bar: rest([520, {}, 'io'], [650, { x: 4.5 }], [730, { x: 4.5 }, 'io'], [860, {}]) });
 
   add('webstorm', 'The plate bursts out from behind the tile while WS types', 'jetbrains, ide, javascript, typescript, editor, developer, web',
@@ -222,7 +222,7 @@
       glyph([[[16.75, 8.5], [15.75, 8], [14.5, 8], [13.75, 9], [14.25, 10.25], [16.25, 10.9], [16.75, 12], [15.9, 13], [14.5, 13], [13.6, 12.5]]], { w: 1.5, move: 'b', pivot: [15.25, 13] }),
       glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
-    { back: rest([140, { s: .88 }, 'in'], [300, { s: 1.13 }, 'out'], [460, { s: .97 }, 'io'], [580, { s: 1.04 }, 'io'], [700, {}]), a: pop(320), b: pop(470),
+    { back: rest([140, { s: .86 }, 'in'], [300, { s: 1.16, r: -15 }, 'out'], [460, { s: .95 }, 'io'], [580, { s: 1.06, r: -6 }, 'io'], [700, {}]), a: pop(320), b: pop(470),
       bar: rest([600, {}, 'io'], [720, { x: 4.5 }], [780, { x: 4.5 }, 'io'], [880, {}]) });
 
   {
@@ -236,8 +236,8 @@
     ];
     add('python', 'The two snakes pull apart, slide round each other and link', 'programming language, snake, script, code, developer, data, py',
       [...half(top, 9, 5, 'a', 1), ...half(low, 15, 19, 'b', 2)],
-      { a: rest([180, { y: -.75, x: -.5 }, 'io'], [380, { x: 1.75, y: 1.25 }, 'io'], [580, { x: -.5, y: .5 }, 'io'], [760, {}]),
-        b: rest([180, { y: .5, x: .25 }, 'io'], [380, { x: -1.75, y: -1.25 }, 'io'], [580, { x: .5, y: -.5 }, 'io'], [760, {}]) });
+      { a: rest([180, { x: .5, y: -.2 }, 'io'], [380, { x: 1.75, y: 1.25 }, 'io'], [580, { x: -.25, y: -.15 }, 'io'], [760, {}]),
+        b: rest([180, { x: -.5, y: .2 }, 'io'], [380, { x: -1.75, y: -1.25 }, 'io'], [580, { x: .25, y: .15 }, 'io'], [760, {}]) });
   }
 
   {
@@ -247,7 +247,7 @@
       shape(C(17, 5.25, 3), { tone: 2, move: 'dot', pivot: [17, 5.25] }),
       shape(half, { tone: 3, move: 'fan', pivot: [10, 16.5] })
     ], {
-      dot: rest([240, { x: -3.5 }, 'in'], [330, { x: -2.25, y: -.75 }, 'io'], [520, { x: .9 }, 'io'], [660, {}]),
+      dot: rest([240, { x: -3.5 }, 'in'], [330, { x: -2.25, y: -.4 }, 'io'], [520, { x: .9 }, 'io'], [660, {}]),
       sq: rest([240, {}, 'out'], [310, { sx: .82 }, 'io'], [440, { sx: 1.08 }, 'io'], [560, {}]),
       fan: rest([260, {}, 'io'], [430, { sx: .25 }, 'io'], [640, { sx: 1.2 }, 'io'], [780, {}])
     });
@@ -258,7 +258,7 @@
       const t = a * Math.PI / 180, x = n(10.25 * Math.cos(t)), y = n(10.25 * Math.sin(t));
       return `M${n(12 - x)} ${n(12 - y)}A10.25 4 ${a} 1 0 ${n(12 + x)} ${n(12 + y)}A10.25 4 ${a} 1 0 ${n(12 - x)} ${n(12 - y)}Z`;
     };
-    const turn = (t, r) => rest([t + 1, {}, 'io'], [t + 620, { r: r * 1.04 }, 'io'], [t + 720, { r }]);
+    const turn = (t, r) => rest([t + 1, {}, 'io'], [t + 620, { r: r * 1.04 }, 'io'], [t + 720, { r }], [899, { r }]);
     add('react', 'The core pulses and the three rings turn past each other', 'javascript, library, frontend, ui, atom, components, orbit, jsx', [
       { style: 'line', body: C(12, 12, 4.5) },
       ...[0, 60, 120].map((a, i) => open(ring(a), { tone: i + 1, move: 'o' + i }, 1.75)),
@@ -273,12 +273,13 @@
     const go = i => [at[i][0] - at[0][0], at[i][1] - at[0][1]];
     const bump = t => rest([t + 1, {}, 'out'], [t + 90, { s: 1.4 }, 'io'], [t + 220, {}]);
     add('react-router', 'A signal hops from dot to dot along the route', 'routing, navigation, react, links, path, pages, remix, url', [
+      { style: 'line', body: P([at[1], at[2], at[3]], 0) },
       open(L(at[1], at[2], at[3]), { tone: 3 }, 2),
       dot(0, 2), dot(1, 1), dot(2, 1), dot(3, 1),
       dotX(at[0][0], at[0][1], 2.75, 'sig')
     ], {
       d0: bump(0), d1: bump(180), d2: bump(400), d3: bump(620),
-      sig: [[0, { o: 0 }], [60, { o: 1 }, 'io'], ...[[1, 210], [2, 430], [3, 650]].map(([i, t]) => [t, { o: 1, x: go(i)[0], y: go(i)[1] }, 'io']), [760, { o: 0, x: go(3)[0], y: go(3)[1] }], [900, { o: 0 }]]
+      sig: [[0, { o: 0 }], [60, { o: 1 }, 'io'], ...[[1, 210], [2, 430], [3, 650]].map(([i, t]) => [t, { o: 1, x: go(i)[0], y: go(i)[1] }, 'io']), [760, { o: 0, x: go(3)[0], y: go(3)[1] }], [899, { o: 0, x: go(3)[0], y: go(3)[1] }], [900, { o: 0 }]]
     });
   }
 
@@ -293,8 +294,8 @@
       const p = arm.map(q => turn(q, i * 120)), home = p[0], next = turn(arm[0], (i + 1) * 120);
       const way = [...cub(...p, 6).slice(1), next];
       parts.push(open(`M${p[0]}C${p[1]} ${p[2]} ${p[3]}`, { tone: i + 1, move: 'a' + i }, 2.25));
-      parts.push({ fill: C(home[0], home[1], 2), solid: C(home[0], home[1], 2.5), tone: i + 1, move: 'd' + i, pivot: home });
-      moves['d' + i] = [[0, {}, 'in'], ...way.map((q, k) => [90 + k * 90, { x: n(q[0] - home[0]), y: n(q[1] - home[1]) }]), [900, { x: n(next[0] - home[0]), y: n(next[1] - home[1]) }]];
+      parts.push({ fill: C(home[0], home[1], 2), solid: C(home[0], home[1], 2.5), tone: 1, move: 'd' + i, pivot: home });
+      moves['d' + i] = [[0, {}, 'in'], ...way.map((q, k) => [90 + k * 90, { x: n(q[0] - home[0]), y: n(q[1] - home[1]) }]), [899, { x: n(next[0] - home[0]), y: n(next[1] - home[1]) }], [900, {}]];
       moves['a' + i] = rest([i * 150 + 1, {}, 'io'], [i * 150 + 160, { s: 1.09 }, 'io'], [i * 150 + 340, {}]);
     });
     add('redux', 'The three loops swell in turn, each passing its dot on', 'state management, store, react, javascript, reducer, flux, loops, data', [
@@ -305,8 +306,8 @@
   {
     const slide = t => rest([t + 1, {}, 'io'], [t + 170, { x: -1.75 }, 'in'], [t + 330, { x: 1 }, 'io'], [t + 450, {}]);
     add('remix', 'The strokes of the R slide in from the left and the foot drops', 'web framework, react, full stack, routing, javascript, letter r, ssr', free([
-      glyph([[[4.5, 4.25], [14.5, 4.25], [17.5, 5.25], [18.75, 8], [17.5, 10.75], [14.5, 12]]], { w: 3, tone: 1, move: 'a' }),
-      glyph([[[4.5, 12], [14.5, 12], [17.25, 13], [18.25, 15.5], [18.25, 19.75]]], { w: 3, tone: 2, move: 'b' }),
+      glyph([[[4.5, 4.25], ...arc(14.25, 8.125, 3.875, 0, 180)]], { w: 3, tone: 1, move: 'a' }),
+      glyph([[[4.5, 12], ...arc(14.25, 16, 4, 0, 90, 8), [18.25, 19.75]]], { w: 3, tone: 2, move: 'b' }),
       glyph([[[4.5, 19.75], [10.75, 19.75]]], { w: 3, tone: 3, move: 'c' })
     ], .84), { a: slide(0), b: slide(110), c: rest([250, {}, 'io'], [450, { y: -3.5 }, 'in'], [580, { y: .7 }, 'out'], [690, { y: -.5 }, 'io'], [780, {}]) });
   }
@@ -317,7 +318,7 @@
       shape(round, { move: 'roll', pivot: [15, 10] }),
       shape(rect(3, 13.5, 11, 21.5, .75), { tone: 2, move: 'block', pivot: [7, 21.5] })
     ], {
-      roll: rest([250, { y: -2, x: -1, r: -35 }, 'io'], [480, { y: .75, r: 8 }, 'io'], [620, { r: -3 }, 'io'], [720, {}]),
+      roll: rest([250, { y: -.6, x: -.75, r: -28 }, 'io'], [480, { y: .75, r: 8 }, 'io'], [620, { r: -3 }, 'io'], [720, {}]),
       block: rest([420, {}, 'out'], [520, { sx: 1.1, sy: .86 }, 'io'], [680, { sx: .97, sy: 1.04 }, 'io'], [780, {}])
     });
   }
@@ -326,8 +327,8 @@
     shape(poly([[3.5, 3], [12, 6], [20.5, 3], [12, 12.5]], 1), { move: 'a', pivot: [12, 12.5] }),
     shape(poly([[3.5, 12], [12, 15], [20.5, 12], [12, 21.5]], 1), { tone: 2, move: 'b', pivot: [12, 21.5] })
   ], {
-    a: rest([180, { y: -1.75 }, 'in'], [360, { y: 2.5, sy: .8 }, 'out'], [520, { y: -.75, sy: 1.05 }, 'io'], [660, {}]),
-    b: rest([340, {}, 'out'], [430, { y: 1, sy: .82 }, 'io'], [580, { y: -.3, sy: 1.05 }, 'io'], [700, {}])
+    a: rest([180, { y: -1 }, 'in'], [360, { y: 2.5, sy: .8 }, 'out'], [520, { y: -.75, sy: 1.05 }, 'io'], [660, {}]),
+    b: rest([340, {}, 'out'], [430, { y: .4, sy: .82 }, 'io'], [580, { y: -.3, sy: 1.05 }, 'io'], [700, {}])
   });
 
   {
@@ -339,11 +340,11 @@
   }
 
   add('supabase', 'The two halves of the bolt slide past each other and lock', 'database, backend, postgres, auth, storage, realtime, baas, sql', [
-    shape(poly([[10, 2.5], [10, 14.5], [2, 14.5]], 1.5), { move: 'a' }),
-    shape(poly([[14, 21.5], [14, 9.5], [22, 9.5]], 1.5), { tone: 2, move: 'b' })
+    shape(s => P([[9.75, 3], [9.75, 15], [3, 15]], s ? .8 : 1.75), { move: 'a' }),
+    shape(s => P([[14.25, 21], [14.25, 9], [21, 9]], s ? .8 : 1.75), { tone: 2, move: 'b' })
   ], {
-    a: rest([250, { y: 5 }, 'io'], [500, { y: -1.25, x: .5 }, 'io'], [640, { y: .4 }, 'io'], [760, {}]),
-    b: rest([250, { y: -5 }, 'io'], [500, { y: 1.25, x: -.5 }, 'io'], [640, { y: -.4 }, 'io'], [760, {}])
+    a: rest([250, { y: 5 }, 'io'], [500, { y: -.75, x: .5 }, 'io'], [640, { y: .4 }, 'io'], [760, {}]),
+    b: rest([250, { y: -5 }, 'io'], [500, { y: .75, x: -.5 }, 'io'], [640, { y: -.4 }, 'io'], [760, {}])
   });
 
   {
@@ -355,12 +356,12 @@
         c(21.2, 12, 23.2, 10.4, 24, 7.2) + c(22.8, 8.8, 21.4, 9.4, 19.8, 9) + c(18.9, 8.8, 18.2, 8.1, 17.5, 7.4) + c(16.3, 6.2, 15, 4.8, 12, 4.8) + 'Z';
     };
     const mid = (dx, dy) => `M${7.75 + dx} ${8.75 + dy}C${8.5 + dx} ${6.5 + dy} ${10 + dx} ${5.75 + dy} ${12 + dx} ${5.75 + dy}C${15 + dx} ${5.75 + dy} ${15.25 + dx} ${10.25 + dy} ${18 + dx} ${10.25 + dy}C${19.5 + dx} ${10.25 + dy} ${20.75 + dx} ${9.75 + dy} ${21.5 + dx} ${8.5 + dy}`;
-    const blow = t => rest([t + 1, {}, 'io'], [t + 180, { x: -1.75, k: -9 }, 'io'], [t + 380, { x: .9, k: 8, y: -.75 }, 'io'], [t + 540, { x: -.4, k: -3 }, 'io'], [t + 660, {}]);
+    const blow = (t, a, b) => rest([t + 1, {}, 'io'], [t + 180, { x: a, k: -8 }, 'io'], [t + 380, { x: b, k: 7, y: -.6 }, 'io'], [t + 540, { x: -.4, k: -3 }, 'io'], [t + 660, {}]);
     add('tailwindcss', 'The two waves blow one after the other', 'css framework, styling, utility classes, frontend, wind, design, waves',
       [[0, 0, 1, 'a'], [-5, 8.5, 2, 'b']].flatMap(([dx, dy, tone, move]) => [
         { style: 'line', tone, move, pivot: [14 + dx, 8 + dy], line: mid(dx, dy), ...(tone > 1 ? {} : { body: wave(dx, dy) }) },
         { style: 'solid', tone, move, pivot: [14 + dx, 8 + dy], solid: wave(dx, dy) }
-      ]), { a: blow(0), b: blow(150) });
+      ]), { a: blow(0, -1.75, .4), b: blow(150, -.6, 1.75) });
   }
 
   add('typescript', 'The bar of the T lands, the stem drops and the S springs up', 'ts, language, javascript, types, microsoft, programming, code',
@@ -373,30 +374,39 @@
       stem: rest([150, { sy: .3, y: -4 }, 'in'], [300, { sy: .3, y: .75 }, 'out'], [450, { sy: 1.15 }, 'io'], [560, {}]),
       s: rest([400, {}, 'io'], [520, { sy: .65, sx: 1.08 }, 'io'], [670, { sy: 1.15, y: -.75 }, 'io'], [800, {}]) });
 
-  add('vercel', 'The triangle presses flat and rises from its base to the tip', 'hosting, deploy, cloud, frontend, platform, nextjs, triangle', [
-    shape(poly([[12, 3], [22, 20.5], [2, 20.5]], 1.25), { move: 'up', pivot: [12, 20.5] })
-  ], { up: rest([220, { sy: .3, sx: 1.06 }, 'io'], [320, { sy: .3, sx: 1.06 }, 'io'], [520, { sy: 1.1, sx: .95 }, 'io'], [660, { sy: .96 }, 'io'], [770, {}]) });
+  {
+    const full = poly([[12, 3.75], [20.75, 20], [3.25, 20]], 1.25);
+    const lt = poly([[12, 3.75], [12, 20], [3.25, 20]], .5), rt = poly([[12, 3.75], [20.75, 20], [12, 20]], .5);
+    const m = { move: 'up', pivot: [12, 20] };
+    add('vercel', 'The triangle presses flat and rises from its base to the tip', 'hosting, deploy, cloud, frontend, platform, nextjs, triangle', [
+      { style: 'line', body: full, line: s => P([[12, 3.75], [3.25, 20], [12, 20]], s ? 0 : 1, false), ...m },
+      { style: 'line', tone: 2, line: s => P([[12, 3.75], [20.75, 20], [12, 20]], s ? 0 : 1, false), ...m },
+      { style: 'solid', tones: ['normal'], solid: full, ...m },
+      { style: 'solid', tones: ['duotone', 'tritone'], solid: lt, ...m },
+      { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: rt, ...m }
+    ], { up: rest([220, { sy: .3 }, 'io'], [320, { sy: .3 }, 'io'], [520, { sy: 1.02, sx: .9 }, 'io'], [660, { sy: .9, sx: 1 }, 'io'], [770, {}]) });
+  }
 
   {
     const blob = 'M9 2.5C13 2 18 3.5 18 6.75S13 8.5 11 10.5S10.5 16 6.75 16S2 13 2.5 9S5.5 3 9 2.5Z';
-    const can = 'M13 13.75C13 12 22 12 22 13.75V20C22 22 13 22 13 20Z';
-    const rim = y => `M13 ${y}C13 ${y + 1.75} 22 ${y + 1.75} 22 ${y}`;
-    const cut = y => ({ d: tube(cub([14.25, y + .5], [15.5, y + 1.4], [19.5, y + 1.4], [20.75, y + .5]), 1.4) });
+    const can = 'M13 13.75C13 12 21.5 12 21.5 13.75V20C21.5 22 13 22 13 20Z';
+    const rim = y => `M13 ${y}C13 ${y + 1.75} 21.5 ${y + 1.75} 21.5 ${y}`;
+    const cut = y => ({ d: tube(cub([14.25, y + .5], [15.5, y + 1.4], [19, y + 1.4], [20.25, y + .5]), 1.4) });
     add('vercel-blob', 'The blob drops a piece into the small disk stack', 'vercel, object storage, files, upload, cloud storage, bucket, data', [
       shape(blob, { move: 'blob', pivot: [8, 8] }),
-      { style: 'line', tone: 2, move: 'can', pivot: [17.5, 21.5], line: can + rim(13.75) + rim(17) },
-      { style: 'solid', tone: 2, move: 'can', pivot: [17.5, 21.5], solid: can, cuts: [cut(13.75), cut(17.25)] },
+      { style: 'line', tone: 2, move: 'can', pivot: [17.25, 21.5], line: can + rim(13.75) + rim(17) },
+      { style: 'solid', tone: 2, move: 'can', pivot: [17.25, 21.5], solid: can, cuts: [cut(13.75), cut(17.25)] },
       dotX(9, 9, 2, 'drop')
     ], {
       blob: rest([160, { sx: .9, sy: 1.08 }, 'io'], [300, { sx: 1.08, sy: .93 }, 'io'], [450, { sx: .97, sy: 1.02 }, 'io'], [580, {}]),
       drop: [[0, { o: 0 }], [200, { o: 0 }, 'out'], [260, { o: 1, x: 3, y: -1 }, 'io'], [420, { o: 1, x: 8.5, y: -.5 }, 'in'], [580, { o: 1, x: 8.5, y: 5, s: .8 }], [620, { o: 0, x: 8.5, y: 5, s: .3 }], [900, { o: 0 }]],
-      can: rest([560, {}, 'out'], [640, { sx: 1.1, sy: .86 }, 'io'], [760, { sx: .97, sy: 1.04 }, 'io'], [850, {}])
+      can: rest([560, {}, 'out'], [640, { sx: 1.07, sy: .86 }, 'io'], [760, { sx: .97, sy: 1.04 }, 'io'], [850, {}])
     });
   }
 
   add('vite', 'The bolt strikes down and its lower tip flashes', 'build tool, dev server, bundler, frontend, fast, javascript, lightning', [
-    ...[{ style: 'line', line: poly([[2, 3], [22, 3], [12, 21.5]], 2), body: poly([[2, 3], [22, 3], [12, 21.5]], 2) }],
-    { style: 'solid', solid: poly([[2, 3], [22, 3], [12, 21.5]], 2), cuts: [{ d: poly([[10.5, 5.5], [15.25, 5.5], [13.5, 9.25], [16, 9.25], [10.75, 16.5], [11.5, 11.75], [8.75, 11.75]], .4), move: 'zap', pivot: [12, 5.5] }] },
+    ...[{ style: 'line', line: poly([[3, 3.25], [21, 3.25], [12, 21]], 2), body: poly([[3, 3.25], [21, 3.25], [12, 21]], 2) }],
+    { style: 'solid', solid: poly([[3, 3.25], [21, 3.25], [12, 21]], 2), cuts: [{ d: poly([[10.5, 5.5], [15.25, 5.5], [13.5, 9.25], [16, 9.25], [10.75, 16.5], [11.5, 11.75], [8.75, 11.75]], .4), move: 'zap', pivot: [12, 5.5] }] },
     ...[{ style: 'line', tone: 2 }, { style: 'solid', tone: 2, tones: ['duotone', 'tritone'] }].map(o => ({
       ...o, fill: poly([[10.5, 5.75], [15.25, 5.75], [13.5, 9.25], [16, 9.25], [10.75, 16.5], [11.5, 11.75], [8.75, 11.75]], .4), move: 'zap', pivot: [12, 5.5] })),
     spark('l', L([8, 20.5], [4.5, 21.75]) + L([6.5, 17], [3, 17])),
@@ -406,12 +416,17 @@
     l: flash(300, 560), r: flash(300, 560)
   });
 
+  const tick = s => P([[3.25, 9.5], [8.25, 9.5], [11.25, 14.25], [15.75, 3.5], [21, 3.5], [13, 20.5], [9.75, 20.5]], s ? .5 : 1.25);
+  const tm = { move: 'tick', pivot: [11.5, 20.5] };
   add('vitest', 'The tick strikes down and flashes back up like a bolt', 'testing, test runner, vite, unit tests, check, javascript, pass, lightning', [
-    shape(poly([[2.5, 9.5], [8, 9.5], [11.25, 14.5], [16.5, 3], [22, 3], [13, 21.5], [9.75, 21.5]], 1.25), { move: 'tick', pivot: [11.5, 21.5] }),
+    { style: 'line', line: tick, body: tick, ...tm },
+    { style: 'solid', tones: ['normal'], solid: tick, ...tm },
+    { style: 'solid', tones: ['duotone', 'tritone'], solid: poly([[3.25, 9.5], [8.25, 9.5], [11.25, 14.25], [11.75, 20.5], [9.75, 20.5]], .5), ...tm },
+    { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: poly([[11.25, 14.25], [15.75, 3.5], [21, 3.5], [13, 20.5], [11.75, 20.5]], .5), ...tm },
     spark('l', L([6.5, 20], [3, 21.25]) + L([5.5, 16.5], [2.5, 16])),
     spark('r', L([16.5, 20], [20, 21.25]) + L([17.5, 16.5], [20.75, 16]))
   ], {
-    tick: rest([200, { sy: .7, sx: 1.04 }, 'in'], [330, { sy: 1.1, sx: .94 }, 'out'], [460, { sy: .92 }, 'io'], [580, {}]),
+    tick: rest([200, { sy: .7, sx: 1.04 }, 'in'], [330, { sy: 1.03, sx: .94 }, 'out'], [460, { sy: .92 }, 'io'], [580, {}]),
     l: flash(300, 580), r: flash(300, 580)
   });
 
@@ -419,9 +434,15 @@
     const code = (x, tip, s) => P([[16.5, 2], [22, 4.5], [22, 19.5], [16.5, 22], [7.5 + x, 13.75], [4 + x, 16.5], [2 + x, 15], [5.25 + x, 12], [2 + x, 9], [4 + x, 7.5], [7.5 + x, 10.25], [16.5, 2]].slice(0, 11), s ? 0 : .75) +
       P([[16.5, n(7.75 + (tip - 11) * .7)], [tip, 12], [16.5, n(16.25 - (tip - 11) * .7)]], s ? 0 : .5);
     const d = (x, tip) => s => code(x, tip, s);
+    const ribbon = x => s => P([[16.5, 2], [16.5, 7.75], [11, 12], [16.5, 16.25], [16.5, 22], [7.5 + x, 13.75], [4 + x, 16.5], [2 + x, 15], [5.25 + x, 12], [2 + x, 9], [4 + x, 7.5], [7.5 + x, 10.25]], s ? 0 : .5);
+    const panel = poly([[16.5, 2], [22, 4.5], [22, 19.5], [16.5, 22]], .5);
+    const fold = [[0, {}, 'io'], [200, { m: d(3, 11) }, 'io'], [380, { m: d(-.25, 11) }, 'io'], [480, { m: d(0, 11) }, 'io'], [640, { m: d(0, 15.75) }, 'io'], [820, {}], [900, {}]];
     add('vs-code', 'The ribbon folds in from the left and the side panel shuts', 'visual studio code, editor, ide, microsoft, developer, code, text editor', [
-      { line: d(0, 11), body: d(0, 11), solid: d(0, 11), move: 'fold' }
-    ], { fold: [[0, {}, 'io'], [200, { m: d(5, 11) }, 'io'], [380, { m: d(-.5, 11) }, 'io'], [480, { m: d(0, 11) }, 'io'], [640, { m: d(0, 15.75) }, 'io'], [820, {}], [900, {}]] });
+      { style: 'line', line: d(0, 11), body: d(0, 11), move: 'fold' },
+      { style: 'solid', tones: ['normal'], solid: d(0, 11), move: 'fold' },
+      { style: 'solid', tones: ['duotone', 'tritone'], solid: ribbon(0), move: 'side' },
+      { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: panel }
+    ], { fold, side: [[0, {}, 'io'], [200, { m: ribbon(3) }, 'io'], [380, { m: ribbon(-.25) }, 'io'], [480, { m: ribbon(0) }, 'io'], [640, {}], [900, {}]] });
   }
 
   {
@@ -431,7 +452,7 @@
       glyph([[[10.5, 9.25], [9.25, 8.25], [7.25, 8.25], [5.75, 9.75], [5.75, 14.25], [7.25, 15.75], [9.5, 15.75], [11, 14.5], [11, 12.25], [9, 12.25]]], { w: 1.9, tone: 1, move: 'g', pivot: [8.5, 12] }),
       glyph([[[14.5, 8.25], [14.5, 15.75], [18.25, 15.75]]], { w: 1.9, tone: 1, move: 'l', pivot: [16, 15.75] }),
       orbit(top, 2), orbit(top.map(([x, y]) => [n(24 - x), n(24 - y)]), 3)
-    ], .88), { orbit: rest([60, {}, 'io'], [700, { r: 188 }, 'io'], [820, { r: 180 }]).slice(0, -1).concat([[900, { r: 180 }]]),
+    ], .88), { orbit: rest([60, {}, 'io'], [700, { r: 188 }, 'io'], [820, { r: 180 }], [899, { r: 180 }]),
       g: pop(360, 1.12), l: pop(480, 1.12) });
   }
 
