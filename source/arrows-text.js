@@ -13,7 +13,9 @@
     { style: 'solid', solid: poly(pts, 1), ...o }
   ];
   const plate = { body: s => s ? box(2, 2, 22, 22) : C(12, 12, 10) };
-  const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
+  const dot = (x, y, r) => C(x, y, r);
+  /* polygon shrunk toward its centre: a soft body that stays inside a tri outline */
+  const inset = (pts, k) => { const c = [0, 1].map(i => pts.reduce((a, p) => a + p[i], 0) / pts.length); return pts.map(p => p.map((v, i) => n(c[i] + (v - c[i]) * k))); };
   const flip = pts => pts.map(([x, y]) => [24 - x, y]);
   const hid = (...keys) => [[0, { o: 0 }], ...keys, [500, { o: 0 }]];
   const moves = (...keys) => [[0, {}], ...keys, [500, {}]];
@@ -75,8 +77,8 @@
         shaftSolid([17, 20], [17, 8], { tone: 2 }),
         ...head([[13, 8], [17, 4], [21, 8]], { tone: 2 })
       ] }
-    ], { left: moves([80, { y: 2 }, 'io'], [160, {}, 'io'], [260, { x: 10 }], [340, { x: 10 }, 'io'], [460, {}]),
-         right: moves([80, { y: -2 }, 'io'], [160, {}, 'io'], [260, { x: -10 }], [340, { x: -10 }, 'io'], [460, {}]) });
+    ], { left: moves([80, { y: 1.5 }, 'io'], [160, {}, 'io'], [260, { x: 10 }], [340, { x: 10 }, 'io'], [460, {}]),
+         right: moves([80, { y: -1.5 }, 'io'], [160, {}, 'io'], [260, { x: -10 }], [340, { x: -10 }, 'io'], [460, {}]) });
 
   for (const [name, does, k, keys] of [
     ['iteration-cw', 'A dot runs clockwise round the loop and drives the arrowhead home', 1, 'loop, repeat, cycle, again, redo, iterate, sprint, clockwise'],
@@ -87,8 +89,8 @@
     add(name, does, `Lucide ${name}, redrawn`, keys, [
       plate,
       stroke(arc, { width: 3.5 }),
-      ...head(m([[8.5, 14], [4.5, 18], [8.5, 22]]), { tone: 2, move: 'head' }),
-      { extra: true, tone: 2, move: 'bead', pivot: [12, 10.5], fill: C(X(4.5), 10.5, 2.5) }
+      ...head(m([[8, 14.5], [4.5, 18], [8, 21.5]]), { tone: 2, move: 'head' }),
+      { extra: true, tone: 2, move: 'bead', pivot: [12, 10.5], fill: C(X(4.5), 10.5, 2) }
     ], { bead: hid([30, { o: 1 }, 'io'], [260, { r: 270 * k }, 'in'], [340, { r: 270 * k, x: -7.5 * k }], [350, { o: 0, r: 270 * k, x: -7.5 * k }]),
          head: moves([330, {}, 'out'], [380, { x: -1.75 * k }, 'io'], [460, {}]) });
   }
@@ -129,7 +131,7 @@
 
   {
     const B = [
-      s => 'M14 6H17.25' + (s ? 'L19.5 7.5V10.5L17.25 12L20.5 13.5V16.5L17.25 18H14Z' : 'C20.75 6 20.75 12 17.25 12C21.75 12 21.75 18 17.25 18H14Z'),
+      'M14 6H17.25C20.75 6 20.75 12 17.25 12C21.75 12 21.75 18 17.25 18H14Z',
       L([14, 12], [17.25, 12])
     ];
     const strike = t => moves([20, { o: 0 }], [t, { o: 0, sy: .1, r: -30 }], [t + 1, { sy: .1, r: -30 }, 'in'], [t + 110, { sy: 1.12 }, 'io'], [t + 180, {}]);
@@ -148,27 +150,27 @@
         plate,
         { move: 'a', pivot: [7, 18], parts: [ink(C(7, 14.5, 3.5)), ink(L([10.5, 11], [10.5, 18]))] },
         { move: 'b', pivot: [17.5, 18], parts: [ink(C(17.5, 14.5, 3.5), { tone: 2 }), ink(L([14, 6], [14, 18]), { tone: 2 })] }
-      ], { a: tall(0, 1.55), b: tall(200, 1.35) });
+      ], { a: tall(0, 1.55), b: tall(200, 1.3) });
   }
 
   add('align-left', 'The ragged lines slide in until they all touch the left edge', 'Lucide align-left, redrawn',
     'text alignment, flush left, justify, paragraph, format, editor, ragged right', [
       plate,
       ...[[6, 19], [12, 13], [18, 16]].map(([y, X], i) => run([[3, y], [X, y]], { tone: i + 1, width: 3, move: 'l' + i }))
-    ], { l0: moves([110, { x: 3 }, 'io'], [300, {}]), l1: moves([110, { x: 7 }], [170, { x: 7 }, 'io'], [390, {}]), l2: moves([110, { x: 5 }], [250, { x: 5 }, 'io'], [470, {}]) });
+    ], { l0: moves([110, { x: 2 }, 'io'], [300, {}]), l1: moves([110, { x: 7 }], [170, { x: 7 }, 'io'], [390, {}]), l2: moves([110, { x: 5 }], [250, { x: 5 }, 'io'], [470, {}]) });
 
   add('indent', 'The arrow pushes the text lines one step to the right', 'Lucide indent-increase, redrawn',
     'increase indent, tab, nest, paragraph, format, shift right, editor, margin', [
       plate,
-      ...[6, 12, 18].map(y => run([[11, y], [20, y]], { width: 3, move: 'text' })),
+      ...[6, 12, 18].map(y => run([[11, y], [19, y]], { width: 3, move: 'text' })),
       run([[3, 8], [7, 12], [3, 16]], { tone: 2, width: 3, move: 'push' })
-    ], { push: moves([100, { x: -1 }, 'in'], [230, { x: 4 }], [320, { x: 4 }, 'io'], [450, {}]),
+    ], { push: moves([100, { x: -.5 }, 'in'], [230, { x: 4 }], [320, { x: 4 }, 'io'], [450, {}]),
          text: moves([160, {}, 'out'], [240, { x: 2 }], [330, { x: 2 }, 'io'], [460, {}]) });
 
   {
     const one = path([[3.5, 5.25], [5.5, 4], [5.5, 10]], .5);
-    const two = s => s ? 'M3.5 14.5H7V16.5L3.5 20H7.5' : 'M3.5 15.25C4.5 13.5 7.25 14 7.25 15.75C7.25 17 5.5 18 3.5 20H7.5';
-    const count = t => moves([20, { o: 0 }], [t, { o: 0, y: -3 }], [t + 1, { y: -3 }, 'out'], [t + 90, {}]);
+    const two = 'M3.5 15.25C4.5 13.5 7.25 14 7.25 15.75C7.25 17 5.5 18 3.5 20H7.5';
+    const count = t => moves([20, { o: 0 }], [t, { o: 0, y: -1.5 }], [t + 1, { y: -1.5 }, 'out'], [t + 90, {}]);
     add('list-ordered', 'The numbers count in from the top and each line writes itself after its number', 'Lucide list-ordered, redrawn',
       'numbered list, steps, sequence, ranking, ol, editor, format, order', [
         plate,
@@ -205,8 +207,8 @@
         ink(L([15.6, 8], [19.4, 8]), { tone: 2, width: 1.5 })
       ] },
       ink(path([[15, 13.5], [20, 13.5], [15, 20.5], [20, 20.5]], .5), { tone: 3, width: 2.25, move: 'z' })
-    ], { arrow: moves([20, {}, 'in'], [180, { y: 5, o: 0 }], [190, { y: -5, o: 0 }, 'out'], [380, {}]),
-         a: moves([60, {}, 'io'], [150, { x: 2, y: 5 }, 'io'], [240, { y: 10 }], [300, { y: 10 }, 'io'], [380, { x: 2, y: 5 }, 'io'], [460, {}]),
+    ], { arrow: moves([20, {}, 'in'], [180, { y: 1.5, o: 0 }], [190, { y: -1.5, o: 0 }, 'out'], [380, {}]),
+         a: moves([60, {}, 'io'], [150, { x: 1, y: 5 }, 'io'], [240, { y: 10 }], [300, { y: 10 }, 'io'], [380, { x: 1, y: 5 }, 'io'], [460, {}]),
          z: moves([60, {}, 'io'], [150, { x: -3, y: -5 }, 'io'], [240, { y: -10 }], [300, { y: -10 }, 'io'], [380, { x: -3, y: -5 }, 'io'], [460, {}]) });
 
   {
@@ -221,7 +223,7 @@
         stroke(half(3.5, 1), { tone, width: 3, move: k > 0 ? 'p' : 'q', pivot: [X(9), 3.5] }),
         stroke(half(20.5, -1), { tone, width: 3, move: k > 0 ? 'q' : 'p', pivot: [X(9), 20.5] }));
     }
-    const pinch = k => moves([140, { r: -13 * k }, 'io'], [230, { r: -13 * k }, 'out'], [320, { r: 6 * k }, 'io'], [400, { r: -2 * k }, 'io'], [460, {}]);
+    const pinch = k => moves([140, { r: -13 * k }, 'io'], [230, { r: -13 * k }, 'out'], [320, { r: 5 * k }, 'io'], [400, { r: -2 * k }, 'io'], [460, {}]);
     add('braces', 'The middle points of the two braces pinch inward together and spring out', 'Lucide braces, redrawn',
       'curly brackets, code, json, object, programming, syntax, developer', [plate, ...parts], { p: pinch(1), q: pinch(-1) });
   }
@@ -235,13 +237,13 @@
         stroke(path(side, 2), { width: 3, move: 'l' }),
         stroke(path(flip(side), 2), { tone: 2, width: 3, move: 'r' }),
         { extra: true, tone: 2, move: 'cursor', line: L([12, 8], [12, 16]), solid: L([12, 8], [12, 16]), width: 2.5 }
-      ], { l: apart(-2), r: apart(2),
+      ], { l: apart(-1.5), r: apart(1.5),
            cursor: hid([110, { o: 0 }], [111, { o: 1 }], [190, { o: 1 }], [191, { o: 0 }], [260, { o: 0 }], [261, { o: 1 }], [350, { o: 1 }], [351, { o: 0 }]) });
   }
 
   {
     /* cells: top left x 7.5 y 6.5, and so on; 0 and 1 swap on a diagonal */
-    const zero = (x, y) => [s => box(x - 2.5, y - 3.5, x + 2.5, y + 3.5, R(s, 2.5))];
+    const zero = (x, y) => [box(x - 2.5, y - 3.5, x + 2.5, y + 3.5, 2.5)];
     const one = (x, y) => [path([[x - 2, y - 2], [x, y - 3.5], [x, y + 3.5]], .5), L([x - 2.25, y + 3.5], [x + 2.25, y + 3.5])];
     const cells = [[7.5, 6.5, 0], [16.5, 6.5, 1], [7.5, 17.5, 1], [16.5, 17.5, 0]];
     const parts = [plate], m = {};
@@ -260,7 +262,7 @@
   {
     const trunk = L([6, 3], [6, 15]), limb = s => s ? 'M18 9C18 14 14 18 9 18' : 'M18 9A9 9 0 0 1 9 18';
     const node = (x, y, o) => [
-      { style: 'line', line: dot(x, y, 3), body: dot(x, y, 3), ...o },
+      { style: 'line', line: dot(x, y, 3), body: dot(x, y, o && o.tone ? 1.75 : 3), ...o },
       { style: 'solid', solid: dot(x, y, 3.75), ...o }
     ];
     add('git-branch', 'A commit dot leaves the trunk, travels up the branch line and docks at its end', 'Lucide git-branch, redrawn',
@@ -275,8 +277,8 @@
   }
 
   {
-    const shell = s => box(7, 9, 17, 21.5, R(s, 5));
-    const skull = s => s ? 'M8.5 7.5V4.5H15.5V7.5Z' : 'M8.5 7.5A3.5 3.5 0 0 1 15.5 7.5Z';
+    const shell = box(7, 9, 17, 21.5, 5);
+    const skull = 'M8.5 7.5A3.5 3.5 0 0 1 15.5 7.5Z';
     const legs = [[[7, 12], [3, 9.5]], [[7, 15], [2.5, 15]], [[7, 18], [3, 21]]];
     const step = k => moves([60, { r: 18 * k }, 'io'], [140, { r: -18 * k }, 'io'], [220, { r: 18 * k }, 'io'], [300, { r: -18 * k }, 'io'], [380, { r: 12 * k }, 'io'], [450, {}]);
     const twitch = k => moves([150, {}], [190, { r: 22 * k }], [230, { r: -8 * k }], [270, { r: 16 * k }], [330, {}]);
@@ -287,23 +289,23 @@
         { tone: 2, style: 'line', line: L([12, 13], [12, 21.5]) },
         ...legs.flatMap((pts, i) => [[pts, 'l'], [flip(pts), 'r']].map(([p, side]) =>
           ink(L(...p), { tone: 2, width: 2.25, move: (i + (side === 'r')) % 2 ? 'b' : 'a', pivot: p[0] }))),
-        ink(L([10, 5], [7.5, 2.5]), { tone: 3, width: 1.75, move: 'fl', pivot: [10, 5] }),
-        ink(L([14, 5], [16.5, 2.5]), { tone: 3, width: 1.75, move: 'fr', pivot: [14, 5] })
+        ink(L([10, 5.5], [8, 3.5]), { tone: 3, width: 1.75, move: 'fl', pivot: [10, 5.5] }),
+        ink(L([14, 5.5], [16, 3.5]), { tone: 3, width: 1.75, move: 'fr', pivot: [14, 5.5] })
       ], { a: step(1), b: step(-1), fl: twitch(-1), fr: twitch(1) });
   }
 
   {
-    const star = poly([[17.5, 2.5], [18.9, 6.1], [22, 7.5], [18.9, 8.9], [17.5, 12.5], [16.1, 8.9], [13, 7.5], [16.1, 6.1]], .5);
+    const star = poly([[17.5, 3.5], [18.75, 6.25], [21.5, 7.5], [18.75, 8.75], [17.5, 11.5], [16.25, 8.75], [13.5, 7.5], [16.25, 6.25]], .5);
     const leg = L([11.5, 11], [15.5, 20.5]);
     add('text-sparkle', 'The sparkle opens and its rays draw the missing leg of the letter A', 'own',
       'ai text, screenshot letter, generate writing, rewrite, magic text, smart font, ocr', [
         plate,
-        ink(path([[3, 20.5], [9, 5], [11.5, 11]])),
-        ink(L([5.2, 15], [11, 15]), { width: 2 }),
-        { tone: 2, move: 'star', pivot: [17.5, 7.5], line: star, body: star, solid: star },
+        ink(path([[3, 20.5], [9, 5], [11.5, 11]]), { tone: 2 }),
+        ink(L([5.2, 15], [11, 15]), { tone: 2, width: 2 }),
+        { move: 'star', pivot: [17.5, 7.5], line: star, body: star, solid: star },
         { extra: true, tone: 2, move: 'leg', line: leg, solid: leg, width: 2.75 },
         { extra: true, tone: 2, move: 'ray', line: L([15.75, 9.5], [12, 11]), solid: L([15.75, 9.5], [12, 11]), width: 1.5 }
-      ], { star: moves([60, { s: .4 }, 'out'], [180, { s: 1.2, r: 45 }, 'io'], [330, { r: 90 }], [498, { r: 90 }]),
+      ], { star: moves([60, { s: .4 }, 'out'], [180, { s: 1.08, r: 45 }, 'io'], [330, { r: 90 }], [498, { r: 90 }]),
            ray: hid([120, { o: 0, d: 0 }], [121, { d: 0 }, 'out'], [190, {}], [230, {}], [231, { o: 0 }]),
            leg: hid([180, { o: 0, d: 0 }], [181, { d: 0 }, 'io'], [340, {}], [420, {}], [480, { o: 0 }]) });
   }
@@ -317,7 +319,7 @@
         { style: 'line', tones: ['normal', 'duotone'], move: 'ring', line: ring },
         { style: 'line', tones: ['tritone'], move: 'ring', line: 'M3 12a9 9 0 0 1 18 0' },
         { style: 'line', tones: ['tritone'], tone: 2, move: 'ring', line: 'M21 12a9 9 0 0 1-18 0' },
-        { style: 'line', move: 'ring', body: C(12, 12, 9) },
+        { style: 'line', move: 'ring', body: C(12, 12, 7.75) },
         { style: 'solid', tones: ['normal', 'duotone'], move: 'fill', solid: C(12, 12, 10) },
         { style: 'solid', tones: ['duotone'], tone: 2, move: 'ring', solid: ring, width: 2 },
         { style: 'solid', tones: ['tritone'], tone: 3, move: 'fill', solid: C(12, 12, 10) },
@@ -342,7 +344,7 @@
         { style: 'solid', tones: ['duotone'], solid: dot(12, 12, 9) },
         { style: 'solid', tones: ['tritone'], tone: 3, solid: dot(12, 12, 9) },
         { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, move: 'drop', pivot: [12, 16.5], solid: dot(12, 12, 4.5) }
-      ], { drop: moves([60, { o: 0, s: .5 }], [70, { o: 0, y: -9, sx: .6, sy: 1.2 }], [90, { y: -8, sx: .7, sy: 1.25 }, 'in'], [230, { y: 1, sx: 1.5, sy: .45 }, 'out'], [320, { y: -1, sx: .85, sy: 1.15 }, 'io'], [400, { sx: 1.08, sy: .93 }, 'io'], [460, {}]) });
+      ], { drop: moves([60, { o: 0, s: .5 }], [70, { o: 0, y: -4, sx: .6, sy: 1.15 }], [90, { y: -3.75, sx: .7, sy: 1.18 }, 'in'], [230, { y: 1, sx: 1.5, sy: .45 }, 'out'], [320, { y: -1, sx: .85, sy: 1.15 }, 'io'], [400, { sx: 1.08, sy: .93 }, 'io'], [460, {}]) });
   }
 
   add('equal', 'The two bars start at different lengths and slide until they match', 'Lucide equal, redrawn',
@@ -370,9 +372,9 @@
   }
 
   {
-    const face = (pts, o) => ({ line: poly(pts, 1.25), body: poly(pts, 1.25), ...o, style: 'line' });
+    const face = (pts, o) => ({ line: poly(pts, 1.25), body: poly(o.tone > 1 ? inset(pts, .7) : pts, 1.25), ...o, style: 'line' });
     const fill = (pts, o) => ({ solid: poly(pts, .75), ...o, style: 'solid' });
-    const rise = (t, pivot) => moves([20, { o: 0 }], [t, { o: 0, sy: 0 }], [t + 1, { sy: 0 }, 'out'], [t + 180, { sy: 1.06 }, 'io'], [t + 250, {}]);
+    const rise = (t, pivot) => moves([20, { o: 0 }], [t, { o: 0, sy: 0 }], [t + 1, { sy: 0 }, 'out'], [t + 180, { sy: 1.01 }, 'io'], [t + 250, {}]);
     add('pyramid', 'The faces rise from the base and meet at the tip', 'Lucide pyramid, redrawn',
       'triangle, solid shape, 3d, egypt, hierarchy, levels, geometry', [
         face([[12, 2.5], [12, 21.5], [2.5, 16]], { move: 'l', pivot: [12, 19] }),
@@ -390,25 +392,23 @@
         fill([[21, 8.5], [21, 17.4], [12.75, 21.5], [12.75, 12.6]], { tone: 3, move: 'r', pivot: [16.5, 19.25] }),
         face([[12, 2.5], [21, 7], [12, 11.5], [3, 7]], { move: 'top' }),
         fill([[12, 2], [21.5, 6.75], [12, 11.25], [2.5, 6.75]], { move: 'top' })
-      ], { l: grow, r: grow, top: moves([100, { y: 9 }, 'io'], [180, { y: 9 }, 'io'], [390, { y: -.8 }, 'io'], [460, {}]) });
+      ], { l: grow, r: grow, top: moves([100, { y: 9 }, 'io'], [180, { y: 9 }, 'io'], [390, { y: -.4 }, 'io'], [460, {}]) });
   }
 
   {
-    const lobe = k => s => {
-      const X = x => 12 + k * x, f = k > 0 ? 1 : 0;
-      return s
-        ? `M12 12L${X(4.5)} 7.5H${X(7.25)}L${X(10)} 10.25V13.75L${X(7.25)} 16.5H${X(4.5)}L12 12`
-        : `M12 12C${X(2.5)} 9 ${X(3.5)} 7.5 ${X(5.5)} 7.5A4.5 4.5 0 0 ${f} ${X(5.5)} 16.5C${X(3.5)} 16.5 ${X(2.5)} 15 12 12`;
+    const lobe = k => {
+      const X = x => 12 + k * x;
+      return `M12 12C${X(2.3)} 9 ${X(3.3)} 7.75 ${X(5.25)} 7.75A4.25 4.25 0 0 ${k > 0 ? 1 : 0} ${X(5.25)} 16.25C${X(3.3)} 16.25 ${X(2.3)} 15 12 12`;
     };
     /* the bead's way, as offsets from the crossing */
-    const way = [[2.8, -3.2], [5.5, -4.5], [8.7, -3.2], [10, 0], [8.7, 3.2], [5.5, 4.5], [2.8, 3.2], [0, 0]];
+    const way = [[2.6, -3], [5.25, -4.25], [8.25, -3], [9.5, 0], [8.25, 3], [5.25, 4.25], [2.6, 3], [0, 0]];
     const lap = [...way, ...way.map(([x, y]) => [-x, y])];
     add('infinity', 'A bead runs once round the whole figure of eight', 'own',
       'unlimited, endless, forever, loop, eternity, lemniscate, no limit, math', [
         plate,
-        stroke(lobe(1), { width: 3.5 }),
-        stroke(lobe(-1), { tone: 2, width: 3.5 }),
-        { extra: true, tone: 2, move: 'bead', fill: C(12, 12, 2.75) }
+        stroke(lobe(1), { width: 3 }),
+        stroke(lobe(-1), { tone: 2, width: 3 }),
+        { extra: true, tone: 2, move: 'bead', fill: C(12, 12, 1.5) }
       ], { bead: hid([30, { o: 1 }], ...lap.map(([x, y], i) => [30 + (i + 1) * 27, { x, y }]), [480, { o: 0 }]) });
   }
 }
