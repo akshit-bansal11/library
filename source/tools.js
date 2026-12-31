@@ -723,7 +723,7 @@
   {
     const phone = rect(3.5, 8, 12.5, 21.5, 2.25);
     const speaker = rect(6.5, 10, 9.5, 11.5, .75);
-    const arrow = s => 'M13 3A8 8 0 0 1 21 11' + L([18.5, 8.5], [21, 11], [22.75, 8]);
+    const arrow = s => 'M13 3A8 8 0 0 1 21 11' + L([18.5, 8.5], [21, 11], [22, 9.25]);
     icon({
       name: 'rotate-screen', does: 'The arrow sweeps as the phone turns flat and back', src: 'own',
       keys: 'orientation, auto rotate, landscape, portrait, turn phone, screen rotation, tilt, flip',
@@ -801,7 +801,7 @@
       ],
       moves: {
         dip: [[0, {}, 'in'], [130, { x: -1.25, y: -1.25 }, 'out'], [300, { x: .2, y: .2 }, 'io'], [420, {}], [750, {}]],
-        click: [[0, {}], [130, {}, 'io'], [200, { s: .65 }, 'out'], [360, { s: 1.07 }, 'io'], [480, {}], [750, {}]]
+        click: [[0, {}], [130, {}, 'io'], [200, { s: .65 }, 'out'], [360, { s: 1.04 }, 'io'], [480, {}], [750, {}]]
       }
     });
   }
