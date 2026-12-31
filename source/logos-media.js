@@ -277,7 +277,10 @@
     const anvil = 'M17.3 9.7C17.3 9.7 21.35 9.1 22 7.2H15.75V5.7H2L3.7 7.65V9.7C3.7 9.7 8 9.45 9.65 10.75C11.9 12.85 7.1 15.7 7.1 15.7L6.25 18.45C7.55 17.2 10 15.6 14.5 15.7C12.8 16.25 11.05 17.1 9.7 18.45H18.8L17.95 15.7C17.95 15.7 11.35 11.75 17.3 9.7Z';
     const hammer = { extra: true, move: 'strike', pivot: [21, 4] };
     add('curse-forge', 'A hammer strikes the anvil and sparks fly', 'mods, modding, minecraft, addons, games, anvil, forge, logo', [
-      mark(anvil, { move: 'ring', pivot: [12, 18.5] }),
+      { style: 'line', line: anvil, body: anvil, move: 'ring', pivot: [12, 18.5] },
+      /* the horned top and the foot below it, parted where the waist begins */
+      { style: 'solid', solid: 'M9.65 10.75C8 9.45 3.7 9.7 3.7 9.7V7.65L2 5.7H15.75V7.2H22C21.35 9.1 17.3 9.7 17.3 9.7C15.2 10.4 14.4 11.4 14.3 12.3H10.4C10.3 11.7 10.1 11.1 9.65 10.75Z', move: 'ring', pivot: [12, 18.5] },
+      { style: 'solid', tone: 2, solid: 'M10.4 12.3H14.3C14.2 14.3 17.95 15.7 17.95 15.7L18.8 18.45H9.7C11.05 17.1 12.8 16.25 14.5 15.7C10 15.6 7.55 17.2 6.25 18.45L7.1 15.7C7.1 15.7 10.6 13.65 10.4 12.3Z', move: 'ring', pivot: [12, 18.5] },
       { ...hammer, fill: box(9, 2.25, 12.5, 5, .5) },
       { ...hammer, tone: 2, line: 'M12.5 3.6H20', solid: 'M12.5 3.6H20', width: 1.75 },
       { extra: true, tone: 2, move: 'left', line: 'M7 4.25L4.5 3M5.5 13H3', solid: 'M7 4.25L4.5 3M5.5 13H3', width: 1.5 },
@@ -318,9 +321,12 @@
   {
     /* d drops the f inside the disc; the feet stay on the rim */
     const f = d => `M9.6 21.7A10 10 0 1 1 13.2 21.95V15.05H15.9L16.5 12H13.2V${n(10.9 + d)}C13.2 ${n(9.4 + d)} 13.9 ${n(8.7 + d)} 15.5 ${n(8.7 + d)}H16.6V${n(5.95 + d)}C16 ${n(5.8 + d)} 15.2 ${n(5.7 + d)} 14.5 ${n(5.7 + d)}C11.2 ${n(5.7 + d)} 9.6 ${n(7.6 + d)} 9.6 ${n(10.7 + d)}V12H7.5V15.05H9.6Z`;
+    const inner = d => `M13.2 21.95V15.05H15.9L16.5 12H13.2V${n(10.9 + d)}C13.2 ${n(9.4 + d)} 13.9 ${n(8.7 + d)} 15.5 ${n(8.7 + d)}H16.6V${n(5.95 + d)}C16 ${n(5.8 + d)} 15.2 ${n(5.7 + d)} 14.5 ${n(5.7 + d)}C11.2 ${n(5.7 + d)} 9.6 ${n(7.6 + d)} 9.6 ${n(10.7 + d)}V12H7.5V15.05H9.6V21.7Z`;
     add('facebook', 'The head of the f dips into the disc and springs back up', 'meta, social, network, friends, page, share, follow, logo', [
-      mark(f(0), { move: 'rise' })
-    ], { rise: [[0, {}, 'io'], [280, { m: f(2.5) }, 'io'], [560, { m: f(-1.2) }, 'io'], [740, { m: f(.4) }, 'io'], [880, {}], [900, {}]] });
+      mark(f(0), { move: 'rise' }),
+      /* the white of the f, soft, in tri */
+      { style: 'solid', tones: ['tritone'], tone: 3, solid: inner(0), move: 'fill' }
+    ], Object.fromEntries([['rise', f], ['fill', inner]].map(([k, g]) => [k, [[0, {}, 'io'], [280, { m: g(2.5) }, 'io'], [560, { m: g(-1.2) }, 'io'], [740, { m: g(.4) }, 'io'], [880, {}], [900, {}]]])));
   }
 
   add('instagram', 'The lens focuses and the flash dot lights', 'photo, camera, social, reels, stories, meta, picture, logo',
@@ -345,15 +351,17 @@
     /* a, b: the tops of the two posts */
     const N = (a, b) => {
       const l = n(a + (21.65 - a) * 3.95 / 7), r = n(a + (22 - a) * 3.1 / 7.1);
-      return [`M6.5 ${a}H10.45L13.55 ${r}V${b}H17.55V22L13.5 21.65L10.45 ${l}V21.65L6.5 22Z`, `M6.5 ${a}L10.45 ${l}M13.55 ${r}L17.55 22`, `M6.5 ${a}H10.45L17.55 22L13.5 21.65Z`];
+      const posts = `M6.5 ${a}L10.45 ${l}V21.65L6.5 22ZM13.55 ${b}H17.55V22L13.55 ${r}Z`;
+      return [`M6.5 ${a}H10.45L13.55 ${r}V${b}H17.55V22L13.5 21.65L10.45 ${l}V21.65L6.5 22Z`, `M6.5 ${a}L10.45 ${l}M13.55 ${r}L17.55 22`, `M6.5 ${a}H10.45L17.55 22L13.5 21.65Z`, posts];
     };
-    const [out, edge, ribbon] = N(2, 2);
+    const [out, edge, ribbon, posts] = N(2, 2);
     const fold = i => [[0, {}, 'io'], [280, { m: N(8, 2)[i] }, 'io'], [520, {}, 'io'], [800, { m: N(2, 8)[i] }, 'io'], [1040, {}], [1100, {}]];
     add('netflix', 'The ribbon folds down the first post and then down the second', 'streaming, movies, series, shows, video, watch, binge, logo', [
-      mark(out, { move: 'all' }),
+      { style: 'line', line: out, body: out, move: 'all' },
       { style: 'line', line: edge, move: 'edge' },
-      { tone: 2, solid: ribbon, style: 'solid', tones: ['duotone', 'tritone'], move: 'ribbon' }
-    ], { all: fold(0), edge: fold(1), ribbon: fold(2) }, 1100);
+      { style: 'solid', solid: posts, move: 'posts' },
+      { style: 'solid', tone: 2, solid: ribbon, move: 'ribbon' }
+    ], { all: fold(0), edge: fold(1), ribbon: fold(2), posts: fold(3) }, 1100);
   }
 
   {
@@ -429,16 +437,14 @@
     const sky = 'M4 20C2.7 18.2 2 16.2 2 14C2 8.5 6.5 4 12 4S22 8.5 22 14C22 16.2 21.3 18.2 20 20C19.7 19.8 19.5 19.6 19.2 19.3C17.8 17.5 16.8 16.4 16.6 16.2C16.1 15.6 15.8 15.6 15.3 15.2L13.4 11.9C13.2 11.6 13 11.3 12.8 11.2L12.3 10.8C12.2 10.7 12.1 10.7 12 10.8L11.5 11.2L10.6 12.5L10.1 12.8L7.1 16.7L6.6 16.9L4.8 19.3C4.6 19.5 4.4 19.8 4 20Z';
     const spots = [[4.6, 15.8], [4.9, 11.4], [7.6, 8], [12, 6.4], [16.4, 8], [19.1, 11.4], [19.4, 15.8]];
     const star = ([x, y], r = 1.25) => poly([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => arc(x, y, k % 2 ? r * .45 : r, k * 36, k * 36, 1)[0]), .15);
-    const stars = s => spots.map(c => star(c)(s)).join('');
     const moves = {};
     spots.forEach((_, i) => { moves['s' + i] = [[0, {}], [i * 80 + 1, {}, 'out'], [i * 80 + 160, { s: 1.35, r: 72 }, 'io'], [i * 80 + 340, { r: 72 }], [i * 80 + 341, {}], [900, {}]]; });
     add('paramount', 'The stars flare one after another round the arc over the peak', 'movies, studio, mountain, streaming, film, cinema, pictures, logo', [
       { style: 'line', line: sky, body: sky },
       { style: 'line', tone: 2, line: 'M12.2 11.6L11.2 14.2L12.8 17L12 19.8' },
-      { style: 'solid', solid: s => sky + stars(s), cuts: [] },
+      { style: 'solid', solid: sky, cuts: spots.map((c, i) => ({ d: star(c), move: 's' + i, pivot: c })) },
       { style: 'solid', tone: 2, solid: 'M12.4 12L15.4 17L18.8 20H14.2L12 14.6Z' },
-      ...spots.map((c, i) => ({ style: 'line', fill: star(c, 1), tone: i % 2 ? 3 : 2, move: 's' + i, pivot: c })),
-      ...spots.map((c, i) => ({ extra: true, style: 'solid', fill: star(c), move: 's' + i, pivot: c }))
+      ...spots.map((c, i) => ({ style: 'line', fill: star(c, 1), tone: i % 2 ? 3 : 2, move: 's' + i, pivot: c }))
     ], moves);
   }
 
@@ -453,11 +459,19 @@
   }
 
   {
-    /* w lifts the wing: the leading tips of the feathers */
-    const bird = w => `M22 5.8C21.3 6.1 20.5 6.3 19.6 6.4C20.5 5.9 21.2 5.1 21.5 4.1C20.7 4.6 19.8 4.9 18.9 5.1C18.1 4.3 17 3.9 15.8 3.9C13.5 3.9 11.7 5.7 11.7 8C11.7 8.3 11.7 8.6 11.8 8.9C8.4 8.8 5.4 ${n(7.1 + w / 2)} 3.4 ${n(4.6 + w)}C3 5.2 2.8 5.9 2.8 ${n(6.7 + w)}C2.8 8.1 3.5 9.35 4.6 10.1C3.9 10.1 3.3 9.9 2.75 9.6C2.75 11.6 4.2 13.3 6.1 13.65C5.7 13.75 5.35 13.8 4.9 13.8C4.7 13.8 4.4 13.8 4.2 13.75C4.7 15.35 6.25 16.55 8.05 16.6C6.65 17.7 4.9 18.35 3 18.35H2C3.8 19.5 5.9 20.2 8.3 20.2C15.85 20.2 19.95 13.95 19.95 8.5V8C20.75 7.4 21.45 6.65 22 5.8Z`;
+    /* w lifts the wing: the leading tips of the feathers; the wing and the rest of the bird part on one chord */
+    const body = 'C20.75 7.4 21.45 6.65 22 5.8';
+    const head = `M22 5.8C21.3 6.1 20.5 6.3 19.6 6.4C20.5 5.9 21.2 5.1 21.5 4.1C20.7 4.6 19.8 4.9 18.9 5.1C18.1 4.3 17 3.9 15.8 3.9C13.5 3.9 11.7 5.7 11.7 8C11.7 8.3 11.7 8.6 11.8 8.9`;
+    const feathers = w => `C8.4 8.8 5.4 ${n(7.1 + w / 2)} 3.4 ${n(4.6 + w)}C3 5.2 2.8 5.9 2.8 ${n(6.7 + w)}C2.8 8.1 3.5 9.35 4.6 10.1C3.9 10.1 3.3 9.9 2.75 9.6C2.75 11.6 4.2 13.3 6.1 13.65C5.7 13.75 5.35 13.8 4.9 13.8C4.7 13.8 4.4 13.8 4.2 13.75C4.7 15.35 6.25 16.55 8.05 16.6`;
+    const tail = 'C6.65 17.7 4.9 18.35 3 18.35H2C3.8 19.5 5.9 20.2 8.3 20.2C15.85 20.2 19.95 13.95 19.95 8.5V8';
+    const bird = w => head + feathers(w) + tail + body + 'Z';
+    const wing = w => 'M11.8 8.9' + feathers(w) + 'Z';
+    const rest = head + 'L8.05 16.6' + tail + body + 'Z';
     add('twitter', 'The bird beats its wing', 'tweet, social, bird, post, microblog, x, follow, logo', [
-      mark(bird(0), { move: 'flap' })
-    ], { flap: [[0, {}, 'io'], [190, { m: bird(4) }, 'io'], [360, { m: bird(-1.5) }, 'io'], [550, { m: bird(3.5) }, 'io'], [720, { m: bird(-1) }, 'io'], [900, {}]] });
+      { style: 'line', line: bird(0), body: bird(0), move: 'flap' },
+      { style: 'solid', solid: wing(0), tone: 2, move: 'wing' },
+      { style: 'solid', solid: rest }
+    ], Object.fromEntries([['flap', bird], ['wing', wing]].map(([k, g]) => [k, [[0, {}, 'io'], [190, { m: g(4) }, 'io'], [360, { m: g(-1.5) }, 'io'], [550, { m: g(3.5) }, 'io'], [720, { m: g(-1) }, 'io'], [900, {}]]])));
   }
 
   {
@@ -477,9 +491,8 @@
       [[17.9, 13.6], [16.5, 13.6], [16.5, 14.6], [17.9, 14.6], [17.9, 15.6], [16.4, 15.6]]
     ];
     const tri = poly([[8.7, 17.5], [15.3, 17.5], [12, 18.8]], .1);
-    /* the bar of the E starts clear of its spine, so evenodd cuts no hole in it */
-    const word = w => s => epic.map(g => tubes(g, w)(s)).join('');
-    const holes = s => word(1.15)(s) + tubes(games, .6)(s) + tri(s);
+    const low = s => tubes(games, .6)(s) + tri(s);
+    const cuts = [...epic.map((g, i) => ({ d: tubes(g, 1.15), move: 'e' + i })), { d: low, move: 'g' }];
     const hop = t => [[0, {}], [t + 1, {}, 'io'], [t + 160, { y: -1.25 }, 'io'], [t + 340, { y: .4 }, 'io'], [t + 470, {}], [900, {}]];
     const moves = { g: hop(360) };
     epic.forEach((_, i) => { moves['e' + i] = hop(i * 90); });
@@ -487,8 +500,8 @@
       { style: 'line', line: shield, body: shield },
       ...epic.map((g, i) => ({ style: 'line', tone: 2, fill: (s, b) => tubes(g, b ? 1.35 : 1.1)(s), move: 'e' + i })),
       { style: 'line', tone: 3, fill: (s, b) => tubes(games, b ? .75 : .6)(s) + tri(s), move: 'g' },
-      { style: 'solid', solid: shield, cuts: [{ d: holes }] },
-      { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: s => holes(s) }
+      { style: 'solid', solid: shield, cuts },
+      ...cuts.map(c => ({ style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: c.d, move: c.move }))
     ], moves);
   }
 
