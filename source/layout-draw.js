@@ -240,12 +240,12 @@
     const m = L([14.8, 22], [19.6, 22]);
     add('pencil-sparkle', 'The pencil makes a short stroke and a sparkle opens at its end', 'own', 'magic pencil, ai writing, enhance, generate, rewrite, smart edit, draw', [
       { move: 'write', parts: [shape(pencil, { cuts: [{ d: pl([[10.6, 15.2], [12.4, 13.4], [13.4, 14.4], [11.6, 16.2]], 0) }] }), ink(L([10.8, 17], [14, 13.8]), { style: 'line' }, 2)] },
-      { tone: 2, line: star, solid: star, move: 'star', pivot: [17.5, 7] },
+      { tone: 2, fill: star, move: 'star', pivot: [17.5, 7] },
       { extra: true, tone: 3, move: 'mark', pivot: [14.8, 22], line: m, solid: m, width: 2 }
     ], {
       write: [[0, {}, io], [180, { x: -1.2, y: 1 }, io], [500, { x: 3.6, y: .5 }, io], [700, {}], [1100, {}]],
       mark: hid(1100, [179, { o: 0, sx: 0 }], [180, { sx: 0 }, io], [500, {}], [760, {}], [900, { o: 0 }]),
-      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: .9, r: 180 }], [761, { s: .9 }, io], [960, {}], [1100, {}]]
+      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: 1.08, r: 180 }], [761, { s: 1.08 }, io], [960, {}], [1100, {}]]
     }, 1100);
   }
   {
@@ -268,7 +268,7 @@
       { tone: 2, style: 'solid', tones: DUO, solid: groove },
       { move: 'pen', parts: blk(nib, { tone: 3, solidTone: 2 }) }
     ], {
-      ...Object.fromEntries([['pen', {}], ['halo', { o: 1 }]].map(([m, first]) => [m, [[0, first, io], [260, { x: -8.5, y: 5.5 }, io], [400, { x: -6.5, y: 1.5 }, io], [520, { x: -4.5, y: 3.5 }, io], [660, { x: -2.5, y: 5 }, io], [800, { x: 0, y: 2.5 }, io], [1060, { y: -.6 }, io], [1100, {}]]]))
+      ...Object.fromEntries([['pen', []], ['halo', [[1, {}, io]]]].map(([m, mid]) => [m, [[0, m === 'halo' ? { o: 0 } : {}, io], ...mid, [260, { x: -8.5, y: 5.5 }, io], [400, { x: -6.5, y: 1.5 }, io], [520, { x: -4.5, y: 3.5 }, io], [660, { x: -2.5, y: 5 }, io], [800, { x: 0, y: 2.5 }, io], [1060, { y: -.6 }, io], ...(m === 'halo' ? [[1099, {}], [1100, { o: 0 }]] : [[1100, {}]])]]))
     }, 1100);
   }
 
@@ -324,7 +324,7 @@
       { tone: 2, style: 'solid', tones: DUO, move: 'cur', solid: caret },
       ...[9, 12, 15].map(x => ({ extra: true, tone: 3, style: 'line', move: 't' + x, fill: at(x) }))
     ], {
-      ...Object.fromEntries([['label', {}], ['halo', { o: 1 }]].map(([m, first]) => [m, [[0, first, io], [200, { y: 7.75 }], [360, { y: 7.75 }, io], [620, { y: -1 }, io], [760, {}], [1100, {}]]])),
+      ...Object.fromEntries([['label', [[0, {}, io]]], ['halo', [[0, { o: 0 }], [1, {}, io]]]].map(([m, start]) => [m, [...start, [200, { y: 7.75 }], [360, { y: 7.75 }, io], [620, { y: -1 }, io], [760, {}], ...(m === 'halo' ? [[1099, {}], [1100, { o: 0 }]] : [[1100, {}]])]])),
       cur: [[0, {}, io], [200, { x: 0 }], [640, {}], [641, { x: 3 }], [740, { x: 3 }], [741, { x: 6 }], [840, { x: 6 }], [841, { x: 9 }], [980, { x: 9 }, io], [1100, {}]],
       t9: typed(640), t12: typed(740), t15: typed(840)
     }, 1100);
