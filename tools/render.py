@@ -46,6 +46,7 @@ def grey(shot, x, y, what):
         raise SystemExit(f"blank tile: {what}")
     frame = frame.point(TO_LEVEL)
     frame.putpalette(PALETTE)
+    frame.info.clear()
     return frame
 
 
@@ -58,7 +59,9 @@ def render(name):
         still = tile(shot, i % 8 * 512, i // 8 * 512, 512)
         if not still.getchannel("A").getbbox():
             raise SystemExit(f"blank tile: {name} {style} png")
-        still.convert("LA").save(folder / f"{name}-{style}.png", optimize=True)
+        still = still.convert("LA")
+        still.info.clear()  # no metadata in published files
+        still.save(folder / f"{name}-{style}.png", optimize=True)
         frames = [grey(shot, f * 256, 1536 + i * 256, f"{name} {style} frame {f}") for f in range(FRAMES + 1)]
         frames[0].save(folder / f"{name}-{style}.gif", save_all=True, append_images=frames[1:],
                        duration=[1000] + [30] * FRAMES, loop=0, optimize=True)

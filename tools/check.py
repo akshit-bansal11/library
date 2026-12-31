@@ -17,6 +17,7 @@ from build import ICONS, STYLES, export, icon_list
 OLD = {"svg", "animated"}  # the old layout, kept until the whole library is checked
 SIZES = {"png": (512, 512), "gif": (256, 256)}
 KEBAB = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+LOCAL = ("F:" + chr(92), "C:" + chr(92) + "Users", "file:///")  # a published file never names this machine
 
 
 def expected(name):
@@ -40,6 +41,8 @@ def pictures(folder, fails):
             with Image.open(path) as image:
                 if image.size != SIZES[ext]:
                     fails["size"].append(f"{where} is {image.size}")
+                if set(image.info) & {"comment", "exif", "xmp", "parameters"} or (ext == "png" and image.text):
+                    fails["private"].append(f"{where} has metadata")
                 if ext == "png":
                     if not image.convert("RGBA").getchannel("A").getbbox():
                         fails["blank"].append(where)
@@ -73,6 +76,7 @@ def check(root, names, data, listed):
         "blank": "no blank or unreadable picture",
         "frames": "every GIF has 2 or more frames and loops forever",
         "still": "every GIF starts on the still picture, held 1 s",
+        "private": "no local path or metadata in a published file",
     }
     fails = {key: [] for key in titles}
     for source in (listed, list(keys)):
@@ -81,6 +85,7 @@ def check(root, names, data, listed):
     folders = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in OLD)
     fails["folders"] = [f for f in folders if f not in listed]
     pictured = 0
+    published = [root / "index.html"]
     for name in names:
         if name not in data["rows"]:
             fails["rows"].append(name)
@@ -93,6 +98,11 @@ def check(root, names, data, listed):
         fails["files"] += [f"extra {name}/{f}" for f in sorted(have - expected(name))]
         if folder.is_dir():
             pictured += pictures(folder, fails)
+            published += sorted(folder.glob("*.svg"))
+    for path in published:
+        if path.is_file():
+            text = path.read_text(encoding="utf-8")
+            fails["private"] += [f"{path.parent.name}/{path.name} has {p}" for p in LOCAL if p in text]
     print(f"checked {len(names)} icons, {len(folders)} folders, {pictured} pictures")
     for key, title in titles.items():
         found = fails[key]

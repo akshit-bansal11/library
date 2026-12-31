@@ -1,5 +1,5 @@
 # The approved icon list. name | category | sources | animation (blank = the library already has it; its sentence is in the drawing source)
-# Sources: E: Edgepad ic_ file, W: Whirl (Lucide 0.460.0 name), A: asset-library micro icon. L: F:\resources\brand-logos, R: F:\resources\icons.
+# Sources: E: Edgepad ic_ file, W: Whirl (Lucide 0.460.0 name), A: asset-library micro icon. L: brand logo folder, R: own icon folder.
 laptop|Devices|E:laptop|
 phone|Devices|E:smartphone W:Smartphone|
 monitor|Devices|E:system W:Monitor|
@@ -290,7 +290,7 @@ file-music|Files|W:FileMusic|The note on the page bounces on its stem as a beat 
 fast-forward|Media and sound|W:FastForward R:next-filled R:next-hollow|The rear triangle pushes the front one on and both snap back
 rewind|Media and sound|R:previous-filled R:previous-hollow|The rear triangle pulls the front one back and both snap forward
 pen-line|Drawing and editing|W:PenLine A:edit|The pen runs along the baseline and the line grows behind its tip
-# From F:\resources\icons
+# From own icon folder
 door-open|Places and travel|R:access|The door swings on its hinges to nearly shut and opens again
 target|Tools and objects|R:as|The arrow flies in and hits the centre, and the rings quiver outward
 robot|Data and AI|R:bhkm|The eyes blink, then one arm waves its plug
@@ -480,7 +480,7 @@ ab11|My project logos|L:ab11-logo L:ab11-logo-dot L:akshit-bansal-logo-white L:f
 medishare|My project logos|L:medishare|The two hands meet and shake under the cross
 canopy|My project logos|L:canopy|The leaves unfold one by one from the middle outward
 edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The pointer line turns round the dial and the edge ticks answer
-# Skipped: F:\resources\icons\Screenshot 2024-03-28 165035.png is a photo of a contact bar, not an icon.
+# Skipped: one screenshot in own icon folder is a photo of a contact bar, not an icon.
 # From the owner's screenshots, 2026-12-31 (own drawing of the idea, not a trace)
 flowchart|Data and AI|S:screenshot-200601|A signal drops from the top box into the diamond, which decides, then loops round to the lower box
 whiteboard|Drawing and editing|S:screenshot-200848|The pen writes the squiggle across the board and comes to rest in its corner
