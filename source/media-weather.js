@@ -239,7 +239,7 @@
       parts: [
         { line: disc, body: disc, solid: disc, cuts: [{ d: C(c[0], c[1], 2.75) }, { d: wedge, move: 'spin', pivot: c }] },
         { tone: 2, style: 'line', line: (s, b) => C(c[0], c[1], b ? 2 : 2.5) },
-        { tone: 2, fill: (s, b) => b && !s ? '' : C(c[0], c[1], 1.25) },
+        { tone: 2, fill: (s, b) => b ? '' : C(c[0], c[1], 1.25) },
         { tone: 3, style: 'line', move: 'spin', pivot: c, line: (s, b) => b ? '' : grooves },
         { tone: 3, style: 'line', move: 'spin', pivot: c, fill: (s, b) => b ? wedge : '' },
         { tone: 2, ...stroke(arm, { width: 2 }) },
@@ -259,7 +259,7 @@
       parts: bars.map(([x, y], i) => ({
         tone: [1, 2, 3, 2][i], move: 'b' + i, pivot: [x + 1.625, 21],
         line: (s, b) => b ? L([x + 1.625, y + 1], [x + 1.625, 20]) : box(x, y, x + 3.25, 21, R(s, 1.25)),
-        body: (s, b) => b ? (i ? '' : box(x - .25, y, x + 3.5, 21, R(s, 1.25))) : inset(quad(x, y, x + 3.25, 21))(s, b),
+        body: (s, b) => b ? box(x - .25, y, x + 3.5, 21, R(s, 1.25)) : inset(quad(x, y, x + 3.25, 21))(s, b),
         solid: rect(x - .25, y, x + 3.5, 21, .75)
       })),
       moves: Object.fromEntries(beat.map((h, i) => ['b' + i, [[0, {}, 'io'], [100 + i * 15, { sy: h[0] }, 'io'], [220 + i * 15, { sy: h[1] }, 'io'], [340 + i * 15, { sy: h[2] }, 'io'], [480, {}], [500, {}]]]))
@@ -658,7 +658,7 @@
         { tone: 2, style: 'line', line: mark, body: inset(quad(13, 14, 17, 18)) },
         { tone: 2, tones: DUO, style: 'solid', solid: mark },
         { extra: true, tone: 3, style: 'line', move: 'page', pivot: [12, 10], line: s => page(s) + mark(s) },
-        { extra: true, tone: 3, style: 'solid', move: 'over', pivot: [12, 10], solid: page }
+        { extra: true, tone: 3, style: 'solid', move: 'over', pivot: [12, 10], solid: rect(3, 11.5, 21, 21.5, 2), cuts: [{ d: mark(false) }] }
       ],
       moves: {
         page: [[0, { o: 0 }], [2, {}], [40, {}, 'io'], [200, { sy: 0 }, 'io'], [320, { sy: -.7 }], [380, { sy: -.7 }, 'io'], [470, { sy: 0 }], [472, { sy: 0, o: 0 }], [500, { o: 0 }]],
