@@ -264,7 +264,7 @@
       tiled([
         st(m1, { w: 2, tone: 1, move: 'm', pivot: [12, 11] }),
         st([[12, 6.75], ...cub([12, 6.75], [12, 2.75], [20, 2.75], [20, 6.75], 12).slice(1), [20, 11]], { w: 2, not: [[m1, 2]], tone: 1, move: 'm', pivot: [12, 11] }),
-        st(arc(6.75, 17.75, 3, 0, 360), { w: 1.8, not: [[as, 1.8]], tone: 3, move: 'a', pivot: [7.25, 21] }),
+        st(arc(6.75, 17.75, 3, 90, 450), { w: 1.8, not: [[as, 1.8]], tone: 3, move: 'a', pivot: [7.25, 21] }),
         st(as, { w: 1.8, tone: 3, move: 'a', pivot: [7.25, 21] }),
         st(x1, { w: 2.25, move: 'x1', pivot: [17.75, 17.75] }),
         st([[20.75, 14.5], [14.75, 21]], { w: 2.25, not: [[x1, 2.25]], move: 'x2', pivot: [17.75, 17.75] })
@@ -279,7 +279,8 @@
         st([[x + 4, 9.5], ...cub([x + 4, 9.5], [x + 2.75, 7.25], [x, 7.5], [x, 11], 8).slice(1), ...cub([x, 11], [x, 14.5], [x + 2.75, 14.75], [x + 4, 12.5], 8).slice(1)], { w: 1.9, not: [[stem, 1.9]], tone: t, move: 'k' + i, pivot: [x + 2, 11] })
       ];
     };
-    const o = st(arc(12, 11, 2.4, 0, 360).map(([x, y]) => [n(12 + (x - 12) * .83), n(11 + (y - 11) * 1.35)]), { w: 1.9, not: [], tone: 2, move: 'k1', pivot: [12, 11] });
+    const oval = (rx, ry, turn) => `M${n(12 - rx)} 11a${rx} ${ry} 0 1 ${turn} ${n(2 * rx)} 0a${rx} ${ry} 0 1 ${turn} ${n(-2 * rx)} 0Z`;
+    const o = { line: oval(2, 3.25, 0), shape: oval(2.95, 4.2, 0) + oval(1.05, 2.3, 1), tone: 2, move: 'k1', pivot: [12, 11] };
     const click = t => [[0, {}], [t + 1, {}, 'out'], [t + 180, { y: -3, s: 1.05 }, 'in'], [t + 320, { y: .9 }, 'out'], [t + 430, {}], [1000, {}]];
     add('gog', 'The three letters lift and click back in one after another', 'games, store, galaxy, pc, gaming, library, drm, logo',
       tiled([...g(2.5, 1, 0), o, ...g(17.5, 3, 2)]), { k0: click(0), k1: click(220), k2: click(440) }, 1000);
@@ -294,8 +295,8 @@
         st(s.map(([x, y]) => [n(x + .25), y]), { w: 2, tone: 1, move: 's', pivot: [4.5, 12] }),
         st(kv, { w: 2, move: 'k', pivot: [11.75, 12] }),
         st([[14, 9], [10, 12.5], [14, 16]], { w: 2, not: [[kv, 2]], move: 'k', pivot: [11.75, 12] }),
-        st(y1, { w: 2, tone: 3, move: 'y', pivot: [19.25, 12] }),
-        st([[21.5, 9], [19.25, 15.5], [17.75, 19.75]], { w: 2, not: [[y1, 2]], tone: 3, move: 'y', pivot: [19.25, 12] })
+        st(y1, { shape: 'M16 9H18.1L19.5 13.25L20.6 9H22.5L19.25 20.25H17.25L18.4 16.25Z', tone: 3, move: 'y', pivot: [19.25, 12] }),
+        st([[21.5, 9], [19.25, 15.5], [17.75, 19.75]], { shape: '', tone: 3, move: 'y', pivot: [19.25, 12] })
       ]),
       { extra: true, tone: 2, move: 'glint', fill: 'M2.5 2.5L3.25 4.25L5 5L3.25 5.75L2.5 7.5L1.75 5.75L1 5L1.75 4.25Z' }
     ], { s: lit(60), k: lit(300), y: lit(540), glint: travel(1000, [60, {}], [500, { x: 10, y: -1 }], [860, { x: 18, s: 1.1 }]) }, 1000);
@@ -306,8 +307,8 @@
     add('prime-video', 'The smile arrow reaches under the play mark', 'amazon, prime, streaming, movies, shows, video, watch, logo',
       tiled([
         fl(poly([[9, 3.5], [16.5, 8], [9, 12.5]], 1), { tone: 1, move: 'go', pivot: [12, 8] }),
-        st(smile, { not: [[[[16.5, 16], [21, 15.75], [20.5, 20.25]], 2.25]], move: 'grin', pivot: [3, 15.75] }),
-        st([[16.5, 16], [21, 15.75], [20.5, 20.25]], { w: 2.25, move: 'grin', pivot: [3, 15.75] })
+        st(smile, { cut: smile.filter(q => q[0] <= 17.6), move: 'grin', pivot: [3, 15.75] }),
+        st([[16.5, 16], [21, 15.75], [20.5, 20.25]], { shape: poly([[21.75, 15.25], [20.25, 20.25], [16.25, 15.5]], .5), move: 'grin', pivot: [3, 15.75] })
       ]),
       { grin: [[0, {}, 'io'], [280, { sx: .62, sy: .9 }, 'io'], [600, { sx: 1.02, sy: 1.02 }, 'io'], [820, {}], [900, {}]],
         go: [[0, {}], [260, {}, 'io'], [420, { x: -1.5 }, 'io'], [640, { x: 2 }, 'io'], [860, {}], [900, {}]] });
@@ -442,12 +443,11 @@
 
   {
     const big = [15, 9], swing = { move: 'crank', pivot: big };
-    const wheels = [[arc(15, 9, 3.1, 0, 360), 1.8], [arc(8.5, 15, 2.3, 0, 360), 1.6]];
     add('steam', 'The crank arm swings the wheel and pushes the rod', 'games, store, valve, pc, gaming, library, engine, logo',
       badge(C(12, 12, 10), [
         { line: C(15, 9, 3), shape: ring(15, 9, 4, 2.25) },
         { line: C(8.5, 15, 2.25), shape: ring(8.5, 15, 3.1, 1.5), tone: 3, ...swing },
-        st([[2.75, 12.6], [8.5, 15], [12.75, 11]], { w: 1.8, not: wheels, tone: 3, ...swing })
+        st([[2.75, 12.6], [8.5, 15], [12.75, 11]], { shape: s => tube([[2.75, 12.6], [5.3, 13.65]], 1.8, false, true)(s) + tube([[11, 12.65], [12, 11.7]], 1.8, true, true)(s), tone: 3, ...swing })
       ]),
       { crank: [[0, {}, 'io'], [240, { r: -16 }, 'io'], [430, { r: 8 }, 'io'], [620, { r: -12 }, 'io'], [760, { r: 4 }, 'io'], [900, {}]] });
   }
