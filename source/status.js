@@ -18,21 +18,6 @@
     return { line: d, solid: d, width: 4, ...o };
   };
   const plate = s => s ? box(2, 2, 22, 22) : C(12, 12, 10);
-  /* Two arms of one tone are one path (mitred). Two tones: in sharp each arm runs past the corner by half its width. */
-  const corner = (a, b, c, m1, m2, both) => {
-    const past = (p, h) => { const l = Math.hypot(b[0] - p[0], b[1] - p[1]); return [n(b[0] + (b[0] - p[0]) / l * h), n(b[1] + (b[1] - p[1]) / l * h)]; };
-    const whole = P.bind(null, [a, b, c]), d = s => whole(s ? 0 : 1, false);
-    const arm = (end, h, first) => (s, bold) => { const q = s ? past(end, h || (bold ? 1.25 : .75)) : b; return L(...(first ? [end, q] : [q, end])); };
-    const split = (style, h, tones) => [
-      { tone: 1, style, tones, move: m1, [style === 'line' ? 'line' : 'solid']: arm(a, h, true), width: 4 },
-      { tone: 2, style, tones, move: m2, [style === 'line' ? 'line' : 'solid']: arm(c, h, false), width: 4 }
-    ];
-    return [
-      { style: 'line', tones: ['normal', 'duotone'], move: both, line: d },
-      { style: 'solid', tones: ['normal'], move: both, solid: d, width: 4 },
-      ...split('line', 0, ['tritone']), ...split('solid', 2, ['duotone', 'tritone'])
-    ];
-  };
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
   const rest = [[0, {}], [500, {}]];
   /* actor hidden at both ends */
@@ -43,18 +28,35 @@
   const dip = (a, t, len = 180) => t ? [[0, {}], [t, {}, 'out'], [t + len / 2, a, 'io'], [t + len, {}], [500, {}]]
     : [[0, {}, 'out'], [len / 2, a, 'io'], [len, {}], [500, {}]];
   const draw = (t, u) => [[0, {}], [20, { o: 0 }], [t, { o: 0, d: 0 }], [t + 30, { d: .15 }, 'io'], [u, {}], [500, {}]];
-  const add = (name, does, src, keys, parts, moves) => icon({ name, does, src, keys, parts, moves });
+  const add = (name, does, src, keys, parts, moves, act) => icon({ name, does, src, keys, parts, moves, ...(act && { act }) });
 
-  add('check', 'The tick draws', 'Lucide check', 'done, ok, tick, confirm, success, complete, yes, accept', [
-    { body: plate },
-    ...corner([4.5, 12], [9.5, 17], [19.5, 7], 'a', 'b', 'all')
-  ], { a: draw(30, 180), b: [[0, {}], [20, { o: 0 }], [179, { o: 0, d: 0 }], [200, { d: .1 }, 'out'], [400, {}], [500, {}]], all: draw(30, 400) });
+  {
+    const a = [4.5, 12], b = [9.5, 17], c = [19.5, 7];
+    const past = (p, h) => { const l = Math.hypot(b[0] - p[0], b[1] - p[1]); return [n(b[0] + (b[0] - p[0]) / l * h), n(b[1] + (b[1] - p[1]) / l * h)]; };
+    const whole = q => s => P([a, b, q], s ? 0 : 1, false);
+    const arm1 = h => (s, bold) => L(a, s ? past(a, h || (bold ? 1.25 : .75)) : b);
+    const arm2 = h => q => (s, bold) => L(s ? past(q, h || (bold ? 1.25 : .75)) : b, q);
+    const poses = [[0, c, 'io'], [230, [9.9, 16.6], 'io'], [290, [9.9, 16.6], 'out'], [470, [21, 5.5], 'io'], [600, [19.1, 7.4], 'io'], [700, c]];
+    const morph = fn => poses.map(([t, q, e]) => [t, q === c ? {} : { m: fn(q) }, e]);
+    add('check', 'The long arm pulls back into the corner, then shoots out past its end and settles', 'Lucide check', 'done, ok, tick, confirm, success, complete, yes, accept', [
+      { body: plate },
+      { style: 'line', tones: ['normal', 'duotone'], move: 'all', line: whole(c) },
+      { style: 'solid', tones: ['normal'], move: 'all', solid: whole(c), width: 4 },
+      { tone: 1, style: 'line', tones: ['tritone'], line: arm1(0), width: 4 },
+      { tone: 2, style: 'line', tones: ['tritone'], move: 'lb', line: arm2(0)(c), width: 4 },
+      { tone: 1, style: 'solid', tones: ['duotone', 'tritone'], solid: arm1(2), width: 4 },
+      { tone: 2, style: 'solid', tones: ['duotone', 'tritone'], move: 'sb', solid: arm2(2)(c), width: 4 }
+    ], { all: morph(whole), lb: morph(arm2(0)), sb: morph(arm2(2)) }, 700);
+  }
 
-  add('close', 'The two strokes cross in turn', 'Lucide x', 'x, cancel, dismiss, remove, exit, quit, clear, delete', [
+  add('close', 'The two strokes fold onto one line about the centre and snap open into the cross', 'Lucide x', 'x, cancel, dismiss, remove, exit, quit, clear, delete', [
     { body: plate },
     stroke([[5.5, 5.5], [18.5, 18.5]], { move: 'a' }),
     stroke([[18.5, 5.5], [5.5, 18.5]], { tone: 2, move: 'b' })
-  ], { a: draw(30, 220), b: [[0, {}], [20, { o: 0 }], [200, { o: 0, d: 0 }], [230, { d: .1 }, 'io'], [420, {}], [500, {}]] });
+  ], {
+    a: [[0, {}, 'io'], [240, { r: -45 }, 'io'], [330, { r: -45 }, 'out'], [510, { r: 7 }, 'io'], [620, { r: -2 }, 'io'], [700, {}]],
+    b: [[0, {}, 'io'], [240, { r: 45 }, 'io'], [330, { r: 45 }, 'out'], [510, { r: -7 }, 'io'], [620, { r: 2 }, 'io'], [700, {}]]
+  }, 700);
 
   /* Chevrons bend: every leaf morphs from its own path through the same poses of the three points. */
   const bent = (name, does, keys, act, poses) => {
@@ -108,12 +110,13 @@
     [{ body: s => box(1.5, 7.5, 22.5, 16.5, s ? 0 : 4.5) }, ...[5, 12, 19].flatMap((x, i) => dots(x, 12, 2, 2.5, { tone: i + 1, move: 'd' + i }))],
     { d0: dip({ y: 4.5 }, 0, 220), d1: dip({ y: 4.5 }, 110, 220), d2: dip({ y: 4.5 }, 220, 220) });
 
-  add('plus', 'The upright and then the bar draw from the centre', 'own', 'add, new, create, insert, increase, more, cross', [
+  add('plus', 'The plus turns a quarter turn about the centre with a small overshoot', 'own', 'add, new, create, insert, increase, more, cross', [
     { body: plate },
-    stroke([[12, 4.5], [12, 19.5]], { move: 'up' }),
-    stroke([[4.5, 12], [19.5, 12]], { tone: 2, move: 'bar' })
-  ], { up: [[0, {}], [20, { o: 0 }], [60, { sy: 0 }, 'out'], [260, {}], [500, {}]],
-       bar: [[0, {}], [20, { o: 0 }], [219, { o: 0, sx: 0 }], [220, { sx: 0 }, 'out'], [440, {}], [500, {}]] });
+    { move: 'turn', parts: [
+      stroke([[12, 4.5], [12, 19.5]]),
+      stroke([[4.5, 12], [19.5, 12]], { tone: 2 })
+    ] }
+  ], { turn: [[0, {}, 'io'], [290, { r: 102 }, 'io'], [430, { r: 90 }], [498, { r: 90 }], [500, {}]] });
 
   add('grip', 'The dots shift up and down as when dragged', 'Lucide grip-vertical, redrawn', 'drag, handle, reorder, move, sort, grab, rearrange',
     [{ body: s => box(5, 1.5, 19, 22.5, s ? 0 : 5) }, ...[9, 15].flatMap((x, i) => [5, 12, 19].flatMap(y => dots(x, y, 1.5, 2, { tone: i + 1, move: 'c' + i })))],
@@ -173,23 +176,32 @@
   const flap = poly([[14, 2.5], [19.5, 8], [14, 8]], 1);
   const gap = 'M12.5 2.5H14V8H19.5V9.5H12.5Z';
   {
-    const tip = P([[14, 2.5], [19.5, 2.5], [19.5, 8]], 0);
-    add('file', 'The corner folds over', 'Lucide file', 'document, page, paper, attachment, blank, sheet', [
-      { line: sheet, body: sheet, solid: sheet, cuts: [{ d: gap }] },
-      { tone: 2, move: 'fold', pivot: [14, 8], line: s => P([[14, 2.5], [14, 8], [19.5, 8]], s ? 0 : 1.5, false), solid: flap },
-      { tone: 3, tones: ['duotone', 'tritone'], style: 'line', move: 'fold', pivot: [14, 8], solid: flap },
-      { extra: true, tone: 2, move: 'tip', pivot: [16.75, 5.25], fill: tip }
-    ], { fold: [[0, {}], [40, { o: 0 }], [120, { o: 0, s: 0 }], [180, { s: 0 }, 'out'], [360, { s: 1.15 }, 'io'], [440, {}], [500, {}]],
-         tip: hid([40, { o: 1 }], [170, { o: 1 }, 'in'], [300, { o: 1, s: 0 }], [320, { o: 0, s: 0 }]) });
+    const foldL = p => s => P([[14, 2.5], p, [19.5, 8]], s ? 0 : 1.5, false);
+    const foldS = p => s => P([[14, 2.5], [19.5, 8], p], s ? 0 : 1);
+    const fold = fn => [[0, {}, 'io'], [290, { m: fn([19.5, 2.5]) }], [400, { m: fn([19.5, 2.5]) }, 'io'], [680, {}], [700, {}]];
+    add('file', 'The corner peels open toward the top right and folds back, smoothly', 'Lucide file', 'document, page, paper, attachment, blank, sheet', [
+      { line: sheet, body: sheet, solid: sheet, cuts: [{ d: gap, move: 'gap' }] },
+      { tone: 2, style: 'line', move: 'foldL', line: foldL([14, 8]) },
+      { tone: 2, style: 'solid', move: 'foldS', solid: foldS([14, 8]) },
+      { tone: 3, tones: ['duotone', 'tritone'], style: 'line', solid: flap }
+    ], {
+      foldL: fold(foldL),
+      foldS: fold(foldS),
+      gap: [[0, {}], [90, {}, 'io'], [190, { o: 0 }], [510, { o: 0 }, 'io'], [610, {}], [700, {}]]
+    }, 700);
   }
   {
     const rows = [[11.5, 16], [14.75, 16], [18, 13]];
-    add('docs', 'The lines write themselves', 'Lucide file-text, redrawn', 'documentation, document, text, notes, article, manual, readme, guide', [
+    const write = i => {
+      const t = i * 220;
+      return [...(t ? [[0, {}], [t, {}, 'in']] : [[0, {}, 'in']]), [t + 180, { sx: .04 }], [t + 220, { sx: .04 }, 'out'], [t + 440, { sx: 1.04 }, 'io'], [t + 520, {}], [1000, {}]];
+    };
+    add('docs', 'The page stays while each line shrinks to its left end and writes out again, one after another', 'Lucide file-text, redrawn', 'documentation, document, text, notes, article, manual, readme, guide', [
       { line: sheet, body: sheet, solid: sheet, cuts: [{ d: gap }, ...rows.map(([y, X], i) => ({ d: s => box(8, y - .8, X, y + .8, s ? 0 : .8), move: 'r' + i, pivot: [8, y] }))] },
       { tone: 2, line: s => P([[14, 2.5], [14, 8], [19.5, 8]], s ? 0 : 1.5, false), solid: flap },
       ...rows.map(([y, X], i) => ({ tone: 2, style: 'line', move: 'r' + i, pivot: [8, y], line: L([8.5, y], [X - .5, y]) })),
       ...rows.map(([y, X], i) => ({ tone: 3, tones: ['duotone', 'tritone'], style: 'solid', move: 'r' + i, pivot: [8, y], solid: s => box(8, y - .8, X, y + .8, s ? 0 : .8) }))
-    ], Object.fromEntries(rows.map((_, i) => ['r' + i, [[0, {}], [30, { o: 0 }], [60 + i * 110, { o: 0, sx: 0 }], [61 + i * 110, { sx: 0 }], [200 + i * 110, {}], [500, {}]]])));
+    ], Object.fromEntries(rows.map((_, i) => ['r' + i, write(i)])), 1000);
   }
 
   {
@@ -250,15 +262,14 @@
     const bubble = s => s ? 'M3 3.5H21V17H9L3 21.5Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
     const rows = [[8.5, 17], [12, 13.5]];
     const bar = (y, X) => s => box(7, y - .9, X, y + .9, s ? 0 : .9);
-    add('feedback', 'The speech bubble arrives and its lines write', 'own', 'comment, review, opinion, suggestion, speech bubble, reply, report', [
-      { move: 'pop', pivot: [3, 21], parts: [
-        { line: bubble, body: bubble, solid: bubble, cuts: rows.map(([y, X], i) => ({ d: bar(y, X), move: 'r' + i, pivot: [7, y] })) },
-        ...rows.map(([y, X], i) => ({ tone: 2, style: 'line', move: 'r' + i, pivot: [7, y], line: L([7.5, y], [X - .5, y]) })),
-        ...rows.map(([y, X], i) => ({ tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'r' + i, pivot: [7, y], solid: bar(y, X) }))
-      ] }
-    ], { pop: [[0, {}], [20, { o: 0 }], [40, { o: 0, s: .3 }, 'out'], [180, { s: 1.06 }, 'io'], [260, {}], [500, {}]],
-         r0: [[0, {}], [20, { o: 0 }], [200, { o: 0, sx: 0 }], [201, { sx: 0 }, 'out'], [330, {}], [500, {}]],
-         r1: [[0, {}], [20, { o: 0 }], [310, { o: 0, sx: 0 }], [311, { sx: 0 }, 'out'], [440, {}], [500, {}]] });
+    add('feedback', 'The bubble stays while each line shrinks to its left end and writes out again, one after another', 'own', 'comment, review, opinion, suggestion, speech bubble, reply, report', [
+      { line: bubble, body: bubble, solid: bubble, cuts: rows.map(([y, X], i) => ({ d: bar(y, X), move: 'r' + i, pivot: [7, y] })) },
+      ...rows.map(([y, X], i) => ({ tone: 2, style: 'line', move: 'r' + i, pivot: [7, y], line: L([7.5, y], [X - .5, y]) })),
+      ...rows.map(([y, X], i) => ({ tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'r' + i, pivot: [7, y], solid: bar(y, X) }))
+    ], {
+      r0: [[0, {}, 'in'], [180, { sx: .04 }], [230, { sx: .04 }, 'out'], [450, { sx: 1.04 }, 'io'], [540, {}], [800, {}]],
+      r1: [[0, {}], [220, {}, 'in'], [400, { sx: .04 }], [450, { sx: .04 }, 'out'], [670, { sx: 1.04 }, 'io'], [760, {}], [800, {}]]
+    }, 800);
   }
   {
     const bowl = 'M12 3C17.5 3 21.5 6.75 21.5 11.5S17.5 20 12 20Q10 20 ';
@@ -307,43 +318,53 @@
       + (s ? 'Q5 12.5 5 8.75C5 5 8 2 12 2S19 5 19 8.75Q19 12.5 12 18.5Z' : '');
     const hole = C(12, 8.75, 2.5);
     const spot = 'M8 18.75Q5 19.25 5 20.5C5 22.5 19 22.5 19 20.5Q19 19.25 16 18.75';
-    add('location', 'The pin drops onto its spot and a ring spreads', 'Lucide map-pin, redrawn', 'map, address, place, gps, marker, where, position, navigate', [
-      { tone: 2, line: spot, solid: spot, width: 2 },
+    add('location', 'The pin hops up inside the picture, lands, and the ground ring widens once', 'Lucide map-pin, redrawn', 'map, address, place, gps, marker, where, position, navigate', [
+      { tone: 2, move: 'spot', pivot: [12, 20.5], line: spot, solid: spot, width: 2 },
       { extra: true, tone: 2, move: 'ring', pivot: [12, 20.5], line: spot, solid: spot, width: 1.5 },
       { move: 'drop', pivot: [12, 18], parts: [
         { line: drop, body: drop, solid: drop, cuts: [{ d: hole }] },
         { tone: 2, style: 'line', line: hole },
         { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: hole }
       ] }
-    ], { drop: [[0, {}, 'io'], [90, { y: -5, o: 0 }], [100, { y: -9, o: 0 }], [130, { y: -7 }, 'in'], [270, { sy: .9 }, 'out'], [330, { y: -1.5 }, 'io'], [420, {}], [500, {}]],
-         ring: hid([270, { o: 0 }, 'out'], [290, { o: 1 }, 'out'], [460, { o: 0, sx: 1.6, sy: 1.3 }]) });
+    ], {
+      drop: [[0, {}, 'io'], [100, { sx: 1.08, sy: .86 }, 'out'], [260, { y: -2.4, s: .84 }, 'in'], [410, { sx: 1.1, sy: .85 }, 'io'], [540, { y: -.4, s: .98 }, 'io'], [660, {}], [700, {}]],
+      spot: [[0, {}], [390, {}, 'out'], [460, { sx: 1.12, sy: .96 }, 'io'], [610, {}], [700, {}]],
+      ring: [[0, { o: 0 }], [400, { o: 0, sx: .8, sy: .8 }, 'out'], [440, { o: 1, sx: .95, sy: .9 }, 'out'], [660, { o: 0, sx: 1.3, sy: 1.05, y: -.35 }], [700, { o: 0 }]]
+    }, 700);
   }
 
   {
     const tile = s => box(3, 6, 18, 21, s ? 0 : 4);
-    add('notification', 'A badge arrives on the mark', 'own', 'badge, unread, alert, new, app icon, dot, updates, inbox', [
+    add('notification', 'The badge squeezes in, pops up past its size and settles, one ring leaves it', 'own', 'badge, unread, alert, new, app icon, dot, updates, inbox', [
       { move: 'bump', parts: [
         { line: s => s ? 'M12 6H3V21H18V12' : 'M12 6H7Q3 6 3 10V17Q3 21 7 21H14Q18 21 18 17V12', body: tile, solid: s => s ? 'M3 6H11.5V12.5H18V21H3Z' : 'M3 10Q3 6 7 6H11.75A6 6 0 0 0 18 12.25V17Q18 21 14 21H7Q3 21 3 17Z' }
       ] },
       { solidTone: 2, move: 'badge', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 3), solid: dot(17.5, 6.5, 4), body: dot(17.5, 6.5, 3) },
-      { extra: true, tone: 2, move: 'ring', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 4), solid: dot(17.5, 6.5, 4), width: 1 }
-    ], { badge: [[0, {}], [30, { o: 0 }], [90, { o: 0, s: 0 }], [91, { s: 0 }, 'out'], [240, { s: 1.35 }, 'io'], [340, {}], [500, {}]],
-         bump: dip({ x: -.75, y: .75 }, 200, 180),
-         ring: hid([220, { o: 0 }, 'out'], [240, { o: 1 }, 'out'], [430, { o: 0, s: 1.45 }]) });
+      { extra: true, style: 'line', tone: 2, move: 'ring', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 3) },
+      { extra: true, style: 'solid', tone: 2, move: 'ring', pivot: [17.5, 6.5], solid: dot(17.5, 6.5, 4), width: 1 }
+    ], {
+      badge: [[0, {}, 'io'], [160, { s: .55 }, 'io'], [340, { s: 1.24 }, 'io'], [480, { s: .94 }, 'io'], [600, {}], [700, {}]],
+      bump: [[0, {}], [280, {}, 'out'], [360, { x: -.65, y: .65 }, 'io'], [520, {}], [700, {}]],
+      ring: [[0, { o: 0 }], [290, { o: 0, s: .9 }, 'out'], [340, { o: 1, s: 1.02 }, 'out'], [620, { o: 0, s: 1.3 }], [700, { o: 0 }]]
+    }, 700);
   }
 
   {
     const phone = s => box(4.5, 2, 19.5, 22, s ? 0 : 3);
     const banner = s => box(7.5, 7, 16.5, 12, s ? 0 : 1.5) + box(9.5, 8.75, 14.5, 10.25, s ? 0 : .75);
-    add('phone-notification', 'A message slides down onto the phone', 'own', 'mobile, smartphone, push, alert, message, device, banner', [
-      { line: phone, body: phone, solid: phone, cuts: [{ d: s => box(9.5, 18.25, 14.5, 19.75, s ? 0 : .75) }, { d: s => box(6.5, 5.5, 17.5, 13.5, s ? 0 : 2), move: 'card' }] },
+    add('phone-notification', 'The banner swipes up out of the screen while the next one slides down into its place', 'own', 'mobile, smartphone, push, alert, message, device, banner', [
+      { line: phone, body: phone, solid: phone, cuts: [{ d: s => box(9.5, 18.25, 14.5, 19.75, s ? 0 : .75) }, { d: s => box(6.5, 5.5, 17.5, 13.5, s ? 0 : 2), move: 'card' }, { extra: true, d: s => box(6.5, 5.5, 17.5, 13.5, s ? 0 : 2), move: 'next' }] },
       { tone: 2, style: 'line', line: L([10, 18.5], [14, 18.5]) },
-      { tone: 2, move: 'card', fill: banner }
-    ], { card: [[0, {}], [20, { o: 0 }], [90, { o: 0, y: -5.5 }], [110, { y: -5 }, 'out'], [300, { y: 1 }, 'io'], [400, {}], [500, {}]] });
+      { tone: 2, move: 'card', fill: banner },
+      { extra: true, tone: 2, move: 'next', fill: banner }
+    ], {
+      card: [[0, {}, 'in'], [130, { y: -2.2 }, 'in'], [220, { y: -3, o: 0 }], [240, { o: 0 }], [698, { o: 0 }], [699, {}], [700, {}]],
+      next: [[0, { o: 0 }], [160, { o: 0, y: -3 }, 'out'], [230, { o: 1, y: -2.2 }, 'io'], [460, { o: 1, y: .75 }, 'io'], [590, { o: 1 }], [698, { o: 1 }], [699, { o: 0 }], [700, { o: 0 }]]
+    }, 700);
   }
 
   {
-    const ringed = (name, does, src, keys, face, marks, moves) => add(name, does, src, keys, [
+    const ringed = (name, does, src, keys, face, marks, moves, act) => add(name, does, src, keys, [
       { line: face, body: face, style: 'line', move: 'ring' },
       { style: 'solid', move: 'ring', solid: face, width: 1.5 },
       { style: 'solid', move: 'face', solid: face, cuts: marks.map(m => ({ d: m.cut, move: m.move, pivot: m.pivot })) },
@@ -351,63 +372,58 @@
         { tone: 2, style: 'line', move: m.move, pivot: m.pivot, line: m.line, fill: m.fill },
         { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: m.move, pivot: m.pivot, solid: m.cut }
       ])
-    ], moves);
+    ], moves, act);
     const bar = (y, Y) => s => box(10.75, y, 13.25, Y, s ? 0 : 1.25);
-    ringed('info', 'The dot drops in and the stem grows', 'Lucide info', 'information, about, help, details, hint, notice, circle i',
+    ringed('info', 'The dot hops up and lands on the stem, which dips under it', 'Lucide info', 'information, about, help, details, hint, notice, circle i',
       C(12, 12, 9.5),
-      [{ cut: bar(10.5, 17.5), line: L([12, 11], [12, 17]), move: 'stem', pivot: [12, 11] },
+      [{ cut: bar(10.5, 17.5), line: L([12, 11], [12, 17]), move: 'stem', pivot: [12, 17] },
        { cut: dot(12, 7.5, 1.4), fill: (s, b) => dot(12, 7.5, b ? 1.6 : 1.25)(s), move: 'dot' }],
-      { ring: rest, face: rest,
-        dot: [[0, {}], [30, { o: 0 }], [60, { o: 0, y: -4 }], [80, { y: -3.5 }, 'in'], [200, { y: .8 }, 'io'], [270, {}], [500, {}]],
-        stem: [[0, {}], [30, { o: 0 }], [210, { o: 0, sy: 0 }], [211, { sy: 0 }, 'out'], [360, { sy: 1.1 }, 'io'], [430, {}], [500, {}]] });
-    ringed('alert', 'The ring draws, the mark drops in and its dot lands', 'Lucide circle-alert', 'exclamation, attention, important, error, issue, problem, caution',
+      { ring: [[0, {}], [700, {}]], face: [[0, {}], [700, {}]],
+        dot: [[0, {}, 'out'], [170, { y: -2.4 }, 'in'], [340, { y: 1.8 }, 'io'], [490, { y: -.5 }, 'io'], [640, {}], [700, {}]],
+        stem: [[0, {}], [290, {}, 'out'], [380, { sy: .72, sx: 1.1 }, 'io'], [520, { sy: 1.05 }, 'io'], [650, {}], [700, {}]] }, 700);
+    ringed('alert', 'The ring stays while the mark hops up, lands with a small squash, and its dot bounces once', 'Lucide circle-alert', 'exclamation, attention, important, error, issue, problem, caution',
       C(12, 12, 9.5),
-      [{ cut: bar(6.5, 13.5), line: L([12, 7], [12, 13]), move: 'stem' },
-       { cut: dot(12, 16.5, 1.4), fill: (s, b) => dot(12, 16.5, b ? 1.6 : 1.25)(s), move: 'dot' }],
-      { ring: draw(30, 220),
-        face: [[0, {}], [30, { o: 0 }], [150, { o: 0 }, 'io'], [240, {}], [500, {}]],
-        stem: [[0, {}], [30, { o: 0 }], [220, { o: 0, y: -4 }, 'in'], [320, { y: .8 }, 'io'], [390, {}], [500, {}]],
-        dot: [[0, {}], [30, { o: 0 }], [300, { o: 0, y: -5 }, 'in'], [400, { y: .8 }, 'io'], [470, {}], [500, {}]] });
+      [{ cut: bar(6.5, 13.5), line: L([12, 7], [12, 13]), move: 'stem', pivot: [12, 13] },
+       { cut: dot(12, 16.5, 1.4), fill: (s, b) => dot(12, 16.5, b ? 1.6 : 1.25)(s), move: 'dot', pivot: [12, 16.5] }],
+      { ring: [[0, {}], [700, {}]], face: [[0, {}], [700, {}]],
+        stem: [[0, {}, 'out'], [160, { y: -1.8 }, 'in'], [320, { sy: .76, sx: 1.12 }, 'io'], [460, { sy: 1.06 }, 'io'], [600, {}], [700, {}]],
+        dot: [[0, {}], [30, {}, 'out'], [190, { y: -1.4 }, 'in'], [340, { y: .4, sy: .88 }, 'out'], [460, { y: -1.1 }, 'in'], [570, { y: .3, sy: .9 }, 'io'], [680, {}], [700, {}]] }, 700);
   }
 
   {
     const tri = poly([[12, 2.5], [22.5, 20.5], [1.5, 20.5]], 2.5);
     const bar = s => box(10.75, 8.5, 13.25, 14.5, s ? 0 : 1.25), pt = dot(12, 17.25, 1.35);
-    add('warning', 'The triangle draws, the mark drops in and blinks once', 'Lucide triangle-alert', 'caution, danger, hazard, attention, crash, error, exclamation, risk', [
-      { style: 'line', line: tri, body: tri, move: 'tri' },
-      { style: 'solid', solid: tri, width: 1.25, move: 'tri' },
-      { style: 'solid', move: 'face', solid: tri, cuts: [{ d: bar, move: 'mark' }, { d: pt, move: 'mark' }] },
-      { tone: 2, move: 'mark', parts: [
-        { tone: 2, style: 'line', line: L([12, 9], [12, 14]), fill: (s, b) => dot(12, 17.25, b ? 1.6 : 1.25)(s) },
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => bar(s) + pt(s) }
+    add('warning', 'The triangle rocks once from one base corner to the other while the mark hops and lands', 'Lucide triangle-alert', 'caution, danger, hazard, attention, crash, error, exclamation, risk', [
+      { move: 'rock', pivot: [12, 20.5], parts: [
+        { style: 'line', line: tri, body: tri },
+        { style: 'solid', solid: tri, width: 1.25 },
+        { style: 'solid', solid: tri, cuts: [{ d: bar, move: 'mark', pivot: [12, 18] }, { d: pt, move: 'mark', pivot: [12, 18] }] },
+        { tone: 2, move: 'mark', pivot: [12, 18], parts: [
+          { tone: 2, style: 'line', line: L([12, 9], [12, 14]), fill: (s, b) => dot(12, 17.25, b ? 1.6 : 1.25)(s) },
+          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => bar(s) + pt(s) }
+        ] }
       ] }
-    ], { tri: draw(30, 230),
-         face: [[0, {}], [30, { o: 0 }], [150, { o: 0 }, 'io'], [240, {}], [500, {}]],
-         mark: [[0, {}], [30, { o: 0 }], [200, { o: 0, y: -4 }, 'in'], [300, {}], [340, {}], [360, { o: 0 }], [420, { o: 0 }], [440, {}], [500, {}]] });
+    ], {
+      rock: [[0, {}, 'io'], [60, { s: .89, r: -2 }, 'io'], [230, { s: .89, y: -1.1, r: -7 }, 'io'], [460, { s: .89, y: -1.1, r: 7 }, 'io'], [640, { s: .89, r: -1.5 }, 'io'], [745, { s: .9 }, 'out'], [800, {}]],
+      mark: [[0, {}], [120, {}, 'out'], [340, { y: -1.6 }, 'in'], [540, { y: .5, sy: .88, sx: 1.08 }, 'io'], [680, {}], [800, {}]]
+    }, 800);
   }
 
   {
-    const L2 = k => s => {
-      const x = v => n(12 + k * v);
-      return 'M12 2.5L' + (s ? x(8.5) + ' 5.5' : x(7.5) + ' 5.1Q' + x(8.5) + ' 5.5 ' + x(8.5) + ' 6.5') + 'V12C' + x(8.5) + ' 17 ' + x(4.5) + ' 20 12 21.5';
-    };
-    const half = k => s => L2(k)(s) + 'Z';
     const whole = s => s ? 'M12 2.5L20.5 5.5V12C20.5 17 16.5 20 12 21.5C7.5 20 3.5 17 3.5 12V5.5Z'
       : 'M11 2.85Q12 2.5 13 2.85L19.5 5.15Q20.5 5.5 20.5 6.5V12C20.5 16.6 17.3 19.4 13 21.15Q12 21.55 11 21.15C6.7 19.4 3.5 16.6 3.5 12V6.5Q3.5 5.5 4.5 5.15Z';
     const tick = [[8, 12], [11, 15], [16.25, 9.5]];
-    add('shield-check', 'The shield closes and the tick draws', 'Lucide shield-check', 'verified, secure, protected, safe, antivirus, trusted, approved, privacy', [
-      { style: 'line', line: whole, body: whole, move: 'fade' },
-      ...[-1, 1].map(k => ({ extra: true, style: 'line', move: 'e' + k, line: L2(k) })),
-      { style: 'solid', move: 'fade', solid: whole, cuts: [{ d: fat(tick, 2.5), move: 'cut', pivot: [8, 12] }] },
-      ...[-1, 1].map(k => ({ extra: true, style: 'solid', move: 'e' + k, fill: half(k) })),
-      { tone: 2, style: 'line', move: 'tick', line: s => P(tick, s ? 0 : 1, false) },
-      { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'cut', pivot: [8, 12], solid: fat(tick, 2.5) }
+    add('shield-check', 'The shield stays while the tick pulls back and strikes again, and the shield gives a little', 'Lucide shield-check', 'verified, secure, protected, safe, antivirus, trusted, approved, privacy', [
+      { move: 'shield', parts: [
+        { style: 'line', line: whole, body: whole },
+        { style: 'solid', solid: whole, cuts: [{ d: fat(tick, 2.5), move: 'tick', pivot: [8, 12] }] },
+        { tone: 2, style: 'line', move: 'tick', pivot: [8, 12], line: s => P(tick, s ? 0 : 1, false) },
+        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'tick', pivot: [8, 12], solid: fat(tick, 2.5) }
+      ] }
     ], {
-         'e-1': hid([39, { o: 0 }], [40, { o: 1 }, 'io'], [70, { x: -3 }, 'in'], [220, {}], [255, {}], [260, { o: 0 }]),
-         e1: hid([39, { o: 0 }], [40, { o: 1 }, 'io'], [70, { x: 3 }, 'in'], [220, {}], [255, {}], [260, { o: 0 }]),
-         fade: [[0, {}], [40, { o: 0 }], [210, { o: 0 }], [260, {}], [500, {}]],
-         tick: [[0, {}], [30, { o: 0 }], [230, { o: 0, d: 0 }], [260, { d: .15 }, 'out'], [420, {}], [500, {}]],
-         cut: [[0, {}], [30, { o: 0 }], [230, { o: 0, s: 0 }], [231, { s: 0 }, 'out'], [380, { s: 1.12 }, 'io'], [450, {}], [500, {}]] });
+      tick: [[0, {}, 'io'], [180, { s: .28 }, 'in'], [360, { s: 1.18 }, 'io'], [520, { s: .96 }, 'io'], [640, {}], [700, {}]],
+      shield: [[0, {}], [280, {}, 'out'], [390, { s: .94, y: .4 }, 'io'], [540, { s: 1.02 }, 'io'], [670, {}], [700, {}]]
+    }, 700);
     const core = s => s ? 'M12 7L16.5 8.75V12Q16.5 15 12 17Q7.5 15 7.5 12V8.75Z'
       : 'M11.2 7.3Q12 7 12.8 7.3L15.7 8.45Q16.5 8.75 16.5 9.6V12Q16.5 14.6 13 16.5Q12 17.1 11 16.5Q7.5 14.6 7.5 12V9.6Q7.5 8.75 8.3 8.45Z';
     const band = 'M-1 14L9 0H13L3 14Z';
@@ -443,18 +459,29 @@
     const high = s => s ? 'M10.5 5.1Q11.2 5 12 5C15.5 5 19 7 22.5 12Q21.3 13.8 19.8 15.1Z'
       : 'M10.5 5.1Q11.2 5 12 5C15.7 5 19 7.2 21.6 11.2Q22.1 12 21.6 12.8Q20.9 14 19.8 15.1Z';
     const shut = 'M2.5 11Q12 19 21.5 11' + L([6, 14], [4.5, 16.5]) + L([12, 15], [12, 18]) + L([18, 14], [19.5, 16.5]);
-    add('eye-off', 'The lid closes and the slash draws', 'Lucide eye-off, redrawn', 'hide, hidden, invisible, private, conceal, password, blind, unseen', [
+    add('eye-off', 'The slash pulls back, the eye looks and blinks, and the slash strikes again', 'Lucide eye-off, redrawn', 'hide, hidden, invisible, private, conceal, password, blind, unseen', [
       { move: 'open', parts: [
         { line: almond, body: almond },
-        { style: 'solid', solid: low, cuts: [{ d: 'M9.34 9A4 4 0 0 0 14.66 15Z' }] },
-        { style: 'solid', solid: high },
-        { tone: 2, style: 'line', line: C(12, 12, 3) },
-        { tone: 2, style: 'solid', solid: 'M10.67 10.5A2 2 0 0 0 13.33 13.5Z' }
+        { move: 'broken', parts: [
+          { style: 'solid', solid: low, cuts: [{ d: 'M9.34 9A4 4 0 0 0 14.66 15Z' }] },
+          { style: 'solid', solid: high }
+        ] },
+        { tone: 2, style: 'line', move: 'look', line: C(12, 12, 3) },
+        { tone: 2, style: 'solid', move: 'broken', solid: 'M10.67 10.5A2 2 0 0 0 13.33 13.5Z' },
+        { extra: true, style: 'solid', move: 'whole', solid: almond, cuts: [{ d: iris, move: 'look' }] },
+        { move: 'look', parts: [
+          { extra: true, tone: 2, style: 'solid', move: 'whole', solid: pupil }
+        ] }
       ] },
       { extra: true, move: 'shut', line: shut, solid: shut, width: 2.25 },
-      { tone: 2, move: 'slash', line: slash, solid: slash, width: 2.25 }
-    ], { open: [[0, {}, 'in'], [110, { sy: .08 }], [111, { sy: .08, o: 0 }], [239, { sy: .08, o: 0 }], [240, { sy: .08 }, 'out'], [330, {}], [500, {}]],
-         shut: hid([105, { o: 0 }], [115, { o: 1 }], [235, { o: 1 }], [245, { o: 0 }]),
-         slash: [[0, {}], [30, { o: 0 }], [260, { o: 0, d: 0 }], [290, { d: .1 }, 'out'], [450, {}], [500, {}]] });
+      { tone: 2, move: 'slash', pivot: [4, 3], line: slash, solid: slash, width: 2.25 }
+    ], {
+      open: [[0, {}, 'io'], [55, { s: .93 }], [440, { s: .93 }, 'in'], [495, { s: .93, sy: .08 }], [500, { s: .93, sy: .08, o: 0 }], [540, { s: .93, sy: .08, o: 0 }], [545, { s: .93, sy: .08 }, 'out'], [600, { s: .93 }, 'io'], [835, { s: .93 }, 'io'], [900, {}]],
+      broken: [[0, {}], [175, {}], [215, { o: 0 }], [600, { o: 0 }], [640, {}], [900, {}]],
+      whole: [[0, { o: 0 }], [175, { o: 0 }], [215, { o: 1 }], [600, { o: 1 }], [640, { o: 0 }], [900, { o: 0 }]],
+      look: [[0, {}], [200, {}, 'io'], [290, { x: 2.8 }], [330, { x: 2.8 }, 'io'], [420, { x: -2.4 }], [460, { x: -2.4 }, 'io'], [510, {}], [900, {}]],
+      shut: [[0, { o: 0 }], [485, { o: 0, s: .93 }], [500, { o: 1, s: .93 }], [540, { o: 1, s: .93 }], [555, { o: 0, s: .93 }], [900, { o: 0 }]],
+      slash: [[0, {}, 'in'], [200, { d: 0 }], [220, { d: 0, o: 0 }], [570, { d: 0, o: 0 }], [585, { d: 0, o: 1 }, 'out'], [750, { s: 1.05 }, 'io'], [860, {}], [900, {}]]
+    }, 900);
   }
 }

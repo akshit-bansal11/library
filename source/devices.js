@@ -233,28 +233,26 @@
       const p = pts(s), part = (a, b) => [a[0] + (b[0] - a[0]) * .15, a[1] + (b[1] - a[1]) * .15];
       return P([part(p[0], p[5]), p[0], p[1], p[2], p[3], part(p[3], p[4])], s ? 0 : .75, false);
     }, rt = poly([0, 5, 4, 3], false);
-    const veil = { extra: true, d: box(2, 1, 22, 23), move: 'wipe' };
+    const spark = dx => [[0, hid], [190, { o: 0, x: -dx, y: -.5 }, 'out'], [240, { o: 1 }, 'out'], [330, { o: 1, x: dx * 1.1, y: .45 }, 'io'], [460, { o: 0, x: dx * 1.75, y: .75 }], [900, hid]];
     icon({
-      name: 'bolt', does: 'The bolt strikes from the top tip down', src: 'Lucide zap, redrawn',
+      name: 'bolt', does: 'The bolt jabs down, sparks leave its tip, and it flickers twice', src: 'Lucide zap, redrawn',
       keys: 'lightning, flash, power, electricity, fast, energy, zap, thunder',
+      act: 900,
       parts: [
-        { move: 'still', parts: [
+        { move: 'jab', pivot: [12, 12], parts: [
           { tones: ['normal'], line: full },
           { tones: DUO, line: lf, body: full },
-          { tone: 2, tones: DUO, line: rt }
+          { tone: 2, tones: DUO, line: rt },
+          { tones: ['normal'], solid: full },
+          { tones: DUO, solid: poly([0, 1, 2, 3], true) },
+          { tone: 2, tones: DUO, solid: poly([0, 5, 4, 3], true) }
         ] },
-        { tones: ['normal'], solid: full, cuts: [veil] },
-        { tones: DUO, solid: poly([0, 1, 2, 3], true), cuts: [veil] },
-        { tone: 2, tones: DUO, solid: poly([0, 5, 4, 3], true), cuts: [veil] },
-        { extra: true, style: 'line', move: 'run', line: lf },
-        { extra: true, style: 'line', tone: 2, move: 'run', line: rt },
-        extra('hit', L([8, 21], [5, 20]) + L([15, 21], [18.5, 22]) + L([8, 18], [6, 16.5]) + L([15.5, 18], [18, 17]))
+        extra('sL', L([9.5, 20.5], [7.5, 21.5]) + L([9, 18], [7, 17])),
+        extra('sR', L([12.5, 20.5], [14.5, 21.5]) + L([13, 18], [15, 17]))
       ],
       moves: {
-        still: [[0, {}], [30, hid], [339, hid], [340, {}], [500, {}]],
-        run: [[0, hid], [30, { o: 0, d: 0 }], [50, { o: 1, d: .05 }, 'in'], [280, { o: 1 }], [339, { o: 1 }], [340, hid], [500, hid]],
-        wipe: [[0, hid], [29, hid], [30, { o: 1 }, 'in'], [280, { o: 1, y: 22 }], [281, { o: 0, y: 22 }], [500, hid]],
-        hit: flash(270, 480, { y: -1 })
+        jab: [[0, {}, 'io'], [110, { x: .4, y: -.6, s: .9 }, 'in'], [220, { x: -.4, y: .7, s: .91 }, 'out'], [350, { x: .1, y: .05, s: .96 }, 'io'], [430, {}, 'io'], [500, { o: .2 }, 'io'], [570, {}], [630, {}, 'io'], [715, { o: .2 }, 'io'], [790, {}], [900, {}]],
+        sL: spark(-1), sR: spark(1)
       }
     });
   }
@@ -307,19 +305,21 @@
       }
     });
     const u = 'M18 12.5L19.8 10.7A4.5 4.5 0 0 0 13.4 4.3L11.6 6', v = 'M6 11.5L4.2 13.3A4.5 4.5 0 0 0 10.6 19.7L12.4 18';
+    const fly = (k, d) => [[0, {}, 'in'], [180, { [k]: 3.5 * d, s: .35, o: 0 }], [450, { [k]: 3.5 * d, s: .35, o: 0 }, 'out'], [520, { [k]: 1.4 * d, s: .9, o: 1 }, 'io'], [670, { [k]: -.25 * d, s: .8, o: 1 }, 'io'], [840, {}], [900, {}]];
     icon({
-      name: 'unlink', does: 'The two links pull apart and stay apart', src: 'Lucide unlink, redrawn',
+      name: 'unlink', does: 'The two halves pull apart from joined and the break marks fly off', src: 'Lucide unlink, redrawn',
       keys: 'disconnect, broken link, unpair, detach, remove link, break, separate, unchain',
+      act: 900,
       parts: [
         bar(u, { tone: 1, move: 'a', halo: true, lit: true, body: 'M19.4 13.9L21.2 12.1A6.5 6.5 0 0 0 12 2.9L10.2 4.6L13 7.4L14.8 5.7A2.5 2.5 0 0 1 18.4 9.3L16.6 11.1Z' }),
         bar(v, { tone: 1, solidTone: 2, move: 'b', halo: true, body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
-        bar(L([8, 2], [8, 5]), { move: 'brk' }, 2), bar(L([2, 8], [5, 8]), { move: 'brk' }, 2),
-        bar(L([16, 19], [16, 22]), { move: 'brk' }, 2), bar(L([19, 16], [22, 16]), { move: 'brk' }, 2)
+        bar(L([8, 2], [8, 5]), { move: 'b0', pivot: [8, 2] }, 2), bar(L([2, 8], [5, 8]), { move: 'b1', pivot: [2, 8] }, 2),
+        bar(L([16, 19], [16, 22]), { move: 'b2', pivot: [16, 22] }, 2), bar(L([19, 16], [22, 16]), { move: 'b3', pivot: [22, 16] }, 2)
       ],
       moves: {
-        a: [[0, {}, 'io'], [110, { x: -2.5, y: 2.5 }], [210, { x: -2.5, y: 2.5 }, 'in'], [330, { x: .8, y: -.8 }, 'io'], [430, {}], [500, {}]],
-        b: [[0, {}, 'io'], [110, { x: 2.5, y: -2.5 }], [210, { x: 2.5, y: -2.5 }, 'in'], [330, { x: -.8, y: .8 }, 'io'], [430, {}], [500, {}]],
-        brk: [[0, {}], [40, hid], [260, hid], [320, {}], [500, {}]]
+        a: [[0, {}, 'io'], [220, { x: -2.4, y: 2.4 }, 'io'], [320, { x: -2.4, y: 2.4 }, 'io'], [620, { x: .75, y: -.75 }, 'io'], [830, {}], [900, {}]],
+        b: [[0, {}, 'io'], [220, { x: 2.4, y: -2.4 }, 'io'], [320, { x: 2.4, y: -2.4 }, 'io'], [620, { x: -.75, y: .75 }, 'io'], [830, {}], [900, {}]],
+        b0: fly('y', 1), b1: fly('x', 1), b2: fly('y', -1), b3: fly('x', -1)
       }
     });
   }
@@ -355,30 +355,31 @@
     });
   }
   {
-    const prompt = ins(pl([[6, 8], [10, 12], [6, 16]], .75), S([[6, 8], [10, 12], [6, 16]], 2), { move: 'prompt' });
+    const prompt = ins(pl([[6, 8], [10, 12], [6, 16]], .75), S([[6, 8], [10, 12], [6, 16]], 2));
     const cur = ins(L([12.5, 16], [18, 16]), S([[12, 16], [18.5, 16]], 2), { move: 'type', pivot: [12, 16] });
     icon({
-      name: 'terminal', does: 'The prompt appears and the cursor types a line', src: 'Lucide terminal, redrawn',
+      name: 'terminal', does: 'The prompt stays, the line types again, and the cursor blinks twice', src: 'Lucide terminal, redrawn',
       keys: 'console, shell, command line, cli, bash, prompt, ssh, powershell',
+      act: 1000,
       parts: framed(rc(2, 3.5, 22, 20.5, 2.5), [prompt, cur]),
       moves: {
-        prompt: [[0, {}], [40, hid], [100, { o: 0, x: -1.5 }, 'out'], [180, {}], [500, {}]],
-        type: [[0, {}], [40, hid], [190, hid], [200, { sx: .15 }], [260, { sx: .15 }], [261, { sx: .45 }], [320, { sx: .45 }], [321, { sx: .75 }], [380, { sx: .75 }], [381, {}], [500, {}]]
+        type: [[0, {}, 'io'], [140, { sx: .22 }], [200, { sx: .22 }, 'out'], [250, { sx: .48 }], [290, { sx: .48 }, 'out'], [340, { sx: .76 }], [380, { sx: .76 }, 'out'], [430, {}], [480, {}, 'io'], [525, hid], [605, hid, 'io'], [650, {}], [725, {}, 'io'], [770, hid], [850, hid, 'io'], [900, {}], [1000, {}]]
       }
     });
   }
   icon({
-    name: 'code', does: 'The brackets move apart, the slash draws and blinks', src: 'Lucide code-xml, redrawn',
+    name: 'code', does: 'The brackets push apart and close while the slash leans and comes back', src: 'Lucide code-xml, redrawn',
     keys: 'programming, developer, html, source, script, brackets, development, markup',
+    act: 800,
     parts: [
       bar(pl([[7, 7], [2, 12], [7, 17]]), { tone: 1, move: 'l', body: 'M7 7L2 12L7 17Z' }),
       bar(pl([[17, 7], [22, 12], [17, 17]]), { tone: 1, move: 'r', body: 'M17 7L22 12L17 17Z' }),
       bar(L([14, 4.5], [10, 19.5]), { move: 'sl' })
     ],
     moves: {
-      l: [[0, {}, 'in'], [90, { x: 2.5 }, 'out'], [220, { x: -1 }, 'io'], [330, {}], [500, {}]],
-      r: [[0, {}, 'in'], [90, { x: -2.5 }, 'out'], [220, { x: 1 }, 'io'], [330, {}], [500, {}]],
-      sl: [[0, {}], [40, hid], [90, { o: 0, d: 0 }], [110, { d: 0 }, 'out'], [300, {}], [340, hid], [390, hid], [400, {}], [500, {}]]
+      l: [[0, {}, 'io'], [180, { x: -.55 }, 'io'], [250, { x: -.55 }, 'io'], [470, { x: 1.75 }, 'io'], [640, { x: -.25 }, 'io'], [800, {}]],
+      r: [[0, {}, 'io'], [180, { x: .55 }, 'io'], [250, { x: .55 }, 'io'], [470, { x: -1.75 }, 'io'], [640, { x: .25 }, 'io'], [800, {}]],
+      sl: [[0, {}, 'io'], [200, { r: 14 }, 'io'], [270, { r: 14 }, 'io'], [490, { r: -14 }, 'io'], [660, { r: 3 }, 'io'], [800, {}]]
     }
   });
   /* the same commands as the open ring, its gap almost shut */
@@ -570,32 +571,34 @@
     });
   }
   icon({
-    name: 'direction', does: 'The arrow points up, then right', src: 'own',
+    name: 'direction', does: 'The up arrow stretches and returns, then the right one', src: 'own',
     keys: 'axis, orientation, up, right, arrows, horizontal, vertical, heading',
+    act: 900,
     parts: [
-      { body: 'M5 6L18 19H5Z' }, bar(pl([[5, 19], [5, 3.5]]), { tone: 1, move: 'v' }),
+      { body: 'M5 6L18 19H5Z' }, bar(pl([[5, 19], [5, 3.5]]), { tone: 1, move: 'v', pivot: [5, 19] }),
       bar(pl([[1.75, 7], [5, 3.5], [8.25, 7]]), { tone: 1, move: 'vh' }),
-      bar(pl([[5, 19], [20.5, 19]]), { move: 'h' }),
+      bar(pl([[5, 19], [20.5, 19]]), { move: 'h', pivot: [5, 19] }),
       bar(pl([[17, 15.75], [20.5, 19], [17, 22.25]]), { move: 'hh' }),
       { tone: 2, fill: dot(5, 19, 2) }
     ],
     moves: {
-      v: [[0, {}], [30, hid], [50, { o: 0, d: 0 }], [70, { d: .05 }, 'out'], [200, {}], [500, {}]],
-      vh: [[0, {}], [30, hid], [180, { o: 0, y: 3 }, 'out'], [240, {}], [500, {}]],
-      h: [[0, {}], [30, hid], [240, { o: 0, d: 0 }], [260, { d: .05 }, 'out'], [390, {}], [500, {}]],
-      hh: [[0, {}], [30, hid], [370, { o: 0, x: -3 }, 'out'], [440, {}], [500, {}]]
+      v: [[0, {}, 'io'], [85, { sy: .897 }, 'io'], [190, { sy: 1.068 }, 'io'], [250, { sy: 1.068 }, 'io'], [355, { sy: .968 }, 'io'], [440, {}], [900, {}]],
+      vh: [[0, {}, 'io'], [85, { y: 1.6 }, 'io'], [190, { y: -1.05 }, 'io'], [250, { y: -1.05 }, 'io'], [355, { y: .5 }, 'io'], [440, {}], [900, {}]],
+      h: [[0, {}], [440, {}, 'io'], [525, { sx: .897 }, 'io'], [630, { sx: 1.068 }, 'io'], [690, { sx: 1.068 }, 'io'], [795, { sx: .968 }, 'io'], [880, {}], [900, {}]],
+      hh: [[0, {}], [440, {}, 'io'], [525, { x: -1.6 }, 'io'], [630, { x: 1.05 }, 'io'], [690, { x: 1.05 }, 'io'], [795, { x: -.5 }, 'io'], [880, {}], [900, {}]]
     }
   });
   icon({
-    name: 'swap', does: 'The two arrows pass each other', src: 'Lucide arrow-right-left, redrawn',
+    name: 'swap', does: 'The two arrows slide past each other the way they point and spring back', src: 'Lucide arrow-right-left, redrawn',
     keys: 'exchange, switch, reverse, transfer, invert, trade, flip, two way',
+    act: 750,
     parts: [
       { move: 'r', parts: [bar(L([3, 7.5], [20, 7.5]), { tone: 1 }), bar(pl([[15.5, 3], [20, 7.5], [15.5, 12]]), { tone: 1, lit: true, body: 'M15.5 3L20 7.5L15.5 12Z' })] },
       { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { tone: 1, solidTone: 2, lit: true, body: 'M8.5 12L4 16.5L8.5 21Z' })] }
     ],
     moves: {
-      r: [[0, {}, 'in'], [200, { x: 16, o: 0 }], [201, { x: -16, o: 0 }, 'out'], [430, {}], [500, {}]],
-      l: [[0, {}], [40, {}, 'in'], [240, { x: -16, o: 0 }], [241, { x: 16, o: 0 }, 'out'], [470, {}], [500, {}]]
+      r: [[0, {}, 'io'], [230, { x: 1.65 }, 'io'], [320, { x: 1.65 }, 'io'], [520, { x: -.65 }, 'io'], [660, { x: .18 }, 'io'], [750, {}]],
+      l: [[0, {}], [30, {}, 'io'], [260, { x: -1.65 }, 'io'], [350, { x: -1.65 }, 'io'], [550, { x: .65 }, 'io'], [680, { x: -.18 }, 'io'], [750, {}]]
     }
   });
   {
@@ -679,23 +682,17 @@
   {
     const main = s => s ? 'M10.5 4.5V13.5H19.5A9 9 0 1 1 10.5 4.5Z' : 'M10.5 5.5Q10.5 4.5 9.5 4.5A9 9 0 1 0 19.5 14.5Q19.5 13.5 18.5 13.5H11.5Q10.5 13.5 10.5 12.5Z';
     const slice = s => s ? 'M13.5 2.5A8 8 0 0 1 21.5 10.5H13.5Z' : 'M13.5 3.5Q13.5 2.5 14.5 2.5A8 8 0 0 1 21.5 9.5Q21.5 10.5 20.5 10.5H14.5Q13.5 10.5 13.5 9.5Z';
-    /* nine 30 degree wedges, counterclockwise from the top, like a clock hand going round */
-    const at = a => n(10.5 - 9 * Math.sin(a * Math.PI / 180)) + ' ' + n(13.5 - 9 * Math.cos(a * Math.PI / 180));
-    const wedges = Array.from({ length: 9 }, (v, k) => `M10.5 13.5L${at(k * 30)}A9 9 0 0 0 ${at(Math.min(270, k * 30 + 31))}Z`);
     icon({
-      name: 'usage', does: 'The slice slides out and back while the ring fills', src: 'Lucide chart-pie, redrawn',
+      name: 'usage', does: 'The slice slides out, swells a little and slides home', src: 'Lucide chart-pie, redrawn',
       keys: 'pie chart, statistics, quota, consumption, analytics, limit, share, report',
+      act: 800,
       parts: [
-        { line: main, body: main, move: 'ring' },
-        { move: 'still', parts: [{ solid: main }] },
-        ...wedges.map((d, k) => ({ extra: true, style: 'solid', move: 'h' + k, fill: d })),
-        { tone: 2, move: 'slice', parts: [shell(slice, [], { tone: 2 })] }
+        { line: main, body: main },
+        { solid: main },
+        { tone: 2, move: 'slice', pivot: [20, 4], parts: [shell(slice, [], { tone: 2 })] }
       ],
       moves: {
-        ring: [[0, {}], [30, hid], [50, { o: 0, d: 0 }], [70, { d: .03 }, 'io'], [380, {}], [500, {}]],
-        still: [[0, {}], [30, hid], [399, hid], [400, {}], [500, {}]],
-        ...Object.fromEntries(wedges.map((d, k) => ['h' + k, [[0, hid], [50 + k * 36, hid], [70 + k * 36, {}], [399, {}], [400, hid], [500, hid]]])),
-        slice: [[0, {}, 'out'], [160, { x: 1.25, y: -1.25 }], [300, { x: 1.25, y: -1.25 }, 'io'], [430, {}], [500, {}]]
+        slice: [[0, {}, 'out'], [180, { x: .55, y: -.55 }, 'io'], [350, { x: .3, y: -.3, s: 1.1 }, 'io'], [480, { x: .45, y: -.45 }, 'io'], [650, { x: -.18, y: .18, s: .98 }, 'io'], [770, {}], [800, {}]]
       }
     });
   }
