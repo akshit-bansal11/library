@@ -45,6 +45,44 @@
     { style: 'solid', tones: ['duotone', 'tritone'], move, pivot, solid: s => left(s) + 'Z' },
     { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, move, pivot, solid: s => right(s) + 'Z' }
   ];
+  /* maps a point of an original logo's grid to this one: (x0, y0) lands on the middle, k is the scale. f.d does the same to every "x y" pair of a path */
+  const fit = (x0, y0, k) => {
+    const f = ([x, y]) => [n(12 + (x - x0) * k), n(12 + (y - y0) * k)];
+    f.d = s => s.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => f([+x, +y]).join(' '));
+    return f;
+  };
+  /* Bold fills the mark itself where a 2.5 outline would close its gaps: nb keeps an outline out of bold, ob puts a shape only into bold. */
+  const val = (g, s, b) => typeof g === 'function' ? g(s, b) : g;
+  const nb = g => (s, b) => b ? '' : val(g, s, b);
+  const ob = g => (s, b) => b ? val(g, s, b) : '';
+  const FULL = ['normal', 'tritone'];
+  /* the points of an M, L, C, A (circular, short way) path, one list per subpath */
+  const sample = d => {
+    const out = [];
+    let at;
+    for (const [, c, args] of d.matchAll(/([MLCA])([^MLCAZ]*)/g)) {
+      const a = args.trim().split(/[ ,]+/).map(Number), to = a.slice(-2), line = out[out.length - 1];
+      if (c === 'M') out.push([to]);
+      else if (c === 'L') line.push(to);
+      else if (c === 'C') for (let i = 1; i <= 10; i++) {
+        const t = i / 10, u = 1 - t;
+        line.push([0, 1].map(k => n(u * u * u * at[k] + 3 * u * u * t * a[k] + 3 * u * t * t * a[2 + k] + t * t * t * a[4 + k])));
+      } else {
+        const dx = to[0] - at[0], dy = to[1] - at[1], len = Math.hypot(dx, dy), R = Math.max(a[0], len / 2);
+        const h = Math.sqrt(Math.max(0, R * R - len * len / 4)) * (a[4] ? 1 : -1);
+        const cx = (at[0] + to[0]) / 2 - dy / len * h, cy = (at[1] + to[1]) / 2 + dx / len * h;
+        const from = Math.atan2(at[1] - cy, at[0] - cx);
+        let turnBy = Math.atan2(to[1] - cy, to[0] - cx) - from;
+        if (a[4] && turnBy < 0) turnBy += 2 * Math.PI;
+        if (!a[4] && turnBy > 0) turnBy -= 2 * Math.PI;
+        for (let i = 1; i <= 12; i++) line.push([n(cx + R * Math.cos(from + turnBy * i / 12)), n(cy + R * Math.sin(from + turnBy * i / 12))]);
+      }
+      at = to;
+    }
+    return out;
+  };
+  /* a drawn line as filled bands w wide, for bold only */
+  const thick = (d, w, more = {}) => sample(d).map(pts => ({ style: 'line', ...more, fill: ob(band(pts, w)(true)) }));
   const ACT_MS = 900;
   const slow = moves => Object.fromEntries(Object.entries(moves).map(([k, v]) => [k, v.map(([t, ...rest]) => [Math.round(t * ACT_MS / 500), ...rest])]));
   const add = (name, does, keys, parts, moves) => icon({ name, does, src: 'own', keys, act: ACT_MS, parts, moves: slow(moves) });
@@ -52,7 +90,7 @@
   const soft = (pts, r, sharp) => s => P(pts, s ? sharp : r);
 
   {
-    const arm = k => open([[8.5, 14], [8.5, 6], [12, 3.25], [15.5, 6]].map(p => turn(p, k * 60)), 2.5);
+    const arm = k => `M${turn([8.5, 14], k * 60).join(' ')}L${turn([8.5, 6], k * 60).join(' ')}A3.6 3.6 0 0 1 ${turn([15.5, 6], k * 60).join(' ')}`;
     const flower = 'M' + polar(8.7, 0).join(' ') + [1, 2, 3, 4, 5, 6].map(k => 'A5 5 0 0 1 ' + polar(8.7, k * 60).join(' ')).join('') + 'Z';
     const hex = r => poly([0, 1, 2, 3, 4, 5].map(k => polar(r, k * 60)), .5);
     const list = [0, 1, 2, 3, 4, 5].map(k => [band([polar(4.75, k * 60), polar(8.25, k * 60 + 40)], 1.5), 'a' + k]);
@@ -67,85 +105,148 @@
   }
 
   {
-    const ends = [[0, 9.25], [38, 8], [74, 9.25], [110, 8.25], [145, 9.25], [180, 8.5], [217, 9.25], [253, 8], [290, 9.25], [325, 8.25]];
+    const f = fit(595, 605, 20 / 1194);
+    const C0 = [595, 615];
+    /* each ray: its tip, then its corners as in the original, from valley to valley */
+    const rays = [
+      [[20, 578], [[457, 650], [283, 644], [55, 634], [5, 605], [3, 576], [27, 559], [250, 575], [470, 592]]],
+      [[135, 250], [[475, 584], [346, 496], [117, 339], [91, 266], [124, 230], [178, 235], [320, 345], [462, 450]]],
+      [[330, 45], [[468, 441], [320, 182], [280, 100], [275, 64], [312, 13], [382, 13], [434, 101], [561, 363], [601, 461]]],
+      [[700, 60], [[608, 455], [638, 130], [660, 48], [698, 24], [750, 72], [706, 330], [687, 427]]],
+      [[985, 175], [[698, 427], [877, 207], [946, 140], [998, 140], [1035, 196], [1018, 255], [860, 462], [820, 530]]],
+      [[1160, 515], [[824, 536], [1143, 475], [1185, 495], [1189, 514], [1172, 554], [960, 601], [788, 642]]],
+      [[1165, 730], [[900, 655], [1130, 667], [1193, 724], [1189, 748], [1128, 779], [857, 715], [782, 699]]],
+      [[1045, 995], [[837, 757], [1061, 963], [1067, 991], [1051, 1014], [1034, 1012], [787, 812]]],
+      [[895, 1085], [[780, 820], [920, 1027], [925, 1081], [886, 1109], [853, 1103], [658, 802]]],
+      [[575, 1170], [[650, 806], [617, 1167], [565, 1200], [535, 1177], [520, 1139], [592, 766]]],
+      [[295, 1080], [[585, 767], [320, 1103], [264, 1093], [268, 1060], [523, 732]]],
+      [[145, 915], [[520, 724], [205, 929], [149, 936], [124, 914], [127, 876], [468, 668]]]
+    ];
+    /* a ray widened about its own axis, by less towards the centre so that it stays tapered */
+    const widen = (pts, tip, k) => {
+      const ax = tip[0] - C0[0], ay = tip[1] - C0[1], len = Math.hypot(ax, ay), ux = ax / len, uy = ay / len;
+      return pts.map(([x, y]) => {
+        const along = (x - C0[0]) * ux + (y - C0[1]) * uy, across = (y - C0[1]) * ux - (x - C0[0]) * uy;
+        const wide = across * (1 + (k - 1) * Math.min(1, Math.max(0, along) / len));
+        return [C0[0] + along * ux - wide * uy, C0[1] + along * uy + wide * ux];
+      });
+    };
+    const hub = dot(...f(C0), 2.2);
     const moves = {};
-    ends.forEach((_, i) => { moves['r' + i] = spring({ s: .6 }, { s: 1.04 }, i * 25); });
+    rays.forEach((_, i) => { moves['r' + i] = spring({ s: .6 }, { s: 1.02 }, i * 20); });
     add('claude', 'The rays shoot out from the centre one after another', 'anthropic, ai, assistant, chat, starburst, sunburst, language model, logo', [
-      plate(C(12, 12, 7)),
-      ...ends.flatMap(([a, r], i) => {
-        const tone = i % 2 + 1, move = 'r' + i;
-        const ray = [[11.5, 12], [10.6, 12 - r], [13.4, 12 - r], [12.5, 12]].map(p => turn(p, a));
-        return [stroke(open([[12, 12], polar(r, a)]), { tone, move }), { style: 'solid', tone, move, solid: poly(ray, .7) }];
+      { style: 'line', fill: ob(hub) },
+      { style: 'solid', solid: hub },
+      ...rays.flatMap(([tip, pts], i) => {
+        const tone = i % 2 + 1, move = 'r' + i, c = f(C0), t = f(tip);
+        /* the drawn line runs down the middle of the ray, so its edges stay within half a unit of the original's */
+        const ray = open([c, t]);
+        const shaped = k => poly([C0, ...widen(pts, tip, k)].map(p => f(p)), .25);
+        return [
+          { style: 'line', tone, move, body: shaped(1), line: nb(ray) },
+          { style: 'line', tone, move, tones: tone === 2 ? FULL : undefined, fill: ob(shaped(1.4)) },
+          { style: 'solid', tone, move, solid: shaped(1.2) }
+        ];
       })
     ], moves);
   }
 
   {
-    const brain = 'M12 4.5C11 2.5 7.5 2.5 7 5C4.5 5 3 7 3.5 9.5C2 11 2 13.5 3.5 15C3 17.5 5 19.5 7.5 19.5C8 21.5 11 22 12 20C13 22 16 21.5 16.5 19.5C19 19.5 21 17.5 20.5 15C22 13.5 22 11 20.5 9.5C21 7 19.5 5 17 5C16.5 2.5 13 2.5 12 4.5Z';
-    /* a trace 1.6 wide that ends at the edge of its round node */
-    const left = poly([[11.3, 15.2], [7.2, 15.2], [7.2, 10.5], [8.8, 10.5], [8.8, 13.6], [11.3, 13.6]]);
-    const right = poly([[12.7, 8.8], [16.8, 8.8], [16.8, 13.5], [15.2, 13.5], [15.2, 10.4], [12.7, 10.4]]);
-    const n1 = dot(8, 8.75, 1.75), n2 = dot(16, 15.25, 1.75);
-    const cut = [[left], [right], [n1, 'p1', [8, 8.75]], [n2, 'p2', [16, 15.25]]];
+    const f = fit(787, 782, 19 / 1257);
+    const rim = [[603, 175], [790, 270], [1010, 190], [1185, 340], [1310, 480], [1335, 730], [1395, 950], [1280, 1190], [1080, 1370], [785, 1300], [530, 1385], [330, 1200], [180, 950], [230, 700], [225, 480], [420, 300]].map(p => f(p));
+    const brain = rim.map((p, i) => {
+      const q = rim[(i + 1) % rim.length], r = n(Math.hypot(q[0] - p[0], q[1] - p[1]) * .7);
+      return (i ? '' : `M${p[0]} ${p[1]}`) + `A${r} ${r} 0 0 1 ${q[0]} ${q[1]}`;
+    }).join('') + 'Z';
+    const nodes = [[423, 569], [554, 814], [333, 998], [957, 448], [1164, 570], [1219, 938], [990, 1184]].map(p => f(p));
+    const traces = [
+      [[785, 450], [660, 450], [560, 569], [423, 569]],
+      [[554, 814], [554, 960], [660, 1050], [785, 1050]],
+      [[333, 998], [440, 1150], [580, 1150]],
+      [[957, 448], [957, 600], [860, 670], [785, 670]],
+      [[1164, 570], [1070, 570], [970, 750]],
+      [[1219, 938], [1100, 850], [785, 850]],
+      [[990, 1184], [990, 1060], [890, 1000], [785, 1000]]
+    ].map(t => t.map(p => f(p)));
+    const split = [f([785, 270]), f([785, 1300])];
+    const cut = [
+      [band(split, .8)],
+      ...traces.map(t => [band(t, .8)]),
+      ...nodes.map((p, i) => [dot(p[0], p[1], 1), 'p' + (i % 2 + 1), p])
+    ];
+    const moves = {
+      sig: travel([30, 0, 0], [130, 1.9, 0], [230, 3.2, 1.8], [240, 3.2, 1.8]),
+      sig2: travel([250, 0, 0], [340, -1.5, 0], [430, -2.9, 2.9], [440, -2.9, 2.9]),
+      p1: dip({ s: 1.3 }, 0, 120), p2: dip({ s: 1.3 }, 230, 120)
+    };
     add('claude-brain', 'Signals run along the folds from node to node', 'anthropic, ai, thinking, memory, neural, reasoning, mind, nodes', [
-      shape(brain, { cuts: [...holes(cut), { extra: true, d: dot(8, 8.75, 1.25), move: 'sig' }, { extra: true, d: dot(16, 15.25, 1.25), move: 'sig2' }] }),
-      stroke(open([[8, 10.5], [8, 14.5], [11, 14.5]], 1), { tone: 2 }),
-      stroke(open([[16, 13.5], [16, 9.5], [13, 9.5]], 1), { tone: 2 }),
-      { style: 'line', tone: 2, move: 'p1', pivot: [8, 8.75], fill: n1 },
-      { style: 'line', tone: 2, move: 'p2', pivot: [16, 15.25], fill: n2 },
-      { extra: true, style: 'line', tone: 2, move: 'sig', fill: dot(8, 8.75, 1.5) },
-      { extra: true, style: 'line', tone: 2, move: 'sig2', fill: dot(16, 15.25, 1.5) },
-      ...inlay(cut)
+      shape(brain, { cuts: holes(cut).map(c => c.d === cut[8][0] || c.d === cut[11][0] ? c : { d: c.d }) }),
+      stroke(open(split)),
+      ...traces.map(t => stroke(open(t, .5), { tone: 2 })),
+      ...nodes.map((p, i) => ({ style: 'line', tone: 2, move: 'p' + (i % 2 + 1), pivot: p, fill: dot(p[0], p[1], 1.05) })),
+      { extra: true, style: 'line', tone: 2, move: 'sig', fill: dot(nodes[0][0], nodes[0][1], 1.3) },
+      { extra: true, style: 'line', tone: 2, move: 'sig2', fill: dot(nodes[3][0] + 2.9, nodes[3][1] + 1, 1.3) },
+      ...inlay(cut.slice(1).map(([d, move, pivot], i) => i === 7 || i === 10 ? [d, move, pivot] : [d]))
+    ], moves);
+  }
+
+  {
+    const f = fit(12, 11.76, 18.7 / 24);
+    const a = poly([[6.57, 3.52], [10.33, 3.52], [16.9, 20], [13.23, 20], [11.89, 16.54], [5.01, 16.54], [3.67, 20], [0, 20]].map(p => f(p)), .25);
+    const eye = poly([[10.7, 13.47], [8.45, 7.68], [6.2, 13.47]].map(p => f(p)), .2);
+    const sl = poly([[13.82, 3.52], [17.42, 3.52], [24, 20], [20.4, 20]].map(p => f(p)), .25);
+    const full = s => a(s) + eye(s);
+    add('anthropic', 'The slanted stroke slides in beside the A and stops', 'ai, company, claude, letter, slash, research lab, brand, logo', [
+      { line: (s, b) => b ? '' : full(s), fill: (s, b) => b ? full(s) : '', body: full, style: 'line' },
+      { solid: full, style: 'solid' },
+      { line: (s, b) => b ? '' : sl(s), fill: (s, b) => b ? sl(s) : '', body: sl, style: 'line', tone: 2, move: 'in' },
+      { solid: sl, style: 'solid', tone: 2, move: 'in' }
+    ], { in: [[0, {}, 'io'], [170, { x: .2 }, 'io'], [330, { x: -.8 }, 'io'], [430, {}], [500, {}]] });
+  }
+
+  add('eleven-labs', 'The two bars rise and fall in turn like a voice level', 'elevenlabs, ai, voice, speech, audio, text to speech, bars, logo', [
+    shape(rect(5.85, 2, 9.95, 22, .5), { move: 'a', pivot: [7.9, 12] }),
+    shape(rect(14.05, 2, 18.15, 22, .5), { tone: 2, move: 'b', pivot: [16.1, 12] })
+  ], {
+    a: [[0, {}, 'io'], [90, { sy: .45 }, 'io'], [210, { sy: 1 }, 'io'], [320, { sy: .65 }, 'io'], [430, {}], [500, {}]],
+    b: [[0, {}], [60, {}, 'io'], [160, { sy: .5 }, 'io'], [280, { sy: 1 }, 'io'], [380, { sy: .7 }, 'io'], [480, {}], [500, {}]]
+  });
+
+  {
+    const f = fit(21.75, 32.5, 19.4 / 65);
+    const top = poly([[27.5, 1], [31, 7.5], [32, 16.4], [28, 22.5], [24.4, 26.5], [19.9, 29.5], [14.7, 34], [13.7, 40], [14, 42.3], [8, 40], [4, 34], [2.4, 28], [4, 22], [7, 17.4], [12, 12.5], [20.3, 6.1]].map(p => f(p)), 1.6);
+    const bottom = poly([[33, 24.6], [40.3, 28], [43.3, 33.6], [43.4, 36.3], [42, 41.4], [36.5, 48], [26.2, 56.6], [19.3, 63.6], [14.5, 57], [13.5, 54.8], [14.4, 46.6], [17.6, 42.2], [26, 36], [34.2, 28.4]].map(p => f(p)), 1.6);
+    const mid = poly([[4.4, 32.8], [21.7, 26], [31.4, 24.3], [39.6, 28.9], [18.1, 41.7], [12.7, 42.7]].map(p => f(p)), .5);
+    add('firebase-studio', 'The upper flame half slides over the lower one and locks', 'google, ai, ide, flame, app builder, development, cloud editor, logo', [
+      shape(bottom),
+      shape(top, { tone: 2, move: 'top' }),
+      { style: 'line', line: mid, move: 'mid' },
+      { style: 'solid', tones: ['duotone', 'tritone'], tone: 3, move: 'mid', solid: mid }
     ], {
-      sig: travel([30, 0, 0], [110, 0, 5.75], [200, 3.5, 5.75], [220, 3.5, 5.75]),
-      sig2: travel([250, 0, 0], [330, 0, -5.75], [420, -3.5, -5.75], [440, -3.5, -5.75]),
-      p1: dip({ s: 1.35 }, 0, 120), p2: dip({ s: 1.35 }, 230, 120)
+      top: [[0, {}, 'io'], [130, { x: 1.5, y: -.2 }, 'in'], [300, { x: -.4, y: .5 }, 'out'], [400, {}], [500, {}]],
+      mid: [[0, {}], [200, {}, 'out'], [300, { x: .6, y: -.4 }, 'io'], [420, {}], [500, {}]]
     });
   }
 
   {
-    const a = s => soft([[2.5, 20], [7, 4], [10.5, 4], [15.5, 20], [12.25, 20], [11.25, 16.75], [6.5, 16.75], [5.75, 20]], 1.25, .6)(s) + 'M7.25 13.75L8.75 9L10.25 13.75Z';
-    add('anthropic', 'The slanted stroke slides in beside the A and stops', 'ai, company, claude, letter, slash, research lab, brand, logo', [
-      { style: 'line', body: poly([[3, 20], [8.75, 4.5], [14.5, 20]], 1) },
-      stroke(s => P([[3, 20], [8.75, 4.5], [14.5, 20]], s ? .6 : 1.25, false) + L([5.75, 14.5], [11.75, 14.5])),
-      { style: 'solid', solid: a },
-      stroke(L([15.5, 4.5], [21, 20]), { tone: 2, move: 'in' }),
-      { style: 'solid', tone: 2, move: 'in', solid: soft([[13.5, 4], [16.5, 4], [21.25, 20], [18.25, 20]], 1.25, .6) }
-    ], { in: [[0, {}, 'io'], [170, { x: .7 }, 'io'], [330, { x: -.7 }, 'io'], [430, {}], [500, {}]] });
-  }
-
-  add('eleven-labs', 'The two bars rise and fall in turn like a voice level', 'elevenlabs, ai, voice, speech, audio, text to speech, bars, logo', [
-    shape(rect(5.5, 3, 10, 21, 1), { move: 'a', pivot: [7.75, 12] }),
-    shape(rect(14, 3, 18.5, 21, 1), { tone: 2, move: 'b', pivot: [16.25, 12] })
-  ], {
-    a: [[0, {}, 'io'], [90, { sy: .45 }, 'io'], [210, { sy: 1.05 }, 'io'], [320, { sy: .65 }, 'io'], [430, {}], [500, {}]],
-    b: [[0, {}], [60, {}, 'io'], [160, { sy: .5 }, 'io'], [280, { sy: 1.05 }, 'io'], [380, { sy: .7 }, 'io'], [480, {}], [500, {}]]
-  });
-
-  add('firebase-studio', 'The upper flame half slides over the lower one and locks', 'google, ai, ide, flame, app builder, development, cloud editor, logo', [
-    shape(s => P([[13, 2.5], [17.5, 6.5], [16, 10], [6.5, 13.75], [7, 9]], s ? .8 : 2), { tone: 2, move: 'top' }),
-    shape(s => P([[17.5, 11.25], [17, 15.5], [11, 21.5], [6.5, 17.5], [8, 15]], s ? .8 : 2))
-  ], { top: [[0, {}, 'io'], [130, { x: 2.5, y: -.5 }, 'in'], [300, { x: -.6, y: .9 }, 'out'], [400, {}], [500, {}]] });
-
-  {
-    const frame = rect(2.5, 2.5, 21.5, 21.5, 4);
-    const cut = [
-      poly([[5.5, 5.5], [7.25, 5.5], [7.25, 7.5], [9, 5.5], [11.25, 5.5], [8.75, 8.25], [11.25, 11], [9, 11], [7.25, 9], [7.25, 11], [5.5, 11]], .3),
-      rect(14.5, 5.5, 16.5, 11, .5),
-      poly([[5.5, 13], [7.5, 13], [7.5, 16.5], [11, 16.5], [11, 18.5], [5.5, 18.5]], .4),
-      s => rect(12.75, 13, 18.75, 18.75, 2)(s) + poly([[14.75, 15], [14.75, 16.75], [16.75, 16.75], [16.75, 15]], .5)(s)
+    const f = fit(16, 16, 20 / 32);
+    const q = pts => poly(pts.map(p => f(p)), 0);
+    const letters = [
+      [q([[9, 12], [12, 12], [12, 15], [15, 15], [15, 12], [12, 9], [9, 9], [9, 6], [6, 6], [6, 15], [9, 15]]), 'l0', f([10.5, 10.5])],
+      [q([[26, 12], [23, 12], [23, 9], [20, 6], [17, 6], [17, 9], [20, 9], [20, 12], [17, 12], [17, 15], [26, 15]]), 'l1', f([21.5, 10.5])],
+      [q([[15, 26], [15, 23], [9, 23], [9, 17], [6, 17], [6, 23.2], [8.8, 26]]), 'l2', f([10.5, 21.5])],
+      [s => q([[23, 26], [23, 24], [26, 24], [26, 19], [24, 17], [20, 17], [20, 19], [17, 19], [17, 24], [19, 26]])(s) + q([[20, 20], [23, 20], [23, 23], [20, 23]])(s), 'l3', f([21.5, 21.5])]
     ];
-    const at = [[8.4, 8.25], [15.5, 8.25], [8.25, 15.75], [15.75, 15.75]];
-    const list = cut.map((d, i) => [d, 'l' + i, at[i]]);
+    const bits = [[q([[12, 6], [15, 6], [15, 9], [12, 9]]), 'l0', f([10.5, 10.5])], [q([[12, 17], [15, 17], [15, 20], [12, 20]]), 'l2', f([10.5, 21.5])]];
+    const outer = q([[0, 0], [32, 0], [32, 32], [0, 32]]), inner = q([[3, 3], [29, 3], [29, 29], [3, 29]]), mid = q([[1.5, 1.5], [30.5, 1.5], [30.5, 30.5], [1.5, 30.5]]);
+    const all = [...letters, ...bits];
     const moves = {};
-    for (let i = 0; i < 4; i++) moves['l' + i] = spring({ s: .75 }, { s: 1.18 }, i * 80);
+    for (let i = 0; i < 4; i++) moves['l' + i] = spring({ s: .7 }, { s: 1.1 }, i * 80);
     add('kilo-code', 'The four letters light up in reading order inside the frame', 'kilocode, ai, coding agent, editor extension, letters, developer, assistant, logo', [
-      { line: frame, body: frame, solid: frame, cuts: holes(list) },
-      stroke(s => L([5.75, 5.75], [5.75, 10.75]) + P([[11, 5.75], [8, 8.25], [11, 10.75]], s ? 1 : 1.75, false), { tone: 2, move: 'l0', pivot: [8.4, 8.25] }),
-      stroke(L([15.5, 6], [15.5, 10.5]), { tone: 2, move: 'l1', pivot: [15.5, 8.25] }),
-      stroke(open([[6, 13.5], [6, 18], [10.5, 18]], 1), { tone: 2, move: 'l2', pivot: [8.25, 15.75] }),
-      stroke(rect(13.5, 13.5, 18, 18, 1.75), { tone: 2, move: 'l3', pivot: [15.75, 15.75] }),
-      ...inlay(list)
+      { style: 'line', body: outer, line: mid },
+      { style: 'solid', solid: s => outer(s) + inner(s) },
+      ...all.map(([d, move, pivot]) => ({ tone: 2, style: 'line', move, pivot, fill: d })),
+      ...all.map(([d, move, pivot]) => ({ tone: 2, style: 'solid', move, pivot, solid: d }))
     ], moves);
   }
 
@@ -164,93 +265,148 @@
   }
 
   {
-    const palm = pick('M5 11V15.5a6.5 6.5 0 0 0 6.5 6.5h2.5a6.5 6.5 0 0 0 6.5-6.5V13.5', 'M5 11V16.5Q6 22 12.75 22T20.5 13.5');
-    const fill = pick('M5 11L12.5 13H20.5V15.5a6.5 6.5 0 0 1-6.5 6.5h-2.5A6.5 6.5 0 0 1 5 15.5Z', 'M5 11L12.5 13H21.5Q21 22 12.75 22T5 16.5Z');
-    const finger = (x, y, move) => ink(open([[x, y], [x, 13.5]]), { tone: 2, move, pivot: [x, 13.5] }, 3);
+    const f = fit(29.2, 29.7, 20 / 54.7);
+    const hand = poly([[44, 57], [50, 36], [48, 33.3], [46, 35], [44, 34], [42.6, 28.4], [41.2, 26], [42, 21], [39, 15.4], [35.6, 14.9], [31, 16.9], [27.9, 21], [21, 18], [15, 17], [8.5, 20.7], [9, 27], [13.6, 30.2], [16.2, 31.1], [15.2, 33.4], [15.2, 36.4], [16.6, 39.2], [17, 43], [20, 46], [28, 48.8], [36.7, 51], [39, 57]].map(p => f(p)), 1.4);
+    const eye = poly([[29, 39], [31.5, 37.7], [31.4, 35.4], [28.5, 31.5], [23.5, 30.7], [20.4, 32.3], [19.3, 35.5], [21.4, 37], [21, 40.7], [24, 43], [32, 45.6], [35.3, 46.4], [40.6, 46.3], [44.6, 38.8], [40, 36.6], [39.9, 34.7], [38.3, 29.7], [37, 24], [37.8, 21], [37, 19.2], [33.4, 20.5], [29.4, 26.4], [25.4, 24.5], [19.8, 22], [12.4, 22.6], [19.1, 27.6], [23, 26.5], [30.3, 27.6], [35.5, 34.4], [35.7, 38.3], [34.3, 41.7], [28.6, 43.2], [24.9, 39.3], [28.2, 38.6]].map(p => f(p)), 1.2);
+    const full = s => hand(s) + eye(s);
+    const finger = (a, b, move) => ink(open([f(a), f(b)]), { tone: 2, move, pivot: f(b) }, 1.9);
     add('manus', 'The fingers fold in one by one and open', 'ai, agent, hand, gesture, assistant, automation, fingers, logo', [
-      { line: palm, body: fill, solid: fill },
-      ink(dot(8.25, 8.25, 3.5)),
-      finger(12.5, 3, 'f0'), finger(16.5, 4.5, 'f1'), finger(20.5, 8, 'f2')
-    ], { f0: dip({ sy: .35 }, 0, 240), f1: dip({ sy: .35 }, 110, 240), f2: dip({ sy: .35 }, 220, 240) });
+      { style: 'line', fill: ob(full) },
+      { style: 'line', body: hand, line: nb(f.d('M16 31C8 28 8 19 16 19C21 19 25 22 28 23.5C31 18 35 16 37.5 18C40 20 39 23 38.5 27C38 32 42 33 42 37C45 39 47 36 49 35C49 44 46 52 43 55') + f.d('M16 31C13 40 19 45 28 47C34 48.5 38 50 39 53') + f.d('M19 28.5C25 25 38 29 38 38C38 46 26 45 25 40C24 37 28 36 31 38')) },
+      { style: 'solid', solid: full },
+      finger([11.5, 10], [15.8, 13], 'f0'), finger([21.9, 4.7], [22.9, 9.9], 'f1'), finger([32, 5.8], [30.2, 10.7], 'f2')
+    ], { f0: dip({ sy: .35, sx: .35 }, 0, 240), f1: dip({ sy: .35 }, 110, 240), f2: dip({ sy: .35, sx: .5 }, 220, 240) });
   }
 
   {
-    const sail = pick('M7.5 2.5C13 4 15.75 7 15.5 11H5Q4 11 4.75 10.25Q9 7 7.5 2.5Z', 'M8 3L9.5 2.75C13.5 4.5 15.75 7 15.5 11H5.5L4.75 10Q8.75 7 8 3Z');
-    const jib = soft([[17.5, 4.5], [21, 11], [18, 11]], 1.25, .8);
-    const hull = pick('M3.5 14H20.5Q21.5 14 21 15Q19.75 16.75 17 16.75H7Q4.25 16.75 3 15Q2.5 14 3.5 14Z', 'M3 14H21V15L18.5 16.75H5.5L3 15Z');
+    const f = fit(349, 291.5, 18.4 / 698);
+    const d = str => f.d(str);
+    const big = pick(d('M102.7 9C231 64 408 217 440 421C292 361 179 393 100.3 441.6C220 289 166 116 102.7 9Z'), d('M102.7 9C231 64 408 217 440 421C292 361 179 393 100.3 441.6C220 289 166 116 102.7 9Z'));
+    const jib = d('M289.4 80C390 111 530 259 578 418C552 408 532 397.5 495.4 407C460 277 396 154 289.4 80Z');
+    const hull = d('M77.4 531.7L54.5 488L644.5 450C598 492 538.5 526 478 554');
+    const waves = [
+      'M9 573.5C29 573.5 59 531.5 94 525.5C114 525.5 129 567.5 179 573.5',
+      'M179 573.5C214 573.5 229 531.5 264 531.5C299 531.5 314 573.5 349 573.5',
+      'M349 573.5C384 573.5 399 531.5 434 531.5C469 531.5 484 573.5 519 573.5',
+      'M519 573.5C554 573.5 569 531.5 604 531.5C639 531.5 654 573.5 689 573.5'
+    ];
     add('midjourney', 'The sails fill with wind and the wave runs under the hull', 'ai, image generation, art, sailboat, ship, boat, pictures, logo', [
-      { move: 'rock', pivot: [12, 16], parts: [
-        shape(sail, { move: 'main', pivot: [7.5, 11] }),
-        shape(jib, { move: 'jib', pivot: [17.75, 11] }),
-        shape(hull, { tone: 2 })
+      { move: 'rock', pivot: f([349, 500]), parts: [
+        { style: 'line', line: nb(big), body: big, move: 'main', pivot: f([270, 420]) },
+        { style: 'line', fill: ob(big), move: 'main', pivot: f([270, 420]) },
+        { solid: big, style: 'solid', move: 'main', pivot: f([270, 420]) },
+        { style: 'line', line: nb(jib), body: jib, move: 'jib', pivot: f([500, 405]) },
+        { style: 'line', fill: ob(jib), tones: FULL, move: 'jib', pivot: f([500, 405]) },
+        { solid: jib, style: 'solid', move: 'jib', pivot: f([500, 405]) },
+        { line: nb(hull), body: hull + 'Z', tone: 2, style: 'line' },
+        ...thick(d('M77.4 515L54.5 471L644.5 433C598 475 538.5 509 478 537'), 1.3, { tone: 2 }),
+        { solid: hull, width: 1.6, tone: 2, style: 'solid' }
       ] },
-      ...['M2.5 21q2.4-1.4 4.75 0', 'M7.25 21q2.35 1.4 4.75 0', 'M12 21q2.4-1.4 4.75 0', 'M16.75 21q2.35 1.4 4.75 0'].map((d, i) => ink(d, { tone: 2, move: 'w' + i }, 2))
+      ...waves.flatMap((w, i) => [
+        { style: 'line', line: nb(d(w)), tone: 2, move: 'w' + i },
+        { style: 'solid', solid: d(w), width: 1.6, tone: 2, move: 'w' + i },
+        ...thick(d(w.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${x} ${+y + 22}`)), 1.5, { tone: 2, move: 'w' + i })
+      ])
     ], {
-      rock: [[0, {}, 'io'], [110, { r: -4 }, 'io'], [250, { r: 3.5 }, 'io'], [370, { r: -2 }, 'io'], [450, {}], [500, {}]],
-      main: [[0, {}, 'io'], [130, { sx: .9 }, 'out'], [280, { sx: 1.08 }, 'io'], [430, {}], [500, {}]],
-      jib: [[0, {}], [60, {}, 'io'], [180, { sx: .85 }, 'out'], [320, { sx: 1.08 }, 'io'], [450, {}], [500, {}]],
+      rock: [[0, {}, 'io'], [110, { r: -3 }, 'io'], [250, { r: 3 }, 'io'], [370, { r: -1.5 }, 'io'], [450, {}], [500, {}]],
+      main: [[0, {}, 'io'], [130, { sx: .9 }, 'out'], [280, { sx: 1.05 }, 'io'], [430, {}], [500, {}]],
+      jib: [[0, {}], [60, {}, 'io'], [180, { sx: .85 }, 'out'], [320, { sx: 1.05 }, 'io'], [450, {}], [500, {}]],
       w0: dip({ y: -.5 }, 20, 200), w1: dip({ y: -.5 }, 100, 200), w2: dip({ y: -.5 }, 180, 200), w3: dip({ y: -.5 }, 260, 200)
     });
   }
 
   {
-    const node = (x, y, move) => shape(dot(x, y, 2), { move, pivot: [x, y] });
+    const f = fit(114, 60, 20 / 228);
+    const nodes = [[24, 60], [84, 60], [204, 24], [180, 96]].map(p => f(p));
+    const R = 1.58, r = 1.05;
     const links = [
-      [L([6.75, 12], [9, 12]), 'a'],
-      ['M13.25 12C16 12 14.5 6.5 17.25 6.5', 'b'],
-      ['M13.25 12C16 12 14.5 17.5 17.25 17.5', 'b']
+      [f.d('M36 60L72 60'), 'a'],
+      [f.d('M96 60L117 60C135 60 126 24 153 24L192 24'), 'b'],
+      [f.d('M117 60C135 60 126 96 153 96L168 96'), 'b']
     ];
+    /* bold and solid: heavier rings, spread a little so that the links between them still show */
+    const wide = [4.4, 10.3, 19.5, 17.6];
+    const node = ([x, y], i) => {
+      const at = { move: 'n' + i, pivot: [x, y] }, X = wide[i];
+      return [
+        { style: 'line', body: dot(x, y, R), line: nb(dot(x, y, R)), ...at },
+        { style: 'line', fill: ob(dot(X, y, 2.3) + dot(X, y, .85)), ...at },
+        { style: 'solid', solid: dot(X, y, 2.5) + dot(X, y, .55), ...at }
+      ];
+    };
+    const run = (from, ...pts) => travel(...pts.map(([t, X, Y]) => { const p = f([X, Y]), o = f(from); return [t, n(p[0] - o[0]), n(p[1] - o[1])]; }));
+    const dots = (from, move) => ({ extra: true, tone: 2, move, fill: dot(...f(from), 1.4) });
     add('n8n', 'A signal runs from the first node, splits and reaches the last two', 'automation, workflow, nodes, integration, pipeline, flow, low code, logo', [
-      plate(rect(2, 3.5, 22, 20.5, 4)),
-      ...links.map(([d]) => ink(d, { tone: 2 }, 1.75)),
-      node(4.75, 12, 'n0'), node(11, 12, 'n1'), node(19.25, 6.5, 'n2'), node(19.25, 17.5, 'n3'),
-      dotAt(6.5, 12, 's', 1.6), dotAt(13, 12, 'up', 1.6), dotAt(13, 12, 'down', 1.6)
+      ...links.map(([d]) => ({ style: 'line', line: nb(d), tone: 2 })),
+      /* bold and solid links stop short of the holes, or their width would fill them */
+      ...['M6.6 12L8 12', 'M12.5 12C14 12 13.2 8.85 15.4 8.85L17.2 8.85', 'M12.5 12C14 12 13.2 15.15 15.3 15.15'].flatMap(d => [
+        { style: 'line', line: ob(d), tone: 2 },
+        { style: 'solid', solid: d, width: 2, tone: 2 }
+      ]),
+      ...nodes.flatMap(node),
+      dots([36, 60], 's'), dots([117, 60], 'up'), dots([117, 60], 'down')
     ], {
-      s: travel([50, 0, 0], [140, 2.75, 0]),
-      up: travel([200, 0, 0], [250, 1.8, -1], [300, 2.3, -4.3], [360, 4.5, -5.5]),
-      down: travel([200, 0, 0], [250, 1.8, 1], [300, 2.3, 4.3], [360, 4.5, 5.5]),
-      n0: dip({ s: 1.1 }, 0, 100), n1: dip({ s: 1.3 }, 150, 100), n2: dip({ s: 1.12 }, 340, 130), n3: dip({ s: 1.12 }, 340, 130)
+      s: run([36, 60], [50, 36, 60], [140, 72, 60]),
+      up: run([117, 60], [200, 117, 60], [260, 133, 42], [310, 153, 24], [360, 192, 24]),
+      down: run([117, 60], [200, 117, 60], [260, 133, 78], [310, 153, 96], [360, 168, 96]),
+      n0: dip({ s: 1.1 }, 0, 100), n1: dip({ s: 1.25 }, 150, 100), n2: dip({ s: 1.12 }, 340, 130), n3: dip({ s: 1.12 }, 340, 130)
     });
   }
 
   {
-    const head = 'M5.5 21.5V17.5C4.25 15.5 4.25 13 6 11.5C7 9 9 8 12 8S17 9 18 11.5C19.75 13 19.75 15.5 18.5 17.5V21.5';
-    const ear = x => pick(`M${x - 1.75} 9.5C${x - 2.25} 5.5 ${x - 1.5} 2 ${x} 2S${x + 2.25} 5.5 ${x + 1.75} 9.5Z`, `M${x - 1.75} 9.5V4.25L${x - .75} 2H${x + .75}L${x + 1.75} 4.25V9.5Z`);
-    const eyes = [[dot(8.75, 13, 1.1), 'blink', [12, 13]], [dot(15.25, 13, 1.1), 'blink', [12, 13]]];
-    const nose = 'M9 17a3 2.25 0 1 0 6 0a3 2.25 0 1 0-6 0Z';
+    const f = fit(323, 427, 20 / 854);
+    const d = str => f.d(str);
+    const earL = 'M100 240C92 180 92 115 108 75C120 38 135 25 150 25C175 25 205 90 210 215';
+    const earR = 'M546 240C554 180 554 115 538 75C526 38 511 25 496 25C471 25 441 90 436 215';
+    const sideL = 'M45 840C35 800 45 750 68 712C74 695 70 680 52 660C25 610 25 525 62 472C28 440 20 400 30 360C40 300 62 265 100 240';
+    const sideR = 'M601 840C611 800 601 750 578 712C572 695 576 680 594 660C621 610 621 525 584 472C618 440 626 400 616 360C606 300 584 265 546 240';
+    const brow = 'M210 215C245 160 285 133 323 133C361 133 401 160 436 215';
+    const base = 'M100 240C130 215 170 208 210 215M436 215C476 208 516 215 546 240';
+    const sil = 'M45 840C35 800 45 750 68 712C74 695 70 680 52 660C25 610 25 525 62 472C28 440 20 400 30 360C40 300 62 265 100 240C92 180 92 115 108 75C120 38 135 25 150 25C175 25 205 90 210 215C245 160 285 133 323 133C361 133 401 160 436 215C441 90 471 25 496 25C511 25 526 38 538 75C554 115 554 180 546 240C584 265 606 300 616 360C626 400 618 440 584 472C621 525 621 610 594 660C576 680 572 695 578 712C601 750 611 800 601 840Z';
+    const muzzle = d('M323 375C390 375 440 415 440 461C440 515 395 547 323 547C251 547 206 515 206 461C206 415 256 375 323 375Z');
+    const eyes = [f([158, 395]), f([488, 395])];
+    const nose = d('M300 440C310 432 318 440 323 444C328 440 336 432 346 440C358 452 342 460 335 468L335 488M335 468M300 440C288 452 304 460 311 468L311 488');
     add('ollama', "The llama's ears twitch in turn and its eyes blink", 'llama, local models, ai, run models, animal, alpaca, offline, logo', [
-      { line: head, body: head + 'Z', solid: head + 'Z' + nose, cuts: holes(eyes) },
-      shape(ear(8.25), { tone: 2, move: 'l', pivot: [8.25, 9.5] }),
-      shape(ear(15.75), { tone: 2, move: 'r', pivot: [15.75, 9.5] }),
-      stroke(nose, { tone: 2 }),
-      ...eyes.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move, pivot, fill: d })),
-      ...inlay(eyes)
+      { style: 'line', body: d(sil) },
+      { style: 'line', line: nb(d(sideL) + d(sideR) + d(brow) + d(base)) },
+      { style: 'solid', solid: d(sideL) + d(sideR) + d(brow) + d(base), width: 1.5 },
+      ...thick(d(sideL) + d(sideR) + d(brow) + d(base), 1.7),
+      ...[[earL, 'l', f([155, 225])], [earR, 'r', f([491, 225])]].flatMap(([ear, move, pivot]) => [
+        { style: 'line', line: nb(d(ear)), tone: 2, move, pivot },
+        { style: 'solid', solid: d(ear), width: 1.5, tone: 2, move, pivot },
+        ...thick(d(ear), 1.6, { tone: 2, move, pivot })
+      ]),
+      { style: 'line', line: nb(muzzle), tone: 2 },
+      { style: 'solid', solid: muzzle, width: 1.5, tone: 2 },
+      ...thick(muzzle, 1.2, { tone: 2 }),
+      { fill: nb(nose), tone: 2 },
+      { style: 'line', fill: ob(dot(12, f([0, 462])[1], .65)), tone: 2 },
+      ...eyes.map(([x, y]) => ({ tone: 2, move: 'blink', pivot: [12, y], fill: dot(x, y, .85) }))
     ], {
-      l: [[0, {}, 'out'], [60, { r: -18 }, 'io'], [120, { r: 4 }, 'io'], [180, {}], [500, {}]],
-      r: [[0, {}], [160, {}, 'out'], [220, { r: 18 }, 'io'], [280, { r: -4 }, 'io'], [340, {}], [500, {}]],
+      l: [[0, {}, 'out'], [60, { r: -14 }, 'io'], [120, { r: 4 }, 'io'], [180, {}], [500, {}]],
+      r: [[0, {}], [160, {}, 'out'], [220, { r: 14 }, 'io'], [280, { r: -4 }, 'io'], [340, {}], [500, {}]],
       blink: dip({ sy: .1 }, 340, 130)
     });
   }
 
   {
-    const eyes = [[dot(9.75, 11.5, 1.1), 'eyes', [12, 11.5]], [dot(14.25, 11.5, 1.1), 'eyes', [12, 11.5]]];
-    const claw = k => {
-      const X = v => 12 + k * v;
-      return pick(`M${X(6)} 11C${X(7.5)} 7.5 ${X(10.5)} 8.5 ${X(10)} 12L${X(8)} 11.75L${X(9.75)} 14C${X(8.5)} 15.5 ${X(6.75)} 14.5 ${X(6)} 13Z`,
-        `M${X(6)} 11L${X(7.25)} 8.75H${X(8.5)}L${X(9.5)} 10.25L${X(8)} 12L${X(9.5)} 13.5L${X(8.5)} 15H${X(7.25)}L${X(6)} 13Z`);
-    };
+    const f = fit(60, 57.5, 20 / 116);
+    const body = f.d('M60 10C30 10 15 35 15 55C15 75 30 95 45 100L45 110L55 110L55 100C55 100 60 102 65 100L65 110L75 110L75 100C90 95 105 75 105 55C105 35 90 10 60 10Z');
+    const clawL = f.d('M20 45C5 40 0 50 5 60C10 70 20 65 25 55C28 48 25 45 20 45Z');
+    const clawR = f.d('M100 45C115 40 120 50 115 60C110 70 100 65 95 55C92 48 95 45 100 45Z');
+    const eyes = [f([45, 35]), f([75, 35])];
+    const cut = eyes.map(([x, y]) => [dot(x, y, 1.1), 'eyes', [12, y]]);
     add('openclaw', 'The two claws snap while the feelers sway', 'claw, lobster, crab, ai agent, assistant, pincers, open source, logo', [
-      shape(C(12, 12.5, 6.25), { cuts: holes(eyes) }),
-      shape(claw(-1), { tone: 2, move: 'cl', pivot: [6, 12] }),
-      shape(claw(1), { tone: 2, move: 'cr', pivot: [18, 12] }),
-      ink('M9.5 6.5Q8.5 2.5 5.5 3', { move: 'fl', pivot: [9.5, 6.5] }, 1.75),
-      ink('M14.5 6.5Q15.5 2.5 18.5 3', { move: 'fr', pivot: [14.5, 6.5] }, 1.75),
-      ink(s => L([9.75, 18.5], [9.75, 21.5]) + L([14.25, 18.5], [14.25, 21.5]), {}, 2),
-      ...eyes.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move, pivot, fill: d })),
-      ...inlay(eyes)
+      shape(body, { cuts: holes(cut) }),
+      shape(clawL, { tone: 2, move: 'cl', pivot: f([23, 52]) }),
+      shape(clawR, { tone: 2, move: 'cr', pivot: f([97, 52]) }),
+      ink(f.d('M45 15Q35 5 30 8'), { move: 'fl', pivot: f([45, 15]) }, 1.2),
+      ink(f.d('M75 15Q85 5 90 8'), { move: 'fr', pivot: f([75, 15]) }, 1.2),
+      ...eyes.map(([x, y]) => ({ style: 'line', tone: 2, move: 'eyes', pivot: [12, y], fill: dot(x, y, 1.1) })),
+      ...inlay(cut)
     ], {
-      cl: [[0, {}, 'out'], [90, { r: 15 }, 'in'], [150, { r: -14 }, 'out'], [260, { r: 15 }, 'in'], [320, { r: -14 }, 'io'], [430, {}], [500, {}]],
-      cr: [[0, {}, 'out'], [90, { r: -15 }, 'in'], [150, { r: 14 }, 'out'], [260, { r: -15 }, 'in'], [320, { r: 14 }, 'io'], [430, {}], [500, {}]],
+      cl: [[0, {}, 'out'], [90, { r: 10 }, 'in'], [150, { r: -10 }, 'out'], [260, { r: 10 }, 'in'], [320, { r: -10 }, 'io'], [430, {}], [500, {}]],
+      cr: [[0, {}, 'out'], [90, { r: -10 }, 'in'], [150, { r: 10 }, 'out'], [260, { r: -10 }, 'in'], [320, { r: 10 }, 'io'], [430, {}], [500, {}]],
       fl: [[0, {}, 'io'], [130, { r: -14 }, 'io'], [300, { r: 10 }, 'io'], [450, {}], [500, {}]],
       fr: [[0, {}, 'io'], [130, { r: -10 }, 'io'], [300, { r: 14 }, 'io'], [450, {}], [500, {}]],
       eyes: dip({ sy: .2 }, 300, 130)
@@ -258,100 +414,116 @@
   }
 
   {
-    const outer = rect(4.5, 2.5, 19.5, 21.5, 2), cell = rect(9.75, 11.25, 14.25, 15.75, .5);
+    const outer = rect(4, 2, 20, 22, .4), hole = rect(8, 6, 16, 18, .3);
+    const frame = s => outer(s) + hole(s);
     add('opencode', 'The inner block fills from the bottom like a cursor cell', 'ai, coding agent, terminal, editor, developer, open source, cursor block, logo', [
-      { line: outer, body: s => outer(s) + rect(8.5, 7, 15.5, 17, .75)(s), solid: s => outer(s) + rect(8.25, 6.5, 15.75, 17.25, .75)(s) },
-      stroke(rect(8.5, 7, 15.5, 17, .75)),
-      { style: 'line', tone: 2, move: 'fill', pivot: [12, 17], fill: rect(8.5, 11.5, 15.5, 17, .5) },
-      { style: 'solid', tone: 2, move: 'fill', pivot: [12, 15.75], solid: cell }
-    ], { fill: [[0, {}, 'io'], [140, { sy: .15 }, 'io'], [190, { sy: .15 }, 'io'], [370, { sy: 1.12 }, 'io'], [450, {}], [500, {}]] });
+      { line: frame, body: frame, solid: frame },
+      { style: 'line', tone: 2, move: 'fill', pivot: [12, 18], fill: rect(8, 10, 16, 18, .3) },
+      { style: 'solid', tones: ['normal'], move: 'fill', pivot: [12, 17.2], solid: rect(8.8, 10, 15.2, 17.2, .3) },
+      { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, move: 'fill', pivot: [12, 18], solid: rect(8, 10, 16, 18, .3) }
+    ], { fill: [[0, {}, 'io'], [140, { sy: .15 }, 'io'], [190, { sy: .15 }, 'io'], [370, { sy: 1.1 }, 'io'], [450, {}], [500, {}]] });
   }
 
   {
-    const up = soft([[15.5, 2.75], [21.25, 6.5], [15.5, 10.25]], 1.5, .8), down = soft([[15.5, 13.75], [21.25, 17.5], [15.5, 21.25]], 1.5, .8);
+    const f = fit(256, 249, 18.2 / 511);
+    const up = f.d('M0 205C15 205 55 198 85 180C120 158 140 135 190 108C255 72 310 76 357 76L357 33L511 121L357 210L357 166C320 166 280 166 240 190C215 205 200 218 175 249C200 280 215 293 240 308C280 332 320 332 357 332L357 288L508 376L357 465L357 422C310 422 255 426 190 390C140 363 120 340 85 318C55 300 15 294 0 294Z');
+    const tipU = f.d('M357 33L511 121L357 210Z'), tipD = f.d('M357 288L508 376L357 465Z');
+    const trunk = f.d('M0 205C15 205 55 198 85 180C120 158 140 135 190 108C255 72 310 76 357 76L357 166C320 166 280 166 240 190C215 205 200 218 175 249C200 280 215 293 240 308C280 332 320 332 357 332L357 422C310 422 255 426 190 390C140 363 120 340 85 318C55 300 15 294 0 294Z');
+    const dots = (X, Y, move) => ({ extra: true, tone: 2, move, fill: dot(...f([X, Y]), 1.6) });
+    const run = (from, ...pts) => travel(...pts.map(([t, X, Y]) => { const p = f([X, Y]), o = f(from); return [t, n(p[0] - o[0]), n(p[1] - o[1])]; }));
     add('openrouter', 'A signal comes in on the single path and leaves by both arrows', 'ai, model routing, api gateway, split, fork, arrows, language models, logo', [
-      plate(rect(2, 2, 22, 22, 5)),
-      ink(L([2.5, 12], [7, 12]), {}, 3.5),
-      ink('M7 12C11.5 12 10.5 6.5 15.5 6.5', {}, 3.5),
-      ink('M7 12C11.5 12 10.5 17.5 15.5 17.5', {}, 3.5),
-      shape(up, { tone: 2, move: 'h', pivot: [15.5, 6.5] }),
-      shape(down, { tone: 2, move: 'h', pivot: [15.5, 17.5] }),
-      dotAt(3, 12, 's', 2.4), dotAt(7, 12, 'up', 2.4), dotAt(7, 12, 'down', 2.4)
+      { style: 'line', body: up, line: up },
+      { style: 'solid', solid: trunk },
+      shape(tipU, { style: 'solid', tone: 2, move: 'h', pivot: f([357, 121]) }),
+      shape(tipD, { style: 'solid', tone: 2, move: 'h', pivot: f([357, 376]) }),
+      dots(20, 249, 's'), dots(175, 249, 'up'), dots(175, 249, 'down')
     ], {
-      s: travel([40, 0, 0], [150, 4, 0]),
-      up: travel([150, 0, 0], [210, 3.3, -1.3], [270, 5, -4.7], [330, 8.5, -5.5]),
-      down: travel([150, 0, 0], [210, 3.3, 1.3], [270, 5, 4.7], [330, 8.5, 5.5]),
-      h: spring({ s: .8 }, { s: 1.05 }, 320, 180)
+      s: run([20, 249], [40, 20, 249], [150, 175, 249]),
+      up: run([175, 249], [150, 175, 249], [210, 220, 165], [270, 300, 121], [330, 430, 121]),
+      down: run([175, 249], [150, 175, 249], [210, 220, 333], [270, 300, 377], [330, 430, 377]),
+      h: spring({ s: .8 }, { s: 1.02 }, 320, 180)
     });
   }
 
   {
-    /* three equal bent bands: a side of the middle triangle, a spoke out, two sides of the hexagon to where the next begins */
-    const H = i => polar(9.75, i * 60), T = k => polar(4.25, k * 120 + 60);
-    const arm = k => s => P([T(k + 1), T(k), H(2 * k), H(2 * k + 1), H(2 * k + 2)], s ? .6 : 1.25, false);
-    const hex = poly([0, 1, 2, 3, 4, 5].map(H), 1.5);
-    /* solid: the same figure cut out of a filled hexagon, each cut stopping short of the next one and of the rim */
-    const toward = (a, b, f) => [n(a[0] + (b[0] - a[0]) * f), n(a[1] + (b[1] - a[1]) * f)];
-    const slits = [0, 1, 2].map(k => [band([toward(T(k + 1), T(k), .24), T(k), toward(T(k), H(2 * k), .7)], 1.5), 'a' + k, H(2 * k)]);
-    const moves = {};
-    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 6 }, 'io'], [220 + k * 60, { r: -3 }, 'io'], [320 + k * 60, {}], [500, {}]];
-    const middle = poly([0, 1, 2].map(T), .5);
+    const f = fit(12, 12, 19 / 22);
+    const q = pts => poly(pts.map(p => f(p)), .35);
+    const outer = q([[11.7, 1], [12.6, 1.34], [13.9, 3.5], [19.5, 3.5], [21.4, 6.6], [20.25, 9.5], [22.9, 14.4], [21.3, 17.6], [18.5, 17.85], [15.7, 22.65], [15, 23], [11.6, 22.9], [10.1, 20.36], [4.2, 20.3], [2.55, 17.3], [3.78, 14.75], [1.2, 10], [1.2, 9], [2.8, 6.3], [5.85, 6.2], [8.7, 1.25], [9.3, 1]]);
+    const hole = q([[9.2, 1.75], [6.2, 6.87], [3.25, 6.87], [9.02, 17.1], [6.15, 17.18], [4.7, 19.7], [10.55, 19.75], [12.05, 22.25], [17.95, 12.1], [19.5, 14.68], [22.3, 14.65], [19.43, 9.48], [20.83, 6.9], [9.18, 6.85], [10.6, 4.23]]);
+    const tri = q([[15.47, 9.77], [12, 15.88], [8.5, 9.8]]);
+    const full = s => outer(s) + hole(s) + tri(s);
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
-      plate(poly([0, 1, 2, 3, 4, 5].map(i => polar(7.75, i * 60)), 1)),
-      ...[0, 1, 2].map(k => stroke(arm(k), { tone: k === 2 ? 2 : 1, move: 'a' + k, pivot: H(2 * k) })),
-      { style: 'solid', solid: hex, cuts: holes(slits) },
-      ...inlay(slits.slice(2))
-    ], moves);
+      { line: (s, b) => b ? '' : outer(s) + hole(s), fill: (s, b) => b ? outer(s) + hole(s) : '', body: full, style: 'line' },
+      { solid: s => outer(s) + hole(s), style: 'solid' },
+      { style: 'line', tone: 2, move: 'a', line: tri, pivot: [12, 11.1] },
+      { style: 'solid', tone: 2, move: 'a', pivot: [12, 11.1], solid: tri }
+    ], { a: [[0, {}], [20, {}, 'io'], [180, { r: 130 }, 'io'], [320, { r: 120 }], [321, {}], [500, {}]] });
   }
 
   {
-    const solidR = s => (s ? 'M4.5 21V3H13.5a6 6 0 0 1 0 12H8.5V21Z' : 'M4.5 20V4Q4.5 3 5.5 3H13.5a6 6 0 0 1 0 12H8.5V20Q8.5 21 7.5 21H5.5Q4.5 21 4.5 20Z') + 'M8.5 6.75V11.25H13.25a2.25 2.25 0 0 0 0-4.5Z';
-    add('recraft', 'The leg of the R swings out and the bowl closes over it', 'ai, image generation, design, vector art, letter r, graphics, illustration, logo', [
-      plate('M8.5 5.5H13a3 3 0 0 1 0 6H8.5Z'),
-      stroke(L([6.5, 21], [6.5, 3.5])),
-      stroke(pick('M6.5 3.5H13a5 5 0 0 1 0 10H6.5', 'M6.5 3.5H13a5 5 0 0 1 0 10H6.5'), { tone: 2, move: 'bowl', pivot: [6.5, 8.5] }),
-      stroke(L([11.5, 13.5], [18, 21]), { move: 'leg', pivot: [11.5, 13.5] }),
-      { style: 'solid', move: 'bowl', pivot: [6.5, 8.5], solid: solidR },
-      { style: 'solid', tone: 2, move: 'leg', pivot: [11.5, 15], solid: poly([[10.75, 16.25], [15.25, 16.25], [20, 21.5], [15.25, 21.5]], .75) }
+    const f = fit(220, 226, 19 / 452);
+    const head = 'M191 0C114 8 119 177 125 227L64 227C44 302 20 377 0 451L184 451L184 321';
+    const bowl = 'L232 326L231 320C374 290 418 114 292 32C260 12 220 -1 191 0Z';
+    const outline = f.d(head + 'C198 357 236 413 254 451L440 451L370 326L232 326L231 320C374 290 418 114 292 32C260 12 220 -1 191 0Z');
+    const lens = f.d('M181 30C228 34 228 257 188 296C140 295 140 34 181 30Z');
+    const stem = f.d(head + bowl), leg = f.d('M184 321C198 357 236 413 254 451L440 451L370 326L232 326Z');
+    const squeeze = { move: 'lens', pivot: f([184, 163]) }, swing = { move: 'leg', pivot: f([232, 326]) };
+    add('recraft', 'The leg of the R swings out while the slot in the bowl narrows', 'ai, image generation, design, vector art, letter r, graphics, illustration, logo', [
+      { style: 'line', body: outline + lens, line: outline },
+      { style: 'line', line: lens, tone: 2, ...squeeze },
+      { style: 'solid', solid: stem + lens },
+      { style: 'solid', solid: leg, tone: 2, ...swing }
     ], {
-      leg: [[0, {}, 'io'], [130, { r: -30 }], [160, { r: -30 }, 'out'], [300, { r: 5 }, 'io'], [390, {}], [500, {}]],
-      bowl: spring({ sx: .85 }, { sx: 1.08 }, 170, 300)
+      lens: [[0, {}, 'io'], [150, { sx: .4 }, 'io'], [310, { sx: 1.1 }, 'io'], [420, {}], [500, {}]],
+      leg: [[0, {}, 'io'], [160, { r: -20 }, 'out'], [300, { r: 0 }, 'io'], [420, {}], [500, {}]]
     });
   }
 
   {
-    const block = (x, y, move, tone) => shape(rect(x, y, x + 8, y + 6, 1.5), { tone, move });
-    const slide = t => spring({ x: -2 }, { x: .7 }, t, 270);
+    const tl = s => s ? 'M3.67 2H12V8.67H3.67Z' : 'M3.67 3.25Q3.67 2 4.92 2H10.75Q12 2 12 3.25V8.67H4.92Q3.67 8.67 3.67 7.42Z';
+    const mid = s => s ? 'M12 8.67H20.33V15.33H12Z' : 'M12 8.67H19.08Q20.33 8.67 20.33 9.92V14.08Q20.33 15.33 19.08 15.33H12Z';
+    const bl = s => s ? 'M3.67 15.33H12V22H3.67Z' : 'M3.67 16.58Q3.67 15.33 4.92 15.33H12V20.75Q12 22 10.75 22H4.92Q3.67 22 3.67 20.75Z';
+    const slide = t => spring({ x: -1.6 }, { x: .5 }, t, 270);
     add('replit', 'The three blocks slide in from the left, top, middle, bottom', 'ide, online editor, coding, cloud development, ai agent, blocks, programming, logo',
-      [block(4.5, 3, 't', 1), block(12.5, 9, 'm', 2), block(4.5, 15, 'b', 1)], { t: slide(0), m: slide(110), b: slide(220) });
+      [shape(tl, { move: 't' }), shape(mid, { tone: 2, move: 'm' }), shape(bl, { move: 'b' })], { t: slide(0), m: slide(110), b: slide(220) });
   }
 
-  add('xai', 'The long stroke slashes down across the short one', 'grok, ai, company, letters, slash, elon musk, research lab, logo', [
-    plate(rect(2, 2, 22, 22, 5)),
-    stroke(L([4, 8.5], [13, 21]), { move: 'hit' }),
-    stroke(L([20, 5.5], [20, 21])),
-    stroke(L([17.5, 4.5], [5, 21]), { tone: 2, move: 'cut' }),
-    { style: 'solid', move: 'hit', solid: s => poly([[2.5, 8.5], [6.75, 8.5], [10, 13], [7.75, 15.75]], .5)(s) + poly([[11.25, 16.5], [15, 21.5], [10.75, 21.5], [9.25, 19.25]], .5)(s) },
-    { style: 'solid', solid: poly([[17.5, 9], [21.5, 5], [21.5, 21.5], [17.5, 21.5]], .75) },
-    { style: 'solid', tone: 2, move: 'cut', solid: poly([[16.5, 4], [20.5, 4], [7.25, 21.5], [3.25, 21.5]], .75) }
-  ], {
-    cut: [[0, {}, 'io'], [150, { x: 1.4, y: -1.9 }, 'in'], [270, { x: -.6, y: .8 }, 'io'], [390, {}], [500, {}]],
-    hit: [[0, {}], [200, {}, 'out'], [270, { x: -1, y: 1 }, 'io'], [340, { x: .4, y: -.4 }, 'io'], [420, {}], [500, {}]]
-  });
+  {
+    const f = fit(421, 297.5, 17.4 / 481);
+    const q = pts => poly(pts.map(p => f(p)), .25);
+    /* bold is each stroke a little wider than the original */
+    const bar = (pts, more, tones) => {
+      const mid = pts.reduce((sum, p) => sum + p[0], 0) / pts.length;
+      const line = q(pts), fat = q(pts.map(([x, y]) => [mid + (x - mid) * 1.12, y]));
+      return [
+        { style: 'line', line: nb(line), body: line, ...more },
+        { style: 'line', fill: ob(fat), tones, ...more },
+        { style: 'solid', solid: line, ...more }
+      ];
+    };
+    add('xai', 'The long stroke slashes down across the short one', 'grok, ai, company, letters, slash, elon musk, research lab, logo', [
+      ...bar([[202, 538], [303.5, 538], [354, 466], [303, 393]], { move: 'hit' }),
+      ...bar([[557, 212], [565, 538], [632, 538], [640, 93]], {}),
+      ...bar([[640, 57], [539, 57], [379, 285], [430, 357]], { tone: 2, move: 'cut' }, FULL),
+      ...bar([[202, 212], [430, 538], [532, 538], [303, 212]], { move: 'hit' })
+    ], {
+      cut: [[0, {}, 'io'], [150, { x: .6, y: -.2 }, 'in'], [270, { x: -.6, y: .8 }, 'io'], [390, {}], [500, {}]],
+      hit: [[0, {}], [200, {}, 'out'], [270, { x: -.2, y: -.5 }, 'io'], [340, { x: .2, y: .1 }, 'io'], [420, {}], [500, {}]]
+    });
+  }
 
   {
-    const still = [[0, {}], [140, {}, 'out'], [240, { x: -1.2, y: -1.2 }, 'io'], [320, { x: -1.2, y: -1.2 }, 'io'], [430, {}], [500, {}]];
+    const f = fit(512, 512, 20 / 1024);
+    const low = f.d('M395 634L736 381C753 369 776 374 784 393C826 494 808 616 724 700C641 784 525 802 419 760L304 814C469 928 671 900 797 773C897 673 928 536 899 413C857 231 909 159 1024 0L883 142L395 634Z');
+    const high = f.d('M325 695C206 581 227 404 328 302C403 226 527 195 634 241L749 187C729 172 702 156 671 144C533 87 368 115 255 228C147 337 113 504 172 647C215 753 144 829 72 905C46 932 21 959 0 987Z');
     add('grok', 'The slash cuts through the ring from below and the two halves part a little', 'xai, ai, chat, assistant, ring, slashed circle, chatbot, logo', [
-      plate(C(12, 12, 6)),
-      stroke('M6.5 16.3A7 7 0 0 1 16.3 6.5', { move: 'u' }),
-      stroke('M17.5 7.7A7 7 0 0 1 7.7 17.5', { move: 'd' }),
-      { style: 'solid', move: 'u', solid: 'M4.3 16.7A9 9 0 0 1 16.7 4.3Z' },
-      { style: 'solid', move: 'd', solid: 'M19.7 7.3A9 9 0 0 1 7.3 19.7Z' },
-      ink(L([3, 21], [21, 3]), { tone: 2, move: 'cut' }, 2)
+      /* the soft part is the disc the ring encloses: a body under the bold ring alone would not show */
+      { style: 'line', body: C(12, 12, 6.5) },
+      shape(high, { move: 'u' }),
+      shape(low, { tone: 2, move: 'd' })
     ], {
-      cut: [[0, {}, 'io'], [100, { x: -.9, y: .9 }, 'in'], [220, { x: 1.2, y: -1.2 }, 'io'], [360, {}], [500, {}]],
-      u: still,
-      d: still.map(([t, v, e]) => [t, v.x ? { x: -v.x, y: -v.y } : v, e])
+      u: [[0, {}, 'io'], [130, { x: .5, y: -.5 }, 'in'], [250, { x: -.2, y: .2 }, 'io'], [360, {}], [500, {}]],
+      d: [[0, {}, 'io'], [130, { x: -.5, y: .5 }, 'in'], [250, { x: .2, y: -.2 }, 'io'], [360, {}], [500, {}]]
     });
   }
 
@@ -367,42 +539,42 @@
   }
 
   {
+    const f = fit(15.05, 20, 18.4 / 39);
     const side = k => {
-      const q = pts => pts.map(([x, y]) => [12 + k * x, y]);
-      const page = pts => s => P(q(pts), s ? .8 : 1, false);
-      const more = { move: k < 0 ? 'l' : 'r', pivot: [12, 12] };
-      return [
-        stroke(page([[0, 8.5], [6.5, 2.5], [6.5, 8.5]]), { ...more, tone: 2 }),
-        stroke(page([[0, 8.5], [9.75, 8.5], [9.75, 16.5], [6.5, 16.5]]), more),
-        stroke(page([[0, 8.5], [6.5, 14.5], [6.5, 21.5], [0, 15.5]]), more),
-        { style: 'solid', tone: 2, ...more, solid: soft(q([[1.25, 7.25], [7.5, 1.75], [7.5, 7.25]]), .75, .6) },
-        { style: 'solid', ...more, solid: poly(q([[1.5, 9], [10.25, 9], [10.25, 17], [7.5, 17], [7.5, 14]]), .5) },
-        { style: 'solid', ...more, solid: soft(q([[1.25, 11.5], [5.75, 15.5], [5.75, 21], [1.25, 16.75]]), .75, .5) }
+      const q = pts => pts.map(([x, y]) => f([15.05 + k * (15.05 - x), y]));
+      const more = { move: k > 0 ? 'r' : 'l', pivot: [12, 12] };
+      const roof = open(q([[4.78, 12.57], [4.78, 2.58], [15.05, 12.57]]));
+      const wing = open(q([[4.78, 27.39], [.5, 27.39], [.5, 12.57], [15.05, 12.57]]));
+      const page = poly(q([[15.05, 12.57], [4.78, 23], [4.78, 37.41], [15.05, 27.07]]));
+      const part = (g, extra) => [
+        { style: 'line', line: nb(g), ...extra },
+        { style: 'solid', solid: g, width: 1.9, ...extra },
+        ...thick(val(g, false), 1.7, extra)
       ];
+      return [...part(roof, { ...more, tone: 2 }), ...part(wing, more), { style: 'line', body: page, ...more }, ...part(page, more)];
     };
-    const flap = [[0, {}, 'in'], [90, { sx: .1 }], [150, { sx: .1 }, 'out'], [330, { sx: 1.02 }, 'io'], [420, {}], [500, {}]];
+    const flap = [[0, {}, 'in'], [90, { sx: .55 }], [150, { sx: .55 }, 'out'], [330, { sx: 1.02 }, 'io'], [420, {}], [500, {}]];
     add('perplexity', 'The page leaves of the mark open outward from the spine', 'ai, search, answer engine, research, book, pages, question, logo', [
-      plate(poly([[12, 8.5], [18.5, 14.5], [18.5, 21.5], [12, 15.5], [5.5, 21.5], [5.5, 14.5]], 1)),
       ...side(-1), ...side(1),
-      stroke(L([12, 2.5], [12, 21.5]), { tone: 2 }),
-      { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: rect(11.35, 2.5, 12.65, 21.5, .5) },
-      { style: 'solid', tones: ['normal'], solid: rect(11.35, 2.5, 12.65, 21.5, .5) }
+      { style: 'line', line: nb(L(f([15.05, .5]), f([15.05, 39.5]))), tone: 2 },
+      { style: 'solid', solid: L(f([15.05, .5]), f([15.05, 39.5])), width: 1.9, tone: 2 },
+      ...thick(L(f([15.05, .5]), f([15.05, 39.5])), 1.7, { tone: 2 })
     ], { l: flap, r: flap });
   }
 
   {
-    const frame = rect(2.5, 2.5, 21.5, 21.5, 4.5);
+    const frame = rect(2, 2, 22, 22, 3.8);
     const star = (x, y, r) => {
-      const k = r * .2;
-      return `M${x} ${y - r}Q${x + k} ${y - k} ${x + r} ${y}Q${x + k} ${y + k} ${x} ${y + r}Q${x - k} ${y + k} ${x - r} ${y}Q${x - k} ${y - k} ${x} ${y - r}Z`;
+      const k = r * .16;
+      return `M${x} ${n(y - r)}Q${n(x + k)} ${n(y - k)} ${n(x + r)} ${y}Q${n(x + k)} ${n(y + k)} ${x} ${n(y + r)}Q${n(x - k)} ${n(y + k)} ${n(x - r)} ${y}Q${n(x - k)} ${n(y - k)} ${x} ${n(y - r)}Z`;
     };
-    const list = [[star(9.75, 10.25, 4.25), 's1', [9.75, 10.25]], [star(16.25, 8, 2.75), 's2', [16.25, 8]], [rect(6.5, 16.25, 17.5, 18.25, .75), 'bar', [6.5, 17.25]]];
+    const list = [[star(9.25, 10.4, 4.75), 's1', [9.25, 10.4]], [star(15.85, 7.55, 3), 's2', [15.85, 7.55]], [star(15.85, 14.1, 2), 's3', [15.85, 14.1]], [rect(4.75, 17.3, 19.3, 19.4, .5), 'bar', [12, 18.35]]];
     add('genspark', 'The stars twinkle in turn over the bar as it fills', 'ai, agent, search, sparkles, stars, assistant, workspace, logo', [
-      { line: frame, body: frame, solid: frame, cuts: holes(list) },
-      ...list.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move, pivot, fill: d })),
-      ...inlay(list)
+      { line: frame, body: frame, solid: frame, cuts: holes(list).map(c => c.move === 's3' ? { d: c.d } : c) },
+      ...list.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move: move === 's3' ? undefined : move, pivot, fill: d })),
+      ...inlay(list.map(([d, move, pivot]) => [d, move === 's3' ? undefined : move, pivot]))
     ], {
-      s1: dip({ s: .35, r: 45 }, 20, 200), s2: dip({ s: .3, r: 45 }, 190, 200),
+      s1: dip({ s: .35, r: 45 }, 20, 200), s2: dip({ s: .3, r: 45 }, 150, 200),
       bar: [[0, {}], [90, { sx: .35 }, 'io'], [140, { sx: .35 }, 'io'], [420, {}], [500, {}]]
     });
   }
@@ -419,35 +591,36 @@
   }
 
   {
-    const hex = s => P([[12, 2.25], [20.75, 7.25], [20.75, 16.75], [12, 21.75], [3.25, 16.75], [3.25, 7.25]], s ? .4 : 1.5);
-    const arrow = soft([[5.5, 8.25], [18.75, 8.25], [12.5, 19], [12.25, 12.25]], 1, .4);
+    const f = fit(233.4, 266, 20 / 532);
+    const hex = poly([[233.4, 0], [466.7, 134], [466.7, 398], [233.4, 532], [0, 398], [0, 134]].map(p => f(p)), .6);
+    const arrow = poly([[26, 141], [444, 141], [450, 152], [238, 508], [233, 505], [233, 261], [25, 146]].map(p => f(p)), .3);
+    const cut = [[arrow, 'fold', f([233, 141])]];
     add('cursor', 'The facet of the cube folds open to the pointer shape', 'ai, code editor, ide, cube, pointer, coding, developer, logo', [
-      { line: hex, body: hex, solid: hex, cuts: holes([[arrow, 'fold', [12, 8.25]]]) },
-      stroke(soft([[3.5, 7.25], [20.5, 7.25], [12, 21.25], [12, 12]], 2, .8), { tone: 2, move: 'fold', pivot: [12, 7] }),
-      ...inlay([[arrow, 'fold', [12, 8.25]]])
+      { line: hex, body: hex, solid: hex, cuts: holes(cut) },
+      { style: 'line', tone: 2, move: 'fold', pivot: f([233, 141]), line: arrow },
+      ...inlay(cut)
     ], { fold: [[0, {}, 'in'], [120, { sy: .4 }, 'io'], [160, { sy: .4 }, 'io'], [340, { sy: 1.02 }, 'io'], [430, {}], [500, {}]] });
   }
 
   {
-    const frame = rect(2, 2, 22, 22, 5);
-    const bend = (x, y) => Array.from({ length: 9 }, (_, i) => {
-      const t = (i * 22.5 - 135) * Math.PI / 180;
-      return [n(x + 2.12 * Math.cos(t)), n(y + 2.12 * Math.sin(t))];
-    });
-    const list = [
-      [band([[5.5, 11.5], ...bend(12, 8), [9, 14]], 1.7)],
-      [band([...bend(15.75, 11.75), [13, 17.5], [14, 19]], 1.7)]
-    ];
+    const f = fit(92, 94, .121);
+    const d = str => f.d(str);
+    /* the mark's three strokes; arcs have radius 24 of 180 */
+    const R = n(24 * .127), r = n(8 * .127);
+    const at = (x, y) => f([x, y]).join(' ');
+    const one = `M${at(18, 84.85)}L${at(85.9, 16.97)}A${R} ${R} 0 0 1 ${at(119.85, 16.97)}A${R} ${R} 0 0 1 ${at(119.85, 50.9)}L${at(68.6, 102.18)}`;
+    const two = `M${at(102.85, 33.94)}L${at(52.65, 84.15)}A${R} ${R} 0 0 0 ${at(52.65, 118.09)}A${R} ${R} 0 0 0 ${at(86.6, 118.09)}L${at(136.8, 67.9)}`;
+    const three = `M${at(119.85, 50.9)}A${R} ${R} 0 0 1 ${at(153.8, 50.9)}L${at(154.15, 51.25)}A${R} ${R} 0 0 1 ${at(154.15, 85.19)}L${at(92.7, 146.6)}A${r} ${r} 0 0 0 ${at(92.7, 157.9)}L${at(105.3, 170.5)}`;
+    const run = (from, ...pts) => travel(...pts.map(([t, X, Y]) => { const p = f([X, Y]), o = f(from); return [t, n(p[0] - o[0]), n(p[1] - o[1])]; }));
     add('model-context-protocol', 'The looped line threads itself from end to end', 'mcp, anthropic, ai tools, integration, connector, standard, context, logo', [
-      plate(C(12, 12, 7)),
-      stroke('M3 11.5L10.25 4.25a2.83 2.83 0 0 1 4 4L8.5 14', {}),
-      stroke('M14.25 8.25a2.83 2.83 0 0 1 4 4L12 18.5Q11 19.5 12 20.5L13.25 21.75', { tone: 2 }),
-      { style: 'solid', solid: frame, cuts: [...holes(list), { extra: true, d: C(5.5, 11.5, 1.6), move: 'run2' }] },
-      ...inlay([list[1]]),
-      { extra: true, tone: 2, style: 'line', move: 'run', fill: C(3, 11.5, 1.9) }
+      ...[[one, 1], [two, 1], [three, 2]].flatMap(([line, tone]) => [
+        { style: 'line', line: nb(line), body: line === one ? line : undefined, tone },
+        { style: 'solid', solid: line, width: 2, tone },
+        ...thick(line, 1.7, { tone })
+      ]),
+      { extra: true, tone: 2, move: 'run', fill: dot(...f([18, 85]), 1.7) }
     ], {
-      run: travel([30, 0, 0], [110, 7.25, -7.25], [150, 10, -7], [190, 11.25, -3.25], [230, 5.5, 2.5], [270, 11.25, -3.25], [310, 15, -1], [350, 15, 1.5], [400, 9, 7], [440, 8.5, 9], [470, 10, 10]),
-      run2: travel([30, 0, 0], [110, 5, -5], [150, 7, -5.5], [190, 8.5, -3.5], [230, 3.5, 2.5], [270, 8.75, -1.25], [310, 11.75, -1.25], [350, 11.75, 1.75], [420, 7.5, 6], [460, 8.5, 7.5])
+      run: run([18, 85], [30, 18, 85], [110, 86, 17], [150, 120, 17], [190, 120, 51], [250, 154, 51], [300, 154, 85], [360, 93, 147], [420, 93, 158], [460, 105, 170])
     });
   }
 }
