@@ -216,7 +216,7 @@
     const claw = k => {
       const X = v => 12 + k * v;
       return pick(`M${X(6)} 11C${X(7.5)} 7.5 ${X(10.5)} 8.5 ${X(10)} 12L${X(8)} 11.75L${X(9.75)} 14C${X(8.5)} 15.5 ${X(6.75)} 14.5 ${X(6)} 13Z`,
-        `M${X(6)} 11L${X(7.25)} 8.75H${X(8.75)}L${X(10)} 10.25V12L${X(8)} 11.75L${X(10)} 12.75V13.75L${X(8.5)} 15H${X(7.25)}L${X(6)} 13Z`);
+        `M${X(6)} 11L${X(7.25)} 8.75H${X(8.5)}L${X(9.5)} 10.25V12L${X(8)} 11.75L${X(10)} 12.75V13.75L${X(8.5)} 15H${X(7.25)}L${X(6)} 13Z`);
     };
     add('openclaw', 'The two claws snap while the feelers sway', 'claw, lobster, crab, ai agent, assistant, pincers, open source, logo', [
       shape(C(12, 12.5, 6.25), { cuts: holes(eyes) }),
@@ -228,8 +228,8 @@
       ...eyes.map(([d, move, pivot]) => ({ style: 'line', tone: 2, move, pivot, fill: d })),
       ...inlay(eyes)
     ], {
-      cl: [[0, {}, 'out'], [90, { r: 22 }, 'in'], [150, { r: -14 }, 'out'], [260, { r: 22 }, 'in'], [320, { r: -14 }, 'io'], [430, {}], [500, {}]],
-      cr: [[0, {}, 'out'], [90, { r: -22 }, 'in'], [150, { r: 14 }, 'out'], [260, { r: -22 }, 'in'], [320, { r: 14 }, 'io'], [430, {}], [500, {}]],
+      cl: [[0, {}, 'out'], [90, { r: 15 }, 'in'], [150, { r: -14 }, 'out'], [260, { r: 15 }, 'in'], [320, { r: -14 }, 'io'], [430, {}], [500, {}]],
+      cr: [[0, {}, 'out'], [90, { r: -15 }, 'in'], [150, { r: 14 }, 'out'], [260, { r: -15 }, 'in'], [320, { r: 14 }, 'io'], [430, {}], [500, {}]],
       fl: [[0, {}, 'io'], [130, { r: -14 }, 'io'], [300, { r: 10 }, 'io'], [450, {}], [500, {}]],
       fr: [[0, {}, 'io'], [130, { r: -10 }, 'io'], [300, { r: 14 }, 'io'], [450, {}], [500, {}]],
       eyes: dip({ sy: .2 }, 300, 130)
@@ -270,7 +270,7 @@
     const hex = poly([0, 1, 2, 3, 4, 5].map(k => polar(10.5, k * 60 + 30)), 1.5);
     const slits = [0, 1, 2].map(k => [band([[16.75, 8.15], [18.75, 7.6]].map(p => turn(p, k * 120)), 1.6), 'a' + k, turn([15.5, 8.5], k * 120)]);
     const moves = {};
-    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 18 }, 'io'], [220 + k * 60, { r: -6 }, 'io'], [320 + k * 60, {}], [500, {}]];
+    for (let k = 0; k < 3; k++) moves['a' + k] = [[0, {}], [1 + k * 60, {}, 'io'], [100 + k * 60, { r: 10 }, 'io'], [220 + k * 60, { r: -4 }, 'io'], [320 + k * 60, {}], [500, {}]];
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
       plate(corners(.6)),
       ...[0, 1, 2].map(k => stroke(arm(k), { tone: k === 2 ? 2 : 1, move: 'a' + k, pivot: turn([15.5, 8.5], k * 120) })),
