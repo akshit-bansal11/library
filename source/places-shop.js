@@ -368,7 +368,7 @@
   {
     const shape = (x, y, X, Y) => P_([[x + 2.25, y], [X - 2.25, y], [X, Y], [x, Y]], 1);
     const bar = (m, x, y, tone) => {
-      const X = x + 8.5, Y = y + 7.5, slot = B(x + 2.75, y + 3, x + 5.75, y + 4.75, .8);
+      const X = x + 8.25, Y = y + 7.5, slot = B(x + 2.75, y + 3, x + 5.75, y + 4.75, .8);
       return { move: m, pivot: [x + 4.25, Y], parts: [
         { tone, line: shape(x, y, X, Y), body: shape(x, y, X, Y), solid: shape(x - .5, y - .75, X + .5, Y + .75), cuts: [{ d: slot }] },
         { tone: 3, tones: DUO, style: 'solid', solid: slot }
@@ -377,7 +377,7 @@
     const give = [[0, {}], [500, {}, 'out'], [580, { sy: .9, sx: 1.04 }, 'io'], [700, { sy: 1.03 }, 'io'], [780, {}], [1200, {}]];
     const star = 'M19 2.5Q19.5 6 22.5 6.5Q19.5 7 19 10.5Q18.5 7 15.5 6.5Q18.5 6 19 2.5Z';
     add('gold-bars', 'The top bar is set on the two below and a glint opens over it', 'own', 'bullion, ingots, treasure, wealth, reserve, investment, money, finance', 1200, [
-      bar('a', 2, 13.5, 1), bar('b', 13.5, 13.5, 1), bar('top', 7.75, 3, 2),
+      bar('a', 2.25, 13.5, 1), bar('b', 13.5, 13.5, 1), bar('top', 7.75, 3, 2),
       { extra: true, tone: 2, move: 'glint', pivot: [19, 6.5], fill: star }
     ], {
       top: [[0, {}, 'io'], [250, { x: -4, y: -.5, r: -7 }, 'io'], [360, { y: -.5 }, 'in'], [500, { y: 1.5 }, 'out'], [600, { y: -.4 }, 'io'], [720, {}], [1200, {}]],
