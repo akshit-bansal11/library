@@ -161,9 +161,9 @@
 
   /* clapperboard: the arm is drawn closed, then turned open about its hinge */
   {
-    const a = -6 * Math.PI / 180, turn = ([x, y]) => [n(3 + (x - 3) * Math.cos(a) - (y - 11) * Math.sin(a)), n(11 + (x - 3) * Math.sin(a) + (y - 11) * Math.cos(a))];
-    const body = rect(3, 11, 21, 21.5, 2.5), low = rect(3, 12.25, 21, 21.5, 2.5);
-    const arm = poly([[3, 6.5], [21, 6.5], [21, 11], [3, 11]].map(turn), 1);
+    const a = -6 * Math.PI / 180, turn = ([x, y]) => [n(3.5 + (x - 3.5) * Math.cos(a) - (y - 11) * Math.sin(a)), n(11 + (x - 3.5) * Math.sin(a) + (y - 11) * Math.cos(a))];
+    const body = rect(3.5, 11, 20.5, 21.5, 2.5), low = rect(3.5, 12.25, 20.5, 21.5, 2.5);
+    const arm = poly([[3.5, 6.5], [20.5, 6.5], [20.5, 11], [3.5, 11]].map(turn), 1);
     const xs = [6, 12.5];
     const cut = x => P([[x, 6.5], [x + 2.5, 6.5], [x + 5, 11], [x + 2.5, 11]].map(turn));
     add({
@@ -171,13 +171,13 @@
       keys: 'movie, scene, take, film, action, cinema, director, slate',
       parts: [
         { line: body, body, solid: low },
-        { move: 'arm', pivot: [3, 11], parts: [
+        { move: 'arm', pivot: [3.5, 11], parts: [
           { line: arm, body: arm, solid: arm, cuts: xs.map(x => ({ d: cut(x) })) },
           { tone: 2, style: 'line', line: xs.map(x => L(turn([x + 1, 6.5]), turn([x + 3.5, 11]))).join('') },
           { tone: 2, tones: DUO, style: 'solid', solid: xs.map(cut).join('') }
         ] }
       ],
-      moves: { arm: [[0, {}, 'out'], [170, { r: -8 }], [220, { r: -8 }, 'in'], [300, { r: 6 }, 'out'], [350, { r: 2 }, 'in'], [390, { r: 6 }], [430, { r: 6 }, 'io'], [500, {}]] }
+      moves: { arm: [[0, {}, 'out'], [170, { r: -6 }], [220, { r: -6 }, 'in'], [300, { r: 6 }, 'out'], [350, { r: 2 }, 'in'], [390, { r: 6 }], [430, { r: 6 }, 'io'], [500, {}]] }
     });
   }
 
@@ -277,7 +277,7 @@
   {
     const rest = [5, 8, 8, 5];
     const wave = h => s => {
-      const up = i => n(12 - h[i] + (s ? 0 : 2)), dn = i => n(12 + h[i] - (s ? 0 : 2));
+      const up = i => n(14 - h[i]), dn = i => n(10 + h[i]);
       const turn = (x, y, sweep) => `A2 2 0 0 ${sweep} ${x} ${y}`;
       return `M3 12V${up(0)}${turn(7, up(0), 1)}V${dn(1)}${turn(11, dn(1), 0)}V${up(2)}${turn(15, up(2), 1)}V${dn(3)}${turn(19, dn(3), 0)}V12`;
     };
@@ -335,7 +335,7 @@
         { move: 'front', pivot: [8.8, 12], ...shape(l) },
         { tone: 2, move: 'rear', pivot: [17.8, 12], line: r, solid: r, body: inset(rp) }
       ],
-      moves: { rear: shove(150, -2.25), front: shove(210, -1.75) }
+      moves: { rear: shove(150, -2), front: shove(210, -1) }
     });
   }
 
@@ -443,7 +443,7 @@
       return (s ? 'M2.5 19L2.5 14.5' : 'M7 19') + puff(s ? [2.5, 14.5] : [7, 19], [6.5, 10], a) + puff([6.5, 10], [18, 11.5], b) +
         puff([18, 11.5], s ? [21.5, 15.25] : [17.5, 19], c) + (s ? 'L21.5 19Z' : 'Z') + (hole ? shine : '');
     };
-    const swell = hole => [[0, {}, 'io'], [110, { m: puffs([1.3], hole) }, 'io'], [230, { m: puffs([0, 1.5], hole) }, 'io'], [350, { m: puffs([0, 0, 1], hole) }, 'io'], [460, { m: puffs([], hole) }], [500, {}]];
+    const swell = hole => [[0, {}, 'io'], [110, { m: puffs([.6], hole) }, 'io'], [230, { m: puffs([0, 1.2], hole) }, 'io'], [350, { m: puffs([0, 0, .6], hole) }, 'io'], [460, { m: puffs([], hole) }], [500, {}]];
     add({
       name: 'cloud', does: 'The puffs of the cloud swell one after the other as it gathers', src: 'own',
       keys: 'weather, cloudy, overcast, sky, storage, online, sync, server',
@@ -507,8 +507,7 @@
   /* alarm */
   {
     const face = C(12, 13.5, 7.25), legs = L([7, 18.75], [5, 21.25]) + L([17, 18.75], [19, 21.25]);
-    const bell = x => s => s ? `M${x(2.25)} 8.5L${x(2.25)} 3L${x(8.5)} 3Z` : `M${x(2.5)} 8A5.5 5.5 0 0 1 ${x(8)} 2.5Z`;
-    const bl = bell(v => v), br = s => s ? 'M21.75 8.5L21.75 3L15.5 3Z' : 'M21.5 8A5.5 5.5 0 0 0 16 2.5Z';
+        const bl = 'M3 8A3.54 3.54 0 0 1 8 3Z', br = 'M21 8A3.54 3.54 0 0 0 16 3Z';
     const hands = open([[12, 9.5], [12, 13.5], [15, 15.25]]);
     const cut = P([[11, 9], [13, 9], [13, 12.9], [15.9, 14.6], [14.9, 16.3], [11, 14.1]]);
     const jump = x => [[0, {}], [60, {}], [90, { x, sy: 1.6 }], [150, {}], [240, {}], [270, { x, sy: 1.6 }], [330, {}], [500, {}]];
@@ -650,7 +649,7 @@
         { extra: true, tone: 3, move: 'tear', pivot: [21, 10], line: s => page(s) + box(13, 14, 17, 18, R(s, 1)) }
       ],
       moves: {
-        tear: [[0, { o: 0 }], [30, {}, 'in'], [150, { r: 14, y: -2 }, 'out'], [320, { r: 40, y: -10, x: -3, o: 0 }], [500, { o: 0 }]],
+        tear: [[0, { o: 0 }], [30, {}, 'in'], [150, { r: 6, y: -2 }, 'out'], [320, { r: 8, y: -5, o: 0 }], [500, { o: 0 }]],
         next: [[0, {}], [30, { o: 0 }], [220, { o: 0, s: .4 }, 'out'], [360, { s: 1.25 }, 'io'], [440, {}], [500, {}]]
       }
     });
