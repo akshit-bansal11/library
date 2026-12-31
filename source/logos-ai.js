@@ -337,7 +337,12 @@
     const run = (from, ...pts) => travel(...pts.map(([t, X, Y]) => { const p = f([X, Y]), o = f(from); return [t, n(p[0] - o[0]), n(p[1] - o[1])]; }));
     const dots = (from, move) => ({ extra: true, tone: 2, move, fill: dot(...f(from), 1.4) });
     add('n8n', 'A signal runs from the first node, splits and reaches the last two', 'automation, workflow, nodes, integration, pipeline, flow, low code, logo', [
-      ...links.map(([d]) => ink(d, { tone: 2 }, 2)),
+      ...links.map(([d]) => ({ style: 'line', line: nb(d), tone: 2 })),
+      /* bold and solid links stop short of the holes, or their width would fill them */
+      ...['M6.6 12L8 12', 'M12.5 12C14 12 13.2 8.85 15.4 8.85L17.2 8.85', 'M12.5 12C14 12 13.2 15.15 15.3 15.15'].flatMap(d => [
+        { style: 'line', line: ob(d), tone: 2 },
+        { style: 'solid', solid: d, width: 2, tone: 2 }
+      ]),
       ...nodes.flatMap(node),
       dots([36, 60], 's'), dots([117, 60], 'up'), dots([117, 60], 'down')
     ], {
