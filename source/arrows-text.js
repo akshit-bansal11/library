@@ -95,7 +95,7 @@
     add(name, does, `Lucide ${name}, redrawn`, keys, [
       plate,
       { style: 'line', line: arc },
-      { style: 'solid', solid: arc.slice(0, arc.lastIndexOf('H')) + `H${X(9)}`, width: 3.5 },
+      { style: 'solid', solid: arc().replace(/H.*/, `H${X(9)}`), width: 3.5 },
       { style: 'line', tone: 2, move: 'head', line: path(m([[8, 14.5], [4.5, 18], [8, 21.5]]), 1.5) },
       { style: 'solid', tone: 2, move: 'head', solid: poly(m([[9.5, 13], [3, 18], [9.5, 23]]), 1) },
       { extra: true, tone: 2, move: 'bead', pivot: [12, 10.5], fill: C(X(4.5), 10.5, 2) }
