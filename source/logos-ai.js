@@ -82,7 +82,7 @@
     return out;
   };
   /* a drawn line as filled bands w wide, for bold only */
-  const thick = (d, w, more = {}) => sample(d).map(pts => ({ style: 'line', ...more, fill: ob(band(pts, w)) }));
+  const thick = (d, w, more = {}) => sample(d).map(pts => ({ style: 'line', ...more, fill: ob(band(pts, w)(true)) }));
   const ACT_MS = 900;
   const slow = moves => Object.fromEntries(Object.entries(moves).map(([k, v]) => [k, v.map(([t, ...rest]) => [Math.round(t * ACT_MS / 500), ...rest])]));
   const add = (name, does, keys, parts, moves) => icon({ name, does, src: 'own', keys, act: ACT_MS, parts, moves: slow(moves) });
