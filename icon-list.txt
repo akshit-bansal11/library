@@ -391,8 +391,8 @@ tailwindcss|Code logos|L:tailwindcss|The two waves blow one after the other
 vite|Code logos|L:vite|The bolt strikes down and its lower tip flashes
 hero-ui|Code logos|L:heroui|The U rises like a cup and the I drops in beside it
 kibo-ui|Code logos|L:kibo-ui|The two triangles climb toward the corner and knock the arrow
-mintlify|Code logos|L:mintlify|The two lower leaves swing out from the stem and fold back
-passport-js|Code logos|L:passport-js|The four pieces of the P swing apart and join
+mintlify|Code logos|L:mintlify|The two lower leaves swing in from the stem and fold back
+passport-js|Code logos|L:passport-js|The four pieces of the P pull apart and join one after another
 prettier|Code logos|L:prettier|Ragged lines snap into even rows from top to bottom
 eslint|Code logos|L:eslint|The outer hexagon turns a notch round the still inner one, like a nut
 jest|Code logos|L:jest|The bells on the jester cap swing in turn

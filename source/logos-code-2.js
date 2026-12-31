@@ -33,6 +33,8 @@
   ];
   const add = (name, does, keys, parts, moves, act = 900) => icon({ name, does, src: 'own', keys, act, parts, moves });
   const still = (act = 900) => [act, {}];
+  /* a polygon with acute points: in sharp bold they are eased, or the mitre would spike off the grid */
+  const tip = (pts, r = .5) => (s, bold) => P(pts, s ? (bold ? .6 : 0) : r);
   /* points along a chain of cubics [start, c1, c2, end, c1, c2, end, ...] */
   const curve = (p, steps = 8) => {
     const out = [p[0]];
@@ -56,14 +58,14 @@
     const five = [[16.2, 6.75], [7.8, 6.75], [8.2, 11.25], [15.6, 11.25], [15.15, 16], [12, 17], [8.8, 16], [8.65, 14]];
     const real = poly([[6.5, 5.7], [17.55, 5.7], [17.35, 7.85], [8.9, 7.85], [9.1, 10.1], [17.15, 10.1], [16.5, 16.9], [12, 18.15], [7.45, 16.9], [7.2, 13.45], [9.4, 13.45], [9.55, 15.2], [12, 15.85], [14.45, 15.2], [14.75, 12.35], [7.05, 12.35]], .25);
     add('html5', 'The 5 lifts off the shield and stamps back down onto it', 'web, markup, shield, frontend, hypertext, page, code, logo',
-      badge(poly([[3.2, 2], [20.8, 2], [19.2, 20], [12, 22], [4.8, 20]], 1), [{ line: open(five, .4), shape: real, move: 'five', pivot: [12, 17] }]).map((p, i) => i < 2 ? { move: 'shield', parts: [p] } : p),
+      badge(poly([[3.2, 2], [20.8, 2], [19.2, 19.8], [12, 21.8], [4.8, 19.8]], 1), [{ line: open(five, .4), shape: real, move: 'five', pivot: [12, 17] }]).map((p, i) => i < 2 ? { move: 'shield', parts: [p] } : p),
       { five: [[0, {}, 'io'], [260, { y: -1.25, s: 1.1 }, 'in'], [420, { y: .5, sy: .9, sx: 1.05 }, 'out'], [580, { y: -.4 }, 'io'], [720, {}], still()],
-        shield: [[0, {}], [390, {}, 'out'], [470, { y: .4 }, 'io'], [640, {}], still()] });
+        shield: [[0, {}], [390, {}, 'out'], [470, { y: .25 }, 'io'], [640, {}], still()] });
   }
 
   {
     /* the colour splash behind the black square */
-    const splash = poly([[4.9, 2], [11.45, 2.75], [13.35, 5.05], [15.7, 2.3], [22, 7.3], [21.65, 18.9], [13.95, 22], [9.8, 19.3], [3.6, 21.5], [5.2, 16.1], [2.25, 13.75], [3.95, 10.6], [2, 9.9]], .5);
+    const splash = tip([[4.9, 2], [11.45, 2.75], [13.35, 5.05], [15.7, 2.3], [22, 7.3], [21.65, 18.9], [13.95, 22], [9.8, 19.3], [3.6, 21.5], [5.2, 16.1], [2.25, 13.75], [3.95, 10.6], [2.15, 9.9]], .5);
     const gap = rect(5.35, 5.35, 18.65, 18.65, 1.25);
     const serif = [[7.45, 7.3], [9.75, 7.3], [9.75, 8.15], [9.1, 8.15], [9.1, 11.1], [9.75, 11.1], [9.75, 11.95], [7.45, 11.95], [7.45, 11.1], [8.1, 11.1], [8.1, 8.15], [7.45, 8.15]];
     const hook = 'M12.6 7.3H13.65V10.4C13.65 11.5 13 12.05 12 12.05C11.3 12.05 10.8 11.8 10.45 11.35L11.1 10.6C11.35 10.9 11.65 11.1 11.95 11.1C12.4 11.1 12.6 10.8 12.6 10.3Z';
@@ -118,7 +120,7 @@
       ['M9.8 3.3C8.5 4.8 7.8 6.2 7.8 7.9C7.8 11.9 11 15.4 15.6 15.4C18.9 15.4 21.1 13.8 22 11.25C20.8 12.8 19 13.7 17 13.7C12.6 13.7 9.05 10.2 9.05 6.2C9.05 5.1 9.35 4.1 9.8 3.3Z', 2, 'b'],
       ['M13.95 2.4C13.2 3.3 12.75 4.2 12.75 5.2C12.75 7.7 15 9.9 17.75 9.9C19.6 9.9 20.9 8.9 21.45 7.6C20.7 8.4 19.8 8.85 18.7 8.85C15.9 8.85 13.55 6.6 13.55 4.3C13.55 3.6 13.7 3 13.95 2.4Z', 3, 'c']
     ];
-    const sweep = t => [[0, {}], ...(t ? [[t, {}, 'io']] : []), [t + 200, { r: 12 }, 'io'], [t + 420, { r: -3 }, 'io'], [t + 560, {}], ...(t + 560 < 900 ? [still()] : [])];
+    const sweep = t => [[0, {}], ...(t ? [[t, {}, 'io']] : []), [t + 200, { r: 6 }, 'io'], [t + 420, { r: -2 }, 'io'], [t + 560, {}], ...(t + 560 < 900 ? [still()] : [])];
     add('jquery', 'The three waves sweep round one after another', 'javascript, library, dom, waves, swoosh, frontend, script, logo',
       moon.map(([d, tone, move]) => ({ line: d, body: d, solid: d, tone, move, pivot: [15, 9] })),
       { a: sweep(0), b: sweep(140), c: sweep(280) });
@@ -163,34 +165,34 @@
     /* ten rays, each cut to a point towards the middle */
     const moves = {}, parts = [plate(C(12, 12, 8))];
     for (let k = 0; k < 10; k++) {
-      const ray = [[10.5, 2], [13.5, 2], [13.5, 7.1], [12, 9.1], [10.5, 7.1]].map(p => rot(p, [12, 12], k * 36));
+      const ray = [[10.55, 2.25], [13.45, 2.25], [13.5, 7.1], [12, 9.1], [10.5, 7.1]].map(p => rot(p, [12, 12], k * 36));
       const d = poly(ray, .25), move = 'k' + k, tone = 1 + k % 3;
       parts.push({ style: 'line', line: d, tone, move }, { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }, filled(d, { tone, move }));
       const [x, y] = rot([0, -1], [0, 0], k * 36);
-      moves[move] = spr({ x: n(-x * 1.2), y: n(-y * 1.2) }, { x: n(x * .4), y: n(y * .4) }, k * 55, 340);
+      moves[move] = spr({ x: n(-x * 1.2), y: n(-y * 1.2) }, { x: n(x * .15), y: n(y * .15) }, k * 55, 340);
     }
     add('jwt', 'The rays pump in and out in turn round the wheel', 'json web token, auth, token, security, login, spokes, wheel, logo', parts, moves);
   }
 
   add('kibo-ui', 'The two triangles climb toward the corner and knock the arrow', 'components, react, ui kit, shadcn, arrow, design system, blocks, logo', [
-    shape(poly([[2, 12], [8.5, 12], [2, 18.5]], .6), { move: 'p' }),
-    shape(poly([[12, 15.6], [12, 22], [5.6, 22]], .6), { move: 'q' }),
-    shape(poly([[7, 2], [22, 2], [22, 17], [17, 22], [17, 7], [2, 7]], .6), { tone: 2, move: 'head' })
+    shape(tip([[2, 12], [8.5, 12], [2, 18.5]], .6), { move: 'p' }),
+    shape(tip([[12, 15.6], [12, 22], [5.6, 22]], .6), { move: 'q' }),
+    shape(tip([[7, 2], [22, 2], [22, 17], [17, 22], [17, 7], [2, 7]], .6), { tone: 2, move: 'head' })
   ], {
-    p: [[0, {}, 'io'], [240, { x: -.3, y: .3 }, 'in'], [420, { x: 1.5, y: -1.5 }, 'out'], [600, { x: -.2, y: .2 }, 'io'], [740, {}], still()],
-    q: [[0, {}], [60, {}, 'io'], [300, { x: -.3, y: .3 }, 'in'], [480, { x: 1.5, y: -1.5 }, 'out'], [660, { x: -.2, y: .2 }, 'io'], [800, {}], still()],
-    head: [[0, {}], [420, {}, 'out'], [520, { x: .4, y: -.4 }, 'io'], [720, {}], still()]
+    p: [[0, {}, 'io'], [240, { s: .9 }, 'in'], [420, { x: 1.5, y: -1.5 }, 'out'], [600, { s: .97 }, 'io'], [740, {}], still()],
+    q: [[0, {}], [60, {}, 'io'], [300, { s: .9 }, 'in'], [480, { x: 1.5, y: -1.5 }, 'out'], [660, { s: .97 }, 'io'], [800, {}], still()],
+    head: [[0, {}], [420, {}, 'out'], [520, { x: -.6, y: .6 }, 'io'], [720, {}], still()]
   });
 
   {
     /* the hummingbird; a turns the feathered wing about its shoulder */
     const bird = (a = 0) => {
       const W = (x, y) => rot([x, y], [11, 13], a).join(' ');
-      return `M${W(3.8, 4.35)}C${W(7, 5.5)} ${W(10, 7.8)} 11.5 10.45C12 10.8 12.5 10.8 12.8 10.45C13.4 9 14.4 8.1 15.4 8.1C16.1 8.1 16.6 8.5 17 9L22 9.9C20 9.85 18.4 9.9 16.9 10.1C16.6 10.9 15.9 11.8 15.3 12.5C14.9 13.8 14.8 15 14.4 15.5C13.5 16.6 11.5 17.2 10 17.6C8.6 18.1 7.2 18.9 6 19.65L6.35 18.9L5.55 19.05L6.1 18.45L5.25 18.5L5.8 17.9L5.1 17.45C6.5 17 7.9 16.6 8.9 16` +
-        `L${W(5.7, 16.7)}L${W(6, 15.2)}L${W(3.2, 14.6)}L${W(5.1, 13.2)}L${W(2.2, 12.1)}L${W(4.7, 11.1)}L${W(2, 9.4)}L${W(4.7, 9)}L${W(2.6, 6.7)}L${W(5.2, 6.9)}Z`;
+      return `M${W(3.9, 4.5)}C${W(7, 5.5)} ${W(10, 7.8)} 11.5 10.45C12 10.8 12.5 10.8 12.8 10.45C13.4 9 14.4 8.1 15.4 8.1C16.1 8.1 16.6 8.5 17 9L21.5 9.8Q22.2 9.95 21.5 10C19.8 9.9 18.4 9.9 16.9 10.1C16.6 10.9 15.9 11.8 15.3 12.5C14.9 13.8 14.8 15 14.4 15.5C13.5 16.6 11.5 17.2 10 17.6C8.6 18.1 7.2 18.9 6 19.65L6.35 18.9L5.55 19.05L6.1 18.45L5.25 18.5L5.8 17.9L5.1 17.45C6.5 17 7.9 16.6 8.9 16` +
+        `Q${W(5.2, 17.6)} ${W(5.7, 15)}Q${W(2.4, 15.6)} ${W(5, 13.2)}Q${W(1.4, 12.8)} ${W(4.8, 11.1)}Q${W(1.3, 9.4)} ${W(4.9, 9)}Q${W(1.8, 6)} ${W(5.3, 6.9)}Q${W(3.4, 4.3)} ${W(3.9, 4.5)}Z`;
     };
     const eye = C(15.55, 9.35, .65);
-    const beat = f => morph([[130, f(-20)], [260, f(5)], [390, f(-20)], [520, f(5)], [650, f(-14)]]);
+    const beat = f => morph([[130, f(-14)], [260, f(4)], [390, f(-14)], [520, f(4)], [650, f(-10)]]);
     add('latex', 'The hummingbird beats its wing', 'typesetting, tex, document, paper, bird, science, writing, logo', [
       { move: 'bob', parts: [
         { style: 'line', line: bird(), body: bird(), move: 'wing' },
@@ -232,7 +234,7 @@
       { style: 'line', move: 'b', fill: (s, bold) => bold ? dot(s, bold) : '' }
     ], {
       a: spr({ y: .6 }, { y: -.3 }, 240, 500),
-      b: spr({ y: -1.4 }, { y: .5 }, 0, 560)
+      b: spr({ y: -.6 }, { y: .5 }, 0, 560)
     });
   }
 
@@ -256,11 +258,11 @@
     const top = 'M9.4 4.25C10.8 2.8 12.5 2 14.2 2H20.9Q22 2 22 3.1V9.7C22 13 19.4 15.9 16.5 16.5C16.9 14.7 16.6 12.4 15.3 10.5C13.5 8 10.4 7.1 7.5 7.5C7.9 6.2 8.5 5.2 9.4 4.25Z';
     const side = 'M9.4 4.25C7.4 6.5 7 9.3 7.7 11.8C8.3 13.8 7.9 14.7 6.8 15.7L3.7 18.8Q3.4 19 3.2 18.7C2.4 17.4 2 16.1 2 14.7C2 12.6 2.8 10.9 4.2 9.45Z';
     const low = 'M19.8 14.6L14.5 19.9C13 21.3 11.3 22 9.4 22C7.9 22 6.5 21.6 5.3 20.8Q5 20.6 5.2 20.3L8.3 17.2C9.3 16.3 10.5 16 12.1 16.3C14.6 17 17.8 16.7 19.8 14.6Z';
-    add('mintlify', 'The two lower leaves swing out from the stem and fold back', 'documentation, docs, leaf, api reference, developer, writing, knowledge base, logo', [
+    add('mintlify', 'The two lower leaves swing in from the stem and fold back', 'documentation, docs, leaf, api reference, developer, writing, knowledge base, logo', [
       shape(top), shape(side, { tone: 2, move: 'a', pivot: [9.4, 4.25] }), shape(low, { tone: 2, move: 'b', pivot: [19.8, 14.6] })
     ], {
-      a: spr({ r: 7 }, { r: -2 }, 0, 700),
-      b: spr({ r: -7 }, { r: 2 }, 80, 700)
+      a: spr({ r: -6 }, { r: 1 }, 0, 700),
+      b: spr({ r: 5 }, { r: -1 }, 80, 700)
     });
   }
 
@@ -284,17 +286,17 @@
   {
     /* three slanted bars, the outer two with a rounded corner, and the dot; a bold stroke fills them */
     const bars = [
-      ['M5.2 9.9C5.8 9 6.7 8.5 7.6 8.5H8.6L4.7 15.45H2Z', 'a', 1],
-      ['M11.2 8.5H13.4L9.5 15.45H7.3Z', 'b', 2],
-      ['M15.8 8.5H18.4L15.2 14.1C14.7 15 13.6 15.45 12.5 15.45H11.9Z', 'c', 1]
+      [tip([[5.6, 9.1, 1.5], [7.6, 8.5], [8.6, 8.5], [4.7, 15.45], [2.1, 15.45]], .4), 'a', 1],
+      [tip([[11.2, 8.5], [13.4, 8.5], [9.5, 15.45], [7.3, 15.45]], .4), 'b', 2],
+      [tip([[15.8, 8.5], [18.2, 8.5], [14.8, 14.6, 1.5], [12.9, 15.45], [11.9, 15.45]], .4), 'c', 1]
     ];
-    const dot = C(20.6, 10.25, 1.7);
-    const slide = t => spr({ x: -1 }, { x: .6 }, t, 450);
+    const dot = C(20.3, 10.25, 1.6);
+    const slide = t => spr({ x: -.4 }, { x: .4 }, t, 450);
     add('motion', 'The slanted bars dash forward one after another and the dot shoots ahead', 'animation, framer, react, bars, speed, transitions, library, logo', [
-      ...bars.flatMap(([d, move, tone]) => [shape(d, { tone, move }), { style: 'line', tone, move, fill: (s, bold) => bold ? d : '' }]),
+      ...bars.flatMap(([d, move, tone]) => [shape(d, { tone, move }), { style: 'line', tone, move, fill: (s, bold) => bold ? d(s, bold) : '' }]),
       { move: 'dot', line: dot, body: dot, solid: dot, tone: 2 },
       { style: 'line', tone: 2, move: 'dot', fill: (s, bold) => bold ? dot : '' }
-    ], { a: slide(0), b: slide(80), c: slide(160), dot: spr({ x: -1 }, { x: .8 }, 250, 500) });
+    ], { a: slide(0), b: slide(80), c: slide(160), dot: spr({ x: -1 }, { x: .2 }, 250, 500) });
   }
 
   {
@@ -302,20 +304,22 @@
     const dolphin = (a = 0) => {
       const T = (x, y) => rot([x, y], [16, 14.5], a).join(' ');
       return 'M10.9 17.9C9.4 16.6 8.2 15 7.55 13.3C7.1 14.2 7.4 16 6.3 16C5.4 15.8 5.2 14 5.2 12.7C5.2 11.4 5.7 10.4 5.75 9.8C5.5 9.2 4.9 8.7 4.55 7.6C4 5.6 2.5 4.2 2.45 3.4C2.45 2.8 2.8 2.6 3.2 2.65C4.3 2.7 5.2 3.4 5.9 3.95C7.8 3.9 9.3 4.7 10.8 5.9C12.6 7.4 13.5 9 14.2 10.6C14.9 12 15.5 13.5 16.2 14.55' +
-        `C${T(17.2, 15)} ${T(18.6, 15.3)} ${T(20.9, 17.45)}C${T(19.8, 17.7)} ${T(18.6, 17.6)} ${T(17.65, 18.1)}C${T(18.7, 20.1)} ${T(20.2, 19.8)} ${T(21.9, 21.7)}`;
+        `C${T(17.2, 15)} ${T(18.6, 15.3)} ${T(20.7, 17.45)}C${T(19.8, 17.7)} ${T(18.6, 17.6)} ${T(17.65, 18.1)}C${T(18.7, 20.1)} ${T(20, 19.8)} ${T(21.5, 21.5)}`;
     };
     const eye = 'M6 5.6C6.7 5.5 7.1 6 7.05 6.5L6.8 6.85C6.6 6.3 6.4 6 6 5.6Z';
-    const kick = f => morph([[240, f(-12)], [460, f(6)], [640, f(-5)]]);
+    const kick = f => morph([[240, f(-9)], [460, f(4)], [640, f(-4)]]);
     add('mysql', 'The dolphin leaps and its tail fluke kicks', 'database, sql, dolphin, relational, data store, tables, backend, logo', [
       { move: 'leap', parts: [
-        { style: 'line', line: dolphin(), body: dolphin() + 'Z', move: 'tail' },
+        { style: 'line', body: dolphin() + 'Z', move: 'shade' },
+        { style: 'line', line: dolphin(), move: 'tail' },
         { style: 'solid', solid: dolphin(), width: 1.1, move: 'tail' },
         { style: 'line', tone: 2, fill: eye },
         filled(eye, { tone: 2 })
       ] }
     ], {
       tail: kick(t => dolphin(t)),
-      leap: [[0, {}, 'io'], [180, { y: .3, r: 2 }, 'io'], [430, { y: -.3, r: -2 }, 'io'], [660, { y: .2, r: 1 }, 'io'], [800, {}], still()]
+      shade: kick(t => dolphin(t) + 'Z'),
+      leap: [[0, {}, 'io'], [180, { y: .3 }, 'io'], [430, { y: -.4 }, 'io'], [660, { y: .2 }, 'io'], [800, {}], still()]
     });
   }
 
@@ -335,14 +339,18 @@
     const mix = (a, b, t) => a.map((v, i) => n(v + (b[i] - v) * t));
     const f1 = (t = 0) => L(mix([12, 2], [3.25, 7], t), mix([3.25, 17], [12, 22], t * .5));
     const f2 = (t = 0) => L(mix([20.75, 7], [12, 2], t * .5), mix([12, 22], [20.75, 17], t));
+    /* solid: the folds are gaps, and they slide too */
+    const whole = P([[12, 2], [20.75, 7], [20.75, 17], [12, 22], [3.25, 17], [3.25, 7]], 1);
+    const cut = (t = 0) => whole + band([mix([12.4, 2.25], [3.5, 7.4], t), mix([3.55, 17.2], [12, 21.8], t * .5)], .9)(true) +
+      band([mix([20.5, 7.3], [12, 2.4], t * .5), mix([11.8, 21.7], [20.4, 17], t)], .9)(true);
     const slide = f => morph([[240, f(.3)], [520, f(-.0)], [660, f(.1)]]);
     add('nodejs', 'The two folds slide across the hexagon and back', 'javascript, runtime, server, backend, hexagon, node, js, logo', [
       { style: 'line', line: hex, body: hex },
       { style: 'line', tone: 2, line: f1(), move: 'a' },
       { style: 'line', tone: 2, line: f2(), move: 'b' },
-      { style: 'solid', solid: hex, cuts: [{ d: band([[12.5, 2.3], [3.6, 17.6]], .9) }, { d: band([[20.3, 7.3], [11.6, 21.7]], .9) }] },
+      { style: 'solid', solid: cut(), move: 'c' },
       filled(poly([[11.9, 3], [19.5, 7.3], [12, 20.8], [4.5, 16.6]]), { tone: 2, tones: ['duotone', 'tritone'] })
-    ], { a: slide(t => f1(t)), b: slide(t => f2(t)) });
+    ], { a: slide(t => f1(t)), b: slide(t => f2(t)), c: slide(t => cut(t)) });
   }
 
   add('npm', 'The n hops out of the box and slots back in', 'package manager, node, registry, packages, javascript, box, install, logo', (() => {
@@ -356,16 +364,16 @@
 
   {
     const foot = poly([[4, 10], [8, 10], [8, 18], [12, 18], [12, 22], [4, 22]], .25);
-    add('passport-js', 'The four pieces of the P swing apart and join', 'authentication, login, node, middleware, oauth, sign in, identity, logo', [
-      shape(foot, { move: 's', pivot: [8, 16] }),
-      shape('M4 10A8 8 0 0 1 12 2V6A4 4 0 0 0 8 10Z', { tone: 2, move: 'b', pivot: [12, 10] }),
-      shape('M12 2A8 8 0 0 1 20 10H16A4 4 0 0 0 12 6Z', { move: 't', pivot: [12, 10] }),
-      shape('M20 10A8 8 0 0 1 12 18V14A4 4 0 0 0 16 10Z', { tone: 2, move: 'r', pivot: [12, 10] })
+    add('passport-js', 'The four pieces of the P pull apart and join one after another', 'authentication, login, node, middleware, oauth, sign in, identity, logo', [
+      shape(foot, { move: 's', pivot: [8, 17] }),
+      shape('M4 10A8 8 0 0 1 12 2V6A4 4 0 0 0 8 10Z', { tone: 2, move: 'b', pivot: [6, 6] }),
+      shape('M12 2A8 8 0 0 1 20 10H16A4 4 0 0 0 12 6Z', { move: 't', pivot: [16, 6] }),
+      shape('M20 10A8 8 0 0 1 12 18V14A4 4 0 0 0 16 10Z', { tone: 2, move: 'r', pivot: [16, 14] })
     ], {
-      s: spr({ y: .5, x: -.5 }, { y: -.3 }, 0, 600),
-      b: spr({ x: -.7, y: -.7 }, { x: .2, y: .2 }, 80, 600),
-      t: spr({ x: .7, y: -.7 }, { x: -.2, y: .2 }, 160, 600),
-      r: spr({ x: .7, y: .7 }, { x: -.2, y: -.2 }, 240, 600)
+      s: spr({ s: .8 }, { s: 1.02 }, 0, 600),
+      b: spr({ s: .8 }, { s: 1.02 }, 80, 600),
+      t: spr({ s: .8 }, { s: 1.02 }, 160, 600),
+      r: spr({ s: .8 }, { s: 1.02 }, 240, 600)
     });
   }
 
@@ -387,7 +395,7 @@
   }
 
   {
-    const tri = poly([[12, 2.5], [20.7, 16.1], [3.3, 16.1]], .25);
+    const tri = tip([[12, 2.6], [20.6, 16.1], [3.4, 16.1]], .25);
     const sq = rect(8.2, 8.2, 16.2, 16.1, .25);
     const inner = C(12.2, 12.15, 3.5), outer = C(12, 12, 9.75);
     add('postcss', 'The triangle rocks and the square turns a quarter round the inner circle', 'css, styles, processor, plugins, shapes, build tool, frontend, logo', [
@@ -400,7 +408,7 @@
       { style: 'solid', solid: sq, width: 1.4, tone: 3, move: 'sq' },
       { style: 'solid', solid: inner, width: 1.2, tone: 2 }
     ], {
-      tri: spr({ r: 14 }, { r: -7 }, 0, 700),
+      tri: spr({ r: 9 }, { r: -5 }, 0, 700),
       sq: [[0, {}, 'io'], [700, { r: 90 }], [701, {}], still()]
     });
   }
