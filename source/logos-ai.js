@@ -177,7 +177,7 @@
   {
     const sail = pick('M7.5 2.5C13 4 15.75 7 15.5 11H5Q4 11 4.75 10.25Q9 7 7.5 2.5Z', 'M8 3L9.5 2.75C13.5 4.5 15.75 7 15.5 11H5.5L4.75 10Q8.75 7 8 3Z');
     const jib = soft([[17.5, 4.5], [21, 11], [18, 11]], 1.25, .8);
-    const hull = pick('M3.5 14.5H20.5Q21.5 14.5 21 15.5Q19.75 17.5 17 17.5H7Q4.25 17.5 3 15.5Q2.5 14.5 3.5 14.5Z', 'M2.75 14.5H21.25L18.5 17.5H5.5Z');
+    const hull = pick('M3.5 14.5H20.5Q21.5 14.5 21 15.5Q19.75 17.5 17 17.5H7Q4.25 17.5 3 15.5Q2.5 14.5 3.5 14.5Z', 'M3 14.5H21V15.5L18.5 17.5H5.5L3 15.5Z');
     add('midjourney', 'The sails fill with wind and the wave runs under the hull', 'ai, image generation, art, sailboat, ship, boat, pictures, logo', [
       { move: 'rock', pivot: [12, 16], parts: [
         shape(sail, { move: 'main', pivot: [7.5, 11] }),
