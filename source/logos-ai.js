@@ -216,7 +216,7 @@
     const claw = k => {
       const X = v => 12 + k * v;
       return pick(`M${X(6)} 11C${X(7.5)} 7.5 ${X(10.5)} 8.5 ${X(10)} 12L${X(8)} 11.75L${X(9.75)} 14C${X(8.5)} 15.5 ${X(6.75)} 14.5 ${X(6)} 13Z`,
-        `M${X(6)} 11L${X(7.25)} 8.75H${X(8.5)}L${X(9.5)} 10.25V12L${X(8)} 11.75L${X(10)} 12.75V13.75L${X(8.5)} 15H${X(7.25)}L${X(6)} 13Z`);
+        `M${X(6)} 11L${X(7.25)} 8.75H${X(8.5)}L${X(9.5)} 10.25L${X(8)} 12L${X(9.5)} 13.5L${X(8.5)} 15H${X(7.25)}L${X(6)} 13Z`);
     };
     add('openclaw', 'The two claws snap while the feelers sway', 'claw, lobster, crab, ai agent, assistant, pincers, open source, logo', [
       shape(C(12, 12.5, 6.25), { cuts: holes(eyes) }),
