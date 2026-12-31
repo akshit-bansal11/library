@@ -359,7 +359,7 @@ mermaid|Code logos|L:mermaid|The two tail fins sweep down and up
 python|Code logos|L:python|The two snakes pull apart, slide round each other and link
 javascript|Code logos|L:javascript|The J swings like a hook and the S springs up after it
 typescript|Code logos|L:typescript|The bar of the T lands, the stem drops and the S springs up
-json|Code logos|L:json|The two halves of the ring chase each other round and lock again
+json|Code logos|L:json|The two curves of the twisted ring slide round and lock again
 html5|Code logos|L:html5|The 5 lifts off the shield and stamps back down onto it
 css|Code logos|L:css|The three letters hop up on the foot of the tile in turn
 css3|Code logos|L:css-old|The 3 lifts off the shield and is stamped back onto it
@@ -373,13 +373,13 @@ bun|Code logos|L:bun|The bun squashes, puffs its cheeks and blinks
 dotenv|Code logos|L:dotenv|The dot drops onto the foot of the tile and ENV types after it
 express|Code logos|L:express|The two strokes of the x turn over in turn after the e
 jquery|Code logos|L:jquery|The three waves sweep round one after another
-jwt|Code logos|L:jwt|The spokes pump in and out in turn round the wheel
+jwt|Code logos|L:jwt|The rays pump in and out in turn round the wheel
 magic-ui|Code logos|L:magicui|The M leans like a brush stroke and springs upright
-material-ui|Code logos|L:materialui|The folded ribbons slide apart and click back together, left then right
-motion|Code logos|L:motion|The slanted bars dash forward and the dot shoots ahead
+material-ui|Code logos|L:materialui|The square dot hops up and drops back as the M ribbon presses down
+motion|Code logos|L:motion|The slanted bars dash forward one after another and the dot shoots ahead
 nextjs|Code logos|L:nextjs|The right stem of the N slides down to the diagonal and springs back
-nodejs|Code logos|L:nodejs|The two letters drop into the hexagon one after the other
-postcss|Code logos|L:postcss|The triangle and the square turn inside the circle one after the other
+nodejs|Code logos|L:nodejs|The two folds slide across the hexagon and back
+postcss|Code logos|L:postcss|The triangle rocks and the square turns a quarter round the inner circle
 radix-ui|Code logos|L:radix-ui|The dot rolls over to the square and the half disc fans open under them
 react|Code logos|L:react R:react|The core pulses and the three rings turn past each other
 react-router|Code logos|L:reactrouter|A signal hops from dot to dot along the route
@@ -390,16 +390,16 @@ shadcn-ui|Code logos|L:shadcn-ui|The two slashes slide along their own line one 
 tailwindcss|Code logos|L:tailwindcss|The two waves blow one after the other
 vite|Code logos|L:vite|The bolt strikes down and its lower tip flashes
 hero-ui|Code logos|L:heroui|The U rises like a cup and the I drops in beside it
-kibo-ui|Code logos|L:kibo-ui|The lower slab climbs toward the corner and knocks the arrow head
-mintlify|Code logos|L:mintlify|The two leaves fold shut and unfold from the stem corner
-passport-js|Code logos|L:passport-js|The three pieces of the P swing apart and join
+kibo-ui|Code logos|L:kibo-ui|The two triangles climb toward the corner and knock the arrow
+mintlify|Code logos|L:mintlify|The two lower leaves swing in from the stem and fold back
+passport-js|Code logos|L:passport-js|The four pieces of the P pull apart and join one after another
 prettier|Code logos|L:prettier|Ragged lines snap into even rows from top to bottom
 eslint|Code logos|L:eslint|The outer hexagon turns a notch round the still inner one, like a nut
 jest|Code logos|L:jest|The bells on the jester cap swing in turn
 vitest|Code logos|L:vitest|The tick strikes down and flashes back up like a bolt
-postman|Code logos|L:postman|The rocket pen sets off up the disc and comes back
+postman|Code logos|L:postman|The rocket sets off up the disc and comes back
 happy-dom|Code logos|L:happy-dom|The thumb of the hand curls in and flicks back up
-jsdom|Code logos|L:jsdom|The branches grow out from the root to the two child nodes
+jsdom|Code logos|L:jsdom|The two branches of the tree spread apart and settle
 npm|Code logos|L:npm|The n hops out of the box and slots back in
 pnpm|Code logos|L:pnpm|The tiles slot in one after another from the bottom row
 git|Code logos|L:git|The branch grows out from its node and springs back into place
@@ -412,8 +412,8 @@ vercel|Code logos|L:vercel|The triangle presses flat and rises from its base to 
 cloudinary|Code logos|L:cloudinary|The three arrows rise into the cloud in turn
 firestore|Code logos|L:firestore|The two folded rows slide down and the last one tucks under
 mongodb|Code logos|L:mongodb|The leaf opens from its centre vein and closes
-mysql|Code logos|L:mysql|The dolphin leaps as its body bends and its tail fluke kicks
-postgresql|Code logos|L:postgre-sql R:postgresql|The elephant curls its trunk up and flaps its ear
+mysql|Code logos|L:mysql|The dolphin leaps and its tail fluke kicks
+postgresql|Code logos|L:postgre-sql R:postgresql|The elephant swings its trunk from side to side
 supabase|Code logos|L:supabase|The two halves of the bolt slide past each other and lock
 vercel-blob|Code logos|L:vercel-blob|The blob drops a piece into the small disk stack
 cpanel|Code logos|L:c-panel|The c rolls up to the P and the P drops into place
