@@ -192,14 +192,29 @@
   /* aws */
   {
     const a = [arc(4.9, 10.6, 1.8, 0, 360), [[6.7, 8.5], [6.7, 12.4]], [[3.1, 7], [4.8, 6.3], [6.2, 6.8], [6.7, 8.5]]];
-    const w = [[[9.1, 6.4], [10.6, 12.2], [12.3, 6.6], [14, 12.2], [15.5, 6.4]]];
+    /* the points of the w are cut off, so that sharp corners throw no spikes */
+    const chamfer = (l, k) => l.flatMap((p, i) => !i || i === l.length - 1 ? [p] : [l[i - 1], l[i + 1]].map(q => { const t = k / Math.hypot(q[0] - p[0], q[1] - p[1]); return [n(p[0] + (q[0] - p[0]) * t), n(p[1] + (q[1] - p[1]) * t)]; }));
+    const w = [chamfer([[9.1, 6.4], [10.6, 12.2], [12.3, 6.6], [14, 12.2], [15.5, 6.4]], .55)];
     const s = [[[21.2, 7], [19.6, 6.4], [18, 6.9], [17.9, 8.4], [19.3, 9.2], [20.9, 9.9], [21.2, 11.1], [20, 12.2], [18.6, 12.3], [17.3, 11.5]]];
-    const letter = (lines, i, x) => S(lines.map(l => P(l, 0, false)).join(''), 1.7, { move: 'l' + i, pivot: [x, 9.5] });
+    const heavy = [
+      [arc(4.5, 10.6, 1.8, 0, 180, 12), arc(4.5, 10.6, 1.8, 180, 360, 12), [[2.7, 7], [4.4, 6.3], [5.8, 6.8], [6.3, 8.5], [6.3, 12.4]]],
+      [chamfer([[9.4, 6.4], [10.8, 12.2], [12.3, 6.8], [13.8, 12.2], [15.2, 6.4]], .55)],
+      [s[0].map(([x, y]) => [n(18 + (x - 17.3) * .92), y])]
+    ];
+    const letter = (lines, i, x) => {
+      const d = lines.map(l => P(l, 0, false)).join(''), at = { move: 'l' + i, pivot: [x, 9.5] };
+      const fat = q => union(heavy[i].map((l, j) => [band(l, 1.9 + j * .004, q)]));
+      return [
+        { ...at, style: 'line', line: (q, b) => b ? '' : d },
+        { ...at, style: 'line', fill: (q, b) => b ? fat(q) : '' },
+        { ...at, style: 'solid', solid: d, width: 1.7 }
+      ];
+    };
     const smile = P(cub([2.6, 14.6], [7, 18.6], [13.5, 18.8], [18.6, 16.2]), 0, false);
     const head = q => P([[18.4, 14.6], [21.3, 14.5], [20.6, 17.6]], R(q, .8), false);
     add('aws', 'The three letters hop in turn and the smile arrow grins wider', 'amazon, cloud, web services, hosting, server, infrastructure, smile', [
       { style: 'line', move: 'l0', pivot: [4.9, 9.5], body: C(4.9, 10.6, 1.8) },
-      letter(a, 0, 4.9), letter(w, 1, 12.3), letter(s, 2, 19.3),
+      ...letter(a, 0, 4.9), ...letter(w, 1, 12.3), ...letter(s, 2, 19.3),
       S(smile, 1.8, { tone: 2, move: 'grin', pivot: [12, 16] }),
       S(head, 1.8, { tone: 2, move: 'grin', pivot: [12, 16] }),
       { style: 'line', move: 'grin', pivot: [12, 16], body: 'M18.4 14.6L21.3 14.5L20.6 17.6Z' }
@@ -212,10 +227,18 @@
     const one = (x, y, move) => S(P([[x - 1.4, y - 1.3], [x + .3, y - 2.5], [x + .3, y + 2.5]], 0, false), 1.7, { tone: 2, move, pivot: [x, y] });
     const zero = (x, y, move) => S(s => box(x - 1.5, y - 2.5, x + 1.5, y + 2.5, s ? 0 : 1.5), 1.7, { tone: 2, move, pivot: [x, y] });
     const flip = t => rest([t + 1, {}, 'io'], [t + 150, { sx: .15 }, 'io'], [t + 300, { sx: 1.15 }, 'io'], [t + 390, {}]);
+    const thin = (part, fat) => [
+      { ...part, style: 'line', line: (s, b) => b ? '' : at(part.line, s, b) },
+      { style: 'line', tone: part.tone, move: part.move, pivot: part.pivot, fill: (s, b) => b ? fat(s) : '' },
+      { ...part, style: 'solid' }
+    ];
+    const fatOne = (x, y) => s => union([[band([[x - 1.4, y - 1.3], [x + .3, y - 2.5]], 1.7, s)], [band([[x + .3, y - 2.5], [x + .3, y + 2.5]], 1.704, s)]]);
+    const fatZero = (x, y) => s => box(x - 2.35, y - 3.35, x + 2.35, y + 3.35, s ? 0 : 2) + box(x - .65, y - 1.65, x + .65, y + 1.65, s ? 0 : .6);
     add('azure-blob', 'The four binary digits on the page flip over one by one', 'microsoft, azure, blob storage, binary, object storage, cloud, data, file', [
       { ...S(page, 2), body: page },
-      S('M16.6 2.5V6.6H20.4', 1.4),
-      one(8.8, 8.3, 'd0'), zero(14.6, 8.3, 'd1'), zero(8.8, 16.4, 'd2'), one(14.6, 16.4, 'd3')
+      ...thin(S('M16.6 2.5V6.6H20.4', 1.4), poly([[17.1, 2], [20.7, 6], [20.7, 6.8], [17.1, 6.8]], .3)),
+      ...thin(one(8.8, 8.3, 'd0'), fatOne(8.3, 8.3)), ...thin(zero(14.6, 8.3, 'd1'), fatZero(13.8, 8.3)),
+      ...thin(zero(8.8, 16.4, 'd2'), fatZero(8.6, 16.4)), ...thin(one(14.6, 16.4, 'd3'), fatOne(14.6, 16.4))
     ], { d0: flip(0), d1: flip(140), d2: flip(280), d3: flip(420) });
   }
 
@@ -285,15 +308,21 @@
 
     const ring = (x, ro, ri) => ({ line: cee(x, ro, ri), shape: () => cee(x, ro, ri), move: 'c', pivot: [x, 12] });
     const boldRing = (x, ro, ri) => () => cee(x, ro, ri);
+    const stroke = (x, r) => { const k = r * Math.SQRT1_2; return `M${n(x + k)} ${n(12 + k)}A${r} ${r} 0 1 1 ${n(x + k)} ${n(12 - k)}`; };
+    /* puts another line, about its own pivot, in place of the one at parts[i] */
+    const relined = (parts, list) => parts.map((p, i) => list[i] ? { ...p, pivot: [list[i][1], 12], line: (s, b) => b ? '' : list[i][0] } : p);
+    const cross = x => `M${n(x - 1.1)} 12H${n(x + 1.1)}M${x} 10.9V13.1`;
     const plus = (x, i) => glyph([[[x - 1.15, 12], [x + 1.15, 12]], [[x, 10.85], [x, 13.15]]], { w: 1.2, move: 'p' + i, pivot: [x, 12] });
     const boldPlus = x => { const a = 1.55, h = .65, y = 12; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .2); };
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
-      bolden(badge(hexagon, [ring(8.9, 4.7, 2.3), plus(14.3, 0), plus(18.3, 1)]), 2, [boldRing(9, 4.9, 2.2), boldPlus(14.5), boldPlus(18.3)]),
+      relined(bolden(badge(hexagon, [ring(8.9, 4.7, 2.3), plus(14.3, 0), plus(18.3, 1)]), 2, [boldRing(9, 4.9, 2.2), boldPlus(14.5), boldPlus(18.3)]),
+        { 2: [stroke(8.2, 3.2), 8.2], 4: [cross(13.6), 13.6], 6: [cross(18.1), 18.1] }),
       { c: pop(0, 1.05), p0: rest([150, {}, 'io'], [300, { s: 1.35, r: 90 }, 'io'], [420, { r: 90 }]), p1: rest([420, {}, 'io'], [570, { s: 1.35, r: 90 }, 'io'], [690, { r: 90 }]) });
     const bar = (pts, move) => glyph([pts], { w: 1.2, move, pivot: [17, 12] });
     add('c-sharp', 'The four strokes of the sharp are struck one after another', 'csharp, dotnet, programming language, microsoft, code, hash, sharp',
-      bolden(badge(hexagon, [ring(9.8, 5.3, 2.5), bar([[16.3, 9], [15.7, 15]], 'v0'), bar([[18.9, 9], [18.3, 15]], 'v1'), bar([[14.6, 10.8], [20, 10.8]], 'h0'), bar([[14.4, 13.2], [19.8, 13.2]], 'h1')]), 2,
+      relined(bolden(badge(hexagon, [ring(9.8, 5.3, 2.5), bar([[16.3, 9], [15.7, 15]], 'v0'), bar([[18.9, 9], [18.3, 15]], 'v1'), bar([[14.6, 10.8], [20, 10.8]], 'h0'), bar([[14.4, 13.2], [19.8, 13.2]], 'h1')]), 2,
         [boldRing(9.8, 5.5, 2.4), flat([[15.6, 8.8], [17, 8.8], [16.4, 15.2], [15, 15.2]], .2), flat([[18.4, 8.8], [19.8, 8.8], [19.2, 15.2], [17.8, 15.2]], .2), bBox(14.4, 10, 20.2, 11.5), bBox(14.2, 12.6, 20, 14.1)]),
+        { 2: [stroke(8.6, 3.7), 8.6] }),
       { c: pop(700, 1.05, 200), v0: hop(0, -1.3, 300), v1: hop(130, -1.3, 300), h0: spring({ x: -1 }, { x: .3 }, 300, 300), h1: spring({ x: -1 }, { x: .3 }, 430, 300) });
   }
 
@@ -438,18 +467,21 @@
     const g = ([x, y]) => [n(2 + (x - 6) * .5556), n(2 + (y - 6) * .5556)];
     const A = [[33.5, 11], [29.6, 11], [10.3, 30.3], [6, 30.3], [6, 16.4], [11.4, 11], [6, 11], [6, 6], [19.8, 6], [19.8, 9.7], [11, 18.5], [11, 22.4], [27.4, 6], [33.5, 6]].map(g);
     const B = [[33.5, 6], [42, 6], [42, 9.5], [14.5, 37], [18.4, 37], [38.4, 17], [42, 17], [42, 31.5], [36.5, 37], [42, 37], [42, 42], [28.4, 42], [28.4, 38.1], [37, 29.5], [37, 25.6], [20.6, 42], [6, 42], [6, 38.5], [33.5, 11]].map(g);
-    const open = pts => s => P(pts, s ? 0 : .7, false);
-    const half = (pts, tone) => [
-      { style: 'line', tone, line: (s, b) => b ? '' : open(pts)(s), body: poly(pts, .7) },
-      { style: 'line', tone, fill: (s, b) => b ? poly(pts, .7)(s) : '' },
-      { style: 'solid', tone, solid: poly(pts, .7) }
-    ];
+    /* bold duo leaves the second half to its soft body */
+    const half = (mid, pts, tone) => {
+      const open = P(mid, 1, false);
+      return [
+        { style: 'line', tone, line: (s, b) => b && tone > 1 ? '' : open, body: poly(pts, .7) },
+        { style: 'line', tone, tones: ['normal', 'tritone'], line: (s, b) => b && tone > 1 ? open : '' },
+        { style: 'solid', tone, solid: poly(pts, .7) }
+      ];
+    };
     const pts = [[3.4, 3.4], [8.4, 3.4], [3.4, 8.4], [3.4, 14.5], [14.5, 3.4], [20.6, 3.4], [3.4, 20.6], [9.5, 20.6], [20.6, 9.5], [20.6, 15.5], [15.6, 20.6], [20.6, 20.6]];
     const len = pts.map((p, i) => i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), all = len.reduce((a, b) => a + b);
     let walked = 0;
     const path = pts.map((p, i) => { walked += len[i]; return [n(60 + 760 * walked / all), { x: n(p[0] - 3.4), y: n(p[1] - 3.4) }]; });
     add('ffmpeg', 'A scan runs along the zigzag from corner to corner', 'video, audio, converter, codec, encoder, transcode, media, streaming', [
-      ...half(A, 1), ...half(B, 2),
+      ...half(pts.slice(0, 6), A, 1), ...half(pts.slice(5), B, 2),
       { extra: true, tone: 2, move: 'scan', fill: C(3.4, 3.4, 2.2) }
     ], { scan: travel(900, ...path) });
   }
@@ -470,9 +502,15 @@
     const row = y => poly([[3, y + 4], [12, y], [21, y + 4], [21, y + 8], [12, y + 4], [3, y + 8]], .4);
     const tail = poly([[12, 18], [15.4, 16.6], [19.7, 18.4], [12, 21.4]], .4);
     const press = (t, down = 1.1) => rest([t + 1, {}, 'io'], [t + 170, { y: -.2 }, 'io'], [t + 340, { y: down }, 'io'], [t + 480, {}]);
-    const part = (d, tone, move) => ({ line: d, body: d, solid: d, tone, move });
+    const fat = y => poly([[3, y + 4], [12, y], [21, y + 4], [21, y + 8.8], [12, y + 4.8], [3, y + 8.8]], .4);
+    /* bold duo leaves the tail to its soft body */
+    const part = (d, heavy, tone, move, tones) => [
+      { style: 'line', line: (s, b) => b ? '' : d(s), body: d, tone, move },
+      { style: 'line', tones, fill: (s, b) => b ? heavy(s) : '', tone, move },
+      { style: 'solid', solid: d, tone, move }
+    ];
     add('firestore', 'The two folded rows slide down and the last one tucks under', 'google, firebase, database, nosql, documents, collections, cloud, realtime', [
-      part(row(2.3), 1, 'a'), part(row(9.3), 2, 'b'), part(tail, 3, 'c')
+      ...part(row(2.3), fat(2.3), 1, 'a'), ...part(row(9.3), fat(9.3), 2, 'b'), ...part(tail, tail, 3, 'c', ['normal', 'tritone'])
     ], { a: press(0), b: press(130), c: press(260, 0) });
   }
 
@@ -496,7 +534,9 @@
     const mark = (t = 0, e = 0) => `M12 2C6.5 2 2 6.5 2 12C2 16.4 4.9 20.2 8.8 21.5${cat(t, e)}C19.1 20.2 22 16.4 22 12C22 6.5 17.5 2 12 2Z`;
     const hole = (t = 0, e = 0) => `M8.8 21.5${cat(t, e)}Z`;
     const steps = f => rest([1, {}, 'io'], [140, { m: f(0, 1.1) }, 'io'], [260, { m: f(0, 0) }, 'io'], [400, { m: f(-1.6, .8) }, 'io'], [540, { m: f(.8, 0) }, 'io'], [680, { m: f(-1, 0) }, 'io'], [820, { m: f(0, 0) }]);
-    const thin = (t, e) => (s, b) => b ? '' : mark(t, e), fat = (t, e) => (s, b) => b ? mark(t, e) : '';
+    /* one stroke for the tail: outlined, its two edges run into a blob */
+    const open = (t, e) => mark(t, e).replace(/V19\.2C.*?C9\.7 17\.1/, 'V17.7C9.7 17.1') + `M9.5 19.2C6.6 19.8 6.8 ${n(16.4 + t / 2)} 4.9 ${n(16 + t)}`;
+    const thin = (t, e) => (s, b) => b ? '' : open(t, e), fat = (t, e) => (s, b) => b ? mark(t, e) : '';
     add('github', "The cat's tail flicks and its ears twitch", 'git, repository, octocat, code hosting, open source, version control, developer', [
       { style: 'line', move: 'thin', line: thin(0, 0) },
       { style: 'line', move: 'all', body: mark() },
