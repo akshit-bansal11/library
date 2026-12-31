@@ -47,15 +47,20 @@
     const fl = poly([[11.5, 6.5], [16, 11], [11.5, 11]], .75);
     const back = open([[8, 6.5], [8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [16, 17.5]], 1.75);
     const band = poly([[8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [17.5, 17.5], [17.5, 10.25], [12.25, 5], [8, 5]], .75);
-    add('files', 'The front sheet slides aside to show the one behind, then squares up', 'Lucide files, redrawn', 'documents, pages, copies, multiple, attachments, batch, stack, papers', [
-      { solidTone: 2, line: back, solid: band, body: poly([[8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [8, 17.5]], 1.75) },
-      { extra: true, tone: 2, move: 'edge', line: L([13.5, 17.5], [16, 17.5]) },
+    add('files', 'The two sheets slide apart, back up and front down, then close', 'Lucide files, redrawn', 'documents, pages, copies, multiple, attachments, batch, stack, papers', [
+      { move: 'back', parts: [
+        { solidTone: 2, line: back, solid: band, body: poly([[8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [8, 17.5]], 1.75) },
+        /* the hidden part of the back sheet, seen while the two are apart */
+        { extra: true, move: 'edge', line: L([12.5, 17.5], [16, 17.5]) },
+        { extra: true, solidTone: 2, move: 'edge', solid: poly([[13.25, 6.25], [17.5, 10.25], [17.5, 17.5], [13.25, 17.5]], .5) }
+      ] },
       { move: 'front', parts: [
         { line: front, body: front, solid: front, cuts: [{ d: 'M10 6.5H11.5V11H16V12.5H10Z' }] },
         { tone: 3, line: open([[11.5, 6.5], [11.5, 11], [16, 11]], 1), solid: fl }
       ] }
-    ], { front: [[0, {}, 'io'], [160, { x: -2 }], [290, { x: -2 }, 'io'], [420, { x: .4 }, 'io'], [500, {}]],
-         edge: hid([60, { o: 0 }], [150, { o: 1 }], [300, { o: 1 }], [380, { o: 0 }]) });
+    ], { back: [[0, {}, 'io'], [170, { x: 2, y: -.5 }], [290, { x: 2, y: -.5 }, 'io'], [410, { x: -.5, y: .25 }, 'io'], [500, {}]],
+         front: [[0, {}, 'io'], [170, { x: -2, y: .5 }], [290, { x: -2, y: .5 }, 'io'], [410, { x: .5, y: -.25 }, 'io'], [500, {}]],
+         edge: hid([50, { o: 0 }], [130, { o: 1 }], [310, { o: 1 }], [380, { o: 0 }]) });
   }
 
   add('file-down', 'The arrow drops down the page and lands on its foot', 'Lucide file-down, redrawn', 'download, export, receive, get, save, document, arrow, incoming',
@@ -101,14 +106,14 @@
 
   {
     const teeth = [5, 7.5, 10, 12.5].map((y, i) => {
-      const x = i % 2 ? 10.5 : 8.5;
-      return { line: L([x + .25, y], [x + 1.75, y]), hole: rect(x, y - .8, x + 2, y + .8, .5), move: 't' + i };
+      const x = i % 2 ? 9.25 : 7.5;
+      return { line: L([x + .25, y], [x + 1.5, y]), hole: rect(x, y - .8, x + 1.75, y + .8, .5), move: 't' + i };
     });
-    const tab = rect(8.75, 15, 12.25, 19, 1.25);
+    const tab = rect(7.75, 15, 10.75, 19, 1.25);
     add('file-archive', 'The zip pulls up the page, opening the teeth, then runs down and closes them', 'Lucide file-archive, redrawn', 'zip, compressed, tar, rar, package, bundle, zipper, backup',
       page([...teeth, { line: tab, hole: tab, move: 'pull' }]),
-      { ...Object.fromEntries(teeth.map((_, i) => ['t' + i, [[0, {}], [40 + (3 - i) * 40, {}, 'out'], [100 + (3 - i) * 40, { x: i % 2 ? .9 : -.9 }], [260 + i * 40, { x: i % 2 ? .9 : -.9 }, 'io'], [330 + i * 40, {}], [500, {}]]])),
-        pull: [[0, {}, 'io'], [220, { y: -10 }], [260, { y: -10 }, 'io'], [430, { y: 1.2 }, 'io'], [500, {}]] });
+      { ...Object.fromEntries(teeth.map((_, i) => ['t' + i, [[0, {}], [40 + (3 - i) * 40, {}, 'out'], [100 + (3 - i) * 40, { x: i % 2 ? .75 : -.75 }], [260 + i * 40, { x: i % 2 ? .75 : -.75 }, 'io'], [330 + i * 40, {}], [500, {}]]])),
+        pull: [[0, {}, 'io'], [220, { y: -8.5 }], [260, { y: -8.5 }, 'io'], [430, { y: 1.2 }, 'io'], [500, {}]] });
   }
 
   add('file-type', 'The letter T is struck onto the page like a typewriter key, bar first, then stem', 'Lucide file-type, redrawn', 'font, text, typography, letter, format, ttf, typeface, writing',
@@ -136,59 +141,59 @@
         { line: L([8.5, 19], [16, 19]), hole: rect(8.5, 18.2, 16, 19.9, .8), move: 'ink', pivot: [8.5, 19] },
         { line: pen, hole: pen, move: 'pen' }
       ]),
-      { pen: [[0, {}, 'io'], [90, { x: -.5, y: 2.25 }], [150, { x: 1, y: 1.5 }, 'io'], [210, { x: 2, y: 2.25 }, 'io'], [270, { x: 3.25, y: 1.5 }, 'io'], [330, { x: 4.5, y: 2.25 }, 'out'], [390, { x: 2.5, y: -2.5 }, 'io'], [470, {}], [500, {}]],
-        ink: [[0, {}], [90, {}, 'io'], [330, { sx: 1.2 }, 'io'], [450, {}], [500, {}]] });
+      { pen: [[0, {}, 'io'], [90, { x: -2.25, y: 1.75 }], [150, { x: -1.5, y: 1 }, 'io'], [210, { x: -1, y: 1.75 }, 'io'], [270, { x: -.5, y: 1 }, 'io'], [330, { y: 1.75 }, 'out'], [400, { x: -.75, y: -1.5 }, 'io'], [470, {}], [500, {}]],
+        ink: [[0, {}], [90, {}, 'io'], [330, { sx: 1.15 }, 'io'], [450, {}], [500, {}]] });
   }
 
   {
-    const pencil = poly([[12, 19.5], [12.5, 16.75], [16, 13.25], [18.25, 15.5], [14.75, 19]], .6);
-    const rows = [[10.75, 16.5], [14, 13], [17.25, 10.5]];
-    add('file-edit', 'The pencil rubs along the text lines and rewrites the last one', 'own', 'revise, modify, change, rewrite, document, pencil, update, amend',
+    const pencil = poly([[13.25, 18.5], [13.75, 16.5], [15.75, 14.25], [17, 15.5], [15.25, 18]], .5);
+    const rows = [[10.25, 16], [17.75, 10.5]];
+    add('file-edit', 'The pencil runs along the short line and writes it again', 'own', 'revise, modify, change, rewrite, document, pencil, update, amend',
       page(
-        [...rows.map(([y, X], i) => ({ line: L([8.5, y], [X - .5, y]), hole: rect(8, y - .8, X, y + .8, .8), move: i === 2 ? 'last' : undefined, pivot: [8, y] })), { line: pencil, hole: pencil, move: 'rub' }]),
-      { rub: [[0, {}, 'io'], [60, { x: -4, y: -5 }, 'io'], [110, { x: 0, y: -5 }, 'io'], [160, { x: -4, y: -2 }, 'io'], [210, { x: -.5, y: -2 }, 'io'], [260, { x: -3.5 }, 'io'], [430, { x: 0 }], [500, {}]],
-        last: [[0, {}], [230, {}], [280, { sx: .25 }, 'io'], [420, { sx: 1.25 }, 'io'], [480, {}], [500, {}]] });
+        [...rows.map(([y, X], i) => ({ line: L([8.5, y], [X - .25, y]), hole: rect(8, y - .8, X, y + .8, .8), move: i ? 'last' : undefined, pivot: [8, y] })), { line: pencil, hole: pencil, move: 'rub' }]),
+      { rub: [[0, {}, 'io'], [90, { x: -4.5, y: -2 }, 'io'], [160, { x: -3, y: -2.25 }, 'io'], [220, { x: -4, y: -2 }, 'io'], [340, { x: -1.75, y: -2 }, 'io'], [450, { x: .25, y: .15 }, 'io'], [500, {}]],
+        last: [[0, {}], [80, {}, 'io'], [200, { sx: .4 }, 'io'], [350, { sx: 1.2 }, 'io'], [440, {}], [500, {}]] });
   }
 
   {
-    const arrow = poly([[9.5, 11], [17, 14], [13.75, 15.25], [12.5, 18.5]], .6);
+    const arrow = poly([[10, 12], [15, 14], [12.75, 14.9], [11.9, 17]], .5);
     add('file-click', 'The pointer moves onto the page and clicks, and the page corner answers', 'own', 'open, select, choose, pointer, cursor, document, launch, press',
       page(
-        [{ line: arrow, mass: arrow, hole: arrow, move: 'ptr', pivot: [9.5, 11] }],
-        [{ extra: true, tone: 2, move: 'ray', line: L([7, 11], [8, 11]) + L([9.5, 8.5], [9.5, 9.25]) + L([7.5, 9], [8.25, 9.75]) }],
+        [{ line: arrow, mass: arrow, hole: arrow, move: 'ptr', pivot: [10, 12] }],
+        [{ extra: true, tone: 2, move: 'ray', line: L([7.75, 12], [8.5, 12]) + L([10, 9.75], [10, 10.25]) + L([8.25, 10.25], [8.75, 10.75]) }],
         [], 'corner'),
-      { ptr: [[0, {}, 'io'], [100, { x: 2, y: 1.25 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
+      { ptr: [[0, {}, 'io'], [100, { x: 1.5, y: 1.25 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
         ray: hid([270, { o: 0 }], [290, { o: 1 }], [380, { o: 1 }], [430, { o: 0 }]),
         corner: [[0, {}], [290, {}, 'out'], [360, { s: 1.06 }, 'io'], [420, { s: .9 }, 'io'], [470, {}], [500, {}]] });
   }
 
   {
-    const pencil = poly([[13.75, 19], [14, 16.5], [16.25, 12], [18.25, 13], [16, 17.5]], .4);
-    const body = [[9.2, 12.75], [10.8, 12.75], [10.8, 13.25], [12.75, 13.25], [12.75, 14.75], [10.8, 14.75], [10.8, 15.75], [9.2, 15.75], [9.2, 14.75], [7.25, 14.75], [7.25, 13.25], [9.2, 13.25]];
-    const legs = [[8, 19.25], [10, 17], [12, 19.25]];
-    add('file-sketch', 'The pencil goes over the little figure, head first, and each part springs as it is touched', 'own', 'drawing, doodle, design, illustration, draft, figure, artwork, rough',
+    const pencil = poly([[14.5, 18.5], [14.5, 16.75], [15.6, 13.75], [17, 14.25], [16, 17.5]], .4);
+    const trunk = [[8.75, 13], [10.25, 13], [10.25, 16.25], [11.75, 18.75], [10.5, 19.5], [9.5, 17.8], [8.5, 19.5], [7.25, 18.75], [8.75, 16.25]];
+    const arm = (x, X) => rect(x, 13.9, X, 15.4, .4);
+    add('file-sketch', 'The pencil makes short strokes beside the figure while its arm waves once', 'own', 'drawing, doodle, design, illustration, draft, figure, artwork, rough',
       page(
         [
-          { line: C(10, 10.5, 1.4), hole: C(10, 10.5, 1.8), move: 'head', pivot: [10, 10.5] },
-          { line: L([10, 12.75], [10, 16]) + L([8, 14], [12, 14]), hole: poly(body, .3), move: 'trunk', pivot: [10, 14] },
-          { line: open(legs), hole: fat(legs, 1.6), move: 'legs', pivot: [10, 17] },
+          { line: C(9.5, 11.25, 1.2), hole: C(9.5, 11.25, 1.7) },
+          { line: L([9.5, 13], [9.5, 16.5]) + L([8, 18.75], [9.5, 16.5], [11, 18.75]), hole: poly(trunk, .3) },
+          { line: L([8, 14.65], [11, 14.65]), hole: join(arm(7.25, 8.75), arm(10.25, 11.75)), move: 'arm', pivot: [9.5, 14.65] },
           { line: pencil, hole: pencil, move: 'pen' }
         ]),
-      { ...Object.fromEntries([['head', 70], ['trunk', 180], ['legs', 290]].map(([m, t]) => [m, [[0, {}], [t, {}, 'out'], [t + 60, { s: 1.3 }, 'io'], [t + 120, { s: .92 }, 'io'], [t + 180, {}], [500, {}]]])),
-        pen: [[0, {}, 'io'], [70, { x: -3.75, y: -10 }], [130, { x: -2.25, y: -8.5 }, 'io'], [180, { x: -3.75, y: -6 }], [240, { x: -3.75, y: -3 }, 'io'], [300, { x: -5.75, y: .25 }], [350, { x: -3.75, y: -2 }], [400, { x: -1.75, y: .25 }, 'io'], [500, {}]] });
+      { arm: [[0, {}], [90, {}, 'io'], [180, { r: -32 }, 'io'], [280, { r: 24 }, 'io'], [370, { r: -14 }, 'io'], [440, {}], [500, {}]],
+        pen: [[0, {}, 'io'], [70, { x: -.5, y: -1.5 }, 'io'], [140, { y: .25 }, 'io'], [210, { x: -.5, y: -1.5 }, 'io'], [280, { y: .25 }, 'io'], [350, { x: -.5, y: -1.5 }, 'io'], [430, { y: .25 }, 'io'], [500, {}]] });
   }
 
   {
     const back = open([[2.5, 20], [2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 11]], 1.75);
     const front = poly([[2.5, 20], [5.75, 11], [21, 11], [18, 20]], 1.25);
-    const paper = open([[8, 11], [8, 2.5], [17, 2.5], [17, 11]]);
+    const paper = join(open([[7, 14.5], [7, 10.4], [16.5, 10.4], [16.5, 14.5]]), L([9.75, 12.75], [13.75, 12.75]));
     add('folder-open', 'The front flap swings wider, a sheet rises from inside and sinks back', 'Lucide folder-open, redrawn', 'directory, browse, expanded, project, contents, view files, unfolded, group', [
       { line: back, body: poly([[2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 20], [2.5, 20]], 1.75), style: 'line' },
       { style: 'solid', solid: poly([[2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 9.5], [5, 9.5], [2.5, 16]], .75) },
-      { extra: true, tone: 3, move: 'paper', pivot: [12.5, 11], line: join(paper, L([10.5, 6], [14.5, 6])), solid: join(paper, L([10.5, 6], [14.5, 6])), width: 1.75 },
+      { extra: true, tone: 3, move: 'paper', pivot: [12, 14.5], line: paper, solid: paper, width: 1.75 },
       { solidTone: 2, move: 'front', pivot: [12, 20], line: front, body: front, solid: front }
-    ], { front: [[0, {}, 'io'], [140, { sy: .6 }], [360, { sy: .6 }, 'io'], [450, { sy: 1.06 }, 'io'], [500, {}]],
-         paper: hid([80, { o: 0, sy: 0 }], [90, { sy: .1 }, 'out'], [240, {}], [310, {}, 'in'], [410, { sy: 0 }], [420, { o: 0, sy: 0 }]) });
+    ], { front: [[0, {}, 'io'], [130, { sy: .6 }], [370, { sy: .6 }, 'io'], [450, { sy: 1.06 }, 'io'], [500, {}]],
+         paper: hid([120, { o: 0, sy: 0 }], [130, { sy: .1 }, 'out'], [230, { sy: 1.05 }, 'io'], [270, {}], [320, {}, 'in'], [370, { sy: 0 }], [380, { o: 0, sy: 0 }]) });
   }
 
   {
@@ -207,7 +212,7 @@
 
   {
     const board = open([[8.5, 4.5], [5, 4.5], [5, 21.5], [19, 21.5], [19, 4.5], [15.5, 4.5]], 2);
-    const solid = poly([[4.5, 4], [7, 4], [7, 8], [17, 8], [17, 4], [19.5, 4], [19.5, 22], [4.5, 22]], 1);
+    const solid = poly([[4.5, 4], [7.5, 4, .75], [7.5, 8, .75], [16.5, 8, .75], [16.5, 4, .75], [19.5, 4], [19.5, 22], [4.5, 22]], 2);
     const clip = rect(8.5, 2.5, 15.5, 6.5, 1.25);
     const leaf = rect(8, 10, 16, 18, .75);
     add('clipboard', 'The clip opens, a page slides up under it and the clip bites shut', 'Lucide clipboard, redrawn', 'paste, board, notes, checklist, copy buffer, form, report, tasks', [
@@ -231,7 +236,7 @@
     const paper = poly([[3, 3], [21, 3], [21, 15], [15, 21], [3, 21]], 2);
     const corner = poly([[15, 15], [21, 15], [15, 21]], .75);
     add('sticky-note', 'The folded corner peels back and presses flat again', 'Lucide sticky-note, redrawn', 'memo, reminder, post it, jot, annotation, pad, comment, label', [
-      { line: paper, body: paper, solid: poly([[3, 3], [21, 3], [21, 13.5], [13.5, 13.5], [13.5, 21], [3, 21]], 1.25) },
+      { line: paper, body: paper, solid: poly([[3, 3], [21, 3], [21, 13.5, .75], [13.5, 13.5, 1], [13.5, 21, .75], [3, 21]], 2) },
       { tone: 2, move: 'peel', pivot: [18, 18], line: open([[21, 15], [15, 15], [15, 21]], 1.25), solid: corner },
       { tone: 3, tones: ['duotone', 'tritone'], style: 'line', move: 'peel', pivot: [18, 18], solid: corner }
     ], { peel: [[0, {}, 'io'], [200, { s: 1.25 }], [270, { s: 1.25 }, 'in'], [360, { s: .8 }, 'out'], [430, { s: 1.08 }, 'io'], [480, {}], [500, {}]] });
@@ -296,24 +301,22 @@
   }
 
   {
-    const can = poly([[5.5, 12], [18.5, 12], [17.25, 21.5], [6.75, 21.5]], 2);
-    const slot = x => rect(x - .9, 14, x + .9, 19.5, .9);
-    const lid = fat([[3.5, 8], [20, 5]], 2);
-    const grip = [[9.3, 6.9], [8.9, 4.7], [13.3, 3.9], [13.7, 6.1]];
-    const scraps = [[[7.25, 10.75], [8, 8.75], [11.25, 9.25], [11, 10.75]], [[12.5, 10.75], [13.75, 7.75], [17, 9], [16, 10.75]]];
-    add('trash-full', 'The lid tips up as papers heap above the rim, then presses them down', 'own', 'bin full, garbage, waste, rubbish, deleted items, recycle, clear out, overflow', [
-      { line: open([[5, 12], [6.5, 21], [17.5, 21], [19, 12]], 2), body: can, solid: can, cuts: [{ d: slot(10) }, { d: slot(14) }] },
-      { tone: 2, style: 'line', line: L([10, 14.5], [10, 18]) + L([14, 14.5], [14, 18]) },
+    const can = poly([[5.5, 13.5], [18.5, 13.5], [17.25, 21.5], [6.75, 21.5]], 2);
+    const slot = x => rect(x - .9, 15.25, x + .9, 19.75, .9);
+    const grip = [[9.5, 5.3], [9.5, 2.75], [14, 2.5], [14, 5]];
+    const balls = [C(9, 11, 1.75), C(14.75, 10.75, 2)];
+    add('trash-full', 'The lid presses down, the paper gives under it and pushes the lid back up', 'own', 'bin full, garbage, waste, rubbish, deleted items, recycle, clear out, overflow', [
+      { line: open([[5, 13.5], [6.5, 21], [17.5, 21], [19, 13.5]], 2), body: can, solid: can, cuts: [{ d: slot(10) }, { d: slot(14) }] },
+      { tone: 2, style: 'line', line: L([10, 16], [10, 18.5]) + L([14, 16], [14, 18.5]) },
       { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: join(slot(10), slot(14)) },
-      ...scraps.map((pts, i) => ({ solidTone: 3, move: 's' + i, pivot: [12, 12], line: poly(pts, .5), body: poly(pts, .5), solid: poly(pts, .5) })),
-      { move: 'lid', pivot: [3.5, 8], parts: [
-        { tone: 2, style: 'line', line: L([3.5, 8], [20, 5]) + L(...grip) },
-        { tone: 2, style: 'solid', solid: lid },
+      ...balls.map(ball => ({ solidTone: 3, move: 'give', pivot: [12, 13], line: ball, body: ball, solid: ball })),
+      { move: 'lid', parts: [
+        { tone: 2, style: 'line', line: L([3.5, 5.75], [20.5, 4.5]) + L(...grip) },
+        { tone: 2, style: 'solid', solid: fat([[3.5, 5.75], [20.5, 4.5]], 2) },
         { tone: 2, style: 'solid', solid: open(grip), width: 1.75 }
       ] }
-    ], { lid: [[0, {}, 'out'], [130, { r: -5 }], [220, { r: -5 }, 'in'], [310, { r: 10 }], [380, { r: 10 }, 'io'], [460, {}], [500, {}]],
-         s0: [[0, {}, 'out'], [110, { y: -.8 }, 'io'], [230, { y: -.8 }, 'in'], [310, { sy: .3 }], [390, { sy: .3 }, 'out'], [470, {}], [500, {}]],
-         s1: [[0, {}, 'out'], [150, { y: -1.2 }, 'io'], [230, { y: -1.2 }, 'in'], [315, { sy: .3 }], [385, { sy: .3 }, 'out'], [460, {}], [500, {}]] });
+    ], { lid: [[0, {}, 'io'], [90, { y: -.75 }, 'in'], [200, { y: 3.25 }, 'io'], [260, { y: 3.25 }, 'out'], [360, { y: -1 }, 'io'], [430, { y: .4 }, 'io'], [500, {}]],
+         give: [[0, {}], [110, {}, 'io'], [200, { sy: .55, sx: 1.12 }, 'io'], [260, { sy: .55, sx: 1.12 }, 'out'], [360, { sy: 1.12, sx: .95 }, 'io'], [440, {}], [500, {}]] });
   }
 
   {
@@ -332,17 +335,14 @@
 
   {
     const cloud = 'M7 20H17A5 5 0 0 0 17.75 10.1A6 6 0 0 0 6.3 10.3A4.9 4.9 0 0 0 7 20Z';
-    const up = rect(11.1, 10.75, 12.9, 17.25, .9);
-    const bar = join(rect(8.75, 13.1, 11.1, 14.9, .4), rect(12.9, 13.1, 15.25, 14.9, .4));
-    add('cloud-plus', 'The plus rises into the cloud and its two strokes open', 'own', 'upload, add online, new backup, sync, remote storage, create, server, save online', [
-      { move: 'puff', pivot: [12, 20], line: cloud, body: cloud, solid: cloud, cuts: [{ d: up, move: 'up' }, { d: bar, move: 'bar' }] },
-      { tone: 2, style: 'line', move: 'up', line: L([12, 11], [12, 17]) },
-      { tone: 2, style: 'line', move: 'bar', line: L([9, 14], [15, 14]) },
-      { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', move: 'up', solid: up },
-      { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', move: 'bar', solid: bar }
-    ], { puff: [[0, {}], [200, {}, 'out'], [260, { sx: 1.04, sy: 1.06 }, 'io'], [340, {}], [500, {}]],
-         up: [[0, {}, 'io'], [100, { y: 2.25, sy: .4 }, 'out'], [230, { y: -1.25, sy: .4 }, 'io'], [330, { sy: 1.2 }, 'io'], [410, { sy: .94 }, 'io'], [470, {}], [500, {}]],
-         bar: [[0, {}, 'io'], [100, { y: 2.25, sx: .4 }, 'out'], [230, { y: -1.25, sx: .4 }], [270, { sx: .4 }, 'io'], [370, { sx: 1.2 }, 'io'], [440, { sx: .94 }, 'io'], [500, {}]] });
+    const plus = poly([[11.1, 11], [12.9, 11], [12.9, 13.1], [15, 13.1], [15, 14.9], [12.9, 14.9], [12.9, 17], [11.1, 17], [11.1, 14.9], [9, 14.9], [9, 13.1], [11.1, 13.1]], .4);
+    add('cloud-plus', 'The plus rises inside the cloud, turns a quarter and lands as the cloud swells', 'own', 'upload, add online, new backup, sync, remote storage, create, server, save online', [
+      { move: 'puff', pivot: [12, 20], line: cloud, body: cloud, solid: cloud, cuts: [{ d: plus, move: 'plus', pivot: [12, 14] }] },
+      { tone: 2, style: 'line', move: 'plus', pivot: [12, 14], line: L([12, 11], [12, 17]) + L([9, 14], [15, 14]) },
+      { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', move: 'plus', pivot: [12, 14], solid: plus }
+    ], { puff: [[0, {}], [80, {}, 'io'], [230, { sx: 1.04, sy: 1.06 }, 'io'], [420, {}], [500, {}]],
+         /* a quarter turn of an even plus looks like rest, so it is reset in the last millisecond */
+         plus: [[0, {}, 'io'], [200, { y: -1.5, r: 45 }, 'io'], [340, { y: .5, r: 98 }, 'io'], [430, { r: 90 }], [499, { r: 90 }], [500, {}]] });
   }
 
   {
