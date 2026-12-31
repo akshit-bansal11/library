@@ -103,7 +103,9 @@
   const glyph = (lines, o = {}) => {
     const of = typeof lines === 'function' ? lines : () => lines, first = strokes;
     strokes += of(false).length;
-    return { line: (s, b) => of(s, b).map(l => P(l, 0, false)).join(''), pg: s => of(s).map((l, i) => [band(l, (o.w || 2) + (first + i) % 11 * .004, s)]), ...o };
+    /* strokes that run on from one another are one line, so their corner is a true join */
+    const joined = ls => ls.reduce((all, l) => { const t = all[all.length - 1]; if (t && String(t[t.length - 1]) === String(l[0])) t.push(...l.slice(1)); else all.push([...l]); return all; }, []);
+    return { line: (s, b) => joined(of(s, b)).map(l => P(l, 0, false)).join(''), pg: s => of(s).map((l, i) => [band(l, (o.w || 2) + (first + i) % 11 * .004, s)]), ...o };
   };
   /* a path or a point scaled about the middle of the tile */
   const sp = (p, k) => [n(12 + (p[0] - 12) * k), n(12 + (p[1] - 12) * k)];
@@ -156,9 +158,10 @@
   /* Family tile of clion, intellij-idea, pycharm, webstorm: a tilted square behind, a rounded square in front (5..19),
      two letters on the row y 8..13 (x 7.5..10.5 and 13.75..16.75) and a short bar at y 16.25. */
   const family = (letters, more) => {
-    const corner = [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + 11.3 * Math.cos(a), 12 + 11.3 * Math.sin(a)]; });
-    const ring = corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
-    const tips = m => {
+    const corners = reach => [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + reach * Math.cos(a), 12 + reach * Math.sin(a)]; });
+    const ringOf = corner =>  = corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
+    const tips = (m, s) => {
+      const corner = corners(s ? 11 : 11.3), ring = ringOf(corner);
       const out = p => Math.abs(p[0] - 12) > m || Math.abs(p[1] - 12) > m;
       const from = ring.findIndex(p => !out(p)), loop = [...ring.slice(from), ...ring.slice(0, from)], runs = [];
       let run = [];
@@ -168,8 +171,8 @@
     const front = (s, b) => rect(5, 5, 19, 19, 2.5)(s);
     const slim = rect(5.5, 5.5, 18.5, 18.5, 2);
     return [
-      { style: 'line', tone: 3, move: 'back', line: tips(7).map(r => P(r, 0, false)).join('') },
-      { style: 'solid', tone: 3, move: 'back', solid: tips(7.6).map(r => P(r, 0)).join('') },
+      { style: 'line', tone: 3, move: 'back', line: s => tips(7, s).map(r => P(r, 0, false)).join('') },
+      { style: 'solid', tone: 3, move: 'back', solid: s => tips(7.6, s).map(r => P(r, 0)).join('') },
       ...badge(front, letters, more).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: slim } : p)
     ];
   };
@@ -272,7 +275,7 @@
       glyph([[[14, 8], [14, 13], [16.75, 13]]], { w: 1.6, move: 'b', pivot: [15.25, 13] }),
       glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
-    { back: rest([200, { s: 1.04 }, 'io'], [300, { s: 1.04 }, 'in'], [460, { s: .97 }, 'io'], [580, {}]), a: pop(380), b: pop(520),
+    { back: rest([200, { s: 1.02 }, 'io'], [300, { s: 1.02 }, 'in'], [460, { s: .97 }, 'io'], [580, {}]), a: pop(380), b: pop(520),
       bar: rest([640, {}, 'io'], [740, { x: 4.5 }], [800, { x: 4.5 }, 'io'], [880, {}]) });
 
   /* cloudinary */
@@ -343,7 +346,7 @@
       { style: 'solid', tone: 2, move: 'm', solid: slice(6.6, 11.25) },
       { style: 'solid', tone: 3, move: 'b', solid: slice(13, 18) }
     ], {
-      t: press({ y: 2 }, 0), m: press({ y: 1.1 }, 130), b: press({ y: .7 }, 260),
+      t: press({ y: 2 }, 0), m: press({ y: 1.1 }, 130), b: press({ y: .3 }, 260),
       sides: rest([1, {}, 'io'], [180, { m: sides(7) }, 'io'], [340, { m: sides(4.3) }, 'io'], [460, { m: sides(5) }])
     });
   }
@@ -351,7 +354,7 @@
   /* eslint */
   {
     const hex = (r, a0) => [0, 1, 2, 3, 4, 5].map(i => { const a = (a0 + i * 60) * Math.PI / 180; return [n(12 + r * Math.sin(a)), n(12 - r * Math.cos(a))]; });
-    const out = poly(hex(10.25, 90), 1.5), hole = poly(hex(6.9, 90), 1), core = poly(hex(4.25, 0), .5);
+    const out = poly(hex(10, 90), 1.5), hole = poly(hex(6.9, 90), 1), core = poly(hex(4.25, 0), .5);
     add('eslint', 'The outer hexagon turns a notch round the still inner one, like a nut', 'linter, lint, javascript, code quality, static analysis, hexagon, rules', [
       { move: 'nut', line: out, body: s => out(s) + core(s) },
       { tone: 2, style: 'line', line: core },
@@ -387,12 +390,12 @@
 
   /* firebase */
   {
-    const out = s => s ? 'M12 2L19.5 11V14.5A7.5 7.5 0 0 1 4.5 14.5V10L8 5.5L9.75 10.5Z' : 'M12 2C15 6 19.5 9.5 19.5 14.5A7.5 7.5 0 0 1 4.5 14.5C4.5 11 6 8 8 6C8 8.5 8.75 10 10 10.75C10 7.5 10.5 5 12 2Z';
+    const out = s => s ? 'M12 3.25L19.5 11V14.5A7.5 7.5 0 0 1 4.5 14.5V10L8 5.5L9.75 10.5Z' : 'M12 2C15 6 19.5 9.5 19.5 14.5A7.5 7.5 0 0 1 4.5 14.5C4.5 11 6 8 8 6C8 8.5 8.75 10 10 10.75C10 7.5 10.5 5 12 2Z';
     const inner = s => s ? 'M12.5 10L16 15.5Q16 19.5 12 19.5T8 15.5Z' : 'M12.5 10C14 12.25 16 13.75 16 16C16 18 14.25 19.5 12 19.5S8 18 8 16C8 14 10.25 12 12.5 10Z';
     add('firebase', 'The front flame licks up before the back one follows', 'google, backend, flame, database, hosting, auth, baas, serverless',
       badge(out, [fl(inner, { move: 'front', pivot: [12, 19.5] })], { move: 'back', pivot: [12, 22] }),
       { front: rest([220, { sy: 1.28, sx: .9 }, 'io'], [400, { sy: .85, sx: 1.08 }, 'io'], [560, { sy: 1.1 }, 'io'], [700, {}]),
-        back: rest([200, {}, 'io'], [380, { sy: 1.02, sx: .95 }, 'io'], [560, { sy: .96, sx: 1.03 }, 'io'], [720, {}]) });
+        back: rest([200, {}, 'io'], [380, { sx: .95 }, 'io'], [560, { sy: .96, sx: 1.03 }, 'io'], [720, {}]) });
   }
 
   /* firestore */
@@ -400,12 +403,12 @@
     const band3 = y => poly([[3, y + 5.5], [12, y], [21, y + 5.5], [21, y + 9], [12, y + 3.5], [3, y + 9]], .6);
     /* bold closes the band up, so there a row is one stroke */
     const row = y => (s, b) => b ? P([[3, y + 7], [12, y + 1.75], [21, y + 7]], s ? 0 : .6, false) : band3(y)(s);
-    const tail = poly([[12, 16.5], [16.5, 19.25], [12, 22], [7.5, 19.25]], .6);
-    const press = t => rest([t + 1, {}, 'io'], [t + 170, { y: -.5 }, 'io'], [t + 340, { y: 1.1 }, 'io'], [t + 480, {}]);
+    const tail = poly([[12, 16.25], [16.5, 18.75], [12, 21.25], [7.5, 18.75]], .6);
+    const press = (t, down = 1.1) => rest([t + 1, {}, 'io'], [t + 170, { y: -.5 }, 'io'], [t + 340, { y: down }, 'io'], [t + 480, {}]);
     const part = (d, tone, move, full = d) => ({ line: d, ...(tone > 1 ? {} : { body: full }), solid: full, tone, move });
     add('firestore', 'The two folded rows slide down and the last one tucks under', 'google, firebase, database, nosql, documents, collections, cloud, realtime', [
       part(row(2.25), 1, 'a', band3(2.25)), part(row(9.25), 2, 'b', band3(9.25)), part(tail, 3, 'c')
-    ], { a: press(0), b: press(130), c: press(260) });
+    ], { a: press(0), b: press(130), c: press(260, .2) });
   }
 
   /* git */
@@ -459,10 +462,10 @@
     const curl = rest([1, {}, 'io'], [260, { m: hand(-3.5, 1.25) }, 'io'], [360, { m: hand(-3.5, 1.25) }, 'io'], [580, { m: hand(.6, -.7) }, 'io'], [720, { m: hand(0, 0) }]);
     add('happy-dom', 'The thumb of the hand curls in and flicks back up', 'testing, dom, browser, simulation, vitest, jest, headless, javascript', [
       { move: 'line', line: hand(0, 0) }, { move: 'soft', style: 'line', body: hand(0, 0) },
-      { style: 'solid', move: 'line', solid: hand(0, 0), cuts: [{ d: crease }] },
+      { style: 'solid', move: 'fill', solid: s => hand(0, 0)(s) + crease(s) },
       { style: 'line', tone: 2, line: 'M14.75 14.5Q16.25 17.25 19 17.25' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: crease }
-    ], { line: curl, soft: curl });
+    ], { line: curl, soft: curl, fill: curl.map(([t, v, e]) => [t, v.m ? { m: s => v.m(s) + crease(s) } : v, e]) });
   }
 
   /* hero-ui */
