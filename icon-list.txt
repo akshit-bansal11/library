@@ -339,7 +339,7 @@ openclaw|AI logos|L:openclaw|The two claws snap while the feelers sway
 opencode|AI logos|L:opencode|The inner block fills from the bottom like a cursor cell
 openrouter|AI logos|L:openrouter R:openrouter|A signal comes in on the single path and leaves by both arrows
 qwen|AI logos|L:qwen|The three folded arms turn past each other and lock
-recraft|AI logos|L:recraft|The leg of the R swings out and the bowl closes over it
+recraft|AI logos|L:recraft|The leg of the R swings out while the slot in the bowl narrows
 replit|AI logos|L:replit|The three blocks slide in from the left, top, middle, bottom
 xai|AI logos|L:xai|The long stroke slashes down across the short one
 grok|AI logos|L:grok|The slash cuts through the ring from below and the two halves part a little

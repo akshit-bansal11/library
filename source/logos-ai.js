@@ -95,11 +95,11 @@
     add('claude', 'The rays shoot out from the centre one after another', 'anthropic, ai, assistant, chat, starburst, sunburst, language model, logo', [
       ...rays.flatMap(([tip, pts], i) => {
         const tone = i % 2 + 1, move = 'r' + i, c = f(C0), t = f(tip);
-        const dx = t[0] - c[0], dy = t[1] - c[1], len = Math.hypot(dx, dy), px = -dy / len * .3, py = dx / len * .3;
-        const wedge = poly([c, [n(t[0] + px), n(t[1] + py)], [n(t[0] - px), n(t[1] - py)]], .2);
+        /* the drawn line runs down the middle of the ray, so its edges stay within half a unit of the original's */
+        const ray = open([c, t]);
         const full = poly([C0, ...pts].map(p => f(p)), .25);
         return [
-          { style: 'line', tone, move, body: full, line: wedge },
+          { style: 'line', tone, move, body: full, line: ray },
           { style: 'solid', tone, move, solid: full }
         ];
       })
@@ -154,7 +154,8 @@
     add('anthropic', 'The slanted stroke slides in beside the A and stops', 'ai, company, claude, letter, slash, research lab, brand, logo', [
       { line: (s, b) => b ? '' : full(s), fill: (s, b) => b ? full(s) : '', body: full, style: 'line' },
       { solid: full, style: 'solid' },
-      { line: sl, body: sl, solid: sl, tone: 2, move: 'in' }
+      { line: (s, b) => b ? '' : sl(s), fill: (s, b) => b ? sl(s) : '', body: sl, style: 'line', tone: 2, move: 'in' },
+      { solid: sl, style: 'solid', tone: 2, move: 'in' }
     ], { in: [[0, {}, 'io'], [170, { x: .2 }, 'io'], [330, { x: -.8 }, 'io'], [430, {}], [500, {}]] });
   }
 
@@ -393,7 +394,7 @@
     const lens = f.d('M181 30C228 34 228 257 188 296C140 295 140 34 181 30Z');
     const stem = f.d(head + bowl), leg = f.d('M184 321C198 357 236 413 254 451L440 451L370 326L232 326Z');
     const squeeze = { move: 'lens', pivot: f([184, 163]) }, swing = { move: 'leg', pivot: f([232, 326]) };
-    add('recraft', 'The leg of the R swings out and the bowl closes over it', 'ai, image generation, design, vector art, letter r, graphics, illustration, logo', [
+    add('recraft', 'The leg of the R swings out while the slot in the bowl narrows', 'ai, image generation, design, vector art, letter r, graphics, illustration, logo', [
       { style: 'line', body: outline + lens, line: outline },
       { style: 'line', line: lens, tone: 2, ...squeeze },
       { style: 'solid', solid: stem + lens },
@@ -463,7 +464,7 @@
       const page = poly(q([[15.05, 12.57], [4.78, 23], [4.78, 37.41], [15.05, 27.07]]));
       return [ink(roof, { ...more, tone: 2 }, 1.9), ink(wing, more, 1.9), { style: 'line', body: page, ...more }, ink(page, more, 1.9)];
     };
-    const flap = [[0, {}, 'in'], [90, { sx: .1 }], [150, { sx: .1 }, 'out'], [330, { sx: 1.02 }, 'io'], [420, {}], [500, {}]];
+    const flap = [[0, {}, 'in'], [90, { sx: .55 }], [150, { sx: .55 }, 'out'], [330, { sx: 1.02 }, 'io'], [420, {}], [500, {}]];
     add('perplexity', 'The page leaves of the mark open outward from the spine', 'ai, search, answer engine, research, book, pages, question, logo', [
       ...side(-1), ...side(1),
       ink(L(f([15.05, .5]), f([15.05, 39.5])), { tone: 2 }, 1.9)
