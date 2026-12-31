@@ -157,7 +157,7 @@
       { style: 'line', line: unbold(hex), body: hex },
       { style: 'line', tone: 2, line: unbold(tree()), move: 't' },
       { style: 'line', fill: inBold(whole + wide()), move: 'bh' },
-      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: inBold(wide()), move: 'bt' },
+      { style: 'line', tone: 2, tones: ['tritone'], fill: inBold(wide()), move: 'bt' },
       { style: 'solid', solid: whole + tree(), move: 'h' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: tree(), move: 't' }
     ], { t: spread(tree), h: spread(w => whole + tree(w)), bt: spread(w => inBold(wide(w))), bh: spread(w => inBold(whole + wide(w))) });
@@ -487,8 +487,8 @@
   {
     const body = 'M14.8 8.2C15.6 7.9 16.3 8.7 16 9.5C15.2 11.5 12.5 14 8.3 16.7L8.4 17.9L5.9 17.7L7.1 16.5L10.2 13.2L9.1 12.75L10.3 11.5L11.4 11.7C12.6 10.2 14 8.5 14.8 8.2Z';
     const head = C(16.75, 7.25, 1.9);
-    /* the rocket at three quarters, about a point low and left, to clear the bold ring and its own head */
-    const small = body.replace(/([0-9.]+) ([0-9.]+)/g, (m, x, y) => `${n(10.5 + (x - 10.5) * .75)} ${n(13.5 + (y - 13.5) * .75)}`);
+    /* the rocket a little smaller, about a point low and left, to clear the bold ring and its own head */
+    const small = body.replace(/([0-9.]+) ([0-9.]+)/g, (m, x, y) => `${n(10.5 + (x - 10.5) * .88)} ${n(13.5 + (y - 13.5) * .88)}`);
     const wedge = 'M16.55 7.45L17.75 6.25Q18.5 7.25 17.75 8.6Z';
     const go = t => [[0, {}], ...(t ? [[t, {}, 'io']] : []), [t + 200, { x: -.5, y: .5 }, 'in'], [t + 380, { x: .7, y: -.7 }, 'out'], [t + 620, {}, 'io'], ...(t + 620 < 900 ? [still()] : [])];
     add('postman', 'The rocket sets off up the disc and comes back', 'api, testing, http, requests, rest client, rocket, developer, logo',
@@ -497,7 +497,7 @@
         { line: unbold(head + 'M17.9 6.1L16.6 7.35L17.9 8.6'), shape: head, tone: 3, move: 'head' }
       ]),
         { style: 'line', move: 'nib', fill: (s, bold) => bold ? small : '' },
-        { style: 'line', tone: 3, move: 'head', fill: (s, bold) => bold ? C(15.8, 8.2, 1.6) : '' }],
+        { style: 'line', tone: 3, move: 'head', fill: (s, bold) => bold ? C(16.6, 7.4, 1.7) : '' }],
       { nib: go(0), head: go(80) });
   }
 }
