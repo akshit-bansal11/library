@@ -224,7 +224,7 @@
     });
   }
   {
-    const pts = s => s ? [[13, 4], [6, 13.5], [11, 13.5], [11, 20], [18, 10.5], [13, 10.5]]
+    const pts = s => s ? [[13, 4.5], [6, 13.5], [11, 13.5], [11, 19.5], [18, 10.5], [13, 10.5]]
       : [[13, 2.5], [4.5, 13.5], [11.5, 13.5], [11, 21.5], [19.5, 10.5], [12.5, 10.5]];
     const poly = (ids, closed) => s => P(ids.map(i => pts(s)[i]), s ? 0 : .75, closed);
     const full = poly([0, 1, 2, 3, 4, 5], true);
@@ -281,9 +281,9 @@
       name: 'plug', does: 'The plug meets the socket with a small spark', src: 'own',
       keys: 'connect, socket, outlet, power, plugin, electric, cord, integration',
       parts: [
-        { move: 'in', parts: [shell(pg), bar(L([1.5, 12], [4, 12]), { tone: 1 }, 2), bar(L([10.5, 10], [12.5, 10]), {}, 1.5), bar(L([10.5, 14], [12.5, 14]), {}, 1.5)] },
+        { move: 'in', parts: [shell(pg), bar(L([2.25, 12], [4, 12]), { tone: 1 }, 2), bar(L([10.5, 10], [12.5, 10]), {}, 1.5), bar(L([10.5, 14], [12.5, 14]), {}, 1.5)] },
         { tone: 2, parts: [shell(so, [], { tone: 2 })] },
-        bar(L([20.5, 12], [22.5, 12]), { tone: 1 }, 2),
+        bar(L([20.5, 12], [22.25, 12]), { tone: 1 }, 2),
         extra('spark', L([13, 6], [11.5, 3.5]) + L([14.5, 5], [15.5, 2.5]) + L([13, 18], [11.5, 20.5]) + L([14.5, 19], [15.5, 21.5]))
       ],
       moves: { in: [[0, {}, 'out'], [80, { x: -.4 }, 'in'], [200, { x: 2.5 }], [340, { x: 2.5 }, 'io'], [460, {}], [500, {}]], spark: flash(195, 370) }
@@ -372,13 +372,13 @@
     keys: 'programming, developer, html, source, script, brackets, development, markup',
     act: 800,
     parts: [
-      bar(pl([[7, 7], [2, 12], [7, 17]]), { tone: 1, move: 'l', body: 'M7 7L2 12L7 17Z' }),
-      bar(pl([[17, 7], [22, 12], [17, 17]]), { tone: 1, move: 'r', body: 'M17 7L22 12L17 17Z' }),
+      bar(pl([[7.5, 7], [2.75, 12], [7.5, 17]]), { tone: 1, move: 'l', body: 'M7.5 7L2.75 12L7.5 17Z' }),
+      bar(pl([[16.5, 7], [21.25, 12], [16.5, 17]]), { tone: 1, move: 'r', body: 'M16.5 7L21.25 12L16.5 17Z' }),
       bar(L([14, 4.5], [10, 19.5]), { move: 'sl' })
     ],
     moves: {
-      l: [[0, {}, 'io'], [180, { x: -.55 }, 'io'], [250, { x: -.55 }, 'io'], [470, { x: 1.75 }, 'io'], [640, { x: -.25 }, 'io'], [800, {}]],
-      r: [[0, {}, 'io'], [180, { x: .55 }, 'io'], [250, { x: .55 }, 'io'], [470, { x: -1.75 }, 'io'], [640, { x: .25 }, 'io'], [800, {}]],
+      l: [[0, {}, 'io'], [180, { x: -.4 }, 'io'], [250, { x: -.4 }, 'io'], [470, { x: 1.75 }, 'io'], [640, { x: -.25 }, 'io'], [800, {}]],
+      r: [[0, {}, 'io'], [180, { x: .4 }, 'io'], [250, { x: .4 }, 'io'], [470, { x: -1.75 }, 'io'], [640, { x: .25 }, 'io'], [800, {}]],
       sl: [[0, {}, 'io'], [200, { r: 14 }, 'io'], [270, { r: 14 }, 'io'], [490, { r: -14 }, 'io'], [660, { r: 3 }, 'io'], [800, {}]]
     }
   });
@@ -420,13 +420,13 @@
   }
   {
     const wheel = ins(L([12, 12.5], [12, 15]), S([[12, 12], [12, 15.5]], 2));
-    const w1 = 'M7 7Q12 3.5 17 7', w2 = 'M4.5 4Q12 -1 19.5 4';
+    const w1 = 'M7 7.25Q12 3.75 17 7.25', w2 = 'M4.5 4.5Q12 -.5 19.5 4.5';
     icon({
       name: 'air-mouse', does: 'The hand-held mouse tilts while its waves pulse outward one after the other', src: 'own',
       keys: 'remote, gyroscope, motion, wireless, pointer, presenter, tilt, controller',
       parts: [
         { move: 'tilt', pivot: [12, 19], parts: framed(s => s ? 'M7.5 12.5Q12 5.5 16.5 12.5V18.5Q12 25.5 7.5 18.5Z' : box(7.5, 9, 16.5, 22, 4.5), [wheel]) },
-        bar(w1, { move: 'w1', pivot: [12, 5.25] }, 2), bar(w2, { move: 'w2', pivot: [12, 1.5] }, 2)
+        bar(w1, { move: 'w1', pivot: [12, 5.5] }, 2), bar(w2, { move: 'w2', pivot: [12, 2] }, 2)
       ],
       moves: {
         tilt: [[0, {}, 'io'], [120, { r: -14 }, 'io'], [280, { r: 14 }, 'io'], [400, { r: -4 }, 'io'], [480, {}], [500, {}]],
@@ -478,10 +478,10 @@
     });
   }
   {
-    const lap = rc(1.5, 4.5, 11.5, 14, 1.5), ph = rc(16, 8, 22.5, 20.5, 1.75);
+    const lap = rc(2, 4.5, 11.5, 14, 1.5), ph = rc(15.75, 8, 22.25, 20.5, 1.75);
     const shaft = L([4, 9.25], [9, 9.25]), head = pl([[7, 7.25], [9, 9.25], [7, 11.25]], .5);
     const acut = s => s ? 'M3.5 8.5H6.5V6.5L10 9.25L6.5 12V10H3.5Z' : 'M4 8.5H6.5V7Q6.75 6.5 7.5 7L9.75 8.75Q10.25 9.25 9.75 9.75L7.5 11.5Q6.75 12 6.5 11.5V10H4Q3.25 10 3.25 9.25T4 8.5Z';
-    const tile = rc(17.75, 12.5, 20.75, 15.5, .5);
+    const tile = rc(17.5, 12.5, 20.5, 15.5, .5);
     const go = { move: 'go', pivot: [6.5, 9.25] };
     icon({
       name: 'device-screen-share', does: 'The arrow travels from the laptop into the phone', src: 'own',
@@ -489,15 +489,15 @@
       parts: [
         shell(lap, [{ d: acut, ...go }]),
         { tone: 2, line: shaft, ...go }, { tone: 2, line: head, ...go }, { tone: 2, tones: DUO, solid: acut, ...go },
-        bar(L([1, 17.5], [11.5, 17.5]), { tone: 1 }, 2),
-        { tone: 2, parts: [shell(ph, [{ d: tile, move: 'land', pivot: [19.25, 14] }, { extra: true, d: acut, move: 'into', pivot: go.pivot }], { tone: 2 })] },
-        { tone: 2, style: 'line', move: 'land', pivot: [19.25, 14], fill: tile },
-        { tone: 1, tones: DUO, style: 'solid', move: 'land', pivot: [19.25, 14], solid: tile },
+        bar(L([1.75, 17.5], [11.5, 17.5]), { tone: 1 }, 2),
+        { tone: 2, parts: [shell(ph, [{ d: tile, move: 'land', pivot: [19, 14] }, { extra: true, d: acut, move: 'into', pivot: go.pivot }], { tone: 2 })] },
+        { tone: 2, style: 'line', move: 'land', pivot: [19, 14], fill: tile },
+        { tone: 1, tones: DUO, style: 'solid', move: 'land', pivot: [19, 14], solid: tile },
         { extra: true, tone: 2, style: 'solid', move: 'mid', fill: s => s ? 'M12 13.25H15V11.25L18.5 14L15 16.75V14.75H12Z' : 'M12 13.25H15V11.5L18.5 14L15 16.5V14.75H12Z' }
       ],
       moves: {
-        go: [[0, {}], [60, {}, 'io'], [330, { x: 12.5, y: 4.75, s: .7 }], [370, { o: 0, x: 12.5, y: 4.75, s: .7 }], [371, hid], [470, {}], [500, {}]],
-        into: [[0, hid], [60, { o: 1 }, 'io'], [330, { o: 1, x: 12.5, y: 4.75, s: .7 }], [370, { o: 0, x: 12.5, y: 4.75, s: .7 }], [500, hid]],
+        go: [[0, {}], [60, {}, 'io'], [330, { x: 12.25, y: 4.75, s: .7 }], [370, { o: 0, x: 12.25, y: 4.75, s: .7 }], [371, hid], [470, {}], [500, {}]],
+        into: [[0, hid], [60, { o: 1 }, 'io'], [330, { o: 1, x: 12.25, y: 4.75, s: .7 }], [370, { o: 0, x: 12.25, y: 4.75, s: .7 }], [500, hid]],
         mid: [[0, hid], [175, hid], [195, { o: 1, x: -.75, y: -.5 }], [215, { o: 1, x: .25 }], [235, { o: 0, x: .75, y: .25 }], [500, hid]],
         land: [[0, {}], [40, hid], [340, hid], [341, { s: 1.6 }, 'out'], [430, {}], [500, {}]]
       }
@@ -507,7 +507,8 @@
   /* D. Controls */
   {
     const pan = (x, move) => {
-      const bowl = s => s ? `M${x - 3.75} 13.5H${x + 3.75}L${x} 18Z` : `M${x - 3.75} 13.5H${x + 3.75}a3.75 3.75 0 0 1-7.5 0Z`;
+      /* sharp: a short lip, so the rim corners are square and their tips stay inside */
+      const bowl = s => s ? `M${x - 3.5} 13.5H${x + 3.5}V14.25L${x} 18L${x - 3.5} 14.25Z` : `M${x - 3.75} 13.5H${x + 3.75}a3.75 3.75 0 0 1-7.5 0Z`;
       return { move, parts: [bar(L([x, 7], [x, 13.5]), {}, 1.5), { solidTone: 2, line: bowl, body: bowl, solid: bowl }] };
     };
     icon({
@@ -680,7 +681,7 @@
     });
   }
   {
-    const main = s => s ? 'M10.5 4.5V13.5H19.5A9 9 0 1 1 10.5 4.5Z' : 'M10.5 5.5Q10.5 4.5 9.5 4.5A9 9 0 1 0 19.5 14.5Q19.5 13.5 18.5 13.5H11.5Q10.5 13.5 10.5 12.5Z';
+    const main = s => s ? 'M10.5 4.75V13.5H19.25A8.75 8.75 0 1 1 10.5 4.75Z' : 'M10.5 5.75Q10.5 4.75 9.5 4.8A8.75 8.75 0 1 0 19.25 14.5Q19.25 13.5 18.25 13.5H11.5Q10.5 13.5 10.5 12.5Z';
     const slice = s => s ? 'M13.5 2.5A8 8 0 0 1 21.5 10.5H13.5Z' : 'M13.5 3.5Q13.5 2.5 14.5 2.5A8 8 0 0 1 21.5 9.5Q21.5 10.5 20.5 10.5H14.5Q13.5 10.5 13.5 9.5Z';
     icon({
       name: 'usage', does: 'The slice slides out, swells a little and slides home', src: 'Lucide chart-pie, redrawn',

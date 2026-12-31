@@ -274,7 +274,7 @@
   }
 
   {
-    const bubble = s => s ? 'M3 3.5H21V17H9L3 21.5Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
+    const bubble = s => s ? 'M3 3.5H21V17H9L3 20.9Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
     const rows = [[8.5, 17], [12, 13.5]];
     const bar = (y, X) => s => box(7, y - .9, X, y + .9, s ? 0 : .9);
     add('feedback', 'The bubble stays while each line shrinks to its left end and writes out again, one after another', 'own', 'comment, review, opinion, suggestion, speech bubble, reply, report', [
@@ -288,7 +288,7 @@
   }
   {
     const bowl = 'M12 3C17.5 3 21.5 6.75 21.5 11.5S17.5 20 12 20Q10 20 ';
-    const round = s => bowl + (s ? '8 19L2 22L4.5 15.5' : '8.5 19.4L4.25 21.1Q2.25 21.9 2.9 20L4.5 16') + 'Q2.5 14 2.5 11.5C2.5 6.75 6.5 3 12 3Z';
+    const round = s => bowl + (s ? '8 19L2.75 21L4.5 15.5' : '8.5 19.4L4.25 21.1Q2.25 21.9 2.9 20L4.5 16') + 'Q2.5 14 2.5 11.5C2.5 6.75 6.5 3 12 3Z';
     const xs = [7.5, 12, 16.5];
     add('message', 'Three dots type inside the bubble', 'Lucide message-circle, redrawn', 'chat, typing, conversation, text, sms, comment, talk, reply', [
       { line: round, body: round, solid: round, cuts: xs.map((x, i) => ({ d: dot(x, 11.5, 1.5), move: 'd' + i })) },
@@ -406,7 +406,8 @@
   }
 
   {
-    const tri = poly([[12, 2.5], [22.5, 20.5], [1.5, 20.5]], 2.5);
+    /* sharp corners stop short, so their points stay inside */
+    const tri = s => P(s ? [[12, 3.25], [21.25, 20.5], [2.75, 20.5]] : [[12, 2.5], [22.5, 20.5], [1.5, 20.5]], s ? 0 : 2.5);
     const bar = s => box(10.75, 8.5, 13.25, 14.5, s ? 0 : 1.25), pt = dot(12, 17.25, 1.35);
     add('warning', 'The triangle rocks once from one base corner to the other while the mark hops and lands', 'Lucide triangle-alert', 'caution, danger, hazard, attention, crash, error, exclamation, risk', [
       { move: 'rock', pivot: [12, 20.5], parts: [
@@ -452,7 +453,7 @@
   }
 
   {
-    const almond = s => s ? 'M1.5 12C5 7 8.5 5 12 5S19 7 22.5 12C19 17 15.5 19 12 19S5 17 1.5 12Z'
+    const almond = s => s ? 'M2.1 12C5.4 7 8.7 5 12 5S18.6 7 21.9 12C18.6 17 15.3 19 12 19S5.4 17 2.1 12Z'
       : 'M2.4 11.2C5 7.2 8.3 5 12 5S19 7.2 21.6 11.2Q22.1 12 21.6 12.8C19 16.8 15.7 19 12 19S5 16.8 2.4 12.8Q1.9 12 2.4 11.2Z';
     const iris = C(12, 12, 4), pupil = C(12, 12, 2);
     const eye = (lid, look) => [
@@ -469,9 +470,9 @@
         look: [[0, {}], [170, {}, 'io'], [250, { x: 3.5 }], [320, { x: 3.5 }, 'io'], [400, { x: -3 }, 'io'], [480, {}], [500, {}]] });
     const slash = L([4, 3], [20, 21]);
     /* two halves either side of the slash: a cut would spill outside the almond */
-    const low = s => s ? 'M7 6.4C5 7.8 3 10 1.5 12C5 17 8.5 19 12 19Q14.8 19 17 17.6Z'
+    const low = s => s ? 'M7 6.4C5.4 7.8 3.6 10 2.1 12C5.4 17 8.7 19 12 19Q14.8 19 17 17.6Z'
       : 'M7 6.4C5 7.8 3.6 9.3 2.4 11.2Q1.9 12 2.4 12.8C5 16.8 8.3 19 12 19Q14.8 19 17 17.6Z';
-    const high = s => s ? 'M10.5 5.1Q11.2 5 12 5C15.5 5 19 7 22.5 12Q21.3 13.8 19.8 15.1Z'
+    const high = s => s ? 'M10.5 5.1Q11.2 5 12 5C15.3 5 18.6 7 21.9 12Q20.9 13.8 19.8 15.1Z'
       : 'M10.5 5.1Q11.2 5 12 5C15.7 5 19 7.2 21.6 11.2Q22.1 12 21.6 12.8Q20.9 14 19.8 15.1Z';
     const shut = 'M2.5 11Q12 19 21.5 11' + L([6, 14], [4.5, 16.5]) + L([12, 15], [12, 18]) + L([18, 14], [19.5, 16.5]);
     add('eye-off', 'The slash pulls back, the eye looks and blinks, and the slash strikes again', 'Lucide eye-off, redrawn', 'hide, hidden, invisible, private, conceal, password, blind, unseen', [
