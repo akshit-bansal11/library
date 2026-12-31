@@ -218,17 +218,18 @@ const ACT = 500, REST = 1500;
 const EASE = { out: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.6,0,.9,.4)', io: 'cubic-bezier(.65,0,.35,1)', linear: 'linear' };
 
 /* One @keyframes rule. A key is [ms, state, ease]; what a state does not name is at rest. */
-function keyframes(name, keys, total) {
+function keyframes(name, keys, act, total, base, geo) {
   const uses = (...p) => keys.some(k => p.some(q => q in k[1]));
   const move = uses('x', 'y', 'r', 'k', 's', 'sx', 'sy'), fade = uses('o'), draw = uses('d');
   const frame = (at, v, ease) => at + '{' + [
     move && `transform:translate(${v.x ?? 0}px,${v.y ?? 0}px) rotate(${v.r ?? 0}deg) skewY(${v.k ?? 0}deg) scale(${v.sx ?? v.s ?? 1},${v.sy ?? v.s ?? 1})`,
     fade && `opacity:${v.o ?? 1}`,
     draw && `stroke-dashoffset:${n(1 - (v.d ?? 1))}`,
+    base !== undefined && `d:path("${'m' in v ? geo(v.m) : base}")`,
     ease && `animation-timing-function:${EASE[ease]}`
   ].filter(Boolean).join(';') + '}';
   let out = keys.map(([t, v, e]) => frame(n(t / total * 100) + '%', v, e || 'linear')).join('');
-  if (total > ACT) out += frame('100%', keys[keys.length - 1][1]);
+  if (keys[keys.length - 1][0] < total) out += frame('100%', keys[keys.length - 1][1]);
   return `@keyframes ${name}{${out}}`;
 }
 
@@ -245,9 +246,9 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const sharp = corner === 'sharp', solid = !weight[2], bold = weight[0] === 'bold';
   const geo = g => typeof g === 'function' ? g(sharp, bold) : g;
   const classes = new Map(), masks = [];
-  const moveClass = (move, pivot = [12, 12]) => {
-    const key = move + '@' + pivot;
-    if (!classes.has(key)) classes.set(key, { id: '§c' + classes.size, frames: '§k' + classes.size, move, pivot });
+  const moveClass = (move, pivot = [12, 12], base) => {
+    const key = move + '@' + pivot + (base === undefined ? '' : '|' + base);
+    if (!classes.has(key)) classes.set(key, { id: '§c' + classes.size, frames: '§k' + classes.size, move, pivot, base });
     return classes.get(key).id;
   };
   const wrap = (chain, inner, extra) => chain.reduceRight((body, [move, pivot], i) =>
@@ -263,7 +264,10 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const layers = { fill: [], 1: [], 2: [], 3: [], extra: [] };
   const walk = (parts, chain) => {
     for (const p of parts) {
-      const own = anim && p.move ? [...chain, [p.move, p.pivot]] : chain;
+      /* A move with `m` (a path) reshapes the leaf itself, so its class goes on the <path>, not on a wrapping group. */
+      const morph = anim && p.move && !p.parts && ic.moves[p.move].some(k => 'm' in k[1]);
+      const own = anim && p.move && !morph ? [...chain, [p.move, p.pivot]] : chain;
+      const shaped = d => morph ? ` class="${moveClass(p.move, p.pivot, d)}"` : '';
       if (p.parts) { walk(p.parts, own); continue; }
       if ((p.extra && !anim) || (p.tones && !p.tones.includes(tone)) || (p.style && p.style !== (solid ? 'solid' : 'line'))) continue;
       const t = (solid ? p.solidTone : null) ?? p.tone ?? 1;
@@ -274,8 +278,8 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
       };
       /* Line styles with an accent: a 'lit' part takes the accent, in place of a 'halo' body that would only ring it. */
       const colour = p.lit && !solid && (duo || tri) && accent ? accent : paint(t);
-      const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
-      const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
+      const filled = d => `<path${shaped(d)} d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
+      const stroked = (d, width) => `<path${shaped(d)} d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
       if (p.fill) put(t, filled(geo(p.fill)));
       if (solid) {
         if (!p.solid) continue;
@@ -294,7 +298,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         put(t, mask ? el.replace('<path', '<path' + mask) : el);
       } else {
         if (p.body && (duo || tri) && !(p.halo && accent)) {
-          layers.fill.push(wrap(own, `<path d="${geo(p.body)}" fill="${accent || ink}"/>`));
+          layers.fill.push(wrap(own, `<path${shaped(geo(p.body))} d="${geo(p.body)}" fill="${accent || ink}"/>`));
         }
         if (p.line) put(t, stroked(geo(p.line)));
       }
@@ -308,8 +312,8 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   body += layers.extra.join('');
 
   if (anim) {
-    const speed = anim.speed || 1, loop = anim.mode === 'loop';
-    const total = loop ? ACT + REST : ACT;
+    const speed = anim.speed || 1, loop = anim.mode === 'loop', act = ic.act || ACT;
+    const total = loop ? act + REST : act;
     const list = [...classes.values()];
     const run = c => `animation:${c.frames} ${total * speed}ms ${loop ? 'infinite ' : ''}both`;
     const css = list.map(c => {
@@ -317,7 +321,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         ? ['svg:hover', 'svg:focus', '.ic-host:hover', '.ic-host:focus', '.ic-host:focus-within'].map(h => `${h} .${c.id}`).join(',')
         : '.' + c.id;
       return `.${c.id}{transform-box:view-box;transform-origin:${c.pivot[0]}px ${c.pivot[1]}px}${when}{${run(c)}}` +
-        keyframes(c.frames, ic.moves[c.move], total);
+        keyframes(c.frames, ic.moves[c.move], act, total, c.base, geo);
     }).join('') + `svg[data-animate=off] :is(${list.map(c => '.' + c.id).join(',')}){animation:none!important}` +
       `@media (prefers-reduced-motion:reduce){${list.map(c => '.' + c.id).join(',').replace(/^/, 'svg :is(') + ')'}{animation:none!important}}`;
     body = `<style>${css}</style>` + body;
@@ -446,10 +450,10 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         { tone: 2, line: (s, b) => b ? L([12, 14], [12, 18]) : C(12, 15, 1.5) + L([12, 16.5], [12, 18.5]) },
         { tone: 3, tones: ['duotone', 'tritone'], solid: key }
       ] },
-      { extra: true, tone: 2, move: 'snap', line: L([3, 8.5], [1.5, 7]) + L([21, 8.5], [22.5, 7]), solid: L([3, 8], [1.5, 6.5]) + L([21, 8], [22.5, 6.5]), width: 1.75 }
+      { extra: true, tone: 2, move: 'snap', line: L([3.5, 8.5], [2.25, 7.25]) + L([20.5, 8.5], [21.75, 7.25]), solid: L([3.5, 8], [2.25, 6.75]) + L([20.5, 8], [21.75, 6.75]), width: 1.75 }
     ],
     moves: {
-      shackle: [[0, {}, 'out'], [150, { y: -1.2, r: 24 }, 'io'], [270, { y: -1, r: 20 }, 'in'], [330, { y: .8 }, 'io'], [420, {}], [500, {}]],
+      shackle: [[0, {}, 'out'], [150, { y: -.8, r: 16, sy: .8 }, 'io'], [270, { y: -.7, r: 14, sy: .82 }, 'in'], [330, { y: .8 }, 'io'], [420, {}], [500, {}]],
       jolt: [[0, {}], [320, {}, 'out'], [360, { y: 1 }, 'io'], [430, { y: -.3 }, 'io'], [500, {}]],
       snap: [[0, { o: 0 }], [325, { o: 0, y: 1 }, 'out'], [345, { o: 1 }], [420, { o: 1 }], [490, { o: 0, y: -.5 }], [500, { o: 0 }]]
     }
@@ -488,28 +492,30 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
 }
 
 {
-  const board = s => box(2, 5, 22, 19, s ? 0 : 3);
-  const cap = x => s => box(x - 1.25, 8, x + 1.25, 10.5, s ? 0 : .75);
-  const space = s => box(7, 13.25, 17, 15.75, s ? 0 : 1);
-  const xs = [6.5, 12, 17.5];
-  const press = t => t === 0 ? [[0, {}, 'out'], [50, { y: 2.25 }, 'io'], [130, {}], [500, {}]]
-    : [[0, {}], [t, {}, 'out'], [t + 50, { y: 2.25 }, 'io'], [t + 130, {}], [500, {}]];
+  const board = s => box(2, 4, 22, 20, s ? 0 : 3);
+  /* two staggered rows of four over a short space bar; in bold the keys stay 1.5 apart */
+  const keys = [8.625, 12.375].flatMap((y, row) => [0, 1, 2, 3].map(i => [5.625 + 1.5 * row + 3.75 * i, y]));
+  const key = (x, y, h) => s => box(x - h, y - h, x + h, y + h, s ? 0 : .7);
+  const space = s => box(9, 15, 15, 17.25, s ? 0 : 1);
+  const at = [12, 16];
+  const press = t => t === 0 ? [[0, {}, 'out'], [40, { y: 1.2 }, 'io'], [100, {}], [500, {}]]
+    : [[0, {}], [t, {}, 'out'], [t + 40, { y: 1.2 }, 'io'], [t + 100, {}], [500, {}]];
   icon({
-    name: 'keyboard', does: 'Three keys go down one after another, then the space bar', src: 'own',
+    name: 'keyboard', does: 'The keys go down one after another, then the space bar', src: 'own',
     keys: 'keys, typing, type, input, shortcuts, text entry, hotkeys, hardware',
     parts: [
       { move: 'board', parts: [
-        { line: board, body: board, solid: board, cuts: [...xs.map((x, i) => ({ d: cap(x), move: 'k' + i })), { d: space, move: 'bar', pivot: [12, 14.5] }] },
-        ...xs.map((x, i) => ({ tone: 2, move: 'k' + i, line: L([x - .75, 9.25], [x + .75, 9.25]) })),
-        ...xs.map((x, i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: cap(x) })),
-        { tone: 2, move: 'bar', pivot: [12, 14.5], line: L([7.5, 14.5], [16.5, 14.5]) },
-        { tone: 3, tones: ['duotone', 'tritone'], move: 'bar', pivot: [12, 14.5], solid: space }
+        { line: board, body: board, solid: board, cuts: [...keys.map(([x, y], i) => ({ d: key(x, y, 1.125), move: 'k' + i })), { d: space, move: 'bar', pivot: at }] },
+        ...keys.map(([x, y], i) => ({ tone: 2, style: 'line', move: 'k' + i, fill: (s, b) => key(x, y, b ? 1.1 : .85)(s) })),
+        ...keys.map(([x, y], i) => ({ tone: 2, tones: ['duotone', 'tritone'], move: 'k' + i, solid: key(x, y, 1.125) })),
+        { tone: 2, move: 'bar', pivot: at, line: L([9.75, 16.125], [14.25, 16.125]) },
+        { tone: 3, tones: ['duotone', 'tritone'], move: 'bar', pivot: at, solid: space }
       ] }
     ],
     moves: {
-      k0: press(0), k1: press(70), k2: press(140),
-      bar: [[0, {}], [220, {}, 'out'], [280, { y: 2, sx: 1.18 }, 'io'], [380, { y: -.4 }, 'io'], [500, {}]],
-      board: [[0, {}], [230, {}, 'out'], [290, { y: 1.2 }, 'io'], [380, { y: -.4 }, 'io'], [460, {}], [500, {}]]
+      ...Object.fromEntries(keys.map((k, i) => ['k' + i, press(i * 30)])),
+      bar: [[0, {}], [300, {}, 'out'], [360, { y: 1.5, sx: 1.15 }, 'io'], [440, { y: -.3 }, 'io'], [500, {}]],
+      board: [[0, {}], [310, {}, 'out'], [370, { y: 1.2 }, 'io'], [440, { y: -.4 }, 'io'], [480, {}], [500, {}]]
     }
   });
 }
@@ -521,10 +527,10 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
   const buttons = [['b1', 14.75, 12.25], ['b2', 17.5, 9.5]];
   icon({
-    name: 'gamepad', does: 'The pad rocks while the d-pad and then the two buttons are pressed', src: 'Lucide gamepad-2, redrawn',
+    name: 'gamepad', does: 'The d-pad and then the two buttons are pressed', src: 'Lucide gamepad-2, redrawn',
     keys: 'controller, game, joystick, play, gaming, console, d-pad, buttons',
     parts: [
-      { move: 'pad', pivot: [12, 12.75], parts: [
+      { parts: [
         { line: pad, body: pad, solid: pad, cuts: [{ d: cross, move: 'cross', pivot: [8, 10.75] }, ...buttons.map(([m, x, y]) => ({ d: dot(x, y, 1.35), move: m, pivot: [x, y] }))] },
         { tone: 2, move: 'cross', pivot: [8, 10.75], line: L([8, 8.5], [8, 13]) + L([5.75, 10.75], [10.25, 10.75]) },
         { tone: 2, tones: ['duotone', 'tritone'], move: 'cross', pivot: [8, 10.75], solid: cross },
@@ -533,7 +539,6 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       ] }
     ],
     moves: {
-      pad: [[0, {}, 'io'], [120, { r: -14 }, 'io'], [260, { r: 12 }, 'io'], [390, { r: -5 }, 'io'], [500, {}]],
       cross: [[0, {}], [60, {}, 'out'], [120, { s: .6 }, 'io'], [200, {}], [500, {}]],
       b1: [[0, {}], [180, {}, 'in'], [230, { s: .3 }, 'out'], [290, { s: 1.4 }, 'io'], [350, {}], [500, {}]],
       b2: [[0, {}], [270, {}, 'in'], [320, { s: .3 }, 'out'], [380, { s: 1.4 }, 'io'], [440, {}], [500, {}]]
@@ -804,7 +809,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         { line: shape, body: shape },
         { style: 'solid', solid: shape, cuts: [{ d: rc(4, 8.5, 17, 15.5, 1) }] },
         { extra: true, style: 'line', move: 'fill', pivot: [4, 12], fill: rc(4, 8.5, 17, 15.5, 1) },
-        { extra: true, style: 'solid', move: 'fill', pivot: [4, 12], fill: rc(4, 8.5, 17, 15.5, 1) },
+        { extra: true, tone: 2, style: 'solid', move: 'fill', pivot: [4, 12], fill: rc(4, 8.5, 17, 15.5, 1) },
         { tone: 2, fill: bolt }, nub
       ],
       moves: { fill: [[0, hid], [30, { o: .35, sx: 0 }, 'io'], [340, { o: .35 }], [420, { o: .35 }], [500, hid]] }
@@ -855,7 +860,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       parts: [
         { move: 'push', parts: [
           ...framed(rc(8, 2.5, 16, 9, .75), holes),
-          { tone: 2, line: grip, body: grip, solid: grip },
+          { solidTone: 2, line: grip, body: grip, solid: grip },
           bar(L([12, 18.5], [12, 21]), { tone: 1 })
         ] },
         extra('click', L([5, 5], [2.5, 3.5]) + L([19, 5], [21.5, 3.5]))
@@ -884,7 +889,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       name: 'link', does: 'The two links slide together and lock', src: 'Lucide link, redrawn',
       keys: 'chain, url, hyperlink, connect, attach, pair, address, joined',
       parts: [
-        bar(a, { tone: 1, move: 'a', body: a }), bar(b, { move: 'b', body: b }),
+        bar(a, { tone: 1, move: 'a', body: a }), bar(b, { tone: 1, solidTone: 2, move: 'b', body: b }),
         extra('lock', L([6, 6], [4, 4]) + L([18, 18], [20, 20]))
       ],
       moves: {
@@ -899,7 +904,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       keys: 'disconnect, broken link, unpair, detach, remove link, break, separate, unchain',
       parts: [
         bar(u, { tone: 1, move: 'a', halo: true, lit: true, body: 'M19.4 13.9L21.2 12.1A6.5 6.5 0 0 0 12 2.9L10.2 4.6L13 7.4L14.8 5.7A2.5 2.5 0 0 1 18.4 9.3L16.6 11.1Z' }),
-        bar(v, { move: 'b', halo: true, body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
+        bar(v, { tone: 1, solidTone: 2, move: 'b', halo: true, body: 'M4.6 10.1L2.8 11.9A6.5 6.5 0 0 0 12 21.1L13.8 19.4L11 16.6L9.2 18.3A2.5 2.5 0 0 1 5.6 14.7L7.4 12.9Z' }),
         bar(L([8, 2], [8, 5]), { move: 'brk' }, 2), bar(L([2, 8], [5, 8]), { move: 'brk' }, 2),
         bar(L([16, 19], [16, 22]), { move: 'brk' }, 2), bar(L([19, 16], [22, 16]), { move: 'brk' }, 2)
       ],
@@ -968,18 +973,19 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       sl: [[0, {}], [40, hid], [90, { o: 0, d: 0 }], [110, { d: 0 }, 'out'], [300, {}], [340, hid], [390, hid], [400, {}], [500, {}]]
     }
   });
+  /* the same commands as the open ring, its gap almost shut */
+  const shut = 'M13 4.31A8.5 8.5 0 1 1 11 4.31';
   icon({
-    name: 'power', does: 'The ring draws, the stem drops in and a wave goes out', src: 'Lucide power',
+    name: 'power', does: 'The stem is pressed into the ring, the ring closes round it, then both spring back', src: 'Lucide power',
     keys: 'on, off, shutdown, switch, standby, turn off, restart, energy',
+    act: 800,
     parts: [
       { body: C(12, 12.75, 8.5) }, bar('M17.75 6.5A8.5 8.5 0 1 1 6.25 6.5', { tone: 1, move: 'ring' }),
-      bar(L([12, 2.5], [12, 12]), { move: 'stem' }),
-      extra('wave', C(12, 12.5, 8.5), {}, 1)
+      bar(L([12, 2.5], [12, 12]), { move: 'stem' })
     ],
     moves: {
-      ring: [[0, {}], [40, hid], [60, { o: 0, d: 0 }], [80, { d: .02 }, 'io'], [260, {}], [500, {}]],
-      stem: [[0, {}], [40, hid], [220, { o: 0, y: -4 }, 'in'], [310, { y: 1 }, 'io'], [380, {}], [500, {}]],
-      wave: [[0, hid], [310, { o: 0 }], [320, { o: .8 }, 'out'], [470, { o: 0, s: 1.3 }], [500, hid]]
+      ring: [[0, {}, 'io'], [260, { m: shut }], [430, { m: shut }, 'io'], [640, {}], [800, {}]],
+      stem: [[0, {}, 'io'], [240, { y: 3.5 }], [430, { y: 3.5 }, 'io'], [620, { y: -.6 }, 'io'], [760, {}], [800, {}]]
     }
   });
   {
@@ -1093,7 +1099,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   {
     const pan = (x, move) => {
       const bowl = s => s ? `M${x - 3.75} 13.5H${x + 3.75}L${x} 18Z` : `M${x - 3.75} 13.5H${x + 3.75}a3.75 3.75 0 0 1-7.5 0Z`;
-      return { move, parts: [bar(L([x, 7], [x, 13.5]), {}, 1.5), { tone: 2, line: bowl, body: bowl, solid: bowl }] };
+      return { move, parts: [bar(L([x, 7], [x, 13.5]), {}, 1.5), { solidTone: 2, line: bowl, body: bowl, solid: bowl }] };
     };
     icon({
       name: 'scale', does: 'The pans tip one way, then the other, and balance', src: 'Lucide scale, redrawn',
@@ -1177,7 +1183,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     keys: 'exchange, switch, reverse, transfer, invert, trade, flip, two way',
     parts: [
       { move: 'r', parts: [bar(L([3, 7.5], [20, 7.5]), { tone: 1 }), bar(pl([[15.5, 3], [20, 7.5], [15.5, 12]]), { tone: 1, lit: true, body: 'M15.5 3L20 7.5L15.5 12Z' })] },
-      { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { lit: true, body: 'M8.5 12L4 16.5L8.5 21Z' })] }
+      { move: 'l', parts: [bar(L([21, 16.5], [4, 16.5])), bar(pl([[8.5, 12], [4, 16.5], [8.5, 21]]), { tone: 1, solidTone: 2, lit: true, body: 'M8.5 12L4 16.5L8.5 21Z' })] }
     ],
     moves: {
       r: [[0, {}, 'in'], [200, { x: 16, o: 0 }], [201, { x: -16, o: 0 }, 'out'], [430, {}], [500, {}]],
@@ -1193,7 +1199,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         const t = i === 3 ? 2 : 1, o = { move: 'd' + i, pivot: [x, y] };
         const cut = S([[x + 2, y - 2], [x, y]], 1.75), d = C(x, y, 4.25);
         return { tone: t, parts: [
-          { tone: t, line: d, body: d, solid: d, cuts: [{ d: cut, ...o }] },
+          { solidTone: t, line: d, body: d, solid: d, cuts: [{ d: cut, ...o }] },
           { tone: t, line: (s, b) => L([x + (b ? 1 : 1.75), y - (b ? 1 : 1.75)], [x, y]), ...o },
           { tone: t === 2 ? 1 : 2, tones: DUO, solid: cut, ...o }] };
       }),
@@ -1319,7 +1325,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         { move: 'sway', parts: [
           { line: h1 + h2, body: h1 + h2, solid: h1 + h2 },
           { tone: 2, line: stems },
-          { tone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
+          { solidTone: 2, tones: DUO, body: plate, line: (s, b) => b ? '' : L([7.75, 10], [17.75, 8]) },
           { tone: 2, tones: DUO, style: 'line', fill: (s, b) => b ? plate : '' },
           { tone: 2, solid: beam },
           { tone: 2, solid: L([7.75, 9], [7.75, 18]) + L([17.75, 7], [17.75, 16]), width: 2 }
@@ -1334,16 +1340,17 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     });
   }
 
-  /* play */
+  /* play: pressed like a real button */
   {
     const t = tri([6.5, 4], [20, 12], [6.5, 20], 2);
     const top = s => P([[6.5, 4, R(s, 2)], [20, 12, R(s, 2)], [6.5, 12, 0]], R(s, 2));
     const low = s => P([[6.5, 12, 0], [20, 12, R(s, 2)], [6.5, 20, R(s, 2)]], R(s, 2));
     icon({
-      name: 'play', does: 'The triangle drives out to the right and a new one drives in from the left', src: 'Lucide play, redrawn',
+      name: 'play', does: 'The triangle is pressed in and springs back like a play button', src: 'Lucide play, redrawn',
       keys: 'start, run, resume, video, media, begin, watch, player',
+      act: 600,
       parts: [
-        { move: 'drive', parts: [
+        { move: 'press', pivot: [11, 12], parts: [
           { line: t, body: t },
           { tone: 3, tones: ['tritone'], style: 'line', fill: low },
           { tones: ['normal'], solid: t },
@@ -1351,58 +1358,51 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
           { tone: 2, tones: DUO, solid: low }
         ] }
       ],
-      moves: { drive: [[0, {}, 'in'], [180, { x: 19 }], [182, { x: 19, o: 0 }], [200, { x: -21, o: 0 }], [202, { x: -21 }, 'out'], [400, { x: 1.2 }, 'io'], [500, {}]] }
+      moves: { press: [[0, {}, 'io'], [180, { s: .82 }, 'io'], [390, { s: 1.08 }, 'io'], [600, {}]] }
     });
   }
 
-  /* pause */
+  /* a shape at rest that becomes another, holds and comes back */
+  const become = to => [[0, {}, 'io'], [380, { m: to }], [640, { m: to }, 'io'], [1020, {}], [1100, {}]];
+
+  /* pause: each bar becomes its half of the play triangle */
   {
     const a = rect(5.5, 4, 10, 20, 1.5), b = rect(14, 4, 18.5, 20, 1.5);
     const h1 = s => P([[6, 4], [11.5, 7.44], [11.5, 16.56], [6, 20]], R(s, 1.25));
-    const h2 = s => P([[11.5, 7.44], [18.8, 12], [11.5, 16.56]], R(s, 1.25));
+    /* the point is written twice so that both shapes have four corners */
+    const h2 = s => P([[11.5, 7.44], [18.8, 12], [18.8, 12.01], [11.5, 16.56]], R(s, 1.25));
     icon({
-      name: 'pause', does: 'The play triangle splits into the two bars', src: 'Lucide pause',
+      name: 'pause', does: 'The bars turn into the play triangle and back', src: 'Lucide pause',
       keys: 'hold, wait, break, media, video, suspend, freeze, player',
+      act: 1100,
       parts: [
-        { move: 'bars', parts: [
-          { line: a, body: a, solid: a },
-          { tone: 2, line: b, body: b, solid: b }
-        ] },
-        { extra: true, move: 'left', pivot: [8.75, 12], line: h1, solid: h1 },
-        { extra: true, tone: 2, move: 'right', pivot: [15.2, 12], line: h2, solid: h2 }
+        { move: 'left', line: a, body: a, solid: a },
+        { solidTone: 2, move: 'right', line: b, body: b, solid: b }
       ],
-      moves: {
-        bars: [[0, {}], [20, { o: 0 }], [330, { o: 0 }], [390, {}], [500, {}]],
-        left: [[0, { o: 0 }], [20, {}], [190, {}, 'io'], [340, { x: -1, sx: .82 }], [400, { x: -1, sx: .82, o: 0 }], [500, { o: 0 }]],
-        right: [[0, { o: 0 }], [20, {}], [190, {}, 'io'], [340, { x: 1.05, sx: .62, sy: 1.7 }], [400, { x: 1.05, sx: .62, sy: 1.7, o: 0 }], [500, { o: 0 }]]
-      }
+      moves: { left: become(h1), right: become(h2) }
     });
   }
 
-  /* stop */
+  /* stop: the square becomes the play triangle */
   {
     const sq = rect(4.5, 4.5, 19.5, 19.5, 3);
-    const upper = s => s ? 'M4.5 4.5H19.5V19.5Z' : 'M5.25 5.25Q6 4.5 7.5 4.5H16.5Q19.5 4.5 19.5 7.5V16.5Q19.5 18 18.75 18.75Z';
-    const lower = s => s ? 'M4.5 4.5L19.5 19.5H4.5Z' : 'M5.25 5.25L18.75 18.75Q18 19.5 16.5 19.5H7.5Q4.5 19.5 4.5 16.5V7.5Q4.5 6 5.25 5.25Z';
-    const xs = [5.5, 9.75, 14.25, 18.5];
-    const hs = [[.45, 1, .3, .75], [.9, .35, .8, .4], [.5, .7, 1, .9], [1, .5, .45, .6]];
+    const upper = s => P([[4.5, 4.5], [19.5, 4.5], [19.5, 19.5]], R(s, 2.5));
+    const lower = s => P([[4.5, 4.5], [19.5, 19.5], [4.5, 19.5]], R(s, 2.5));
+    const whole = s => P([[6.5, 4], [20, 12], [20, 12.01], [6.5, 20]], R(s, 2));
+    const top = s => P([[6.5, 4], [20, 12], [6.5, 12]], R(s, 1));
+    const bottom = s => P([[6.5, 12], [20, 12], [6.5, 20]], R(s, 1));
     icon({
-      name: 'stop', does: 'Sound bars fall flat and close into the square', src: 'Lucide square, redrawn',
+      name: 'stop', does: 'The square turns into the play triangle and back', src: 'Lucide square, redrawn',
       keys: 'halt, end, finish, media, recording, square, terminate, player',
+      act: 1100,
       parts: [
-        { move: 'box', pivot: [12, 19.5], parts: [
-          { line: sq, body: sq },
-          { tone: 3, tones: ['tritone'], style: 'line', fill: lower },
-          { tones: ['normal'], solid: sq },
-          { tones: DUO, solid: upper },
-          { tone: 2, tones: DUO, solid: lower }
-        ] },
-        ...xs.map((x, i) => ({ extra: true, tone: i % 2 ? 2 : 1, move: 'b' + i, pivot: [12, 19.5], line: L([x, 19.5], [x, 5]), solid: L([x, 19.5], [x, 5]), width: 2.5 }))
+        { move: 'whole', line: sq, body: sq },
+        { tone: 3, tones: ['tritone'], style: 'line', move: 'bottom', fill: lower },
+        { tones: ['normal'], move: 'whole', solid: sq },
+        { tones: DUO, move: 'top', solid: upper },
+        { tone: 2, tones: DUO, move: 'bottom', solid: lower }
       ],
-      moves: {
-        box: [[0, {}], [20, { o: 0 }], [290, { o: 0, sy: .12 }], [292, { sy: .12 }, 'out'], [430, { sy: 1.04 }, 'io'], [500, {}]],
-        ...Object.fromEntries(hs.map((h, i) => ['b' + i, [[0, { o: 0 }], [22, { sy: h[0] }, 'io'], [90, { sy: h[1] }, 'io'], [160, { sy: h[2] }, 'io'], [220, { sy: h[3] }, 'in'], [300, { sy: .08 }], [330, { sy: .08, o: 0 }], [500, { o: 0 }]]]))
-      }
+      moves: { whole: become(whole), top: become(top), bottom: become(bottom) }
     });
   }
 
@@ -1888,7 +1888,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
           { tone: 2, style: 'line', fill: (s, b) => b ? fin1(s) + 'Z' : '' },
           { tone: 2, line: (s, b) => b ? '' : fin2(s), solid: s => fin2(s) + 'Z' },
           { tone: 2, style: 'line', fill: (s, b) => b ? fin2(s) + 'Z' : '' },
-          { tone: 3, move: 'fire', pivot: [7, 17], line: flame, body: flame, solid: flame }
+          { solidTone: 3, move: 'fire', pivot: [7, 17], line: flame, body: flame, solid: flame }
         ] }
       ],
       moves: {
@@ -1972,18 +1972,26 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     });
   }
 
-  /* paperclip: one wire, inner run first, then the outer */
+  /* paperclip: slides onto the edge of a sheet and grips it */
   {
     const inner = 'M16 6L7.6 14.6A2 2 0 0 0 10.4 17.4L18.8 8.8';
     const outer = 'M18.8 8.8A4 4 0 1 0 13.2 3.2L4.8 11.8A6 6 0 1 0 13.3 20.2L21.6 11.7';
+    const sheet = s => P([[4, 22], [4, 13], [20, 13], [20, 22]], R(s, 1.5), false);
     icon({
-      name: 'paperclip', does: 'The wire is bent into a paperclip, inner run first', src: 'Lucide paperclip',
+      name: 'paperclip', does: 'The clip slides onto a sheet of paper and grips it, then the sheet leaves', src: 'Lucide paperclip',
       keys: 'paperclip, attach, attachment, copy, paste, clipboard, clip, file',
+      act: 1000,
       parts: [
-        { tone: 1, move: 'outer', body: outer, line: outer, solid: outer, width: 3.25 },
-        { tone: 2, move: 'inner', line: inner, solid: inner, width: 3 }
+        { move: 'clip', parts: [
+          { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
+          { tone: 2, line: inner, solid: inner, width: 3 }
+        ] },
+        { extra: true, tone: 3, move: 'sheet', line: sheet, solid: sheet, width: 1.75 }
       ],
-      moves: { inner: draw(40, 200), outer: [[0, {}], [20, { o: 0 }], [200, { o: 0, d: 0 }], [230, { d: .05 }, 'io'], [440, {}], [500, {}]] }
+      moves: {
+        clip: [[0, {}, 'io'], [200, { s: .75, y: -2.5 }, 'io'], [440, { s: .75, y: 1.5 }], [760, { s: .75, y: 1.5 }, 'io'], [960, {}], [1000, {}]],
+        sheet: [[0, { o: 0 }], [80, { o: 0, y: 1 }, 'out'], [240, { o: 1 }], [640, { o: 1 }, 'in'], [780, { o: 0, y: 1 }], [1000, { o: 0 }]]
+      }
     });
   }
 
@@ -2093,7 +2101,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       name: 'ellipse', does: 'The outline draws round', src: 'own',
       keys: 'oval, circle, shape, round, draw ellipse, ring, outline, loop',
       parts: [
-        { style: 'line', tone: 2, line: oval, body: oval, move: 'round' },
+        { style: 'line', line: oval, body: oval, move: 'round' },
         /* solid is swept in clockwise: eight extra wedge holes go away one after another */
         { style: 'solid', solid: oval, cuts: [
           ...inner.map(([x, y], i) => ({ d: dot(x, y, 1.75), move: 'h' + i, pivot: [x, y] })),
@@ -2524,7 +2532,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         /* bold heads cover their own soft bodies: a disc behind the dot keeps duo apart from normal */
         { move: 'mid', fill: mid, solid: mid, body: (s, b) => dot(12, 12, b ? 4 : 2.25)(s) },
         ...heads.map(([, , h], i) => ({ tone: 2, style: 'solid', move: 'a' + i, solid: poly(h, .8) })),
-        ...heads.map(([, , h], i) => ({ tone: 2, lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
+        ...heads.map(([, , h], i) => ({ lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
       ],
       moves: {
         mid: press(1, { s: .6 }),
@@ -2675,18 +2683,28 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
 
   /* scissors: Lucide's two blades, each a handle ring and one straight edge through the rivet at 12,12 */
   {
-    const ring = y => s => s ? box(3, y - 3, 9, y + 3) : C(6, y, 3);
-    /* in sharp the shank leaves the corner of the square handle, not the circle's edge */
-    const upper = s => ring(6)(s) + L(s ? [9, 9] : [8.12, 8.12], [12, 12]) + L([14.8, 14.8], [20, 20]);
-    const lower = s => ring(18)(s) + L([20, 4], s ? [9, 15] : [8.12, 15.88]);
+    const ring = y => C(6, y, 3); /* handles stay round in sharp, as the lens and the shackle do */
+    const shank = y => L([8.12, y], [12, 12]);
+    const upper = shank(8.12) + L([14.8, 14.8], [20, 20]);
+    const lower = L([20, 4], [8.12, 15.88]);
+    /* solid: each blade is a wedge from the rivet to its point */
+    const wedge = m => s => P([[10.6, m(13.4)], [13.4, m(10.6)], [20.75, m(20.75)]], s ? 0 : .8);
     const dashes = L([14.5, 12], [15.75, 12]) + L([17.75, 12], [19, 12]) + L([21, 12], [22.25, 12]);
-    const snip = k => [[0, {}, 'io'], [130, { r: 12 * k }, 'in'], [210, { r: -25 * k }], [280, { r: -25 * k }, 'io'], [360, { r: 8 * k }, 'io'], [480, {}], [500, {}]];
+    /* shut, the blades draw in a little so that handles and points stay inside the picture */
+    const snip = k => [[0, {}, 'io'], [130, { r: 10 * k, s: .95 }, 'in'], [210, { r: -25 * k, s: .85 }], [280, { r: -25 * k, s: .85 }, 'io'], [360, { r: 8 * k, s: .96 }, 'io'], [480, {}], [500, {}]];
+    const up = { move: 'upper', pivot: [12, 12] }, down = { move: 'lower', pivot: [12, 12] };
     icon({
       name: 'scissors', does: 'The blades open and snip shut along a dotted line', src: 'Lucide scissors, redrawn',
       keys: 'cut, snip, trim, clip, crop, shears, divide, coupon',
       parts: [
-        { tone: 1, move: 'upper', pivot: [12, 12], body: ring(6), line: upper, solid: upper, width: 2.5 },
-        { tone: 2, move: 'lower', pivot: [12, 12], body: ring(18), line: lower, solid: lower, width: 2.5 },
+        { ...up, style: 'line', body: ring(6), line: ring(6) + upper },
+        /* the lower ring stays full strength: a soft outline on its own soft body reads as two rings */
+        { ...down, style: 'line', body: ring(18), line: ring(18) },
+        { ...down, tone: 2, style: 'line', line: lower },
+        { ...up, style: 'solid', solid: ring(6) + shank(8.12), width: 3 },
+        { ...up, style: 'solid', solid: wedge(y => y) },
+        { ...down, tone: 2, style: 'solid', solid: ring(18) + shank(15.88), width: 3 },
+        { ...down, tone: 2, style: 'solid', solid: wedge(y => n(24 - y)) },
         { extra: true, tone: 3, move: 'dashes', line: dashes, solid: dashes, width: 1.75 }
       ],
       moves: {
@@ -2754,14 +2772,48 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     stroke([[18.5, 5.5], [5.5, 18.5]], { tone: 2, move: 'b' })
   ], { a: draw(30, 220), b: [[0, {}], [20, { o: 0 }], [200, { o: 0, d: 0 }], [230, { d: .1 }, 'io'], [420, {}], [500, {}]] });
 
-  for (const [name, a, b, c, x, y, keys] of [
-    ['chevron-left', [15, 5], [8, 12], [15, 19], -1, 0, 'back, previous, arrow left, return, collapse, less, caret'],
-    ['chevron-right', [9, 5], [16, 12], [9, 19], 1, 0, 'next, forward, arrow right, more, open, expand, caret'],
-    ['chevron-down', [5, 9], [12, 16], [19, 9], 0, 1, 'dropdown, expand, arrow down, show more, open, menu, caret']
+  /* Chevrons bend: every leaf morphs from its own path through the same poses of the three points. */
+  const bent = (name, does, keys, act, poses) => {
+    const rest = poses[0][1];
+    const whole = q => s => P(q, s ? 0 : 1, false);
+    const arm = (first, h) => q => (s, bold) => {
+      const [a, b, c] = q, end = first ? a : c, l = Math.hypot(b[0] - end[0], b[1] - end[1]), k = h || (bold ? 1.25 : .75);
+      const tip = s ? [n(b[0] + (b[0] - end[0]) / l * k), n(b[1] + (b[1] - end[1]) / l * k)] : b;
+      return L(...(first ? [end, tip] : [tip, end]));
+    };
+    const moves = {};
+    /* one leaf: its path at rest, and a move that takes it through the poses */
+    const leaf = (id, shape, key, more) => {
+      moves[id] = poses.map(([t, q, e]) => [t, q === rest ? {} : { m: shape(q) }, e]);
+      return { move: id, [key]: shape(rest), ...more };
+    };
+    icon({ name, does, src: 'Lucide ' + name, keys, act, moves, parts: [
+      leaf('body', q => s => P(q, s ? 0 : 1.5), 'body', {}),
+      leaf('line', whole, 'line', { style: 'line', tones: ['normal', 'duotone'] }),
+      leaf('solid', whole, 'solid', { style: 'solid', tones: ['normal'], width: 4 }),
+      leaf('la', arm(true, 0), 'line', { style: 'line', tones: ['tritone'] }),
+      leaf('lc', arm(false, 0), 'line', { tone: 2, style: 'line', tones: ['tritone'] }),
+      leaf('sa', arm(true, 2), 'solid', { style: 'solid', tones: ['duotone', 'tritone'], width: 4 }),
+      leaf('sc', arm(false, 2), 'solid', { tone: 2, style: 'solid', tones: ['duotone', 'tritone'], width: 4 })
+    ] });
+  };
+  for (const [name, x, keys] of [
+    ['chevron-left', -1, 'back, previous, arrow left, return, collapse, less, caret'],
+    ['chevron-right', 1, 'next, forward, arrow right, more, open, expand, caret']
   ]) {
-    add(name, 'The chevron leaves and a new one comes in from behind', 'Lucide ' + name, keys, [
-      { body: s => P([a, b, c], s ? 0 : 1.5) }, ...corner(a, b, c, 'go', 'go', 'go')
-    ], { go: [[0, {}, 'in'], [200, { x: 11 * x, y: 11 * y, o: 0 }], [210, { x: -11 * x, y: -11 * y, o: 0 }, 'out'], [420, { x: x * .8, y: y * .8 }, 'io'], [500, {}]] });
+    /* ends and tip, each moved along the way the chevron points */
+    const pose = (ends, tip) => [[12 - 3 * x + ends * x, 5], [12 + 4 * x + tip * x, 12], [12 - 3 * x + ends * x, 19]];
+    const rest = pose(0, 0);
+    bent(name, `The tip leads ${x < 0 ? 'left' : 'right'} and the arms follow, twice`, keys, 800, [
+      [0, rest, 'io'], [160, pose(0, 3), 'io'], [320, pose(3, 3), 'io'], [470, rest, 'io'], [580, pose(0, 1.5), 'io'], [690, pose(1.5, 1.5), 'io'], [800, rest]
+    ]);
+  }
+  {
+    const pose = (ends, tip) => [[5, ends], [12, tip], [19, ends]];
+    const rest = pose(9, 16);
+    bent('chevron-down', 'The arms fold flat, then bend down again and settle, like a menu opening', 'dropdown, expand, arrow down, show more, open, menu, caret', 700, [
+      [0, rest, 'io'], [200, pose(12.5, 12.5), 'io'], [420, pose(8, 17), 'io'], [560, pose(9.4, 15.6), 'io'], [700, rest]
+    ]);
   }
 
   const dots = (x, y, r, sr, extra) => [
@@ -2815,9 +2867,9 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         { tone: 2, line: lid + 'M9 8V5H15V8', solid: s => box(3, 6, 21, 8, s ? 0 : 1) },
         { tone: 2, style: 'solid', solid: grip, width: 2 }
       ] },
-      { extra: true, tone: 2, move: 'item', fill: s => box(12.5, 2, 17, 6.5, s ? 0 : 1) }
-    ], { lid: [[0, {}, 'out'], [110, { r: -21 }], [330, { r: -21 }, 'in'], [400, {}, 'out'], [440, { r: -5 }, 'io'], [500, {}]],
-         item: hid([80, { o: 0, x: 2, y: -2 }], [130, { x: 1, y: 0 }, 'in'], [300, { x: -2, y: 12, s: .8 }], [330, { o: 0, x: -2, y: 13 }]) });
+      { extra: true, tone: 2, move: 'item', fill: s => box(18.5, 5.5, 21.5, 8, s ? 0 : .8) }
+    ], { lid: [[0, {}, 'out'], [110, { r: -18, y: .7 }], [330, { r: -18, y: .7 }, 'in'], [400, {}, 'out'], [440, { r: -5 }, 'io'], [500, {}]],
+         item: hid([80, { o: 0, x: 1 }], [130, {}, 'in'], [200, { x: -4, y: 3 }], [300, { x: -6, y: 11 }], [330, { o: 0, x: -6, y: 11.5 }]) });
   }
 
   {
@@ -2865,7 +2917,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       { line: back, body: back, style: 'line' },
       { style: 'solid', solid: s => P([[2.5, 4], [9, 4], [11.5, 7], [21.5, 7], [21.5, 10], [2.5, 10]], s ? 0 : 1) },
       { extra: true, tone: 2, move: 'paper', pivot: [16, 7], line: paper, solid: paper, width: 1.75 },
-      { tone: 2, style: 'line', move: 'shut', line: L([2.5, 11], [21.5, 11]), body: front },
+      { style: 'line', move: 'shut', line: L([2.5, 11], [21.5, 11]), body: front },
       { tone: 2, style: 'solid', move: 'shut', solid: front },
       { extra: true, style: 'solid', move: 'front', pivot: [12, 20], solid: poly([[2.5, 9], [21.5, 9], [21.5, 11], [5.25, 11], [2.5, 17]], .5) },
       { extra: true, tone: 2, style: 'solid', move: 'front', pivot: [12, 20], solid: poly([[2.5, 20], [6, 12], [23, 12], [20, 20]], 1.25) },
@@ -2881,7 +2933,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     const leaf = poly([[12, 7], [15, 4.5], [21.5, 4], [21.5, 18], [15, 18.5], [12, 20.5]], 2);
     add('book', 'A page turns', 'Lucide book-open', 'read, library, guide, manual, documentation, pages, study, learn', [
       { line: half(-1), body: half(-1), solid: half(-1) },
-      { tone: 2, line: half(1), body: half(1), solid: half(1) },
+      { solidTone: 2, line: half(1), body: half(1), solid: half(1) },
       { extra: true, tone: 2, move: 'turn', pivot: [12, 12], line: leaf, fill: s => P([[12, 7], [15, 4.5], [20, 2], [20, 15], [15, 18], [12, 20.5]], s ? 0 : 2) }
     ], { turn: hid([40, { o: 1 }, 'in'], [230, { sx: .05 }, 'out'], [430, { sx: -1 }], [480, { o: 0, sx: -1 }]) });
   }
@@ -2989,7 +3041,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       { move: 'bump', parts: [
         { line: s => s ? 'M12 6H3V21H18V12' : 'M12 6H7Q3 6 3 10V17Q3 21 7 21H14Q18 21 18 17V12', body: tile, solid: s => s ? 'M3 6H11.5V12.5H18V21H3Z' : 'M3 10Q3 6 7 6H11.75A6 6 0 0 0 18 12.25V17Q18 21 14 21H7Q3 21 3 17Z' }
       ] },
-      { tone: 2, move: 'badge', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 3), solid: dot(17.5, 6.5, 4), body: dot(17.5, 6.5, 3) },
+      { solidTone: 2, move: 'badge', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 3), solid: dot(17.5, 6.5, 4), body: dot(17.5, 6.5, 3) },
       { extra: true, tone: 2, move: 'ring', pivot: [17.5, 6.5], line: dot(17.5, 6.5, 4), solid: dot(17.5, 6.5, 4), width: 1 }
     ], { badge: [[0, {}], [30, { o: 0 }], [90, { o: 0, s: 0 }], [91, { s: 0 }, 'out'], [240, { s: 1.35 }, 'io'], [340, {}], [500, {}]],
          bump: dip({ x: -.75, y: .75 }, 200, 180),
@@ -3362,13 +3414,45 @@ if (params.has('export')) {
 if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('strip')) strip(params.get('strip'));
 if (params.has('sheet')) sheet(params.get('sheet'));
+if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
+if (params.has('motion')) { document.documentElement.style.overflow = 'auto'; motion(params.get('motion')); }
 if (params.has('selftest')) selftest(params.get('selftest'));
+
+/* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
+function contact(names) {
+  near.disconnect();
+  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'tritone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
+  const cols = '150px repeat(9,80px)';
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
+    styles.map(v => `<span>${v[0][0]} ${v[1][0]}. ${v[2].replace('tone', '')}</span>`).join('') + '</div>' +
+    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
+      `<div style="display:grid;grid-template-columns:${cols};height:80px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
+      styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
+}
+
+/* ?motion=<icon,icon>: one row per icon, eight moments of its act in line and solid rounded normal at 64 px. */
+function motion(names) {
+  near.disconnect();
+  const cols = '150px repeat(16,68px)';
+  let k = 0;
+  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
+    ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => `<span>${w} ${i + 1}</span>`)).join('') + '</div>' +
+    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
+      `<div style="display:grid;grid-template-columns:${cols};height:72px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
+      ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => {
+        const id = 'm' + k++, t = Math.round((ic.act || 500) * (i + .5) / 8);
+        return `<span id="${id}">` + svg(ic, WEIGHTS.find(x => x[0] === w), 'rounded', 'normal', 64, null, { mode: 'once' }).replaceAll(`ic-${ic.name}-`, `ic-${ic.name}-${id}-`) +
+          `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
+      })).join('') + '</div>').join('');
+}
 
 /* ?strip=<icon>: eight moments of the act in six styles. */
 function strip(name) {
   near.disconnect(); // the table goes: nothing left to fill
   const ic = ICONS.find(i => i.name === name);
-  const times = [0, 70, 140, 200, 260, 320, 400, 500];
+  const times = Array.from({ length: 8 }, (_, i) => Math.round((ic.act || 500) * i / 7));
   const styles = ['line', 'bold', 'solid'].flatMap(w => TONES.map(t => t[0]).map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
   let k = 0;
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
@@ -3429,13 +3513,17 @@ async function selftest(only) {
       check(!names.has(name) || names.get(name) === content, 'conflict ' + name);
       names.set(name, content);
     }
+    /* a path can only morph into one with the same commands */
+    for (const [, block] of css.matchAll(/@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}/g)) {
+      check(new Set([...block.matchAll(/d:path\("([^"]*)"\)/g)].map(m => m[1].replace(/[^A-Za-z]/g, ''))).size < 2, 'morph commands ' + where);
+    }
     const reduced = css.split('@media (prefers-reduced-motion:reduce)')[1] || '';
     check(/animation:none!important/.test(reduced) && [...s.matchAll(/ class="([^"]*)"/g)].every(m => reduced.includes('.' + m[1])), 'reduced motion ' + where);
     if (mode !== 'once') continue;
     stage.innerHTML = s;
     const anims = stage.getAnimations({ subtree: true });
     check(anims.length === new Set([...s.matchAll(/ class="([^"]*)"/g)].flatMap((m, i, a) => [m[1] + '#' + a.slice(0, i).filter(x => x[1] === m[1]).length])).size, 'animation count ' + where);
-    for (const t of [0, 500]) {
+    for (const t of [0, ic.act || 500]) {
       anims.forEach(a => { a.pause(); a.currentTime = t; });
       for (const a of anims) {
         const el = a.effect.target, cs = getComputedStyle(el);
@@ -3529,14 +3617,14 @@ async function selftest(only) {
   lap('page');
   near.disconnect(); tbody.innerHTML = ''; /* the page checks are done: no table to lay out between pictures */
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 32;
+  canvas.width = canvas.height = 32; /* resized per picture below */
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  const pixels = async s => {
+  const pixels = async (s, side = 32) => {
     const img = new Image();
     img.src = 'data:image/svg+xml,' + encodeURIComponent(s);
     await img.decode();
-    context.clearRect(0, 0, 32, 32); context.drawImage(img, 0, 0);
-    return context.getImageData(0, 0, 32, 32).data;
+    canvas.width = canvas.height = side; context.drawImage(img, 0, 0);
+    return context.getImageData(0, 0, side, side).data;
   };
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
   /* The animated picture without its style must look like the still one (masks and hidden actors). */
@@ -3566,13 +3654,27 @@ async function selftest(only) {
     check(file.includes('data-animate="on"'), 'no switch ' + what);
     const off = await pixels(at_ms(file.replace('data-animate="on"', 'data-animate="off"'), 130));
     check(diff(off, rest) < 2, 'off is not the still ' + what);
-    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t)), rest) > 1) return;
+    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t * (ic.act || 500) / 500)), rest) > 1) return;
     check(false, 'on does not move ' + what);
   }));
   lap('switch');
+  /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
+     LEAVES: icons whose animation is meant to leave the picture. */
+  const LEAVES = [];
+  const onEdge = px => { for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if ((x < 2 || y < 2 || x > 93 || y > 93) && px[(y * 96 + x) * 4 + 3] > 32) return true; return false; };
+  const edges = [];
+  for (const ic of SUBJECT) if (!LEAVES.includes(ic.name)) await Promise.all(CORNERS.map(async k => {
+    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) if (onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96))) { edges.push(`${ic.name}(${k} ${t})`); return; }
+  }));
+  check(!edges.length, 'ink on the edge');
+  lap('edges');
+  /* Still-picture parts that are gone within 40 ms of the start: listed for the owner, not failed. */
+  const gone = (ic, parts) => parts.some(p => (!p.extra && p.move && ic.moves[p.move].some(([t, v]) => t <= 40 && v.o === 0)) ||
+    (p.parts && gone(ic, p.parts)) || (p.cuts || []).some(c => !c.extra && c.move && ic.moves[c.move].some(([t, v]) => t <= 40 && v.o === 0)));
+  const vanish = ICONS.filter(ic => gone(ic, ic.parts)).map(ic => ic.name).sort();
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''} VANISH ${vanish.join(' ')}`;
   document.body.prepend(out);
 }
 </script>
