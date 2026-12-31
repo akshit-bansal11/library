@@ -55,7 +55,7 @@
   }
   add('power-off', 'The slash strikes down through the ring and the stem drops out of its gap, then slots back', 'Lucide power-off, redrawn', 'off, shutdown, disabled, unplugged, standby, switch off, no power', [
     { body: C(12, 13, 8) },
-    ink('M17.9 7.1A9 9 0 0 1 20.8 15', { tone: 1 }), ink('M6.3 6.7A9 9 0 1 0 18.4 19.2', { tone: 1 }),
+    ink('M18.36 6.64A9 9 0 0 1 20.77 15', { tone: 1 }), ink('M6.16 6.16A9 9 0 1 0 18.84 18.84', { tone: 1 }),
     ink(L([12, 2.5], [12, 7]), { move: 'stem' }),
     ink(L([3, 3], [21, 21]), { tone: 3, move: 'slash' })
   ], {
@@ -119,7 +119,7 @@
   }
   {
     const node = (x, y, m, t) => shape(rc(x, y, x + 6, y + 6, 1.25), { tone: 1, solidTone: t, move: m, pivot: [x + 3, y + 3] });
-    const pop = d => [[0, {}], [d, {}, out], [d + 130, { s: 1.08 }, io], [d + 260, { s: .94 }, io], [d + 340, {}], [1100, {}]];
+    const pop = d => [[0, {}], [d, {}, out], [d + 130, { s: 1.03 }, io], [d + 260, { s: .94 }, io], [d + 340, {}], [1100, {}]];
     const run = x => hid(1100, [200, { o: 0 }], [201, { o: 1 }, io], [420, { y: 4 }, io], [600, { x, y: 4 }, io], [760, { x, y: 8 }], [761, { o: 0, x, y: 8 }]);
     add('network', 'A signal leaves the top box, runs down the lines and lights the two boxes below', 'Lucide network, redrawn', 'nodes, topology, lan, hierarchy, connections, servers, tree', [
       node(9, 2, 'top', 1), node(2, 16, 'low', 2), node(16, 16, 'low2', 3),
@@ -172,12 +172,12 @@
     { body: rc(7.5, 7.5, 16.5, 16.5, 0) },
     ink(ln([6, 2.5], [6, 18], [21.5, 18]), { tone: 1, move: 'a' }),
     ink(ln([2.5, 6], [18, 6], [18, 21.5]), { move: 'b' }),
-    ...[[6, 2.5, 6, 4, 'u'], [2.5, 6, 4, 6, 'l'], [18, 20, 18, 21.5, 'd'], [20, 18, 21.5, 18, 'r']].map(([a, b, c, d, m]) => ({ extra: true, tone: 3, move: m, line: L([a, b], [c, d]), solid: L([a, b], [c, d]), width: 2.5 }))
+    ...[[6, 2.5, 6, 4, 'u'], [2.5, 6, 4, 6, 'l'], [18, 20, 18, 21, 'd'], [20, 18, 21.5, 18, 'r']].map(([a, b, c, d, m]) => ({ extra: true, tone: 3, move: m, line: L([a, b], [c, d]), solid: L([a, b], [c, d]), width: 2.5 }))
   ], {
     a: go(1000, { m: ln([8.5, 2.5], [8.5, 15.5], [21.5, 15.5]) }, { m: ln([8.5, 2.5], [8.5, 15.5], [21.5, 15.5]) }, .35, .7),
     b: go(1000, { m: ln([2.5, 8.5], [15.5, 8.5], [15.5, 21.5]) }, { m: ln([2.5, 8.5], [15.5, 8.5], [15.5, 21.5]) }, .35, .7),
     ...Object.fromEntries([['u', 0, -1], ['l', -1, 0], ['d', 0, 1], ['r', 1, 0]].map(([m, x, y]) => [m,
-      hid(1000, [340, { o: 0 }], [350, { o: 1 }, inn], [700, { o: 0, x: x * .5, y: y * .5 + 1.5, r: 0 }])]))
+      hid(1000, [340, { o: 0 }], [350, { o: 1 }, inn], [700, { o: 0, x: x * .5, y: y * .5 + .3 }])]))
   }, 1000);
   {
     const a = rc(2.5, 2.5, 10.5, 10.5, 1.5), b = rc(13.5, 13.5, 21.5, 21.5, 1.5);
@@ -227,7 +227,7 @@
     ], {
       write: [[0, {}, io], [180, { x: -6, y: 2, s: .7 }, io], [500, { x: 1.5, y: 2, s: .7 }, io], [700, {}], [1100, {}]],
       mark: hid(1100, [179, { o: 0, sx: 0 }], [180, { sx: 0 }, io], [500, {}], [760, {}], [900, { o: 0 }]),
-      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: 1.03, r: 90 }], [761, { s: 1.03 }, io], [960, {}], [1100, {}]]
+      star: [[0, {}, io], [200, { s: .35, r: -45 }], [500, { s: .35, r: -45 }, out], [760, { s: 1.03, r: 180 }], [761, { s: 1.03 }, io], [960, {}], [1100, {}]]
     }, 1100);
   }
   {
@@ -339,8 +339,8 @@
   {
     const tall = rc(6, 2.5, 18, 21.5, 2.5), wide = rc(2.5, 8, 21.5, 20, 2.5), high = rc(6.5, 2, 17.5, 21.5, 2.5);
     add('rectangle-vertical', 'A wide frame narrows and rises into an upright one', 'Lucide rectangle-vertical, redrawn', 'portrait, shape, frame, orientation, upright, box, aspect', [
-      shape(tall, { move: 'f', cuts: [{ d: dot(12, 17.5, 1.5) }] }), { tone: 2, style: 'line', fill: dot(12, 17.5, 1.25) }, { tone: 2, tones: DUO, solid: dot(12, 17.5, 1.5) }
-    ], { f: [[0, {}, io], [300, { m: wide }], [440, { m: wide }, io], [720, { m: high }, io], [900, {}]] }, 900);
+      shape(tall, { move: 'f', cuts: [{ d: dot(12, 17.5, 1.5), move: 'still' }] }), { tone: 2, style: 'line', fill: dot(12, 17.5, 1.25) }, { tone: 2, tones: DUO, solid: dot(12, 17.5, 1.5) }
+    ], { f: [[0, {}, io], [300, { m: wide }], [440, { m: wide }, io], [720, { m: high }, io], [900, {}]], still: [[0, {}], [900, {}]] }, 900);
   }
   {
     const tri = (pts, more) => [{ style: 'line', line: ln(pts[0], pts[1], pts[2]), tone: 2, ...more }, { style: 'solid', solid: pl(pts, .75), tone: 2, ...more }];
