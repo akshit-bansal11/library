@@ -335,7 +335,19 @@
   }
 
   {
-    const cloud = 'M7 20H17A5 5 0 0 0 17.75 10.1A6 6 0 0 0 6.3 10.3A4.9 4.9 0 0 0 7 20Z';
+    /* two curves along the arc from a to b that stands s off its chord */
+    const puff = (a, b, s) => {
+      const hx = (b[0] - a[0]) / 2, hy = (b[1] - a[1]) / 2, c = Math.hypot(hx, hy), nx = hy / c, ny = -hx / c, r = (c * c + s * s) / (2 * s);
+      const ox = a[0] + hx + nx * (s - r), oy = a[1] + hy + ny * (s - r), from = Math.atan2(a[1] - oy, a[0] - ox);
+      const half = ((Math.atan2(b[1] - oy, b[0] - ox) - from + 4 * Math.PI) % (2 * Math.PI)) / 2, k = 4 / 3 * Math.tan(half / 4) * r;
+      return [0, 1].map(i => {
+        const p = from + i * half, q = p + half;
+        return 'C' + [ox + r * Math.cos(p) - k * Math.sin(p), oy + r * Math.sin(p) + k * Math.cos(p), ox + r * Math.cos(q) + k * Math.sin(q), oy + r * Math.sin(q) - k * Math.cos(q), ox + r * Math.cos(q), oy + r * Math.sin(q)].map(n).join(' ');
+      }).join('');
+    };
+    /* sharp has the flat base and square corners of `cloud` */
+    const cloud = s => s ? 'M2.5 19L2.5 14.5' + puff([2.5, 14.5], [6.5, 10], 1.15) + puff([6.5, 10], [18, 11.5], 4.46) + puff([18, 11.5], [21.5, 15.25], 1.18) + 'L21.5 19Z'
+      : 'M7 20H17A5 5 0 0 0 17.75 10.1A6 6 0 0 0 6.3 10.3A4.9 4.9 0 0 0 7 20Z';
     const plus = poly([[11.1, 11], [12.9, 11], [12.9, 13.1], [15, 13.1], [15, 14.9], [12.9, 14.9], [12.9, 17], [11.1, 17], [11.1, 14.9], [9, 14.9], [9, 13.1], [11.1, 13.1]], .4);
     add('cloud-plus', 'The plus rises inside the cloud, turns a quarter and lands as the cloud swells', 'own', 'upload, add online, new backup, sync, remote storage, create, server, save online', [
       { move: 'puff', pivot: [12, 20], line: cloud, body: cloud, solid: cloud, cuts: [{ d: plus, move: 'plus', pivot: [12, 14] }] },
