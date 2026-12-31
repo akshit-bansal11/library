@@ -1,5 +1,5 @@
 # The approved icon list. name | category | sources | animation (blank = the library already has it; its sentence is in the drawing source)
-# Sources: E: Edgepad ic_ file, W: Whirl (Lucide 0.460.0 name), A: asset-library micro icon. L: brand logo folder, R: own icon folder.
+# Sources: E: Edgepad ic_ file, W: Whirl (Lucide 0.460.0 name), A: asset-library micro icon. L: brand logo folder, R: own icon folder, P: the owner's project mark.
 laptop|Devices|E:laptop|The lid opens from the base and the screen lights
 phone|Devices|E:smartphone W:Smartphone|Lines of content scroll up the screen
 monitor|Devices|E:system W:Monitor|The old pulse runs out and a new one draws
@@ -479,6 +479,14 @@ ab11|My project logos|L:ab11-logo L:ab11-logo-dot L:akshit-bansal-logo-white L:f
 medishare|My project logos|L:medishare|The two hands come apart, meet and shake under the cross
 canopy|My project logos|L:canopy|The leaves unfold in turn from the middle outward
 edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The needle turns round the dial and each tick answers
+flick|My project logos|P:flick|The crossbar flicks right and the dot hops up from the hit and lands
+whirl|My project logos|P:whirl|The eight segments push outward one after another round the ring, then the centre presses
+salted|My project logos|P:salted|The keyhole turns a little like a lock, then the top face lifts and snaps shut
+lorestep|My project logos|P:lorestep|The two stair pieces step apart and lock back together, one step after the other
+inlay|My project logos|P:inlay|Each piece lifts out of its place and is pressed back in, in turn
+offkit|My project logos|P:offkit|The knob slides across to the ring, which gives way, and slides back
+tessera|My project logos|P:tessera|The accent tile presses down and the press travels along the diagonal to the far corner
+kiteloom|My project logos|P:kiteloom|The large sail fills with wind from its straight edge, then the small one answers
 # Skipped: one screenshot in own icon folder is a photo of a contact bar, not an icon.
 # From the owner's screenshots, 2026-12-31 (own drawing of the idea, not a trace)
 flowchart|Data and AI|S:screenshot-200601|A pulse runs from the top box down the branches and each box gives as it arrives
