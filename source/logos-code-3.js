@@ -211,7 +211,7 @@
     /* the tilted square behind, as in intellij-idea: only the tips past the front tile, filled, with clear space */
     const K = [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + 12.4 * Math.cos(a), 12 + 12.4 * Math.sin(a)]; });
     const tips = gap => (s, bold) => K.map((k, i) => {
-      const ax = i % 2 ? 0 : 1, line = 12 + (i < 2 ? 1 : -1) * (7 + gap(bold));
+      const ax = i % 2 ? 0 : 1, line = 12 + Math.sign(k[ax] - 12) * (7 + gap(bold));
       const cut = q => { const t = (k[ax] - line) / (k[ax] - q[ax]); return [n(k[0] + (q[0] - k[0]) * t), n(k[1] + (q[1] - k[1]) * t)]; };
       return P([cut(K[(i + 3) % 4]), [n(k[0]), n(k[1])], cut(K[(i + 1) % 4])], s ? 0 : .5);
     }).join('');
@@ -320,16 +320,16 @@
       return [n(12 + (p[0] - 12) * c - (p[1] - 12.75) * s), n(12.75 + (p[0] - 12) * s + (p[1] - 12.75) * c)];
     };
     /* the arc: centre 4 above the common centre, from -45 to 150 degrees clockwise from the top */
-    const on = a => [n(12 + 6.25 * Math.sin(a * Math.PI / 180)), n(8.75 - 6.25 * Math.cos(a * Math.PI / 180))];
+    const on = a => [n(12 + 6 * Math.sin(a * Math.PI / 180)), n(8.9 - 6 * Math.cos(a * Math.PI / 180))];
     const parts = [], moves = {};
     [0, 1, 2].forEach(i => {
       const from = turn(on(-45), i * 120), to = turn(on(150), i * 120), next = turn(on(-45), (i + 1) * 120);
       const way = [...[-6, 33, 72, 111, 150].map(a => turn(on(a), i * 120)), next];
-      parts.push(open(`M${from}A6.25 6.25 0 1 1 ${to}`, { tone: i + 1, move: 'a' + i }, 2.25));
+      parts.push(open(`M${from}A6 6 0 1 1 ${to}`, { tone: i + 1, move: 'a' + i }, 2.25));
       parts.push({ fill: C(from[0], from[1], 2), solid: C(from[0], from[1], 2.4), move: 'd' + i, pivot: from });
       moves['d' + i] = [[0, {}, 'in'], ...way.map((q, k) => [90 + k * 100, { x: n(q[0] - from[0]), y: n(q[1] - from[1]) }]),
         [899, { x: n(next[0] - from[0]), y: n(next[1] - from[1]) }], [900, {}]];
-      moves['a' + i] = rest([i * 150 + 1, {}, 'io'], [i * 150 + 160, { s: 1.07 }, 'io'], [i * 150 + 340, {}]);
+      moves['a' + i] = rest([i * 150 + 1, {}, 'io'], [i * 150 + 160, { s: 1.04 }, 'io'], [i * 150 + 340, {}]);
     });
     add('redux', 'The three loops swell in turn, each passing its dot on', 'state management, store, react, javascript, reducer, flux, loops, data', [
       { style: 'line', body: C(12, 12.75, 4.5) }, ...parts
@@ -492,8 +492,8 @@
   }
 
   add('yt-dlp', 'The prompt jumps, the letters hop and the l drops like a download', 'youtube, downloader, video, command line, terminal, media, prompt, cli', free([
-    glyph([[[3.75, 3.5], [5.5, 5.25], [3.75, 7]]], { w: 1.8, tone: 2, move: 'go', pivot: [4.5, 5.25] }),
-    glyph([arc(5.25, 15.75, 2.75, 112, 428), [[8, 8.5], [8, 18.5]]], { w: 1.9, tone: 1, move: 'd', pivot: [6, 18.5] }),
+    glyph([[[4, 3.5], [6, 5.5], [4, 7.5]]], { w: 1.8, tone: 2, move: 'go', pivot: [4.5, 5.25] }),
+    glyph([arc(5.25, 15.75, 2.75, 112, 428), [[8, 9], [8, 18.5]]], { w: 1.9, tone: 1, move: 'd', pivot: [6, 18.5] }),
     glyph([[[12, 6.75], [12, 18.5]]], { w: 1.9, tone: 3, move: 'l', pivot: [12, 18.5] }),
     glyph([arc(18.75, 15.75, 2.75, 292, 608), [[16, 13], [16, 21.5]]], { w: 1.9, tone: 1, move: 'p', pivot: [18, 15.75] })
   ], .92), { go: rest([120, { x: -1 }, 'io'], [240, { x: 1.75 }, 'io'], [360, {}]), d: hop(180, -2), p: hop(330, -2),
