@@ -160,8 +160,8 @@
   const family = (letters, more) => {
     const corners = reach => [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + reach * Math.cos(a), 12 + reach * Math.sin(a)]; });
     const ringOf = corner => corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
-    const tips = (m, s) => {
-      const corner = corners(s ? 11 : 11.3), ring = ringOf(corner);
+    const tips = (m, s, reach = s ? 11 : 11.3) => {
+      const corner = corners(reach), ring = ringOf(corner);
       const out = p => Math.abs(p[0] - 12) > m || Math.abs(p[1] - 12) > m;
       const from = ring.findIndex(p => !out(p)), loop = [...ring.slice(from), ...ring.slice(0, from)], runs = [];
       let run = [];
@@ -171,8 +171,10 @@
     const front = (s, b) => rect(5, 5, 19, 19, 2.5)(s);
     const slim = rect(5.5, 5.5, 18.5, 18.5, 2);
     return [
-      { style: 'line', tone: 3, move: 'back', line: s => tips(7, s).map(r => P(r, 0, false)).join('') },
-      { style: 'solid', tone: 3, move: 'back', solid: s => tips(7.6, s).map(r => P(r, 0)).join('') },
+      { style: 'line', tone: 3, move: 'back', line: (s, b) => b ? '' : tips(7, s).map(r => P(r, 0, false)).join(''),
+        /* bold has no room for an outline behind: only the corners, filled, 1 unit off the tile */
+        fill: (s, b) => b ? tips(9.25, s, 12.6).map(r => P(r, 0)).join('') : '' },
+      { style: 'solid', tone: 3, move: 'back', solid: s => tips(7.5, s, 12.3).map(r => P(r, 0)).join('') },
       ...badge(front, letters, more).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: slim } : p)
     ];
   };
