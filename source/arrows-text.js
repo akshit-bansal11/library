@@ -363,7 +363,7 @@
 
   {
     /* a pencil point beside the stroke, coming down it */
-    const nib = (x, move) => ({ extra: true, tone: 2, move, fill: s => P([[x + 2.25, 4], [x + 3, 1.5], [x + 5, 3.5]], R(s, .4)) });
+    const nib = (x, move) => ({ extra: true, tone: 2, move, fill: s => P([[x + 1.5, 4.5], [x + 2.75, .9], [x + 5.5, 3.6]], R(s, .4)) });
     const write = t => hid([t, { o: 0 }], [t + 30, { o: 1 }, 'io'], [t + 190, { o: 1, y: 15.5 }], [t + 220, { o: 0, y: 15.5 }]);
     const press = t => moves([t + 40, {}, 'io'], [t + 120, { sy: .9 }, 'out'], [t + 180, { sy: 1.03 }, 'io'], [t + 240, {}]);
     const bar = (x, o) => run([[x, 4], [x, 20]], { pivot: [x, 20], ...o });
