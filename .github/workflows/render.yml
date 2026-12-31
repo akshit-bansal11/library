@@ -69,7 +69,7 @@ jobs:
         run: python tools/build.py $ICONS
       - name: Check the folders
         run: |
-          if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d / | grep -vxE 'svg|animated'); else names=$ICONS; fi
+          if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d /); else names=$ICONS; fi
           python tools/check.py $names
           python tools/render.py --contact $names
       - name: Show that the check can fail
@@ -82,7 +82,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           mkdir -p out/icons
-          if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d / | grep -vxE 'svg|animated'); else names=$ICONS; fi
+          if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d /); else names=$ICONS; fi
           for name in $names; do cp -r "icons/$name" out/icons/; done
           cp icons/index.html out/icons/
           cp -r review out/
