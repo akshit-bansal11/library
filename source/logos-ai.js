@@ -135,13 +135,13 @@
       p1: dip({ s: 1.3 }, 0, 120), p2: dip({ s: 1.3 }, 230, 120)
     };
     add('claude-brain', 'Signals run along the folds from node to node', 'anthropic, ai, thinking, memory, neural, reasoning, mind, nodes', [
-      shape(brain, { cuts: holes(cut) }),
+      shape(brain, { cuts: holes(cut).map(c => c.d === cut[8][0] || c.d === cut[11][0] ? c : { d: c.d }) }),
       stroke(open(split)),
       ...traces.map(t => stroke(open(t, .5), { tone: 2 })),
       ...nodes.map((p, i) => ({ style: 'line', tone: 2, move: 'p' + (i % 2 + 1), pivot: p, fill: dot(p[0], p[1], 1.05) })),
       { extra: true, style: 'line', tone: 2, move: 'sig', fill: dot(nodes[0][0], nodes[0][1], 1.3) },
       { extra: true, style: 'line', tone: 2, move: 'sig2', fill: dot(nodes[3][0] + 2.9, nodes[3][1] + 1, 1.3) },
-      ...inlay(cut.slice(1))
+      ...inlay(cut.slice(1).map(([d, move, pivot], i) => i === 7 || i === 10 ? [d, move, pivot] : [d]))
     ], moves);
   }
 
@@ -152,7 +152,8 @@
     const sl = poly([[13.82, 3.52], [17.42, 3.52], [24, 20], [20.4, 20]].map(p => f(p)), .25);
     const full = s => a(s) + eye(s);
     add('anthropic', 'The slanted stroke slides in beside the A and stops', 'ai, company, claude, letter, slash, research lab, brand, logo', [
-      { line: full, body: full, solid: full },
+      { line: (s, b) => b ? '' : full(s), fill: (s, b) => b ? full(s) : '', body: full, style: 'line' },
+      { solid: full, style: 'solid' },
       { line: sl, body: sl, solid: sl, tone: 2, move: 'in' }
     ], { in: [[0, {}, 'io'], [170, { x: .2 }, 'io'], [330, { x: -.8 }, 'io'], [430, {}], [500, {}]] });
   }
@@ -224,7 +225,8 @@
     const full = s => hand(s) + eye(s);
     const finger = (a, b, move) => ink(open([f(a), f(b)]), { tone: 2, move, pivot: f(b) }, 1.9);
     add('manus', 'The fingers fold in one by one and open', 'ai, agent, hand, gesture, assistant, automation, fingers, logo', [
-      { line: full, body: full, solid: full },
+      { style: 'line', body: hand, line: f.d('M16 31C8 28 8 19 16 19C21 19 25 22 28 23.5C31 18 35 16 37.5 18C40 20 39 23 38.5 27C38 32 42 33 42 37C45 39 47 36 49 35C49 44 46 52 43 55') + f.d('M16 31C13 40 19 45 28 47C34 48.5 38 50 39 53') + f.d('M19 28.5C25 25 38 29 38 38C38 46 26 45 25 40C24 37 28 36 31 38') },
+      { style: 'solid', solid: full },
       finger([11.5, 10], [15.8, 13], 'f0'), finger([21.9, 4.7], [22.9, 9.9], 'f1'), finger([32, 5.8], [30.2, 10.7], 'f2')
     ], { f0: dip({ sy: .35, sx: .35 }, 0, 240), f1: dip({ sy: .35 }, 110, 240), f2: dip({ sy: .35, sx: .5 }, 220, 240) });
   }
@@ -376,7 +378,8 @@
     const tri = q([[15.47, 9.77], [12, 15.88], [8.5, 9.8]]);
     const full = s => outer(s) + hole(s) + tri(s);
     add('qwen', 'The three folded arms turn past each other and lock', 'alibaba, ai, language model, knot, hexagon, triskelion, open models, logo', [
-      { line: s => outer(s) + hole(s), body: full, solid: s => outer(s) + hole(s) },
+      { line: (s, b) => b ? '' : outer(s) + hole(s), fill: (s, b) => b ? outer(s) + hole(s) : '', body: full, style: 'line' },
+      { solid: s => outer(s) + hole(s), style: 'solid' },
       { style: 'line', tone: 2, move: 'a', line: tri, pivot: [12, 11.1] },
       { style: 'solid', tone: 2, move: 'a', pivot: [12, 11.1], solid: tri }
     ], { a: [[0, {}], [20, {}, 'io'], [180, { r: 130 }, 'io'], [320, { r: 120 }], [321, {}], [500, {}]] });
@@ -411,7 +414,7 @@
   }
 
   {
-    const f = fit(421, 297.5, 18.2 / 481);
+    const f = fit(421, 297.5, 17.4 / 481);
     const q = pts => poly(pts.map(p => f(p)), .25);
     add('xai', 'The long stroke slashes down across the short one', 'grok, ai, company, letters, slash, elon musk, research lab, logo', [
       shape(q([[202, 538], [303.5, 538], [354, 466], [303, 393]]), { move: 'hit' }),
@@ -518,8 +521,7 @@
     const three = `M${at(119.85, 50.9)}A${R} ${R} 0 0 1 ${at(153.8, 50.9)}L${at(154.15, 51.25)}A${R} ${R} 0 0 1 ${at(154.15, 85.19)}L${at(92.7, 146.6)}A${r} ${r} 0 0 0 ${at(92.7, 157.9)}L${at(105.3, 170.5)}`;
     const run = (from, ...pts) => travel(...pts.map(([t, X, Y]) => { const p = f([X, Y]), o = f(from); return [t, n(p[0] - o[0]), n(p[1] - o[1])]; }));
     add('model-context-protocol', 'The looped line threads itself from end to end', 'mcp, anthropic, ai tools, integration, connector, standard, context, logo', [
-      { style: 'line', body: d('M18 85L103 0L171 68L93 159L60 126L20 100Z') },
-      ink(one, {}, 1.6),
+      ink(one, { body: one }, 1.6),
       ink(two, {}, 1.6),
       ink(three, { tone: 2 }, 1.6),
       { extra: true, tone: 2, move: 'run', fill: dot(...f([18, 85]), 1.7) }
