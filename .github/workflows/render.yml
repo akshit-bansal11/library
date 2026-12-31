@@ -1,5 +1,5 @@
 name: render
-# Manual only: rendering takes many runner minutes.
+# Manual only: the self-test of a full run takes many runner minutes.
 on:
   workflow_dispatch:
     inputs:
@@ -34,11 +34,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install Pillow
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet Pillow==13.0.0
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: Pick this job's icons
         run: |
           if [ "$ICONS" = all ]; then names=$(python tools/build.py --shard "$SHARD" 8); else names=$ICONS; fi
@@ -47,21 +42,15 @@ jobs:
         run: python tools/build.py $NAMES
       - name: Page self-test
         run: python tools/build.py --selftest $NAMES
-      - name: Render PNG and GIF
+      - name: Review pictures
         if: ${{ !cancelled() }}
         run: python tools/render.py $NAMES
-      - name: Collect this job's files
-        if: ${{ !cancelled() }}
-        run: |
-          mkdir -p out/icons
-          for name in $NAMES; do cp -r "icons/$name" out/icons/; done
-          cp -r review out/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
           name: shard-${{ matrix.shard }}
           retention-days: 1
-          path: out/
+          path: review/
   check:
     needs: render
     if: ${{ !cancelled() }}
@@ -71,16 +60,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install Pillow
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet Pillow==13.0.0
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: shard-*
           merge-multiple: true
-      - name: Build the page
+          path: review
+      - name: Build the page and the SVG files
         run: python tools/build.py $ICONS
       - name: Check the folders
         run: python tools/check.py $ICONS
