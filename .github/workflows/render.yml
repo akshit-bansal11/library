@@ -38,7 +38,7 @@ jobs:
         run: |
           if [ "$ICONS" = all ]; then names=$(python tools/build.py --shard "$SHARD" 8); else names=$ICONS; fi
           echo "NAMES=$(echo $names)" >> "$GITHUB_ENV"
-      - name: Build the page and the SVG files (still and animated)
+      - name: Build the page and the SVG files
         run: python tools/build.py $NAMES
       - name: Page self-test
         run: python tools/build.py --selftest $NAMES
@@ -65,7 +65,7 @@ jobs:
           pattern: shard-*
           merge-multiple: true
           path: review
-      - name: Build the page and the SVG files (still and animated)
+      - name: Build the page and the SVG files
         run: python tools/build.py $ICONS
       - name: Check the folders
         run: python tools/check.py $ICONS

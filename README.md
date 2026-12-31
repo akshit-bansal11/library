@@ -6,7 +6,7 @@ Open `icons/index.html` (double click) to see every icon in its 24 styles by cat
 
 ```
 icons/index.html   the page (generated)
-icons/<name>/      50 SVG files per icon (generated)
+icons/<name>/      25 SVG files per icon (generated)
 source/            drawings
 icon-list.txt      approved icons: name | category | sources | animation
 tools/             engine.js, page.html, build.py, render.py, check.py
@@ -16,17 +16,21 @@ tools/             engine.js, page.html, build.py, render.py, check.py
 
 ## Use a file
 
-Still: `icons/<name>/<name>-<weight>-<corners>-<tone>.svg`. Animated: the same name ending in `-animated.svg`.
+`icons/<name>/<name>-<weight>-<corners>-<tone>.svg`
 
 - weight: `thin`, `line`, `bold`, `solid`
 - corners: `rounded`, `sharp`
 - tone: `normal`, `duo` (with a soft second part), `tri` (three strengths)
 
-`<name>.svg` and `<name>-animated.svg` are the default style, `line-rounded-normal`.
+`<name>.svg` is the default style, `line-rounded-normal`.
 
-Both use `currentColor`. Paste the content into HTML to colour it with CSS `color`; inside `<img>` it is always black.
+Each file is the animated icon: it loops, resting on the still picture for more than a second between plays, also inside `<img>`, and stays still when the system asks for reduced motion.
 
-An animated file loops, resting on the still picture for more than a second between plays. It also plays inside `<img>`, and stays still when the system asks for reduced motion. For a copy that plays on hover or once, click a cell on the page and choose next to "Copy animated SVG". To play a hover copy when its parent is hovered, give the parent the class `ic-host`. Each copy from the page adds a random suffix to its names, so two copies in one page stay apart. The files do not: paste the same solid file twice into one page and both share one mask.
+**To turn the animation off, change one attribute on the root `<svg>`: `data-animate="on"` to `data-animate="off"`.** In a page, `svg.setAttribute('data-animate', 'off')` does the same for an inline icon. Off shows the still picture.
+
+A clean still SVG, without any style, comes from the page: click a cell, then "Copy still SVG". The animated copy there can play on hover, once or loop, and carries `data-animate` as the page's Animation button is set. To play a hover copy when its parent is hovered, give the parent the class `ic-host`.
+
+Files use `currentColor`. Paste the content into HTML to colour it with CSS `color`; inside `<img>` it is always black. Each copy from the page adds a random suffix to its names, so two copies in one page stay apart. The files do not: paste the same solid file twice into one page and both share one mask.
 
 ## Colours
 

@@ -58,7 +58,8 @@ function hash(s) {
   return (h >>> 0).toString(36);
 }
 
-/* colours: null, or { main, accent } (each a colour or null). anim: null for a still copy, or { mode: 'once' | 'loop' | 'hover', speed } (speed 5 = five times slower). */
+/* colours: null, or { main, accent } (each a colour or null). anim: null for a still copy, or { mode: 'once' | 'loop' | 'hover', speed, off } (speed 5 = five times slower).
+   An animated copy has data-animate on its root; "off" shows the still picture. */
 function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
   const sharp = corner === 'sharp', solid = !weight[2], bold = weight[0] === 'bold';
   const geo = g => typeof g === 'function' ? g(sharp, bold) : g;
@@ -136,11 +137,13 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
         : '.' + c.id;
       return `.${c.id}{transform-box:view-box;transform-origin:${c.pivot[0]}px ${c.pivot[1]}px}${when}{${run(c)}}` +
         keyframes(c.frames, ic.moves[c.move], total);
-    }).join('') + `@media (prefers-reduced-motion:reduce){${list.map(c => '.' + c.id).join(',').replace(/^/, 'svg :is(') + ')'}{animation:none!important}}`;
+    }).join('') + `svg[data-animate=off] :is(${list.map(c => '.' + c.id).join(',')}){animation:none!important}` +
+      `@media (prefers-reduced-motion:reduce){${list.map(c => '.' + c.id).join(',').replace(/^/, 'svg :is(') + ')'}{animation:none!important}}`;
     body = `<style>${css}</style>` + body;
     body = body.replaceAll('§', `ic-${ic.name}-${hash(body + (solid ? '' : weight[2]) + sharp)}-`);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none"` +
+    (anim ? ` data-animate="${anim.off ? 'off' : 'on'}"` : '') +
     (solid ? '' : ` stroke-width="${weight[2]}"`) +
     ` stroke-linecap="${sharp ? 'butt' : 'round'}" stroke-linejoin="${sharp ? 'miter' : 'round'}">${body}</svg>`;
 }

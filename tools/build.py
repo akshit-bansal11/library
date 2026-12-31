@@ -1,4 +1,4 @@
-"""Build icons/index.html and each icon's still and animated SVG files. Standard library and an installed Chrome; same input, same output.
+"""Build icons/index.html and each icon's SVG files, animated with an on/off switch. Standard library and an installed Chrome; same input, same output.
 
 Usage: python tools/build.py [name ...|all]
        python tools/build.py --selftest [name ...|all]
@@ -114,12 +114,10 @@ def main(wanted):
     for name in names:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name), f"bad icon name: {name}"
         assert name in drawn, f"not drawn: {name}"
-        for style, still, animated in drawn[name]:
-            write(ICONS / name / f"{name}-{style}.svg", still)
-            write(ICONS / name / f"{name}-{style}-animated.svg", animated)
+        for style, text in drawn[name]:
+            write(ICONS / name / f"{name}-{style}.svg", text)
             if style == PLAIN:
-                write(ICONS / name / f"{name}.svg", still)
-                write(ICONS / name / f"{name}-animated.svg", animated)
+                write(ICONS / name / f"{name}.svg", text)
     print(f"icons/index.html: {PAGE.stat().st_size} bytes; {len(drawn)} icons drawn, {len(names)} folders of svg written")
 
 

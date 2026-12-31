@@ -19,12 +19,8 @@ KEYFRAMES = re.compile(r"@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}")
 LOCAL = ("F:" + chr(92), "C:" + chr(92) + "Users", "file:///")  # a published file never names this machine
 
 
-def stems(name):
-    return [name, *(f"{name}-{s}" for s in STYLES)]
-
-
 def expected(name):
-    return {f"{stem}{tail}.svg" for stem in stems(name) for tail in ("", "-animated")}
+    return {f"{name}.svg", *(f"{name}-{s}.svg" for s in STYLES)}
 
 
 def moves(svg):
@@ -39,27 +35,20 @@ def moves(svg):
 
 def files(folder, fails):
     """The content checks of one folder."""
-    name = folder.name
-    for stem in stems(name):
-        texts = {}
-        for tail in ("", "-animated"):
-            path = folder / f"{stem}{tail}.svg"
-            if not path.is_file():
-                continue
-            where, text = f"{name}/{path.name}", path.read_text(encoding="utf-8")
-            texts[tail] = text
-            fails["private"] += [f"{where} has {p}" for p in LOCAL if p in text]
-            try:
-                if not any(el.tag.endswith("path") and el.get("d") for el in ET.fromstring(text).iter()):
-                    fails["empty"].append(where)
-            except ET.ParseError as error:
-                fails["empty"].append(f"{where}: {error}")
-            if not tail and re.search("<style|@keyframes|animation", text):
-                fails["still"].append(where)
-            if tail and not moves(text):
-                fails["moves"].append(where)
-        if len(texts) == 2 and texts[""] == texts["-animated"]:
-            fails["differs"].append(f"{name}/{stem}-animated.svg")
+    for path in sorted(folder.glob("*.svg")):
+        where, text = f"{folder.name}/{path.name}", path.read_text(encoding="utf-8")
+        fails["private"] += [f"{where} has {p}" for p in LOCAL if p in text]
+        try:
+            root = ET.fromstring(text)
+        except ET.ParseError as error:
+            fails["empty"].append(f"{where}: {error}")
+            continue
+        if not any(el.tag.endswith("path") and el.get("d") for el in root.iter()):
+            fails["empty"].append(where)
+        if root.get("data-animate") != "on":
+            fails["switch"].append(where)
+        if not moves(text):
+            fails["moves"].append(where)
 
 
 def check(root, names, data, listed):
@@ -70,11 +59,10 @@ def check(root, names, data, listed):
         "rows": "every icon has a table row",
         "keywords": "every icon has 6 to 12 keywords",
         "folders": "no folder outside the list",
-        "files": "every folder has exactly its 50 files",
+        "files": "every folder has exactly its 25 files",
         "empty": "every SVG parses and draws something",
-        "still": "still files have no style or animation",
-        "moves": "every animated file has keyframes that change something",
-        "differs": "every animated file differs from its still",
+        "switch": "every file has data-animate=\"on\"",
+        "moves": "every file has keyframes that change something",
         "private": "no local path in a published file",
     }
     fails = {key: [] for key in titles}
@@ -106,11 +94,9 @@ def check(root, names, data, listed):
 
 
 def sizes(names):
-    for label, animated in (("still", False), ("animated", True)):
-        found = [f.stat().st_size for name in names for f in (ICONS / name).glob("*.svg")
-                 if f.stem.endswith("-animated") == animated]
-        if found:
-            print(f"size {label}: {len(found)} files, average {sum(found) / len(found):.0f} B, total {sum(found)} B")
+    found = [f.stat().st_size for name in names for f in (ICONS / name).glob("*.svg")]
+    if found:
+        print(f"size svg: {len(found)} files, average {sum(found) / len(found):.0f} B, total {sum(found)} B")
 
 
 def self_test(name, data, listed):
@@ -118,10 +104,10 @@ def self_test(name, data, listed):
         folder = Path(tmp) / name
         shutil.copytree(ICONS / name, folder)
         (folder / f"{name}-line-rounded-duo.svg").unlink()
-        stuck = f"{name}-line-rounded-normal"
-        shutil.copyfile(folder / f"{stuck}.svg", folder / f"{stuck}-animated.svg")
-        print(f"self-test: removed {name}-line-rounded-duo.svg and made {stuck}-animated.svg a still; the check must fail")
-        if not {"files", "moves", "differs"} <= check(Path(tmp), [name], data, listed).keys():
+        stuck = folder / f"{name}-line-rounded-normal.svg"
+        stuck.write_text(KEYFRAMES.sub("", stuck.read_text(encoding="utf-8")), encoding="utf-8")
+        print(f"self-test: removed {name}-line-rounded-duo.svg and the keyframes of {stuck.name}; the check must fail")
+        if not {"files", "moves"} <= check(Path(tmp), [name], data, listed).keys():
             raise SystemExit("self-test failed: the broken copy passed")
     print("self-test PASS: the check failed on the broken copy")
 
