@@ -418,7 +418,7 @@ supabase|Code logos|L:supabase|The two halves of the bolt slide past each other 
 vercel-blob|Code logos|L:vercel-blob|The blob drops a piece into the small disk stack
 cpanel|Code logos|L:c-panel|The c rolls up to the P and the P drops into place
 google-cloud|Code logos|L:google-cloud|The three arcs of the cloud push out in turn and link up again
-clion|Code logos|L:c-lion|The tilted plate behind springs out and closes in while CL types
+clion|Code logos|L:c-lion|The splash behind springs out and closes in while CL types
 intellij-idea|Code logos|L:intellij-idea|The two letters are typed in turn as the cursor bar steps along under them
 pycharm|Code logos|L:py-charm|The plate turns behind the tile while PC types
 webstorm|Code logos|L:web-storm|The plate bursts out from behind the tile while WS types
