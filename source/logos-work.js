@@ -425,7 +425,7 @@
     const N = s => P([[10.5, 18.75], [10.5, 10.25], [13, 10], [16.25, 14.5], [16.25, 9.75], [18.5, 9.75], [18.5, 17.75], [16.25, 18], [12.75, 13.5], [12.75, 18.5]], R(s, .3));
     add('notion', 'A pen writes the N on the cover of the block', 'notes, docs, wiki, workspace, database, letter n, productivity, logo', [
       { line: shell, body: front },
-      stroke(open([[3.5, 4], [8, 7.5], [20.5, 6.75]], .8) + L([8, 7.5], [8, 21])),
+      stroke((s, b) => open([[3.5, 4], [8, 7.5], [20.5, 6.75]], .8)(s, b) + L([8, 7.5], [8, 21])),
       stroke(open(pts, .6), { tone: 2 }),
       { style: 'solid', solid: poly([[7.75, 7.5], [21.5, 6.5], [21.5, 21], [7.75, 22]], 1), cuts: [{ d: N }, { extra: true, d: C(11.75, 18.5, 1.8), move: 'pen' }] },
       { style: 'solid', tone: 2, solid: poly([[2.5, 3], [15.75, 2], [20, 5], [7.5, 6], [6.25, 7], [6.25, 20], [2.5, 16]], .8) },
