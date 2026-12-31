@@ -254,9 +254,10 @@
     /* one stroke of three nested hooks; a and b are how far the inner and the middle hook have stretched */
     const swoosh = (a, b) => () => `M12.7 2C15.9 2 18.8 3.2 20.6 5.35Q21.8 6.8 21.2 7.6Q20.5 8.4 19.5 7.3C19 6.7 18.4 6.1 17.5 6.1C16 6.1 15 7.2 15 8.6C15 10.1 16 10.8 16.9 11.8Q17 12 16.8 12.2L15 ${n(14.1 + a)}Q14.8 ${n(14.3 + a)} 14.6 ${n(14.1 + a)}C13.2 12.6 12.3 11.2 12.3 9.4C12.3 7.2 14 5.5 16.1 5.5C17.4 5.5 18.2 5.9 19 6.6Q19.9 6.9 19.6 6C18.7 5.1 17.6 4.6 16.2 4.6C12.9 4.6 10.1 7.1 10.1 10.1C10.1 12.5 11.7 13.9 13.45 15.35Q13.6 15.5 13.4 15.7L11.3 ${n(17.9 + b)}Q11.1 ${n(18.1 + b)} 10.9 ${n(17.9 + b)}C9 16 7.8 14 7.8 11C7.8 6.9 11 3.9 14.8 3.9C16.9 3.9 18.6 4.6 19.7 5.6Q20.4 6 20.2 5.5C18.6 3.9 16.6 2.9 14.2 2.9C9.2 2.9 5.2 6.7 5.2 11.6C5.2 14.8 7 17.2 9.6 19.3Q9.75 19.45 9.6 19.65L7.4 21.9Q7.15 22.1 6.9 21.85C4.2 19.6 2.5 16.4 2.5 12.8C2.5 6.8 7 2 12.7 2Z`;
     const hook = a => () => `M17.5 6.1C16 6.1 15 7.2 15 8.6C15 10.1 16 10.8 16.9 11.8Q17 12 16.8 12.2L15 ${n(14.1 + a)}Q14.8 ${n(14.3 + a)} 14.6 ${n(14.1 + a)}C13.2 12.6 12.3 11.2 12.3 9.4C12.3 7.2 14 5.5 16.1 5.5Z`;
+    const thin = (a, c) => (s, b) => b ? 'M0 0' : swoosh(a, c)();
     const d = swoosh(0, 0), inked = (a, b) => () => swoosh(a, b)() + hook(a)(), two = ['duotone', 'tritone'];
     add('comet', 'The inner and middle hooks stretch in turn like a tail and spring back', 'browser, perplexity, web, internet, meteor, swoosh, tail, logo', [
-      { style: 'line', line: (s, b) => b ? '' : d, body: d, move: 'tail' },
+      { style: 'line', line: (s, b) => b ? 'M0 0' : d(), body: d, move: 'ln' },
       stroke((s, b) => b ? 'M20.6 7C19 4.2 16.3 2.9 13 2.9C7.5 3 3.7 7.3 3.7 12.6C3.7 15.9 5 18.7 7.5 21' : '', { move: 'f' }),
       stroke((s, b) => b ? 'M18.6 6.2C17.6 5.6 16.4 5.4 15 5.5C10.8 5.7 8.1 8.2 8.1 11.5C8.1 14 9.3 16 11.3 17.6' : '', { move: 'n' }),
       stroke((s, b) => b ? 'M16.6 8.2C14.4 8 13 9.6 13.4 11Q13.8 12.1 14.9 12.9' : '', { tone: 2, move: 'head' }),
@@ -264,7 +265,7 @@
       { style: 'solid', tones: two, solid: inked(0, 0), move: 'cut' },
       { style: 'solid', tones: two, tone: 2, solid: hook(0), move: 'hk' }
     ], {
-      ...Object.fromEntries([['tail', swoosh], ['cut', inked], ['hk', hook]].map(([k, f]) => [k, [[0, {}, 'io'], [130, { m: f(1.6, 0) }, 'io'], [260, { m: f(-.5, 1.6) }, 'io'], [370, { m: f(0, -.5) }, 'io'], [460, { m: f(0, 0) }], [500, {}]]])),
+      ...Object.fromEntries([['tail', swoosh], ['ln', thin], ['cut', inked], ['hk', hook]].map(([k, f]) => [k, [[0, {}, 'io'], [130, { m: f(1.6, 0) }, 'io'], [260, { m: f(-.5, 1.6) }, 'io'], [370, { m: f(0, -.5) }, 'io'], [460, { m: f(0, 0) }], [500, {}]]])),
       f: spring({ r: -3 }, { r: 1 }, 130, 340), n: spring({ r: -6 }, { r: 2 }, 70, 290), head: spring({ s: 1.12 }, { s: .95 }, 0, 260)
     });
   }
