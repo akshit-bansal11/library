@@ -275,18 +275,18 @@
 
   {
     const anvil = scale('M17.3 9.7C17.3 9.7 21.35 9.1 22 7.2L15.75 7.2L15.75 5.7L2 5.7L3.7 7.65L3.7 9.7C3.7 9.7 8 9.45 9.65 10.75C11.9 12.85 7.1 15.7 7.1 15.7L6.25 18.45C7.55 17.2 10 15.6 14.5 15.7C12.8 16.25 11.05 17.1 9.7 18.45L18.8 18.45L17.95 15.7C17.95 15.7 11.35 11.75 17.3 9.7Z', .93);
-    const hammer = { extra: true, move: 'strike', pivot: [21, 4] };
+    const hammer = { extra: true, move: 'strike', pivot: [21, 4.4] };
     add('curse-forge', 'A hammer strikes the anvil and sparks fly', 'mods, modding, minecraft, addons, games, anvil, forge, logo', [
       ...slim(anvil, { move: 'ring', pivot: [12, 18.5] }).map(q => ({ ...q, style: 'line' })),
       /* the horned top and the foot below it, parted where the waist begins */
       { style: 'solid', solid: scale('M9.65 10.75C8 9.45 3.7 9.7 3.7 9.7L3.7 7.65L2 5.7L15.75 5.7L15.75 7.2L22 7.2C21.35 9.1 17.3 9.7 17.3 9.7C15.2 10.4 14.4 11.4 14.3 12.3L10.4 12.3C10.3 11.7 10.1 11.1 9.65 10.75Z', .93), move: 'ring', pivot: [12, 18.5] },
       { style: 'solid', tone: 2, solid: scale('M10.4 12.3L14.3 12.3C14.2 14.3 17.95 15.7 17.95 15.7L18.8 18.45L9.7 18.45C11.05 17.1 12.8 16.25 14.5 15.7C10 15.6 7.55 17.2 6.25 18.45L7.1 15.7C7.1 15.7 10.6 13.65 10.4 12.3Z', .93), move: 'ring', pivot: [12, 18.5] },
-      { ...hammer, fill: box(9, 2.25, 12.5, 5, .5) },
-      { ...hammer, tone: 2, line: 'M12.5 3.6H20', solid: 'M12.5 3.6H20', width: 1.75 },
+      { ...hammer, fill: box(9.5, 3.25, 12.75, 5.5, .5) },
+      { ...hammer, tone: 2, line: 'M12.75 4.4H19.5', solid: 'M12.75 4.4H19.5', width: 1.75 },
       { extra: true, tone: 2, move: 'left', line: 'M7 4.25L4.5 3M5.5 13H3', solid: 'M7 4.25L4.5 3M5.5 13H3', width: 1.5 },
       { extra: true, tone: 2, move: 'right', line: 'M15 4L17.5 2.5M18.5 12H21', solid: 'M15 4L17.5 2.5M18.5 12H21', width: 1.5 }
     ], {
-      strike: [[0, { o: 0 }], [80, { o: 1, r: 18 }, 'in'], [250, { o: 1 }, 'out'], [400, { o: 1, r: 16 }, 'in'], [540, { o: 1 }, 'out'], [720, { o: 1, r: 15 }], [900, { o: 0 }]],
+      strike: [[0, { o: 0 }], [80, { o: 1, r: 9 }, 'in'], [250, { o: 1 }, 'out'], [400, { o: 1, r: 8 }, 'in'], [540, { o: 1 }, 'out'], [720, { o: 1, r: 7 }], [900, { o: 0 }]],
       ring: [[0, {}], [250, {}, 'out'], [300, { sy: .9 }, 'io'], [390, {}], [540, {}, 'out'], [590, { sy: .9 }, 'io'], [680, {}], [900, {}]],
       left: [[0, { o: 0 }], [540, { o: 0 }], [560, { o: 1, x: .5 }, 'out'], [720, { o: 1, x: -.75, y: -.5 }], [800, { o: 0 }], [900, { o: 0 }]],
       right: [[0, { o: 0 }], [540, { o: 0 }], [560, { o: 1, x: -.5 }, 'out'], [720, { o: 1, x: .75, y: -.5 }], [800, { o: 0 }], [900, { o: 0 }]]
@@ -308,7 +308,7 @@
     const swoop = y => `M2.6 7.6C5.5 ${y} 9.5 7.5 12.3 9.5C14.3 11 15.1 12.4 14.7 13.8C14.1 15.8 11.5 16.7 8.8 16.4C6.3 16.1 4.5 14.9 4.6 13.6C4.7 12.7 6 12.3 7.6 12.25`;
     const plus = 'M16.4 12.45H21.6M19 9.85V15.05';
     add('disney-plus', 'The arc swings over the script D and the plus turns', 'disney, streaming, movies, shows, marvel, pixar, family, logo', [
-      { style: 'line', body: swoop(6.4) + 'Z' },
+      { style: 'line', body: 'M7.7 12.4C9.8 12.2 11.5 12.6 11.5 13.7Q11.5 16 7.7 16.3Z' },
       pen(swoop(6.4), 1.2, { move: 'bend' }),
       pen('M7.7 9.7V17.2M7.8 12.4C9.8 12.2 11.5 12.6 11.5 13.7Q11.5 14.2 11 14.3', 1.2, { tone: 3 }),
       pen(plus, 1.1, { tone: 2, move: 'plus', pivot: [19, 12.45] })
@@ -393,7 +393,6 @@
     const frame = box(2.4, 3.8, 21.6, 20.2, .3);
     const g = x => `M${n(x + 3.6)} 6.1H${x}V9.6H${n(x + 3.6)}V6.1V11.9H${x}`;
     /* each letter: its path, and the same strokes as point lists for bold */
-    const bands = (list, w) => s => list.map(q => tube(q, w, true, true)(s)).join('');
     const let_ = (d, tone, i) => {
       const lines = d.split('M').filter(Boolean).map(part => {
         let at = [0, 0];
@@ -401,7 +400,7 @@
         return part.endsWith('Z') ? [...pts, pts[0]] : pts;
       });
       const o = { tone, move: 'k' + i, pivot: [12, 12] };
-      return [{ line: (s, b) => b ? '' : d, solid: d, width: 1.2, ...o }, { style: 'line', fill: (s, b) => b ? bands(lines, 1.35)(s) : '', ...o }];
+      return [{ line: (s, b) => b ? '' : d, solid: d, width: 1.2, ...o }, ...lines.map(q => ({ style: 'line', fill: (s, b) => b ? tube(q, 1.35, true, true)(s) : '', ...o }))];
     };
     add('gog', 'The letters of gog and com lift and click back in turn', 'games, store, galaxy, pc, gaming, library, drm, logo', [
       mark(frame, { solid: frame, width: 1.2, tone: 2 }),
@@ -430,7 +429,7 @@
     const smile = d => `M4.4 16.5C9.2 ${n(19.6 + d)} 14.4 ${n(19.9 + d)} 19 17.3`;
     const dot = (x, y) => C(x, y, .35);
     const word = (d, lines, o) => [{ line: (s, b) => b ? '' : d, solid: d, width: 1.15, ...o },
-      { style: 'line', fill: (s, b) => b ? lines.map(q => tube(q, 1.3)(s)).join('') : '', ...o }];
+      ...lines.map(q => ({ style: 'line', fill: (s, b) => b ? tube(q, 1.3)(s) : '', ...o }))];
     const oval_ = (x, y, rx, ry, a0 = 0, a1 = 360) => arc(0, 0, 1, a0, a1, 12).map(([u, v]) => [n(x + u * rx), n(y + v * ry)]);
     const prime = [[[3, 11.2], [3, 6.2]], oval_(4.4, 7.7, 1.4, 1.6), [[7.7, 9.2], [7.7, 6.2]], [[7.7, 7.1], [8.4, 6.2], [9.3, 6.1]], [[11, 9.2], [11, 6.2]], [[10.95, 4.4], [11.05, 4.4]],
       [[12.7, 9.2], [12.7, 6.2]], [[12.7, 6.9], [13.7, 6], [14.8, 7.3], [14.8, 9.2]], [[14.8, 6.9], [15.8, 6], [16.9, 7.3], [16.9, 9.2]], [[18.6, 7.7], [21.3, 7.7], ...oval_(19.95, 7.6, 1.35, 1.6, 90, -240).slice(1)]];
@@ -480,9 +479,9 @@
     const head = `M22 5.8C21.3 6.1 20.5 6.3 19.6 6.4C20.5 5.9 21.2 5.1 21.5 4.1C20.7 4.6 19.8 4.9 18.9 5.1C18.1 4.3 17 3.9 15.8 3.9C13.5 3.9 11.7 5.7 11.7 8C11.7 8.3 11.7 8.6 11.8 8.9`;
     const feathers = w => `C8.4 8.8 5.4 ${n(7.1 + w / 2)} 3.4 ${n(4.6 + w)}C3 5.2 2.8 5.9 2.8 ${n(6.7 + w)}C2.8 8.1 3.5 9.35 4.6 10.1C3.9 10.1 3.3 9.9 2.75 9.6C2.75 11.6 4.2 13.3 6.1 13.65C5.7 13.75 5.35 13.8 4.9 13.8C4.7 13.8 4.4 13.8 4.2 13.75C4.7 15.35 6.25 16.55 8.05 16.6`;
     const tail = 'C6.65 17.7 4.9 18.35 3 18.35L2 18.35C3.8 19.5 5.9 20.2 8.3 20.2C15.85 20.2 19.95 13.95 19.95 8.5L19.95 8';
-    const bird = w => scale(head + feathers(w) + tail + body + 'Z', .93);
-    const wing = w => scale('M11.8 8.9' + feathers(w) + 'Z', .93);
-    const rest = scale(head + 'L8.05 16.6' + tail + body + 'Z', .93);
+    const bird = w => scale(head + feathers(w) + tail + body + 'Z', .89);
+    const wing = w => scale('M11.8 8.9' + feathers(w) + 'Z', .89);
+    const rest = scale(head + 'L8.05 16.6' + tail + body + 'Z', .89);
     add('twitter', 'The bird beats its wing', 'tweet, social, bird, post, microblog, x, follow, logo', [
       { style: 'line', line: bird(0), body: bird(0), move: 'flap' },
       { style: 'solid', solid: wing(0), tone: 2, move: 'wing' },
@@ -623,11 +622,11 @@
   }
 
   {
-    const foot = 'M11 21.9C9.5 21.7 7.9 21.2 6.6 20.3C5.5 19.6 5.2 19.3 5.2 18.7C5.2 17.5 6.5 15.4 8.8 13C10.1 11.6 11.9 10 12.1 10.1C12.4 10.2 15.4 13.1 16.6 14.5C18.3 16.7 19.1 18.4 18.7 19.2C18.4 19.8 16.5 21 15 21.5C13.8 21.8 12.3 22 11 21.9Z';
-    const left = 'M3.7 17.4C2.8 16 2.3 14.6 2.1 12.6C2 11.9 2.1 11.6 2.3 10.2C2.5 8.5 3.5 6.5 4.7 5.3C5.2 4.8 5.2 4.7 5.8 5C6.6 5.2 7.4 5.7 8.6 6.9L9.3 7.5L8.9 8C7.1 10.2 5.2 13.3 4.5 15.3C4.1 16.3 3.9 17.4 4.1 17.8C4.2 18.1 4.1 18 3.7 17.4Z';
-    const right = 'M20 17.7C20.1 17.2 20 16.4 19.7 15.6C19.1 13.8 17.1 10.5 15.3 8.2L14.8 7.5L15.4 6.9C16.2 6.2 16.7 5.7 17.3 5.4C17.8 5.1 18.5 4.8 18.8 4.8C19 4.8 19.6 5.5 20.1 6.2C20.9 7.3 21.5 8.6 21.8 10C22 10.9 22 12.9 21.8 13.8C21.7 14.5 21.3 15.5 21.1 16.1C20.8 16.6 20.3 17.6 20 17.9C19.9 18 19.9 18 20 17.7Z';
-    const cap = 'M11.2 4.5C10.3 4.1 9.1 3.6 8.3 3.5C8.1 3.4 7.7 3.4 7.4 3.4C6.8 3.5 6.8 3.4 7.8 3C8.6 2.6 9.2 2.4 10.1 2.2C11.1 2 13 2 13.9 2.2C15 2.4 16.2 2.9 16.9 3.3L17.1 3.5L16.7 3.4C15.7 3.4 14.3 3.8 12.8 4.5C12.4 4.7 12 4.9 12 4.9C11.9 4.9 11.6 4.7 11.2 4.5Z';
-    const out = (x, y) => [[0, {}, 'io'], [280, { x: -x, y: -y }, 'io'], [560, { x: x / 3, y: y / 3 }, 'io'], [760, {}], [900, {}]];
+    const foot = scale('M11 21.9C9.5 21.7 7.9 21.2 6.6 20.3C5.5 19.6 5.2 19.3 5.2 18.7C5.2 17.5 6.5 15.4 8.8 13C10.1 11.6 11.9 10 12.1 10.1C12.4 10.2 15.4 13.1 16.6 14.5C18.3 16.7 19.1 18.4 18.7 19.2C18.4 19.8 16.5 21 15 21.5C13.8 21.8 12.3 22 11 21.9Z', .95);
+    const left = scale('M3.7 17.4C2.8 16 2.3 14.6 2.1 12.6C2 11.9 2.1 11.6 2.3 10.2C2.5 8.5 3.5 6.5 4.7 5.3C5.2 4.8 5.2 4.7 5.8 5C6.6 5.2 7.4 5.7 8.6 6.9L9.3 7.5L8.9 8C7.1 10.2 5.2 13.3 4.5 15.3C4.1 16.3 3.9 17.4 4.1 17.8C4.2 18.1 4.1 18 3.7 17.4Z', .95);
+    const right = scale('M20 17.7C20.1 17.2 20 16.4 19.7 15.6C19.1 13.8 17.1 10.5 15.3 8.2L14.8 7.5L15.4 6.9C16.2 6.2 16.7 5.7 17.3 5.4C17.8 5.1 18.5 4.8 18.8 4.8C19 4.8 19.6 5.5 20.1 6.2C20.9 7.3 21.5 8.6 21.8 10C22 10.9 22 12.9 21.8 13.8C21.7 14.5 21.3 15.5 21.1 16.1C20.8 16.6 20.3 17.6 20 17.9C19.9 18 19.9 18 20 17.7Z', .95);
+    const cap = scale('M11.2 4.5C10.3 4.1 9.1 3.6 8.3 3.5C8.1 3.4 7.7 3.4 7.4 3.4C6.8 3.5 6.8 3.4 7.8 3C8.6 2.6 9.2 2.4 10.1 2.2C11.1 2 13 2 13.9 2.2C15 2.4 16.2 2.9 16.9 3.3L17.1 3.5L16.7 3.4C15.7 3.4 14.3 3.8 12.8 4.5C12.4 4.7 12 4.9 12 4.9C11.9 4.9 11.6 4.7 11.2 4.5Z', .95);
+    const out = (x, y) => [[0, {}, 'io'], [280, { x: -x, y: -y }, 'io'], [560, { x: x / 8, y: y / 8 }, 'io'], [760, {}], [900, {}]];
     add('xbox', 'The four pieces of the ball draw together and settle', 'microsoft, console, games, gaming, controller, gamepass, sphere, logo', [
       mark(foot, { move: 'f' }),
       mark(left, { tone: 2, move: 'l' }),
