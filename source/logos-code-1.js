@@ -155,27 +155,28 @@
   const travel = (act, ...pts) => [[0, { o: 0 }], ...pts.map(([t, v]) => [t, { o: 1, ...v }]), [act, { o: 0 }]];
 
 
-  /* Family tile of clion, intellij-idea, pycharm, webstorm: a tilted square behind, a rounded square in front (5..19),
-     two letters on the row y 8..13 (x 7.5..10.5 and 13.75..16.75) and a short bar at y 16.25. */
-  const family = (letters, more) => {
-    const corners = reach => [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + reach * Math.cos(a), 12 + reach * Math.sin(a)]; });
-    const ringOf = corner => corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
-    const tips = (m, s, reach = s ? 11 : 11.3) => {
-      const corner = corners(reach), ring = ringOf(corner);
-      const out = p => Math.abs(p[0] - 12) > m || Math.abs(p[1] - 12) > m;
-      const from = ring.findIndex(p => !out(p)), loop = [...ring.slice(from), ...ring.slice(0, from)], runs = [];
-      let run = [];
-      for (const p of [...loop, loop[0]]) if (out(p)) run.push(p); else { if (run.length > 1) runs.push(run.filter((q, k) => k % 8 === 0 || k === run.length - 1 || corner.some(c => Math.hypot(q[0] - c[0], q[1] - c[1]) < .08))); run = []; }
-      return runs;
-    };
-    const front = (s, b) => rect(5, 5, 19, 19, 2.5)(s);
-    const slim = rect(5.5, 5.5, 18.5, 18.5, 2);
+  /* Bold strokes would close small letters, so bold fills a narrower shape of its own in their place.
+     `from` is the index of the first letter's line leaf in `parts`; a missing shape keeps the stroke. */
+  const bolden = (parts, from, shapes) => parts.flatMap((p, i) => {
+    const shape = shapes[i - from];
+    if (!shape) return [p];
+    const key = p.line !== undefined ? 'line' : 'fill';
+    return [{ ...p, [key]: (s, b) => b ? '' : at(p[key], s, b) },
+      { style: 'line', tone: p.tone, move: p.move, pivot: p.pivot, fill: (s, b) => b ? shape(s) : '' }];
+  });
+  /* Family tile of clion, intellij-idea, pycharm, webstorm: the tilted square behind shows only as four filled tips */
+  const family = letters => {
+    const K = [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + 12.4 * Math.cos(a), 12 + 12.4 * Math.sin(a)]; });
+    const tips = gap => (s, bold) => K.map((k, i) => {
+      const ax = i % 2 ? 0 : 1, line = 12 + Math.sign(k[ax] - 12) * (7 + gap(bold));
+      const cut = q => { const t = (k[ax] - line) / (k[ax] - q[ax]); return [n(k[0] + (q[0] - k[0]) * t), n(k[1] + (q[1] - k[1]) * t)]; };
+      return P([cut(K[(i + 3) % 4]), [n(k[0]), n(k[1])], cut(K[(i + 1) % 4])], s ? 0 : .5);
+    }).join('');
+    const parts = badge(rect(5, 5, 19, 19, 2), letters).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: rect(5.25, 5.25, 18.75, 18.75, 2) } : p);
     return [
-      { style: 'line', tone: 3, move: 'back', line: (s, b) => b ? '' : tips(7, s).map(r => P(r, 0, false)).join(''),
-        /* bold has no room for an outline behind: only the corners, filled, 1 unit off the tile */
-        fill: (s, b) => b ? tips(9.25, s, 12.6).map(r => P(r, 0)).join('') : '' },
-      { style: 'solid', tone: 3, move: 'back', solid: s => tips(7.5, s, 12.3).map(r => P(r, 0)).join('') },
-      ...badge(front, letters, more).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: slim } : p)
+      { style: 'line', tone: 3, move: 'back', fill: tips(b => b ? 2.25 : 1.75) },
+      { style: 'solid', tone: 3, move: 'back', solid: tips(() => 1.25) },
+      ...bolden(parts, 2, letters.map(d => s => form(d)(s)))
     ];
   };
   const hexagon = poly([[12, 2], [21, 7], [21, 17], [12, 22], [3, 17], [3, 7]], 1.5);
@@ -190,14 +191,29 @@
   const hop = (t, y = -1.5, len = 360) => spring({ y }, { y: .5 }, t, len);
   const rest = (...k) => [[0, {}], ...k, [900, {}]];
 
+  /* bold letters as filled shapes, t thick, with flat ends and no mitres */
+  const flat = (pts, r = .5) => s => P(pts, s ? 0 : r);
+  const T = 1.65;
+  const bC = (x, y, X, Y) => flat([[X, y], [x, y], [x, Y], [X, Y], [X, Y - T], [x + T, Y - T], [x + T, y + T], [X, y + T]]);
+  const bE = (x, y, X, Y) => { const m = (y + Y) / 2, h = T / 2; return flat([[x, y], [X, y], [X, y + T], [x + T, y + T], [x + T, m - h], [X - .3, m - h], [X - .3, m + h], [x + T, m + h], [x + T, Y - T], [X, Y - T], [X, Y], [x, Y]], .35); };
+  const bN = (x, y, X, Y) => flat([[x, y], [x + T, y], [X - T, Y - 3.4], [X - T, y], [X, y], [X, Y], [X - T, Y], [x + T, y + 3.4], [x + T, Y], [x, Y]], .25);
+  const bS = (x, y, X, Y) => { const m = (y + Y) / 2, h = T / 2; return flat([[X, y], [x, y], [x, m + h], [X - T, m + h], [X - T, Y - T], [x, Y - T], [x, Y], [X, Y], [X, m - h], [x + T, m - h], [x + T, y + T], [X, y + T]]); };
+  const bT = (x, y, X, Y) => { const c = (x + X) / 2, h = T / 2; return flat([[x, y], [X, y], [X, y + T], [c + h, y + T], [c + h, Y], [c - h, Y], [c - h, y + T], [x, y + T]], .35); };
+  const bV = (x, y, X, Y) => { const c = (x + X) / 2; return flat([[x, y], [x + 1.8, y], [c, Y - 3.2], [X - 1.8, y], [X, y], [c + 1, Y], [c - 1, Y]], .25); };
+  const bBox = (x, y, X, Y) => flat([[x, y], [X, y], [X, Y], [x, Y]], .4);
+
   /* aws */
   {
     const l = (pts, i, o = {}) => glyph(pts, { w: 1.75, move: 'l' + i, pivot: [[5, 9], [12.25, 9], [19, 9]][i], ...o });
-    add('aws', 'The three letters hop in turn and the smile arrow grins wider', 'amazon, cloud, web services, hosting, server, infrastructure, smile', free([
+    add('aws', 'The three letters hop in turn and the smile arrow grins wider', 'amazon, cloud, web services, hosting, server, infrastructure, smile', bolden(free([
       l([arc(5.25, 9.5, 2.1, 0, 360), [[7.35, 7], [7.35, 12]], [[3.25, 6.75], [5.75, 6.5], [7.35, 7.5]]], 0),
       l([[[9.5, 6.5], [10.9, 11.75], [12.25, 7.5], [13.6, 11.75], [15, 6.5]]], 1),
       l([[[21, 7], [18.25, 6.6], [17.25, 7.9], [18.25, 9.1], [20.25, 9.4], [21, 10.4], [19.9, 11.6], [17, 11.25]]], 2),
       glyph([cub([3, 15.5], [7.5, 20.25], [15, 20.25], [19.75, 16.75]), [[16.75, 15.75], [20.75, 15.75], [20.25, 19.5]]], { tone: 3, w: 1.75, move: 'grin', pivot: [3, 15.5] })
+    ]), 1, [
+      s => flat([[2, 4.5], [7.4, 4.5], [7.4, 12.8], [2, 12.8], [2, 7.9], [5.75, 7.9], [5.75, 6.15], [2, 6.15]])(s) + 'M3.65 9.55V11.15H5.75V9.55Z',
+      flat([[8.2, 4.5], [9.9, 4.5], [10.65, 9.6], [11.35, 4.5], [13.05, 4.5], [13.75, 9.6], [14.5, 4.5], [16.2, 4.5], [14.8, 12.8], [13.1, 12.8], [12.2, 7.8], [11.3, 12.8], [9.6, 12.8]], .25),
+      bS(17, 4.5, 22, 12.8)
     ]), { l0: hop(0), l1: hop(90), l2: hop(180), grin: rest([300, {}, 'io'], [440, { sx: .86, sy: .9 }, 'io'], [640, { sx: 1.07, sy: 1.14 }, 'io'], [800, {}]) });
   }
 
@@ -220,9 +236,12 @@
   {
     const o = poly([[12, 2], [21, 7], [21, 17], [12, 22], [3, 17], [3, 7]], 2);
     add('bash', 'The prompt is typed: a letter appears and the cursor steps along', 'shell, terminal, command line, console, unix, script, prompt, linux', [
-      ...badge(o, [
+      ...bolden(badge(o, [
         glyph([[[10.5, 8.5], [8, 8], [6.75, 9.5], [7.5, 11], [9.75, 12.25], [10.5, 14], [9, 15.5], [6.5, 15]], [[8.75, 6.25], [8.5, 17.25]]], { w: 1.5, move: 'd', pivot: [8.5, 12] }),
         glyph([[[12.75, 15.5], [15.75, 15.5]]], { w: 1.75, move: 'cur', pivot: [14, 15.5] })
+      ]), 2, [
+        s => bS(6, 7.6, 11.2, 16.4)(s) + bBox(7.8, 5.9, 9.4, 7.6)(s) + bBox(7.8, 16.4, 9.4, 18.1)(s),
+        bBox(12.8, 14.75, 17, 16.4)
       ]),
       { extra: true, style: 'line', tone: 2, move: 'typed', pivot: [14, 13], fill: C(14, 14.5, 1.5) },
       { extra: true, style: 'solid', solidTone: 2, move: 'typed', pivot: [14, 13], solid: C(14, 14.5, .01) }
@@ -261,17 +280,20 @@
   {
     const cee = glyph([arc(8.75, 12, 3.4, 135, 405).reverse()], { w: 2, move: 'c', pivot: [8.75, 12] });
     const plus = (y, i) => glyph([[[14.6, y], [18.4, y]], [[16.5, y - 1.9], [16.5, y + 1.9]]], { w: 1.6, move: 'p' + i, pivot: [16.5, y] });
+    const boldCee = s => 'M' + [...arc(8.4, 12, 3.9, 135, 405), ...arc(8.4, 12, 2.15, 405, 135)].map(p => p.join(' ')).join('L') + 'Z';
+    const boldPlus = y => { const x = 15.7, a = 2.4, h = .8; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .3); };
     /* C: the same letter, bigger and centred, in two halves hinged at its back */
     const half = (a0, a1, move) => glyph([arc(12.5, 12, 4.75, a0, a1)], { w: 2.5, move, pivot: [7.75, 12] });
     const jaw = r => rest([220, { r }, 'io'], [400, { r }, 'in'], [520, { r: -r * .15 }, 'out'], [640, {}]);
     add('c', 'The C opens like a jaw inside the hexagon and closes', 'c language, programming language, compiler, systems, native, code, letter',
       badge(hexagon, [half(270, 405, 'up'), half(135, 270, 'down')]), { up: jaw(-10), down: jaw(10) });
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
-      badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]),
+      bolden(badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]), 2, [boldCee, boldPlus(8.6), boldPlus(15.4)]),
       { c: pop(0, 1.1), p0: rest([150, {}, 'io'], [300, { s: 1.45, r: 90 }, 'io'], [420, { r: 90 }]), p1: rest([420, {}, 'io'], [570, { s: 1.45, r: 90 }, 'io'], [690, { r: 90 }]) });
     const bar = (pts, move) => glyph([pts], { w: 1.5, move, pivot: [16, 12] });
     add('c-sharp', 'The four strokes of the sharp are struck one after another', 'csharp, dotnet, programming language, microsoft, code, hash, sharp',
-      badge(hexagon, [cee, bar([[14.75, 7.5], [14.25, 16.5]], 'v0'), bar([[18.25, 7.5], [17.75, 16.5]], 'v1'), bar([[12.75, 10.25], [19.5, 10.25]], 'h0'), bar([[12.75, 13.75], [19.5, 13.75]], 'h1')]),
+      bolden(badge(hexagon, [cee, bar([[14.75, 7.5], [14.25, 16.5]], 'v0'), bar([[18.25, 7.5], [17.75, 16.5]], 'v1'), bar([[12.75, 10.25], [19.5, 10.25]], 'h0'), bar([[12.75, 13.75], [19.5, 13.75]], 'h1')]), 2,
+        [boldCee, flat([[13.6, 7], [15.1, 7], [14.6, 17], [13.1, 17]], .3), flat([[17.2, 7], [18.7, 7], [18.2, 17], [16.7, 17]], .3), bBox(12.2, 9.4, 19.4, 10.9), bBox(12.2, 13.1, 19.4, 14.6)]),
       { c: pop(700, 1.08, 200), v0: hop(0, -1.7, 300), v1: hop(130, -1.7, 300), h0: spring({ x: -1.4 }, { x: .5 }, 300, 300), h1: spring({ x: -1.4 }, { x: .5 }, 430, 300) });
   }
 
@@ -280,10 +302,10 @@
     family([
       glyph([arc(9.4, 10.5, 2.4, 135, 405).reverse()], { w: 1.6, move: 'a', pivot: [9, 10.5] }),
       glyph([[[14, 8], [14, 13], [16.75, 13]]], { w: 1.6, move: 'b', pivot: [15.25, 13] }),
-      glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
+      glyph([[[7.75, 16.25], [11.5, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
     { back: rest([200, { s: 1.02 }, 'io'], [300, { s: 1.02 }, 'in'], [460, { s: .97 }, 'io'], [580, {}]), a: pop(380), b: pop(520),
-      bar: rest([640, {}, 'io'], [740, { x: 4.5 }], [800, { x: 4.5 }, 'io'], [880, {}]) });
+      bar: rest([640, {}, 'io'], [740, { x: 4.75 }], [800, { x: 4.75 }, 'io'], [880, {}]) });
 
   /* cloudinary */
   {
@@ -315,16 +337,17 @@
   const ess = (x, w, y, Y) => { const m = (y + Y) / 2; return [[x + w, y + .7], [x + w * .65, y], [x + w * .25, y], [x, y + 1.2], [x, m - 1], [x + w * .25, m], [x + w * .75, m], [x + w, m + 1], [x + w, Y - 1.2], [x + w * .75, Y], [x + w * .35, Y], [x, Y - .7]]; };
   const letter = (lines, i, x, y) => glyph(lines, { w: 1.55, move: 'l' + i, pivot: [x, y] });
   add('css', 'The three letters hop up on the foot of the tile in turn', 'stylesheet, web, style, frontend, cascading, design, html',
-    badge(rect(2, 2, 22, 22, 2.5), [cee, ess, ess].map((f, i) => letter((s, b) => [b ? f(4.9 + i * 5.9, 2.4, 10.5, 18.25) : f(5 + i * 5.62, 2.75, 10.75, 18.25)], i, 6.4 + i * 5.62, 18))),
+    bolden(badge(rect(2, 2, 22, 22, 2.5), [cee, ess, ess].map((f, i) => letter([f(5 + i * 5.62, 2.75, 10.75, 18.25)], i, 6.4 + i * 5.62, 18))), 2,
+      [bC(4, 9.5, 8.6, 18.7), bS(9.7, 9.5, 14.3, 18.7), bS(15.4, 9.5, 20, 18.7)]),
     { l0: hop(0, -3, 450), l1: hop(150, -3, 450), l2: hop(300, -3, 450) });
 
   const ee = (x, w, y, Y) => [[[x + w, y], [x, y], [x, Y], [x + w, Y]], [[x, (y + Y) / 2], [x + w * .85, (y + Y) / 2]]];
   const en = (x, w, y, Y) => [[[x, Y], [x, y]], [[x, y], [x + w, Y]], [[x + w, Y], [x + w, y]]];
-  /* bold leaves the dot out and spreads narrower letters over the room it frees */
-  const word = (name, does, keys, frame, y, Y, list) => {
-    const spot = (s, b) => b ? '' : C(4.9, Y - .2, 1.15);
-    add(name, does, keys, badge(frame, [{ fill: spot, shape: spot, move: 'dot', pivot: [4.9, Y] },
-      ...list.map(([make, x, wide, narrow], i) => letter((s, b) => make(...(b ? narrow : wide), y, Y), i, x, Y))]), {
+  /* bold keeps the dot and gives the letters most of the tile */
+  const word = (name, does, keys, frame, y, Y, list, dot, bold) => {
+    const spot = C(4.9, Y - .2, 1.15);
+    add(name, does, keys, bolden(badge(frame, [{ fill: spot, shape: spot, move: 'dot', pivot: [4.9, Y] },
+      ...list.map(([make, x, wide], i) => letter(make(...wide, y, Y), i, x, Y))]), 2, [dot, ...bold]), {
       dot: rest([150, { y: -7 }, 'in'], [280, { sx: 1.35, sy: .7 }, 'out'], [400, {}]),
       l0: pop(330, 1.15), l1: pop(440, 1.15), l2: pop(550, 1.15)
     });
@@ -332,9 +355,11 @@
   const vee = (x, w, y, Y) => [[[x, y], [x + w / 2, Y]], [[x + w / 2, Y], [x + w, y]]];
   const tee = (x, w, y, Y) => [[[x, y], [x + w, y]], [[x + w / 2, y], [x + w / 2, Y]]];
   word('dotenv', 'The dot drops onto the foot of the tile and ENV types after it', 'environment variables, config, secrets, settings, env file, node, keys',
-    rect(2, 2, 22, 22, 2), 11, 18.25, [[ee, 8.6, [7.4, 2.4], [5.25, 2]], [en, 13.35, [11.9, 2.9], [10.5, 3]], [vee, 18.25, [16.75, 3], [16.5, 3]]]);
+    rect(2, 2, 22, 22, 2), 11, 18.25, [[ee, 8.6, [7.4, 2.4]], [en, 13.35, [11.9, 2.9]], [vee, 18.25, [16.75, 3]]],
+    bBox(3.8, 17, 5.5, 18.7), [bE(6.3, 9.3, 9.8, 18.7), bN(10.6, 9.3, 15, 18.7), bV(15.6, 9.3, 20.4, 18.7)]);
   word('dotnet', 'The dot drops in and the three letters type after it', 'net, microsoft, csharp, framework, runtime, platform, clr',
-    tile, 8.25, 15.75, [[en, 8.7, [7.4, 2.6], [5, 3]], [ee, 13.25, [12.1, 2.3], [11.25, 2]], [tee, 18.2, [16.4, 3.6], [16.25, 3.5]]]);
+    tile, 8.25, 15.75, [[en, 8.7, [7.4, 2.6]], [ee, 13.25, [12.1, 2.3]], [tee, 18.2, [16.4, 3.6]]],
+    bBox(3.8, 14.8, 5.5, 16.5), [bN(6.3, 7.5, 10.7, 16.5), bE(11.5, 7.5, 14.8, 16.5), bT(15.6, 7.5, 20.4, 16.5)]);
 
   /* database */
   {
