@@ -170,7 +170,7 @@
   const pen = (d, width, o = {}) => ({ line: d, solid: d, width, ...o });
 
   /* bold strokes at their own weight: one filled band per segment, as two in one path would open a hole */
-  const beads = (pts, w, o = {}) => pts.slice(1).map((p, i) => ({ style: 'line', fill: (s, b) => b ? tube([pts[i], p], w, s && !i, s && i === pts.length - 2)(false) : '', ...o }));
+  const beads = (pts, w, o = {}) => pts.slice(1).map((p, i) => ({ style: 'line', fill: (s, b) => b ? (s && Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]) < .2 ? box(n(p[0] - w / 2), n(p[1] - w / 2), n(p[0] + w / 2), n(p[1] + w / 2)) : tube([pts[i], p], w, s && !i, s && i === pts.length - 2)(false)) : '', ...o }));
 
   /* `_x` is a move for a swapped-in cut: hidden at both ends */
   const add = (name, does, keys, parts, moves = {}, act = 900) => {
