@@ -33,6 +33,8 @@
   ];
   const add = (name, does, keys, parts, moves, act = 900) => icon({ name, does, src: 'own', keys, act, parts, moves });
   const still = (act = 900) => [act, {}];
+  /* empty outside bold, also as a morph frame, so every frame has the same commands */
+  const inBold = d => (s, bold) => bold ? d : '';
   const unbold = d => (s, bold) => bold ? '' : at(d, s, bold);
   /* a polygon with acute points: in sharp bold they are eased, or the mitre would spike off the grid */
   const tip = (pts, r = .5) => (s, bold) => P(pts, s ? (bold ? .6 : 0) : r);
@@ -79,7 +81,7 @@
     add('intellij-idea', 'The two letters are typed in turn as the cursor bar steps along under them', 'ide, jetbrains, java, editor, kotlin, development, code, logo', [
       { style: 'line', tone: 3, move: 'back', line: unbold(splash), body: unbold(splash) },
       { style: 'line', tone: 3, move: 'back', fill: (s, bold) => bold ? splash(s, bold) + gap(s, bold) : '' },
-      { style: 'line', fill: (s, bold) => bold ? typed() : '', body: (s, bold) => bold ? block : '', move: 'ty' },
+      { style: 'line', fill: inBold(typed()), body: inBold(block), move: 'ty' },
       { style: 'solid', tone: 3, move: 'back', solid: splash, cuts: [{ d: gap }] },
       ...badge(rect(6, 6, 18, 18, .75), [
         { line: (s, bold) => bold ? L([8.4, 8], [8.4, 11.4]) : L([7.9, 7.8], [9.4, 7.8]) + L([8.65, 7.8], [8.65, 11.5]) + L([7.9, 11.5], [9.4, 11.5]), shape: poly(serif, .15), move: 'i', pivot: [8.6, 11.9] },
@@ -91,7 +93,7 @@
       bar: [[0, {}, 'io'], [260, {}, 'io'], [380, { x: 4 }], [640, { x: 4 }, 'io'], [800, {}], still()],
       j: spr({ y: 1, sy: .75 }, { y: -.4 }, 380, 260),
       back: spr({ s: .97 }, { s: 1.01 }, 420, 420),
-      ty: morph([[140, typed(.7)], [260, typed()], [380, typed(0, 3.5)], [520, typed(0, 3.5, .7)], [640, typed(0, 3.5)]])
+      ty: morph([[140, typed(.7)], [260, typed()], [380, typed(0, 3.5)], [520, typed(0, 3.5, .7)], [640, typed(0, 3.5)]].map(([t, d]) => [t, inBold(d)]))
     });
   }
 
@@ -154,11 +156,11 @@
     add('jsdom', 'The two branches of the tree spread apart and settle', 'testing, dom, node tree, headless browser, javascript, hexagon, simulation, logo', [
       { style: 'line', line: unbold(hex), body: hex },
       { style: 'line', tone: 2, line: unbold(tree()), move: 't' },
-      { style: 'line', fill: (s, bold) => bold ? whole + wide() : '', move: 'bh' },
-      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: (s, bold) => bold ? wide() : '', move: 'bt' },
+      { style: 'line', fill: inBold(whole + wide()), move: 'bh' },
+      { style: 'line', tone: 2, tones: ['duotone', 'tritone'], fill: inBold(wide()), move: 'bt' },
       { style: 'solid', solid: whole + tree(), move: 'h' },
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: tree(), move: 't' }
-    ], { t: spread(tree), h: spread(w => whole + tree(w)), bt: spread(wide), bh: spread(w => whole + wide(w)) });
+    ], { t: spread(tree), h: spread(w => whole + tree(w)), bt: spread(w => inBold(wide(w))), bh: spread(w => inBold(whole + wide(w))) });
   }
 
   {
@@ -471,14 +473,14 @@
       { style: 'line', body: sil(), line: unbold(ears[0] + ears[1] + face) },
       { style: 'line', line: unbold(tusks) },
       { style: 'line', line: unbold(trunk()), move: 'trunk' },
-      { style: 'line', fill: (s, bold) => bold ? heavy() : '', move: 'bsil' },
+      { style: 'line', fill: inBold(heavy()), move: 'bsil' },
       { style: 'solid', solid: sil(), cuts: [...slits(.8), eyes].map(d => ({ d })), move: 'sil' },
       { style: 'line', fill: unbold(eyes) },
       filled(eyes, { tone: 2, tones: ['duotone', 'tritone'] })
     ], {
       trunk: sway(t => trunk(t)),
       sil: sway(t => sil(t) + slits(.8).join('') + eyes),
-      bsil: sway(heavy)
+      bsil: sway(t => inBold(heavy(t)))
     });
   }
 
