@@ -69,7 +69,7 @@
 
   {
     const top = poly([[5.33, 2], [18.67, 2], [18.67, 8.67], [12, 8.67]], .5), mid = poly([[5.33, 8.67], [12, 8.67], [18.67, 15.33], [5.33, 15.33]], .5);
-    const low = poly([[5.33, 15.33], [12, 15.33], [12, 22]], .5);
+    const low = poly([[5.33, 15.33], [12, 15.33], [12, 21.6], [11.6, 21.6]], .5);
     add('framer', 'The top and bottom flaps fold in and spring open', 'design, website builder, prototype, motion, no code, flaps, sites, logo', [
       shape(top, { move: 'top', pivot: [12, 8.67] }),
       shape(mid, { tone: 2 }),
@@ -231,7 +231,7 @@
       { style: 'solid', tone: 2, move: 'fill', pivot: at, solid: brew }
     ], {
       fill: [[0, {}, 'io'], [90, { sy: .15 }], [130, { sy: .15 }, 'io'], [310, { sy: 1.04 }, 'io'], [390, {}], [500, {}]],
-      lid: [[0, {}], [290, {}, 'out'], [340, { y: -.8 }, 'in'], [390, { y: .3 }, 'out'], [430, {}], [500, {}]]
+      lid: [[0, {}], [290, {}, 'out'], [340, { y: -.5 }, 'in'], [390, { y: .3 }, 'out'], [430, {}], [500, {}]]
     });
   }
 
@@ -253,10 +253,14 @@
   {
     /* one stroke of three nested hooks; a and b are how far the inner and the middle hook have stretched */
     const swoosh = (a, b) => () => `M12.7 2C15.9 2 18.8 3.2 20.6 5.35Q21.8 6.8 21.2 7.6Q20.5 8.4 19.5 7.3C19 6.7 18.4 6.1 17.5 6.1C16 6.1 15 7.2 15 8.6C15 10.1 16 10.8 16.9 11.8Q17 12 16.8 12.2L15 ${n(14.1 + a)}Q14.8 ${n(14.3 + a)} 14.6 ${n(14.1 + a)}C13.2 12.6 12.3 11.2 12.3 9.4C12.3 7.2 14 5.5 16.1 5.5C17.4 5.5 18.2 5.9 19 6.6Q19.9 6.9 19.6 6C18.7 5.1 17.6 4.6 16.2 4.6C12.9 4.6 10.1 7.1 10.1 10.1C10.1 12.5 11.7 13.9 13.45 15.35Q13.6 15.5 13.4 15.7L11.3 ${n(17.9 + b)}Q11.1 ${n(18.1 + b)} 10.9 ${n(17.9 + b)}C9 16 7.8 14 7.8 11C7.8 6.9 11 3.9 14.8 3.9C16.9 3.9 18.6 4.6 19.7 5.6Q20.4 6 20.2 5.5C18.6 3.9 16.6 2.9 14.2 2.9C9.2 2.9 5.2 6.7 5.2 11.6C5.2 14.8 7 17.2 9.6 19.3Q9.75 19.45 9.6 19.65L7.4 21.9Q7.15 22.1 6.9 21.85C4.2 19.6 2.5 16.4 2.5 12.8C2.5 6.8 7 2 12.7 2Z`;
-    const d = swoosh(0, 0);
+    const hook = a => () => `M17.5 6.1C16 6.1 15 7.2 15 8.6C15 10.1 16 10.8 16.9 11.8Q17 12 16.8 12.2L15 ${n(14.1 + a)}Q14.8 ${n(14.3 + a)} 14.6 ${n(14.1 + a)}C13.2 12.6 12.3 11.2 12.3 9.4C12.3 7.2 14 5.5 16.1 5.5Z`;
+    const d = swoosh(0, 0), inked = (a, b) => () => swoosh(a, b)() + hook(a)(), two = ['duotone', 'tritone'];
     add('comet', 'The inner and middle hooks stretch in turn like a tail and spring back', 'browser, perplexity, web, internet, meteor, swoosh, tail, logo', [
-      { line: d, body: d, solid: d, move: 'tail' }
-    ], { tail: [[0, {}, 'io'], [130, { m: swoosh(1.6, 0) }, 'io'], [260, { m: swoosh(-.5, 1.6) }, 'io'], [370, { m: swoosh(0, -.5) }, 'io'], [460, { m: d }], [500, {}]] });
+      { style: 'line', line: d, body: d, move: 'tail' },
+      { style: 'solid', tones: ['normal'], solid: d, move: 'tail' },
+      { style: 'solid', tones: two, solid: inked(0, 0), move: 'cut' },
+      { style: 'solid', tones: two, tone: 2, solid: hook(0), move: 'hk' }
+    ], Object.fromEntries([['tail', swoosh], ['cut', inked], ['hk', hook]].map(([k, f]) => [k, [[0, {}, 'io'], [130, { m: f(1.6, 0) }, 'io'], [260, { m: f(-.5, 1.6) }, 'io'], [370, { m: f(0, -.5) }, 'io'], [460, { m: f(0, 0) }], [500, {}]]])));
   }
 
   {
@@ -293,16 +297,16 @@
 
   {
     const back = rect(6.75, 2, 21.6, 14.3, 1.4);
-    const front = poly([[2.4, 6.3], [17.2, 6.3], [17.2, 18.65], [6.75, 18.65], [2.4, 22.4]], 1.2);
+    const front = poly([[2.4, 6.3], [17.2, 6.3], [17.2, 18.65], [6.75, 18.65], [3.3, 21.6], [2.4, 21.6]], 1.2);
     add('google-chat', 'The two bubbles part and meet again', 'chat, messages, conversation, bubbles, team, reply, workspace, logo', [
       { line: back, body: back, tone: 2, move: 'back' },
       { line: front, body: front, move: 'front' },
       { style: 'solid', tone: 2, move: 'back', solid: poly([[6.75, 2], [21.6, 2], [21.6, 14.3], [18, 14.3], [18, 5.5], [6.75, 5.5]], .8) },
-      { style: 'solid', move: 'front', solid: poly([[2.4, 6.3], [5.9, 6.3], [5.9, 15.1], [17.2, 15.1], [17.2, 18.65], [6.75, 18.65], [2.4, 22.4]], .8) },
+      { style: 'solid', move: 'front', solid: poly([[2.4, 6.3], [5.9, 6.3], [5.9, 15.1], [17.2, 15.1], [17.2, 18.65], [6.75, 18.65], [3.3, 21.6], [2.4, 21.6]], .8) },
       { style: 'solid', tone: 3, solid: rect(6.7, 6.3, 17.2, 14.3, .6) }
     ], {
-      front: [[0, {}, 'io'], [130, { x: -1, y: .8 }, 'io'], [260, { x: .5, y: -.4 }, 'io'], [370, {}], [500, {}]],
-      back: [[0, {}, 'io'], [130, { x: 1, y: -.8 }, 'io'], [260, { x: -.5, y: .4 }, 'io'], [370, {}], [500, {}]]
+      front: [[0, {}, 'io'], [130, { x: -.4, y: .4 }, 'io'], [260, { x: .3, y: -.3 }, 'io'], [370, {}], [500, {}]],
+      back: [[0, {}, 'io'], [130, { x: .3, y: -.3 }, 'io'], [260, { x: -.4, y: .4 }, 'io'], [370, {}], [500, {}]]
     });
   }
 
@@ -314,7 +318,7 @@
     const fold = poly([[2, 8.45], [6.7, 3.75], [6.7, 8.45]], .2);
     const lens = open([[17.9, 8.2], [13.3, 12], [17.9, 15.85]], .2);
     add('google-meet', 'The lens edge swings out from the window and the fold flaps', 'video call, meeting, camera, conference, webcam, hangouts, workspace, logo', [
-      { line: cam, body: cam, solid: s => cam(s) + win },
+      { line: cam, body: cam, solid: s => cam(s) + win, cuts: [{ d: band([[17.9, 8.2], [13.3, 12], [17.9, 15.85]], .7)(true), move: 'lens', pivot: [17.9, 12] }] },
       stroke(win),
       stroke(L([2, 8.45], [6.7, 8.45], [6.7, 3.75]), { tone: 2 }),
       stroke(lens, { tone: 2, move: 'lens', pivot: [17.9, 12] }),
@@ -359,11 +363,15 @@
 
   {
     const G = 'M19.07 4.93A10 10 0 1 0 21.8 10.1H12V14H17.66A6 6 0 1 1 16.24 7.76Z';
+    const blue = 'M12 10.1H21.8Q22 11 22 12C22 14.7 21 17.1 19.2 18.9L16.3 16.2Q17.3 15.2 17.66 14H12Z';
     const at = a => [n(12 + 8 * Math.cos(a * Math.PI / 180)), n(12 + 8 * Math.sin(a * Math.PI / 180))];
     const start = at(-45);
     const run = travel(...[-45, -90, -135, -180, -225, -270, -315, -360].map((a, i) => [30 + i * 55, n(at(a)[0] - start[0]), n(at(a)[1] - start[1])]));
     add('google', 'A search dot runs once round the inside of the G', 'search, letter g, engine, web, account, sign in, company, logo', [
-      { line: G, body: G, solid: G, cuts: [{ extra: true, d: C(...start, 1.4), move: 'run' }] },
+      { style: 'line', line: G, body: G },
+      { style: 'solid', tones: ['normal'], solid: G, cuts: [{ extra: true, d: C(...start, 1.4), move: 'run' }] },
+      { style: 'solid', tones: ['duotone', 'tritone'], solid: G + blue, cuts: [{ extra: true, d: C(...start, 1.4), move: 'run' }] },
+      { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: blue },
       { extra: true, style: 'line', tone: 2, move: 'run', fill: C(...start, 1.4) }
     ], { run });
   }
@@ -380,7 +388,7 @@
         ...inlay([[C(...eye, 2.7), 'eye', eye]])
       ] }
     ], {
-      hop: [[0, {}, 'io'], [70, { sy: .9 }, 'out'], [160, { y: -.75 }, 'in'], [250, { sy: .9 }, 'out'], [320, {}], [500, {}]],
+      hop: [[0, {}, 'io'], [70, { sy: .9 }, 'out'], [160, { y: -.2 }, 'in'], [250, { sy: .9 }, 'out'], [320, {}], [500, {}]],
       eye: dip({ sy: .15 }, 330, 130)
     });
   }
@@ -393,7 +401,7 @@
       shape(frame),
       shape(foot),
       shape(door, { tone: 2, move: 'door', pivot: [20.2, 12] })
-    ], { door: [[0, {}, 'io'], [160, { sx: .65, k: -8 }, 'io'], [230, { sx: .65, k: -8 }, 'io'], [370, { sx: 1.1 }, 'io'], [440, {}], [500, {}]] });
+    ], { door: [[0, {}, 'io'], [160, { sx: .65, k: -2 }, 'io'], [230, { sx: .65, k: -2 }, 'io'], [370, { sx: 1.1 }, 'io'], [440, {}], [500, {}]] });
   }
 
   {
@@ -404,7 +412,7 @@
     const at = [13.5, 14];
     add('notion', 'The N lifts off the cover of the block and is stamped back', 'notes, docs, wiki, workspace, database, letter n, productivity, logo', [
       { line: shell, body: shell },
-      stroke(open([[3.3, 3.7], [6.4, 6.9], [20.9, 6]], .8) + L([6.4, 6.9], [6.4, 21.3])),
+      stroke((s, b) => open([[3.3, 3.7], [6.4, 6.9], [20.9, 6]], .8)(s, b) + L([6.4, 6.9], [6.4, 21.3])),
       { style: 'line', tone: 2, move: 'n', pivot: at, fill: N },
       { style: 'solid', solid: s => shell(s) + face(s) + 'M4.4 4L15.2 3.15Q16.1 3.1 16.9 3.65L18.7 5L7.7 5.7Q6.6 5.9 5.8 5.5L4.3 4.3Z' },
       { style: 'solid', move: 'n', pivot: at, solid: N },
@@ -414,10 +422,15 @@
   {
     /* the slant alone; sx is how far the left and right ends have tipped */
     const slab = k => s => P([[3.3, 7 + k], [20.7, 3.3 - k], [20.7, 17 - k], [3.3, 20.7 + k]], R(s, .5));
+    const left = k => s => P([[3.3, 7 + k], [12, 5.15], [12, 18.85], [3.3, 20.7 + k]], R(s, .5));
+    const right = k => s => P([[12, 5.15], [20.7, 3.3 - k], [20.7, 17 - k], [12, 18.85]], R(s, .5));
     const d = slab(0);
     add('stripe', 'The slant tips the other way like a swiped card and springs back', 'payments, checkout, billing, card, money, transactions, slash, logo', [
-      { line: d, body: d, solid: d, move: 'tip' }
-    ], { tip: [[0, {}, 'io'], [140, { m: slab(-1.3) }, 'io'], [280, { m: slab(1) }, 'io'], [370, { m: slab(-.4) }, 'io'], [450, { m: d }], [500, {}]] });
+      { style: 'line', line: d, body: d, move: 'tip' },
+      { style: 'solid', tones: ['normal'], solid: d, move: 'tip' },
+      { style: 'solid', tones: ['duotone', 'tritone'], solid: left(0), move: 'l' },
+      { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: right(0), move: 'r' }
+    ], Object.fromEntries([['tip', slab], ['l', left], ['r', right]].map(([name, f]) => [name, [[0, {}, 'io'], [140, { m: f(-1.3) }, 'io'], [280, { m: f(1) }, 'io'], [370, { m: f(-.4) }, 'io'], [450, { m: f(0) }], [500, {}]]])));
   }
 
   {
@@ -430,7 +443,7 @@
       [[[11.3, 5.55], [18.1, 11.3]], [[11.85, 4.85], [18.7, 10.6], [17.55, 11.95], [10.75, 6.2]]],
       [[[14.4, 2.55], [19.75, 9.75]], [[15.15, 2], [20.5, 9.2], [19, 10.3], [13.65, 3.1]]]
     ];
-    const drop = i => { const t = (i - 1) * 80; return [[0, {}], ...(t ? [[t, {}, 'out']] : []), [t + 90, { x: .4 * i / 4, y: -1.1 }, 'in'], [t + 170, { y: .4 }, 'out'], [t + 210, {}], [500, {}]]; };
+    const drop = i => { const t = (i - 1) * 80; return [[0, {}], ...(t ? [[t, {}, 'out']] : []), [t + 90, { x: .4 * i / 4, y: i < 4 ? -1.1 : -.2 }, 'in'], [t + 170, { y: .4 }, 'out'], [t + 210, {}], [500, {}]]; };
     add('stack-overflow', 'The sheets drop onto the stack one by one', 'questions, answers, developers, programming help, community, stack, forum, logo', [
       { line: tray, body: rect(4.6, 15.5, 18.65, 20.9, .6), solid: poly([[3.5, 15], [5.7, 15], [5.7, 19.85], [17.55, 19.85], [17.55, 15], [19.7, 15], [19.7, 22], [3.5, 22]], .3) },
       ...sheets.map(([mid, bar], i) => ({ line: L(...mid), solid: poly(bar, .2), tone: i % 4 ? 2 : 1, move: 's' + i }))
@@ -460,7 +473,8 @@
     add('leetcode', 'The bracket bends and shoots the dash out of it', 'coding practice, interview, algorithms, programming, challenges, bracket, problems, logo', [
       ink(bracket, at, 2.4),
       ink(arm, at, 2.4),
-      ink(dash, { tone: 2, move: 'dash' }, 2.4)
+      ink(dash, { tone: 2, move: 'dash' }, 2.4),
+      { style: 'line', move: 'dash', body: (s, b) => { const h = b ? 2 : 1.3; return box(10.75 - h, 13.9 - h, 19.4 + h, 13.9 + h, R(s, h)); } }
     ], {
       bend: [[0, {}, 'io'], [130, { sx: .86, sy: 1.02 }], [180, { sx: .86, sy: 1.02 }, 'out'], [260, { sx: 1.04 }, 'io'], [350, {}], [500, {}]],
       dash: [[0, {}, 'io'], [150, { x: -3 }], [180, { x: -3 }, 'in'], [260, { x: 1.5 }, 'out'], [340, { x: -.6 }, 'io'], [420, {}], [500, {}]]
@@ -494,11 +508,11 @@
     const panes = [
       [[2.2, 4.9], [9.8, 3.85], [9.8, 10.9], [2.2, 10.95]],
       [[12.2, 3.55], [21.75, 2.2], [21.75, 10.8], [12.2, 10.9]],
-      [[12.2, 13.1], [21.75, 13.15], [21.75, 21.75], [12.2, 20.4]],
+      [[12.2, 13.1], [21.6, 13.15], [21.6, 21.4], [12.2, 20.1]],
       [[2.2, 13.05], [9.8, 13.1], [9.8, 20.05], [2.2, 19]]
     ];
     const moves = {};
-    [0, 1, 2, 3].forEach(i => { moves['p' + i] = spring({ s: .7 }, { s: 1.08 }, i * 80, 230); });
+    [0, 1, 2, 3].forEach(i => { moves['p' + i] = spring({ s: .7 }, { s: 1.05 }, i * 80, 230); });
     add('windows', 'The four panes light up in turn round the window', 'microsoft, operating system, desktop, pc, panes, start menu, computer, logo',
       panes.map((p, i) => shape(poly(p, .3), { tone: i % 2 + 1, move: 'p' + i, pivot: [i === 1 || i === 2 ? 17 : 6, i > 1 ? 17 : 7] })), moves);
   }
