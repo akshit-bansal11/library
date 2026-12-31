@@ -123,7 +123,8 @@
     const short = L(...bar(8.25, 15.75)), long = L(...bar(3.75, 20.25));
     add('minus', 'The bar shortens to half, stretches just past its length and settles', 'Lucide minus, redrawn', 'subtract, remove, less, decrease, collapse, zoom out, reduce', [
       { body: plate },
-      stroke(bar(4.5, 19.5), { tone: 2, move: 'bar' })
+      stroke(bar(4.5, 19.5), { tones: ['normal', 'duotone'], move: 'bar' }),
+      stroke(bar(4.5, 19.5), { tones: ['tritone'], tone: 2, move: 'bar' })
     ], { bar: [[0, {}, 'io'], [180, { m: short }, 'io'], [360, { m: long }, 'io'], [460, {}], [500, {}]] });
   }
 
