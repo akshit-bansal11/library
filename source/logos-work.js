@@ -216,7 +216,7 @@
       { extra: true, tone: 2, style: 'line', move: 'out_l', pivot: [7, 12], fill: C(7, 12, 1.5) },
       { extra: true, tone: 2, style: 'line', move: 'out_r', pivot: [17, 12], fill: C(17, 12, 1.5) }
     ], {
-      ...Object.fromEntries([['out_l', -1], ['out_r', 1]].map(([m, k]) => [m, [[0, { o: 0, s: .5 }], [60, { s: 1.3 }, 'io'], [130, { x: k, s: .8 }, 'io'], [200, { x: 1.8 * k, s: 1.3 }, 'io'], [240, { x: 2 * k, o: 0 }], [260, { o: 0, s: .5 }], [300, { s: 1.3 }, 'io'], [370, { x: k, s: .8 }, 'io'], [440, { x: 1.8 * k, s: 1.3 }, 'io'], [480, { x: 2 * k, o: 0 }], [500, { o: 0, s: .5 }]]]))
+      ...Object.fromEntries([['out_l', -1], ['out_r', 1]].map(([m, k]) => [m, [[0, { o: 0 }], [1, { o: 0, s: .5 }], [60, { s: 1.3 }, 'io'], [130, { x: k, s: .8 }, 'io'], [200, { x: 1.8 * k, s: 1.3 }, 'io'], [240, { x: 2 * k, o: 0 }], [260, { o: 0, s: .5 }], [300, { s: 1.3 }, 'io'], [370, { x: k, s: .8 }, 'io'], [440, { x: 1.8 * k, s: 1.3 }, 'io'], [480, { x: 2 * k, o: 0 }], [499, { o: 0, s: .5 }], [500, { o: 0 }]]]))
     });
   }
 
@@ -368,7 +368,7 @@
       { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: hole, cuts: [{ extra: true, d: play, move: 'play', pivot: at }] },
       { extra: true, style: 'line', tone: 2, move: 'play', pivot: at, fill: play },
       { extra: true, style: 'solid', tones: ['normal'], move: 'play', pivot: at, fill: play }
-    ], { play: [[0, { o: 0, s: .4 }], [60, { o: 0, s: .4 }, 'out'], [170, { s: 1.2 }, 'io'], [230, { s: .95 }, 'io'], [280, {}], [400, {}, 'in'], [460, { o: 0, s: .4 }], [500, { o: 0 }]] });
+    ], { play: [[0, { o: 0 }], [1, { o: 0, s: .4 }], [60, { o: 0, s: .4 }, 'out'], [170, { s: 1.2 }, 'io'], [230, { s: .95 }, 'io'], [280, {}], [400, {}, 'in'], [460, { o: 0, s: .4 }], [500, { o: 0 }]] });
   }
 
   {
