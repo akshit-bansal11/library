@@ -385,7 +385,7 @@ react|Code logos|L:react R:react|The core pulses and the three rings turn past e
 react-router|Code logos|L:reactrouter|A signal hops from dot to dot and up the winding route
 redux|Code logos|L:redux|The three loops swell in turn, each passing its dot on
 remix|Code logos|L:remix|The R slides in from the left and the lower bar drops into place
-rolldown|Code logos|L:rolldown|The arrow squashes down onto its point and springs back
+rolldown|Code logos|L:rolldown|The top of the arrow presses into its head and springs back
 shadcn-ui|Code logos|L:shadcn-ui|The two slashes slide along their own line one after the other
 tailwindcss|Code logos|L:tailwindcss|The two waves blow one after the other
 vite|Code logos|L:vite|The bolt strikes down and its lower tip flashes

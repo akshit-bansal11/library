@@ -161,6 +161,10 @@
   const dotX = (x, y, r, move) => ({ extra: true, tone: 2, move, fill: C(x, y, r) });
   const spark = (move, d) => ({ extra: true, tone: 2, move, line: d, solid: d, width: 1.75 });
   const flash = (a, b) => [[0, { o: 0 }], [a, { o: 0, s: .6 }, 'out'], [a + 80, { o: 1 }, 'io'], [b, { o: 1 }, 'in'], [b + 90, { o: 0 }], [900, { o: 0 }]];
+  /* points drawn in about the middle, so that sharp miters stay on the tile */
+  const fit = (pts, k) => pts.map(q => sp(q, k));
+  /* keys for a leaf that changes shape and comes back */
+  const morph = (f, ...steps) => [[0, {}, 'io'], ...steps.map(([t, k]) => [t, { m: f(k) }, 'io']), [760, {}], [900, {}]];
   /* one silhouette in every style; solid duo and tri tone its own two pieces apart */
   const split = (full, one, two, more = {}) => [
     { style: 'line', line: full, body: full, ...more },
@@ -207,7 +211,7 @@
         return [{ ...p, line: (s, b) => b ? '' : at(d.line, s, b) }, { style: 'line', tone: p.tone, move: p.move, pivot: p.pivot, fill: (s, b) => b ? shape(s) : '' }];
       });
       let k = 0;
-      const back = poly(splash, .5), holed = s => back(s) + box(4.75, 4.75, 19.25, 19.25);
+      const back = poly(fit(splash, .95), .5), holed = s => back(s) + box(4.75, 4.75, 19.25, 19.25);
       return [
         { style: 'line', tone: 2, move: 'back', line: back, body: back },
         { style: 'solid', tone: 3, move: 'back', solid: holed },
@@ -255,7 +259,7 @@
       shape(C(15.75, 5.25, 3.25), { tone: 2, move: 'dot', pivot: [15.75, 5.25] }),
       shape(half, { tone: 3, move: 'fan', pivot: [11.5, 15.6] })
     ], {
-      dot: rest([240, { x: -1 }, 'in'], [330, { x: -.6, y: -.4 }, 'io'], [520, { x: .9 }, 'io'], [660, {}]),
+      dot: rest([240, { x: -1 }, 'in'], [330, { x: -.6 }, 'io'], [520, { x: .5 }, 'io'], [660, {}]),
       sq: rest([240, {}, 'out'], [310, { sx: .82 }, 'io'], [440, { sx: 1.08 }, 'io'], [560, {}]),
       fan: rest([260, {}, 'io'], [430, { sx: .25 }, 'io'], [640, { sx: 1.2 }, 'io'], [780, {}])
     });
@@ -291,7 +295,7 @@
       { style: 'line', tone, move: 'd' + i, pivot: at[i], fill: (s, b) => b ? C(at[i][0], at[i][1], 2) : '' }
     ];
     const go = i => [[at[1], [12, 7.5], [14.75, 12]][i][0] - at[0][0], [at[1], [12, 7.5], [14.75, 12]][i][1] - at[0][1]];
-    const bump = t => rest([t + 1, {}, 'out'], [t + 90, { s: 1.35 }, 'io'], [t + 220, {}]);
+    const bump = t => rest([t + 1, {}, 'out'], [t + 90, { s: 1.2 }, 'io'], [t + 220, {}]);
     add('react-router', 'A signal hops from dot to dot and up the winding route', 'routing, navigation, react, links, path, pages, remix, url', [
       shape(blob, { move: 'way', pivot: [14.5, 12] }),
       ...dot(0, 2), ...dot(1, 2), ...dot(2, 2),
@@ -333,18 +337,26 @@
   }
 
   {
-    const full = k => `M17 ${n(2.75)}C14.75 2.75 ${n(13 - k)} ${n(4.25 - k)} 12.25 6.25C11.5 9.25 9.5 11 6.75 11C5.5 11 4.5 10.75 3.5 10.25V11H2V21H12V16C12 14.75 13.25 13.5 14.5 13.5H17C19.75 13.5 22 11.25 22 8.5V7.75C22 5 19.75 ${n(2.75)} 17 ${n(2.75)}Z`;
-    const d = full(0);
-    const fold = [[0, {}, 'io'], [240, { m: full(.75) }, 'io'], [420, { m: full(-.5) }, 'io'], [600, { m: full(.3) }, 'io'], [760, {}], [900, {}]];
+    const top = k => `C14.75 2.75 ${n(13 - k)} ${n(4.25 - k)} 12.25 6.25C11.5 9.25 9.5 11 6.75 11`;
+    const full = k => `M17 2.75${top(k)}C5.5 11 4.5 10.75 3.5 10.25V11H2V21H12V16C12 14.75 13.25 13.5 14.5 13.5H17C19.75 13.5 22 11.25 22 8.5V7.75C22 5 19.75 2.75 17 2.75Z`;
+    const round = k => `M17 2.75${top(k)}L12 11V16C12 14.75 13.25 13.5 14.5 13.5H17C19.75 13.5 22 11.25 22 8.5V7.75C22 5 19.75 2.75 17 2.75Z`;
+    const steps = [[240, .9], [420, -.6], [600, .35]];
     add('render', 'The round top swells up and settles back over the block', 'hosting, cloud, deploy, platform, server, web service, paas',
-      split(d, box(2, 11, 12, 21), 'M17 2.75C14.75 2.75 13 4.25 12.25 6.25C11.5 9.25 9.5 11 6.75 11L12 11V16C12 14.75 13.25 13.5 14.5 13.5H17C19.75 13.5 22 11.25 22 8.5V7.75C22 5 19.75 2.75 17 2.75Z').map(p => ({ ...p, move: p.tones && p.tones[0] !== 'normal' ? undefined : 'fold' })),
-      { fold });
+      split(full(0), box(2, 11, 12, 21), round(0)).map(p => ({ ...p, move: !p.tones || p.tones[0] === 'normal' ? 'fold' : p.tone ? 'bulb' : undefined })),
+      { fold: morph(full, ...steps), bulb: morph(round, ...steps) });
   }
 
-  add('rolldown', 'The arrow squashes down onto its point and springs back', 'bundler, rust, build tool, javascript, rollup, vite, arrows, compiler',
-    split(poly([[3.25, 2], [20.75, 2], [15.25, 8.5], [16.25, 10], [21.75, 10], [12, 22], [2.25, 10], [7.75, 10], [8.75, 8.5]], .75),
-      poly([[3.25, 2], [20.75, 2], [15.25, 8.5], [16.25, 10], [7.75, 10], [8.75, 8.5]], .5), poly([[2.25, 10], [21.75, 10], [12, 22]], .5), { move: 'a', pivot: [12, 21] }),
-    { a: rest([220, { sy: .72 }, 'io'], [380, { sy: .72 }, 'out'], [520, { sy: 1, sx: .9 }, 'io'], [660, { sy: .92, sx: 1 }, 'io'], [780, {}]) });
+  {
+    /* k presses the flat top and the notch down into the head */
+    const arrow = pts => k => sharp => P(pts.map(([x, y, w = 0]) => [x, n(y + k * w)]), sharp ? 0 : .75);
+    const full = arrow([[3.5, 2, 1], [20.5, 2, 1], [15.25, 8.5, .5], [16.25, 10], [21, 10], [12, 21.5], [3, 10], [7.75, 10], [8.75, 8.5, .5]]);
+    const top = arrow([[3.5, 2, 1], [20.5, 2, 1], [15.25, 8.5, .5], [16.25, 10], [7.75, 10], [8.75, 8.5, .5]]);
+    const head = poly([[3, 10], [21, 10], [12, 21.5]], .5);
+    const steps = [[220, 2.5], [380, 2.5], [520, -.5], [660, .5]];
+    add('rolldown', 'The top of the arrow presses into its head and springs back', 'bundler, rust, build tool, javascript, rollup, vite, arrows, compiler',
+      split(full(0), top(0), head).map(p => ({ ...p, move: !p.tones || p.tones[0] === 'normal' ? 'a' : p.tone ? undefined : 'top' })),
+      { a: morph(full, ...steps), top: morph(top, ...steps) });
+  }
 
   {
     const slide = (t, k) => rest([t + 1, {}, 'io'], [t + 200, { x: -1.25 * k, y: 1.25 * k }, 'in'], [t + 360, { x: .75 * k, y: -.75 * k }, 'io'], [t + 480, {}]);
@@ -366,15 +378,15 @@
 
   {
     /* the two waves of the mark, filled, so they stand as their outlines; bold fills them */
-    const top = 'M12 5.75C9.25 5.75 7.5 7.25 6.75 10.25C7.75 8.75 9 8.25 10.5 8.75C12.5 9.25 13 12.5 17 12.5C19.75 12.5 21.5 11 22.25 8C21.25 9.5 20 10 18.5 9.5C16.5 9 16 5.75 12 5.75Z';
-    const low = 'M7 12C4.25 12 2.5 13.5 1.75 16.5C2.75 15 4 14.5 5.5 15C7.5 15.5 8 18.75 12 18.75C14.75 18.75 16.5 17.25 17.25 14.25C16.25 15.75 15 16.25 13.5 15.75C11.5 15.25 11 12 7 12Z';
-    const blow = (t, a, b) => rest([t + 1, {}, 'io'], [t + 180, { x: a, k: -6 }, 'io'], [t + 380, { x: b, k: 5, y: -.6 }, 'io'], [t + 540, { x: -.3, k: -2 }, 'io'], [t + 660, {}]);
+    const top = 'M12 5.75C9.25 5.75 7.5 7.25 6.75 10.25C7.75 8.75 9 8.25 10.5 8.75C12.5 9.25 13 12.5 17 12.5C19.75 12.5 21.5 11 21.75 8C21.25 9.5 20 10 18.5 9.5C16.5 9 16 5.75 12 5.75Z';
+    const low = 'M7 12C4.25 12 2.5 13.5 2.25 16.5C2.75 15 4 14.5 5.5 15C7.5 15.5 8 18.75 12 18.75C14.75 18.75 16.5 17.25 17.25 14.25C16.25 15.75 15 16.25 13.5 15.75C11.5 15.25 11 12 7 12Z';
+    const blow = (t, a, b) => rest([t + 1, {}, 'io'], [t + 180, { x: a, k: -3 }, 'io'], [t + 380, { x: b, k: 2, y: -.6 }, 'io'], [t + 540, { k: -1 }, 'io'], [t + 660, {}]);
     add('tailwindcss', 'The two waves blow one after the other', 'css framework, styling, utility classes, frontend, wind, design, waves',
       [[top, 1, 'a', [14.5, 9]], [low, 2, 'b', [9.5, 15.5]]].flatMap(([d, tone, move, pivot]) => [
         { style: 'line', tone, move, pivot, line: d, ...(tone > 1 ? {} : { body: d }) },
-        { style: 'line', tone, move, pivot, fill: (s, b) => b ? d : '' },
+        { style: 'line', tone, move, pivot, fill: (s, b) => b && tone > 1 ? d : '' },
         { style: 'solid', tone, move, pivot, solid: d }
-      ]), { a: blow(0, -.6, .2), b: blow(150, -.2, .6) });
+      ]), { a: blow(0, -.4, 0), b: blow(150, 0, .4) });
   }
 
   add('typescript', 'The bar of the T lands, the stem drops and the S springs up', 'ts, language, javascript, types, microsoft, programming, code',
@@ -390,7 +402,7 @@
   {
     const m = { move: 'up', pivot: [12, 20.5] };
     add('vercel', 'The triangle presses flat and rises from its base to the tip', 'hosting, deploy, cloud, frontend, platform, nextjs, triangle',
-      split(poly([[12, 3.25], [22, 20.5], [2, 20.5]], .75), poly([[12, 3.25], [12, 20.5], [2, 20.5]], .5), poly([[12, 3.25], [22, 20.5], [12, 20.5]], .5), m),
+      split(poly([[12, 3.5], [21, 20], [3, 20]], .75), poly([[12, 3.5], [12, 20], [3, 20]], .5), poly([[12, 3.5], [21, 20], [12, 20]], .5), m),
       { up: rest([220, { sy: .3 }, 'io'], [320, { sy: .3 }, 'io'], [520, { sy: 1.02, sx: .9 }, 'io'], [660, { sy: .9, sx: 1 }, 'io'], [770, {}]) });
   }
 
@@ -419,8 +431,8 @@
   {
     const bolt = [[6.5, 2.5], [19.25, 2.5], [15.75, 7.5], [16.75, 9], [22, 9], [12, 21.5], [12, 15.75], [5.75, 15.75], [9.75, 10], [9, 9], [2, 9]];
     add('vite', 'The bolt strikes down and its lower tip flashes', 'build tool, dev server, bundler, frontend, fast, javascript, lightning', [
-      ...split(poly(bolt, .75), poly([[6.5, 2.5], [19.25, 2.5], [15.75, 7.5], [16.75, 9], [22, 9], [19, 12.25], [8.25, 12.25], [9.75, 10], [9, 9], [2, 9]], .5),
-        poly([[19, 12.25], [12, 21.5], [12, 15.75], [5.75, 15.75], [8.25, 12.25]], .5), { move: 'zap', pivot: [12, 2.5] }),
+      ...split(poly(fit(bolt, .92), .75), poly(fit([[6.5, 2.5], [19.25, 2.5], [15.75, 7.5], [16.75, 9], [22, 9], [19, 12.25], [8.25, 12.25], [9.75, 10], [9, 9], [2, 9]], .92), .5),
+        poly(fit([[19, 12.25], [12, 21.5], [12, 15.75], [5.75, 15.75], [8.25, 12.25]], .92), .5), { move: 'zap', pivot: [12, 2.5] }),
       spark('l', L([8, 20.5], [4.5, 21.75]) + L([6.5, 18], [3, 18])),
       spark('r', L([16, 20.5], [19.5, 21.75]) + L([17.5, 18], [21, 18]))
     ], {
@@ -429,17 +441,17 @@
     });
   }
 
-  const tick = s => P([[2, 7], [8.75, 11.75], [14, 2.5], [22, 2.5], [11, 21.5], [2, 15]], s ? 0 : .75);
+  const tick = s => P(fit([[2, 7], [8.75, 11.75], [14, 2.5], [22, 2.5], [11, 21.5], [2, 15]], .93), s ? 0 : .75);
   const tm = { move: 'tick', pivot: [11.5, 20.5] };
   add('vitest', 'The tick strikes down and flashes back up like a bolt', 'testing, test runner, vite, unit tests, check, javascript, pass, lightning', [
     { style: 'line', line: tick, body: tick, ...tm },
     { style: 'solid', tones: ['normal'], solid: tick, ...tm },
-    { style: 'solid', tones: ['duotone', 'tritone'], solid: poly([[2, 7], [8.75, 11.75], [11, 21.5], [2, 15]], .5), ...tm },
-    { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: poly([[8.75, 11.75], [14, 2.5], [22, 2.5], [11, 21.5]], .5), ...tm },
+    { style: 'solid', tones: ['duotone', 'tritone'], solid: poly(fit([[2, 7], [8.75, 11.75], [11, 21.5], [2, 15]], .93), .5), ...tm },
+    { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: poly(fit([[8.75, 11.75], [14, 2.5], [22, 2.5], [11, 21.5]], .93), .5), ...tm },
     spark('l', L([6.5, 20], [3, 21.25]) + L([5.5, 18], [2.5, 18])),
     spark('r', L([16.5, 20], [20, 21.25]) + L([17.5, 16.5], [20.75, 16]))
   ], {
-    tick: rest([200, { sy: .7, sx: 1.04 }, 'in'], [330, { sy: 1.03, sx: .94 }, 'out'], [460, { sy: .92 }, 'io'], [580, {}]),
+    tick: rest([200, { sy: .7, sx: 1 }, 'in'], [330, { sy: 1.03, sx: .94 }, 'out'], [460, { sy: .92 }, 'io'], [580, {}]),
     l: flash(300, 580), r: flash(300, 580)
   });
 
