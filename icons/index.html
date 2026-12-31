@@ -2,107 +2,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F1">
 <title>Library</title>
 <style>
-:root{--bg:#fcfcfb;--fg:#1b1c1e;--mut:#5d6066;--line:#e4e3df;--sep:#85878c;--soft:#efeeea;--focus:#1d4ed8;color-scheme:light}
-:root[data-theme=dark]{--bg:#151618;--fg:#ececea;--mut:#a4a7ad;--line:#2a2c30;--sep:#6e7178;--soft:#24262a;--focus:#8ab4ff;color-scheme:dark}
-*{box-sizing:border-box;scrollbar-width:none}
-::-webkit-scrollbar{display:none}
+/* Raw palette ("Impact": soft cloud white, deep graphite, sunshine yellow). */
+:root{
+--cloud-50:#FAFBF9;--cloud-100:#F2F4F1;--cloud-200:#E6E9E4;--cloud-300:#ECEEEA;
+--graphite-900:#17181A;--graphite-850:#1C1D20;--graphite-800:#1F2123;--graphite-700:#2A2C2F;
+--grey-600:#565A5F;--grey-500:#767C80;--grey-450:#7D8380;--grey-300:#A8ADAA;
+--sun-400:#FFC928;--sun-500:#F2C23A;
+--r-control:6px;--r-tile:10px;--r-stage:16px;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+--t-small:.8125rem;--t-body:1rem;--t-head:1.25rem;--t-title:1.75rem;
+--hit:40px;--press:120ms;--reveal:200ms;--leave:150ms;
+--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+/* Roles. Ratios are WCAG 2.2, measured 2026-12-31 on ground / surface / raised. */
+:root{color-scheme:light;
+--ground:var(--cloud-100);--surface:var(--cloud-50);--raised:var(--cloud-200);
+--ink:var(--graphite-850);/* 15.24 / 16.24 / 13.76 */
+--muted:var(--grey-600);/* 6.28 / 6.69 / 5.67 */
+--border:var(--grey-500);/* 3.82 / 4.07 / 3.45; focus ring is ink */
+--marker:var(--sun-400);--on-marker:var(--graphite-850);/* 10.95 */
+--line:color-mix(in srgb,var(--ink) 10%,transparent);
+--shadow:0 8px 32px rgb(0 0 0/.18)}
+:root[data-theme=dark]{color-scheme:dark;
+--ground:var(--graphite-900);--surface:var(--graphite-800);--raised:var(--graphite-700);
+--ink:var(--cloud-300);/* 15.22 / 13.83 / 11.99 */
+--muted:var(--grey-300);/* 7.80 / 7.09 / 6.15 */
+--border:var(--grey-450);/* 4.59 / 4.18 / 3.62 */
+--marker:var(--sun-500);--on-marker:var(--graphite-850);/* 10.08 */
+--line:color-mix(in srgb,var(--ink) 12%,transparent);
+--shadow:0 8px 32px rgb(0 0 0/.5)}
+@media (prefers-contrast:more){:root,:root[data-theme=dark]{--muted:var(--ink)}}
+
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 [hidden]{display:none!important}
 html,body{margin:0;overflow:hidden}
-body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 24px;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:20px;line-height:36px;font-weight:600}
-#count{color:var(--mut)}
-label,.group{display:flex;align-items:center;gap:8px;color:var(--mut)}
-input,select,button,textarea{font:inherit;color:var(--fg)}
-input,select,textarea,.btn{background:var(--bg);border:1px solid var(--sep);border-radius:6px}
-input,select,.btn{height:36px;padding:0 10px}
-#q{width:220px}
-input[type=color]{width:36px;padding:3px}
-input[type=radio],input[type=checkbox]{height:auto;margin:0;padding:0;accent-color:var(--fg);cursor:pointer}
-.group{gap:6px;min-height:36px;flex-wrap:wrap}
-.group label{gap:4px;color:var(--fg);cursor:pointer;min-height:24px}
-/* The chosen swatch differs by shape (a ring with a gap), not by colour alone. */
-input.swatch{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--sw) content-box;border:2px solid transparent;padding:2px}
-input.swatch:checked{border-color:var(--fg);padding:4px}
-.check{height:36px;border:1px solid var(--sep);border-radius:6px;padding:0 12px;color:var(--fg);cursor:pointer}
-.btn{cursor:pointer;padding:0 14px}
-.btn[aria-pressed=true]{background:var(--soft)}
-.skip{position:absolute;left:24px;top:-48px;background:var(--bg);color:var(--fg);padding:4px 8px;z-index:9}
-.skip:focus{top:4px}
-main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
-/* A hairline on each side where the table goes on. */
-main::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid var(--sep);z-index:4}
-main.more-r::after{border-right-width:1px}
-main.more-b::after{border-bottom-width:1px}
-.wrap{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;scroll-padding:93px 0 0 var(--name)}
-/* Columns share the spare width; icon cells never go below 64 px. */
-table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 24));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 24 * var(--c) + 176px)}
-.wrap{--name:216px}
-col.name{width:var(--name)}col.c{width:var(--c)}col.w{width:calc(var(--c) + 32px)}col.k{width:calc(var(--c) + 12px)}col.kw{width:var(--kw)}
-th,td{padding:0;font-weight:400;background:var(--bg);vertical-align:middle;text-align:center}
-tbody th,tbody td{height:81px;border-bottom:1px solid var(--line)}
-.w{padding-left:32px}.k{padding-left:12px}
-thead th{position:sticky;z-index:2;white-space:nowrap}
-thead tr:nth-child(1) th{top:0;height:36px;font-size:15px;font-weight:600}
-thead tr:nth-child(2) th{top:36px;height:28px;font-size:13px}
-thead tr:nth-child(3) th{top:64px;height:29px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
-thead tr:nth-child(1) span{display:block;padding-bottom:4px;border-bottom:1px solid var(--line)}
-thead tr:nth-child(1) th.name,thead tr:nth-child(1) th.kw{top:0;height:93px;text-align:left;vertical-align:bottom;padding-bottom:6px;font-size:12px;font-weight:400;color:var(--mut);border-bottom:1px solid var(--line)}
-tbody th,thead th.name{position:sticky;left:0;border-right:1px solid transparent;text-align:left}
-tbody th{z-index:1}thead tr:nth-child(1) th.name{z-index:3}
-.wrap.under tbody th,.wrap.under thead th.name{border-right-color:var(--line)}
-thead th.name{padding-left:24px}
-tr>.kw{padding:0 24px 0 32px;text-align:left}
-thead tr>.kw{padding-bottom:6px}
-tbody th button{display:block;width:100%;height:80px;padding:0 8px 0 24px;border:0;background:none;text-align:left;overflow:hidden;cursor:default}
-tbody th b{display:block;font-weight:600;overflow-wrap:anywhere}
-.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-tbody th small{font-size:12px;line-height:16px;color:var(--mut)}
-td.kw .clamp{font-size:13px;line-height:18px;color:var(--mut)}
-tbody tr.cat th{position:static;height:44px;padding:14px 0 4px;text-align:left;font-size:15px;font-weight:600}
-tr.cat span{position:sticky;left:24px}
-td button{display:grid;place-items:center;width:64px;height:72px;margin:0 auto;border:0;border-radius:6px;background:none;cursor:pointer;padding:0}
-td button:hover,td button:focus-visible,td button[aria-expanded=true]{background:var(--soft)}
-:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-input:focus-visible{outline-offset:1px}
-#empty{padding:24px}
-[popover]{margin:0;background:var(--bg);color:var(--fg);border:1px solid var(--sep);border-radius:8px;padding:16px;max-height:calc(100dvh - 16px);overflow:auto}
-#licence{margin:auto;width:min(560px,calc(100vw - 32px))}
-#licence pre{white-space:pre-wrap;font-size:12px;color:var(--mut)}
-#pop{position:fixed;inset:auto;width:320px}
-#pop:popover-open{display:flex;flex-direction:column;gap:10px;animation:grow .16s cubic-bezier(.2,.8,.2,1)}
-@keyframes grow{from{opacity:0;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){#pop:popover-open{animation:none}}
-#preview{display:grid;place-items:center;height:128px}
-#pop h2{margin:0;font-size:14px;font-weight:600;text-align:center}
-#pop .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-#pop .row .btn{flex:1}
-#size{width:88px}
-#pop .done{color:var(--focus);border-color:var(--focus)}
-#refused p{margin:0 0 6px}
-#refused textarea{width:100%;height:80px;font:12px/1.4 ui-monospace,monospace;padding:6px}
+body{height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);caret-color:var(--ink);font:var(--t-body)/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+::selection{background:var(--ink);color:var(--ground)}
+h1,h2{margin:0;font-weight:600}
+h1{font-size:var(--t-title);line-height:1.2}
+h2{font-size:var(--t-head)}
+input,select,button,textarea{font:inherit;color:var(--ink)}
+button,select,input[type=color],label.switch,.seg label{cursor:pointer}
+input[type=search],input[type=number],select,.btn{min-height:var(--hit);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-control);padding:0 var(--s3)}
+.btn{transition:transform var(--press) var(--ease-out)}
+button:active{transform:scale(.97)}
+.btn.primary{background:var(--marker);border-color:var(--marker);color:var(--on-marker);font-weight:600}
+.btn.icon{width:var(--hit);padding:0;display:grid;place-items:center;flex:none}
+.ico{display:grid;place-items:center}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:600px){
-.wrap{--name:128px}table{--name:128px}
-thead tr:nth-child(-n+2) th.w,thead th.k{text-align:left}
-header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th button{padding-left:16px}.skip{left:16px}
-#q{width:100%}
-#pop{left:0!important;top:auto!important;bottom:0;width:100%;max-width:100%;border-radius:8px 8px 0 0}
+.skip{position:absolute;left:var(--s4);top:-99px;background:var(--surface);color:var(--ink);padding:var(--s2);z-index:9}
+.skip:focus{top:var(--s2)}
+.pill{display:inline-block;font-size:var(--t-small);line-height:1.25;font-weight:400;border:1px solid var(--border);border-radius:var(--r-stage);padding:0 var(--s2)}
+
+header{display:flex;align-items:center;gap:var(--s3) var(--s4);min-height:64px;padding:var(--s2) var(--s4);background:var(--surface);border-bottom:1px solid var(--line)}
+header h1{min-width:200px}
+#search{position:relative;display:flex;align-items:center;flex:1;min-width:0;max-width:480px;margin-right:auto}
+#search .ico{position:absolute;left:var(--s3);color:var(--muted);pointer-events:none}
+#q{width:100%;min-width:0;padding:0 var(--s7) 0 40px;background:var(--ground)}
+#search kbd{position:absolute;right:var(--s3);font:var(--t-small)/1.4 inherit;color:var(--muted);border:1px solid var(--border);border-radius:var(--r-control);padding:0 var(--s2);pointer-events:none}
+
+/* Segmented control: radios, the chosen one is filled with ink. */
+.seg{display:flex;align-items:center;gap:var(--s2);border:0;margin:0;padding:0;min-width:0}
+.seg legend{float:left;padding:0;color:var(--muted);font-size:var(--t-small)}
+.seg .opts{display:flex;border:1px solid var(--border);border-radius:var(--r-control);padding:2px;gap:2px;background:var(--surface)}
+.seg label{position:relative;display:flex}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label span{display:grid;place-items:center;flex:1;min-height:calc(var(--hit) - 6px);min-width:var(--hit);padding:0 var(--s3);border-radius:calc(var(--r-control) - 2px);white-space:nowrap}
+.seg input:checked+span{background:var(--ink);color:var(--ground)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+
+label.switch{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit)}
+.switch input{appearance:none;width:40px;height:24px;margin:0;border:1px solid var(--border);border-radius:var(--r-stage);background:radial-gradient(circle at 12px 50%,var(--muted) 8px,transparent 9px);cursor:pointer}
+.switch input:checked{border-color:var(--ink);background:radial-gradient(circle at 26px 50%,var(--ground) 8px,var(--ink) 9px)}
+
+#app{flex:1;min-height:0;display:flex;position:relative}
+#side{flex:none;width:232px;overflow-y:auto;padding:var(--s4) var(--s3);border-right:1px solid var(--line)}
+#side h2{font-size:var(--t-small);color:var(--muted);padding:0 var(--s2);margin:0 0 var(--s1)}
+#side h2+div{margin-bottom:var(--s5)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);width:100%;min-height:32px;padding:0 var(--s2);border:0;border-radius:var(--r-control);background:none;text-align:left}
+.nav span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.nav[aria-pressed=true]{background:var(--raised);font-weight:600}
+.nav.none{color:var(--muted)}
+
+main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+#scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+main.table #scroll{flex:none;overflow:visible}
+#tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);padding:var(--s3) var(--s5);border-bottom:1px solid var(--line);background:var(--ground)}
+#showlab{display:none;align-items:center;gap:var(--s2);color:var(--muted);font-size:var(--t-small);min-width:0;max-width:100%}
+#show{font-size:var(--t-body);min-width:0;max-width:100%}
+main.table .styleseg{display:none}
+#gallery{padding:var(--s2) var(--s5) var(--s6)}
+#gallery section{content-visibility:auto;padding-top:var(--s5)}
+#gallery h2{margin-bottom:var(--s3)}
+#gallery h2 span{font-size:var(--t-small);font-weight:400;color:var(--muted);margin-left:var(--s2);font-variant-numeric:tabular-nums}
+/* padding and negative margin: content-visibility clips at the section edge, the outlines must stay inside */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:var(--s2);padding:var(--s1);margin:0 calc(-1 * var(--s1))}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);height:124px;min-width:0;padding:var(--s2) var(--s1);border:0;border-radius:var(--r-tile);background:var(--surface);cursor:pointer}
+.art{display:grid;place-items:center;height:36px;flex:none}
+.nm{font-size:var(--t-small);line-height:1.3;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:center}
+.tile[aria-pressed=true]{background:var(--marker);color:var(--on-marker);outline:2px solid var(--ink);outline-offset:-2px}
+.tile[aria-pressed=true]:focus-visible{outline-offset:2px}
+.tile[aria-pressed=true] .pill{border-color:var(--on-marker)}
+#empty{padding:var(--s7) var(--s5);text-align:center}
+#empty p{margin:0 0 var(--s4)}
+#empty .btn{margin:0 var(--s1)}
+#lic{margin:var(--s5) 0 0}
+
+/* Table view: one icon per row, 24 styles. */
+.wrap{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;--name:216px;scroll-padding:93px 0 0 var(--name)}
+table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 24));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 24 * var(--c) + 176px)}
+col.name{width:var(--name)}col.c{width:var(--c)}col.w{width:calc(var(--c) + 32px)}col.k{width:calc(var(--c) + 12px)}col.kw{width:var(--kw)}
+th,td{padding:0;font-weight:400;background:var(--ground);vertical-align:middle;text-align:center}
+tbody th,tbody td{height:81px;border-bottom:1px solid var(--line)}
+.w{padding-left:var(--s6)}.k{padding-left:var(--s3)}
+thead th{position:sticky;z-index:2;white-space:nowrap}
+thead tr:nth-child(1) th{top:0;height:36px;font-weight:600}
+thead tr:nth-child(2) th{top:36px;height:28px;font-size:var(--t-small)}
+thead tr:nth-child(3) th{top:64px;height:29px;font-size:var(--t-small);color:var(--muted);border-bottom:1px solid var(--line)}
+thead tr:nth-child(1) span{display:block;padding-bottom:var(--s1);border-bottom:1px solid var(--line)}
+thead tr:nth-child(1) th.name,thead tr:nth-child(1) th.kw{top:0;height:93px;text-align:left;vertical-align:bottom;padding-bottom:var(--s2);font-size:var(--t-small);font-weight:400;color:var(--muted);border-bottom:1px solid var(--line)}
+tbody th,thead th.name{position:sticky;left:0;border-right:1px solid var(--line);text-align:left}
+tbody th{z-index:1}thead tr:nth-child(1) th.name{z-index:3}
+thead tr:nth-child(1) th.name{padding-left:var(--s5)}
+tr>.kw{padding:0 var(--s5) 0 var(--s6);text-align:left}
+thead tr>.kw{padding-bottom:var(--s2)}
+tbody th button{display:block;width:100%;height:80px;padding:0 var(--s2) 0 var(--s5);border:0;background:none;text-align:left;overflow:hidden;cursor:default}
+tbody th b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+tbody th small,td.kw .clamp{font-size:var(--t-small);line-height:1.35;color:var(--muted)}
+td.kw .clamp{-webkit-line-clamp:3}
+tbody tr.cat th{position:static;height:48px;padding:var(--s4) 0 var(--s1);text-align:left;font-size:var(--t-head);font-weight:600}
+tr.cat span{position:sticky;left:var(--s5)}
+td button{display:grid;place-items:center;width:64px;height:72px;margin:0 auto;border:0;border-radius:var(--r-control);background:none;cursor:pointer;padding:0}
+td button:focus-visible{outline-offset:-2px}
+td button[aria-expanded=true]{background:var(--raised);outline:2px solid var(--ink);outline-offset:-2px}
+
+/* Panel: inline column, overlay over the table, or bottom sheet. */
+#panel{position:static;flex-direction:column;flex:none;width:360px;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink);overflow:hidden}
+#panel[open]{display:flex}
+#panel.over,#panel.sheet{position:absolute;z-index:8;box-shadow:var(--shadow);transition:translate var(--leave) var(--ease-out),display var(--leave) allow-discrete,overlay var(--leave) allow-discrete}
+#panel.over{inset:0 0 0 auto;translate:100% 0}
+#panel.sheet{position:fixed;inset:auto 0 0 0;width:100%;max-height:85dvh;border:0;border-radius:var(--r-stage) var(--r-stage) 0 0;translate:0 100%;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#panel.over[open],#panel.sheet[open]{translate:0;transition-duration:var(--reveal)}
+@starting-style{#panel.over[open]{translate:100% 0}#panel.sheet[open]{translate:0 100%}}
+#panel:not([open]){pointer-events:none}
+#panel::backdrop{background:rgb(0 0 0/.5)}
+.phead{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4) var(--s2);min-height:64px}
+.phead h2{min-width:0;overflow-wrap:anywhere;margin-right:auto}
+.pbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:var(--s1) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+.pbody>*{flex:none}
+.pbody p{margin:0}
+#stage{position:relative;display:grid;place-items:center;width:176px;height:176px;align-self:center;border-radius:var(--r-stage);background:var(--raised)}
+#replay{position:absolute;right:calc(-1 * var(--s7) - var(--s1));bottom:0}
+#bnote,#keys{font-size:var(--t-small);color:var(--muted)}
+#styles{display:grid;grid-template-columns:40px repeat(6,40px);gap:var(--s1);justify-content:center;align-items:center}
+#styles>span{font-size:var(--t-small);color:var(--muted)}
+#styles>span.h{grid-column:span 3;text-align:center}
+#styles button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-control);background:var(--ground);cursor:pointer}
+#styles button[aria-pressed=true]{background:var(--marker);color:var(--on-marker);outline:2px solid var(--ink);outline-offset:-2px}
+#styles button[aria-pressed=true]:focus-visible{outline-offset:2px}
+.group{display:flex;flex-direction:column;gap:var(--s3);border-top:1px solid var(--line);padding-top:var(--s4)}
+.field{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);color:var(--muted);font-size:var(--t-small)}
+.field select,.field input{font-size:var(--t-body);color:var(--ink)}
+.pbody .seg{justify-content:space-between}
+input[type=color]{width:var(--hit);height:var(--hit);padding:var(--s1);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-control);vertical-align:middle}
+#size{width:96px}
+#accents{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+#accents legend{padding:0;margin-bottom:var(--s2);color:var(--muted);font-size:var(--t-small)}
+#accents label{display:flex;align-items:center;gap:var(--s1);min-height:28px;cursor:pointer}
+#accents input[type=radio]{margin:0;accent-color:var(--ink);cursor:pointer}
+/* The chosen swatch differs by shape (a ring with a gap), not by colour alone. */
+#accents input.swatch{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--sw) content-box;border:2px solid transparent;padding:2px}
+#accents input.swatch:checked{border-color:var(--ink);padding:4px}
+.pfoot{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--line)}
+#refused p{margin:0 0 var(--s2);font-size:var(--t-small)}
+#refused textarea{width:100%;height:80px;font:var(--t-small)/1.4 ui-monospace,monospace;padding:var(--s2);background:var(--ground);border:1px solid var(--border);border-radius:var(--r-control)}
+
+#licence{margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:var(--r-stage);padding:var(--s5);box-shadow:var(--shadow)}
+#licence pre{white-space:pre-wrap;font-size:var(--t-small);color:var(--muted)}
+
+@media (hover:hover) and (pointer:fine){
+.tile:not([aria-pressed=true]):hover,.nav:not([aria-pressed=true]):hover,td button:hover,#styles button:not([aria-pressed=true]):hover,.btn:not(.primary):hover{background:var(--raised)}
+.btn.primary:hover{box-shadow:inset 0 0 0 2px var(--on-marker)}
 }
+@media (max-width:1099px){
+:root{--hit:44px}
+#side{display:none}
+#showlab{display:flex}
+#gallery,#tools{padding-left:var(--s4);padding-right:var(--s4)}
+header h1{min-width:0}
+.seg label span{min-height:var(--hit)}
+#styles{grid-template-columns:repeat(6,44px)}
+#styles>span:not(.h){display:none}
+#styles button{width:44px;height:44px}
+#accents input.swatch{width:44px;height:44px}
+#accents label{min-height:44px;min-width:44px}
+#lic{margin:0 var(--s4) var(--s5)}
+input,select,textarea{font-size:1rem}
+}
+@media (min-width:1100px){main.table #tools{display:none}}
+@media (max-width:599px){
+header{flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4)}
+header h1{flex:1}
+#search{flex:none;width:100%;max-width:none}
+#search kbd{display:none}
+#tools{gap:var(--s2) var(--s4)}
+.seg{flex-wrap:wrap;gap:var(--s1)}
+.seg legend{float:none}
+.seg label span{padding:0 var(--s2)}
+.pbody{padding-left:var(--s2);padding-right:var(--s2)}
+.wrap,table{--name:128px}
+thead tr:nth-child(1) th.name,tbody th button{padding-left:var(--s4)}
+tr.cat span{left:var(--s4)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:circle 300ms var(--ease-in-out)}
+@keyframes circle{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+@media (prefers-reduced-motion:reduce){*,#panel.over,#panel.sheet{transition:none!important}::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#icons">Skip to icons</a>
+<a class="skip" href="#main">Skip to icons</a>
 <header>
 <h1>Library</h1>
-<span id="count"></span>
-<input id="q" type="search" placeholder="Search name or keyword" aria-label="Search icons by name or keyword">
-<div class="group"><label>Colour <select id="main"><option value="auto">Auto</option><option value="custom">Custom</option></select></label><input id="mainc" type="color" value="#1d4ed8" aria-label="Custom main colour" hidden></div>
-<div class="group" role="radiogroup" aria-label="Accent">
-<span>Accent</span>
+<div id="search"><span class="ico" data-ico="search" aria-hidden="true"></span><input id="q" type="search" placeholder="arrow, github, battery" aria-label="Search icons by name or keyword" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+<fieldset class="seg" id="viewseg"><legend class="sr">View</legend><span class="opts"><label><input type="radio" name="view" value="gallery" checked><span>Gallery</span></label><label><input type="radio" name="view" value="table"><span>Table</span></label></span></fieldset>
+<label class="switch" id="animlab"><input type="checkbox" role="switch" id="anim" checked><span>Animation</span></label>
+<button id="theme" class="btn icon" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme"></button>
+</header>
+<div id="app">
+<nav id="side" aria-label="Filter icons"><h2>Show</h2><div id="types"></div><h2>Categories</h2><div id="cats"></div><button class="btn" id="lic" type="button" popovertarget="licence">Licence</button></nav>
+<main id="main" tabindex="-1">
+<div id="scroll">
+<div id="tools">
+<label id="showlab">Show <select id="show"></select></label>
+<fieldset class="seg styleseg"><legend>Weight</legend><span class="opts"><label><input type="radio" name="weight" value="thin"><span>Thin</span></label><label><input type="radio" name="weight" value="line" checked><span>Line</span></label><label><input type="radio" name="weight" value="bold"><span>Bold</span></label><label><input type="radio" name="weight" value="solid"><span>Solid</span></label></span></fieldset>
+<fieldset class="seg styleseg"><legend>Corners</legend><span class="opts"><label><input type="radio" name="corners" value="rounded" checked><span>Rounded</span></label><label><input type="radio" name="corners" value="sharp"><span>Sharp</span></label></span></fieldset>
+<fieldset class="seg styleseg"><legend>Tone</legend><span class="opts"><label><input type="radio" name="tone" value="normal" checked><span>Normal</span></label><label><input type="radio" name="tone" value="duotone"><span>Duo</span></label><label><input type="radio" name="tone" value="tritone"><span>Tri</span></label></span></fieldset>
+</div>
+<div id="gallery"></div>
+<div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button><button id="showall" class="btn" type="button"></button></div>
+</div>
+<div class="wrap" tabindex="0" role="region" aria-label="Icon table" hidden><table><caption class="sr">Icons in 24 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+</main>
+<dialog id="panel" aria-labelledby="pname">
+<div class="phead"><h2 id="pname"></h2><span class="pill" id="pbrand">Brand</span><button id="close" class="btn icon" type="button" aria-label="Close" title="Close"><span class="ico" data-ico="close" aria-hidden="true"></span></button></div>
+<div class="pbody">
+<div id="stage"><div id="preview"></div><button id="replay" class="btn icon" type="button" aria-label="Play" title="Play"><span class="ico" data-ico="play" aria-hidden="true"></span></button></div>
+<p id="does"></p>
+<p id="bnote">Redrawn in this library's style. The name and mark belong to their owner.</p>
+<div id="styles" role="group" aria-label="Style"></div>
+<div class="group">
+<div class="field"><label for="color">Colour</label><span><select id="color"><option value="auto">Auto</option><option value="custom">Custom</option></select> <input id="mainc" type="color" value="#1d4ed8" aria-label="Custom main colour" hidden></span></div>
+<fieldset id="accents"><legend>Accent</legend>
 <label><input type="radio" name="accent" value="" checked> None</label>
 <input class="swatch" type="radio" name="accent" value="#de3232" style="--sw:#de3232" aria-label="Red" title="Red">
 <input class="swatch" type="radio" name="accent" value="#c05610" style="--sw:#c05610" aria-label="Orange" title="Orange">
@@ -114,24 +271,22 @@ header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th bu
 <input class="swatch" type="radio" name="accent" value="#d92981" style="--sw:#d92981" aria-label="Pink" title="Pink">
 <label><input type="radio" name="accent" value="custom" id="custom"> Custom</label>
 <input id="accentc" type="color" value="#0f9d77" aria-label="Custom accent colour">
+</fieldset>
 </div>
-<button id="anim" class="btn" type="button" aria-pressed="true">Animation on</button>
-<label class="check"><input id="slow" type="checkbox"> Slow</label>
-<button id="theme" class="btn" type="button" aria-pressed="false">Dark</button>
-<button class="btn" type="button" popovertarget="licence">Licence</button>
-</header>
-<main id="icons" tabindex="-1">
-<div class="wrap" tabindex="0" role="region" aria-label="Icon table"><table><caption class="sr">Icons in 24 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
-<div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button></div>
-</main>
-<div id="pop" popover="manual" role="dialog" aria-labelledby="popname">
-<div id="preview"></div>
-<h2 id="popname"></h2>
-<label class="row">Size <input id="size" type="number" min="8" max="512" value="24"></label>
-<div class="row"><button id="still" class="btn" type="button">Copy still SVG</button></div>
-<div class="row"><button id="animated" class="btn" type="button">Copy animated SVG</button><select id="plays" aria-label="Animated copy plays"><option value="hover">on hover</option><option value="once">once</option><option value="loop">loop</option></select></div>
+<div class="group">
+<label class="field">Size <input id="size" type="number" min="8" max="512" value="24"></label>
+<fieldset class="seg"><legend>Speed</legend><span class="opts"><label><input type="radio" name="speed" value="1" checked><span>Normal</span></label><label><input type="radio" name="speed" value="5"><span>Slow</span></label></span></fieldset>
+<fieldset class="seg"><legend>Plays</legend><span class="opts"><label><input type="radio" name="plays" value="hover" checked><span>On hover</span></label><label><input type="radio" name="plays" value="once"><span>Once</span></label><label><input type="radio" name="plays" value="loop"><span>Loop</span></label></span></fieldset>
+</div>
 <div id="refused" hidden><p>The browser refused the clipboard. Copy the text below by hand.</p><textarea readonly aria-label="SVG text"></textarea></div>
-<button id="close" class="btn" type="button">Close</button>
+<p id="keys"></p>
+</div>
+<div class="pfoot">
+<button id="still" class="btn primary" type="button">Copy SVG</button>
+<button id="animated" class="btn" type="button">Copy animated SVG</button>
+</div>
+<p class="sr" role="status" id="plive"></p>
+</dialog>
 </div>
 <div id="licence" popover><p>Some icons are redrawn from Lucide (ISC License; parts from Feather, MIT License).</p><pre>ISC License
 
@@ -332,7 +487,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
     (solid ? '' : ` stroke-width="${weight[2]}"`) +
     ` stroke-linecap="${sharp ? 'butt' : 'round'}" stroke-linejoin="${sharp ? 'miter' : 'round'}">${body}</svg>`;
 }
-const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"], ["displays", "Devices"], ["webcam", "Devices"], ["tv", "Devices"], ["mouse", "Devices"], ["keyboard", "Devices"], ["fn-key", "Devices"], ["trackpad", "Devices"], ["air-mouse", "Devices"], ["gamepad", "Devices"], ["headphones", "Devices"], ["speaker", "Devices"], ["device", "Devices"], ["cpu", "Devices"], ["hard-drive", "Devices"], ["battery", "Devices"], ["battery-charging", "Devices"], ["bolt", "Devices"], ["usb", "Devices"], ["plug", "Devices"], ["power", "Devices"], ["power-off", "Devices"], ["vibrate", "Devices"], ["volume-keys", "Devices"], ["rotate-screen", "Devices"], ["device-screen-share", "Devices"], ["wifi", "Connection"], ["signal-low", "Connection"], ["signal-medium", "Connection"], ["signal-high", "Connection"], ["broadcast", "Connection"], ["radar", "Connection"], ["network", "Connection"], ["link", "Connection"], ["unlink", "Connection"], ["share", "Connection"], ["reconnect", "Connection"], ["globe", "Connection"], ["qr-code", "Connection"], ["file", "Files"], ["docs", "Files"], ["files", "Files"], ["file-down", "Files"], ["file-image", "Files"], ["file-video", "Files"], ["file-audio", "Files"], ["file-code", "Files"], ["file-archive", "Files"], ["file-type", "Files"], ["file-spreadsheet", "Files"], ["file-pen", "Files"], ["folder", "Files"], ["folder-open", "Files"], ["archive", "Files"], ["clipboard", "Files"], ["copy", "Files"], ["sticky-note", "Files"], ["scroll-text", "Files"], ["document-preview", "Files"], ["book", "Files"], ["bookmark", "Files"], ["paperclip", "Files"], ["download", "Files"], ["upload", "Files"], ["trash", "Files"], ["text", "Text and code"], ["case-sensitive", "Text and code"], ["case-upper", "Text and code"], ["case-lower", "Text and code"], ["align-left", "Text and code"], ["indent", "Text and code"], ["list-ordered", "Text and code"], ["list-tree", "Text and code"], ["sort-az", "Text and code"], ["hash", "Text and code"], ["code", "Text and code"], ["terminal", "Text and code"], ["braces", "Text and code"], ["brackets", "Text and code"], ["binary", "Text and code"], ["git-branch", "Text and code"], ["bug", "Text and code"], ["pen", "Drawing and editing"], ["brush", "Drawing and editing"], ["feather", "Drawing and editing"], ["highlighter", "Drawing and editing"], ["eraser", "Drawing and editing"], ["line", "Drawing and editing"], ["arrow", "Drawing and editing"], ["rectangle", "Drawing and editing"], ["ellipse", "Drawing and editing"], ["annotate", "Drawing and editing"], ["sign", "Drawing and editing"], ["undo", "Drawing and editing"], ["rotate-ccw", "Drawing and editing"], ["flip-horizontal", "Drawing and editing"], ["flip-vertical", "Drawing and editing"], ["crop", "Drawing and editing"], ["scissors", "Drawing and editing"], ["combine", "Drawing and editing"], ["resize", "Drawing and editing"], ["palette", "Drawing and editing"], ["opacity", "Drawing and editing"], ["shapes", "Drawing and editing"], ["laser", "Drawing and editing"], ["laser-pen", "Drawing and editing"], ["laser-size", "Drawing and editing"], ["laser-trail", "Drawing and editing"], ["presenter", "Drawing and editing"], ["apps", "Layout and windows"], ["grid", "Layout and windows"], ["rows", "Layout and windows"], ["columns", "Layout and windows"], ["table", "Layout and windows"], ["dashboard", "Layout and windows"], ["layers", "Layout and windows"], ["app-window", "Layout and windows"], ["modal", "Layout and windows"], ["float-label", "Layout and windows"], ["carousel", "Layout and windows"], ["grid-list", "Layout and windows"], ["gallery-vertical", "Layout and windows"], ["rectangle-vertical", "Layout and windows"], ["separator-vertical", "Layout and windows"], ["maximize", "Layout and windows"], ["minimize", "Layout and windows"], ["expand", "Layout and windows"], ["shrink", "Layout and windows"], ["corners", "Layout and windows"], ["corner-split", "Layout and windows"], ["floating", "Layout and windows"], ["icon-size", "Layout and windows"], ["magnet", "Layout and windows"], ["theme", "Layout and windows"], ["add-app", "Layout and windows"], ["auto-profile", "Layout and windows"], ["chevron-left", "Arrows"], ["chevron-right", "Arrows"], ["chevron-down", "Arrows"], ["chevron-first", "Arrows"], ["arrow-right", "Arrows"], ["arrow-down", "Arrows"], ["arrow-right-to-line", "Arrows"], ["sort", "Arrows"], ["swap", "Arrows"], ["direction", "Arrows"], ["move", "Arrows"], ["refresh", "Arrows"], ["iteration-cw", "Arrows"], ["iteration-ccw", "Arrows"], ["scroll", "Arrows"], ["play", "Media and sound"], ["pause", "Media and sound"], ["stop", "Media and sound"], ["next", "Media and sound"], ["previous", "Media and sound"], ["seek-forward", "Media and sound"], ["seek-back", "Media and sound"], ["repeat", "Media and sound"], ["record", "Media and sound"], ["media-controls", "Media and sound"], ["hide-media", "Media and sound"], ["music", "Media and sound"], ["vinyl", "Media and sound"], ["equalizer", "Media and sound"], ["waveform", "Media and sound"], ["sound-wave", "Media and sound"], ["volume-up", "Media and sound"], ["volume-down", "Media and sound"], ["volume-mute", "Media and sound"], ["microphone", "Media and sound"], ["mic-off", "Media and sound"], ["captions", "Media and sound"], ["camera", "Photo and video"], ["aperture", "Photo and video"], ["image", "Photo and video"], ["gallery", "Photo and video"], ["image-play", "Photo and video"], ["video", "Photo and video"], ["film", "Photo and video"], ["clapperboard", "Photo and video"], ["sun", "Weather and time"], ["sunrise", "Weather and time"], ["moon", "Weather and time"], ["cloud", "Weather and time"], ["rain", "Weather and time"], ["snow", "Weather and time"], ["storm", "Weather and time"], ["wind", "Weather and time"], ["clock", "Weather and time"], ["alarm", "Weather and time"], ["timer", "Weather and time"], ["countdown", "Weather and time"], ["pendulum", "Weather and time"], ["history", "Weather and time"], ["calendar-check", "Weather and time"], ["calendar-arrow-down", "Weather and time"], ["check", "Status and security"], ["close", "Status and security"], ["info", "Status and security"], ["alert", "Status and security"], ["warning", "Status and security"], ["error", "Status and security"], ["bell", "Status and security"], ["notification", "Status and security"], ["phone-notification", "Status and security"], ["lock", "Status and security"], ["auto-lock", "Status and security"], ["shield", "Status and security"], ["shield-check", "Status and security"], ["eye", "Status and security"], ["eye-off", "Status and security"], ["mail", "People and messages"], ["message", "People and messages"], ["feedback", "People and messages"], ["send", "People and messages"], ["contact", "People and messages"], ["avatars", "People and messages"], ["smile", "People and messages"], ["home", "Places and travel"], ["location", "Places and travel"], ["location-off", "Places and travel"], ["map", "Places and travel"], ["map-location", "Places and travel"], ["route", "Places and travel"], ["compass", "Places and travel"], ["footprints", "Places and travel"], ["rocket", "Places and travel"], ["cart", "Shopping and delivery"], ["shopping-bag", "Shopping and delivery"], ["card-tap", "Shopping and delivery"], ["discount", "Shopping and delivery"], ["receipt", "Shopping and delivery"], ["tag", "Shopping and delivery"], ["gift", "Shopping and delivery"], ["delivery", "Shopping and delivery"], ["package", "Shopping and delivery"], ["boxes", "Shopping and delivery"], ["container", "Shopping and delivery"], ["settings", "Controls"], ["sliders", "Controls"], ["dial", "Controls"], ["each-dial", "Controls"], ["gauge", "Controls"], ["search", "Controls"], ["filter", "Controls"], ["menu", "Controls"], ["more", "Controls"], ["grip", "Controls"], ["plus", "Controls"], ["minus", "Controls"], ["macro", "Controls"], ["tap", "Controls"], ["pointer", "Controls"], ["pin", "Controls"], ["usage", "Data and AI"], ["chart", "Data and AI"], ["activity", "Data and AI"], ["neural-net", "Data and AI"], ["sparkles", "Data and AI"], ["wrench", "Tools and objects"], ["calculator", "Tools and objects"], ["flask", "Tools and objects"], ["bulb", "Tools and objects"], ["scale", "Tools and objects"], ["gem", "Tools and objects"], ["circle", "Shapes and counting"], ["dot", "Shapes and counting"], ["equal", "Shapes and counting"], ["tally-1", "Shapes and counting"], ["tally-2", "Shapes and counting"], ["pyramid", "Shapes and counting"], ["cuboid", "Shapes and counting"], ["flame", "Nature"], ["apple", "Nature"], ["snail", "Nature"], ["turtle", "Nature"], ["rabbit", "Nature"], ["grid-2x2", "Layout and windows"], ["message-square", "People and messages"], ["collapse", "Layout and windows"], ["box", "Shopping and delivery"], ["sparkle", "Data and AI"], ["file-music", "Files"], ["fast-forward", "Media and sound"], ["rewind", "Media and sound"], ["pen-line", "Drawing and editing"], ["door-open", "Places and travel"], ["target", "Tools and objects"], ["robot", "Data and AI"], ["call", "People and messages"], ["support", "People and messages"], ["file-click", "Files"], ["calendar", "Weather and time"], ["strategy", "Tools and objects"], ["trash-full", "Files"], ["heart", "Status and security"], ["file-sketch", "Files"], ["line-chart", "Data and AI"], ["chevrons-right", "Arrows"], ["chevrons-left", "Arrows"], ["user", "People and messages"], ["pie-chart", "Data and AI"], ["save", "Files"], ["gold-bars", "Shopping and delivery"], ["pencil-sparkle", "Drawing and editing"], ["check-sparkle", "Status and security"], ["text-sparkle", "Text and code"], ["shield-quartered", "Status and security"], ["speedometer", "Controls"], ["infinity", "Shapes and counting"], ["file-edit", "Files"], ["yeah", "People and messages"], ["fan", "Tools and objects"], ["headphones-reel", "Media and sound"], ["cloud-plus", "Files"], ["cloud-music", "Media and sound"], ["music-download", "Media and sound"], ["chatgpt", "AI logos"], ["claude", "AI logos"], ["claude-brain", "AI logos"], ["anthropic", "AI logos"], ["eleven-labs", "AI logos"], ["firebase-studio", "AI logos"], ["kilo-code", "AI logos"], ["lovable", "AI logos"], ["manus", "AI logos"], ["midjourney", "AI logos"], ["n8n", "AI logos"], ["ollama", "AI logos"], ["openclaw", "AI logos"], ["opencode", "AI logos"], ["openrouter", "AI logos"], ["qwen", "AI logos"], ["recraft", "AI logos"], ["replit", "AI logos"], ["xai", "AI logos"], ["grok", "AI logos"], ["gemini", "AI logos"], ["perplexity", "AI logos"], ["genspark", "AI logos"], ["antigravity", "AI logos"], ["cursor", "AI logos"], ["model-context-protocol", "AI logos"], ["c", "Code logos"], ["c-plus-plus", "Code logos"], ["c-sharp", "Code logos"], ["dotnet", "Code logos"], ["latex", "Code logos"], ["markdown", "Code logos"], ["mermaid", "Code logos"], ["python", "Code logos"], ["javascript", "Code logos"], ["typescript", "Code logos"], ["json", "Code logos"], ["html5", "Code logos"], ["css", "Code logos"], ["css3", "Code logos"], ["webgl", "Code logos"], ["bash", "Code logos"], ["powershell", "Code logos"], ["yt-dlp", "Code logos"], ["ffmpeg", "Code logos"], ["bootstrap", "Code logos"], ["bun", "Code logos"], ["dotenv", "Code logos"], ["express", "Code logos"], ["jquery", "Code logos"], ["jwt", "Code logos"], ["magic-ui", "Code logos"], ["material-ui", "Code logos"], ["motion", "Code logos"], ["nextjs", "Code logos"], ["nodejs", "Code logos"], ["postcss", "Code logos"], ["radix-ui", "Code logos"], ["react", "Code logos"], ["react-router", "Code logos"], ["redux", "Code logos"], ["remix", "Code logos"], ["rolldown", "Code logos"], ["shadcn-ui", "Code logos"], ["tailwindcss", "Code logos"], ["vite", "Code logos"], ["hero-ui", "Code logos"], ["kibo-ui", "Code logos"], ["mintlify", "Code logos"], ["passport-js", "Code logos"], ["prettier", "Code logos"], ["eslint", "Code logos"], ["jest", "Code logos"], ["vitest", "Code logos"], ["postman", "Code logos"], ["happy-dom", "Code logos"], ["jsdom", "Code logos"], ["npm", "Code logos"], ["pnpm", "Code logos"], ["git", "Code logos"], ["github", "Code logos"], ["azure-blob", "Code logos"], ["aws", "Code logos"], ["firebase", "Code logos"], ["render", "Code logos"], ["vercel", "Code logos"], ["cloudinary", "Code logos"], ["firestore", "Code logos"], ["mongodb", "Code logos"], ["mysql", "Code logos"], ["postgresql", "Code logos"], ["database", "Code logos"], ["supabase", "Code logos"], ["vercel-blob", "Code logos"], ["cpanel", "Code logos"], ["google-cloud", "Code logos"], ["clion", "Code logos"], ["intellij-idea", "Code logos"], ["pycharm", "Code logos"], ["webstorm", "Code logos"], ["vs-code", "Code logos"], ["figma", "Design logos"], ["framer", "Design logos"], ["canva", "Design logos"], ["illustrator", "Design logos"], ["photoshop", "Design logos"], ["chrome", "Work and system logos"], ["comet", "Work and system logos"], ["zen-browser", "Work and system logos"], ["linux", "Work and system logos"], ["windows", "Work and system logos"], ["bluetooth", "Work and system logos"], ["google", "Work and system logos"], ["google-analytics", "Work and system logos"], ["google-calendar", "Work and system logos"], ["google-chat", "Work and system logos"], ["google-meet", "Work and system logos"], ["google-sheets", "Work and system logos"], ["google-slides", "Work and system logos"], ["google-maps", "Work and system logos"], ["microsoft-office", "Work and system logos"], ["notion", "Work and system logos"], ["stripe", "Work and system logos"], ["buy-me-a-coffee", "Work and system logos"], ["stack-overflow", "Work and system logos"], ["hacker-rank", "Work and system logos"], ["leetcode", "Work and system logos"], ["facebook", "Social and media logos"], ["instagram", "Social and media logos"], ["linkedin", "Social and media logos"], ["twitter", "Social and media logos"], ["discord", "Social and media logos"], ["youtube", "Social and media logos"], ["youtube-music", "Social and media logos"], ["spotify", "Social and media logos"], ["apple-music", "Social and media logos"], ["apple-tv", "Social and media logos"], ["apple-tv-plus", "Social and media logos"], ["crunchyroll", "Social and media logos"], ["disney-plus", "Social and media logos"], ["hbo-max", "Social and media logos"], ["hulu", "Social and media logos"], ["netflix", "Social and media logos"], ["paramount", "Social and media logos"], ["peacock", "Social and media logos"], ["prime-video", "Social and media logos"], ["sky", "Social and media logos"], ["epic-games", "Social and media logos"], ["gog", "Social and media logos"], ["playstation", "Social and media logos"], ["steam", "Social and media logos"], ["xbox", "Social and media logos"], ["curse-forge", "Social and media logos"], ["ab11", "My project logos"], ["medishare", "My project logos"], ["canopy", "My project logos"], ["edgepad", "My project logos"], ["flowchart", "Data and AI"], ["whiteboard", "Drawing and editing"], ["hacker-news", "Social and media logos"], ["peerlist", "Social and media logos"], ["uneed", "Social and media logos"], ["reddit", "Social and media logos"]];
+const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"], ["displays", "Devices"], ["webcam", "Devices"], ["tv", "Devices"], ["mouse", "Devices"], ["keyboard", "Devices"], ["fn-key", "Devices"], ["trackpad", "Devices"], ["air-mouse", "Devices"], ["gamepad", "Devices"], ["headphones", "Devices"], ["speaker", "Devices"], ["device", "Devices"], ["cpu", "Devices"], ["hard-drive", "Devices"], ["battery", "Devices"], ["battery-charging", "Devices"], ["bolt", "Devices"], ["usb", "Devices"], ["plug", "Devices"], ["power", "Devices"], ["power-off", "Devices"], ["vibrate", "Devices"], ["volume-keys", "Devices"], ["rotate-screen", "Devices"], ["device-screen-share", "Devices"], ["wifi", "Connection"], ["signal-low", "Connection"], ["signal-medium", "Connection"], ["signal-high", "Connection"], ["broadcast", "Connection"], ["radar", "Connection"], ["network", "Connection"], ["link", "Connection"], ["unlink", "Connection"], ["share", "Connection"], ["reconnect", "Connection"], ["globe", "Connection"], ["qr-code", "Connection"], ["file", "Files"], ["docs", "Files"], ["files", "Files"], ["file-down", "Files"], ["file-image", "Files"], ["file-video", "Files"], ["file-audio", "Files"], ["file-code", "Files"], ["file-archive", "Files"], ["file-type", "Files"], ["file-spreadsheet", "Files"], ["file-pen", "Files"], ["folder", "Files"], ["folder-open", "Files"], ["archive", "Files"], ["clipboard", "Files"], ["copy", "Files"], ["sticky-note", "Files"], ["scroll-text", "Files"], ["document-preview", "Files"], ["book", "Files"], ["bookmark", "Files"], ["paperclip", "Files"], ["download", "Files"], ["upload", "Files"], ["trash", "Files"], ["text", "Text and code"], ["case-sensitive", "Text and code"], ["case-upper", "Text and code"], ["case-lower", "Text and code"], ["align-left", "Text and code"], ["indent", "Text and code"], ["list-ordered", "Text and code"], ["list-tree", "Text and code"], ["sort-az", "Text and code"], ["hash", "Text and code"], ["code", "Text and code"], ["terminal", "Text and code"], ["braces", "Text and code"], ["brackets", "Text and code"], ["binary", "Text and code"], ["git-branch", "Text and code"], ["bug", "Text and code"], ["pen", "Drawing and editing"], ["brush", "Drawing and editing"], ["feather", "Drawing and editing"], ["highlighter", "Drawing and editing"], ["eraser", "Drawing and editing"], ["line", "Drawing and editing"], ["arrow", "Drawing and editing"], ["rectangle", "Drawing and editing"], ["ellipse", "Drawing and editing"], ["annotate", "Drawing and editing"], ["sign", "Drawing and editing"], ["undo", "Drawing and editing"], ["rotate-ccw", "Drawing and editing"], ["flip-horizontal", "Drawing and editing"], ["flip-vertical", "Drawing and editing"], ["crop", "Drawing and editing"], ["scissors", "Drawing and editing"], ["combine", "Drawing and editing"], ["resize", "Drawing and editing"], ["palette", "Drawing and editing"], ["opacity", "Drawing and editing"], ["shapes", "Drawing and editing"], ["laser", "Drawing and editing"], ["laser-pen", "Drawing and editing"], ["laser-size", "Drawing and editing"], ["laser-trail", "Drawing and editing"], ["presenter", "Drawing and editing"], ["apps", "Layout and windows"], ["grid", "Layout and windows"], ["rows", "Layout and windows"], ["columns", "Layout and windows"], ["table", "Layout and windows"], ["dashboard", "Layout and windows"], ["layers", "Layout and windows"], ["app-window", "Layout and windows"], ["modal", "Layout and windows"], ["float-label", "Layout and windows"], ["carousel", "Layout and windows"], ["grid-list", "Layout and windows"], ["gallery-vertical", "Layout and windows"], ["rectangle-vertical", "Layout and windows"], ["separator-vertical", "Layout and windows"], ["maximize", "Layout and windows"], ["minimize", "Layout and windows"], ["expand", "Layout and windows"], ["shrink", "Layout and windows"], ["corners", "Layout and windows"], ["corner-split", "Layout and windows"], ["floating", "Layout and windows"], ["icon-size", "Layout and windows"], ["magnet", "Layout and windows"], ["theme", "Layout and windows"], ["add-app", "Layout and windows"], ["auto-profile", "Layout and windows"], ["chevron-left", "Arrows"], ["chevron-right", "Arrows"], ["chevron-down", "Arrows"], ["chevron-first", "Arrows"], ["arrow-right", "Arrows"], ["arrow-down", "Arrows"], ["arrow-right-to-line", "Arrows"], ["sort", "Arrows"], ["swap", "Arrows"], ["direction", "Arrows"], ["move", "Arrows"], ["refresh", "Arrows"], ["iteration-cw", "Arrows"], ["iteration-ccw", "Arrows"], ["scroll", "Arrows"], ["play", "Media and sound"], ["pause", "Media and sound"], ["stop", "Media and sound"], ["next", "Media and sound"], ["previous", "Media and sound"], ["seek-forward", "Media and sound"], ["seek-back", "Media and sound"], ["repeat", "Media and sound"], ["record", "Media and sound"], ["media-controls", "Media and sound"], ["hide-media", "Media and sound"], ["music", "Media and sound"], ["vinyl", "Media and sound"], ["equalizer", "Media and sound"], ["waveform", "Media and sound"], ["sound-wave", "Media and sound"], ["volume-up", "Media and sound"], ["volume-down", "Media and sound"], ["volume-mute", "Media and sound"], ["microphone", "Media and sound"], ["mic-off", "Media and sound"], ["captions", "Media and sound"], ["camera", "Photo and video"], ["aperture", "Photo and video"], ["image", "Photo and video"], ["gallery", "Photo and video"], ["image-play", "Photo and video"], ["video", "Photo and video"], ["film", "Photo and video"], ["clapperboard", "Photo and video"], ["sun", "Weather and time"], ["sunrise", "Weather and time"], ["moon", "Weather and time"], ["cloud", "Weather and time"], ["rain", "Weather and time"], ["snow", "Weather and time"], ["storm", "Weather and time"], ["wind", "Weather and time"], ["clock", "Weather and time"], ["alarm", "Weather and time"], ["timer", "Weather and time"], ["countdown", "Weather and time"], ["pendulum", "Weather and time"], ["history", "Weather and time"], ["calendar-check", "Weather and time"], ["calendar-arrow-down", "Weather and time"], ["check", "Status and security"], ["close", "Status and security"], ["info", "Status and security"], ["alert", "Status and security"], ["warning", "Status and security"], ["error", "Status and security"], ["bell", "Status and security"], ["notification", "Status and security"], ["phone-notification", "Status and security"], ["lock", "Status and security"], ["auto-lock", "Status and security"], ["shield", "Status and security"], ["shield-check", "Status and security"], ["eye", "Status and security"], ["eye-off", "Status and security"], ["mail", "People and messages"], ["message", "People and messages"], ["feedback", "People and messages"], ["send", "People and messages"], ["contact", "People and messages"], ["avatars", "People and messages"], ["smile", "People and messages"], ["home", "Places and travel"], ["location", "Places and travel"], ["location-off", "Places and travel"], ["map", "Places and travel"], ["map-location", "Places and travel"], ["route", "Places and travel"], ["compass", "Places and travel"], ["footprints", "Places and travel"], ["rocket", "Places and travel"], ["cart", "Shopping and delivery"], ["shopping-bag", "Shopping and delivery"], ["card-tap", "Shopping and delivery"], ["discount", "Shopping and delivery"], ["receipt", "Shopping and delivery"], ["tag", "Shopping and delivery"], ["gift", "Shopping and delivery"], ["delivery", "Shopping and delivery"], ["package", "Shopping and delivery"], ["boxes", "Shopping and delivery"], ["container", "Shopping and delivery"], ["settings", "Controls"], ["sliders", "Controls"], ["dial", "Controls"], ["each-dial", "Controls"], ["gauge", "Controls"], ["search", "Controls"], ["filter", "Controls"], ["menu", "Controls"], ["more", "Controls"], ["grip", "Controls"], ["plus", "Controls"], ["minus", "Controls"], ["macro", "Controls"], ["tap", "Controls"], ["pointer", "Controls"], ["pin", "Controls"], ["usage", "Data and AI"], ["chart", "Data and AI"], ["activity", "Data and AI"], ["neural-net", "Data and AI"], ["sparkles", "Data and AI"], ["wrench", "Tools and objects"], ["calculator", "Tools and objects"], ["flask", "Tools and objects"], ["bulb", "Tools and objects"], ["scale", "Tools and objects"], ["gem", "Tools and objects"], ["circle", "Shapes and counting"], ["dot", "Shapes and counting"], ["equal", "Shapes and counting"], ["tally-1", "Shapes and counting"], ["tally-2", "Shapes and counting"], ["pyramid", "Shapes and counting"], ["cuboid", "Shapes and counting"], ["flame", "Nature"], ["apple", "Nature"], ["snail", "Nature"], ["turtle", "Nature"], ["rabbit", "Nature"], ["grid-2x2", "Layout and windows"], ["message-square", "People and messages"], ["collapse", "Layout and windows"], ["box", "Shopping and delivery"], ["sparkle", "Data and AI"], ["file-music", "Files"], ["fast-forward", "Media and sound"], ["rewind", "Media and sound"], ["pen-line", "Drawing and editing"], ["door-open", "Places and travel"], ["target", "Tools and objects"], ["robot", "Data and AI"], ["call", "People and messages"], ["support", "People and messages"], ["file-click", "Files"], ["calendar", "Weather and time"], ["strategy", "Tools and objects"], ["trash-full", "Files"], ["heart", "Status and security"], ["file-sketch", "Files"], ["line-chart", "Data and AI"], ["chevrons-right", "Arrows"], ["chevrons-left", "Arrows"], ["user", "People and messages"], ["pie-chart", "Data and AI"], ["save", "Files"], ["gold-bars", "Shopping and delivery"], ["pencil-sparkle", "Drawing and editing"], ["check-sparkle", "Status and security"], ["text-sparkle", "Text and code"], ["shield-quartered", "Status and security"], ["speedometer", "Controls"], ["infinity", "Shapes and counting"], ["file-edit", "Files"], ["yeah", "People and messages"], ["fan", "Tools and objects"], ["headphones-reel", "Media and sound"], ["cloud-plus", "Files"], ["cloud-music", "Media and sound"], ["music-download", "Media and sound"], ["chatgpt", "AI logos"], ["claude", "AI logos"], ["claude-brain", "AI logos"], ["anthropic", "AI logos"], ["eleven-labs", "AI logos"], ["firebase-studio", "AI logos"], ["kilo-code", "AI logos"], ["lovable", "AI logos"], ["manus", "AI logos"], ["midjourney", "AI logos"], ["n8n", "AI logos"], ["ollama", "AI logos"], ["openclaw", "AI logos"], ["opencode", "AI logos"], ["openrouter", "AI logos"], ["qwen", "AI logos"], ["recraft", "AI logos"], ["replit", "AI logos"], ["xai", "AI logos"], ["grok", "AI logos"], ["gemini", "AI logos"], ["perplexity", "AI logos"], ["genspark", "AI logos"], ["antigravity", "AI logos"], ["cursor", "AI logos"], ["model-context-protocol", "AI logos"], ["c", "Code logos"], ["c-plus-plus", "Code logos"], ["c-sharp", "Code logos"], ["dotnet", "Code logos"], ["latex", "Code logos"], ["markdown", "Code logos"], ["mermaid", "Code logos"], ["python", "Code logos"], ["javascript", "Code logos"], ["typescript", "Code logos"], ["json", "Code logos"], ["html5", "Code logos"], ["css", "Code logos"], ["css3", "Code logos"], ["webgl", "Code logos"], ["bash", "Code logos"], ["powershell", "Code logos"], ["yt-dlp", "Code logos"], ["ffmpeg", "Code logos"], ["bootstrap", "Code logos"], ["bun", "Code logos"], ["dotenv", "Code logos"], ["express", "Code logos"], ["jquery", "Code logos"], ["jwt", "Code logos"], ["magic-ui", "Code logos"], ["material-ui", "Code logos"], ["motion", "Code logos"], ["nextjs", "Code logos"], ["nodejs", "Code logos"], ["postcss", "Code logos"], ["radix-ui", "Code logos"], ["react", "Code logos"], ["react-router", "Code logos"], ["redux", "Code logos"], ["remix", "Code logos"], ["rolldown", "Code logos"], ["shadcn-ui", "Code logos"], ["tailwindcss", "Code logos"], ["vite", "Code logos"], ["hero-ui", "Code logos"], ["kibo-ui", "Code logos"], ["mintlify", "Code logos"], ["passport-js", "Code logos"], ["prettier", "Code logos"], ["eslint", "Code logos"], ["jest", "Code logos"], ["vitest", "Code logos"], ["postman", "Code logos"], ["happy-dom", "Code logos"], ["jsdom", "Code logos"], ["npm", "Code logos"], ["pnpm", "Code logos"], ["git", "Code logos"], ["github", "Code logos"], ["azure-blob", "Code logos"], ["aws", "Code logos"], ["firebase", "Code logos"], ["render", "Code logos"], ["vercel", "Code logos"], ["cloudinary", "Code logos"], ["firestore", "Code logos"], ["mongodb", "Code logos"], ["mysql", "Code logos"], ["postgresql", "Code logos"], ["supabase", "Code logos"], ["vercel-blob", "Code logos"], ["cpanel", "Code logos"], ["google-cloud", "Code logos"], ["clion", "Code logos"], ["intellij-idea", "Code logos"], ["pycharm", "Code logos"], ["webstorm", "Code logos"], ["vs-code", "Code logos"], ["figma", "Design logos"], ["framer", "Design logos"], ["canva", "Design logos"], ["illustrator", "Design logos"], ["photoshop", "Design logos"], ["chrome", "Work and system logos"], ["comet", "Work and system logos"], ["zen-browser", "Work and system logos"], ["linux", "Work and system logos"], ["windows", "Work and system logos"], ["bluetooth", "Work and system logos"], ["google", "Work and system logos"], ["google-analytics", "Work and system logos"], ["google-calendar", "Work and system logos"], ["google-chat", "Work and system logos"], ["google-meet", "Work and system logos"], ["google-sheets", "Work and system logos"], ["google-slides", "Work and system logos"], ["google-maps", "Work and system logos"], ["microsoft-office", "Work and system logos"], ["notion", "Work and system logos"], ["stripe", "Work and system logos"], ["buy-me-a-coffee", "Work and system logos"], ["stack-overflow", "Work and system logos"], ["hacker-rank", "Work and system logos"], ["leetcode", "Work and system logos"], ["facebook", "Social and media logos"], ["instagram", "Social and media logos"], ["linkedin", "Social and media logos"], ["twitter", "Social and media logos"], ["discord", "Social and media logos"], ["youtube", "Social and media logos"], ["youtube-music", "Social and media logos"], ["spotify", "Social and media logos"], ["apple-music", "Social and media logos"], ["apple-tv", "Social and media logos"], ["apple-tv-plus", "Social and media logos"], ["crunchyroll", "Social and media logos"], ["disney-plus", "Social and media logos"], ["hbo-max", "Social and media logos"], ["hulu", "Social and media logos"], ["netflix", "Social and media logos"], ["paramount", "Social and media logos"], ["peacock", "Social and media logos"], ["prime-video", "Social and media logos"], ["sky", "Social and media logos"], ["epic-games", "Social and media logos"], ["gog", "Social and media logos"], ["playstation", "Social and media logos"], ["steam", "Social and media logos"], ["xbox", "Social and media logos"], ["curse-forge", "Social and media logos"], ["ab11", "My project logos"], ["medishare", "My project logos"], ["canopy", "My project logos"], ["edgepad", "My project logos"], ["flowchart", "Data and AI"], ["database", "Data and AI"], ["whiteboard", "Drawing and editing"], ["hacker-news", "Social and media logos"], ["peerlist", "Social and media logos"], ["uneed", "Social and media logos"], ["reddit", "Social and media logos"]];
 /* Times are ms of a 500 ms act. A key is [ms, state, ease to the next key]; unnamed values are at rest. */
 {
   const house = s => P([[3, 10], [12, 2.5], [21, 10], [21, 21.5], [3, 21.5]], s ? 0 : 2);
@@ -9312,229 +9467,369 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
 }
 
 const $ = id => document.getElementById(id);
+const all$ = s => [...document.querySelectorAll(s)];
 const cap = s => s[0].toUpperCase() + s.slice(1);
-const colours = () => {
-  const accent = document.querySelector('[name=accent]:checked').value;
-  return { main: $('main').value === 'custom' ? $('mainc').value : null, accent: (accent === 'custom' ? $('accentc').value : accent) || null };
-};
-const tbody = document.querySelector('tbody');
+const tbody = document.querySelector('tbody'), wrap = document.querySelector('.wrap'), gallery = $('gallery'), panel = $('panel');
+const narrow = matchMedia('(max-width:1099px)'), tiny = matchMedia('(max-width:599px)');
+/* The one state: what is shown, how it is drawn, which icon is chosen. */
+const S = { view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', speed: 1, plays: 'hover', icon: null };
+const variant = () => VARIANTS.findIndex(([w, c, t]) => w[0] === S.weight && c === S.corners && t === S.tone);
+const colours = () => ({ main: S.color === 'custom' ? $('mainc').value : null, accent: (S.accent === 'custom' ? $('accentc').value : S.accent) || null });
+let animate = true;
+const words = v => `${v[0][0]} ${v[1]} ${TONES.find(t => t[0] === v[2])[1].toLowerCase()}`;
 
-const wrap = document.querySelector('.wrap');
-/* Space, not lines: 'w' opens a weight group (32 px before it), 'k' the sharp half (12 px). */
+/* Brand marks are worked out from the category, never flagged per icon. */
+const kindOf = category => category === 'My project logos' ? 'mine' : category.endsWith(' logos') ? 'brand' : 'general';
+const TYPES = [['all', 'All'], ['general', 'General'], ['brand', 'Brand'], ['mine', 'My logos']];
+
+/* Order: categories as they first appear in LIST (icon-list.txt), icons as listed. Icons not drawn yet are left out. */
+const byName = new Map(ICONS.map((ic, i) => [ic.name, i]));
+const GROUPS = new Map(), CAT = [];
+for (const [name, category] of LIST) {
+  if (!GROUPS.has(category)) GROUPS.set(category, []);
+  if (byName.has(name)) { GROUPS.get(category).push(byName.get(name)); CAT[byName.get(name)] = category; }
+}
+const ORDERED = [...GROUPS.values()].flat();
+const isBrand = i => kindOf(CAT[i]) === 'brand';
+const inFilter = (i, f) => f === 'all' || (f.startsWith('c:') ? CAT[i] === f.slice(2) : kindOf(CAT[i]) === f);
+const matches = i => (ICONS[i].name + ', ' + ICONS[i].keys).toLowerCase().includes(S.q);
+const filterName = f => f.startsWith('c:') ? f.slice(2) : TYPES.find(t => t[0] === f)[1];
+const pill = i => isBrand(i) ? ' <span class="pill">Brand</span>' : '';
+const label = i => ICONS[i].name + (isBrand(i) ? ', brand' : '');
+
+/* The page's own icons come from this library. */
+const own = name => svg(ICONS[byName.get(name)], WEIGHTS[1], 'rounded', 'normal', 20);
+for (const e of all$('[data-ico]')) e.innerHTML = own(e.dataset.ico);
+
+/* Left list and its narrow-screen select. Counts follow the search. */
+const FILTERS = [...TYPES.map(t => t[0]), ...[...GROUPS.keys()].map(c => 'c:' + c)];
+const navButton = f => `<button type="button" class="nav" data-f="${f}"><span>${filterName(f)}</span><span></span></button>`;
+$('types').innerHTML = TYPES.map(t => navButton(t[0])).join('');
+$('cats').innerHTML = FILTERS.slice(TYPES.length).map(navButton).join('');
+$('show').innerHTML = TYPES.map(t => `<option value="${t[0]}"></option>`).join('') + `<optgroup label="Categories">${FILTERS.slice(TYPES.length).map(f => `<option value="${f}"></option>`).join('')}</optgroup>`;
+function counts() {
+  const hits = ORDERED.filter(matches);
+  for (const b of all$('.nav')) {
+    const n = hits.filter(i => inFilter(i, b.dataset.f)).length;
+    b.lastElementChild.textContent = n;
+    b.classList.toggle('none', !n);
+    b.setAttribute('aria-pressed', b.dataset.f === S.filter);
+  }
+  for (const o of $('show').options) o.textContent = `${filterName(o.value)} (${hits.filter(i => inFilter(i, o.value)).length})`;
+  $('show').value = S.filter;
+}
+
+/* Gallery: one button per icon, one Tab stop for all of them. */
+const tiles = () => [...gallery.querySelectorAll('.tile')];
+const tileOf = i => gallery.querySelector(`.tile[data-i="${i}"]`);
+let playing = null; // { key, list: [[element, icon, variant, size]] }
+function stop() {
+  if (!playing) return;
+  for (const [el, i, v, size] of playing.list) el.innerHTML = svg(ICONS[i], ...v, size, colours());
+  playing = null;
+}
+function play(target) {
+  const tile = target.closest('.tile'), cellB = target.closest('td button'), head = target.closest('tbody th');
+  const key = tile || cellB || (head && head.parentNode);
+  if (!animate || !key) return stop();
+  if (playing && playing.key === key) return;
+  stop();
+  playing = { key, list: tile ? [[tile.firstElementChild, +tile.dataset.i, VARIANTS[variant()], 36]]
+    : (cellB ? [cellB] : [...key.querySelectorAll('td button')]).map(b => [b, +b.closest('tr').dataset.i, VARIANTS[b.dataset.v], 32]) };
+  const anim = { mode: S.plays === 'loop' ? 'loop' : 'once', speed: S.speed };
+  for (const [el, i, v, size] of playing.list) el.innerHTML = svg(ICONS[i], ...v, size, colours(), anim);
+}
+for (const box of [gallery, tbody]) {
+  box.addEventListener('pointerover', e => play(e.target));
+  box.addEventListener('focusin', e => play(e.target));
+  box.addEventListener('pointerleave', stop);
+  box.addEventListener('focusout', stop);
+}
+function rove(tile) {
+  for (const t of gallery.querySelectorAll('.tile[tabindex="0"]')) t.tabIndex = -1;
+  if (tile) tile.tabIndex = 0;
+}
+gallery.addEventListener('keydown', e => {
+  const tile = e.target.closest('.tile');
+  if (!tile || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  const list = tiles(), grid = tile.parentNode, mine = [...grid.children], k = mine.indexOf(tile);
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, col = k % cols;
+  const grids = [...gallery.querySelectorAll('.grid')], g = grids.indexOf(grid);
+  let to = { ArrowLeft: list[list.indexOf(tile) - 1], ArrowRight: list[list.indexOf(tile) + 1], Home: list[0], End: list[list.length - 1] }[e.key];
+  if (e.key === 'ArrowDown') {
+    const next = grids[g + 1]?.children;
+    to = mine[k + cols] || (k - col + cols < mine.length ? mine[mine.length - 1] : next && next[Math.min(col, next.length - 1)]);
+  }
+  if (e.key === 'ArrowUp') {
+    const prev = grids[g - 1]?.children;
+    to = mine[k - cols] || (prev && prev[Math.min(prev.length - 1 - (prev.length - 1) % cols + col, prev.length - 1)]);
+  }
+  if (to) { rove(to); to.focus(); }
+});
+gallery.addEventListener('click', e => {
+  const t = e.target.closest('.tile');
+  if (!t) return;
+  rove(t); select(+t.dataset.i); openPanel(t);
+});
+function renderGallery() {
+  const v = VARIANTS[variant()];
+  gallery.innerHTML = [...GROUPS].map(([category, ids]) => {
+    const hits = ids.filter(i => matches(i) && inFilter(i, S.filter));
+    return !hits.length ? '' : `<section style="contain-intrinsic-size:auto ${Math.ceil(hits.length / 6) * 132 + 64}px"><h2>${category}<span>${hits.length}</span></h2><div class="grid">` +
+      hits.map(i => `<button type="button" class="tile" data-i="${i}" tabindex="-1" aria-pressed="${i === S.icon}" aria-label="${label(i)}"><span class="art">${svg(ICONS[i], ...v, 36, colours())}</span><span class="nm">${ICONS[i].name}</span>${pill(i)}</button>`).join('') + '</div></section>';
+  }).join('');
+  rove(tileOf(S.icon) || gallery.querySelector('.tile'));
+}
+
+/* Table: space, not lines: 'w' opens a weight group (32 px before it), 'k' the sharp half (12 px). */
 const PER = VARIANTS.length / ORDER.length, TONE_N = TONES.length;
 const gap = i => i % PER === 0 ? 'w' : i % PER === TONE_N ? 'k' : 'c';
 const edge = i => gap(i) === 'c' ? '' : ` class="${gap(i)}"`;
-const words = v => `${v[0][0]} ${v[1]} ${TONES.find(t => t[0] === v[2])[1].toLowerCase()}`;
 document.querySelector('colgroup').innerHTML = '<col class="name">' + VARIANTS.map((v, i) => `<col class="${gap(i)}">`).join('') + '<col class="kw">';
 document.querySelector('thead').innerHTML =
   '<tr><th class="name" rowspan="3" scope="col">Icon</th>' + ORDER.map(w => `<th class="w" colspan="${PER}" scope="colgroup"><span>${w[1]}</span></th>`).join('') + '<th class="kw" rowspan="3" scope="col">Keywords</th></tr>' +
   '<tr>' + ORDER.map(() => CORNERS.map((c, i) => `<th class="${i ? 'k' : 'w'}" colspan="${TONE_N}" scope="colgroup">${cap(c)}</th>`).join('')).join('') + '</tr>' +
   '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
-const rowHead = (ic, r) => `<button type="button" aria-label="${ic.name}" aria-describedby="d${r}"><b>${ic.name}</b><small class="clamp" id="d${r}">${ic.does}</small></button>`;
-
-/* Table order: categories as they first appear in LIST (icon-list.txt), icons as listed. Icons not drawn yet are left out. */
-const byName = new Map(ICONS.map((ic, i) => [ic.name, i]));
-const GROUPS = new Map();
-for (const [name, category] of LIST) {
-  if (!GROUPS.has(category)) GROUPS.set(category, []);
-  if (byName.has(name)) GROUPS.get(category).push(byName.get(name));
-}
-const ORDERED = [...GROUPS.values()].flat();
 const iconRows = () => [...tbody.querySelectorAll('tr[data-i]')];
-
-const cell = (ic, v, anim = null) => svg(ic, ...v, 32, colours(), anim);
+const rowHead = r => `<button type="button" aria-label="${label(r)}" aria-describedby="d${r}"><b>${ICONS[r].name}${pill(r)}</b><small class="clamp" id="d${r}">${ICONS[r].does}</small></button>`;
+const cell = (ic, v) => svg(ic, ...v, 32, colours());
 /* A row without its cells; the name button keeps the row's height. */
-const blank = r => `<th scope="row">${rowHead(ICONS[r], r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
+const blank = r => `<th scope="row">${rowHead(+r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
 function fill(tr) {
   if (tr.dataset.full) return;
   tr.dataset.full = 1;
-  const r = tr.dataset.i, ic = ICONS[r];
-  tr.innerHTML = `<th scope="row">${rowHead(ic, r)}</th>` + VARIANTS.map((v, i) =>
+  const r = +tr.dataset.i, ic = ICONS[r];
+  tr.innerHTML = `<th scope="row">${rowHead(r)}</th>` + VARIANTS.map((v, i) =>
     `<td${edge(i)}><button type="button" data-v="${i}" aria-haspopup="dialog" aria-label="${ic.name}, ${words(v)}" title="${words(v)}">${cell(ic, v)}</button></td>`
   ).join('') + `<td class="kw"><span class="clamp">${ic.keys}</span></td>`;
 }
-/* Empties a row that left the view, unless it holds the focus or the popup's cell. */
+/* Empties a row that left the view, unless it holds the focus or the panel's cell. */
 function empty(tr) {
-  if (!tr.dataset.full || tr.contains(document.activeElement) || (open && tr.contains(open.cell))) return;
-  if (playing && tr.contains(playing[0])) { playing = null; playKey = ''; }
+  if (!tr.dataset.full || tr.contains(document.activeElement) || tr.contains(opener)) return;
+  if (playing && tr.contains(playing.key)) playing = null;
   delete tr.dataset.full;
   tr.innerHTML = blank(tr.dataset.i);
 }
 /* Rows are filled only near the view: the full table has thousands of cells. */
 const near = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? fill : empty)(e.target)), { root: wrap, rootMargin: '600px' });
-let playing = null, playKey = '', animate = true; /* the header's Animation button */
-function stop() {
-  if (!playing) return;
-  for (const b of playing) b.innerHTML = cell(ICONS[b.closest('tr').dataset.i], VARIANTS[b.dataset.v]);
-  playing = null; playKey = '';
-}
-function play(target) {
-  const tr = target.closest('tr'), b = target.closest('td button'), name = target.closest('th');
-  if (!animate || !tr.dataset.i || (!b && !name)) return stop();
-  const key = tr.dataset.i + ':' + (b ? b.dataset.v : 'row');
-  if (key === playKey) return;
-  stop();
-  playKey = key;
-  playing = b ? [b] : [...tr.querySelectorAll('td button')];
-  const anim = { mode: $('plays').value === 'loop' ? 'loop' : 'once', speed: $('slow').checked ? 5 : 1 };
-  for (const x of playing) x.innerHTML = cell(ICONS[tr.dataset.i], VARIANTS[x.dataset.v], anim);
-}
-tbody.addEventListener('pointerover', e => play(e.target));
-tbody.addEventListener('focusin', e => play(e.target));
-tbody.addEventListener('pointerleave', stop);
-tbody.addEventListener('focusout', stop);
-
-function render() {
-  const q = $('q').value.trim().toLowerCase();
-  closePop(false); near.disconnect(); playing = null; playKey = '';
+function renderTable() {
+  near.disconnect();
   tbody.innerHTML = [...GROUPS].map(([category, ids]) => {
-    const hits = ids.filter(r => (ICONS[r].name + ', ' + ICONS[r].keys).includes(q));
+    const hits = ids.filter(i => matches(i) && inFilter(i, S.filter));
     return !hits.length ? '' : `<tr class="cat"><th colspan="${VARIANTS.length + 2}" scope="colgroup"><span>${category}</span></th></tr>` +
       hits.map(r => `<tr data-i="${r}">${blank(r)}</tr>`).join('');
   }).join('');
-  const found = iconRows().length;
-  $('count').textContent = q ? `${found} of ${ORDERED.length} icons` : `${ORDERED.length} icons`;
-  wrap.hidden = !found; $('empty').hidden = !!found;
-  $('empty').firstElementChild.textContent = `No icon matches “${$('q').value.trim()}”.`;
-  if (q) $('live').textContent = found ? `${found} of ${ORDERED.length} icons` : 'No icon matches';
-  wrap.scrollTop = 0;
   iconRows().forEach(tr => near.observe(tr));
-  edges();
 }
 
-/* file:// pages may lack the async clipboard, so fall back to a textarea. */
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch {
-    const a = document.createElement('textarea');
-    a.value = text; document.body.append(a); a.select();
-    const ok = document.execCommand('copy'); a.remove(); return ok;
+/* Search, filter or view changed. */
+function render() {
+  playing = null;
+  if (panel.open && !panel.classList.contains('inline')) closePanel(false);
+  opener = null;
+  counts(); renderGallery(); renderTable();
+  const found = tiles().length, table = S.view === 'table';
+  $('main').classList.toggle('table', table);
+  gallery.hidden = table || !found;
+  wrap.hidden = !table || !found;
+  $('empty').hidden = !!found;
+  if (!found) {
+    const everywhere = ORDERED.filter(matches).length, elsewhere = S.filter !== 'all' && everywhere > 0;
+    $('empty').firstElementChild.textContent = elsewhere ? `No match in ${filterName(S.filter)}. ${everywhere} in all icons.` : `No icon matches “${$('q').value.trim()}”.`;
+    $('showall').textContent = `Show all ${everywhere}`;
+    $('showall').hidden = !elsewhere;
+    $('clear').hidden = elsewhere;
   }
+  if (S.q) $('live').textContent = found ? `${found} of ${ORDERED.length} icons` : 'No icon matches';
+  $('scroll').scrollTop = 0; wrap.scrollTop = 0;
 }
-/* The popup: one per page, moved to whichever cell was chosen. */
-const pop = $('pop'), preview = $('preview');
-let open = null; // { cell, ic, v }
-const show = () => { preview.innerHTML = svg(open.ic, ...open.v, 96, colours(), { mode: 'once', speed: $('slow').checked ? 5 : 1, off: !animate }); };
-function place() {
-  const c = open.cell.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
-  const clamp = (x, max) => Math.max(8, Math.min(x, max - 8));
-  const x = clamp(c.left + c.width / 2 - w / 2, innerWidth - w);
-  const y = clamp(c.bottom + h + 12 <= innerHeight ? c.bottom + 4 : c.top - h - 4, innerHeight - h);
-  pop.style.left = x + 'px'; pop.style.top = y + 'px';
-  pop.style.transformOrigin = `${c.left + c.width / 2 - x}px ${c.top + c.height / 2 - y}px`;
-}
-function openPop(cell) {
-  closePop(false);
-  const ic = ICONS[cell.closest('tr').dataset.i], v = VARIANTS[cell.dataset.v];
-  open = { cell, ic, v };
-  $('popname').textContent = `${ic.name}, ${words(v)}`;
+function setFilter(f) { S.filter = f; render(); }
+for (const b of all$('.nav')) b.addEventListener('click', () => setFilter(b.dataset.f));
+$('show').addEventListener('change', () => setFilter($('show').value));
+function search(value) { $('q').value = value; S.q = value.trim().toLowerCase(); render(); }
+$('q').addEventListener('input', () => search($('q').value));
+$('clear').addEventListener('click', () => { search(''); $('q').focus(); });
+$('showall').addEventListener('click', () => { setFilter('all'); $('q').focus(); });
+
+/* The panel: inline beside the gallery, over the table, or a bottom sheet on narrow screens. */
+const preview = $('preview');
+let opener = null;
+const show = () => { if (S.icon !== null) preview.innerHTML = svg(ICONS[S.icon], ...VARIANTS[variant()], 128, colours(), { mode: 'once', speed: S.speed, off: !animate }); };
+function draw() {
+  const i = S.icon;
+  if (i === null) return;
+  const ic = ICONS[i], v = variant();
+  $('pname').textContent = ic.name;
+  $('pbrand').hidden = $('bnote').hidden = !isBrand(i);
+  $('does').textContent = ic.does;
+  $('keys').textContent = 'Search words: ' + ic.keys;
+  const held = $('styles').contains(document.activeElement) && document.activeElement.dataset.v;
+  $('styles').innerHTML = '<span></span><span class="h">Rounded</span><span class="h">Sharp</span>' + WEIGHTS.map(w => `<span>${w[1]}</span>` +
+    VARIANTS.map((x, n) => x[0] !== w ? '' : `<button type="button" data-v="${n}" aria-pressed="${n === v}" aria-label="${words(x)}" title="${words(x)}">${svg(ic, ...x, 24, colours())}</button>`).join('')).join('');
+  if (held) $('styles').querySelector(`[data-v="${held}"]`).focus();
   $('refused').hidden = true;
   show();
-  pop.showPopover();
-  place();
-  cell.setAttribute('aria-expanded', 'true');
-  $('still').focus({ preventScroll: true });
 }
-function closePop(back = true) {
-  if (!open) return;
-  const { cell } = open;
-  open = null;
-  cell.removeAttribute('aria-expanded');
-  pop.hidePopover();
-  if (back) cell.focus({ preventScroll: true });
+function select(i) {
+  S.icon = i;
+  for (const t of tiles()) t.setAttribute('aria-pressed', +t.dataset.i === i);
+  draw();
 }
-/* file:// pages may lack the async clipboard, so fall back to a textarea. */
+function openPanel(from) {
+  closePanel(false);
+  opener = from;
+  const kind = narrow.matches ? 'sheet' : S.view === 'table' ? 'over' : 'inline';
+  panel.className = kind;
+  $('close').hidden = kind === 'inline';
+  if (kind === 'sheet') panel.showModal();
+  else if (kind === 'over') panel.show();
+  else panel.setAttribute('open', ''); // show() would move the focus
+  if (from && from.matches('td button')) from.setAttribute('aria-expanded', 'true');
+  if (kind !== 'inline') $('still').focus({ preventScroll: true });
+  show();
+}
+function closePanel(back = true) {
+  if (!panel.open) return;
+  const from = opener, inline = panel.classList.contains('inline');
+  from?.removeAttribute('aria-expanded');
+  if (inline) panel.removeAttribute('open'); else panel.close();
+  opener = null;
+  if (back && !inline) from?.focus({ preventScroll: true });
+}
+$('close').addEventListener('click', () => closePanel());
+panel.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });
+panel.addEventListener('click', e => { if (e.target === panel && panel.classList.contains('sheet')) closePanel(); }); // the backdrop
+preview.addEventListener('pointerenter', show);
+$('replay').addEventListener('click', show);
+function pickStyle(n) {
+  const [w, c, t] = VARIANTS[n];
+  Object.assign(S, { weight: w[0], corners: c, tone: t });
+  sync(); repaint();
+}
+tbody.addEventListener('click', e => {
+  const b = e.target.closest('td button');
+  if (!b) return;
+  pickStyle(b.dataset.v); select(+b.closest('tr').dataset.i); openPanel(b);
+});
+$('styles').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickStyle(b.dataset.v); });
+
+/* file:// pages may lack the async clipboard, so fall back to a textarea (inside the dialog, which may be modal). */
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch {
     const a = document.createElement('textarea');
-    a.value = text; pop.append(a); a.select();
+    a.value = text; panel.append(a); a.select();
     const ok = document.execCommand('copy'); a.remove(); return ok;
   }
 }
 const unique = s => { const tail = Math.random().toString(36).slice(2, 6); return s.replace(/\bic-[a-z0-9-]+-[a-z0-9]+-[ckm]\d+\b/g, `$&-${tail}`); };
 for (const id of ['still', 'animated']) $(id).addEventListener('click', async () => {
-  const button = $(id), { ic, v } = open;
+  const button = $(id), ic = ICONS[S.icon], v = VARIANTS[variant()];
   const size = Math.min(512, Math.max(8, +$('size').value || 24));
-  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: $('plays').value, off: !animate }));
+  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: S.plays, off: !animate }));
   const ok = await copy(text);
   $('refused').hidden = ok;
   if (!ok) {
     const area = $('refused').querySelector('textarea');
-    area.value = text; place(); area.focus(); area.select();
-    $('live').textContent = 'The browser refused the clipboard';
+    area.value = text; area.focus(); area.select();
+    $('plive').textContent = 'The browser refused the clipboard';
     return;
   }
   button.focus();
-  $('live').textContent = `Copied ${id} ${ic.name}, ${words(v)}`;
+  $('plive').textContent = `Copied ${id} ${ic.name}, ${words(v)}`;
   button.dataset.label ||= button.textContent;
-  button.textContent = 'Copied'; button.classList.add('done');
+  button.textContent = 'Copied';
   clearTimeout(button.timer);
-  button.timer = setTimeout(() => { button.textContent = button.dataset.label; button.classList.remove('done'); }, 1500);
+  button.timer = setTimeout(() => { button.textContent = button.dataset.label; }, 1500);
 });
-tbody.addEventListener('click', e => { const b = e.target.closest('td button'); if (b) openPop(b); });
-preview.addEventListener('pointerenter', show);
-$('close').addEventListener('click', () => closePop());
-document.addEventListener('pointerdown', e => { if (open && !pop.contains(e.target)) closePop(false); });
-document.addEventListener('keydown', e => {
-  if (!open) return;
-  if (e.key === 'Escape') { e.preventDefault(); closePop(); }
-  if (e.key !== 'Tab' || !pop.contains(e.target)) return;
-  /* Tab past either end goes back to the cell, not out of the page. */
-  const stops = [...pop.querySelectorAll('button,input,select,textarea')].filter(x => x.offsetParent !== null || x.getClientRects().length);
-  if (e.target === stops[e.shiftKey ? 0 : stops.length - 1]) { e.preventDefault(); closePop(); }
-});
-addEventListener('resize', () => { closePop(); edges(); });
 
-function edges() {
-  const main = $('icons');
-  if (!main) return; // ?strip and ?sheet replace the page
-  main.classList.toggle('more-r', !wrap.hidden && wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - 1);
-  main.classList.toggle('more-b', !wrap.hidden && wrap.scrollTop + wrap.clientHeight < wrap.scrollHeight - 1);
-}
-/* New colours go into the filled cells in place, so the scroll position stays. */
+/* The style or a colour changed: redraw in place, so scroll positions stay. */
 function repaint() {
-  playing = null; playKey = '';
+  playing = null;
+  const v = VARIANTS[variant()];
+  for (const t of tiles()) t.firstElementChild.innerHTML = svg(ICONS[t.dataset.i], ...v, 36, colours());
   const view = wrap.getBoundingClientRect();
   for (const tr of tbody.rows) {
     if (!tr.dataset.full) continue;
     const r = tr.getBoundingClientRect();
     if (r.bottom > view.top && r.top < view.bottom) {
       for (const b of tr.querySelectorAll('td button')) b.innerHTML = cell(ICONS[tr.dataset.i], VARIANTS[b.dataset.v]);
-    } else {
+    } else if (!tr.contains(opener)) {
       /* out of sight: empty it, and it is filled again when it comes near */
       delete tr.dataset.full;
       tr.innerHTML = blank(tr.dataset.i);
       near.unobserve(tr); near.observe(tr);
     }
   }
+  draw();
 }
-$('q').addEventListener('input', render);
-$('clear').addEventListener('click', () => { $('q').value = ''; render(); $('q').focus(); });
-let left = 0, top_ = 0;
-wrap.addEventListener('scroll', () => {
-  if (wrap.scrollLeft !== left || wrap.scrollTop !== top_) closePop();
-  left = wrap.scrollLeft; top_ = wrap.scrollTop;
-  wrap.classList.toggle('under', left > 0);
-  edges();
-}, { passive: true });
-$('main').addEventListener('change', () => { $('mainc').hidden = $('main').value !== 'custom'; repaint(); });
-$('mainc').addEventListener('input', repaint);
-for (const r of document.querySelectorAll('[name=accent]')) r.addEventListener('change', repaint);
-$('accentc').addEventListener('input', () => { $('custom').checked = true; repaint(); });
-function theme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('theme').setAttribute('aria-pressed', dark);
-}
-$('theme').addEventListener('click', () => theme(document.documentElement.dataset.theme !== 'dark'));
-$('anim').addEventListener('click', () => {
-  animate = !animate;
-  $('anim').setAttribute('aria-pressed', animate);
-  $('anim').textContent = animate ? 'Animation on' : 'Animation off';
-  stop(); if (open) show();
+/* Puts the state back into the radios, for changes that did not come from them. */
+function sync() { for (const n of ['view', 'weight', 'corners', 'tone']) document.querySelector(`[name=${n}][value="${S[n]}"]`).checked = true; }
+document.addEventListener('change', e => {
+  const { name, value } = e.target;
+  if (name === 'view') { S.view = value; closePanel(false); render(); layout(); }
+  else if (name === 'weight' || name === 'corners' || name === 'tone' || name === 'accent') { S[name] = value; repaint(); }
+  else if (name === 'speed') { S.speed = +value; show(); }
+  else if (name === 'plays') S.plays = value;
 });
+$('color').addEventListener('change', () => { S.color = $('color').value; $('mainc').hidden = S.color !== 'custom'; repaint(); });
+$('mainc').addEventListener('input', repaint);
+$('accentc').addEventListener('input', () => { $('custom').checked = true; S.accent = 'custom'; repaint(); });
+$('anim').addEventListener('change', () => { animate = $('anim').checked; stop(); show(); });
+
+function theme(dark) {
+  const root = document.documentElement;
+  root.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--ground').trim();
+  $('theme').setAttribute('aria-pressed', dark);
+  $('theme').innerHTML = `<span class="ico" aria-hidden="true">${own(dark ? 'sun' : 'moon')}</span>`;
+}
+$('theme').addEventListener('click', () => {
+  const next = () => theme(document.documentElement.dataset.theme !== 'dark');
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return next();
+  const r = $('theme').getBoundingClientRect(), s = document.documentElement.style;
+  s.setProperty('--x', r.left + r.width / 2 + 'px'); s.setProperty('--y', r.top + r.height / 2 + 'px');
+  document.startViewTransition(next);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.target.closest('input,select,textarea') && !panel.matches(':modal')) { e.preventDefault(); $('q').focus(); }
+  if (e.key !== 'Escape' || $('licence').matches(':popover-open')) return;
+  if (e.target === $('q') && $('q').value) { e.preventDefault(); search(''); }
+  else if (panel.open && !panel.classList.contains('inline')) { e.preventDefault(); closePanel(); }
+});
+
+/* Moves controls so that the DOM order stays the reading order at each width, and opens the inline panel. */
+function layout() {
+  const header = document.querySelector('header'), h1 = header.querySelector('h1');
+  if (tiny.matches) {
+    header.append(h1, $('theme'), $('search'));
+    $('tools').prepend($('showlab'), $('viewseg'), $('animlab'));
+  } else {
+    header.append(h1, $('search'), $('viewseg'), $('animlab'), $('theme'));
+    $('tools').prepend($('showlab'));
+  }
+  if (narrow.matches) $('scroll').append($('lic')); else $('side').append($('lic'));
+  closePanel(false);
+  if (!narrow.matches && S.view === 'gallery') {
+    if (S.icon === null) select(ORDERED.find(i => matches(i) && inFilter(i, S.filter)) ?? ORDERED[0]);
+    openPanel(null);
+  }
+}
+narrow.addEventListener('change', layout);
+tiny.addEventListener('change', layout);
 
 const params = new URLSearchParams(location.search);
 theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+if (params.get('view') === 'table') S.view = 'table';
+sync();
 render();
+layout();
+if (byName.has(params.get('icon'))) {
+  const i = byName.get(params.get('icon')), tile = tileOf(i);
+  select(i);
+  if (tile) { rove(tile); tile.scrollIntoView({ block: 'center' }); if (narrow.matches) openPanel(tile); }
+}
 /* ?export: names, keywords, the files and table rows, read by build.py and check.py from the dumped DOM. */
 if (params.has('export')) {
   const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
@@ -9553,6 +9848,45 @@ if (params.has('sheet')) sheet(params.get('sheet'));
 if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
 if (params.has('motion')) { document.documentElement.style.overflow = 'auto'; motion(params.get('motion')); }
 if (params.has('selftest')) selftest(params.get('selftest'));
+if (params.has('layout')) setTimeout(() => parent.postMessage({ layout: measure() }, '*'), 1000);
+
+/* ?layout: run inside a frame of the self-test. What is cut off, overlapping or too small at this width. */
+function measure() {
+  for (const s of gallery.querySelectorAll('section')) s.style.contentVisibility = 'visible';
+  const fails = [], w = innerWidth, min = w <= 320 ? 44 : 24;
+  const seen = e => e.checkVisibility() && e.getBoundingClientRect().width > 0;
+  const box = e => e.getBoundingClientRect();
+  const name = e => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''} "${(e.getAttribute('aria-label') || e.value || e.textContent).trim().slice(0, 30)}"`;
+  if (document.documentElement.scrollWidth > w || document.body.scrollWidth > w) fails.push(`sideways scroll ${document.body.scrollWidth}`);
+  for (const e of all$('header, #scroll, #tools, #side, .pbody, .phead, .pfoot'))
+    if (seen(e) && e.scrollWidth > e.clientWidth + 1) fails.push(`${name(e)} is wider than its box: ${e.scrollWidth} of ${e.clientWidth}`);
+  for (const e of all$('.nm, .pill, .phead h2, .btn, .seg label span, .nav span, h1'))
+    if (seen(e) && (e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 2 && e.clientHeight)) fails.push('cut off ' + name(e));
+  for (const t of tiles()) {
+    if (!seen(t)) continue;
+    const a = box(t);
+    for (const c of t.children) { const b = box(c); if (b.top < a.top - 1 || b.bottom > a.bottom + 1 || b.left < a.left - 1 || b.right > a.right + 1) fails.push('outside its tile ' + name(t)); }
+  }
+  const across = (list, what) => {
+    const found = list.filter(seen);
+    found.forEach((x, i) => found.slice(i + 1).forEach(y => {
+      const a = box(x), b = box(y);
+      if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) fails.push(`${what} overlap: ${name(x)} and ${name(y)}`);
+    }));
+  };
+  across([...document.querySelector('header').children], 'header');
+  across([...$('tools').children], 'toolbar');
+  across([...document.querySelector('.pbody').children], 'panel');
+  across([...document.querySelector('.phead').children], 'panel head');
+  if (panel.open) for (const e of all$('#panel button, #panel select, #panel input, #panel .seg, #panel #accents')) if (seen(e) && (box(e).right > box(panel).right + 1 || box(e).left < box(panel).left - 1)) fails.push('outside the panel ' + name(e));
+  /* A radio's or the switch's target is its label. */
+  for (const e of all$('button, select, input, textarea')) {
+    if (!seen(e) || e.closest('#licence')) continue;
+    const target = (e.matches('[type=radio]:not(.swatch), [type=checkbox]') && e.closest('label')) || e, b = box(target);
+    if (b.width < min - .5 || b.height < min - .5) fails.push(`target ${b.width.toFixed(0)}x${b.height.toFixed(0)} ${name(e)}`);
+  }
+  return [...new Set(fails)].slice(0, 6);
+}
 
 /* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
 function contact(names) {
@@ -9674,27 +10008,70 @@ async function selftest(only) {
   stage.remove();
   lap('animated');
 
-  iconRows().forEach(fill);
-  const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
-  check(labels === total, 'labels');
+  /* The page. */
+  const click = el => el.click();
+  const pick = (name, value) => { const r = document.querySelector(`[name=${name}][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
+  const key = (el, k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+  const nav = f => document.querySelector(`.nav[data-f="${f}"]`);
+  const count = f => +nav(f).lastElementChild.textContent;
+  const art = svgText => { const e = document.createElement('span'); e.innerHTML = svgText; return e.innerHTML; };
+  const names_ = list => list.map(e => ICONS[e.dataset.i].name).sort().join();
+
+  check(tiles().length === ICONS.length && ICONS.length === 483, 'tiles ' + tiles().length);
+  const brandTiles = tiles().filter(t => t.querySelector('.pill')), brandRows = iconRows().filter(t => t.querySelector('.pill'));
+  check(brandTiles.length === 156 && brandRows.length === 156 && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
+  const branded = n => !!tileOf(byName.get(n)).querySelector('.pill');
+  check(branded('github') && !branded('database') && !branded('edgepad'), 'which are brand');
+  check(tileOf(byName.get('github')).getAttribute('aria-label') === 'github, brand', 'brand accessible name');
+  check(count('general') === 323 && count('brand') === 156 && count('mine') === 4 && count('all') === 483, 'type counts');
+  for (const f of FILTERS) {
+    click(nav(f));
+    check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);
+  }
+  click(nav('all'));
+  select(byName.get('github'));
+  check(!$('bnote').hidden && !$('pbrand').hidden, 'panel brand note');
+  select(byName.get('database'));
+  check($('bnote').hidden && $('pbrand').hidden, 'panel general');
+
   const rows = () => iconRows().map(t => ICONS[t.dataset.i].name).join();
-  fire($('q'), 'podcast'); check(rows() === 'microphone', 'search: ' + rows());
-  fire($('q'), '');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
-  iconRows().forEach(fill);
+  const shown = () => tiles().map(t => ICONS[t.dataset.i].name).join();
+  search('podcast'); check(rows() === 'microphone' && shown() === 'microphone' && count('all') === 1, 'search: ' + shown());
+  search('');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
+  search('zzzz');
+  check(!$('empty').hidden && gallery.hidden && !tiles().length && $('empty').firstElementChild.textContent === 'No icon matches “zzzz”.', 'empty state');
+  click($('clear')); check($('empty').hidden && tiles().length === ORDERED.length, 'clear');
+  click(nav('c:Weather and time')); search('github');
+  check(/^No match in Weather and time\. \d+ in all icons\.$/.test($('empty').firstElementChild.textContent) && !$('showall').hidden, 'empty in filter: ' + $('empty').firstElementChild.textContent);
+  click($('showall')); check(S.filter === 'all' && tiles().length > 0, 'show all');
+  $('q').focus(); key($('q'), 'Escape'); check($('q').value === '' && tiles().length === ORDERED.length, 'Escape clears search');
 
-  fire($('q'), 'zzzz'); check(!$('empty').hidden && wrap.hidden && !iconRows().length, 'empty state');
-  $('clear').click(); check($('empty').hidden && iconRows().length === ORDERED.length, 'clear');
-  iconRows().forEach(fill);
+  /* one Tab stop, arrows by the real grid */
+  const stops = () => gallery.querySelectorAll('.tile[tabindex="0"]').length;
+  check(stops() === 1, 'one tab stop');
+  const list = tiles(), cols = getComputedStyle(list[0].parentNode).gridTemplateColumns.split(' ').length;
+  list[0].focus();
+  const step = (k, want) => { key(document.activeElement, k); check(document.activeElement === want && stops() === 1, 'key ' + k); };
+  step('ArrowRight', list[1]); step('ArrowDown', list[1 + cols]); step('ArrowUp', list[1]); step('ArrowLeft', list[0]);
+  step('End', list[list.length - 1]); step('Home', list[0]);
+  document.activeElement.blur();
 
-  /* play: one cell, then one row, never two rows */
-  const moving = () => tbody.querySelectorAll('td button:has(style)').length;
-  play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
-  play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
+  const moving = () => document.querySelectorAll('#gallery .tile:has(style), td button:has(style)').length;
+  play(tiles()[0]); check(moving() === 1, 'play tile');
+  play(tiles()[1]); check(moving() === 1, 'play one tile');
   stop(); check(moving() === 0, 'stop');
-  $('anim').click(); play(iconRows()[0].querySelector('td button')); check(moving() === 0, 'animation off');
-  $('anim').click(); check(animate, 'animation on again');
+  click($('anim')); play(tiles()[0]); check(!animate && moving() === 0, 'animation off');
+  click($('anim')); check(animate, 'animation on again');
 
-  const radio = value => { const r = document.querySelector(`[name=accent][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
+  /* a style change reaches the gallery and the panel */
+  select(ORDERED[0]);
+  pick('weight', 'bold'); pick('corners', 'sharp'); pick('tone', 'duotone');
+  const bsd = VARIANTS[variant()];
+  check(words(bsd) === 'bold sharp duo' && tiles().every(t => t.firstElementChild.innerHTML === art(svg(ICONS[t.dataset.i], ...bsd, 36))), 'style in gallery');
+  check($('styles').querySelector('[aria-pressed=true]').getAttribute('aria-label') === 'bold sharp duo' && preview.innerHTML.includes('stroke-width="2.5"'), 'style in panel');
+  click($('styles').querySelector('[data-v="0"]'));
+  check(S.weight === 'line' && document.querySelector('[name=weight]:checked').value === 'line', 'panel style reaches toolbar');
+
   const BLUE = '#2771e7';
   /* An accent reaches every duo and tri string, still and animated, at full strength, and changes no normal one. */
   for (const ic of SUBJECT) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
@@ -9702,56 +10079,98 @@ async function selftest(only) {
     if (v[2] === 'normal') check(s === svg(ic, ...v, 24, null, anim), 'accent changed normal ' + where);
     else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
   }
-  radio(BLUE);
+  pick('accent', BLUE);
+  check(tiles().every(t => !t.firstElementChild.innerHTML.includes(BLUE)), 'no accent in normal');
+  pick('tone', 'duotone');
+  check(tiles().every(t => t.firstElementChild.innerHTML.includes(BLUE)), 'accent in duo');
+  pick('tone', 'normal');
+
+  /* table */
+  pick('view', 'table');
+  check(!wrap.hidden && gallery.hidden && !panel.open, 'table view');
   iconRows().forEach(fill);
+  const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
+  check(labels === total, 'labels');
   check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] !== 'normal')), 'accent in table');
+  play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
+  play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
+  stop();
   wrap.scrollTop = 500; wrap.scrollLeft = 100;
   const at = [wrap.scrollTop, wrap.scrollLeft], t0 = performance.now();
-  radio(''); radio(BLUE);
+  pick('accent', ''); pick('accent', BLUE);
   const paintMs = (performance.now() - t0) / 2;
   check(wrap.scrollTop === at[0] && wrap.scrollLeft === at[1], 'scroll kept');
   wrap.scrollTop = 0; wrap.scrollLeft = 0; await wait(100);
 
-  /* popup */
+  const cells = () => { fill(iconRows()[0]); return iconRows()[0].querySelectorAll('td button'); };
+  cells()[1].focus(); cells()[1].click();
+  check(panel.open && panel.contains(document.activeElement), 'panel opens over the table');
+  check($('pname').textContent === ICONS[ORDERED[0]].name && variant() === 1, 'panel shows the cell');
+  key(document.activeElement, 'Escape');
+  check(!panel.open && document.activeElement === cells()[1], 'Esc returns focus');
+  cells()[0].click(); click($('close')); check(document.activeElement === cells()[0] && !panel.open, 'close button');
+
+  /* copy */
+  pick('view', 'gallery'); pick('tone', 'duotone');
+  check(panel.open && !gallery.hidden, 'back to gallery');
   const real = copy;
   let got;
   copy = async t => { got = t; return true; };
   const press = async id => { got = null; $(id).click(); await wait(10); };
-  const cells = () => { fill(iconRows()[0]); return iconRows()[0].querySelectorAll('td button'); };
   const first_ = ICONS[ORDERED[0]];
   const plain = s => s.replace(/(-[ckm]\d+)-[a-z0-9]{1,4}\b/g, '$1');
-  cells()[1].focus(); cells()[1].click();
-  check(pop.matches(':popover-open') && pop.contains(document.activeElement), 'popup opens');
-  check($('popname').textContent === `${first_.name}, line rounded duo`, 'popup name: ' + $('popname').textContent);
+  select(ORDERED[0]);
   check(preview.innerHTML.includes('<style>') && preview.innerHTML.includes(BLUE), 'preview');
+  const paintMain = value => { $('color').value = value; $('color').dispatchEvent(new Event('change')); };
   for (const [accent, main, size] of [['', null, 24], [BLUE, null, 48], [BLUE, '#ff0000', 48]]) {
-    fire($('main'), main ? 'custom' : 'auto', 'change'); if (main) fire($('mainc'), main);
-    radio(accent); $('size').value = size;
-    cells()[1].click();
-    const c = { main, accent: accent || null }, v = VARIANTS[1], tag = `${accent} ${main} ${size}`;
+    paintMain(main ? 'custom' : 'auto'); if (main) fire($('mainc'), main);
+    pick('accent', accent); $('size').value = size;
+    const c = { main, accent: accent || null }, v = VARIANTS[variant()], tag = `${accent} ${main} ${size}`;
     await press('still'); check(got === svg(first_, ...v, size, c), 'copied still ' + tag);
-    for (const mode of ['hover', 'once', 'loop']) {
-      $('plays').value = mode;
+    for (const m of ['hover', 'once', 'loop']) {
+      pick('plays', m);
       await press('animated');
       const first = got;
-      check(first !== svg(first_, ...v, size, c, { mode }) && plain(first) === svg(first_, ...v, size, c, { mode }), `copied ${mode} ${tag}`);
-      await press('animated'); check(got !== first, 'two copies share names ' + mode);
+      check(first !== svg(first_, ...v, size, c, { mode: m }) && plain(first) === svg(first_, ...v, size, c, { mode: m }), `copied ${m} ${tag}`);
+      await press('animated'); check(got !== first, 'two copies share names ' + m);
     }
   }
-  check($('animated').textContent === 'Copied' && $('live').textContent === `Copied animated ${first_.name}, line rounded duo`, 'announce: ' + $('live').textContent);
+  check($('animated').textContent === 'Copied' && $('plive').textContent === `Copied animated ${first_.name}, line rounded duo`, 'announce: ' + $('plive').textContent);
   copy = async () => false;
   await press('still');
-  check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(first_, ...VARIANTS[1], 48, colours()), 'refused');
-  document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-  check(!pop.matches(':popover-open') && document.activeElement === cells()[1], 'Esc returns focus');
-  cells()[0].click(); $('close').click(); check(document.activeElement === cells()[0] && !open, 'close button');
-  cells()[0].click(); cells()[2].click(); check(open.cell === cells()[2], 'popup moves');
-  closePop();
+  check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(first_, ...VARIANTS[variant()], 48, colours()), 'refused');
   copy = real;
-  fire($('main'), 'auto', 'change'); radio(''); $('size').value = 24; $('plays').value = 'hover';
+  paintMain('auto'); pick('accent', ''); pick('tone', 'normal'); pick('plays', 'hover'); $('size').value = 24;
+
+  /* contrast of every token pair, both themes */
+  const was = document.documentElement.dataset.theme;
+  for (const dark of [false, true]) {
+    theme(dark);
+    const token = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+    const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+    const ratio = (a, z) => { const [x, y] = [lum(token(a)), lum(token(z))].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+    const pairs = [['on-marker', 'marker', 4.5], ['ground', 'ink', 4.5]];
+    for (const bg of ['ground', 'surface', 'raised']) pairs.push(['ink', bg, 4.5], ['muted', bg, 4.5], ['border', bg, 3]);
+    for (const [a, z, least] of pairs) check(ratio(a, z) >= least, `contrast ${dark ? 'dark' : 'light'} ${a}/${z} ${ratio(a, z).toFixed(2)}`);
+  }
+  theme(was === 'dark');
+
+  /* layout, measured by the page itself inside a frame of each width */
+  for (const [width, height, query] of [[1440, 900, ''], [1440, 900, '&view=table'], [768, 1024, ''], [768, 1024, '&icon=github'], [320, 720, ''], [320, 720, '&icon=github'], [320, 720, '&view=table']]) {
+    const frame = document.createElement('iframe');
+    frame.style.cssText = `position:fixed;left:0;top:0;width:${width}px;height:${height}px;border:0`;
+    const found = await new Promise(done => {
+      const late = setTimeout(() => done(['no answer']), 120000);
+      addEventListener('message', e => { if (e.source === frame.contentWindow && e.data.layout) { clearTimeout(late); done(e.data.layout); } });
+      frame.src = location.href.split('?')[0] + '?layout&theme=light' + query;
+      document.body.append(frame);
+    });
+    check(!found.length, `layout ${width}${query}: ${found.join(' | ')}`);
+    frame.remove();
+  }
 
   lap('page');
-  near.disconnect(); tbody.innerHTML = ''; /* the page checks are done: no table to lay out between pictures */
+  near.disconnect(); closePanel(false); tbody.innerHTML = ''; gallery.innerHTML = ''; /* the page checks are done: nothing to lay out between pictures */
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 32; /* resized per picture below */
   const context = canvas.getContext('2d', { willReadFrequently: true });
