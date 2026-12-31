@@ -263,7 +263,7 @@
   {
     const dough = 'M12 2.8C13.5 2.8 15 3.8 17.5 5.2C20.3 6.9 22 9.5 22 12.4C22 17.4 17.5 21.2 12 21.2S2 17.4 2 12.4C2 9.5 3.7 6.9 6.5 5.2C9 3.8 10.5 2.8 12 2.8Z';
     const mouth = 'M10 14.6H14C14.6 14.6 14.3 15.6 13.8 16.2Q13 17.1 12 17.1T10.2 16.2C9.7 15.6 9.4 14.6 10 14.6Z';
-    const fold = (d, pts) => ({ line: d, shape: tube(pts, 1.1), move: 'fold', tone: 3 });
+    const fold = (d, pts) => ({ line: d, shape: tube(pts, 1.1), tone: 3 });
     add('bun', 'The bun squashes, puffs its cheeks and blinks', 'javascript runtime, dumpling, bao, package manager, node, bundler, face, fast',
       badge(dough, [
         fl(C(8.4, 11.8, 1.45), { move: 'eye', pivot: [12, 11.8] }),
