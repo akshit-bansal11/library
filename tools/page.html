@@ -62,6 +62,8 @@ tbody th b{display:block;font-weight:600;overflow-wrap:anywhere}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 tbody th small{font-size:12px;line-height:16px;color:var(--mut)}
 td.kw .clamp{font-size:13px;line-height:18px;color:var(--mut)}
+tbody tr.cat th{position:static;height:44px;padding:14px 0 4px;text-align:left;font-size:15px;font-weight:600}
+tr.cat span{position:sticky;left:24px}
 td button{display:grid;place-items:center;width:64px;height:72px;margin:0 auto;border:0;border-radius:6px;background:none;cursor:pointer;padding:0}
 td button:hover,td button:focus-visible,td button[aria-expanded=true]{background:var(--soft)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
@@ -135,6 +137,7 @@ header{padding:8px 16px;gap:6px 12px}thead th.name{padding-left:16px}tbody th bu
 <script>
 'use strict';
 /*ENGINE*/
+/*LIST*/
 /*ICONS*/
 
 const $ = id => document.getElementById(id);
@@ -158,7 +161,19 @@ document.querySelector('thead').innerHTML =
   '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
 const rowHead = (ic, r) => `<button type="button" aria-label="${ic.name}" aria-describedby="d${r}"><b>${ic.name}</b><small class="clamp" id="d${r}">${ic.does}</small></button>`;
 
+/* Table order: categories as they first appear in LIST (icon-list.txt), icons as listed. Icons not drawn yet are left out. */
+const byName = new Map(ICONS.map((ic, i) => [ic.name, i]));
+const GROUPS = new Map();
+for (const [name, category] of LIST) {
+  if (!GROUPS.has(category)) GROUPS.set(category, []);
+  if (byName.has(name)) GROUPS.get(category).push(byName.get(name));
+}
+const ORDERED = [...GROUPS.values()].flat();
+const iconRows = () => [...tbody.querySelectorAll('tr[data-i]')];
+
 const cell = (ic, v, anim = null) => svg(ic, ...v, 32, colours(), anim);
+/* A row without its cells; the name button keeps the row's height. */
+const blank = r => `<th scope="row">${rowHead(ICONS[r], r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
 function fill(tr) {
   if (tr.dataset.full) return;
   tr.dataset.full = 1;
@@ -167,8 +182,15 @@ function fill(tr) {
     `<td${edge(i)}><button type="button" data-v="${i}" aria-haspopup="dialog" aria-label="${ic.name}, ${words(v)}" title="${words(v)}">${cell(ic, v)}</button></td>`
   ).join('') + `<td class="kw"><span class="clamp">${ic.keys}</span></td>`;
 }
+/* Empties a row that left the view, unless it holds the focus or the popup's cell. */
+function empty(tr) {
+  if (!tr.dataset.full || tr.contains(document.activeElement) || (open && tr.contains(open.cell))) return;
+  if (playing && tr.contains(playing[0])) { playing = null; playKey = ''; }
+  delete tr.dataset.full;
+  tr.innerHTML = blank(tr.dataset.i);
+}
 /* Rows are filled only near the view: the full table has thousands of cells. */
-const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && fill(e.target)), { root: wrap, rootMargin: '300px' });
+const near = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? fill : empty)(e.target)), { root: wrap, rootMargin: '600px' });
 let playing = null, playKey = '';
 function stop() {
   if (!playing) return;
@@ -177,7 +199,7 @@ function stop() {
 }
 function play(target) {
   const tr = target.closest('tr'), b = target.closest('td button'), name = target.closest('th');
-  if (!b && !name) return stop();
+  if (!tr.dataset.i || (!b && !name)) return stop();
   const key = tr.dataset.i + ':' + (b ? b.dataset.v : 'row');
   if (key === playKey) return;
   stop();
@@ -194,15 +216,18 @@ tbody.addEventListener('focusout', stop);
 function render() {
   const q = $('q').value.trim().toLowerCase();
   closePop(false); near.disconnect(); playing = null; playKey = '';
-  tbody.innerHTML = ICONS.map((ic, r) => !(ic.name + ', ' + ic.keys).includes(q) ? '' :
-    `<tr data-i="${r}"><th scope="row">${rowHead(ic, r)}</th><td colspan="${VARIANTS.length + 1}"></td></tr>`).join('');
-  const found = tbody.rows.length;
-  $('count').textContent = q ? `${found} of ${ICONS.length} icons` : `${ICONS.length} icons`;
+  tbody.innerHTML = [...GROUPS].map(([category, ids]) => {
+    const hits = ids.filter(r => (ICONS[r].name + ', ' + ICONS[r].keys).includes(q));
+    return !hits.length ? '' : `<tr class="cat"><th colspan="${VARIANTS.length + 2}" scope="colgroup"><span>${category}</span></th></tr>` +
+      hits.map(r => `<tr data-i="${r}">${blank(r)}</tr>`).join('');
+  }).join('');
+  const found = iconRows().length;
+  $('count').textContent = q ? `${found} of ${ORDERED.length} icons` : `${ORDERED.length} icons`;
   wrap.hidden = !found; $('empty').hidden = !!found;
   $('empty').firstElementChild.textContent = `No icon matches “${$('q').value.trim()}”.`;
-  if (q) $('live').textContent = found ? `${found} of ${ICONS.length} icons` : 'No icon matches';
+  if (q) $('live').textContent = found ? `${found} of ${ORDERED.length} icons` : 'No icon matches';
   wrap.scrollTop = 0;
-  [...tbody.rows].forEach(tr => near.observe(tr));
+  iconRows().forEach(tr => near.observe(tr));
   edges();
 }
 
@@ -306,7 +331,7 @@ function repaint() {
     } else {
       /* out of sight: empty it, and it is filled again when it comes near */
       delete tr.dataset.full;
-      tr.innerHTML = `<th scope="row">${rowHead(ICONS[tr.dataset.i], tr.dataset.i)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
+      tr.innerHTML = blank(tr.dataset.i);
       near.unobserve(tr); near.observe(tr);
     }
   }
@@ -333,13 +358,15 @@ $('theme').addEventListener('click', () => theme(document.documentElement.datase
 const params = new URLSearchParams(location.search);
 theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 render();
-/* ?export: every file's text, read by build.py from the dumped DOM. */
+/* ?export: names, keywords, still files and table rows, read by build.py and check.py from the dumped DOM. */
 if (params.has('export')) {
   const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
   const out = document.createElement('script');
   out.type = 'application/json'; out.id = 'export';
-  out.textContent = JSON.stringify(ICONS.map(ic => [ic.name, VARIANTS.map(([w, c, t]) =>
-    [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t), svg(ic, w, c, t, 24, null, { mode: 'hover' })])]));
+  out.textContent = JSON.stringify({
+    icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) => [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t)])]),
+    rows: iconRows().map(tr => ICONS[tr.dataset.i].name)
+  });
   document.body.append(out);
 }
 if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
@@ -381,6 +408,7 @@ async function selftest() {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/NaN|undefined|§|\[object/.test(s);
   const total = ICONS.length * VARIANTS.length;
+  check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
 
   const all = ICONS.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
   const bad = all.filter(s => /id=|class=|mask|var\(|style/.test(s) || !parses(s));
@@ -423,22 +451,22 @@ async function selftest() {
   }
   stage.remove();
 
-  [...tbody.rows].forEach(fill);
+  iconRows().forEach(fill);
   const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
   check(labels === total, 'labels');
-  const rows = () => [...tbody.rows].map(t => ICONS[t.dataset.i].name).join();
+  const rows = () => iconRows().map(t => ICONS[t.dataset.i].name).join();
   fire($('q'), 'podcast'); check(rows() === 'microphone', 'search: ' + rows());
-  fire($('q'), '');        check(rows() === ICONS.map(i => i.name).join(), 'search reset');
-  [...tbody.rows].forEach(fill);
+  fire($('q'), '');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
+  iconRows().forEach(fill);
 
-  fire($('q'), 'zzzz'); check(!$('empty').hidden && wrap.hidden && !tbody.rows.length, 'empty state');
-  $('clear').click(); check($('empty').hidden && tbody.rows.length === ICONS.length, 'clear');
-  [...tbody.rows].forEach(fill);
+  fire($('q'), 'zzzz'); check(!$('empty').hidden && wrap.hidden && !iconRows().length, 'empty state');
+  $('clear').click(); check($('empty').hidden && iconRows().length === ORDERED.length, 'clear');
+  iconRows().forEach(fill);
 
   /* play: one cell, then one row, never two rows */
   const moving = () => tbody.querySelectorAll('td button:has(style)').length;
-  play(tbody.rows[0].querySelector('td button')); check(moving() === 1, 'play cell');
-  play(tbody.rows[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
+  play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
+  play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
   stop(); check(moving() === 0, 'stop');
 
   const radio = value => { const r = document.querySelector(`[name=accent][value="${value}"]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
@@ -450,7 +478,7 @@ async function selftest() {
     else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
   }
   radio(BLUE);
-  [...tbody.rows].forEach(fill);
+  iconRows().forEach(fill);
   check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] !== 'normal')), 'accent in table');
   wrap.scrollTop = 500; wrap.scrollLeft = 100;
   const at = [wrap.scrollTop, wrap.scrollLeft], t0 = performance.now();
@@ -464,30 +492,31 @@ async function selftest() {
   let got;
   copy = async t => { got = t; return true; };
   const press = async id => { got = null; $(id).click(); await wait(10); };
-  const cells = () => tbody.rows[0].querySelectorAll('td button');
+  const cells = () => { fill(iconRows()[0]); return iconRows()[0].querySelectorAll('td button'); };
+  const first_ = ICONS[ORDERED[0]];
   const plain = s => s.replace(/(-[ckm]\d+)-[a-z0-9]{1,4}\b/g, '$1');
   cells()[1].focus(); cells()[1].click();
   check(pop.matches(':popover-open') && pop.contains(document.activeElement), 'popup opens');
-  check($('popname').textContent === 'home, line rounded duo', 'popup name: ' + $('popname').textContent);
+  check($('popname').textContent === `${first_.name}, line rounded duo`, 'popup name: ' + $('popname').textContent);
   check(preview.innerHTML.includes('<style>') && preview.innerHTML.includes(BLUE), 'preview');
   for (const [accent, main, size] of [['', null, 24], [BLUE, null, 48], [BLUE, '#ff0000', 48]]) {
     fire($('main'), main ? 'custom' : 'auto', 'change'); if (main) fire($('mainc'), main);
     radio(accent); $('size').value = size;
     cells()[1].click();
     const c = { main, accent: accent || null }, v = VARIANTS[1], tag = `${accent} ${main} ${size}`;
-    await press('still'); check(got === svg(ICONS[0], ...v, size, c), 'copied still ' + tag);
+    await press('still'); check(got === svg(first_, ...v, size, c), 'copied still ' + tag);
     for (const mode of ['hover', 'once', 'loop']) {
       $('plays').value = mode;
       await press('animated');
       const first = got;
-      check(first !== svg(ICONS[0], ...v, size, c, { mode }) && plain(first) === svg(ICONS[0], ...v, size, c, { mode }), `copied ${mode} ${tag}`);
+      check(first !== svg(first_, ...v, size, c, { mode }) && plain(first) === svg(first_, ...v, size, c, { mode }), `copied ${mode} ${tag}`);
       await press('animated'); check(got !== first, 'two copies share names ' + mode);
     }
   }
-  check($('animated').textContent === 'Copied' && $('live').textContent === 'Copied animated home, line rounded duo', 'announce: ' + $('live').textContent);
+  check($('animated').textContent === 'Copied' && $('live').textContent === `Copied animated ${first_.name}, line rounded duo`, 'announce: ' + $('live').textContent);
   copy = async () => false;
   await press('still');
-  check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(ICONS[0], ...VARIANTS[1], 48, colours()), 'refused');
+  check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(first_, ...VARIANTS[1], 48, colours()), 'refused');
   document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   check(!pop.matches(':popover-open') && document.activeElement === cells()[1], 'Esc returns focus');
   cells()[0].click(); $('close').click(); check(document.activeElement === cells()[0] && !open, 'close button');
