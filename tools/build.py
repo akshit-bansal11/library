@@ -1,6 +1,7 @@
 """Build icons/index.html and each icon's SVG files. Standard library and an installed Chrome; same input, same output.
 
 Usage: python tools/build.py [name ...|all]
+       python tools/build.py --selftest
 """
 import html
 import json
@@ -87,8 +88,20 @@ def export():
     return json.loads(block[1])
 
 
+def selftest():
+    """The page's own checks; fails unless it says PASS."""
+    dom = run_chrome(PAGE.as_uri() + "?selftest", "--dump-dom", "--virtual-time-budget=600000", "--window-size=1600,1000")
+    block = re.search(r'<pre id="selftest">(.*?)</pre>', dom, re.S)
+    verdict = html.unescape(block[1]) if block else "selftest did not finish"
+    print(verdict)
+    if not verdict.startswith("selftest PASS"):
+        raise SystemExit(1)
+
+
 def main(wanted):
     page()
+    if wanted == ["--selftest"]:
+        return selftest()
     drawn = {name: variants for name, _, variants in export()["icons"]}
     names = list(drawn) if wanted in ([], ["all"]) else wanted
     for name in names:
