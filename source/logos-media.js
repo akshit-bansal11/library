@@ -57,26 +57,122 @@
     return { line: P(pts, 0, false), shape: s => list.map(f => f(s)).join(''), ...o };
   };
   const fl = (d, o = {}) => ({ fill: d, shape: d, ...o });
+
+  /* Joined strokes. The still picture cuts with evenodd, where overlaps turn back to ink, so it takes the union of all strokes.
+     A shape is a list of loops; `glyph` is strokes that move together. */
+  const inside = (shape, [x, y]) => shape.reduce((odd, l) => l.reduce((o, a, i) => {
+    const b = l[(i + 1) % l.length];
+    return (a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) ? !o : o;
+  }, odd), false);
+  const cross = (a, b, c, d) => {
+    const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], q = rx * sy - ry * sx;
+    if (Math.abs(q) < 1e-9) return null;
+    const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / q, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / q;
+    return t > 0 && t < 1 && u >= 0 && u <= 1 ? t : null;
+  };
+  const union = shapes => {
+    const segs = [];
+    shapes.forEach((shape, i) => shape.forEach(l => l.forEach((a, k) => {
+      const b = l[(k + 1) % l.length], cuts = [0, 1];
+      shapes.forEach((other, j) => j !== i && other.forEach(m => m.forEach((c, h) => {
+        const t = cross(a, b, c, m[(h + 1) % m.length]);
+        if (t !== null) cuts.push(t);
+      })));
+      cuts.sort((x, y) => x - y);
+      const at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      cuts.slice(1).forEach((t, h) => {
+        if (t - cuts[h] < 1e-7) return;
+        const mid = at((t + cuts[h]) / 2);
+        if (!shapes.some((other, j) => j !== i && inside(other, mid))) segs.push([at(cuts[h]), at(t)]);
+      });
+    })));
+    let d = '';
+    while (segs.length) {
+      const loop = segs.pop().slice();
+      for (;;) {
+        const end = loop[loop.length - 1];
+        let best = Math.hypot(end[0] - loop[0][0], end[1] - loop[0][1]), at = -1, flip = 0;
+        segs.forEach((g, i) => [0, 1].forEach(f => {
+          const q = Math.hypot(end[0] - g[f][0], end[1] - g[f][1]);
+          if (q < best) { best = q; at = i; flip = f; }
+        }));
+        if (at < 0) break;
+        loop.push(segs.splice(at, 1)[0][1 - flip]);
+      }
+      if (loop.length > 2) d += 'M' + loop.map(q => n(q[0]) + ' ' + n(q[1])).join('L') + 'Z';
+    }
+    return d;
+  };
+  /* the same band as `tube`, as points */
+  const band = (pts, w, s) => {
+    const h = w / 2;
+    const nrm = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+    const side = k => pts.map((p, i) => {
+      const u = i ? nrm(pts[i - 1], p) : nrm(p, pts[1]), v = i < pts.length - 1 ? nrm(p, pts[i + 1]) : u;
+      const m = k * h / Math.max(1 + u[0] * v[0] + u[1] * v[1], .5);
+      return [p[0] + (u[0] + v[0]) * m, p[1] + (u[1] + v[1]) * m];
+    });
+    const a = side(1), b = side(-1).reverse();
+    const cap = (c, from) => {
+      if (s) return [];
+      const t = Math.atan2(from[1] - c[1], from[0] - c[0]);
+      return [1, 2, 3, 4, 5, 6, 7].map(i => [c[0] + h * Math.cos(t - i * Math.PI / 8), c[1] + h * Math.sin(t - i * Math.PI / 8)]);
+    };
+    return [...a, ...cap(pts[pts.length - 1], a[a.length - 1]), ...b, ...cap(pts[0], b[b.length - 1])];
+  };
+  /* widths differ by a hair, so that no two edges lie on each other */
+  const glyph = (lines, o = {}) => ({ line: lines.map(l => P(l, 0, false)).join(''), pg: s => lines.map((l, i) => [band(l, (o.w || 2) + i * .006, s)]), ...o });
+  const oval = (x, y, rx, ry) => Array.from({ length: 32 }, (_, i) => [x + rx * Math.cos(i * Math.PI / 16), y + ry * Math.sin(i * Math.PI / 16)]);
+  /* a path or a point scaled about the middle of the tile */
+  const sp = (p, k) => [n(12 + (p[0] - 12) * k), n(12 + (p[1] - 12) * k)];
+  const scale = (d, k) => k === 1 ? d : d.replace(/([MLCQAZaz])([^MLCQAZaz]*)/g, (_, c, rest) => {
+    const v = (rest.match(/-?(\d*\.)?\d+/g) || []).map(Number), at = (x, i) => n(12 + (x - 12) * k);
+    if (c === 'a') return c + v.map((x, i) => [2, 3, 4].includes(i % 7) ? x : n(x * k)).join(' ');
+    if (c === 'A') return c + v.map((x, i) => [2, 3, 4].includes(i % 7) ? x : i % 7 < 2 ? n(x * k) : at(x)).join(' ');
+    return c + v.map(at).join(' ');
+  });
   const lineOf = d => ({ style: 'line', tone: d.tone || 2, move: d.move, pivot: d.pivot, ...(d.line !== undefined ? { line: d.line } : { fill: d.fill }) });
-  const cutOf = d => ({ d: d.shape, move: d.move || 'still', pivot: d.pivot || [12, 12] });
-  const inlay = d => ({ style: 'solid', tone: Math.max(2, d.tone || 2), tones: ['duotone', 'tritone'], move: d.move, pivot: d.pivot, solid: d.shape });
+  const form = (d, k = 1) => d.pg ? s => union(d.pg(s).map(shape => shape.map(l => l.map(q => sp(q, k))))) : s => scale(at(d.shape, s), k);
+  const pivotOf = (d, k) => sp(d.pivot || [12, 12], k);
+  /* With glyphs the still picture cuts one union, and the animation swaps it for the strokes, each with its own move. */
+  const cutsOf = (list, k = 1) => {
+    if (!list.some(d => d.pg)) return list.map(d => ({ d: form(d, k), move: d.move || 'still', pivot: pivotOf(d, k) }));
+    const all = s => union(list.flatMap(d => d.pg ? d.pg(s) : []).map(shape => shape.map(l => l.map(q => sp(q, k))))) +
+      list.filter(d => !d.pg).map(d => form(d, k)(s)).join('');
+    return [{ d: all, move: 'hide', pivot: [12, 12] },
+      ...list.map(d => ({ d: form(d, k), move: (d.move || 'still') + '_x', pivot: pivotOf(d, k), extra: true }))];
+  };
+  const inlay = (d, k = 1) => ({ style: 'solid', tone: Math.max(2, d.tone || 2), tones: ['duotone', 'tritone'], move: d.move, pivot: pivotOf(d, k), solid: form(d, k) });
   /* soft backing of the line styles in duo and tri */
   const plate = d => ({ style: 'line', body: d });
   /* a container with details: cut out of it in solid, filled again in the second tone in duo and tri */
   const badge = (o, list, more = {}) => [
     { style: 'line', line: o, body: o, ...more },
-    { style: 'solid', solid: o, cuts: list.map(cutOf), ...more },
-    ...list.map(lineOf), ...list.map(inlay)
+    { style: 'solid', solid: o, cuts: cutsOf(list), ...more },
+    ...list.map(lineOf), ...list.map(d => inlay(d))
   ];
   /* letters and marks that stand free in the line styles; solid is a tile with them cut out */
   const tiled = list => [
     plate(rect(2, 2, 22, 22, 6)),
     ...list.map(lineOf),
-    { style: 'solid', solid: rect(1, 1, 23, 23, 5.5), cuts: list.map(cutOf) },
-    ...list.map(inlay)
+    { style: 'solid', solid: rect(2, 2, 22, 22, 5.5), cuts: cutsOf(list, .8) },
+    ...list.map(d => inlay(d, .8))
   ];
-  const add = (name, does, keys, parts, moves = {}, act = 900) =>
-    icon({ name, does, src: 'own', keys, act, parts, moves: { still: [[0, {}], [act, {}]], ...moves } });
+  /* `_x` is a move for a swapped-in cut: hidden at both ends */
+  const add = (name, does, keys, parts, moves = {}, act = 900) => {
+    const all = { still: [[0, {}], [act, {}]], ...moves };
+    for (const [key, list] of Object.entries(all)) {
+      const out = list.map(([t, v, e]) => [t, { ...v, o: 1 }, e]);
+      const [first, last] = [list[0], list[list.length - 1]];
+      out[0] = [0, { ...first[1], o: 0 }, first[2]];
+      if (out[1][0] > 1) out.splice(1, 0, [1, { ...first[1], o: 1 }, first[2]]);
+      out[out.length - 1] = [act, { ...last[1], o: 0 }];
+      if (out[out.length - 2][0] < act - 1) out.splice(out.length - 1, 0, [act - 1, { ...last[1], o: 1 }]);
+      all[key + '_x'] = out;
+    }
+    all.hide = [[0, {}], [1, { o: 0 }], [act - 1, { o: 0 }], [act, {}]];
+    icon({ name, does, src: 'own', keys, act, parts, moves: all });
+  };
   /* rest, pulls back to a, lands past it at b, settles; starts at t and takes len */
   const spring = (a, b, t = 0, len = 500, act = 900) => [[0, {}], ...(t ? [[t, {}, 'io']] : []), [t + len * .35, a, 'io'], [t + len * .7, b, 'io'], [t + len, {}], ...(t + len < act ? [[act, {}]] : [])];
   const travel = (act, ...pts) => [[0, { o: 0 }], ...pts.map(([t, v]) => [t, { o: 1, ...v }]), [act, { o: 0 }]];
@@ -85,7 +181,7 @@
     const mark = poly([[10, 8], [15.5, 11], [10, 14]], .75);
     add('youtube', 'The play mark is pressed and a progress line runs under it', 'video, stream, watch, channel, google, creator, social, logo', [
       ...badge(rect(2, 4, 22, 18, 4.5), [fl(mark, { move: 'press', pivot: [12, 11] })]),
-      { extra: true, tone: 2, move: 'run', pivot: [3, 21.5], line: 'M3 21.5H21' }
+      { extra: true, tone: 2, move: 'run', pivot: [3, 21.5], line: 'M3 21.5H21', solid: 'M3 21.5H21', width: 1.75 }
     ], {
       press: spring({ s: .65 }, { s: 1.2 }, 0, 450, 1100),
       run: [[0, { o: 0 }], [1, { o: 0, sx: .02 }], [300, { o: 0, sx: .02 }], [320, { o: 1, sx: .02 }, 'io'], [900, { o: 1 }], [1080, { o: 0 }], [1100, { o: 0 }]]
@@ -118,11 +214,9 @@
   {
     const apple = x => `M${x} 5.75C${x + 1.25} 4.75 ${x + 3} 4.75 ${x + 3.75} 6C${x + 2.25} 7 ${x + 2.25} 9 ${x + 4} 9.75C${x + 3.25} 11.5 ${x + 2} 12.25 ${x + 1.25} 11.75Q${x} 11.25 ${x - 1.25} 11.75C${x - 2.5} 12.25 ${x - 4} 10 ${x - 4} 8C${x - 4} 5.5 ${x - 1.75} 4.5 ${x} 5.75Z`;
     const leaf = x => `M${x} 4.25C${x} 2.75 ${x + 1} 1.75 ${x + 2.25} 1.75C${x + 2.25} 3.25 ${x + 1.25} 4.25 ${x} 4.25Z`;
-    const stem = [[8.5, 14], [8.5, 19.5], [9, 20.75], [10.5, 21]];
     const tv = [
-      st(stem, { w: 2, move: 't', pivot: [9, 21] }),
-      st([[6.25, 15.75], [11.25, 15.75]], { w: 2, not: [[stem, 2]], move: 't', pivot: [9, 21] }),
-      st([[13.75, 15], [16.5, 20], [19.25, 15]], { w: 2, tone: 3, move: 'v', pivot: [16.5, 20] })
+      glyph([[[8.5, 14], [8.5, 19.5], [9, 20.75], [10.5, 21]], [[6.5, 15.75], [11, 15.75]]], { move: 't', pivot: [9, 21] }),
+      glyph([[[13.75, 15], [16.5, 20], [19.25, 15]]], { tone: 3, move: 'v', pivot: [16.5, 20] })
     ];
     const fruit = x => [fl(apple(x), { tone: 1, move: 'fruit', pivot: [x, 12] }), fl(leaf(x), { move: 'leaf', pivot: [x, 4] })];
     const moves = {
@@ -134,8 +228,7 @@
       tiled([...fruit(12), ...tv]), moves);
     add('apple-tv-plus', 'The plus spins open beside the apple above the tv letters', 'apple, television, streaming, subscription, shows, movies, premium, logo',
       tiled([...fruit(7), ...tv,
-        st([[14, 7], [21, 7]], { w: 2.25, not: [[[[17.5, 3.5], [17.5, 10.5]], 2.25]], tone: 2, move: 'plus', pivot: [17.5, 7] }),
-        st([[17.5, 3.5], [17.5, 10.5]], { w: 2.25, tone: 2, move: 'plus', pivot: [17.5, 7] })]),
+        glyph([[[14, 7], [21, 7]], [[17.5, 3.5], [17.5, 10.5]]], { w: 2.25, tone: 2, move: 'plus', pivot: [17.5, 7] })]),
       { ...moves, plus: [[0, {}, 'io'], [200, { s: .35, r: -45 }, 'io'], [520, { s: 1.12, r: 100 }, 'io'], [720, { r: 90 }], [721, {}], [900, {}]] });
   }
 
@@ -160,9 +253,9 @@
       { line: anvil, body: anvil, solid: anvil, cuts: [{ d: rect(9.5, 17.5, 15.5, 19.25), move: 'ring', pivot: [12, 21] }], move: 'ring', pivot: [12, 21] },
       { style: 'solid', tones: ['duotone', 'tritone'], tone: 2, solid: rect(9.5, 17.5, 15.5, 19.25), move: 'ring', pivot: [12, 21] },
       { ...hammer, fill: head },
-      { ...hammer, tone: 2, line: 'M13.5 5.9H20' },
-      { extra: true, tone: 2, move: 'left', line: 'M8 7L5 5M7.5 8H4' },
-      { extra: true, tone: 2, move: 'right', line: 'M15.5 7L18 4.5M16.5 8H20' }
+      { ...hammer, tone: 2, line: 'M13.5 5.9H20', solid: 'M13 5.9H20', width: 1.75 },
+      { extra: true, tone: 2, move: 'left', line: 'M8 7L5 5M7.5 8H4', solid: 'M8 7L5 5M7.5 8H4', width: 1.5 },
+      { extra: true, tone: 2, move: 'right', line: 'M15.5 7L18 4.5M16.5 8H20', solid: 'M15.5 7L18 4.5M16.5 8H20', width: 1.5 }
     ], {
       strike: [[0, { o: 0 }], [80, { o: 1, r: 15 }, 'in'], [230, { o: 1 }, 'out'], [360, { o: 1, r: 14 }, 'in'], [500, { o: 1 }, 'out'], [700, { o: 1, r: 13 }], [900, { o: 0 }]],
       ring: [[0, {}], [230, {}, 'out'], [280, { sy: .9 }, 'io'], [370, {}], [500, {}, 'out'], [550, { sy: .9 }, 'io'], [640, {}], [900, {}]],
@@ -203,8 +296,8 @@
     const stem = [[13.25, 22], [13.25, 10], ...cub([13.25, 10], [13.25, 8], [14.25, 7], [16.25, 7], 8).slice(1)];
     add('facebook', 'The f rises from the foot of the disc and its bar stretches across', 'meta, social, network, friends, page, share, follow, logo',
       badge(C(12, 12, 10), [
-        st(stem, { w: 2.5, shape: tube([[13.25, 21.6], ...stem.slice(1)], 2.5, true), move: 'rise', pivot: [13.25, 22] }),
-        st([[9.5, 13.25], [16.5, 13.25]], { w: 2.5, not: [[stem, 2.5]], move: 'bar', pivot: [13.25, 13.25] })
+        glyph([[[13.25, 20.75], ...stem.slice(1)]], { w: 2.5, move: 'rise', pivot: [13.25, 22] }),
+        glyph([[[9.5, 13.25], [16.5, 13.25]]], { w: 2.5, move: 'bar', pivot: [13.25, 13.25] })
       ]),
       { rise: [[0, {}, 'io'], [260, { sy: .5 }, 'io'], [560, { sy: 1.1 }, 'io'], [760, {}], [900, {}]],
         bar: [[0, {}, 'io'], [260, { y: 4.5, sx: .5 }, 'io'], [560, { y: -1.4, sx: .6 }, 'io'], [760, { sx: 1.3 }, 'io'], [900, {}]] });
@@ -220,10 +313,9 @@
 
   add('linkedin', 'The dot drops onto the i and the n arches over from it', 'jobs, career, professional, network, social, resume, work, logo',
     badge(rect(2, 2, 22, 22, 4), [
-      st([[7.25, 10.75], [7.25, 17.5]], { w: 2.5, move: 'land', pivot: [7.25, 17.5] }),
+      glyph([[[7.25, 10.75], [7.25, 17.5]]], { w: 2.5, move: 'land', pivot: [7.25, 17.5] }),
       fl(C(7.25, 7, 1.6), { tone: 3, move: 'drop', pivot: [7.25, 7] }),
-      st([[11.75, 10.75], [11.75, 17.5]], { w: 2.5, move: 'arch', pivot: [11.75, 17.5] }),
-      st([[11.75, 13.75], ...cub([11.75, 13.75], [11.75, 9.75], [17, 9.75], [17, 14], 10).slice(1), [17, 17.5]], { w: 2.5, not: [[[[11.75, 10.75], [11.75, 17.5]], 2.5]], move: 'arch', pivot: [11.75, 17.5] })
+      glyph([[[11.75, 10.75], [11.75, 17.5]], [[11.75, 13.75], ...cub([11.75, 13.75], [11.75, 9.75], [17, 9.75], [17, 14], 10).slice(1), [17, 17.5]]], { w: 2.5, move: 'arch', pivot: [11.75, 17.5] })
     ]),
     { drop: [[0, {}, 'out'], [200, { y: -2.75 }, 'in'], [380, { y: .6 }, 'out'], [500, {}], [900, {}]],
       land: [[0, {}], [360, {}, 'out'], [420, { sy: .8 }, 'io'], [540, {}], [900, {}]],
@@ -235,68 +327,66 @@
       const m = (a + 21) / 2;
       return [poly([[6, a], [7, a], [10, m], [10, 21], [6, 21]]), poly([[14, b], [18, b], [18, 21], [17, 21], [14, m]]), poly([[6, a], [10, a], [18, 21], [14, 21]])];
     };
+    const bars = (a, b) => {
+      const y = (top, x) => n(top + x * (21 - top) / 8);
+      return [poly([[6, y(a, 1)], [10, y(a, 5)], [10, 21], [6, 21]]), poly([[14, b], [18, b], [18, y(a, 7)], [14, y(a, 3)]]), poly([[6, a], [10, a], [18, 21], [14, 21]])];
+    };
     const rest = parts(3, 3), one = parts(11, 3), two = parts(3, 11);
-    const fold = i => [[0, {}, 'io'], [280, { m: one[i] }, 'io'], [520, {}, 'io'], [800, { m: two[i] }, 'io'], [1040, {}], [1100, {}]];
+    const fat = bars(3, 3), fatOne = bars(11, 3), fatTwo = bars(3, 11);
+    const when = (bold, g) => (s, b) => b === bold ? g(s) : '';
+    const fold = (i, bold, one, two) => [[0, {}, 'io'], [280, { m: when(bold, one[i]) }, 'io'], [520, {}, 'io'], [800, { m: when(bold, two[i]) }, 'io'], [1040, {}], [1100, {}]];
     add('netflix', 'The ribbon folds down the first post and then down the second', 'streaming, movies, series, shows, video, watch, binge, logo', [
       plate(rect(2, 2, 22, 22, 6)),
-      ...rest.map((d, i) => ({ line: d, solid: d, tone: i === 2 ? 2 : 1, move: 'f' + i }))
-    ], { f0: fold(0), f1: fold(1), f2: fold(2) }, 1100);
+      ...rest.map((d, i) => ({ line: when(false, d), solid: d, tone: i === 2 ? 2 : 1, move: 'f' + i })),
+      ...fat.map((d, i) => ({ style: 'line', fill: when(true, d), tone: i === 2 ? 2 : 1, move: 'g' + i }))
+    ], Object.fromEntries([0, 1, 2].flatMap(i => [['f' + i, fold(i, false, one, two)], ['g' + i, fold(i, true, fatOne, fatTwo)]])), 1100);
   }
 
   {
-    const up = t => spring({ y: -.9, sy: 1.03 }, { y: .4, sy: .94 }, t, 400, 1000);
-    const hs = [[4, 3], [4, 10.5]], u2 = [[14, 15.75], ...cub([14, 18.5], [14, 22.25], [20, 22.25], [20, 18.5], 12), [20, 15.75]];
+    const up = t => spring({ y: -2 }, { y: .5 }, t, 400, 1000);
+    const hump = (x, y, w, down) => cub([x, y], [x, y + (down ? 3.5 : -3.5)], [x + w, y + (down ? 3.5 : -3.5)], [x + w, y], 12);
+    const u = (x, move, tone) => glyph([[[x, 9], ...hump(x, 15.5, 3.5, true), [x + 3.5, 9]], [[x + 3.5, 15], [x + 3.5, 18.25]]], { w: 1.9, tone, move, pivot: [x + 1.75, 18] });
     add('hulu', 'The four letters rise in turn like levels', 'streaming, television, shows, movies, video, watch, series, logo',
       tiled([
-        st(hs, { w: 2, tone: 1, move: 'h', pivot: [7, 10.5] }),
-        st([...cub([4, 8], [4, 4.75], [10, 4.75], [10, 8], 12), [10, 10.5]], { w: 2, not: [[hs, 2]], tone: 1, move: 'h', pivot: [7, 10.5] }),
-        st([[14, 5.25], ...cub([14, 8], [14, 11.25], [20, 11.25], [20, 8], 12), [20, 5.25]], { w: 2, move: 'u', pivot: [17, 10.5] }),
-        st([[7, 13.25], [7, 21.25]], { w: 2, tone: 3, move: 'l', pivot: [7, 21.25] }),
-        st(u2, { w: 2, tone: 1, move: 'u2', pivot: [17, 21.25] })
+        glyph([[[2.25, 5], [2.25, 18.25]], [...hump(2.25, 12, 3.5), [5.75, 18.25]]], { w: 1.9, tone: 1, move: 'h', pivot: [4, 18] }),
+        u(8.75, 'u', 2),
+        glyph([[[15.25, 5], [15.25, 18.25]]], { w: 1.9, tone: 3, move: 'l', pivot: [15.25, 18] }),
+        u(18.25, 'u2', 1)
       ]), { h: up(0), u: up(180), l: up(360), u2: up(540) }, 1000);
   }
 
   {
     const swing = r => [[0, {}], [420, {}, 'io'], [860, { r }], [861, {}], [1000, {}]];
-    const m1 = [[4, 11], ...cub([4, 6.75], [4, 2.75], [12, 2.75], [12, 6.75], 12), [12, 11]];
-    const as = [[11.4, 14.5], [11.4, 21]], x1 = [[14.75, 14.5], [20.75, 21]];
+    const arch = x => [...cub([x, 11.5], [x, 7.5], [x + 3, 7.5], [x + 3, 11.5], 12), [x + 3, 16]];
+    const bowl = a => arc(12.25, 12.75, 2.25, a, a + 190, 16).map(([x, y]) => [x, n(12.75 + (y - 12.75) * 1.33)]);
     add('hbo-max', 'The m and a hop, then the strokes of the x swing across each other', 'max, streaming, movies, shows, series, warner, video, logo',
       tiled([
-        st(m1, { w: 2, tone: 1, move: 'm', pivot: [12, 11] }),
-        st([[12, 6.75], ...cub([12, 6.75], [12, 2.75], [20, 2.75], [20, 6.75], 12).slice(1), [20, 11]], { w: 2, not: [[m1, 2]], tone: 1, move: 'm', pivot: [12, 11] }),
-        st(arc(6.75, 17.75, 3, 90, 450), { w: 1.8, not: [[as, 1.8]], tone: 3, move: 'a', pivot: [7.25, 21] }),
-        st(as, { w: 1.8, tone: 3, move: 'a', pivot: [7.25, 21] }),
-        st(x1, { w: 2.25, move: 'x1', pivot: [17.75, 17.75] }),
-        st([[20.75, 14.5], [14.75, 21]], { w: 2.25, not: [[x1, 2.25]], move: 'x2', pivot: [17.75, 17.75] })
-      ]), { m: spring({ y: -1, sy: 1.03 }, { y: .4 }, 0, 360, 1000), a: spring({ y: -1.75 }, { y: .4 }, 200, 360, 1000), x1: swing(180), x2: swing(-180) }, 1000);
+        glyph([[[2, 9], [2, 16]], arch(2), arch(5)], { w: 1.9, tone: 1, move: 'm', pivot: [5, 16] }),
+        glyph([bowl(0), bowl(180), [[14.5, 9.25], [14.5, 16]]], { w: 1.9, tone: 3, move: 'a', pivot: [12.25, 16] }),
+        glyph([[[17.5, 9.5], [22, 15.75]]], { w: 2, move: 'x1', pivot: [19.75, 12.625] }),
+        glyph([[[22, 9.5], [17.5, 15.75]]], { w: 2, move: 'x2', pivot: [19.75, 12.625] })
+      ]), { m: spring({ y: -1.75 }, { y: .4 }, 0, 360, 1000), a: spring({ y: -1.75 }, { y: .4 }, 200, 360, 1000), x1: swing(180), x2: swing(-180) }, 1000);
   }
 
   {
     const g = (x, t, i) => {
       const stem = [[x + 4, 9], [x + 4, 16], ...cub([x + 4, 16], [x + 4, 19], [x + 1.5, 19], [x + .25, 17.75], 10).slice(1)];
-      return [
-        st(stem, { w: 1.9, tone: t, move: 'k' + i, pivot: [x + 2, 11] }),
-        st([[x + 4, 9.5], ...cub([x + 4, 9.5], [x + 2.75, 7.25], [x, 7.5], [x, 11], 8).slice(1), ...cub([x, 11], [x, 14.5], [x + 2.75, 14.75], [x + 4, 12.5], 8).slice(1)], { w: 1.9, not: [[stem, 1.9]], tone: t, move: 'k' + i, pivot: [x + 2, 11] })
-      ];
+      return glyph([stem, [[x + 4, 9.5], ...cub([x + 4, 9.5], [x + 2.75, 7.25], [x, 7.5], [x, 11], 8).slice(1), ...cub([x, 11], [x, 14.5], [x + 2.75, 14.75], [x + 4, 12.5], 8).slice(1)]], { w: 1.9, tone: t, move: 'k' + i, pivot: [x + 2, 11] });
     };
-    const oval = (rx, ry, turn) => `M${n(12 - rx)} 11a${rx} ${ry} 0 1 ${turn} ${n(2 * rx)} 0a${rx} ${ry} 0 1 ${turn} ${n(-2 * rx)} 0Z`;
-    const o = { line: oval(2, 3.25, 0), shape: oval(2.95, 4.2, 0) + oval(1.05, 2.3, 1), tone: 2, move: 'k1', pivot: [12, 11] };
+    const o = { line: 'M10 11a2 3.25 0 1 0 4 0a2 3.25 0 1 0 -4 0Z', pg: () => [[oval(12, 11, 2.95, 4.2), oval(12, 11, 1.05, 2.3)]], tone: 2, move: 'k1', pivot: [12, 11] };
     const click = t => [[0, {}], [t + 1, {}, 'out'], [t + 180, { y: -3, s: 1.05 }, 'in'], [t + 320, { y: .9 }, 'out'], [t + 430, {}], [1000, {}]];
     add('gog', 'The three letters lift and click back in one after another', 'games, store, galaxy, pc, gaming, library, drm, logo',
-      tiled([...g(2.5, 1, 0), o, ...g(17.5, 3, 2)]), { k0: click(0), k1: click(220), k2: click(440) }, 1000);
+      tiled([g(2.5, 1, 0), o, g(17.5, 3, 2)]), { k0: click(0), k1: click(220), k2: click(440) }, 1000);
   }
 
   {
     const s = [...cub([6.25, 9.5], [5, 8], [2.25, 8.5], [2.25, 10.75], 8), ...cub([2.25, 10.75], [2.25, 13], [6.5, 11.75], [6.5, 14], 8).slice(1), ...cub([6.5, 14], [6.5, 16.25], [3.25, 16.25], [2, 14.75], 8).slice(1)];
     const lit = t => spring({ s: 1.1, y: -.75 }, { s: .96 }, t, 360, 1000);
-    const kv = [[10, 5], [10, 16]], y1 = [[17, 9], [19.25, 15.5]];
     add('sky', 'A light sweeps through the three letters, each swelling as it passes', 'television, broadcast, sport, news, broadband, satellite, streaming, logo', [
       ...tiled([
-        st(s.map(([x, y]) => [n(x + .25), y]), { w: 2, tone: 1, move: 's', pivot: [4.5, 12] }),
-        st(kv, { w: 2, move: 'k', pivot: [11.75, 12] }),
-        st([[14, 9], [10, 12.5], [14, 16]], { w: 2, not: [[kv, 2]], move: 'k', pivot: [11.75, 12] }),
-        st(y1, { shape: 'M16 9H18.1L19.5 13.25L20.6 9H22.5L19.25 20.25H17.25L18.4 16.25Z', tone: 3, move: 'y', pivot: [19.25, 12] }),
-        st([[21.5, 9], [19.25, 15.5], [17.75, 19.75]], { shape: '', tone: 3, move: 'y', pivot: [19.25, 12] })
+        glyph([s.map(([x, y]) => [n(x + .25), y])], { tone: 1, move: 's', pivot: [4.5, 12] }),
+        glyph([[[10, 5], [10, 16]], [[14, 9], [10.25, 12.5], [14, 16]]], { move: 'k', pivot: [11.75, 12] }),
+        glyph([[[17, 9], [19.5, 15.75]], [[21.75, 9], [19.25, 16], [17.75, 19.75]]], { tone: 3, move: 'y', pivot: [19.25, 12] })
       ]),
       { extra: true, tone: 2, move: 'glint', fill: 'M2.5 2.5L3.25 4.25L5 5L3.25 5.75L2.5 7.5L1.75 5.75L1 5L1.75 4.25Z' }
     ], { s: lit(60), k: lit(300), y: lit(540), glint: travel(1000, [60, {}], [500, { x: 10, y: -1 }], [860, { x: 18, s: 1.1 }]) }, 1000);
@@ -307,11 +397,11 @@
     add('prime-video', 'The smile arrow reaches under the play mark', 'amazon, prime, streaming, movies, shows, video, watch, logo',
       tiled([
         fl(poly([[9, 3.5], [16.5, 8], [9, 12.5]], 1), { tone: 1, move: 'go', pivot: [12, 8] }),
-        st(smile, { cut: smile.filter(q => q[0] <= 17.6), move: 'grin', pivot: [3, 15.75] }),
-        st([[16.5, 16], [21, 15.75], [20.5, 20.25]], { shape: poly([[21.75, 15.25], [20.25, 20.25], [16.25, 15.5]], .5), move: 'grin', pivot: [3, 15.75] })
+        glyph([smile.filter(q => q[0] <= 17.6)], { w: 2.25, line: P(smile, 0, false), move: 'grin', pivot: [11.5, 15.75] }),
+        { line: 'M16.5 16L21 15.75L20.5 20.25', pg: () => [[[[21.75, 15.25], [20.25, 20.25], [16.25, 15.5]]]], move: 'grin', pivot: [11.5, 15.75] }
       ]),
-      { grin: [[0, {}, 'io'], [280, { sx: .62, sy: .9 }, 'io'], [600, { sx: 1.02, sy: 1.02 }, 'io'], [820, {}], [900, {}]],
-        go: [[0, {}], [260, {}, 'io'], [420, { x: -1.5 }, 'io'], [640, { x: 2 }, 'io'], [860, {}], [900, {}]] });
+      { grin: [[0, {}, 'io'], [320, { sy: 1.3 }, 'io'], [560, { sy: .85 }, 'io'], [720, { sy: 1.08 }, 'io'], [860, {}], [900, {}]],
+        go: [[0, {}], [160, {}, 'io'], [330, { y: 1.5 }, 'io'], [520, { y: -.5 }, 'io'], [700, {}], [900, {}]] });
   }
 
   {
@@ -350,21 +440,19 @@
 
   {
     const shield = poly([[3.5, 2], [20.5, 2], [20.5, 18], [12, 22], [3.5, 18]], 1.5);
-    const spine = [[8.75, 6], [8.75, 15.5]];
-    const bar = (y, i) => st([[8.75, y], [i === 1 ? 14.25 : 15.5, y]], { w: 2, not: [[spine, 2]], move: 'b' + i, pivot: [8.75, y] });
+    const bar = (y, i) => glyph([[[8.75, y], [i === 1 ? 14.25 : 15.5, y]]], { move: 'b' + i, pivot: [8.75, y] });
     const stack = t => [[0, {}], [t + 1, {}, 'io'], [t + 150, { sx: .15, y: -1 }, 'io'], [t + 340, { sx: 1.2 }, 'io'], [t + 470, {}], [900, {}]];
     add('epic-games', 'The strokes of the E stack up on the shield', 'games, store, launcher, unreal, fortnite, pc, gaming, logo',
-      badge(shield, [st(spine, { w: 2, tone: 3 }), bar(15.5, 0), bar(10.75, 1), bar(6, 2)]),
+      badge(shield, [glyph([[[8.75, 6], [8.75, 15.5]]], { tone: 3 }), bar(15.5, 0), bar(10.75, 1), bar(6, 2)]),
       { b0: stack(0), b1: stack(180), b2: stack(360) });
   }
 
   {
-    const l = [[7.75, 7], [12, 13]], r = [[16.25, 7], [12, 13]];
     add('hacker-news', 'The arms of the Y open wide and snap back as the Y hops', 'ycombinator, news, tech, startup, forum, developer, links, logo',
       badge(rect(2, 2, 22, 22, 2.5), [
-        st(l, { w: 2.25, move: 'left', pivot: [12, 13] }),
-        st(r, { w: 2.25, not: [[l, 2.25]], move: 'right', pivot: [12, 13] }),
-        st([[12, 13], [12, 17.5]], { w: 2.25, not: [[l, 2.25], [r, 2.25]], tone: 3, move: 'stem', pivot: [12, 17.5] })
+        glyph([[[7.75, 7], [12, 13]]], { w: 2.25, move: 'left', pivot: [12, 13] }),
+        glyph([[[16.25, 7], [12, 13]]], { w: 2.25, move: 'right', pivot: [12, 13] }),
+        glyph([[[12, 13], [12, 17.5]]], { w: 2.25, tone: 3, move: 'stem', pivot: [12, 17.5] })
       ]),
     { left: [[0, {}, 'io'], [230, { r: -32, y: 1.25 }, 'io'], [450, { r: 14, y: -1.5 }, 'io'], [640, { y: .4 }, 'io'], [800, {}], [900, {}]],
       right: [[0, {}, 'io'], [230, { r: 32, y: 1.25 }, 'io'], [450, { r: -14, y: -1.5 }, 'io'], [640, { y: .4 }, 'io'], [800, {}], [900, {}]],
@@ -430,14 +518,13 @@
   }
 
   {
-    const p = st([[9.5, 19], [9.5, 3], ...cub([9.5, 3], [15.5, 4.5], [18.25, 6], [18.25, 9.5], 10).slice(1), ...cub([18.25, 9.5], [18.25, 13], [14, 12.5], [14, 10], 8).slice(1), [14, 8]], { w: 2.25, tone: 1, move: 'stand', pivot: [9.5, 19] });
-    const sl = st([[7, 15], [3.5, 16.75], ...cub([3.5, 16.75], [1.25, 18], [4, 20], [8, 20], 8).slice(1)], { w: 2, move: 'sl', pivot: [9.5, 17.5] });
-    const sr = st([[13.5, 16], [17.5, 14.5], ...cub([17.5, 14.5], [23, 14], [23, 17], [19.5, 18], 10).slice(1), [13.5, 20.25]], { w: 2, move: 'sr', pivot: [12, 17.5] });
-    add('playstation', 'The P stands up and the S lies down under it', 'sony, console, games, gaming, ps5, controller, play, logo',
+    const p = glyph([[[9.5, 19], [9.5, 3], ...cub([9.5, 3], [15.5, 4.5], [18.25, 6], [18.25, 9.5], 10).slice(1), ...cub([18.25, 9.5], [18.25, 13], [14, 12.5], [14, 10], 8).slice(1), [14, 8]]], { w: 2.25, tone: 1, move: 'stand', pivot: [9.5, 19] });
+    const sl = glyph([[[7, 15], [3.5, 16.75], ...cub([3.5, 16.75], [1.25, 18], [4, 20], [8, 20], 8).slice(1)]], { move: 'give', pivot: [9.5, 17.5] });
+    const sr = glyph([[[13.5, 16], [17.5, 14.5], ...cub([17.5, 14.5], [23, 14], [23, 17], [19.5, 18], 10).slice(1), [13.5, 20.25]]], { move: 'give', pivot: [12, 17.5] });
+    add('playstation', 'The P leans back and springs upright while the S under it gives', 'sony, console, games, gaming, ps5, controller, play, logo',
       tiled([p, sl, sr]), {
-        stand: [[0, {}, 'io'], [250, { r: -28, sy: .8 }, 'io'], [520, { r: 8, sy: 1.04 }, 'io'], [700, { r: -3 }, 'io'], [820, {}], [900, {}]],
-        sl: [[0, {}, 'io'], [250, { sx: .5, y: -2 }, 'io'], [560, { sx: 1.02, y: .5 }, 'io'], [760, {}], [900, {}]],
-        sr: [[0, {}, 'io'], [300, { sx: .5, y: -2 }, 'io'], [620, { sx: 1.01, y: .5 }, 'io'], [820, {}], [900, {}]]
+        stand: [[0, {}, 'io'], [280, { r: -18 }, 'io'], [520, { r: 8 }, 'io'], [700, { r: -3 }, 'io'], [820, {}], [900, {}]],
+        give: [[0, {}], [350, {}, 'io'], [520, { y: 1.5 }, 'io'], [700, { y: -.5 }, 'io'], [840, {}], [900, {}]]
       });
   }
 
@@ -454,9 +541,9 @@
 
   {
     const a = cub([4.75, 19], [6.5, 12], [13, 5.5], [18.75, 4.75], 16), b = cub([19.25, 19], [17.5, 12], [11, 5.5], [5.25, 4.75], 16);
-    const inside = ([x, y]) => Math.hypot(x - 12, y - 12) <= 8.6;
+    const within = ([x, y]) => Math.hypot(x - 12, y - 12) <= 8.6;
     add('xbox', 'The two curved strokes sweep in and cross on the ball', 'microsoft, console, games, gaming, controller, gamepass, sphere, logo',
-      badge(C(12, 12, 10), [st(a, { w: 2.25, cut: a.filter(inside), move: 'a', pivot: [12, 12] }), st(b, { w: 2.25, cut: b.filter(inside), not: [[a, 3.4]], tone: 3, move: 'b', pivot: [12, 12] })]),
+      badge(C(12, 12, 10), [glyph([a.filter(within)], { w: 2.25, line: P(a, 0, false), move: 'a', pivot: [12, 12] }), glyph([b.filter(within)], { w: 2.256, line: P(b, 0, false), tone: 3, move: 'b', pivot: [12, 12] })]),
       { a: [[0, {}, 'io'], [300, { r: -48 }, 'io'], [620, { r: 12 }, 'io'], [800, {}], [900, {}]],
         b: [[0, {}, 'io'], [300, { r: 48 }, 'io'], [620, { r: -12 }, 'io'], [800, {}], [900, {}]] });
   }
