@@ -343,7 +343,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       { line: house, body: house,
         solid: s => P([[2.5, 9.5, 2], [12, 2, 2], [21.5, 9.5, 2], [21.5, 22, 2], [15, 22, .5], [15, 14, 1.5], [9, 14, 1.5], [9, 22, .5], [2.5, 22, 2]], s ? 0 : 1) },
       { tone: 2, line: (s, b) => P([[b ? 9 : 9.5, 21.5], [b ? 9 : 9.5, 14], [b ? 15 : 14.5, 14], [b ? 15 : 14.5, 21.5]], s ? 0 : 1.5, false) },
-      { tone: 2, tones: ['duotone', 'tritone'], solid: s => P([[9, 22], [9, 14], [15, 14], [15, 22]], s ? 0 : 1.5) },
+      { tone: 2, tones: ['duotone', 'tritone'], move: 'swing', pivot: [9.25, 14], solid: s => P([[9, 22], [9, 14], [15, 14], [15, 22]], s ? 0 : 1.5) },
       { tone: 2, solidTone: 3,
         line: (s, b) => b ? L([17.5, 3.5], [17.5, 6.5]) : P([[15.5, 5.5], [15.5, 3.5], [18, 3.5], [18, 7.5]], s ? 0 : .5, false),
         solid: s => P([[16, 2.5], [19, 2.5], [19, 7.53], [16, 5.16]], s ? 0 : .5) },
@@ -353,7 +353,8 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       { extra: true, tone: 2, solidTone: 1, style: 'solid', move: 'door', pivot: [9.25, 14], fill: s => box(9.25, 14, 14.75, 21.75, s ? 0 : 1) }
     ],
     moves: {
-      door: [[0, { o: 0 }], [30, { o: 1 }], [70, { o: 1 }, 'out'], [220, { sx: .55, k: 10 }, 'linear'], [310, { sx: .55, k: 10 }, 'in'], [420, {}, 'out'], [450, { o: 1 }], [500, { o: 0 }]]
+      door: [[0, { o: 0 }], [30, { o: 1 }], [70, { o: 1 }, 'out'], [220, { sx: .55, k: 10 }, 'linear'], [310, { sx: .55, k: 10 }, 'in'], [420, {}, 'out'], [450, { o: 1 }], [500, { o: 0 }]],
+      swing: [[0, {}], [70, {}, 'out'], [220, { sx: .55, k: 10 }, 'linear'], [310, { sx: .55, k: 10 }, 'in'], [420, {}], [500, {}]]
     }
   });
 }
@@ -454,7 +455,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     ],
     moves: {
       shackle: [[0, {}, 'out'], [150, { y: -.8, r: 16, sy: .8 }, 'io'], [270, { y: -.7, r: 14, sy: .82 }, 'in'], [330, { y: .8 }, 'io'], [420, {}], [500, {}]],
-      jolt: [[0, {}], [320, {}, 'out'], [360, { y: 1 }, 'io'], [430, { y: -.3 }, 'io'], [500, {}]],
+      jolt: [[0, {}], [320, {}, 'out'], [360, { y: .5 }, 'io'], [430, { y: -.3 }, 'io'], [500, {}]],
       snap: [[0, { o: 0 }], [325, { o: 0, y: 1 }, 'out'], [345, { o: 1 }], [420, { o: 1 }], [490, { o: 0, y: -.5 }], [500, { o: 0 }]]
     }
   });
@@ -521,7 +522,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
 }
 
 {
-  const pad = s => s ? 'M3.5 6H20.5L22.5 19.5H18L15.6 15.8H8.4L6 19.5H1.5Z'
+  const pad = s => s ? 'M4 6H20L21.75 19.5H18L15.6 15.8H8.4L6 19.5H2.25Z'
     : 'M7.5 6H16.5C19 6 20.4 7.6 20.9 10.2L21.9 15.8C22.3 18 21.2 19.5 19.6 19.5C18.4 19.5 17.6 18.8 16.8 17.6L15.6 15.8H8.4L7.2 17.6C6.4 18.8 5.6 19.5 4.4 19.5C2.8 19.5 1.7 18 2.1 15.8L3.1 10.2C3.6 7.6 5 6 7.5 6Z';
   const cross = s => P([[7, 8], [9, 8], [9, 9.75], [10.75, 9.75], [10.75, 11.75], [9, 11.75], [9, 13.5], [7, 13.5], [7, 11.75], [5.25, 11.75], [5.25, 9.75], [7, 9.75]], s ? 0 : .5);
   const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
@@ -571,20 +572,22 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
 }
 
 {
-  const dart = s => P([[21.5, 2.5], [2.5, 9.5], [11, 13], [14.5, 21.5]], s ? 0 : 1);
+  /* tip, wing and tail; sharp stops short, so its points stay inside */
+  const ends = s => s ? [[21, 3], [4, 9.5], [14.5, 20]] : [[21.5, 2.5], [2.5, 9.5], [14.5, 21.5]];
+  const dart = s => { const [t, w, b] = ends(s); return P([t, w, [11, 13], b], s ? 0 : 1); };
   const wind = [L([3.5, 15.5], [7.5, 11.5]), L([8.5, 20.5], [11.5, 17.5])];
   icon({
     name: 'send', does: 'The plane is thrown out at top right and comes back in from bottom left', src: 'own',
     keys: 'paper plane, submit, message, share, deliver, transfer, dispatch, email',
     parts: [
       { move: 'fly', parts: [
-        { line: dart, body: dart, solid: s => P([[21.5, 2.5], [2.5, 9.5], [10.25, 12.75]], s ? 0 : .75) },
-        { tone: 2, line: L([21.5, 2.5], [11, 13]), solid: s => P([[21.5, 2.5], [11.25, 13.75], [14.5, 21.5]], s ? 0 : .75) }
+        { line: dart, body: dart, solid: s => P([ends(s)[0], ends(s)[1], [10.25, 12.75]], s ? 0 : .75) },
+        { tone: 2, line: s => L(ends(s)[0], [11, 13]), solid: s => P([ends(s)[0], [11.25, 13.75], ends(s)[2]], s ? 0 : .75) }
       ] },
       ...wind.map((d, i) => ({ extra: true, tone: 2, solidTone: 1, move: 'w' + i, line: d, solid: d, width: 1.75 }))
     ],
     moves: {
-      fly: [[0, {}, 'out'], [80, { x: -2, y: 2 }, 'in'], [235, { x: 22, y: -22, s: .8 }], [236, { x: 22, y: -22, o: 0 }], [252, { x: -20, y: 20, o: 0 }], [262, { x: -18, y: 18 }, 'out'], [420, { x: 1.6, y: -1.6 }, 'io'], [500, {}]],
+      fly: [[0, {}, 'out'], [80, { x: -.5, y: .5 }, 'in'], [235, { x: 22, y: -22, s: .8 }], [236, { x: 22, y: -22, o: 0 }], [252, { x: -20, y: 20, o: 0 }], [262, { x: -18, y: 18 }, 'out'], [420, { x: .5, y: -.5 }, 'io'], [500, {}]],
       w0: [[0, { o: 0 }], [88, { o: 0, x: 2, y: -2 }, 'out'], [140, { o: 1 }], [250, { o: 1, x: -1, y: 1 }], [360, { o: 0, x: -2, y: 2 }], [500, { o: 0 }]],
       w1: [[0, { o: 0 }], [112, { o: 0, x: 2, y: -2 }, 'out'], [165, { o: 1 }], [270, { o: 1, x: -1, y: 1 }], [380, { o: 0, x: -2, y: 2 }], [500, { o: 0 }]]
     }
@@ -816,7 +819,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     });
   }
   {
-    const pts = s => s ? [[13, 4], [6, 13.5], [11, 13.5], [11, 20], [18, 10.5], [13, 10.5]]
+    const pts = s => s ? [[13, 4.5], [6, 13.5], [11, 13.5], [11, 19.5], [18, 10.5], [13, 10.5]]
       : [[13, 2.5], [4.5, 13.5], [11.5, 13.5], [11, 21.5], [19.5, 10.5], [12.5, 10.5]];
     const poly = (ids, closed) => s => P(ids.map(i => pts(s)[i]), s ? 0 : .75, closed);
     const full = poly([0, 1, 2, 3, 4, 5], true);
@@ -873,9 +876,9 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       name: 'plug', does: 'The plug meets the socket with a small spark', src: 'own',
       keys: 'connect, socket, outlet, power, plugin, electric, cord, integration',
       parts: [
-        { move: 'in', parts: [shell(pg), bar(L([1.5, 12], [4, 12]), { tone: 1 }, 2), bar(L([10.5, 10], [12.5, 10]), {}, 1.5), bar(L([10.5, 14], [12.5, 14]), {}, 1.5)] },
+        { move: 'in', parts: [shell(pg), bar(L([2.25, 12], [4, 12]), { tone: 1 }, 2), bar(L([10.5, 10], [12.5, 10]), {}, 1.5), bar(L([10.5, 14], [12.5, 14]), {}, 1.5)] },
         { tone: 2, parts: [shell(so, [], { tone: 2 })] },
-        bar(L([20.5, 12], [22.5, 12]), { tone: 1 }, 2),
+        bar(L([20.5, 12], [22.25, 12]), { tone: 1 }, 2),
         extra('spark', L([13, 6], [11.5, 3.5]) + L([14.5, 5], [15.5, 2.5]) + L([13, 18], [11.5, 20.5]) + L([14.5, 19], [15.5, 21.5]))
       ],
       moves: { in: [[0, {}, 'out'], [80, { x: -.4 }, 'in'], [200, { x: 2.5 }], [340, { x: 2.5 }, 'io'], [460, {}], [500, {}]], spark: flash(195, 370) }
@@ -964,13 +967,13 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     keys: 'programming, developer, html, source, script, brackets, development, markup',
     act: 800,
     parts: [
-      bar(pl([[7, 7], [2, 12], [7, 17]]), { tone: 1, move: 'l', body: 'M7 7L2 12L7 17Z' }),
-      bar(pl([[17, 7], [22, 12], [17, 17]]), { tone: 1, move: 'r', body: 'M17 7L22 12L17 17Z' }),
+      bar(pl([[7.5, 7], [2.75, 12], [7.5, 17]]), { tone: 1, move: 'l', body: 'M7.5 7L2.75 12L7.5 17Z' }),
+      bar(pl([[16.5, 7], [21.25, 12], [16.5, 17]]), { tone: 1, move: 'r', body: 'M16.5 7L21.25 12L16.5 17Z' }),
       bar(L([14, 4.5], [10, 19.5]), { move: 'sl' })
     ],
     moves: {
-      l: [[0, {}, 'io'], [180, { x: -.55 }, 'io'], [250, { x: -.55 }, 'io'], [470, { x: 1.75 }, 'io'], [640, { x: -.25 }, 'io'], [800, {}]],
-      r: [[0, {}, 'io'], [180, { x: .55 }, 'io'], [250, { x: .55 }, 'io'], [470, { x: -1.75 }, 'io'], [640, { x: .25 }, 'io'], [800, {}]],
+      l: [[0, {}, 'io'], [180, { x: -.4 }, 'io'], [250, { x: -.4 }, 'io'], [470, { x: 1.75 }, 'io'], [640, { x: -.25 }, 'io'], [800, {}]],
+      r: [[0, {}, 'io'], [180, { x: .4 }, 'io'], [250, { x: .4 }, 'io'], [470, { x: -1.75 }, 'io'], [640, { x: .25 }, 'io'], [800, {}]],
       sl: [[0, {}, 'io'], [200, { r: 14 }, 'io'], [270, { r: 14 }, 'io'], [490, { r: -14 }, 'io'], [660, { r: 3 }, 'io'], [800, {}]]
     }
   });
@@ -1012,13 +1015,13 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
   {
     const wheel = ins(L([12, 12.5], [12, 15]), S([[12, 12], [12, 15.5]], 2));
-    const w1 = 'M7 7Q12 3.5 17 7', w2 = 'M4.5 4Q12 -1 19.5 4';
+    const w1 = 'M7 7.25Q12 3.75 17 7.25', w2 = 'M4.5 4.5Q12 -.5 19.5 4.5';
     icon({
       name: 'air-mouse', does: 'The hand-held mouse tilts while its waves pulse outward one after the other', src: 'own',
       keys: 'remote, gyroscope, motion, wireless, pointer, presenter, tilt, controller',
       parts: [
         { move: 'tilt', pivot: [12, 19], parts: framed(s => s ? 'M7.5 12.5Q12 5.5 16.5 12.5V18.5Q12 25.5 7.5 18.5Z' : box(7.5, 9, 16.5, 22, 4.5), [wheel]) },
-        bar(w1, { move: 'w1', pivot: [12, 5.25] }, 2), bar(w2, { move: 'w2', pivot: [12, 1.5] }, 2)
+        bar(w1, { move: 'w1', pivot: [12, 5.5] }, 2), bar(w2, { move: 'w2', pivot: [12, 2] }, 2)
       ],
       moves: {
         tilt: [[0, {}, 'io'], [120, { r: -14 }, 'io'], [280, { r: 14 }, 'io'], [400, { r: -4 }, 'io'], [480, {}], [500, {}]],
@@ -1070,10 +1073,10 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     });
   }
   {
-    const lap = rc(1.5, 4.5, 11.5, 14, 1.5), ph = rc(16, 8, 22.5, 20.5, 1.75);
+    const lap = rc(2, 4.5, 11.5, 14, 1.5), ph = rc(15.75, 8, 22.25, 20.5, 1.75);
     const shaft = L([4, 9.25], [9, 9.25]), head = pl([[7, 7.25], [9, 9.25], [7, 11.25]], .5);
     const acut = s => s ? 'M3.5 8.5H6.5V6.5L10 9.25L6.5 12V10H3.5Z' : 'M4 8.5H6.5V7Q6.75 6.5 7.5 7L9.75 8.75Q10.25 9.25 9.75 9.75L7.5 11.5Q6.75 12 6.5 11.5V10H4Q3.25 10 3.25 9.25T4 8.5Z';
-    const tile = rc(17.75, 12.5, 20.75, 15.5, .5);
+    const tile = rc(17.5, 12.5, 20.5, 15.5, .5);
     const go = { move: 'go', pivot: [6.5, 9.25] };
     icon({
       name: 'device-screen-share', does: 'The arrow travels from the laptop into the phone', src: 'own',
@@ -1081,15 +1084,15 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       parts: [
         shell(lap, [{ d: acut, ...go }]),
         { tone: 2, line: shaft, ...go }, { tone: 2, line: head, ...go }, { tone: 2, tones: DUO, solid: acut, ...go },
-        bar(L([1, 17.5], [11.5, 17.5]), { tone: 1 }, 2),
-        { tone: 2, parts: [shell(ph, [{ d: tile, move: 'land', pivot: [19.25, 14] }, { extra: true, d: acut, move: 'into', pivot: go.pivot }], { tone: 2 })] },
-        { tone: 2, style: 'line', move: 'land', pivot: [19.25, 14], fill: tile },
-        { tone: 1, tones: DUO, style: 'solid', move: 'land', pivot: [19.25, 14], solid: tile },
+        bar(L([1.75, 17.5], [11.5, 17.5]), { tone: 1 }, 2),
+        { tone: 2, parts: [shell(ph, [{ d: tile, move: 'land', pivot: [19, 14] }, { extra: true, d: acut, move: 'into', pivot: go.pivot }], { tone: 2 })] },
+        { tone: 2, style: 'line', move: 'land', pivot: [19, 14], fill: tile },
+        { tone: 1, tones: DUO, style: 'solid', move: 'land', pivot: [19, 14], solid: tile },
         { extra: true, tone: 2, style: 'solid', move: 'mid', fill: s => s ? 'M12 13.25H15V11.25L18.5 14L15 16.75V14.75H12Z' : 'M12 13.25H15V11.5L18.5 14L15 16.5V14.75H12Z' }
       ],
       moves: {
-        go: [[0, {}], [60, {}, 'io'], [330, { x: 12.5, y: 4.75, s: .7 }], [370, { o: 0, x: 12.5, y: 4.75, s: .7 }], [371, hid], [470, {}], [500, {}]],
-        into: [[0, hid], [60, { o: 1 }, 'io'], [330, { o: 1, x: 12.5, y: 4.75, s: .7 }], [370, { o: 0, x: 12.5, y: 4.75, s: .7 }], [500, hid]],
+        go: [[0, {}], [60, {}, 'io'], [330, { x: 12.25, y: 4.75, s: .7 }], [370, { o: 0, x: 12.25, y: 4.75, s: .7 }], [371, hid], [470, {}], [500, {}]],
+        into: [[0, hid], [60, { o: 1 }, 'io'], [330, { o: 1, x: 12.25, y: 4.75, s: .7 }], [370, { o: 0, x: 12.25, y: 4.75, s: .7 }], [500, hid]],
         mid: [[0, hid], [175, hid], [195, { o: 1, x: -.75, y: -.5 }], [215, { o: 1, x: .25 }], [235, { o: 0, x: .75, y: .25 }], [500, hid]],
         land: [[0, {}], [40, hid], [340, hid], [341, { s: 1.6 }, 'out'], [430, {}], [500, {}]]
       }
@@ -1099,7 +1102,8 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   /* D. Controls */
   {
     const pan = (x, move) => {
-      const bowl = s => s ? `M${x - 3.75} 13.5H${x + 3.75}L${x} 18Z` : `M${x - 3.75} 13.5H${x + 3.75}a3.75 3.75 0 0 1-7.5 0Z`;
+      /* sharp: a short lip, so the rim corners are square and their tips stay inside */
+      const bowl = s => s ? `M${x - 3.5} 13.5H${x + 3.5}V14.25L${x} 18L${x - 3.5} 14.25Z` : `M${x - 3.75} 13.5H${x + 3.75}a3.75 3.75 0 0 1-7.5 0Z`;
       return { move, parts: [bar(L([x, 7], [x, 13.5]), {}, 1.5), { solidTone: 2, line: bowl, body: bowl, solid: bowl }] };
     };
     icon({
@@ -1272,7 +1276,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     });
   }
   {
-    const main = s => s ? 'M10.5 4.5V13.5H19.5A9 9 0 1 1 10.5 4.5Z' : 'M10.5 5.5Q10.5 4.5 9.5 4.5A9 9 0 1 0 19.5 14.5Q19.5 13.5 18.5 13.5H11.5Q10.5 13.5 10.5 12.5Z';
+    const main = s => s ? 'M10.5 4.75V13.5H19.25A8.75 8.75 0 1 1 10.5 4.75Z' : 'M10.5 5.75Q10.5 4.75 9.5 4.8A8.75 8.75 0 1 0 19.25 14.5Q19.25 13.5 18.25 13.5H11.5Q10.5 13.5 10.5 12.5Z';
     const slice = s => s ? 'M13.5 2.5A8 8 0 0 1 21.5 10.5H13.5Z' : 'M13.5 3.5Q13.5 2.5 14.5 2.5A8 8 0 0 1 21.5 9.5Q21.5 10.5 20.5 10.5H14.5Q13.5 10.5 13.5 9.5Z';
     icon({
       name: 'usage', does: 'The slice slides out, swells a little and slides home', src: 'Lucide chart-pie, redrawn',
@@ -1683,7 +1687,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     const glass = s => s ? 'M12 4.5A5.75 5.75 0 0 0 8.5 14.75L9.5 16.5H14.5L15.5 14.75A5.75 5.75 0 0 0 12 4.5Z'
       : 'M12 4.5A5.75 5.75 0 0 0 8.5 14.75C9.2 15.3 9.5 15.8 9.5 16.5H14.5C14.5 15.8 14.8 15.3 15.5 14.75A5.75 5.75 0 0 0 12 4.5Z';
     const glint = 'M9.5 10.25A2.75 2.75 0 0 1 12 7.75';
-    const rays = [s => s ? L([12, .5], [12, 3]) : L([12, 1.25], [12, 2.5]), L([4, 2.75], [5.75, 4.5]), L([20, 2.75], [18.25, 4.5]), L([1.5, 10.25], [3.75, 10.25]), L([22.5, 10.25], [20.25, 10.25])];
+    const rays = [s => s ? L([12, .5], [12, 3]) : L([12, 1.75], [12, 2.25]), L([4, 2.75], [5.75, 4.5]), L([20, 2.75], [18.25, 4.5]), L([2, 10.25], [3.75, 10.25]), L([22, 10.25], [20.25, 10.25])];
     const ray = (ix, iy, over) => [
       [0, {}, 'out'],
       [160, { x: ix * 2, y: iy * 2, d: 2.05 }],
@@ -1940,7 +1944,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
 
   /* rocket */
   {
-    const hull = s => s ? 'M9 12Q12 4.5 22 2Q19.5 11.5 12 15Z' : 'M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2Z';
+    const hull = s => s ? 'M9 12Q12 4.5 21.5 2.5Q19.5 11.5 12 15Z' : 'M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2Z';
     const fin1 = s => s ? 'M8.5 12.5H3.5L6.5 7.5L12 7.5' : 'M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05';
     const fin2 = s => s ? 'M11.5 15.5V20.5L16.5 17.5V12' : 'M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5';
     const flame = s => s ? 'M4.5 16.5Q2.5 18.5 2 22Q5.5 21.5 7.5 19.5Q9 17.5 7.4 16.6Q6 15.75 4.5 16.5Z' : 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z';
@@ -1961,7 +1965,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         ] }
       ],
       moves: {
-        fly: [[0, {}, 'io'], [90, { x: -.5, y: .5 }, 'in'], [250, { x: 21, y: -21 }], [252, { x: 21, y: -21, o: 0 }], [268, { x: -19, y: 19, o: 0 }], [270, { x: -19, y: 19 }, 'out'], [430, { x: .8, y: -.8 }, 'io'], [500, {}]],
+        fly: [[0, {}, 'io'], [90, { x: -.5, y: .5 }, 'in'], [250, { x: 21, y: -21 }], [252, { x: 21, y: -21, o: 0 }], [268, { x: -19, y: 19, o: 0 }], [270, { x: -19, y: 19 }, 'out'], [430, { x: .4, y: -.4 }, 'io'], [500, {}]],
         fire: [[0, {}], [90, { s: .5 }, 'out'], [150, { s: 1.1 }], [200, { s: 1.05 }], [250, { s: 1.2 }], [300, { s: 1.05 }], [370, { s: 1.15 }], [450, { s: .8 }], [500, {}]]
       }
     });
@@ -2046,22 +2050,19 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   /* paperclip: a sheet rises into it from below and the clip grips it */
   {
     const inner = 'M16 6L7.6 14.6A2 2 0 0 0 10.4 17.4L18.8 8.8';
-    const outer = 'M18.8 8.8A4 4 0 1 0 13.2 3.2L4.8 11.8A6 6 0 1 0 13.3 20.2L21.6 11.7';
-    const sheet = s => P([[4.5, 21.5], [4.5, 13], [19.5, 13], [19.5, 21.5]], R(s, 1.5), false);
+    /* the inner loop further down its length, and a little back up for the spring */
+    const open = 'M16 6L6.8 15.4A2 2 0 0 0 9.6 18.2L18.8 8.8', over = 'M16 6L7.9 14.3A2 2 0 0 0 10.7 17.1L18.8 8.8';
+    const outer = 'M18.8 8.8A3.9 3.9 0 1 0 13.2 3.2L4.8 11.8A5.9 5.9 0 1 0 13.3 20.2L21.6 11.7';
     icon({
-      name: 'paperclip', does: 'A sheet rises into the clip from below, the clip grips it, and the sheet goes down', src: 'Lucide paperclip',
+      name: 'paperclip', does: 'The inner loop slides down to open the clip and springs closed', src: 'Lucide paperclip',
       keys: 'paperclip, attach, attachment, copy, paste, clipboard, clip, file',
-      act: 950,
+      act: 800,
       parts: [
-        { move: 'clip', pivot: [12, 12], parts: [
-          { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
-          { tone: 2, line: inner, solid: inner, width: 3 }
-        ] },
-        { extra: true, tone: 3, move: 'sheet', pivot: [12, 21.5], line: sheet, solid: sheet, width: 1.75 }
+        { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
+        { tone: 2, line: inner, solid: inner, width: 3, move: 'open' }
       ],
       moves: {
-        clip: [[0, {}], [280, {}, 'out'], [390, { sx: .92, sy: .96, y: .2 }, 'io'], [540, { sx: .92, sy: .96, y: .2 }, 'io'], [670, { sx: 1.02, sy: 1.01 }, 'io'], [790, {}], [950, {}]],
-        sheet: [[0, { o: 0 }], [49, { o: 0 }], [50, { o: 0, y: .5, sy: .2 }, 'out'], [120, { o: 1, y: .3, sy: .5 }, 'out'], [290, { o: 1, y: -.75, sy: 1.03 }, 'io'], [350, { o: 1, y: -.5 }], [410, { o: 1, y: -.25, sy: .97 }], [560, { o: 1, y: -.35, sy: .99 }, 'in'], [840, { o: 0, y: .5, sy: .2 }], [850, { o: 0 }], [950, { o: 0 }]]
+        open: [[0, {}], [80, {}, 'io'], [330, { m: open }, 'io'], [460, { m: open }, 'in'], [580, { m: over }, 'out'], [700, {}], [800, {}]]
       }
     });
   }
@@ -2255,10 +2256,10 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
 
   {
-    const body = poly([[2, 18.5], [10, 10.5], [13.5, 14], [5.5, 22]], 1.5);
-    const button = dot(7.75, 16.25, 1.25);
-    const beam = L([13.25, 10.75], [15.75, 8.25]);
-    const bt = { move: 'btn', pivot: [7.75, 16.25] };
+    const body = poly([[2.35, 18.15], [10.35, 10.15], [13.85, 13.65], [5.85, 21.65]], 1.5);
+    const button = dot(8.1, 15.9, 1.25);
+    const beam = L([13.6, 10.4], [16, 8]);
+    const bt = { move: 'btn', pivot: [8.1, 15.9] };
     icon({
       name: 'laser-pen', does: 'The button is pressed, the beam fires, and the dot flares', src: 'own',
       keys: 'laser pointer, pointer pen, presentation, beam, remote, red dot, stylus, present',
@@ -2274,7 +2275,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
       ],
       moves: {
         btn: [[0, {}, 'out'], [100, { s: .4 }, 'io'], [210, { s: 1.15 }, 'io'], [300, {}], [750, {}]],
-        kick: [[0, {}], [140, {}, 'out'], [200, { x: -.15, y: .15 }, 'io'], [340, {}], [750, {}]],
+        kick: [[0, {}], [140, {}, 'out'], [200, { x: -.05, y: .05 }, 'io'], [340, {}], [750, {}]],
         beam: [[0, {}], [140, {}, 'in'], [265, { d: 1.92 }], [280, { d: 2.04, o: 0 }], [320, { o: 0, d: 0 }], [345, { d: .08 }, 'out'], [510, {}], [750, {}]],
         land: [[0, {}], [250, {}, 'out'], [320, { s: 1.15 }, 'io'], [420, {}], [470, {}, 'out'], [550, { s: 1.35 }, 'io'], [670, { s: .94 }, 'io'], [750, {}]]
       }
@@ -2339,7 +2340,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   {
     /* a little inside the real centres, so a visiting shape stays off the edge */
     const spots = [[12, 6.75], [16, 17], [7.75, 17]];
-    const tri = poly([[12, 2.5], [17, 10.5], [7, 10.5]], 1.2);
+    const tri = s => P([[12, s ? 3 : 2.5], [17, 10.5], [7, 10.5]], R(s, 1.2));
     const squ = rect(3, 13.5, 10, 20.5, 1.5);
     const circle = s => C(17.25, 17, 3.75);
     /* each shape visits the other two places and comes home */
@@ -2546,7 +2547,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
 
   {
-    const top = poly([[12, 2.5], [21.5, 7.5], [12, 12.5], [2.5, 7.5]], 1.5);
+    const top = s => P([[12, 2.5], [s ? 20.75 : 21.5, 7.5], [12, 12.5], [s ? 3.25 : 2.5, 7.5]], R(s, 1.5));
     const chev = y => s => s ? L([3, y], [12, y + 4.75], [21, y]) : P([[3, y], [12, y + 4.75], [21, y]], 1.5, false);
     icon({
       name: 'layers', does: 'The top sheet lifts and the others follow', src: 'Lucide layers',
@@ -2695,7 +2696,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   {
     const phone = rect(3.5, 8, 12.5, 21.5, 2.25);
     const speaker = rect(6.5, 10, 9.5, 11.5, .75);
-    const arrow = s => 'M13 3A8 8 0 0 1 21 11' + L([18.5, 8.5], [21, 11], [22.75, 8]);
+    const arrow = s => 'M13 3A8 8 0 0 1 21 11' + L([18.5, 8.5], [21, 11], [22, 9.25]);
     icon({
       name: 'rotate-screen', does: 'The arrow sweeps as the phone turns flat and back', src: 'own',
       keys: 'orientation, auto rotate, landscape, portrait, turn phone, screen rotation, tilt, flip',
@@ -2760,20 +2761,20 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
 
   {
-    const cursor = poly([[9, 9], [21.5, 13.5], [16, 15.5], [14, 21.5]], 1);
-    const ticks = L([9, 1.5], [9, 5.5]) + L([1.5, 9], [5.5, 9]) + L([3.5, 3.5], [6.25, 6.25]) + L([14.5, 3.5], [11.75, 6.25]) + L([3.5, 14.5], [6.25, 11.75]);
+    /* sharp is drawn a little shorter, so its two acute tips stay inside */
+    const cursor = s => P(s ? [[9, 9], [19.8, 13], [15.25, 15], [13, 19.8]] : [[9, 9], [21.5, 13.5], [16, 15.5], [14, 21.5]], R(s, 1));
+    const ticks = L([9, 2.25], [9, 5.5]) + L([2.25, 9], [5.5, 9]) + L([4, 4], [6.25, 6.25]) + L([14, 4], [11.75, 6.25]) + L([4, 14], [6.25, 11.75]);
     icon({
-      name: 'pointer', does: 'The arrow draws back, darts to its place and clicks as the click marks burst', src: 'own',
+      name: 'pointer', does: 'The arrow dips towards its tip and the click marks flash outward and settle', src: 'own',
       keys: 'cursor, click, mouse pointer, select, arrow cursor, gestures, point, interact',
       act: 750,
       parts: [
-        { move: 'drawback', pivot: [21.5, 21.5], parts: [shape(cursor, { move: 'come', pivot: [9, 9] })] },
+        shape(cursor, { move: 'dip' }),
         ink(ticks, { move: 'click', pivot: [9, 9] }, 2)
       ],
       moves: {
-        drawback: [[0, {}, 'io'], [200, { x: .65, y: .65, s: .9 }, 'in'], [310, {}], [750, {}]],
-        come: [[0, {}], [290, {}, 'out'], [360, { s: .76 }, 'io'], [460, { s: 1.04 }, 'io'], [560, {}], [750, {}]],
-        click: [[0, {}, 'in'], [140, { s: .45, o: 0 }], [340, { s: .45, o: 0 }, 'out'], [370, { s: .65, o: 1 }, 'out'], [510, {}], [750, {}]]
+        dip: [[0, {}, 'in'], [130, { x: -1.25, y: -1.25 }, 'out'], [300, { x: .2, y: .2 }, 'io'], [420, {}], [750, {}]],
+        click: [[0, {}], [130, {}, 'io'], [200, { s: .65 }, 'out'], [360, { s: 1.04 }, 'io'], [480, {}], [750, {}]]
       }
     });
   }
@@ -3111,7 +3112,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
 
   {
-    const bubble = s => s ? 'M3 3.5H21V17H9L3 21.5Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
+    const bubble = s => s ? 'M3 3.5H21V17H9L3 20.9Z' : 'M6 3.5H18Q21 3.5 21 6.5V14Q21 17 18 17H9L4.5 20.5Q3 21.5 3 19.75V6.5Q3 3.5 6 3.5Z';
     const rows = [[8.5, 17], [12, 13.5]];
     const bar = (y, X) => s => box(7, y - .9, X, y + .9, s ? 0 : .9);
     add('feedback', 'The bubble stays while each line shrinks to its left end and writes out again, one after another', 'own', 'comment, review, opinion, suggestion, speech bubble, reply, report', [
@@ -3125,7 +3126,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
   {
     const bowl = 'M12 3C17.5 3 21.5 6.75 21.5 11.5S17.5 20 12 20Q10 20 ';
-    const round = s => bowl + (s ? '8 19L2 22L4.5 15.5' : '8.5 19.4L4.25 21.1Q2.25 21.9 2.9 20L4.5 16') + 'Q2.5 14 2.5 11.5C2.5 6.75 6.5 3 12 3Z';
+    const round = s => bowl + (s ? '8 19L2.75 21L4.5 15.5' : '8.5 19.4L4.25 21.1Q2.25 21.9 2.9 20L4.5 16') + 'Q2.5 14 2.5 11.5C2.5 6.75 6.5 3 12 3Z';
     const xs = [7.5, 12, 16.5];
     add('message', 'Three dots type inside the bubble', 'Lucide message-circle, redrawn', 'chat, typing, conversation, text, sms, comment, talk, reply', [
       { line: round, body: round, solid: round, cuts: xs.map((x, i) => ({ d: dot(x, 11.5, 1.5), move: 'd' + i })) },
@@ -3243,7 +3244,8 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
 
   {
-    const tri = poly([[12, 2.5], [22.5, 20.5], [1.5, 20.5]], 2.5);
+    /* sharp corners stop short, so their points stay inside */
+    const tri = s => P(s ? [[12, 3.25], [21.25, 20.5], [2.75, 20.5]] : [[12, 2.5], [22.5, 20.5], [1.5, 20.5]], s ? 0 : 2.5);
     const bar = s => box(10.75, 8.5, 13.25, 14.5, s ? 0 : 1.25), pt = dot(12, 17.25, 1.35);
     add('warning', 'The triangle rocks once from one base corner to the other while the mark hops and lands', 'Lucide triangle-alert', 'caution, danger, hazard, attention, crash, error, exclamation, risk', [
       { move: 'rock', pivot: [12, 20.5], parts: [
@@ -3289,7 +3291,7 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   }
 
   {
-    const almond = s => s ? 'M1.5 12C5 7 8.5 5 12 5S19 7 22.5 12C19 17 15.5 19 12 19S5 17 1.5 12Z'
+    const almond = s => s ? 'M2.1 12C5.4 7 8.7 5 12 5S18.6 7 21.9 12C18.6 17 15.3 19 12 19S5.4 17 2.1 12Z'
       : 'M2.4 11.2C5 7.2 8.3 5 12 5S19 7.2 21.6 11.2Q22.1 12 21.6 12.8C19 16.8 15.7 19 12 19S5 16.8 2.4 12.8Q1.9 12 2.4 11.2Z';
     const iris = C(12, 12, 4), pupil = C(12, 12, 2);
     const eye = (lid, look) => [
@@ -3306,9 +3308,9 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
         look: [[0, {}], [170, {}, 'io'], [250, { x: 3.5 }], [320, { x: 3.5 }, 'io'], [400, { x: -3 }, 'io'], [480, {}], [500, {}]] });
     const slash = L([4, 3], [20, 21]);
     /* two halves either side of the slash: a cut would spill outside the almond */
-    const low = s => s ? 'M7 6.4C5 7.8 3 10 1.5 12C5 17 8.5 19 12 19Q14.8 19 17 17.6Z'
+    const low = s => s ? 'M7 6.4C5.4 7.8 3.6 10 2.1 12C5.4 17 8.7 19 12 19Q14.8 19 17 17.6Z'
       : 'M7 6.4C5 7.8 3.6 9.3 2.4 11.2Q1.9 12 2.4 12.8C5 16.8 8.3 19 12 19Q14.8 19 17 17.6Z';
-    const high = s => s ? 'M10.5 5.1Q11.2 5 12 5C15.5 5 19 7 22.5 12Q21.3 13.8 19.8 15.1Z'
+    const high = s => s ? 'M10.5 5.1Q11.2 5 12 5C15.3 5 18.6 7 21.9 12Q20.9 13.8 19.8 15.1Z'
       : 'M10.5 5.1Q11.2 5 12 5C15.7 5 19 7.2 21.6 11.2Q22.1 12 21.6 12.8Q20.9 14 19.8 15.1Z';
     const shut = 'M2.5 11Q12 19 21.5 11' + L([6, 14], [4.5, 16.5]) + L([12, 15], [12, 18]) + L([18, 14], [19.5, 16.5]);
     add('eye-off', 'The slash pulls back, the eye looks and blinks, and the slash strikes again', 'Lucide eye-off, redrawn', 'hide, hidden, invisible, private, conceal, password, blind, unseen', [
@@ -5214,27 +5216,28 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   const travel = (act, ...pts) => [[0, { o: 0 }], ...pts.map(([t, v]) => [t, { o: 1, ...v }]), [act, { o: 0 }]];
 
 
-  /* Family tile of clion, intellij-idea, pycharm, webstorm: a tilted square behind, a rounded square in front (5..19),
-     two letters on the row y 8..13 (x 7.5..10.5 and 13.75..16.75) and a short bar at y 16.25. */
-  const family = (letters, more) => {
-    const corners = reach => [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + reach * Math.cos(a), 12 + reach * Math.sin(a)]; });
-    const ringOf = corner => corner.flatMap((a, i) => { const b = corner[(i + 1) % 4]; return Array.from({ length: 80 }, (_, j) => [n(a[0] + (b[0] - a[0]) * j / 80), n(a[1] + (b[1] - a[1]) * j / 80)]); });
-    const tips = (m, s, reach = s ? 11 : 11.3) => {
-      const corner = corners(reach), ring = ringOf(corner);
-      const out = p => Math.abs(p[0] - 12) > m || Math.abs(p[1] - 12) > m;
-      const from = ring.findIndex(p => !out(p)), loop = [...ring.slice(from), ...ring.slice(0, from)], runs = [];
-      let run = [];
-      for (const p of [...loop, loop[0]]) if (out(p)) run.push(p); else { if (run.length > 1) runs.push(run.filter((q, k) => k % 8 === 0 || k === run.length - 1 || corner.some(c => Math.hypot(q[0] - c[0], q[1] - c[1]) < .08))); run = []; }
-      return runs;
-    };
-    const front = (s, b) => rect(5, 5, 19, 19, 2.5)(s);
-    const slim = rect(5.5, 5.5, 18.5, 18.5, 2);
+  /* Bold strokes would close small letters, so bold fills a narrower shape of its own in their place.
+     `from` is the index of the first letter's line leaf in `parts`; a missing shape keeps the stroke. */
+  const bolden = (parts, from, shapes) => parts.flatMap((p, i) => {
+    const shape = shapes[i - from];
+    if (!shape) return [p];
+    const key = p.line !== undefined ? 'line' : 'fill';
+    return [{ ...p, [key]: (s, b) => b ? '' : at(p[key], s, b) },
+      { style: 'line', tone: p.tone, move: p.move, pivot: p.pivot, fill: (s, b) => b ? shape(s) : '' }];
+  });
+  /* Family tile of clion, intellij-idea, pycharm, webstorm: the tilted square behind shows only as four filled tips */
+  const family = letters => {
+    const K = [0, 1, 2, 3].map(i => { const a = (60 + i * 90) * Math.PI / 180; return [12 + 12.4 * Math.cos(a), 12 + 12.4 * Math.sin(a)]; });
+    const tips = gap => (s, bold) => K.map((k, i) => {
+      const ax = i % 2 ? 0 : 1, line = 12 + Math.sign(k[ax] - 12) * (7 + gap(bold));
+      const cut = q => { const t = (k[ax] - line) / (k[ax] - q[ax]); return [n(k[0] + (q[0] - k[0]) * t), n(k[1] + (q[1] - k[1]) * t)]; };
+      return P([cut(K[(i + 3) % 4]), [n(k[0]), n(k[1])], cut(K[(i + 1) % 4])], s ? 0 : .5);
+    }).join('');
+    const parts = badge(rect(5, 5, 19, 19, 2), letters).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: rect(5.25, 5.25, 18.75, 18.75, 2) } : p);
     return [
-      { style: 'line', tone: 3, move: 'back', line: (s, b) => b ? '' : tips(7, s).map(r => P(r, 0, false)).join(''),
-        /* bold has no room for an outline behind: only the corners, filled, 1 unit off the tile */
-        fill: (s, b) => b ? tips(9.25, s, 12.6).map(r => P(r, 0)).join('') : '' },
-      { style: 'solid', tone: 3, move: 'back', solid: s => tips(7.5, s, 12.3).map(r => P(r, 0)).join('') },
-      ...badge(front, letters, more).map(p => p.style === 'solid' && p.cuts ? { ...p, solid: slim } : p)
+      { style: 'line', tone: 3, move: 'back', fill: tips(b => b ? 2.25 : 1.75) },
+      { style: 'solid', tone: 3, move: 'back', solid: tips(() => 1.25) },
+      ...bolden(parts, 2, letters.map(d => s => form(d)(s)))
     ];
   };
   const hexagon = poly([[12, 2], [21, 7], [21, 17], [12, 22], [3, 17], [3, 7]], 1.5);
@@ -5249,14 +5252,29 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   const hop = (t, y = -1.5, len = 360) => spring({ y }, { y: .5 }, t, len);
   const rest = (...k) => [[0, {}], ...k, [900, {}]];
 
+  /* bold letters as filled shapes, t thick, with flat ends and no mitres */
+  const flat = (pts, r = .5) => s => P(pts, s ? 0 : r);
+  const T = 1.65;
+  const bC = (x, y, X, Y) => flat([[X, y], [x, y], [x, Y], [X, Y], [X, Y - T], [x + T, Y - T], [x + T, y + T], [X, y + T]]);
+  const bE = (x, y, X, Y) => { const m = (y + Y) / 2, h = T / 2; return flat([[x, y], [X, y], [X, y + T], [x + T, y + T], [x + T, m - h], [X - .3, m - h], [X - .3, m + h], [x + T, m + h], [x + T, Y - T], [X, Y - T], [X, Y], [x, Y]], .35); };
+  const bN = (x, y, X, Y) => flat([[x, y], [x + T, y], [X - T, Y - 3.4], [X - T, y], [X, y], [X, Y], [X - T, Y], [x + T, y + 3.4], [x + T, Y], [x, Y]], .25);
+  const bS = (x, y, X, Y) => { const m = (y + Y) / 2, h = T / 2; return flat([[X, y], [x, y], [x, m + h], [X - T, m + h], [X - T, Y - T], [x, Y - T], [x, Y], [X, Y], [X, m - h], [x + T, m - h], [x + T, y + T], [X, y + T]]); };
+  const bT = (x, y, X, Y) => { const c = (x + X) / 2, h = T / 2; return flat([[x, y], [X, y], [X, y + T], [c + h, y + T], [c + h, Y], [c - h, Y], [c - h, y + T], [x, y + T]], .35); };
+  const bV = (x, y, X, Y) => { const c = (x + X) / 2; return flat([[x, y], [x + 1.8, y], [c, Y - 3.2], [X - 1.8, y], [X, y], [c + 1, Y], [c - 1, Y]], .25); };
+  const bBox = (x, y, X, Y) => flat([[x, y], [X, y], [X, Y], [x, Y]], .4);
+
   /* aws */
   {
     const l = (pts, i, o = {}) => glyph(pts, { w: 1.75, move: 'l' + i, pivot: [[5, 9], [12.25, 9], [19, 9]][i], ...o });
-    add('aws', 'The three letters hop in turn and the smile arrow grins wider', 'amazon, cloud, web services, hosting, server, infrastructure, smile', free([
+    add('aws', 'The three letters hop in turn and the smile arrow grins wider', 'amazon, cloud, web services, hosting, server, infrastructure, smile', bolden(free([
       l([arc(5.25, 9.5, 2.1, 0, 360), [[7.35, 7], [7.35, 12]], [[3.25, 6.75], [5.75, 6.5], [7.35, 7.5]]], 0),
       l([[[9.5, 6.5], [10.9, 11.75], [12.25, 7.5], [13.6, 11.75], [15, 6.5]]], 1),
       l([[[21, 7], [18.25, 6.6], [17.25, 7.9], [18.25, 9.1], [20.25, 9.4], [21, 10.4], [19.9, 11.6], [17, 11.25]]], 2),
       glyph([cub([3, 15.5], [7.5, 20.25], [15, 20.25], [19.75, 16.75]), [[16.75, 15.75], [20.75, 15.75], [20.25, 19.5]]], { tone: 3, w: 1.75, move: 'grin', pivot: [3, 15.5] })
+    ]), 1, [
+      s => flat([[2, 4.5], [7.4, 4.5], [7.4, 12.8], [2, 12.8], [2, 7.9], [5.75, 7.9], [5.75, 6.15], [2, 6.15]])(s) + 'M3.65 9.55V11.15H5.75V9.55Z',
+      flat([[8.2, 4.5], [9.9, 4.5], [10.65, 9.6], [11.35, 4.5], [13.05, 4.5], [13.75, 9.6], [14.5, 4.5], [16.2, 4.5], [14.8, 12.8], [13.1, 12.8], [12.2, 7.8], [11.3, 12.8], [9.6, 12.8]], .25),
+      bS(17, 4.5, 22, 12.8)
     ]), { l0: hop(0), l1: hop(90), l2: hop(180), grin: rest([300, {}, 'io'], [440, { sx: .86, sy: .9 }, 'io'], [640, { sx: 1.07, sy: 1.14 }, 'io'], [800, {}]) });
   }
 
@@ -5279,9 +5297,12 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   {
     const o = poly([[12, 2], [21, 7], [21, 17], [12, 22], [3, 17], [3, 7]], 2);
     add('bash', 'The prompt is typed: a letter appears and the cursor steps along', 'shell, terminal, command line, console, unix, script, prompt, linux', [
-      ...badge(o, [
+      ...bolden(badge(o, [
         glyph([[[10.5, 8.5], [8, 8], [6.75, 9.5], [7.5, 11], [9.75, 12.25], [10.5, 14], [9, 15.5], [6.5, 15]], [[8.75, 6.25], [8.5, 17.25]]], { w: 1.5, move: 'd', pivot: [8.5, 12] }),
         glyph([[[12.75, 15.5], [15.75, 15.5]]], { w: 1.75, move: 'cur', pivot: [14, 15.5] })
+      ]), 2, [
+        s => bS(6, 7.6, 11.2, 16.4)(s) + bBox(7.8, 5.9, 9.4, 7.6)(s) + bBox(7.8, 16.4, 9.4, 18.1)(s),
+        bBox(12.8, 14.75, 17, 16.4)
       ]),
       { extra: true, style: 'line', tone: 2, move: 'typed', pivot: [14, 13], fill: C(14, 14.5, 1.5) },
       { extra: true, style: 'solid', solidTone: 2, move: 'typed', pivot: [14, 13], solid: C(14, 14.5, .01) }
@@ -5320,17 +5341,20 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   {
     const cee = glyph([arc(8.75, 12, 3.4, 135, 405).reverse()], { w: 2, move: 'c', pivot: [8.75, 12] });
     const plus = (y, i) => glyph([[[14.6, y], [18.4, y]], [[16.5, y - 1.9], [16.5, y + 1.9]]], { w: 1.6, move: 'p' + i, pivot: [16.5, y] });
+    const boldCee = s => 'M' + [...arc(8.4, 12, 3.9, 135, 405), ...arc(8.4, 12, 2.15, 405, 135)].map(p => p.join(' ')).join('L') + 'Z';
+    const boldPlus = y => { const x = 15.7, a = 2.4, h = .8; return flat([[x - h, y - a], [x + h, y - a], [x + h, y - h], [x + a, y - h], [x + a, y + h], [x + h, y + h], [x + h, y + a], [x - h, y + a], [x - h, y + h], [x - a, y + h], [x - a, y - h], [x - h, y - h]], .3); };
     /* C: the same letter, bigger and centred, in two halves hinged at its back */
     const half = (a0, a1, move) => glyph([arc(12.5, 12, 4.75, a0, a1)], { w: 2.5, move, pivot: [7.75, 12] });
     const jaw = r => rest([220, { r }, 'io'], [400, { r }, 'in'], [520, { r: -r * .15 }, 'out'], [640, {}]);
     add('c', 'The C opens like a jaw inside the hexagon and closes', 'c language, programming language, compiler, systems, native, code, letter',
       badge(hexagon, [half(270, 405, 'up'), half(135, 270, 'down')]), { up: jaw(-10), down: jaw(10) });
     add('c-plus-plus', 'The two plus signs count in one after the other beside the C', 'cpp, programming language, compiler, native, systems, code, plus',
-      badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]),
+      bolden(badge(hexagon, [cee, plus(8.5, 0), plus(15.5, 1)]), 2, [boldCee, boldPlus(8.6), boldPlus(15.4)]),
       { c: pop(0, 1.1), p0: rest([150, {}, 'io'], [300, { s: 1.45, r: 90 }, 'io'], [420, { r: 90 }]), p1: rest([420, {}, 'io'], [570, { s: 1.45, r: 90 }, 'io'], [690, { r: 90 }]) });
     const bar = (pts, move) => glyph([pts], { w: 1.5, move, pivot: [16, 12] });
     add('c-sharp', 'The four strokes of the sharp are struck one after another', 'csharp, dotnet, programming language, microsoft, code, hash, sharp',
-      badge(hexagon, [cee, bar([[14.75, 7.5], [14.25, 16.5]], 'v0'), bar([[18.25, 7.5], [17.75, 16.5]], 'v1'), bar([[12.75, 10.25], [19.5, 10.25]], 'h0'), bar([[12.75, 13.75], [19.5, 13.75]], 'h1')]),
+      bolden(badge(hexagon, [cee, bar([[14.75, 7.5], [14.25, 16.5]], 'v0'), bar([[18.25, 7.5], [17.75, 16.5]], 'v1'), bar([[12.75, 10.25], [19.5, 10.25]], 'h0'), bar([[12.75, 13.75], [19.5, 13.75]], 'h1')]), 2,
+        [boldCee, flat([[13.6, 7], [15.1, 7], [14.6, 17], [13.1, 17]], .3), flat([[17.2, 7], [18.7, 7], [18.2, 17], [16.7, 17]], .3), bBox(12.2, 9.4, 19.4, 10.9), bBox(12.2, 13.1, 19.4, 14.6)]),
       { c: pop(700, 1.08, 200), v0: hop(0, -1.7, 300), v1: hop(130, -1.7, 300), h0: spring({ x: -1.4 }, { x: .5 }, 300, 300), h1: spring({ x: -1.4 }, { x: .5 }, 430, 300) });
   }
 
@@ -5339,10 +5363,10 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
     family([
       glyph([arc(9.4, 10.5, 2.4, 135, 405).reverse()], { w: 1.6, move: 'a', pivot: [9, 10.5] }),
       glyph([[[14, 8], [14, 13], [16.75, 13]]], { w: 1.6, move: 'b', pivot: [15.25, 13] }),
-      glyph([[[8, 16.25], [11.75, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
+      glyph([[[7.75, 16.25], [11.5, 16.25]]], { w: 1.5, move: 'bar', pivot: [8, 16.25] })
     ]),
     { back: rest([200, { s: 1.02 }, 'io'], [300, { s: 1.02 }, 'in'], [460, { s: .97 }, 'io'], [580, {}]), a: pop(380), b: pop(520),
-      bar: rest([640, {}, 'io'], [740, { x: 4.5 }], [800, { x: 4.5 }, 'io'], [880, {}]) });
+      bar: rest([640, {}, 'io'], [740, { x: 4.75 }], [800, { x: 4.75 }, 'io'], [880, {}]) });
 
   /* cloudinary */
   {
@@ -5374,16 +5398,17 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   const ess = (x, w, y, Y) => { const m = (y + Y) / 2; return [[x + w, y + .7], [x + w * .65, y], [x + w * .25, y], [x, y + 1.2], [x, m - 1], [x + w * .25, m], [x + w * .75, m], [x + w, m + 1], [x + w, Y - 1.2], [x + w * .75, Y], [x + w * .35, Y], [x, Y - .7]]; };
   const letter = (lines, i, x, y) => glyph(lines, { w: 1.55, move: 'l' + i, pivot: [x, y] });
   add('css', 'The three letters hop up on the foot of the tile in turn', 'stylesheet, web, style, frontend, cascading, design, html',
-    badge(rect(2, 2, 22, 22, 2.5), [cee, ess, ess].map((f, i) => letter((s, b) => [b ? f(4.9 + i * 5.9, 2.4, 10.5, 18.25) : f(5 + i * 5.62, 2.75, 10.75, 18.25)], i, 6.4 + i * 5.62, 18))),
+    bolden(badge(rect(2, 2, 22, 22, 2.5), [cee, ess, ess].map((f, i) => letter([f(5 + i * 5.62, 2.75, 10.75, 18.25)], i, 6.4 + i * 5.62, 18))), 2,
+      [bC(4, 9.5, 8.6, 18.7), bS(9.7, 9.5, 14.3, 18.7), bS(15.4, 9.5, 20, 18.7)]),
     { l0: hop(0, -3, 450), l1: hop(150, -3, 450), l2: hop(300, -3, 450) });
 
   const ee = (x, w, y, Y) => [[[x + w, y], [x, y], [x, Y], [x + w, Y]], [[x, (y + Y) / 2], [x + w * .85, (y + Y) / 2]]];
   const en = (x, w, y, Y) => [[[x, Y], [x, y]], [[x, y], [x + w, Y]], [[x + w, Y], [x + w, y]]];
-  /* bold leaves the dot out and spreads narrower letters over the room it frees */
-  const word = (name, does, keys, frame, y, Y, list) => {
-    const spot = (s, b) => b ? '' : C(4.9, Y - .2, 1.15);
-    add(name, does, keys, badge(frame, [{ fill: spot, shape: spot, move: 'dot', pivot: [4.9, Y] },
-      ...list.map(([make, x, wide, narrow], i) => letter((s, b) => make(...(b ? narrow : wide), y, Y), i, x, Y))]), {
+  /* bold keeps the dot and gives the letters most of the tile */
+  const word = (name, does, keys, frame, y, Y, list, dot, bold) => {
+    const spot = C(4.9, Y - .2, 1.15);
+    add(name, does, keys, bolden(badge(frame, [{ fill: spot, shape: spot, move: 'dot', pivot: [4.9, Y] },
+      ...list.map(([make, x, wide], i) => letter(make(...wide, y, Y), i, x, Y))]), 2, [dot, ...bold]), {
       dot: rest([150, { y: -7 }, 'in'], [280, { sx: 1.35, sy: .7 }, 'out'], [400, {}]),
       l0: pop(330, 1.15), l1: pop(440, 1.15), l2: pop(550, 1.15)
     });
@@ -5391,9 +5416,11 @@ const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"
   const vee = (x, w, y, Y) => [[[x, y], [x + w / 2, Y]], [[x + w / 2, Y], [x + w, y]]];
   const tee = (x, w, y, Y) => [[[x, y], [x + w, y]], [[x + w / 2, y], [x + w / 2, Y]]];
   word('dotenv', 'The dot drops onto the foot of the tile and ENV types after it', 'environment variables, config, secrets, settings, env file, node, keys',
-    rect(2, 2, 22, 22, 2), 11, 18.25, [[ee, 8.6, [7.4, 2.4], [5.25, 2]], [en, 13.35, [11.9, 2.9], [10.5, 3]], [vee, 18.25, [16.75, 3], [16.5, 3]]]);
+    rect(2, 2, 22, 22, 2), 11, 18.25, [[ee, 8.6, [7.4, 2.4]], [en, 13.35, [11.9, 2.9]], [vee, 18.25, [16.75, 3]]],
+    bBox(3.8, 17, 5.5, 18.7), [bE(6.3, 9.3, 9.8, 18.7), bN(10.6, 9.3, 15, 18.7), bV(15.6, 9.3, 20.4, 18.7)]);
   word('dotnet', 'The dot drops in and the three letters type after it', 'net, microsoft, csharp, framework, runtime, platform, clr',
-    tile, 8.25, 15.75, [[en, 8.7, [7.4, 2.6], [5, 3]], [ee, 13.25, [12.1, 2.3], [11.25, 2]], [tee, 18.2, [16.4, 3.6], [16.25, 3.5]]]);
+    tile, 8.25, 15.75, [[en, 8.7, [7.4, 2.6]], [ee, 13.25, [12.1, 2.3]], [tee, 18.2, [16.4, 3.6]]],
+    bBox(3.8, 14.8, 5.5, 16.5), [bN(6.3, 7.5, 10.7, 16.5), bE(11.5, 7.5, 14.8, 16.5), bT(15.6, 7.5, 20.4, 16.5)]);
 
   /* database */
   {
@@ -9768,15 +9795,15 @@ async function selftest(only) {
   }));
   lap('switch');
   /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
-     LEAVES: icons whose animation is meant to leave the picture. */
-  const LEAVES = [];
+     LEAVES: icons whose animation is meant to leave the picture; only their still picture is checked. */
+  const LEAVES = ['rocket', 'send'];
   /* The sides (LTRB) with ink in the outermost half unit. */
   const onEdge = px => { const hit = new Set(); for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (px[(y * 96 + x) * 4 + 3] > 32) { if (x < 2) hit.add('L'); if (y < 2) hit.add('T'); if (x > 93) hit.add('R'); if (y > 93) hit.add('B'); } return [...hit].join(''); };
   const edges = [];
-  for (const ic of SUBJECT) if (!LEAVES.includes(ic.name)) await Promise.all(CORNERS.map(async k => {
+  for (const ic of SUBJECT) await Promise.all(CORNERS.map(async k => {
     const found = [], rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
     if (rest) found.push(`still:${rest}`);
-    for (const t of [40, 100, 160, 220, 280, 340, 400, 460]) { const hit = onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96)); if (hit) found.push(`${t}:${hit}`); }
+    for (const t of LEAVES.includes(ic.name) ? [] : [40, 100, 160, 220, 280, 340, 400, 460]) { const hit = onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96)); if (hit) found.push(`${t}:${hit}`); }
     if (found.length) edges.push(`${ic.name}(${k} ${found.join(' ')})`);
   }));
   check(!edges.length, 'ink on the edge');
