@@ -169,6 +169,9 @@
   /* a mark that is itself a stroke: the same centre line everywhere, at its real weight in solid */
   const pen = (d, width, o = {}) => ({ line: d, solid: d, width, ...o });
 
+  /* bold strokes at their own weight: one filled band per segment, as two in one path would open a hole */
+  const beads = (pts, w, o = {}) => pts.slice(1).map((p, i) => ({ style: 'line', fill: (s, b) => b ? tube([pts[i], p], w, s && !i, s && i === pts.length - 2)(false) : '', ...o }));
+
   /* `_x` is a move for a swapped-in cut: hidden at both ends */
   const add = (name, does, keys, parts, moves = {}, act = 900) => {
     const all = { still: [[0, {}], [act, {}]], ...moves };
@@ -306,14 +309,34 @@
 
   {
     const swoop = y => `M2.6 7.6C5.5 ${y} 9.5 7.5 12.3 9.5C14.3 11 15.1 12.4 14.7 13.8C14.1 15.8 11.5 16.7 8.8 16.4C6.3 16.1 4.5 14.9 4.6 13.6C4.7 12.7 6 12.3 7.6 12.25`;
-    const plus = 'M16.4 12.45H21.6M19 9.85V15.05';
+    const plus = 'M16.4 12.45H21.6M19 9.85V15.05', wide = 'M17.2 12.45H21.6M19.4 10.25V14.65';
+    const stem = 'M7.7 9.7V17.2M7.8 12.4C9.8 12.2 11.5 12.6 11.5 13.7Q11.5 14.2 11 14.3';
+    const thin = d => (s, b) => b ? '' : d;
+    const heavy = [
+      cub([2.6, 7.6], [5.5, 6.4], [9.5, 7.5], [12.3, 9.5], 10), cub([12.3, 9.5], [14.3, 11], [15.1, 12.4], [14.7, 13.8], 6),
+      cub([14.7, 13.8], [14.1, 15.8], [11.5, 16.7], [8.8, 16.4], 8), cub([8.8, 16.4], [6.3, 16.1], [4.5, 14.9], [4.6, 13.6], 8),
+      cub([4.6, 13.6], [4.7, 12.7], [6, 12.3], [7.6, 12.25], 6)
+    ].flatMap((q, i) => i ? q.slice(1) : q);
+    const bowl = cub([7.8, 12.4], [9.8, 12.2], [11.5, 12.6], [11.5, 13.7], 8);
+    const sway = { move: 'sway', pivot: [9, 13] };
+    const bend = [[0, {}, 'io'], [200, { m: thin(swoop(9)) }, 'io'], [420, { m: thin(swoop(3.5)) }, 'io'], [620, { m: thin(swoop(7.5)) }, 'io'], [780, {}], [900, {}]];
     add('disney-plus', 'The arc swings over the script D and the plus turns', 'disney, streaming, movies, shows, marvel, pixar, family, logo', [
       { style: 'line', body: 'M7.7 12.4C9.8 12.2 11.5 12.6 11.5 13.7Q11.5 16 7.7 16.3Z' },
-      pen(swoop(6.4), 1.2, { move: 'bend' }),
-      pen('M7.7 9.7V17.2M7.8 12.4C9.8 12.2 11.5 12.6 11.5 13.7Q11.5 14.2 11 14.3', 1.2, { tone: 3 }),
-      pen(plus, 1.1, { tone: 2, move: 'plus', pivot: [19, 12.45] })
+      { style: 'line', line: thin(swoop(6.4)), move: 'bend' },
+      { style: 'line', line: thin(stem), tone: 3 },
+      { style: 'line', line: thin(plus), tone: 2, move: 'plus', pivot: [19, 12.45] },
+      { style: 'solid', solid: swoop(6.4), width: 2, move: 'swing' },
+      { style: 'solid', solid: stem, width: 2, tone: 3 },
+      { style: 'solid', solid: wide, width: 1.8, tone: 2, move: 'plus', pivot: [19.4, 12.45] },
+      ...beads(heavy, 2.25, sway),
+      ...beads([[7.7, 9.7], [7.7, 17.2]], 2.25, { tone: 3 }),
+      ...beads(bowl, 2.25, { tone: 3 }),
+      ...beads([[17.3, 12.45], [21.5, 12.45]], 2.1, { tone: 2, move: 'plus', pivot: [19.4, 12.45] }),
+      ...beads([[19.4, 10.35], [19.4, 14.55]], 2.1, { tone: 2, move: 'plus', pivot: [19.4, 12.45] })
     ], {
-      bend: [[0, {}, 'io'], [200, { m: swoop(9) }, 'io'], [420, { m: swoop(3.5) }, 'io'], [620, { m: swoop(7.5) }, 'io'], [780, {}], [900, {}]],
+      bend,
+      swing: [[0, {}, 'io'], [200, { m: swoop(9) }, 'io'], [420, { m: swoop(3.5) }, 'io'], [620, { m: swoop(7.5) }, 'io'], [780, {}], [900, {}]],
+      sway: [[0, {}, 'io'], [200, { r: 5 }, 'io'], [420, { r: -5 }, 'io'], [620, { r: 2 }, 'io'], [780, {}], [900, {}]],
       plus: [[0, {}], [380, {}, 'out'], [560, { s: 1.02, r: 90 }, 'io'], [760, { s: .9, r: 90 }, 'io'], [860, { r: 90 }], [861, {}], [900, {}]]
     });
   }
@@ -322,11 +345,16 @@
     /* d drops the f inside the disc; the feet stay on the rim */
     const f = d => `M9.6 21.7A10 10 0 1 1 13.2 21.95V15.05H15.9L16.5 12H13.2V${n(10.9 + d)}C13.2 ${n(9.4 + d)} 13.9 ${n(8.7 + d)} 15.5 ${n(8.7 + d)}H16.6V${n(5.95 + d)}C16 ${n(5.8 + d)} 15.2 ${n(5.7 + d)} 14.5 ${n(5.7 + d)}C11.2 ${n(5.7 + d)} 9.6 ${n(7.6 + d)} 9.6 ${n(10.7 + d)}V12H7.5V15.05H9.6Z`;
     const inner = d => `M13.2 21.95V15.05H15.9L16.5 12H13.2V${n(10.9 + d)}C13.2 ${n(9.4 + d)} 13.9 ${n(8.7 + d)} 15.5 ${n(8.7 + d)}H16.6V${n(5.95 + d)}C16 ${n(5.8 + d)} 15.2 ${n(5.7 + d)} 14.5 ${n(5.7 + d)}C11.2 ${n(5.7 + d)} 9.6 ${n(7.6 + d)} 9.6 ${n(10.7 + d)}V12H7.5V15.05H9.6V21.7Z`;
+    const rim = 'M9.6 21.7A10 10 0 1 1 13.2 21.95';
+    const outline = d => (s, b) => b ? rim : f(d), solidF = d => (s, b) => b ? inner(d) : '';
+    const dip = g => [[0, {}, 'io'], [280, { m: g(2.5) }, 'io'], [560, { m: g(-1.2) }, 'io'], [740, { m: g(.4) }, 'io'], [880, {}], [900, {}]];
     add('facebook', 'The head of the f dips into the disc and springs back up', 'meta, social, network, friends, page, share, follow, logo', [
-      mark(f(0), { move: 'rise' }),
+      { style: 'line', line: outline(0), body: f(0), move: 'rise' },
+      { style: 'line', tone: 2, fill: solidF(0), move: 'drop' },
+      { style: 'solid', solid: f(0), move: 'whole' },
       /* the white of the f, soft, in tri */
       { style: 'solid', tones: ['tritone'], tone: 3, solid: inner(0), move: 'fill' }
-    ], Object.fromEntries([['rise', f], ['fill', inner]].map(([k, g]) => [k, [[0, {}, 'io'], [280, { m: g(2.5) }, 'io'], [560, { m: g(-1.2) }, 'io'], [740, { m: g(.4) }, 'io'], [880, {}], [900, {}]]])));
+    ], { rise: dip(outline), drop: dip(solidF), whole: dip(f), fill: dip(inner) });
   }
 
   add('instagram', 'The lens focuses and the flash dot lights', 'photo, camera, social, reels, stories, meta, picture, logo',
@@ -355,13 +383,26 @@
       return [`M6.5 ${a}H10.45L13.55 ${r}V${b}H17.55V22L13.5 21.65L10.45 ${l}V21.65L6.5 22Z`, `M6.5 ${a}L10.45 ${l}M13.55 ${r}L17.55 22`, `M6.5 ${a}H10.45L17.55 22L13.5 21.65Z`, posts];
     };
     const [out, edge, ribbon, posts] = N(2, 2);
+    /* bold: the posts, cut back from the ribbon */
+    const cut = (a, b) => {
+      const l = n(a + (21.65 - a) * 3.95 / 7 + 2.4), r = n(a + (22 - a) * 3.1 / 7.1 - 2.4);
+      return `M6.5 ${n(a + 2.4)}L10.45 ${l}V21.65L6.5 22ZM13.55 ${Math.min(b, r)}H17.55V19.6L13.55 ${r}Z`;
+    };
+    const lines = (a, b, i) => (s, bold) => bold ? '' : N(a, b)[i];
+    const heavy = (a, b, d) => (s, bold) => bold ? d(a, b) : '';
+    const band = (a, b) => N(a, b)[2], steps = g => [[0, {}, 'io'], [280, { m: g(8, 2) }, 'io'], [520, {}, 'io'], [800, { m: g(2, 8) }, 'io'], [1040, {}], [1100, {}]];
     const fold = i => [[0, {}, 'io'], [280, { m: N(8, 2)[i] }, 'io'], [520, {}, 'io'], [800, { m: N(2, 8)[i] }, 'io'], [1040, {}], [1100, {}]];
     add('netflix', 'The ribbon folds down the first post and then down the second', 'streaming, movies, series, shows, video, watch, binge, logo', [
-      { style: 'line', line: out, body: out, move: 'all' },
-      { style: 'line', line: edge, move: 'edge' },
+      { style: 'line', line: lines(2, 2, 0), body: out, move: 'all' },
+      { style: 'line', line: lines(2, 2, 1), move: 'edge' },
+      { style: 'line', fill: heavy(2, 2, cut), move: 'stubs' },
+      { style: 'line', tone: 2, fill: heavy(2, 2, band), move: 'strip' },
       { style: 'solid', solid: posts, move: 'posts' },
       { style: 'solid', tone: 2, solid: ribbon, move: 'ribbon' }
-    ], { all: fold(0), edge: fold(1), ribbon: fold(2), posts: fold(3) }, 1100);
+    ], {
+      all: steps((a, b) => lines(a, b, 0)), edge: steps((a, b) => lines(a, b, 1)), ribbon: fold(2), posts: fold(3),
+      stubs: steps((a, b) => heavy(a, b, cut)), strip: steps((a, b) => heavy(a, b, band))
+    }, 1100);
   }
 
   {
@@ -379,12 +420,19 @@
   {
     const swing = [[0, {}], [420, {}, 'io'], [640, { sx: -1, y: -.5 }, 'io'], [860, {}], [1000, {}]];
     const m = 'M2.8 15.1V11.4C2.8 9.2 6.1 9.2 6.1 11.4V15.1M6.1 11.4C6.1 9.2 9.4 9.2 9.4 11.4V15.1';
+    const a = C(13, 12.3, 2.3) + 'M15.4 9.5V15.1';
     add('hbo-max', 'The m and a hop, then the strokes of the x swing across each other', 'max, streaming, movies, shows, series, warner, video, logo', [
       { style: 'line', body: C(13, 12.3, 2.3), move: 'a', pivot: [13, 15] },
-      pen(m, 1.6, { move: 'm', pivot: [6, 15] }),
-      pen(C(13, 12.3, 2.3) + 'M15.4 9.5V15.1', 1.6, { tone: 3, move: 'a', pivot: [13, 15] }),
-      pen('M17.6 9.6L21.6 15', 1.6, { tone: 2, move: 'x1', pivot: [19.6, 12.3] }),
-      pen('M21.6 9.6L17.6 15', 1.6, { tone: 2, move: 'x2', pivot: [19.6, 12.3] })
+      { line: (s, b) => b ? '' : m, solid: m, width: 1.6, move: 'm', pivot: [6, 15] },
+      { line: (s, b) => b ? '' : a, solid: a, width: 1.6, tone: 3, move: 'a', pivot: [13, 15] },
+      { line: (s, b) => b ? '' : 'M17.6 9.6L21.6 15', solid: 'M17.6 9.6L21.6 15', width: 1.6, tone: 2, move: 'x1', pivot: [19.6, 12.3] },
+      { line: (s, b) => b ? '' : 'M21.6 9.6L17.6 15', solid: 'M21.6 9.6L17.6 15', width: 1.6, tone: 2, move: 'x2', pivot: [19.6, 12.3] },
+      /* bold: the letters stand a little further apart */
+      ...[2.6, 5.4].flatMap(x => beads([[x, 15.1], ...cub([x, 11.4], [x, 9.2], [x + 2.8, 9.2], [x + 2.8, 11.4], 8), [x + 2.8, 15.1]], 1.8, { move: 'm', pivot: [6, 15] })),
+      ...beads(arc(12.6, 12.3, 2.2, 0, 360, 20), 1.8, { tone: 3, move: 'a', pivot: [13, 15] }),
+      ...beads([[14.8, 9.6], [14.8, 15.1]], 1.8, { tone: 3, move: 'a', pivot: [13, 15] }),
+      ...beads([[17.6, 9.6], [21.6, 15]], 1.8, { tone: 2, move: 'x1', pivot: [19.6, 12.3] }),
+      ...beads([[21.6, 9.6], [17.6, 15]], 1.8, { tone: 2, move: 'x2', pivot: [19.6, 12.3] })
     ], { m: spring({ y: -1.75 }, { y: .4 }, 0, 360, 1000), a: spring({ y: -1.75 }, { y: .4 }, 200, 360, 1000), x1: swing, x2: swing }, 1000);
   }
 
@@ -392,6 +440,8 @@
     const click = t => [[0, {}], [t + 1, {}, 'out'], [t + 180, { y: -1.25 }, 'in'], [t + 320, { y: .5 }, 'out'], [t + 430, {}], [1000, {}]];
     const frame = box(2.4, 3.8, 21.6, 20.2, .3);
     const g = x => `M${n(x + 3.6)} 6.1H${x}V9.6H${n(x + 3.6)}V6.1V11.9H${x}`;
+    /* a straight stroke as a filled bar, square in sharp */
+    const bar = ([x, y], [X, Y], w, o) => ({ style: 'line', fill: (s, b) => b ? box(n(Math.min(x, X) - w / 2), n(Math.min(y, Y) - w / 2), n(Math.max(x, X) + w / 2), n(Math.max(y, Y) + w / 2), s ? 0 : w / 2) : '', ...o });
     /* each letter: its path, and the same strokes as point lists for bold */
     const let_ = (d, tone, i) => {
       const lines = d.split('M').filter(Boolean).map(part => {
@@ -400,10 +450,11 @@
         return part.endsWith('Z') ? [...pts, pts[0]] : pts;
       });
       const o = { tone, move: 'k' + i, pivot: [12, 12] };
-      return [{ line: (s, b) => b ? '' : d, solid: d, width: 1.2, ...o }, ...lines.map(q => ({ style: 'line', fill: (s, b) => b ? tube(q, 1.35, true, true)(s) : '', ...o }))];
+      return [{ line: (s, b) => b ? '' : d, solid: d, width: 1.2, ...o }, ...lines.flatMap(q => q.slice(1).map((p, j) => bar(q[j], p, 1.4, o)))];
     };
     add('gog', 'The letters of gog and com lift and click back in turn', 'games, store, galaxy, pc, gaming, library, drm, logo', [
-      mark(frame, { solid: frame, width: 1.2, tone: 2 }),
+      { line: (s, b) => b ? '' : frame, body: frame, solid: frame, width: 1.2, tone: 2 },
+      { style: 'line', tone: 2, fill: (s, b) => b ? box(1.55, 2.95, 22.45, 21.05, s ? 0 : 1) + box(2.85, 4.25, 21.15, 19.75) : '' },
       ...let_(g(4.3), 1, 0),
       ...let_('M10.2 6.1H13.8V9.6H10.2Z', 1, 1),
       ...let_(g(16.1), 1, 2),
@@ -428,8 +479,9 @@
   {
     const smile = d => `M4.4 16.5C9.2 ${n(19.6 + d)} 14.4 ${n(19.9 + d)} 19 17.3`;
     const dot = (x, y) => C(x, y, .35);
-    const word = (d, lines, o) => [{ line: (s, b) => b ? '' : d, solid: d, width: 1.15, ...o },
-      ...lines.map(q => ({ style: 'line', fill: (s, b) => b ? tube(q, 1.3)(s) : '', ...o }))];
+    /* lines: the same letters as point lists, drawn taller from the baseline in bold */
+    const word = (d, lines, base, k, up, o) => [{ line: (s, b) => b ? '' : d, solid: d, width: 1.15, ...o },
+      ...lines.flatMap(q => beads(q.map(([x, y]) => [x, n(base - (base - (up ? Math.min(y, 10.4) : y)) * k - up)]), 1.2, o))];
     const oval_ = (x, y, rx, ry, a0 = 0, a1 = 360) => arc(0, 0, 1, a0, a1, 12).map(([u, v]) => [n(x + u * rx), n(y + v * ry)]);
     const prime = [[[3, 11.2], [3, 6.2]], oval_(4.4, 7.7, 1.4, 1.6), [[7.7, 9.2], [7.7, 6.2]], [[7.7, 7.1], [8.4, 6.2], [9.3, 6.1]], [[11, 9.2], [11, 6.2]], [[10.95, 4.4], [11.05, 4.4]],
       [[12.7, 9.2], [12.7, 6.2]], [[12.7, 6.9], [13.7, 6], [14.8, 7.3], [14.8, 9.2]], [[14.8, 6.9], [15.8, 6], [16.9, 7.3], [16.9, 9.2]], [[18.6, 7.7], [21.3, 7.7], ...oval_(19.95, 7.6, 1.35, 1.6, 90, -240).slice(1)]];
@@ -437,8 +489,8 @@
       [[14.3, 13.1], [17, 13.1], ...oval_(15.65, 13, 1.35, 1.6, 90, -240).slice(1)], oval_(20.2, 13.1, 1.5, 1.6)];
     add('prime-video', 'The words hop and the smile arrow stretches under them', 'amazon, prime, streaming, movies, shows, video, watch, logo', [
       { style: 'line', body: 'M3 6.8C4 5.7 5.9 5.9 5.9 7.6S4 9.4 3 8.8Z' },
-      ...word('M3 11.2V6.2M3 6.8C4 5.7 5.9 5.9 5.9 7.6S4 9.4 3 8.8M7.7 9.2V6.2M7.7 7.1C8.1 6.2 8.7 6 9.3 6.1M11 9.2V6.2M12.7 9.2V6.2M12.7 6.9C13.3 5.9 14.8 5.8 14.8 7.3V9.2M14.8 6.9C15.4 5.9 16.9 5.8 16.9 7.3V9.2M18.6 7.7H21.3C21.3 5.6 18.6 5.6 18.6 7.7C18.6 9.4 20.4 9.6 21.2 8.8' + dot(11, 4.4), prime, { move: 'one' }),
-      ...word('M3 11.6L4.5 14.6L6 11.6M7.8 14.6V11.6M12.5 9.9V14.6M12.5 12C11.6 11.2 9.6 11.3 9.6 13.1S11.5 15 12.5 14.1M14.3 13.1H17C17 11 14.3 11 14.3 13.1C14.3 14.8 16.1 15 16.9 14.2M18.7 13.1a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z' + dot(7.8, 9.9), video, { tone: 3, move: 'two' }),
+      ...word('M3 11.2V6.2M3 6.8C4 5.7 5.9 5.9 5.9 7.6S4 9.4 3 8.8M7.7 9.2V6.2M7.7 7.1C8.1 6.2 8.7 6 9.3 6.1M11 9.2V6.2M12.7 9.2V6.2M12.7 6.9C13.3 5.9 14.8 5.8 14.8 7.3V9.2M14.8 6.9C15.4 5.9 16.9 5.8 16.9 7.3V9.2M18.6 7.7H21.3C21.3 5.6 18.6 5.6 18.6 7.7C18.6 9.4 20.4 9.6 21.2 8.8' + dot(11, 4.4), prime, 9.2, 1.2, 1.3, { move: 'one' }),
+      ...word('M3 11.6L4.5 14.6L6 11.6M7.8 14.6V11.6M12.5 9.9V14.6M12.5 12C11.6 11.2 9.6 11.3 9.6 13.1S11.5 15 12.5 14.1M14.3 13.1H17C17 11 14.3 11 14.3 13.1C14.3 14.8 16.1 15 16.9 14.2M18.7 13.1a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z' + dot(7.8, 9.9), video, 14.6, 1.15, 0, { tone: 3, move: 'two' }),
       pen(smile(0), 1.4, { tone: 2, move: 'grin' }),
       pen('M17 16.6C18.6 16.1 20 16.2 20.1 16.7C20.2 17.6 19.7 18.9 19 19.6', 1.2, { tone: 2, move: 'head', pivot: [19, 17] })
     ], {
@@ -465,11 +517,13 @@
 
   {
     const p = 'M10.1 2C13.8 2 16.6 4.6 16.6 8.2C16.6 10.8 15 12.9 12.3 13.9L8.1 15.5L7 14.4V22H4.1V8C4.1 4.7 6.8 2 10.1 2ZM7 12.8L11.2 11.2C12.6 10.6 13.3 9.4 13.3 8C13.3 6.2 11.9 4.7 10.1 4.7S7 6.2 7 8Z';
+    const fat = 'M9.9 2C13.8 2 16.9 4.6 16.9 8.2C16.9 11 15.2 13.1 12.4 14.1L8.3 15.7L7.4 14.8V22H3.8V8C3.8 4.7 6.5 2 9.9 2ZM7.4 12.2L11 10.8C12.2 10.3 12.9 9.3 12.9 8C12.9 6.4 11.7 5.2 10.1 5.2S7.4 6.4 7.4 8Z';
     const ys = [3.6, 6.9, 10.2, 13.6, 17, 20.4], moves = {};
     ys.forEach((_, i) => { moves['d' + i] = spring({ x: 1, s: 1.25 }, { x: -.4 }, i * 80, 400, 900); });
     add('peacock', 'The six feather dots pop out one after another beside the P', 'streaming, nbc, television, shows, movies, sport, video, logo', [
-      mark(p),
-      ...ys.map((y, i) => ({ fill: C(19.5, y, 1.2), tone: i % 2 ? 3 : 2, move: 'd' + i, pivot: [19.5, y] }))
+      { line: (s, b) => b ? '' : p, body: p, solid: p },
+      { style: 'line', fill: (s, b) => b ? fat : '' },
+      ...ys.map((y, i) => ({ fill: (s, b) => C(19.5, y, b ? 1.35 : 1.2), tone: i % 2 ? 3 : 2, move: 'd' + i, pivot: [19.5, y] }))
     ], moves);
   }
 
