@@ -6,7 +6,6 @@
   const poly = (pts, r = 1) => s => P(pts, R(s, r));
   const open = (pts, r = 1) => s => P(pts, R(s, r), false);
   const rect = (x, y, X, Y, r = .6) => s => box(x, y, X, Y, R(s, r));
-  const dot = (x, y, r) => s => s ? box(x - r, y - r, x + r, y + r) : C(x, y, r);
   /* outline of a polyline made w wide (mitred joins), for cut-outs */
   const fat = (pts, w = 1.7) => s => {
     const h = w / 2, side = k => pts.map((p, i) => {
@@ -47,7 +46,7 @@
     const back = open([[8, 6.5], [8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [16, 17.5]], 1.75);
     const band = poly([[8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [17.5, 17.5], [17.5, 10.25], [12.25, 5], [8, 5]], .75);
     add('files', 'The front sheet slides aside to show the one behind, then squares up', 'Lucide files, redrawn', 'documents, pages, copies, multiple, attachments, batch, stack, papers', [
-      { tone: 2, line: back, solid: band, body: poly([[8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [8, 17.5]], 1.75) },
+      { solidTone: 2, line: back, solid: band, body: poly([[8, 2.5], [15.5, 2.5], [20, 7], [20, 17.5], [8, 17.5]], 1.75) },
       { extra: true, tone: 2, move: 'edge', line: L([13.5, 17.5], [16, 17.5]) },
       { move: 'front', parts: [
         { line: front, body: front, solid: front, cuts: [{ d: 'M10 6.5H11.5V11H16V12.5H10Z' }] },
@@ -67,7 +66,7 @@
 
   add('file-image', 'A small hill grows on the page and the sun comes up behind it', 'Lucide file-image, redrawn', 'picture, photo, png, jpg, graphic, artwork, media, landscape',
     page([
-      { mass: dot(9.25, 11.5, 1.6), hole: dot(9.25, 11.5, 1.6), move: 'sun' },
+      { mass: C(9.25, 11.5, 1.6), hole: C(9.25, 11.5, 1.6), move: 'sun' },
       { line: poly([[8, 18.5], [11.5, 14.5], [13.5, 16.5], [14.5, 15.5], [16.5, 18.5]], .6), hole: poly([[7, 19.5], [11.5, 13.75], [13.5, 16.25], [14.75, 14.75], [17.75, 19.5]], .6), move: 'hill', pivot: [12.25, 19.5] }
     ]),
     { hill: [[0, {}], [20, { o: 0 }], [50, { o: 0, sy: 0 }], [51, { sy: 0 }, 'out'], [200, { sy: 1.2 }, 'io'], [270, {}], [500, {}]],
@@ -156,7 +155,7 @@
         [{ line: arrow, mass: arrow, hole: arrow, move: 'ptr', pivot: [9.5, 11] }],
         [{ extra: true, tone: 2, move: 'ray', line: L([7, 11], [8, 11]) + L([9.5, 8.5], [9.5, 9.25]) + L([7.5, 9], [8.25, 9.75]) }],
         [], 'corner'),
-      { ptr: [[0, {}, 'io'], [90, { x: 5, y: 3, o: 0 }], [110, { x: 5, y: 3 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
+      { ptr: [[0, {}, 'io'], [90, { x: 4.5, y: 3, o: 0 }], [110, { x: 4.5, y: 3 }, 'io'], [250, {}, 'in'], [290, { s: .75 }, 'out'], [360, {}], [500, {}]],
         ray: hid([270, { o: 0 }], [290, { o: 1 }], [380, { o: 1 }], [430, { o: 0 }]),
         corner: [[0, {}], [290, {}, 'out'], [360, { s: 1.35 }, 'io'], [420, { s: .9 }, 'io'], [470, {}], [500, {}]] });
   }
@@ -185,8 +184,8 @@
       { line: back, body: poly([[2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 20], [2.5, 20]], 1.75), style: 'line' },
       { style: 'solid', solid: poly([[2.5, 4], [9, 4], [11.5, 7], [19, 7], [19, 9.5], [5, 9.5], [2.5, 16]], .75) },
       { extra: true, tone: 3, move: 'paper', pivot: [12.5, 11], line: join(paper, L([10.5, 6], [14.5, 6])), solid: join(paper, L([10.5, 6], [14.5, 6])), width: 1.75 },
-      { tone: 2, move: 'front', pivot: [12, 20], line: front, body: front, solid: front }
-    ], { front: [[0, {}, 'io'], [140, { sy: .6, sx: 1.03 }], [360, { sy: .6, sx: 1.03 }, 'io'], [450, { sy: 1.06 }, 'io'], [500, {}]],
+      { solidTone: 2, move: 'front', pivot: [12, 20], line: front, body: front, solid: front }
+    ], { front: [[0, {}, 'io'], [140, { sy: .6 }], [360, { sy: .6 }, 'io'], [450, { sy: 1.06 }, 'io'], [500, {}]],
          paper: hid([80, { o: 0, sy: 0 }], [90, { sy: .1 }, 'out'], [240, {}], [310, {}, 'in'], [410, { sy: 0 }], [420, { o: 0, sy: 0 }]) });
   }
 
@@ -198,9 +197,9 @@
       { line: open([[4, 8.5], [4, 20.5], [20, 20.5], [20, 8.5]], 2), body: bin, solid: bin, cuts: [{ d: handle }] },
       { tone: 2, style: 'line', line: L([10, 13], [14, 13]) },
       { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: handle },
-      { tone: 2, move: 'lid', line: lid, body: lid, solid: lid },
+      { solidTone: 2, move: 'lid', line: lid, body: lid, solid: lid },
       { extra: true, tone: 3, move: 'drop', fill: rect(8, 4, 16, 8, .5) }
-    ], { lid: [[0, {}, 'out'], [100, { y: -1.5, r: -12 }], [330, { y: -1.5, r: -12 }, 'in'], [400, {}, 'out'], [440, { y: -.5 }, 'io'], [500, {}]],
+    ], { lid: [[0, {}, 'out'], [100, { y: -1.2 }], [330, { y: -1.2 }, 'in'], [400, {}, 'out'], [440, { y: -.5 }, 'io'], [500, {}]],
          drop: hid([90, { o: 0, y: -2 }], [130, { y: -1.5 }, 'in'], [310, { y: 11, sx: .8 }], [340, { o: 0, y: 12 }]) });
   }
 
@@ -212,8 +211,8 @@
     add('clipboard', 'The clip opens, a page slides up under it and the clip bites shut', 'Lucide clipboard, redrawn', 'paste, board, notes, checklist, copy buffer, form, report, tasks', [
       { line: board, body: rect(5, 4.5, 19, 21.5, 2), solid, cuts: [{ extra: true, d: leaf, move: 'leaf' }] },
       { extra: true, tone: 3, style: 'line', move: 'leaf', line: leaf },
-      { tone: 2, move: 'clip', pivot: [8.5, 4.5], line: clip, body: clip, solid: clip }
-    ], { clip: [[0, {}, 'out'], [90, { r: -7, y: -.4 }], [300, { r: -7, y: -.4 }, 'in'], [350, { y: .8 }, 'io'], [430, {}], [500, {}]],
+      { solidTone: 2, move: 'clip', pivot: [8.5, 2.5], line: clip, body: clip, solid: clip }
+    ], { clip: [[0, {}, 'out'], [90, { r: 9 }], [300, { r: 9 }, 'in'], [350, { y: .8 }, 'io'], [430, {}], [500, {}]],
          leaf: hid([80, { o: 0, y: 3 }], [110, { y: 3 }, 'out'], [300, { y: -2 }], [350, { y: -3, sy: .8 }], [390, { o: 0, y: -3, sy: .8 }]) });
   }
 
@@ -221,9 +220,9 @@
     const front = rect(8, 8, 21.5, 21.5, 2.5);
     const back = open([[4.5, 15.5], [2.5, 15.5], [2.5, 2.5], [15.5, 2.5], [15.5, 4.5]], 2);
     add('copy', 'A second sheet slides out from behind the first and settles beside it', 'Lucide copy, redrawn', 'duplicate, clone, replicate, clipboard, two sheets, paste, mirror, again', [
-      { tone: 2, line: back, body: rect(2.5, 2.5, 15.5, 15.5, 2), solid: poly([[2.5, 2.5], [15.5, 2.5], [15.5, 6], [6, 6], [6, 15.5], [2.5, 15.5]], .75) },
+      { solidTone: 2, line: back, body: rect(2.5, 2.5, 15.5, 15.5, 2), solid: poly([[2.5, 2.5], [15.5, 2.5], [15.5, 6], [6, 6], [6, 15.5], [2.5, 15.5]], .75) },
       { move: 'out', line: front, body: front, solid: front }
-    ], { out: [[0, {}, 'io'], [130, { x: -5.5, y: -5.5 }], [210, { x: -5.5, y: -5.5 }, 'out'], [390, { x: .5, y: .5 }, 'io'], [460, {}], [500, {}]] });
+    ], { out: [[0, {}, 'io'], [130, { x: -5.5, y: -5.5 }], [210, { x: -5.5, y: -5.5 }, 'out'], [390, { x: .25, y: .25 }, 'io'], [460, {}], [500, {}]] });
   }
 
   {
@@ -233,11 +232,11 @@
       { line: paper, body: paper, solid: poly([[3, 3], [21, 3], [21, 13.5], [13.5, 13.5], [13.5, 21], [3, 21]], 1.25) },
       { tone: 2, move: 'peel', pivot: [18, 18], line: open([[21, 15], [15, 15], [15, 21]], 1.25), solid: corner },
       { tone: 3, tones: ['duotone', 'tritone'], style: 'line', move: 'peel', pivot: [18, 18], solid: corner }
-    ], { peel: [[0, {}, 'io'], [200, { s: 1.33 }], [270, { s: 1.33 }, 'in'], [360, { s: .8 }, 'out'], [430, { s: 1.08 }, 'io'], [480, {}], [500, {}]] });
+    ], { peel: [[0, {}, 'io'], [200, { s: 1.25 }], [270, { s: 1.25 }, 'in'], [360, { s: .8 }, 'out'], [430, { s: 1.08 }, 'io'], [480, {}], [500, {}]] });
   }
 
   {
-    const top = rect(3.5, 2.5, 20.5, 6, 1.75), roll = rect(3.5, 18, 20.5, 21.5, 1.75);
+    const top = box(3.5, 2.5, 20.5, 6, 1.75), roll = box(3.5, 18, 20.5, 21.5, 1.75);
     const paper = rect(6, 7.5, 18, 16.5, .5);
     const rows = [[9.8, 15.5], [13.6, 13.5]];
     add('scroll-text', 'The paper unrolls downward and its lines appear', 'Lucide scroll-text, redrawn', 'script, log, terms, licence, history, manuscript, long text, parchment', [
@@ -245,8 +244,8 @@
         cuts: rows.map(([y, X], i) => ({ d: rect(8.5, y - .8, X, y + .8, .8), move: 'r' + i, pivot: [8.5, y] })) },
       ...rows.map(([y, X], i) => ({ tone: 2, style: 'line', move: 'r' + i, pivot: [8.5, y], line: L([9, y], [X - .5, y]) })),
       ...rows.map(([y, X], i) => ({ tone: 3, tones: ['duotone', 'tritone'], style: 'solid', move: 'r' + i, pivot: [8.5, y], solid: rect(8.5, y - .8, X, y + .8, .8) })),
-      { tone: 2, line: top, body: top, solid: top },
-      { tone: 2, move: 'roll', line: roll, body: roll, solid: roll }
+      { solidTone: 2, line: top, body: top, solid: top },
+      { solidTone: 2, move: 'roll', line: roll, body: roll, solid: roll }
     ], { sheet: [[0, {}, 'in'], [80, { sy: .05 }, 'io'], [330, {}], [500, {}]],
          roll: [[0, {}, 'in'], [80, { y: -11.5 }, 'io'], [330, { y: .5 }, 'io'], [390, {}], [500, {}]],
          r0: [[0, {}], [20, { o: 0 }], [250, { o: 0, sx: 0 }], [251, { sx: 0 }, 'out'], [370, {}], [500, {}]],
@@ -279,7 +278,7 @@
         { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: stitch }
       ] },
       { extra: true, tone: 2, style: 'line', move: 'fill', pivot: [12, 3], fill: tail }
-    ], { drop: [[0, {}], [20, { o: 0 }], [40, { o: 0, sy: .1 }], [41, { sy: .1 }, 'in'], [190, { sy: 1.1 }, 'io'], [260, {}], [500, {}]],
+    ], { drop: [[0, {}], [20, { o: 0 }], [40, { o: 0, sy: .1 }], [41, { sy: .1 }, 'in'], [190, { sy: 1.04 }, 'io'], [260, {}], [500, {}]],
          fill: hid([200, { o: 0, sy: 0 }], [210, { sy: .05 }, 'io'], [380, {}], [440, {}], [480, { o: 0 }]) });
   }
 
@@ -292,7 +291,7 @@
         { tone: 2, style: 'line', line: join(L([12, 15], [12, 3]), open([[7, 8], [12, 3], [17, 8]])) },
         { tone: 2, style: 'solid', solid: arrow }
       ] }
-    ], { arrow: [[0, {}, 'io'], [70, { y: 1.5 }, 'in'], [210, { y: -5, o: 0 }], [220, { y: 5, o: 0 }, 'out'], [380, { y: -.8 }, 'io'], [460, {}], [500, {}]],
+    ], { arrow: [[0, {}, 'io'], [70, { y: 1.5 }, 'in'], [210, { y: -1.25, o: 0 }], [220, { y: 5, o: 0 }, 'out'], [380, { y: -.8 }, 'io'], [460, {}], [500, {}]],
          tray: [[0, {}, 'out'], [70, { y: 1.5 }, 'in'], [140, { y: -1 }, 'io'], [220, { y: .4 }, 'io'], [300, {}], [500, {}]] });
   }
 
@@ -306,7 +305,7 @@
       { line: open([[5, 12], [6.5, 21], [17.5, 21], [19, 12]], 2), body: can, solid: can, cuts: [{ d: slot(10) }, { d: slot(14) }] },
       { tone: 2, style: 'line', line: L([10, 14.5], [10, 18]) + L([14, 14.5], [14, 18]) },
       { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: join(slot(10), slot(14)) },
-      ...scraps.map((pts, i) => ({ tone: 3, move: 's' + i, pivot: [12, 12], line: poly(pts, .5), body: poly(pts, .5), solid: poly(pts, .5) })),
+      ...scraps.map((pts, i) => ({ solidTone: 3, move: 's' + i, pivot: [12, 12], line: poly(pts, .5), body: poly(pts, .5), solid: poly(pts, .5) })),
       { move: 'lid', pivot: [3.5, 8], parts: [
         { tone: 2, style: 'line', line: L([3.5, 8], [20, 5]) + L(...grip) },
         { tone: 2, style: 'solid', solid: lid },
@@ -347,7 +346,7 @@
   }
 
   {
-    const head = dot(10.6, 17.5, 2);
+    const head = C(10.6, 17.5, 2);
     const stem = poly([[11, 10.25], [16, 11.5], [15.5, 13.25], [12.75, 12.6], [12.75, 15.5], [11, 15.5]], .5);
     add('file-music', 'The note on the page bounces on its stem as a beat plays', 'Lucide file-music, redrawn', 'song, track, audio, score, mp3, playlist, melody, sheet music',
       page(
