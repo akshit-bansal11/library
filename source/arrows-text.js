@@ -308,11 +308,11 @@
     add('text-sparkle', 'The sparkle turns a quarter and swells, and the letter A hops after it', 'own',
       'ai text, screenshot letter, generate writing, rewrite, magic text, smart font, ocr', [
         plate,
-        ink(path([[3, 20.5], [9, 5], [11.5, 11]]), { tone: 2, move: 'hop' }),
+        ink(path([[3, 20.5], [9, 6], [11.5, 12]]), { tone: 2, move: 'hop' }),
         ink(L([5.2, 15], [11, 15]), { tone: 2, width: 2, move: 'hop' }),
         { move: 'star', pivot: [17, 7.5], line: star, body: star, solid: star }
       ], { star: moves([50, { s: .75 }, 'out'], [170, { r: 45, s: 1.06 }, 'io'], [290, { r: 90 }], [498, { r: 90 }]),
-           hop: moves([190, {}, 'out'], [260, { y: -2 }, 'in'], [330, { y: .6 }, 'out'], [400, { y: -.3 }, 'io'], [460, {}]) });
+           hop: moves([190, {}, 'out'], [260, { y: -1.5 }, 'in'], [330, { y: .6 }, 'out'], [400, { y: -.3 }, 'io'], [460, {}]) });
   }
 
   /* ---------- shapes and counting ---------- */
