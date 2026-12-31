@@ -21,7 +21,13 @@
   const moves = (...keys) => [[0, {}], ...keys, [500, {}]];
   /* gone, then draws itself from a to b */
   const draw = (a, b) => moves([20, { o: 0 }], [a, { o: 0, d: 0 }], [a + 30, { d: .15 }, 'io'], [b, {}]);
-  const add = (name, does, src, keys, parts, m) => icon({ name, does, src, keys, parts, moves: m });
+  /* moves are written on a 500 ms scale and stretched to the icon's act */
+  const SLOW = ['circle', 'infinity', 'iteration-cw', 'iteration-ccw'];
+  const add = (name, does, src, keys, parts, m) => {
+    const act = SLOW.includes(name) ? 1100 : 800;
+    icon({ name, does, src, keys, act, parts,
+      moves: Object.fromEntries(Object.entries(m).map(([k, frames]) => [k, frames.map(([t, ...rest]) => [Math.round(t * act / 500), ...rest])])) });
+  };
 
   /* ---------- arrows ---------- */
 
@@ -391,10 +397,10 @@
     const grow = moves([100, { sy: .08 }, 'io'], [180, { sy: .08 }, 'io'], [390, { sy: 1.08 }, 'io'], [460, {}]);
     add('cuboid', 'The top face lifts and the sides grow up under it', 'Lucide cuboid, redrawn',
       'box, block, 3d, cube, volume, solid shape, brick, geometry', [
-        face([[3.5, 7], [12, 11.5], [12, 21.5], [3.5, 17]], { tone: 2, move: 'l', pivot: [7.5, 19.25] }),
-        face([[20.5, 7], [20.5, 17], [12, 21.5], [12, 11.5]], { tone: 3, move: 'r', pivot: [16.5, 19.25] }),
-        fill([[3.5, 8.5], [11.25, 12.6], [11.25, 21.5], [3.5, 17.4]], { tone: 2, move: 'l', pivot: [7.5, 19.25] }),
-        fill([[20.5, 8.5], [20.5, 17.4], [12.75, 21.5], [12.75, 12.6]], { tone: 3, move: 'r', pivot: [16.5, 19.25] }),
+        face([[3.5, 7], [12, 11.5], [12, 21.25], [3.5, 17]], { tone: 2, move: 'l', pivot: [7.5, 19.25] }),
+        face([[20.5, 7], [20.5, 17], [12, 21.25], [12, 11.5]], { tone: 3, move: 'r', pivot: [16.5, 19.25] }),
+        fill([[3.5, 8.5], [11.25, 12.6], [11.25, 21.25], [3.5, 17.4]], { tone: 2, move: 'l', pivot: [7.5, 19.25] }),
+        fill([[20.5, 8.5], [20.5, 17.4], [12.75, 21.25], [12.75, 12.6]], { tone: 3, move: 'r', pivot: [16.5, 19.25] }),
         face([[12, 2.5], [20.5, 7], [12, 11.5], [3.5, 7]], { move: 'top' }),
         fill([[12, 2], [21, 6.75], [12, 11.25], [3, 6.75]], { move: 'top' })
       ], { l: grow, r: grow, top: moves([100, { y: 9 }, 'io'], [180, { y: 9 }, 'io'], [390, { y: -.4 }, 'io'], [460, {}]) });
