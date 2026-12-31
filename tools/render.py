@@ -18,7 +18,17 @@ def shoot(query, width, height, out):
         raise SystemExit(f"no screenshot for {query}")
 
 
+def contact_sheets(names):
+    """review/contact-<n>.png: 24 icons each."""
+    REVIEW.mkdir(exist_ok=True)
+    for n in range(0, len(names), 24):
+        part = names[n:n + 24]
+        shoot(f"?contact={','.join(part)}&theme=light", 886, 36 + 81 * len(part), REVIEW / f"contact-{n // 24 + 1:02}.png")
+
+
 def main(wanted):
+    if wanted[:1] == ["--contact"]:
+        return contact_sheets(wanted[1:])
     names = sorted(d.name for d in ICONS.iterdir() if (d / f"{d.name}.svg").is_file()) if wanted == ["all"] else wanted
     REVIEW.mkdir(exist_ok=True)
     for name in names:
