@@ -118,29 +118,32 @@
   }
 
   {
-    /* the signature: the long stem and its sweep, the cross bar and wedge, the two bowls of the B */
-    const stem = 'M11.75 2C10.25 6.5 9.25 14 9 21.5';
-    const sweep = 'M9.75 8.5C6.5 9.5 3.5 11.25 3.25 13Q3.5 14.25 5.5 13.5';
-    const wedge = 'M3 15.5H9M3 15.5Q5 18.75 9 21.5';
-    const top = 'M11.5 8.25C16 7.25 21 7.75 21 10.75S17 15 13 15';
-    const low = 'M13 15C18 15 19 17 17.25 19S12.5 21 10.5 20';
-    add('ab11', 'The bowls of the signature are written in turn and the dot lands last', 'signature, monogram, akshit bansal, personal brand, initials, portfolio, mark, logo', [
-      plate(C(14.5, 12, 6)),
-      stroke(stem), stroke(sweep, { move: 'sw', pivot: [9.75, 8.5] }), stroke(wedge),
-      stroke(top, { tone: 2, move: 'top', pivot: [10, 11.5] }),
-      stroke(low, { move: 'low', pivot: [10, 18] }),
-      { style: 'line', tone: 2, move: 'dot', fill: C(14, 11.5, 1.4) },
-      { style: 'solid', solid: 'M11 1.75L13 2.25C11.5 8 10.5 14 10 22L8.25 22C8.25 14 9 8 11 1.75Z' },
-      { style: 'solid', move: 'sw', pivot: [9.75, 8.5], solid: sweep, width: 2 },
-      { style: 'solid', solid: 'M2.5 14.75H8V21.75Q4 19 2.5 14.75Z' },
-      { style: 'solid', tone: 2, move: 'top', pivot: [10, 11.5], solid: 'M11.75 7.25C17 6.25 22 7.5 22 11S18 15.75 12 15.5V14C17 14 19 13 19 11S15.5 9 11.5 9.25Z' },
-      { style: 'solid', move: 'low', pivot: [10, 18], solid: 'M11 16.5C17.5 14.75 20 17 18 19.75S12.5 22 10 21L10.75 19.25C14 20.25 17 19.25 16.75 18S13.5 16.75 11 16.5Z' },
-      { style: 'solid', tone: 2, move: 'dot', solid: C(14, 11.5, 1.4) }
+    /* the owner's signature: centre lines measured from LOGO.AkshitBansal.jpg, opened a little so that they stay apart */
+    const legs = 'M16.2 13.7L4.3 14.25Q2.5 14.4 3.6 15.9L8.3 21.3Q9 22.2 9.15 21.1L11.3 1.9';
+    const sweep = 'M6 11.5L4.8 11.1Q4 10.6 4.8 10Q6 9.3 8.2 8.5Q11.5 7 15.4 7Q20.8 7 20.8 10.7Q20.8 13 15.9 15.4L13.1 16.2';
+    const low = 'M12.5 16.4H15.1Q17.6 16.4 17.2 18.5Q16.5 21 14.8 21.5';
+    const stem = 'M13.2 12.6L11.95 20.6';
+    const whole = 'M11.15 2L7.2 15.4', upper = 'M11.15 2L9.2 8.6';
+    const left = (s, b) => b ? upper : whole;
+    const top = [13.7, 9.8], extraDot = d => (s, b) => b ? '' : d;
+    /* the pen goes up the left leg, down the right, back along the crossbar, round the bowls and down the i */
+    const way = [[7.2, 15.4], [11.15, 2], [9.15, 21.1], [3.6, 15.4], [16.2, 13.7], [4.8, 10.6], [15.4, 7], [20.8, 10.7], [13.1, 16.2], [17.2, 18.5], [14.8, 21.5], [13.2, 12.6], [11.95, 20.6]];
+    const pen = travel(...way.map(([x, y], i) => [20 + i * 28, n(x - 7.2), n(y - 15.4)]));
+    add('ab11', 'A pen runs through the signature in writing order and the top dot hops and lands last', 'signature, monogram, akshit bansal, personal brand, initials, portfolio, mark, logo', [
+      plate(C(15.5, 11, 3)),
+      stroke(legs), stroke(left), stroke(stem),
+      stroke(sweep, { tone: 2 }), stroke(low, { tone: 2 }),
+      { style: 'line', tone: 2, move: 'dot', fill: (s, b) => C(...top, b ? 1 : .8) },
+      { style: 'line', fill: extraDot(C(11.5, 22.4, .7)) },
+      { style: 'line', fill: extraDot(C(6.7, 17, .7)) },
+      ...[legs, upper, stem].map(d => ({ style: 'solid', solid: d, width: 2.7 })),
+      ...[sweep, low].map(d => ({ style: 'solid', tone: 2, solid: d, width: 2.7 })),
+      { style: 'solid', tone: 2, move: 'dot', solid: C(...top, 1.05) },
+      { extra: true, style: 'line', tone: 2, move: 'pen', fill: C(7.2, 15.4, 1.5) },
+      { extra: true, style: 'solid', move: 'pen', fill: C(7.2, 15.4, 1.9) }
     ], {
-      sw: spring({ r: -16 }, { r: 5 }, 0, 220),
-      top: spring({ sx: .7 }, { sx: 1.06 }, 70, 240),
-      low: spring({ sx: .7 }, { sx: 1.08 }, 170, 240),
-      dot: [[0, {}], [270, {}, 'out'], [340, { y: -3.5 }, 'in'], [400, { y: .8 }, 'out'], [440, { y: -.4 }, 'io'], [470, {}], [500, {}]]
+      pen,
+      dot: [[0, {}], [360, {}, 'out'], [410, { y: -3 }, 'in'], [450, { y: .5 }, 'out'], [475, { y: -.3 }, 'io'], [500, {}]]
     });
   }
 
@@ -205,17 +208,15 @@
     const k = ([x, y]) => [n(12 + (x - 12) * .8), n(12 + (y - 12) * .8)];
     const glyph = s => P(small.map(k), R(s, .3)) + [[[13, 9.8], [15.5, 7.35], [13, 4.9]], [[13, 19.1], [15.5, 16.65], [13, 14.2]]].map(t => P(t.map(k))).join('');
     const badge = rect(3.5, 1.5, 20.5, 22.5, 8);
-    add('bluetooth', 'The rune beats once and signals leave it on both sides', 'wireless, pairing, connect, radio, device, headphones, signal, rune', [
-      { line: rune, move: 'beat' },
+    add('bluetooth', 'A signal dot pulses out of each side of the rune', 'wireless, pairing, connect, radio, device, headphones, signal, rune', [
+      { line: rune },
       plate(C(12, 12, 8)),
-      { style: 'solid', solid: badge, cuts: [{ d: glyph, move: 'beat' }, { extra: true, d: C(6.75, 12, 1.1), move: 'out_l' }, { extra: true, d: C(17.25, 12, 1.1), move: 'out_r' }] },
-      ...inlay([[glyph, 'beat']]),
-      { extra: true, tone: 2, style: 'line', move: 'out_l', fill: C(7, 12, 1.5) },
-      { extra: true, tone: 2, style: 'line', move: 'out_r', fill: C(17, 12, 1.5) }
+      { style: 'solid', solid: badge, cuts: [{ d: glyph }, { extra: true, d: C(7, 12, 1.1), move: 'out_l', pivot: [7, 12] }, { extra: true, d: C(17, 12, 1.1), move: 'out_r', pivot: [17, 12] }] },
+      ...inlay([[glyph]]),
+      { extra: true, tone: 2, style: 'line', move: 'out_l', pivot: [7, 12], fill: C(7, 12, 1.5) },
+      { extra: true, tone: 2, style: 'line', move: 'out_r', pivot: [17, 12], fill: C(17, 12, 1.5) }
     ], {
-      beat: spring({ s: .8 }, { s: 1.04 }, 0, 240),
-      out_l: travel([150, 0, 0], [240, -1.5, 0], [400, -2.5, 0]),
-      out_r: travel([150, 0, 0], [240, 1.5, 0], [400, 2.5, 0])
+      ...Object.fromEntries([['out_l', -1], ['out_r', 1]].map(([m, k]) => [m, [[0, { o: 0 }], [1, { o: 0, s: .5 }], [60, { s: 1.3 }, 'io'], [130, { x: k, s: .8 }, 'io'], [200, { x: 1.8 * k, s: 1.3 }, 'io'], [240, { x: 2 * k, o: 0 }], [260, { o: 0, s: .5 }], [300, { s: 1.3 }, 'io'], [370, { x: k, s: .8 }, 'io'], [440, { x: 1.8 * k, s: 1.3 }, 'io'], [480, { x: 2 * k, o: 0 }], [499, { o: 0, s: .5 }], [500, { o: 0 }]]]))
     });
   }
 
@@ -359,12 +360,15 @@
     const page = poly([[3.5, 2], [15, 2], [20.5, 7.5], [20.5, 22], [3.5, 22]], 2);
     const flap = open([[14.5, 2.5], [14.5, 8], [20, 8]], .8);
     const frame = rect(7.5, 11.5, 16.5, 18.25, .8), hole = rect(7, 11, 17, 18.75, .8);
-    add('google-slides', 'The slide on the page moves off and the next one comes in', 'presentation, slideshow, deck, pitch, talk, slide, workspace, logo', [
-      { line: page, body: page, solid: page, cuts: [{ d: hole, move: 'next', pivot: [12, 15] }, { d: poly([[14, 3.5], [19, 8.5], [14, 8.5]]) }] },
+    const play = poly([[10.75, 13], [14, 14.9], [10.75, 16.8]], .4), at = [12, 14.9];
+    add('google-slides', 'A play triangle lights up on the slide and goes out', 'presentation, slideshow, deck, pitch, talk, slide, workspace, logo', [
+      { line: page, body: page, solid: page, cuts: [{ d: hole }, { d: poly([[14, 3.5], [19, 8.5], [14, 8.5]]) }] },
       stroke(flap),
-      stroke(frame, { tone: 2, move: 'next', pivot: [12, 15] }),
-      ...inlay([[hole, 'next', [12, 15]]])
-    ], { next: [[0, {}, 'in'], [150, { x: -3.25, sx: .25 }], [151, { x: 3.25, sx: .25 }, 'out'], [330, { x: -.5 }, 'io'], [410, {}], [500, {}]] });
+      stroke(frame, { tone: 2 }),
+      { style: 'solid', tone: 2, tones: ['duotone', 'tritone'], solid: hole, cuts: [{ extra: true, d: play, move: 'play', pivot: at }] },
+      { extra: true, style: 'line', tone: 2, move: 'play', pivot: at, fill: play },
+      { extra: true, style: 'solid', tones: ['normal'], move: 'play', pivot: at, fill: play }
+    ], { play: [[0, { o: 0 }], [1, { o: 0, s: .4 }], [60, { o: 0, s: .4 }, 'out'], [170, { s: 1.2 }, 'io'], [230, { s: .95 }, 'io'], [280, {}], [400, {}, 'in'], [460, { o: 0, s: .4 }], [500, { o: 0 }]] });
   }
 
   {
@@ -433,11 +437,11 @@
   {
     const slab = poly([[3, 7.5], [21, 3], [21, 16.5], [3, 21]], 1);
     const strip = band([[6.5, 13.5], [17.5, 10.75]], 2.5);
-    add('stripe', 'The slanted band swipes out to the right and in again from the left', 'payments, checkout, billing, card, money, transactions, slash, logo', [
+    add('stripe', 'The bar is swiped along the slant like a card and comes back', 'payments, checkout, billing, card, money, transactions, slash, logo', [
       { line: slab, body: slab, solid: poly([[2.5, 7], [21.5, 2.25], [21.5, 17], [2.5, 21.75]], 1), cuts: [{ d: strip, move: 'swipe', pivot: [12, 12.125] }] },
       stroke(L([7.25, 13.3], [16.75, 10.95]), { tone: 2, move: 'swipe', pivot: [12, 12.125] }),
       ...inlay([[strip, 'swipe', [12, 12.125]]])
-    ], { swipe: [[0, {}, 'in'], [150, { x: 5.5, y: -1.375, sx: .15 }], [151, { x: -5.5, y: 1.375, sx: .15 }, 'out'], [340, { x: .8, y: -.2 }, 'io'], [430, {}], [500, {}]] });
+    ], { swipe: [[0, {}, 'io'], [110, { x: -2, y: .5 }], [150, { x: -2, y: .5 }, 'io'], [290, { x: 2.2, y: -.55 }, 'io'], [390, { x: -.4, y: .1 }, 'io'], [460, {}], [500, {}]] });
   }
 
   {
@@ -471,15 +475,15 @@
 
   {
     const bracket = 'M14 2.75L5.25 12Q3.5 14 5.25 16L8.5 19.5Q11.5 22.5 14.5 19.5L16.5 17.5';
-    const arm = 'M9.5 7.5Q13.5 7 16.5 10.25';
-    const dash = L([10.5, 14], [20.5, 14]);
+    const arm = 'M9 8Q13.75 7.75 16.5 10.75';
+    const dash = L([10.5, 14.75], [20.5, 14.75]);
     const k = ([x, y]) => [n(12 + (x - 12) * .85), n(12 + (y - 12) * .85)];
     const b = band([[14, 3], [5, 12.5], [5, 15.5], [9.5, 20], [12.5, 20], [16.5, 16.5]].map(k), 2);
-    const a = band([[10.4, 8.6], [13.5, 8.4], [16.75, 10.9]].map(k), 2);
-    const d = band([[11, 14], [20, 14]].map(k), 2);
+    const a = band([[9.86, 8.8], [13.6, 8.7], [16.5, 11.1]].map(k), 2);
+    const d = band([[11, 14.75], [20, 14.75]].map(k), 2);
     add('leetcode', 'The bracket bends and shoots the dash out of it', 'coding practice, interview, algorithms, programming, challenges, bracket, problems, logo', [
       ink(bracket, { style: 'line', move: 'bend', pivot: [4.5, 14] }),
-      ink((s, b) => b ? '' : arm, { style: 'line', move: 'bend', pivot: [4.5, 14] }),
+      ink(arm, { style: 'line', move: 'bend', pivot: [4.5, 14] }),
       ink(dash, { style: 'line', tone: 2, move: 'dash' }),
       plate(C(11.5, 13, 7)),
       { style: 'solid', solid: rect(2, 2, 22, 22, 5), cuts: [{ d: b, move: 'bend', pivot: [6, 14] }, { d: a, move: 'bend', pivot: [6, 14] }, { d, move: 'dash' }] },
