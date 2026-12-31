@@ -101,13 +101,14 @@
     const hat = poly([[10.15, 2.9], [19.8, 2.9], [17.55, 9.6], [17.25, 9.65], [15, 5.1], [12.7, 9.65], [12.45, 9.6]], .5);
     const peak = poly([[13.5, 10.15], [15, 7.2], [16.5, 10.15], [15.9, 11.2], [14.2, 11.2]], .4);
     const shoe = 'M5.05 14.05L5.65 14.25C5.3 15.8 5.9 17 7.3 17.6C9 17 10.5 15.7 11.65 14.1C13.1 14.3 14.1 13.4 14.3 12.15H15.75C16.1 13.9 17.9 14.7 19.4 13.75C20.2 15.2 19.7 16.6 18.4 17.5C17 18.35 15.9 18 14.5 18.4C12 19.1 9.5 21.1 7 21.1C5 21.1 3.9 19.6 3.9 17.8C3.9 16.5 4.5 15 5.05 14.05Z';
-    const piece = (d, move, tone = 1) => shape(d, { move, tone });
+    const piece = (d, move, tone = 1) => shape(d, { move, tone, line: unbold(d) });
     const bell = (x, move) => piece(C(x, 11.85, 1.45), move);
     add('jest', 'The bells on the jester cap swing in turn', 'testing, test runner, jester, unit tests, javascript, hat, bells, logo', [
       piece(hat, 'cap'), piece(peak, 'cap', 2), piece(shoe, 'shoe'),
       bell(5.9, 'a'), bell(12, 'b'), bell(18.05, 'c'),
-      /* bold strokes would close the small rings, so fill them */
-      ...[['a', 5.9], ['b', 12], ['c', 18.05]].map(([move, x]) => ({ style: 'line', move, fill: (s, bold) => bold ? C(x, 11.85, 1.45) : '' }))
+      /* bold strokes would melt the rings into the shoe, so bold is filled */
+      ...[[hat, 'cap', 1], [peak, 'cap', 2], [shoe, 'shoe', 1], ...[['a', 5.9], ['b', 12], ['c', 18.05]].map(([move, x]) => [C(x, 11.85, 1.45), move, 1])]
+        .map(([d, move, tone]) => ({ style: 'line', tone, move, fill: (s, bold) => bold ? at(d, s, bold) : '' }))
     ], {
       cap: [[0, {}, 'io'], [200, { y: -.5 }, 'io'], [450, { y: .3 }, 'io'], [650, {}], still()],
       shoe: [[0, {}, 'io'], [300, {}, 'io'], [500, { y: .5 }, 'io'], [700, {}], still()],
@@ -306,10 +307,10 @@
     const dolphin = (a = 0) => {
       const T = (x, y) => rot([x, y], [16, 14.5], a).join(' ');
       return 'M10.9 17.9C9.4 16.6 8.2 15 7.55 13.3C7.1 14.2 7.4 16 6.3 16C5.4 15.8 5.2 14 5.2 12.7C5.2 11.4 5.7 10.4 5.75 9.8C5.5 9.2 4.9 8.7 4.55 7.6C4 5.6 2.5 4.2 2.45 3.4C2.45 2.8 2.8 2.6 3.2 2.65C4.3 2.7 5.2 3.4 5.9 3.95C7.8 3.9 9.3 4.7 10.8 5.9C12.6 7.4 13.5 9 14.2 10.6C14.9 12 15.5 13.5 16.2 14.55' +
-        `C${T(17.2, 15)} ${T(18.6, 15.3)} ${T(20.7, 17.45)}C${T(19.8, 17.7)} ${T(18.6, 17.6)} ${T(17.65, 18.1)}C${T(18.7, 20.1)} ${T(20, 19.8)} ${T(21.5, 21.5)}`;
+        `C${T(17.2, 15)} ${T(18.6, 15.3)} ${T(20.7, 17.45)}C${T(19.8, 17.7)} ${T(18.6, 17.6)} ${T(17.65, 18.1)}C${T(18.7, 20.1)} ${T(19.9, 19.7)} ${T(21.4, 21.2)}`;
     };
     const eye = 'M6 5.6C6.7 5.5 7.1 6 7.05 6.5L6.8 6.85C6.6 6.3 6.4 6 6 5.6Z';
-    const kick = f => morph([[240, f(7)], [460, f(-3)], [640, f(3)]]);
+    const kick = f => morph([[240, f(5)], [460, f(-3)], [640, f(2)]]);
     add('mysql', 'The dolphin leaps and its tail fluke kicks', 'database, sql, dolphin, relational, data store, tables, backend, logo', [
       { move: 'leap', parts: [
         { style: 'line', body: dolphin().slice(0, dolphin().indexOf('C' + rot([17.2, 15], [16, 14.5], 0).join(' '))) + 'Z' },
@@ -320,7 +321,7 @@
       ] }
     ], {
       tail: kick(t => dolphin(t)),
-      leap: [[0, {}, 'io'], [180, { y: .3 }, 'io'], [430, { y: -.4 }, 'io'], [660, { y: .2 }, 'io'], [800, {}], still()]
+      leap: [[0, {}, 'io'], [180, { y: .15 }, 'io'], [430, { y: -.4 }, 'io'], [660, { y: .2 }, 'io'], [800, {}], still()]
     });
   }
 
