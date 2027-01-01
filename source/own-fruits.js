@@ -256,7 +256,6 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       return [body(d, { holes: h, tone, grow: .8 }), ln((s, b) => b ? '' : w), stem(rot(`M${x} ${y - 7}L${x} ${y - 9}`, deg, x, y), 2.5)];
     };
     nat('date', 'date, dates, dried fruit, palm, ramadan, sweet, iftar, food',
-      stem('M12 2V12M12 4.5Q7.5 4.5 7 9M12 4.5Q16.5 4.5 17 9', 1.5, 1),
       one(7.5, 13.5, -18, 1), one(16.5, 12, 22, 2));
   }
   nat('dragon-fruit', 'dragon fruit, pitaya, pitahaya, tropical, exotic, cactus fruit, pink, food',
