@@ -21,8 +21,8 @@
   const marks = C(8, 7.25, 1.4) + P([[12.25, 5], [13.9, 7], [10.9, 6.9]]) + P([[14, 7.75], [17.5, 7], [16.25, 9]]);
   const slab = y => P([[2, y], [12, y + 4.25], [22, y], [22, y + 2], [12, y + 6.25], [2, y + 2]]);
   icon({ name: 'redis', src: 'own', keys: 'redis, database, cache, stack, server, storage, logo', parts: [
-    { line: top, body: top, solid: top + marks },
-    { line: marks, tone: 2, style: 'line' },
+    { line: (s, b) => b ? '' : top, fill: (s, b) => b ? top + marks : '', body: top, solid: top + marks },
+    { line: (s, b) => b ? '' : marks, tone: 2, style: 'line' },
     { solid: marks, tone: 2, style: 'solid', tones: ['duotone'] },
     { line: slab(10.25), body: slab(10.25), solid: slab(10.25), tone: 2 },
     { line: slab(14.75), body: slab(14.75), solid: slab(14.75) }

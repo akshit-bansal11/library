@@ -10,7 +10,7 @@
   const get = name => ICONS.find(i => i.name === name);
   const petals = get('react-query'), wood = get('redwoodjs'), film = get('http-dynamic-streaming');
   petals.parts = petals.parts.map((p, i) => i ? p : { ...p, fill: of(p.line) });
-  wood.parts = wood.parts.map(p => p.line ? { ...p, fill: of(p.line) } : p);
+  wood.parts = [...wood.parts, ...wood.parts.filter(p => p.line).map(p => ({ style: 'line', tones: ['normal'], tone: p.tone, fill: of(p.line) }))];
   film.parts = [
     ...film.parts.map(p => p.line ? { ...p, line: (s, b) => b ? '' : p.line(s, b) } : p),
     ...film.parts.filter(p => p.solid).map(p => ({ style: 'line', tone: p.tone, line: of(p.solid), fill: of(p.solid), boldWidth: .4 }))

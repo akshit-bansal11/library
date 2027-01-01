@@ -30,9 +30,9 @@
   const braces='M6.35 3Q3.6 2.9 3.55 5.35V9.4Q3.55 11.5 2.4 11.6V12.4Q3.55 12.5 3.55 14.6V18.65Q3.6 21.1 6.35 21 M17.65 3Q20.4 2.9 20.45 5.35V9.4Q20.45 11.5 21.6 11.6V12.4Q20.45 12.5 20.45 14.6V18.65Q20.4 21.1 17.65 21';
   const connector='M14.1 8.5H15.7V15.5H14.1 M15.7 12H16.5';
   icon({name:'typeorm',src:'own',keys:'typeorm, database, entity, braces, code, orm, diagram, logo',parts:[
-    {line:docs,body:docs,solid:docs},{line:rules,body:rules,solid:rules,width:.65},
+    {line:(s,b)=>b?'':docs,fill:(s,b)=>b?docs:'',body:docs,solid:docs},{line:(s,b)=>b?'':rules,body:rules,solid:rules,width:.65},
     {tone:2,line:braces,body:braces,solid:braces},
-    {tone:2,line:connector,body:connector,solid:connector,width:.65},
+    {tone:2,boldWidth:.9,line:connector,body:connector,solid:connector,width:.65},
     {tone:2,tones:['duotone'],style:'solid',solid:'M3 3.8H4.55V10.4H3Z M19.45 3.8H21V10.4H19.45Z'}
   ]});
 }

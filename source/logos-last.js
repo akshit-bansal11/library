@@ -56,17 +56,15 @@
     const scale = (pts, c, k) => pts.map(p => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k]);
     const centre = t => [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3];
     /* The frame is scaled about the middle so that the grid keeps its width at the rim. */
-    const holes = cells.map(t => { const s = scale(t, mid, .94); return P(scale(s, centre(s), .64)); }).join('');
+    const holes = k => cells.map(c => { const s = scale(c, mid, .94); return P(scale(s, centre(s), k)); }).join('');
     const outer = P([A, B, C3], .2);
-    const grid = [1, 2, 3].map(k => L(at(k, 0), at(k, 4 - k)) + L(at(0, k), at(4 - k, k)) + L(at(k, 0), at(0, k))).join('');
-    const inset = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(mid[0] + (x - mid[0]) * .9) + ' ' + n(mid[1] + (y - mid[1]) * .9));
-    const line = inset(P([A, B, C3]) + grid);
+    const mesh = (s, b) => outer + holes(b ? .56 : .7);
     add('three-js', 'three js, triangle, mesh, geometry, wireframe, framework, code, logo', [
-      { style: 'line', line, body: inset(P([A, B, C3])) },
-      { style: 'solid', tones: ['normal'], solid: outer + holes },
-      { style: 'solid', tones: ['duotone'], solid: holes },
-      { style: 'solid', tones: ['duotone'], solid: outer + holes, tone: 2 }
-    ], 1.7);
+      { style: 'line', fill: mesh, body: outer },
+      { style: 'solid', tones: ['normal'], solid: outer + holes(.64) },
+      { style: 'solid', tones: ['duotone'], solid: holes(.64) },
+      { style: 'solid', tones: ['duotone'], solid: outer + holes(.64), tone: 2 }
+    ]);
   }
 
   { /* web components: the dark left chevron and the two right folds */
@@ -110,9 +108,11 @@
     ][i];
     const tiles = (which, w) => s => which.map(i => hex(xs[i], w, s) + letter(i, xs[i])).join('');
     const line = which => (s, b) => tiles(which, b ? 2.45 : 2.25)(s);
+    const marks = (s, b) => [0, 2].map(i => letter(i, xs[i])).join('');
     add('hugo', 'hugo, static, site, generator, go, hexagons, letters, web', [
       { style: 'line', tones: ['normal'], fill: line([0, 1, 2, 3]) },
       { style: 'line', tones: ['duotone'], body: line([0, 2]), fill: line([1, 3]), tone: 2 },
+      { style: 'line', tones: ['duotone'], fill: marks },
       { style: 'solid', tones: ['normal'], solid: tiles([0, 1, 2, 3], 2.36) },
       { style: 'solid', tones: ['duotone'], solid: tiles([0, 2], 2.36) },
       { style: 'solid', tones: ['duotone'], solid: tiles([1, 3], 2.36), tone: 2 }
@@ -158,7 +158,9 @@
     const S = 'M10 13.77C9.97 13.39 9.83 13.1 9.57 12.88C9.31 12.66 8.94 12.55 8.43 12.55C7.57 12.55 7.01 12.87 7.01 13.45C7 13.59 7.03 13.72 7.08 13.84C7.24 14.04 7.67 14.31 8.58 14.57L9.55 14.78C12 15.3 13.21 16.53 13.21 18.38C13.2 20.61 11.46 21.96 8.45 21.96C5.34 21.96 3.46 20.44 3.39 17.71H6.42C6.47 18.79 7.15 19.35 8.4 19.35C9.39 19.35 9.96 18.97 9.96 18.38C9.96 17.79 9.51 17.52 8.67 17.33L7.02 16.95C5 16.5 3.69 15.52 3.69 13.68C3.69 11.5 5.58 9.95 8.43 9.95C11.2 9.95 13.04 11.5 13.04 13.77Z';
     const a = 'M2.75 6.36H14.18V2.75H19.6C20.6 2.8 21.25 4 21.25 5.5V9.75H17.57V21.25H14.18V8.35H2.75Z';
     add('shiki', 'shiki, letter s, bars, code, language, block, stripe, logo', [
-      { style: 'line', line: (s, b) => b ? '' : a, fill: (s, b) => b ? cross : '', body: a },
+      { style: 'line', line: (s, b) => b ? '' : a, body: a },
+      { style: 'line', tones: ['normal'], fill: (s, b) => b ? cross : '' },
+      { style: 'line', tones: ['duotone'], body: soft, fill: (s, b) => b ? stem : '' },
       { style: 'line', fill: S, tone: 2 },
       { style: 'solid', tones: ['normal'], solid: cross },
       { style: 'solid', tones: ['normal'], solid: cross, width: .4 },
