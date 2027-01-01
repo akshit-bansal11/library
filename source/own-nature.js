@@ -64,11 +64,11 @@
     ]);
   }
   {
-    const rock = [[2, 3.5], [6, 3.5], [5, 9], [6.5, 12], [5.5, 16], [2, 16]];
+    const rock = [[2, 10.5], [9.5, 10.5], [8, 13.5], [9.5, 16.5], [2, 16.5]];
     add('waterfall', 'waterfall, cascade, water, falls, cliff, pool, nature, river', [
-      O(poly(rock)), O(poly(rock.map(([x, y]) => [24 - x, y]))),
-      S('M6 4H18', 2), S((sharp, bold) => bold ? 'M9.75 4V15.5M14.25 4V15.5' : 'M9 4V15M12 4V16M15 4V15', 1.6),
-      S(water(19, 2, 22), 1.6), S(water(22, 5, 19), 1.4)
+      O(poly(rock)),
+      S((sharp, bold) => bold ? 'M2 2.5H11C17 2.5 20 7 20 16M2 7H9.500C13 7 14 10 14 16' : 'M2 2.500H11C17 2.500 20 7 20 16M2 5.300H10.500C15 5.300 17 9 17 16M2 8H10C12.500 8 14 10.500 14 16', 1.700),
+      S(water(19.500, 2, 22), 1.600), S(water(22, 7, 19), 1.400)
     ]);
   }
   {

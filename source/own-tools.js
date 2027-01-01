@@ -34,9 +34,9 @@
   {
     const turn = d => ZOOKIT.rot(d, 45);
     add('axe', 'axe, hatchet, chop, wood, lumberjack, tool, fire axe',
-      shape(turn('M12.5 3.5L10 3.5Q8 3.5 6 1.5Q1.5 8 6 15Q8 12.5 10 12.5L12.5 12.5Z'), [], 2),
-      shape(turn('M12.5 2.5L15.5 2.5L15.5 22L12.5 22Z')),
-      shape(turn('M15.5 4.5L17.5 4.5L17.5 11.5L15.5 11.5Z'), [], 2));
+      shape(turn('M12.5 5L11 5Q9 5 6.500 1.500Q1 9 6.500 16.500Q9 12 11 12L12.5 12Z'), [], 2),
+      shape(turn('M12.5 2L15.5 2L15.5 23L12.5 23Z')),
+      shape(turn('M15.5 6L17.5 6L17.5 11L15.5 11Z'), [], 2));
   }
   add('pickaxe', 'pickaxe, pick, mining, dig, tool, miner, quarry',
     shape(sharp => {
@@ -100,10 +100,14 @@
   const turnOf = y => `M12 ${y}C17 ${y} 20.5 ${y + 1} 20.5 ${y + 2.5}S17 ${y + 5} 12 ${y + 5}S3.5 ${y + 4} 3.5 ${y + 2.5}S7 ${y} 12 ${y}Z`;
   {
     const loop = 'M12 2C16.5 2 18 6 18 11S16.5 20 12 20S6 16 6 11S7.5 2 12 2Z';
-    add('rope', 'rope, coil, cord, cable, knot, climbing, tie',
-      { body: loop }, S(loop, 1, 2.75), S('M12 5.5C13.5 5.5 14 7.5 14 11S13.5 16.5 12 16.5S10 14.5 10 11S10.5 5.5 12 5.5Z', 1, 1.5),
-      R(4.5, 8.5, 19.5, 14, 1.25, [box(9, 8.5, 10, 14), box(14, 8.5, 15, 14)], 2), draw('M9.5 8.5V14M14.5 8.5V14'),
-      S('M15.5 14C15.5 18.5 20 17.5 20 22', 2, 2));
+  {
+    const s = ZOOKIT.thick('M4.500 3.500C4.500 12 19.500 9 19 18', 5);
+    const twist = [[3.3, 7.5, 8, 5.5], [6.5, 11, 10.5, 8], [10.5, 12.5, 14.5, 9.8], [14.5, 14.5, 19, 12], [16.5, 18, 21.5, 15.5]];
+    add('rope', 'rope, coil, cord, cable, knot, climbing, tie, twine',
+      shape(s), draw((sharp, bold) => (bold ? [twist[1], twist[3]] : twist).map(([a, b, c, d]) => L([a, b], [c, d])).join('')),
+      fill(twist.map(([a, b, c, d]) => slot([[a, b], [c, d]], 1.2)).join('')),
+      S('M19 19L16.500 22.500M19 19V22.500M19 19L21.500 22.500', 2, 1.4));
+  }
   }
   add('hook', 'hook, crane hook, hang, lift, catch, grab, rigging',
     ring(13, 4.5, 2.25), S('M13 6.75V12.5C17.5 12.5 19 14.25 19 16.25C19 19.5 16 21.5 12.5 21.5S5.5 19 5.5 15L8.5 17', 1, 2.75),

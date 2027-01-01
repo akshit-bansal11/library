@@ -18,7 +18,12 @@
     l: [turn('M5.5 7L10.5 7'), turn('M13.5 7L18.5 7')],
     t: turn('M5.5 2.3L10.5 2.3L10.4 6.5L5.9 6.5Z') + turn('M13.5 2.3L18.5 2.3L18.1 6.5L13.9 6.5Z')
   });
-  draw('plate', 'plate, dish, dinner, tableware, serving, crockery, empty, meal', { b: E(12, 12, 10), h: [E(12, 12, 6)] });
+  draw('plate', 'plate, dish, dinner, tableware, serving, crockery, meal, place setting', {
+    b: E(12, 12, 6.4),
+    h: [E(12, 12, 3)],
+    x: ['M22.500 3Q19.500 5 19.500 13L22.500 13Z'],
+    o: ['M1.500 3L1.500 8Q1.500 10 3 10Q4.500 10 4.500 8L4.500 3', 'M3 10L3 21', 'M21.500 13L21.500 21']
+  });
   draw('bowl', 'bowl, dish, crockery, soup, serving, tableware, empty, cereal', {
     b: 'M2 9L22 9C22 15 19 18.5 16 19.5L16 21.5L8 21.5L8 19.5C5 18.5 2 15 2 9Z',
     l: ['M3 12.5L21 12.5']
@@ -45,10 +50,14 @@
     o: ['M6 10L2 7.5', 'M16.5 7.5Q22.5 7 22 12Q21.8 16 18 16'],
     l: ['M9 11L8.3 16']
   });
-  draw('whisk', 'whisk, beater, baking, mix, egg, cooking, utensil, kitchen', {
-    b: 'M10.3 15.5L13.7 15.5L14 20.5Q14 22.3 12 22.3Q10 22.3 10 20.5Z',
-    o: ['M12 15C8 12.5 5 10.5 5 7C5 .3 19 .3 19 7C19 10.5 16 12.5 12 15', 'M12 15C8 11 8.5 3 12 2C15.5 3 16 11 12 15']
-  });
+  {
+    const turn = p => ZOOKIT.rot(p, 45);
+    draw('whisk', 'whisk, beater, baking, mix, egg, cooking, utensil, kitchen', {
+      b: turn('M10.3 13L13.7 13L13.7 22Q13.7 23.5 12 23.5Q10.3 23.5 10.3 22Z'),
+      o: [turn('M12 13C8.500 10 5.500 8.500 5.500 5.500C5.500 -0.500 18.500 -0.500 18.500 5.500C18.500 8.500 15.500 10 12 13'), turn('M12 13C8.500 9 8.500 2.500 12 1C15.500 2.500 15.500 9 12 13'), turn('M12 13L12 1')],
+      fat: { o: [turn('M12 13C8.500 10 5.500 8.500 5.500 5.500C5.500 -0.500 18.500 -0.500 18.500 5.500C18.500 8.500 15.500 10 12 13'), turn('M12 13L12 1')] }
+    });
+  }
   draw('spatula', 'spatula, turner, flipper, cook, fry, utensil, grill, kitchen', {
     b: turn('M7.5 2L16.5 2L15.5 11L8.5 11Z'),
     l: [turn('M10.3 4L10.5 8.8'), turn('M13.7 4L13.5 8.8')],

@@ -98,16 +98,16 @@
   {
     const claw = [[7.5, 8.5], [3.5, 8], [2, 5], [3.5, 2], [4.5, 5], [6.5, 2.5], [8.5, 5.5]];
     const pincer = pts => (sharp) => P(pts, sharp ? 0 : .8);
-    const body = 'M10.5 8.5C13 8.500 14 11 14 13S13 18 10.500 18S7 15 7 13S8 8.500 10.500 8.500Z';
-    const legs = [[7.5, 11.5, 3.5, 11], [7.5, 14, 3.5, 15], [8.5, 16.5, 5.5, 19.5]];
-    const leg = ([a, b, c, d]) => L([a, b], [c, d]) + L([21 - a, b], [21 - c, d]);
+    const body = 'M10.5 8C12.500 8 13.500 10.500 13.500 12.500S12.500 17.500 10.500 17.500S7.500 14.500 7.500 12.500S8.500 8 10.500 8Z';
+    const legs = 'M7.500 11L3.500 11M7.500 14L3.500 16M13.500 11H17.500M13.500 14L16 15.500';
     fig('scorpio-scorpion', 'scorpion, scorpio, sting, tail, zodiac, animal, figure, astrology', [
-      ...carved(body, [[[8, 11.8], [13, 11.8]], [[8, 14.8], [13, 14.8]]]),
+      O(body),
+      { line: (sharp, bold) => bold ? '' : 'M8 11.500H13M8 14.500H13', tone: 2 }, { style: 'solid', solid: slot([[8, 11.5], [13, 11.5]], 1) + slot([[8, 14.5], [13, 14.5]], 1), tone: 2, tones: ['duotone'] },
       O(pincer(claw), { tone: 2 }), O(pincer(claw.map(([x, y]) => [21 - x, y])), { tone: 2 }),
-      S('M9 9.5L6 8M12 9.500L15 8', 1.800),
-      S((sharp, bold) => (bold ? legs.slice(0, 2) : legs).map(leg).join(''), 1.300),
-      ...[[11, 19.500], [14.300, 20.800], [17.700, 20], [19.800, 17.300], [20, 13.800]].map(([x, y]) => ({ line: C(x, y, 1.500), body: C(x, y, 1.500), solid: C(x, y, 1.900) })),
-      F(pincer([[18.5, 12.500], [21.700, 12.500], [21, 8.500], [16.500, 7.500], [19, 9.800]]))
+      S('M9 9L6 8M12 9L15 8', 1.800),
+      S((sharp, bold) => bold ? '' : legs, 1.300),
+      S('M10.500 17.500C10.500 23 20 23 20 15.500V13', 2.400),
+      F(pincer([[17.5, 13.500], [22.500, 13.500], [21.500, 10], [15.500, 8.500], [18.500, 11]]))
     ]);
   }
   {
@@ -129,13 +129,13 @@
   }
   {
     /* a round jug drawn upright, then tipped so that its mouth points down to the left */
-    const tip = ([u, v]) => [n(14.5 - .5 * u + .866 * v), n(7.5 - .866 * u - .5 * v)];
-    const belly = Array.from({ length: 13 }, (_, i) => { const a = (24 + i * 26) * Math.PI / 180; return [5.6 * Math.sin(a), -5.6 * Math.cos(a)]; });
-    const jug = (sharp) => P([[-2, -8.8], [2, -8.8], ...belly, [-2, -5.2]].map(tip), sharp ? 0 : .8);
-    const handle = P([[2, -7.5], [8.5, -6], [5.3, -1.5]].map(tip), 4, false);
+    const tip = ([u, v]) => [n(14 - .5 * u + .866 * v), n(8.5 - .866 * u - .5 * v)];
+    const belly = Array.from({ length: 11 }, (_, i) => { const a = (35 + i * 29) * Math.PI / 180; return [5.6 * Math.sin(a), -5.6 * Math.cos(a)]; });
+    const jug = (sharp) => P([[-2.4, -7.5], [-3.8, -10], [3.8, -10], [2.4, -7.5], ...belly, [-2.4, -7.5]].slice(0, -1).map(tip), sharp ? 0 : .8);
+    const handle = P([[2.4, -6.8], [9.5, -6], [5.5, -.5]].map(tip), 5, false);
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(handle, 1.800), S(L(tip([-3.3, -9.2]), tip([3.3, -9.2])), 2),
-      S('M4.500 12C2.500 14 5.500 15.500 3.500 17.500S2.500 20.500 4 22M8.500 16C7 17.500 10 19 8.500 20.500L9 22', 1.800)
+      O(jug), S(handle, 2),
+      S('M3.500 14.500C2 16 4.500 17.500 3 19S2.500 21 3 22M7.500 17.500C6 19 8.500 20 7.500 22', 1.800)
     ]);
   }
   {

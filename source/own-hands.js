@@ -94,10 +94,9 @@
       { style: 'solid', tone: 2, solid: ring + hole });
   }
   {
-    const d = 'M21.25 6.25H19Q18.75 3.75 16.5 3.75T14 6.25Q12.75 4.5 11 5.25L3.75 9.5Q2.25 11 4 11.75L11.75 10.25Q13.5 11.75 12 13.25L5 13.75Q3.25 14.5 4.25 16C7 19.25 10 20.75 14 20.75L21.25 19.75Z';
-    const nails = 'M14 6.25V9.5M19 6.25V9.5';
-    add('hand-pinch', 'hand, pinch, small, tiny, little, zoom, gesture', shape(d), { style: 'solid', solid: d, width: .75 },
-      { line: nails, tone: 2 }, { style: 'solid', solid: band([[14, 6], [14, 9.5]], 1) }, { style: 'solid', tones: ['duotone'], tone: 2, solid: 'M3.75 9.5L11 5.25Q12.75 4.5 14 6.25V10L4 11.75Q2.25 11 3.75 9.5Z' });
+    const d = 'M2.5 9.5C5 8 7 4.5 11 3.5Q17 2 21 8Q22.5 11 20 11.5Q18.5 11.75 17.5 10Q15.5 7.5 12.5 8.5Q10 9.5 10 12Q10 14.5 12.5 15Q15.5 15.5 17.5 13.5Q19 12.5 20.5 13.75Q21.5 15 20.5 16.5Q17.5 21.5 12 21.5Q7 21.5 2.5 18.5Z';
+    add('hand-pinch', 'hand, pinch, small, tiny, little, zoom, gesture', shape(d),
+      { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M10 12Q10 14.5 12.5 15Q15.5 15.5 17.5 13.5Q19 12.5 20.5 13.75Q21.5 15 20.5 16.5Q17.5 21.5 12 21.5Q9 17 10 12Z' });
   }
   /* The thumb already in the library, turned over. */
   add('thumbs-down', 'hand, thumbs down, dislike, reject, bad, disagree, vote',
@@ -106,17 +105,14 @@
 
   /* Clapping: one open hand in front of the other, with the noise above. */
   {
-    const place = (dx, dy) => (x, y) => {
-      const a = -38 * Math.PI / 180, px = x - 12, py = y - 13, k = .72;
-      return [dx + k * (px * Math.cos(a) - py * Math.sin(a)), dy + k * (px * Math.sin(a) + py * Math.cos(a))];
-    };
-    const front = hand(four(OPEN), true, place(13.5, 15));
-    const parts = draw(front);
-    parts[0] = { line: (s, b) => b ? front.hull : front.d, body: front.hull, tone: 1 };
-    const back = place(10.25, 12.25);
-    const edge = line(back, [7.6, 19.25], [4, 15.5], [3.5, 13.5], [5.5, 12.75], [7.4, 13.75], [7.4, 4.25], [9, 3], [10.5, 4.25], [11, 3], [13, 2.25], [13.75, 3.5], [16.2, 3.5], [16.7, 5]);
-    add('clap', 'hands, clap, applause, praise, bravo, congratulations', parts, S(edge, 2, 1.5),
-      S('M15.5 2V4.25M19.75 3.25L18.25 5.25M22 7.25L19.75 8', 2, 1.5));
+    const place = (cx, cy) => d => ZOOKIT.map(d, (x, y) => {
+      const a = -38 * Math.PI / 180, px = x - 11, py = y - 12, k = .76;
+      return [cx + k * (px * Math.cos(a) - py * Math.sin(a)), cy + k * (px * Math.sin(a) + py * Math.cos(a))];
+    });
+    const front = place(14, 15.5)('M9 21L8 16L5 13Q4 11.5 5.5 10.8Q6.5 10.5 8 12L9 13L9 6Q9 3 13 3Q17 3 17 7L17 15Q17 18 15.5 19.5L15 21Z');
+    const back = place(9.5, 12.5)('M9 20L8 16L5 13Q4 11.5 5.5 10.8Q6.5 10.5 8 12L9 13L9 6Q9 3 13 3Q17 3 17 7');
+    add('clap', 'hands, clap, applause, praise, bravo, congratulations', shape(front), S(back, 1, 2),
+      S('M14.5 2V4.5M19 3L17.5 5.25M22 7L19.5 8', 2, 1.5));
   }
   /* Praying: two hands seen from the side, palm against palm. */
   {
@@ -146,14 +142,14 @@
     add('hand-hold', 'hand, hold, give, offer, receive, care, support', strong(cuff), shape(palm), strong(C(13.5, 6.75, 4), C(13.5, 6.75, 4.5)));
   }
   {
-    const arm = 'M2.75 13C5.25 10.75 8.75 11 10.75 12.75C11.25 10.5 11.25 8.5 10.25 7.25L9.25 5.5Q9 2.75 12 2.75L15.5 3.25Q17.25 4 17.25 6.5C19 9.25 21.25 12.5 21.25 15.25C21.25 19.5 17.25 21.25 12.75 21.25C8.5 21.25 5 20.25 2.75 19.5Z';
+    const arm = 'M2 13C4.5 8.5 10.5 8.5 13 12.75H14L13.25 8Q10.75 7.25 11 5Q11.5 2 15 2Q18.5 2 19.25 4.5Q21 9 21.75 14Q22.75 21.5 15 21.5Q8 21.5 2 19.5Z';
     add('muscle', 'muscle, arm, strong, biceps, strength, gym, power', marked(arm, arm,
-      stroke(qp([8.25, 14.25], [12, 10.5], [16.5, 14]), 1.2), stroke([[10.25, 7], [14.75, 7.5]], 1.1)));
+      stroke(qp([10.5, 14.5], [13.5, 12], [16.5, 13.5]), 1.2), stroke([[13, 7.5], [19, 7]], 1.1)));
   }
   {
-    const fist = 'M9.25 12.25C5.75 12.5 2.75 15.25 2.75 18.75V21.75H12.5C16 21.75 18.5 19.75 18.5 17.25C18.5 15.25 16.75 14.25 15 14.75C15 12.5 12.25 11.75 9.25 12.25Z';
-    const pencil = 'M10 12.25L11 8.5L17.5 2.5Q18.5 1.75 19.5 2.75L20.75 4Q21.75 5 21 6L14.75 12.75L14 14C13 12.75 11.75 12.25 10 12.25Z';
-    add('writing-hand', 'hand, write, writing, pencil, sign, note, author', marked(fist, fist, stroke(qp([15, 14.75], [12.5, 15.5], [11, 17.75]), 1.2)),
-      strong(pencil));
+    const pencil = 'M7 16.5L8.25 11.75L17 3Q18.5 1.75 19.75 3L21 4.25Q22.25 5.5 21 7L12 15.5Z';
+    const fingers = 'M12.5 15.75L16 12.25Q18.5 11.5 20.25 13.25L22.25 15.5V20.5L17.5 21.75Q14.5 20 13 18.5Q11.75 17 12.5 15.75Z';
+    add('writing-hand', 'hand, write, writing, pencil, sign, note, author', shape(pencil), strong(fingers),
+      S('M2 21Q3.5 18 5.5 20.5T10 20.5', 2, 1.6));
   }
 }
