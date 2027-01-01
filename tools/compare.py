@@ -390,7 +390,7 @@ def sources():
             row = [part.strip() for part in line.split("|")]
             assert NAME.fullmatch(row[0]), f"bad icon name: {row[0]!r}"
             for source in row[2].split():
-                if source.startswith("S:"):
+                if source.startswith("S:") and source.endswith(".svg"):  # S:screenshot-... is another kind
                     assert FILE.fullmatch(source[2:]), f"bad source: {row[0]} {source}"
                     found[row[0]] = source[2:]
     return found

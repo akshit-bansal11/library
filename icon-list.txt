@@ -1,5 +1,5 @@
 # The approved icon list. name | category | sources | animation (blank = the library already has it; its sentence is in the drawing source)
-# Sources: E: Edgepad ic_ file, W: Whirl's icon name (Lucide 0.460.0) or the name Whirl asked for, A: asset-library micro icon. L: brand logo folder, R: own icon folder, P: the owner's project mark. S: the file name on https://svgl.app/library/ (a logo tools/compare.py compares with).
+# Sources: E: Edgepad ic_ file, W: Whirl's icon name (Lucide 0.460.0) or the name Whirl asked for, A: asset-library micro icon. L: brand logo folder, R: own icon folder, P: the owner's project mark. S:<name>.svg: the file name on https://svgl.app/library/ (a logo tools/compare.py compares with). S:screenshot-<time>: drawn from a screenshot.
 laptop|Devices|E:laptop|The lid opens from the base and the screen lights
 phone|Devices|E:smartphone W:Smartphone|Lines of content scroll up the screen
 monitor|Devices|E:system W:Monitor|The old pulse runs out and a new one draws
