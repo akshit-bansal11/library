@@ -520,33 +520,62 @@ amp|Code logos|S:amp.svg
 ant-design|Code logos|S:ant-design-dark-theme.svg
 ark-ui|Code logos|S:ark-ui.svg
 astro|Code logos|S:astro-icon-light.svg
+auth-js|Code logos|S:authjs.svg
+auth0|Code logos|S:auth0.svg
+authy|Code logos|S:authy.svg
+babel|Code logos|S:babel.svg
+base-ui|Code logos|S:base-ui.svg
+better-auth|Code logos|S:better-auth_light.svg
 affinity-photo|Work and system logos|S:affinity_photo.svg
 affinity-publisher|Work and system logos|S:affinity_publisher.svg
 ahrefs|Work and system logos|S:ahrefs.svg
 airbnb|Work and system logos|S:airbnb.svg
 alacritty|Work and system logos|S:alacritty.svg
 aliexpress|Work and system logos|S:aliexpress-icon.svg
+apache-kafka|Work and system logos|S:apache-kafka-light.svg
+apidog|Work and system logos|S:apidog.svg
+apollo-io|Work and system logos|S:apollo-io.svg
+apple-logo|Work and system logos|S:apple.svg
+appwrite|Work and system logos|S:appwrite.svg
+arc-browser|Work and system logos|S:arc_browser.svg
 makehuman|Design logos|S:screenshot-210101
 poly-haven|Design logos|S:screenshot-210101
+affinity|Design logos|S:affinity.svg
+affinity-designer|Design logos|S:affinity_designer.svg
+axure|Design logos|S:axure.svg
+blender|Design logos|S:blender.svg
 amazon-q|AI logos|S:amazon-q.svg
 amux-ai|AI logos|S:amux-ai-light.svg
 basewell|AI logos|S:basewell.svg
 buildship|AI logos|S:buildship.svg
 cerebras|AI logos|S:cerebras-dark.svg
 claude-code|AI logos|S:claude-code.svg
+codex|AI logos|S:codex_light.svg
+codium|AI logos|S:codium.svg
+cody|AI logos|S:cody.svg
+cohere|AI logos|S:cohere.svg
+conductor|AI logos|S:conductor_light.svg
+deepseek|AI logos|S:deepseek.svg
 arc-dev|Social and media logos|S:arc.svg
 carrd|Social and media logos|S:carrd.svg
 daily-dev|Social and media logos|S:daily-dev-ligth.svg
 developer-student-club|Social and media logos|S:gdsc.svg
 devto|Social and media logos|S:devto-light.svg
 dribbble|Social and media logos|S:dribbble.svg
-acrobat-reader|Adobe logos|S:acrobat-reader.svg
-adobe|Adobe logos|S:adobe.svg
-adobe-aero|Adobe logos|S:aero.svg
-adobe-fonts|Adobe logos|S:fonts.svg
-adobe-stock|Adobe logos|S:stock.svg
-after-effects|Adobe logos|S:after-effects.svg
-animate|Adobe logos|S:animate.svg
-audition|Adobe logos|S:audition.svg
-behance|Adobe logos|S:behance.svg
-bridge|Adobe logos|S:bridge.svg
+hashnode|Social and media logos|S:hashnode.svg
+infojobs|Social and media logos|S:infojobs-logo.svg
+kick|Social and media logos|S:kick-light.svg
+manzdev|Social and media logos|S:manzdev.svg
+mastodon|Social and media logos|S:mastodon.svg
+matrix|Social and media logos|S:matrix-light.svg
+abacatepay|Money and shop logos|S:abacatepay.svg
+algorand|Money and shop logos|S:algorand.svg
+app-store|Money and shop logos|S:appstore.svg
+binance|Money and shop logos|S:binance.svg
+bitcoin|Money and shop logos|S:btc.svg
+chainlink|Money and shop logos|S:link.svg
+coinbase|Money and shop logos|S:coinbase.svg
+dingocoin|Money and shop logos|S:dingocoin.svg
+dodo-payments|Money and shop logos|S:dodo-payments.svg
+dogecoin|Money and shop logos|S:doge.svg
+ethereum|Money and shop logos|S:eth.svg
