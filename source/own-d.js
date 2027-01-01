@@ -148,7 +148,7 @@
   {
     const cradle = st('M5.5 11.25A6.5 6.5 0 0 0 18.5 11.25', { width: 2.5 });
     const foot = st('M12 17.75V21M8 21H16', { width: 2.5 });
-    add('microphone', 'microphone, mic, record, voice, audio, speak, sound',
+    add('microphone', 'microphone, mic, record, voice, audio, speak, sound, podcast',
       shape(s => s ? 'M8.75 2.75H15.25V14.25H8.75Z' : 'M8.75 6A3.25 3.25 0 0 1 15.25 6V11A3.25 3.25 0 0 1 8.75 11Z',
         s => s ? 'M8 2H16V15H8Z' : 'M8 6A4 4 0 0 1 16 6V11A4 4 0 0 1 8 11Z', { tone: 2 }),
       cradle, foot);
@@ -250,7 +250,7 @@
   add('gem', 'gem, diamond, jewel, crystal, precious, premium, value',
     shape(poly([[7.25, 4], [16.75, 4], [20.5, 9], [3.5, 9]], .75), poly([[6.75, 3.25], [17.25, 3.25], [21.5, 9], [2.5, 9]], .75), { tone: 2 }),
     shape(poly([[3.5, 9], [20.5, 9], [12, 19.75]], .75), poly([[2.75, 10.5], [21.25, 10.5], [12, 21.25]], .75)),
-    { line: 'M8.5 9L12 19.75L15.5 9' });
+    { line: 'M8.5 9L12 18L15.5 9' });
 
   /* weather and time */
   {
@@ -260,7 +260,7 @@
       st([0, 1, 2, 3, 4, 5, 6, 7].map(ray).join(''), { width: 2.25, body: C(12, 12, 8) + C(12, 12, 6) }));
   }
   {
-    const moon = 'M11 4.5A8.25 8.25 0 1 0 20 14.5A7 7 0 0 1 11 4.5Z';
+    const moon = 'M11 4.5A8 8 0 1 0 19.25 14.5A6.75 6.75 0 0 1 11 4.5Z';
     const star = poly([[17.5, 3.5], [18.75, 6], [21.25, 7], [18.75, 8.25], [17.5, 10.75], [16.25, 8.25], [13.75, 7], [16.25, 6]], .4);
     add('moon', 'moon, night, crescent, dark, sleep, theme, star',
       shape(moon, moon), { line: star, fill: star, solid: star, tone: 2 });
