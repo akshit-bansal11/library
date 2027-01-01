@@ -44,11 +44,11 @@ const X7B = (() => {
   /* a free dot */
   const O = (x, y, r = 1) => ({ parts: [{ tone: 2, style: 'line', fill: C(x, y, r) }, { tone: 2, style: 'solid', solid: C(x, y, r) }] });
   /* drawings whose ink reached the edge of the frame are scaled down about the centre */
-  const FIT = { 'balloon-heart': .95, 'candy-cane': .93, 'christmas-tree': .93, diya: .95, 'easter-egg': .95, 'globe-route': .94, 'lantern-sky': .93,
-    'map-pin': .93, 'map-pins': .95, ornament: .94, 'party-hat': .94, 'party-popper': .94, rangoli: .91, signpost: .94, 'sleeping-bag': .93, stocking: .95,
-    'sun-lounger': .95, 'tent-camping': .94, wreath: .95,
+  const FIT = { 'balloon-heart': .95, 'candy-cane': .91, 'christmas-tree': .91, diya: .95, 'easter-egg': .95, 'globe-route': .94, 'lantern-sky': .93,
+    'map-pin': .91, 'map-pins': .95, ornament: .94, 'party-hat': .94, 'party-popper': .92, rangoli: .89, signpost: .94, 'sleeping-bag': .93, stocking: .95,
+    'sun-lounger': .95, 'tent-camping': .92, wreath: .93,
     'battery-low': .95, 'battery-half': .95, 'battery-full': .95, 'battery-warning': .95, gps: .93, gyroscope: .95, 'lab-burner': .95, modem: .95,
-    'nuclear-plant': .95, 'printer-3d': .95, 'remote-control': .93, router: .96, 'server-rack': .93, 'smart-home': .94, 'smart-plug': .95,
+    'nuclear-plant': .95, 'printer-3d': .95, 'remote-control': .93, router: .96, 'server-rack': .93, 'smart-home': .92, 'smart-plug': .95,
     smartwatch: .93, 'solar-panel': .93, tablet: .93, 'usb-stick': .93, webhook: .93, 'wind-turbine': .93 };
   const shrink = (d, k) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/gi, (_, c, rest) => {
     const up = c.toUpperCase(), abs = c === up, v = rest.match(/-?(\d+\.?\d*|\.\d+)/g) || [];
