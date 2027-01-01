@@ -39,9 +39,22 @@
     corvus: ['12.140 -24.73 4.0, 12.169 -22.62 3.0, 12.263 -17.54 2.6, 12.498 -16.52 2.9, 12.573 -23.40 2.7', '0-1-2-3-4-1'],
     pleiades: ['3.791 24.11 2.9, 3.819 24.05 3.6, 3.747 24.11 3.7, 3.764 24.37 3.9, 3.772 23.95 4.2, 3.753 24.47 4.3, 3.820 24.14 5.1', '1-0-4-2-3-0, 3-5']
   };
+  /* Figures everyone knows, and crowded ones, laid out by hand on the grid: [x, y, magnitude]. */
+  const HAND = {
+    'ursa-major': ['20.8 7 1.8, 20.8 15 2.4, 14.3 16.5 2.4, 14 10.5 3.3, 10 8.8 1.8, 5.8 10 2.2, 2.8 15.5 1.9', '0-1-2-3-0, 3-4-5-6'],
+    'ursa-minor': ['20.5 3 1.4, 16.8 6.5 4.4, 13 9 4.2, 10 12.5 4.3, 3.5 14.5 2.1, 5 20.5 3, 11.5 18 5', '0-1-2-3-4-5-6-3'],
+    orion: ['5.5 6 .5, 18.5 20 .1, 17.5 7 1.6, 7 21 2.1, 16 11 2.2, 12 12.5 1.7, 8 14 1.8, 11 2.8 3.4', '0-7-2, 0-6-5-4-2, 6-3, 4-1, 0-2'],
+    cassiopeia: ['21 9 2.3, 16 18 2.2, 12 9 2.5, 7.5 15.5 2.7, 3 6 3.4', '0-1-2-3-4'],
+    cygnus: ['7 3.5 1.3, 10.5 9 2.2, 20 19.5 3.1, 17 6.5 2.9, 6.5 13.5 2.5, 20.8 2.8 3.8, 3 18.5 3.2', '0-1-2, 5-3-1-4-6'],
+    leo: ['15.5 19.5 1.4, 15.5 14.5 3.5, 12.5 11.2 2, 13.5 7 3.4, 17.5 3.5 3.9, 21 7 3, 8 16 3.3, 2.8 15 2.1, 7.5 10.5 2.6', '0-1-2-3-4-5, 2-8-7-6-0, 8-6'],
+    scorpius: ['15 8 1, 20.5 3 2.6, 21 7.5 2.3, 19.5 12 2.9, 12.5 12 3, 11.5 17 2.3, 10.5 21.3 3.6, 5.5 20.5 1.9, 3 16.5 3, 4 11.8 2.4, 8.5 12.5 1.6', '1-2-3, 2-0-4-5-6-7-8-9-10'],
+    pegasus: ['11.5 16.5 2.5, 11.5 8.5 2.4, 3 9 2.1, 3.5 17 2.8, 21 16.5 2.4, 18 21 3.5, 14.8 18.5 3.4, 15.8 5.8 2.9, 20.8 3.2 4.1', '0-1-2-3-0, 0-6-5-4, 1-7-8'],
+    pleiades: ['9 12.5 2.9, 3.5 14 3.6, 19 15.5 3.7, 15.5 9.5 3.9, 13 17.5 4.2, 20 4.5 4.3, 3 8 5.1', '1-0-4-2-3-0, 3-5'],
+    hydra: ['20.8 6 4.2, 17.5 3 4.3, 14.5 6 3.4, 18 9.5 3.1, 17.5 14.5 2, 13.5 17.5 4.1, 10 14 3.6, 6 15.5 3.8, 3 20 3.1', '0-1-2-3-0, 3-4-5-6-7-8']
+  };
   const rad = Math.PI / 180;
-  for (const [id, [table, chains]] of Object.entries(SKY)) {
-    const stars = table.split(',').map(s => s.trim().split(/\s+/).map(Number));
+  /* catalogue stars seen flat, about their own centre */
+  const project = stars => {
     const unit = ([h, d]) => [Math.cos(d * rad) * Math.cos(h * 15 * rad), Math.cos(d * rad) * Math.sin(h * 15 * rad), Math.sin(d * rad)];
     const sum = stars.map(unit).reduce((a, v) => a.map((x, i) => x + v[i]));
     const ra = Math.atan2(sum[1], sum[0]), dec = Math.atan2(sum[2], Math.hypot(sum[0], sum[1]));
@@ -49,26 +62,51 @@
     const centre = [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)];
     const east = [-Math.sin(ra), Math.cos(ra), 0];
     const north = [-Math.sin(dec) * Math.cos(ra), -Math.sin(dec) * Math.sin(ra), Math.cos(dec)];
-    const flat = stars.map(unit).map(v => [-dot(v, east) / dot(v, centre), -dot(v, north) / dot(v, centre)]);
-    const xs = flat.map(p => p[0]), ys = flat.map(p => p[1]);
-    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), k = 17.4 / Math.max(w, h);
-    const at = flat.map(([x, y]) => [12 + (x - Math.min(...xs) - w / 2) * k, 12 + (y - Math.min(...ys) - h / 2) * k]);
-    const size = stars.map(s => s[2] < 1.5 ? 1.9 : s[2] < 2.8 ? 1.5 : 1.15);
-    let lines = '';
-    for (const chain of chains.split(',')) {
-      const path = chain.trim().split('-').map(Number);
-      for (let i = 1; i < path.length; i++) {
-        const a = path[i - 1], b = path[i], dx = at[b][0] - at[a][0], dy = at[b][1] - at[a][1], len = Math.hypot(dx, dy);
-        const from = size[a] + .6, to = len - size[b] - .6;
-        if (to - from > .3) lines += L(...[from, to].map(t => [n(at[a][0] + dx * t / len), n(at[a][1] + dy * t / len)]));
+    return stars.map(unit).map(v => [-dot(v, east) / dot(v, centre), -dot(v, north) / dot(v, centre)]);
+  };
+  /* stretch the figure to fill 2..22 */
+  const fill = (pts, size) => {
+    const lo = i => Math.min(...pts.map((p, j) => p[i] - size[j])), hi = i => Math.max(...pts.map((p, j) => p[i] + size[j]));
+    const mid = [(lo(0) + hi(0)) / 2, (lo(1) + hi(1)) / 2];
+    const k = Math.min(...[0, 1].map(i => {
+      const c = pts.map(p => p[i]), span = Math.max(...c) - Math.min(...c);
+      return span ? (20 - (hi(i) - lo(i) - span)) / span : Infinity;
+    }));
+    return pts.map(p => p.map((v, i) => 12 + (v - mid[i]) * k));
+  };
+  /* push apart stars that would merge, so that every line shows between its two discs */
+  const spread = (pts, size, linked) => {
+    for (let round = 0; round < 300; round++) {
+      for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
+        const dx = pts[b][0] - pts[a][0], dy = pts[b][1] - pts[a][1], len = Math.hypot(dx, dy) || .01;
+        const push = (size[a] + size[b] + (linked.has(`${a}-${b}`) ? 1.6 : .9) - len) / 2 / len;
+        if (push <= 0) continue;
+        pts[a] = [pts[a][0] - dx * push, pts[a][1] - dy * push];
+        pts[b] = [pts[b][0] + dx * push, pts[b][1] + dy * push];
       }
+      pts = fill(pts, size);
     }
-    const dots = at.map(([x, y], i) => C(n(x), n(y), size[i]));
+    return pts;
+  };
+  for (const [id, entry] of Object.entries(SKY)) {
+    const [table, chains] = HAND[id] || entry;
+    const stars = table.split(',').map(s => s.trim().split(/\s+/).map(Number));
+    const paths = chains.split(',').map(c => c.trim().split('-').map(Number));
+    const links = paths.flatMap(p => p.slice(1).map((b, i) => [p[i], b]));
+    const small = stars.length > 8 ? .85 : 1;
+    const size = stars.map(s => (s[2] < 1.5 ? 1.9 : s[2] < 2.8 ? 1.6 : 1.35) * small);
+    const at = HAND[id] ? fill(stars.map(s => [s[0], s[1]]), size)
+      : spread(fill(project(stars), size), size, new Set(links.flatMap(([a, b]) => [`${a}-${b}`, `${b}-${a}`])));
+    const ends = links.map(([a, b]) => [at[a], at[b]]);
+    const lines = ends.map(([a, b]) => L([n(a[0]), n(a[1])], [n(b[0]), n(b[1])])).join('');
+    const heavy = ends.map(([a, b]) => slot([a, b], 1.4));
+    const dots = at.map(([x, y], i) => C(n(x), n(y), n(size[i])));
     const plate = s => box(1, 1, 23, 23, s ? 0 : 5);
     const plain = id.replace('-', ', ');
     icon({ name: `constellation-${id}`, src: 'own', keys: `${plain}, constellation, stars, sky, astronomy, night${id.includes('-') ? '' : ', space'}`, parts: [
       { body: plate, solid: plate, tones: ['duotone'] },
-      { line: lines, solid: lines, width: 1, solidTone: 2 },
+      { line: (s, bold) => bold ? '' : lines, solid: lines, width: 1, solidTone: 2 },
+      ...heavy.map(d => ({ fill: (s, bold) => bold ? d : '', style: 'line' })),
       ...dots.map(d => ({ fill: d, solid: d, tone: 2 }))
     ] });
   }

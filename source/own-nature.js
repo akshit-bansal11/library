@@ -11,22 +11,20 @@
   const ground = y => S(L([2, y], [22, y]), 1.8);
 
   add('campfire', 'campfire, fire, camping, bonfire, wood, outdoor, flame', [
-    O('M12 2C13 6 17.500 8 17.500 12C17.500 15 15 16.500 12 16.500S6.500 15 6.500 12C6.500 9.500 8 8 9 6.500C9.500 8 10 8.500 11 9C11 6.500 11 4 12 2Z'),
+    O('M12 3C13 6.500 17.500 8.500 17.500 12C17.500 15 15 16.500 12 16.500S6.500 15 6.500 12C6.500 9.500 8 8.500 9 7C9.500 8.500 10 9 11 9.500C11 7 11 5 12 3Z'),
     S(L([3.500, 17.500], [20.500, 21.500]) + L([20.500, 17.500], [3.500, 21.500]), 2.400)
   ]);
   const drop = (x, y, s) => `M${x} ${y}C${n(x + 2 * s)} ${n(y + 4 * s)} ${n(x + 7 * s)} ${n(y + 8 * s)} ${n(x + 7 * s)} ${n(y + 12.5 * s)}a${n(7 * s)} ${n(7 * s)} 0 0 1 ${n(-14 * s)} 0C${n(x - 7 * s)} ${n(y + 8 * s)} ${n(x - 2 * s)} ${n(y + 4 * s)} ${x} ${y}Z`;
-  add('water-drop', 'water, drop, liquid, rain, droplet, blue, drink', [
-    O(drop(12, 2, 1.05)), S('M8.500 15A3.500 3.500 0 0 0 12 18.500', 1.800)
-  ]);
+  add('water-drop', 'water, drop, liquid, rain, droplet, blue, drink', carved(drop(12, 2, 1.05), [bend([8.500, 14.500], [8.800, 18.200], [12, 18.700])]));
   add('water-drops', 'water, drops, liquid, splash, droplets, humid, rain', [
     O(drop(8.500, 2.500, .85)), O(drop(17.500, 11, .55), { tone: 2 })
   ]);
   {
     const curl = 'M2 20.500C2 10.500 8 3.500 15 3.500C19.500 3.500 22 6.500 22 9.500C20 8 16.500 8 15.500 10.500C14.500 13.500 17 17 22 17.500V20.500Z';
-    add('wave', 'wave, sea, ocean, surf, water, tide, beach', [O(curl), S('M7.500 17C7.500 12 10 8.500 13 7', 1.800)]);
+    add('wave', 'wave, sea, ocean, surf, water, tide, beach', carved(curl, [bend([7, 17.500], [7, 12], [10, 8.500], [13, 7])]));
   }
   add('waves', 'waves, sea, ocean, water, swim, river, tide', [
-    halo((sharp) => box(2, 3, 22, 21, sharp ? 0 : 4)), S(water(7), 1.800), S(water(12.500), 1.800, { tone: 1 }), S(water(18), 1.800)
+    { body: (sharp) => box(2, 3, 22, 21, sharp ? 0 : 4), tones: ['duotone'] }, S(water(7), 1.800), S(water(12.500), 1.800, { tone: 1 }), S(water(18), 1.800)
   ]);
   add('whirlpool', 'whirlpool, vortex, spiral, water, swirl, sea, eddy', [
     halo(C(12, 12, 10)),
@@ -44,32 +42,34 @@
     { solid: 'M6.800 11L9 12.500L11.200 11L9 6.800Z', style: 'solid', tone: 2, tones: ['duotone'] }
   ]);
   add('volcano', 'volcano, eruption, lava, mountain, magma, disaster, smoke', [
-    O(poly([[2, 21.500], [8.500, 10.500], [15.500, 10.500], [22, 21.500]])),
-    S('M12 10.500V15L10.500 17.500', 2.200),
+    ...carved(poly([[2, 21.500], [8.500, 10.500], [15.500, 10.500], [22, 21.500]]), [[[12, 12.300], [12, 15], [10.500, 18.500]]]),
     S('M12 7.500V2.500M8 7.500L5.500 4.500M16 7.500L18.500 4.500', 2)
   ]);
   add('hill', 'hill, mound, green, landscape, countryside, slope, nature', [
-    O('M2 20C5 20 7 9 12.500 9S19 20 22 20Z'), S('M8 16C9 13.500 10.500 12 12 12', 1.500), F(C(18.500, 6, 2.500))
+    ...carved('M2 20C5 20 7 9 12.500 9S19 20 22 20Z', [bend([7.800, 17], [9.500, 12.500], [12.500, 11.800])]), F(C(18.500, 6, 2.500))
   ]);
-  add('desert', 'desert, dunes, sand, sun, dry, sahara, landscape', [
-    F(C(17, 6, 3)),
-    O('M2 15C6 14 9 9 12 9C12 12 16 15 22 16V21H2Z'),
-    S('M12 9C12 13 8 16 7 21', 1.500)
+  add('desert', 'desert, dunes, sand, sun, dry, sahara, cactus, landscape', [
+    F(C(18, 5.500, 2.800)),
+    S('M7.500 16.500V4', 3), S('M7.500 12.500H3.500V8.500M7.500 10H11.500V7', 2),
+    ...carved('M2 18.500C6 16 10 15.500 13.500 17C16 13.500 19 13.500 22 15V21.500H2Z', [bend([16, 15.500], [15.500, 18.500], [12.500, 20])])
   ]);
-  add('river', 'river, stream, water, flow, nature, landscape, bank', [
-    O('M10 2.500H14C14 6 9 8 10.500 11.500S18 15 18 21.500H9C9 17 4 15.500 5 11.500S10 6 10 2.500Z'),
-    S('M12 6C11 8 9 9 9 11.500M11 15C12.500 16.500 13.500 17.500 13.500 19.500', 1.200)
-  ]);
-  add('waterfall', 'waterfall, cascade, water, falls, cliff, nature, river', [
-    O('M2 4H7V18H2Z'),
-    O('M7 5C15 4.500 19 9 19 18H12C12 12 10.500 10 7 10Z', { tone: 2 }),
-    S('M9 7.500C13 8 15.500 11 15.500 15.500', 1.200), F(C(21.500, 16, 1)),
-    S(water(21, 3, 21), 1.800)
+  {
+    const stream = 'M10.800 4H13C12 6.500 17 8 16.500 11S12.500 14.500 14 17S19.500 19.500 20 22H4C4.500 18.500 9 17 10 14.500S12.500 11 11.500 9S10 6 10.800 4Z';
+    add('river', 'river, stream, water, flow, nature, landscape, bank, valley', [
+      ...carved(stream, [bend([12.800, 13], [9.500, 16], [10.500, 19.500])]),
+      S(L([2, 4], [22, 4]), 1.600),
+      ...[[5, 7.500], [19.500, 12]].flatMap(([x, y]) => [F((sharp) => P([[x, y], [x + 2.500, y + 5], [x - 2.500, y + 5]], sharp ? 0 : .6)), S(L([x, y + 4], [x, y + 7]), 1.200)])
+    ]);
+  }
+  add('waterfall', 'waterfall, cascade, water, falls, cliff, pool, nature, river', [
+    O((sharp) => P([[2, 5.500], [8.500, 5.500], [8.500, 11], [7, 14], [8.500, 17.500], [8.500, 18], [2, 18]], sharp ? 0 : .6)),
+    ...carved('M9.500 5.500C15 5.500 19 8 19 13V18H11.500V11C11.500 9.500 10.800 9 9.500 9Z', [bend([12.500, 7.700], [15.200, 9], [15.200, 16])], { tone: 2 }),
+    S(water(21.200, 2, 22), 1.800)
   ]);
   {
     const lake = 'M3 16C3 13 7 12.500 11 13S21 12.500 21.500 16S17 21 12 21S3 19.500 3 16Z';
     add('lake', 'lake, pond, water, nature, landscape, fishing, shore', [
-      O(lake), S('M7 16.500H11M13 18.500H17', 1.200), S(L([6.500, 10], [6.500, 12]) + L([17, 10], [17, 12]), 1.600),
+      ...carved(lake, [[[7, 16], [11.500, 16]], [[12.500, 18.300], [17, 18.300]]]), S(L([6.500, 10], [6.500, 12]) + L([17, 10], [17, 12]), 1.600),
       O(poly([[6.500, 3], [10, 10], [3, 10]]), { tone: 2 }), O(poly([[17, 5], [20, 10], [14, 10]]), { tone: 2 })
     ]);
   }
@@ -89,22 +89,22 @@
       { line: rock, body: rock, solid: rock, cuts: [{ d: mouth }] }, { line: mouth, tone: 2 }, { solid: mouth, style: 'solid', tone: 2, tones: ['duotone'] }
     ]);
   }
-  add('cliff', 'cliff, edge, rock, drop, coast, height, landscape', [
-    O(poly([[2, 5], [14, 5], [12.500, 9.500], [14.500, 13], [13, 17], [14, 21.500], [2, 21.500]])),
-    S('M5 10H9M7 15H11', 1.200), S(water(19.500, 15.500, 22.500), 1.600), F(C(18.500, 5, 2.200))
+  add('cliff', 'cliff, edge, rock, drop, coast, height, sea, landscape', [
+    ...carved((sharp) => P([[2, 6], [15.500, 6], [16, 8.500], [12.500, 10.500], [13.500, 15], [11.500, 17], [13, 21.500], [2, 21.500]], sharp ? 0 : .7), [[[4.500, 11], [9.500, 11]], [[6, 16], [9, 16]]]),
+    S(L([4, 6], [4.500, 3]) + L([6.500, 6], [8, 3.500]), 1.500),
+    S(water(15.500, 16, 22), 1.600), S(water(20, 15.500, 22.500), 1.600)
   ]);
   const boulder = poly([[3, 20], [2.500, 14], [6.500, 7.500], [13, 5], [19, 9], [21.500, 15], [20, 20]], 2);
-  add('rock', 'rock, stone, boulder, pebble, mineral, nature, heavy', [O(boulder), S('M13 5.500L11 11L14.500 13.500M11 11L6 13', 1.200)]);
+  add('rock', 'rock, stone, boulder, pebble, mineral, nature, heavy', carved(boulder, [[[13, 7], [11, 11.500], [14.500, 14.500]], [[9.500, 12], [6, 13.500]]]));
   add('rocks', 'rocks, stones, pebbles, gravel, boulders, pile, nature', [
     O(poly([[6, 12], [7.500, 5], [13, 3], [17, 7], [16, 12]], 2), { tone: 2 }),
     O(poly([[2, 21], [2.500, 15.500], [7, 13.500], [11, 16], [11, 21]], 2)),
     O(poly([[13, 21], [12.500, 16], [17, 14], [21.500, 16.500], [22, 21]], 2))
   ]);
   add('crystal', 'crystal, gem, mineral, quartz, shard, stone, magic', [
-    O(poly([[8.500, 6], [12, 2], [15.500, 6], [15.500, 21], [8.500, 21]], .6), { tone: 2 }),
-    O(poly([[2.500, 11.500], [5.500, 10], [8.500, 14], [8.500, 21], [5, 21]], .6)),
-    O(poly([[15.500, 14], [18.500, 10], [21.500, 11.500], [19, 21], [15.500, 21]], .6)),
-    S(L([12, 6.500], [12, 18]), 1.200, { style: 'line' })
+    ...carved(poly([[8.500, 6], [12, 2], [15.500, 6], [15.500, 21], [8.500, 21]], .6), [[[12, 6.500], [12, 18]]], { tone: 2 }),
+    O(poly([[2.500, 11.500], [5.500, 10], [8.500, 14], [8.500, 21], [5, 21]], .6), { solid: poly([[2.500, 11.500], [5.500, 10], [7.400, 13], [7.400, 21], [5, 21]], .6) }),
+    O(poly([[15.500, 14], [18.500, 10], [21.500, 11.500], [19, 21], [15.500, 21]], .6), { solid: poly([[16.600, 13], [18.500, 10], [21.500, 11.500], [19, 21], [16.600, 21]], .6) })
   ]);
   add('iceberg', 'iceberg, ice, arctic, glacier, sea, frozen, cold', [
     O(poly([[5, 10], [9, 6], [10.500, 8], [13.500, 2.500], [19, 10]])),

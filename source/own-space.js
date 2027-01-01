@@ -20,8 +20,18 @@
     ];
   };
 
-  add('mercury', 'mercury, planet, small, craters, solar, system, astronomy, space', ball(6.75,
-    [C(9.9, 10.2, 1.7), C(13.9, 14, 1.9), C(14.6, 9.2, .5)], [C(9.9, 10.2, 2), C(13.9, 14.1, 2.2), C(14.9, 9, 1)]));
+  {
+    const thin = d => (s, bold) => bold ? '' : d;
+    const pits = [C(9.900, 10.200, 1.700), C(13.900, 14, 1.900), C(14.600, 9.200, .5)], big = [C(9.800, 10, 1.500), C(14, 14, 1.700)];
+    const holes = [C(9.900, 10.200, 2), C(13.900, 14.100, 2.200), C(14.900, 9, 1)];
+    const rim = C(12, 12, 6.750);
+    add('mercury', 'mercury, planet, small, craters, solar, system, astronomy, space', [
+      { line: rim, body: rim, solid: C(12, 12, 7.500), cuts: holes.map(d => ({ d })) },
+      ...pits.map(d => ({ line: thin(d), tone: 2 })),
+      ...big.map(d => ({ fill: (s, bold) => bold ? d : '', tone: 2 })),
+      ...holes.map(d => ({ solid: d, style: 'solid', tone: 2, tones: ['duotone'] }))
+    ]);
+  }
   add('venus', 'venus, planet, clouds, bands, solar, system, astronomy, space', ball(9.25,
     ['M3.3 9C6.5 6.5 9 10.5 13 9.5S18 7.5 20.7 9', 'M3.3 15C6 13 9 16.5 13 15.5S18 13.5 20.7 15'],
     ['M4.4 8.6C7.5 6.5 9.5 9.6 13 8.8S17.5 7 19.6 8.4V10.2C17.5 8.9 16.5 10.2 13.2 10.8S7.5 8.8 4.4 10.4Z', 'M4.4 14.6C7.5 12.8 9.5 15.6 13 14.8S17.5 13 19.6 14.4V16.2C17.5 14.9 16.5 16.2 13.2 16.8S7.5 14.8 4.4 16.4Z']));
@@ -95,12 +105,12 @@
     S('M10.5 12C9.500 15.500 14 17 17 14.500S20 7 15 3.500')
   ]);
   {
-    const disc = 'M2.500 12C4.500 10.8 7.500 10.800 9 10C9.500 8 10.500 7 12 7S14.500 8 15 10C16.500 10.800 19.500 10.800 21.500 12C19.500 13.200 16.500 13.200 15 14C14.500 16 13.500 17 12 17S9.500 16 9 14C7.500 13.200 4.500 13.200 2.500 12Z';
-    const lane = 'M6.500 11.500H17.500V12.800H6.500Z';
-    add('milky-way', 'milky, way, galaxy, disc, bulge, stars, universe, space', [
-      O(disc, { cuts: [{ d: lane }] }),
-      S(L([7, 12], [17, 12]), 1.3, { style: 'line' }),
-      F(C(5, 5, 1)), F(C(18.5, 4.500, .7)), F(C(19, 19, 1)), F(C(6, 18.500, .7))
+    const band = 'M2 16.500C5 15 7 12 10 10S16 5 19 2.500C21 3 22 4.500 22 6.500C19.500 8 17.500 11.500 14.500 14S8.500 18 6.500 22C4 21.500 2.500 19.500 2 16.500Z';
+    const star = (x, y, r) => `M${x} ${n(y - r)}Q${x} ${y} ${n(x + r)} ${y}Q${x} ${y} ${x} ${n(y + r)}Q${x} ${y} ${n(x - r)} ${y}Q${x} ${y} ${x} ${n(y - r)}Z`;
+    const dots = [star(6, 6, 4), star(18.500, 18, 3.500), C(11.500, 3.500, 1), C(21, 12.500, 1)];
+    add('milky-way', 'milky, way, galaxy, band, stars, night, universe, space', [
+      ...carved(band, [[[5, 18], [8.500, 15.200], [11.500, 13], [13.500, 10.500], [16.500, 8], [19.500, 5]]]),
+      ...dots.map(d => ({ fill: d, solid: d, tone: 2 }))
     ]);
   }
   add('solar-system', 'solar, system, sun, orbits, planets, astronomy, space, universe', [
@@ -111,8 +121,7 @@
   const twinkle = (x, y, r) => `M${x} ${n(y - r)}Q${x} ${y} ${n(x + r)} ${y}Q${x} ${y} ${x} ${n(y + r)}Q${x} ${y} ${n(x - r)} ${y}Q${x} ${y} ${x} ${n(y - r)}Z`;
   add('star-cluster', 'star, cluster, stars, group, night, sky, astronomy, space', [
     halo(C(12, 12, 10)),
-    F(twinkle(9, 8.500, 5.500)), F(twinkle(16, 15.500, 4.500)),
-    F(C(17, 7, 1.500)), F(C(7, 16, 1.800)), F(C(12, 19.500, 1)), F(C(12.500, 12.500, 1)), F(C(3.500, 12, .8)), F(C(20.500, 11, .8))
+    ...[twinkle(8, 8, 6), twinkle(17, 13.500, 5), twinkle(8.500, 18, 4), C(17.500, 4.500, 1.400), C(16, 20.500, 1.400)].map(d => ({ fill: d, solid: d, tone: 2 }))
   ]);
 
   const star = (x, y, R, k = .45) => (sharp) => P(Array.from({ length: 10 }, (_, i) => {
@@ -188,10 +197,10 @@
   {
     const t = turned(12, 12, 45);
     add('satellite', 'satellite, orbit, solar, panels, signal, space, communication, gps', [
-      O(t(-3, -4, 3, 4, 1.500), { tone: 2 }),
-      O(t(-10, -2.800, -5, 2.800)), O(t(5, -2.800, 10, 2.800)),
-      S(L([8, 8], [9.500, 9.500]) + L([14.500, 14.500], [16, 16]), 1.500),
-      S('M3.500 17A4 4 0 0 0 7 20.500', 1.800)
+      O(t(-2.800, -3.800, 2.800, 3.800, 1.200), { tone: 2 }),
+      O(t(-10.500, -3, -5.500, 3)), O(t(5.500, -3, 10.500, 3)),
+      S(L([8, 8], [10, 10]) + L([14, 14], [16, 16]), 1.500),
+      { line: (s, bold) => bold ? '' : 'M3.500 17A4 4 0 0 0 7 20.500', solid: 'M3.500 17A4 4 0 0 0 7 20.500', width: 1.800, tone: 2 }
     ]);
   }
   add('space-station', 'space, station, iss, orbit, panels, module, science, astronaut', [
@@ -236,11 +245,12 @@
     ]);
   }
   add('moon-rover', 'moon, rover, lunar, vehicle, wheels, exploration, robot, mars', [
-    O((sharp) => box(3, 11, 19, 15, sharp ? 0 : 1)),
-    ...[5, 12, 19].map(x => O(C(x, 18.500, 2.600), { tone: 2, solid: C(x, 18.500, 3) + C(x, 18.500, 1) })),
+    O((sharp) => box(3, 11, 20, 14.500, sharp ? 0 : 1)),
+    ...[5.200, 18.800].map(x => O(C(x, 19, 2.800), { tone: 2, solid: C(x, 19, 3.100) + C(x, 19, 1) })),
+    O((s, bold) => bold ? '' : C(12, 19, 2.800), { tone: 2, solid: C(12, 19, 3.100) + C(12, 19, 1) }),
     S(L([15.500, 11], [15.500, 6]), 1.800),
-    O((sharp) => box(13.500, 3, 19, 6.500, sharp ? 0 : 1), { tone: 2 }),
-    S(L([7.500, 11], [6, 7]) + 'M2.500 6Q6 9.500 9.500 6', 1.800)
+    O((sharp) => box(13.500, 2.500, 20, 7, sharp ? 0 : 1), { tone: 2 }),
+    { line: (s, bold) => bold ? L([8, 11], [6, 5]) : L([7.500, 11], [6, 7]) + 'M2.500 6Q6 9.500 9.500 6', solid: L([7.500, 11], [6, 7]) + 'M2.500 6Q6 9.500 9.500 6', width: 1.800, tone: 2 }
   ]);
   {
     const dish = 'M3.500 5C2.500 10 4.500 14 8.500 15.500S16 15 18.500 12Z';

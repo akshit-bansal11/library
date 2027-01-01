@@ -11,6 +11,7 @@
     return [n(x + q * Math.cos(a)), n(y + q * Math.sin(a))];
   }), sharp ? 0 : r);
   const five = (x, y, R, more = .48) => poly(5, x, y, R, more);
+  const poly0 = pts => (sharp) => P(pts, sharp ? 0 : .6);
   /* four curved points: a twinkle */
   const twinkle = (x, y, r) => `M${x} ${n(y - r)}Q${x} ${y} ${n(x + r)} ${y}Q${x} ${y} ${x} ${n(y + r)}Q${x} ${y} ${n(x - r)} ${y}Q${x} ${y} ${x} ${n(y - r)}Z`;
   const rays = (count, from, to, turn = 0, x = 12, y = 12) => Array.from({ length: count }, (_, i) => {
@@ -22,6 +23,18 @@
     { line: shape, body: shape, solid: shape, cuts: [{ d: core }] },
     F(core, { style: 'line' }), { solid: core, style: 'solid', tone: 2, tones: ['duotone'] }, ...more
   ];
+  /* a plain star; in duo its right half is the strong one */
+  const halved = (shape, half) => [
+    { line: shape, body: shape, solid: shape },
+    { fill: half, solid: half, tone: 2, tones: ['duotone'] }
+  ];
+  const starred = (points, x, y, R, k, r) => {
+    const pts = Array.from({ length: points * 2 }, (_, i) => {
+      const a = i * Math.PI / points - Math.PI / 2, q = i % 2 ? R * k : R;
+      return [n(x + q * Math.cos(a)), n(y + q * Math.sin(a))];
+    });
+    return halved((sharp) => P(pts, sharp ? 0 : r), (sharp) => P(pts.slice(0, points + 1), sharp ? 0 : Math.min(r, .7)));
+  };
   const kinds = 'star, shape, sparkle';
 
   const big = five(12, 12.8, 10.2);
@@ -29,20 +42,22 @@
     { line: big, body: big, solid: big, cuts: [{ d: (sharp) => P([[12, 6], [13.5, 10.8], [17.6, 10.9], [14.4, 13.8], [15.6, 18], [12, 15.6]], sharp ? 0 : .4) }] },
     F((sharp) => P([[12, 2.6], [12, 17.7], [6, 21], [7.1, 14.4], [2.3, 9.7], [9, 8.7]], sharp ? 0 : .6))
   ]);
-  const soft = poly(5, 12, 12.8, 10.2, .58, 2.6);
-  add('star-rounded', `${kinds}, rounded, soft, favourite`, cored(soft, C(12, 13, 2.2)));
-  add('star-four', `${kinds}, four, twinkle, shine, glint`, cored(twinkle(12, 12, 10.5), C(12, 12, 1.6)));
-  add('star-six', `${kinds}, six, points, hexagram`, cored(poly(6, 12, 12, 10.2, .56), C(12, 12, 2.4)));
-  add('star-eight', `${kinds}, eight, points, octagram`, cored(poly(8, 12, 12, 10.2, .58), C(12, 12, 2.6)));
-  add('star-twelve', `${kinds}, twelve, burst, badge, sale`, cored(poly(12, 12, 12, 10.2, .72, .4), C(12, 12, 3.4)));
-  add('star-outline-double', `${kinds}, double, outline, frame`, [
-    { line: five(12, 12.8, 10.5), body: five(12, 12.8, 10.5), solid: five(12, 12.8, 10.8), cuts: [{ d: five(12, 12.8, 7) }] },
-    F(five(12, 12.8, 4.2), { line: five(12, 12.8, 4.2), fill: undefined })
-  ]);
+  add('star-rounded', `${kinds}, rounded, soft, favourite`, starred(5, 12, 12.800, 10.200, .58, 2.600));
+  add('star-four', `${kinds}, four, twinkle, shine, glint`, halved(twinkle(12, 12, 10.500), 'M12 1.500Q12 12 22.500 12Q12 12 12 22.500Z'));
+  add('star-six', `${kinds}, six, points, hexagram`, starred(6, 12, 12, 10.200, .56, .7));
+  add('star-eight', `${kinds}, eight, points, octagram`, starred(8, 12, 12, 10.200, .58, .7));
+  add('star-twelve', `${kinds}, twelve, burst, badge, sale`, starred(12, 12, 12, 10.200, .72, .4));
+  {
+    const outer = poly(5, 12, 12.800, 11, .55), middle = (s, bold) => bold ? '' : poly(5, 12, 12.800, 4.500, .52, .4)(s);
+    add('star-outline-double', `${kinds}, double, outline, frame`, [
+      { line: outer, body: outer, solid: outer, cuts: [{ d: poly(5, 12, 12.800, 8, .55) }] },
+      { line: middle, fill: (s, bold) => bold ? poly(5, 12, 13, 3.400, .55, .4)(s) : '', solid: poly(5, 12, 12.800, 4.800, .52, .4), tone: 2 }
+    ]);
+  }
   add('stars', 'stars, three, sparkle, night, rating, magic', [
-    O(five(9, 10, 8)), O(five(18.5, 14.5, 4.5), { tone: 2 }), O(five(10.5, 20, 3), { tone: 2 })
+    O(five(9, 9.500, 8)), ...[[18, 15, 4.500], [8.500, 19.500, 3.200]].map(([x, y, r]) => ({ line: (s, bold) => bold ? '' : five(x, y, r)(s), fill: (s, bold) => bold ? five(x, y, r)(s) : '', solid: five(x, y, r), tone: 2 }))
   ]);
-  add('star-small', `${kinds}, small, little, tiny, dot`, cored(five(12, 12.4, 6.5, .52), C(12, 12.6, 1.1)));
+  add('star-small', `${kinds}, small, little, tiny, dot`, starred(5, 12, 12.400, 6.500, .52, .6));
   add('star-circle', `${kinds}, circle, featured, favourite, badge`, [
     { line: C(12, 12, 9.75), body: C(12, 12, 9.75), solid: C(12, 12, 10.5), cuts: [{ d: five(12, 12.5, 6.2) }] },
     F(five(12, 12.5, 5.2), { style: 'line' }), { solid: five(12, 12.5, 6.2), style: 'solid', tone: 2, tones: ['duotone'] }
@@ -61,9 +76,13 @@
   add('star-plus', 'star, plus, add, favourite, rate, new', [
     O(five(10, 13.5, 8.5)), S(L([19, 2], [19, 9]) + L([15.5, 5.5], [22.5, 5.5]), 2)
   ]);
-  add('star-north', 'north, star, pole, polaris, guide, compass', [
-    halo(C(12, 12, 8)), O(poly(4, 12, 12, 11, .16, .3)), S(rays(4, 3.5, 7, Math.PI / 4), 1.5), F(C(12, 12, 2.2))
-  ]);
+  {
+    const pts = [[12, 1.500], [14.200, 9.800], [21, 12], [14.200, 14.200], [12, 22.500], [9.800, 14.200], [3, 12], [9.800, 9.800]];
+    add('star-north', 'north, star, pole, polaris, guide, compass', [
+      ...halved(poly0(pts), poly0(pts.slice(0, 5))),
+      S(rays(4, 6.800, 8.800, Math.PI / 4), 1.500)
+    ]);
+  }
   add('star-falling', 'falling, star, shooting, wish, drop, night', [
     O(five(12, 16.5, 5.8)), S(L([12, 2], [12, 8]) + L([7.5, 4.5], [7.5, 10]) + L([16.5, 4.5], [16.5, 10]), 2)
   ]);
@@ -84,8 +103,7 @@
     O(poly(9, 12, 12, 7, .55, .3), { tone: 2 }), S(rays(9, 8.8, 10.8, -Math.PI / 2 + Math.PI / 9), 1.8), halo(C(12, 12, 10))
   ]);
   add('sun-flare', 'sun, flare, solar, eruption, prominence, space', [
-    O(C(10.500, 13.500, 5.500), { solid: C(10.500, 13.500, 6) }),
-    S('M12 7.500C12 1.500 21.500 1 21 7S17.500 9.500 16 11.500', 2),
-    S(rays(5, 7.800, 10, Math.PI / 2, 10.500, 13.500), 1.800)
+    O(C(10, 14, 6.800), { solid: C(10, 14, 7.300) }),
+    S('M11.500 7.300C12 1 22.500 1.500 21.500 9C21 12.500 18.500 13.500 16.700 12.800', 2)
   ]);
 }
