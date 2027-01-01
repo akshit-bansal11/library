@@ -555,6 +555,36 @@ avocado|Fruits|O
 olive|Fruits|O
 jackfruit|Fruits|O
 durian|Fruits|O
+carrot|Vegetables|O
+tomato|Vegetables|O
+potato|Vegetables|O
+sweet-potato|Vegetables|O
+onion|Vegetables|O
+spring-onion|Vegetables|O
+garlic|Vegetables|O
+ginger|Vegetables|O
+broccoli|Vegetables|O
+cauliflower|Vegetables|O
+cabbage|Vegetables|O
+lettuce|Vegetables|O
+spinach|Vegetables|O
+cucumber|Vegetables|O
+zucchini|Vegetables|O
+eggplant|Vegetables|O
+bell-pepper|Vegetables|O
+chili|Vegetables|O
+corn|Vegetables|O
+pumpkin|Vegetables|O
+beetroot|Vegetables|O
+radish|Vegetables|O
+turnip|Vegetables|O
+celery|Vegetables|O
+asparagus|Vegetables|O
+peas|Vegetables|O
+beans|Vegetables|O
+artichoke|Vegetables|O
+leek|Vegetables|O
+okra|Vegetables|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
