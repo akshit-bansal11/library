@@ -155,3 +155,128 @@ const OwnC = (() => {
     st('M14 6A3.75 3.75 0 0 0 6.5 6L6.5 16.5A5.5 5.5 0 0 0 17.5 16.5L17.5 7', 1, 'M6.5 6A3.75 3.75 0 0 1 14 6L17.5 7L17.5 16.5A5.5 5.5 0 0 1 6.5 16.5Z', 2.6),
     st('M14 6L14 15.5A2 2 0 0 1 10 15.5L10 7.5', 2, undefined, 2.6));
 }
+
+{ /* media and sound */
+  const { J, B, Q, O, cap, sh, st, bars, R, add } = OwnC;
+  {
+    const head = (x, y) => `M${x - 3.25} ${y}a3.25 2.6 0 1 0 6.5 0a3.25 2.6 0 1 0 -6.5 0Z`;
+    add('music', 'music, notes, song, melody, tune, audio, track, beam',
+      sh(head(6, 18.5), 1), sh(head(17, 16.5), 1), st('M9.25 18.5L9.25 8M20.25 16.5L20.25 6', 1, undefined, 2.4),
+      sh(Q([[9.25, 5], [20.25, 2.5], [20.25, 6], [9.25, 8.5]], .5), 2));
+  }
+  add('vinyl', 'vinyl, record, disc, album, music, lp, turntable, player',
+    sh(C(12, 12, 9.25), 1, J(C(12, 12, 4.75), 'M5.2 11.5A6.8 6.8 0 0 1 11.5 5.2L11.5 6.8A5.2 5.2 0 0 0 6.8 11.5ZM18.8 12.5A6.8 6.8 0 0 1 12.5 18.8L12.5 17.2A5.2 5.2 0 0 0 17.2 12.5Z')),
+    { style: 'line', line: 'M5.75 11.5A6.25 6.25 0 0 1 11.5 5.75M18.25 12.5A6.25 6.25 0 0 1 12.5 18.25' },
+    { style: 'line', line: C(12, 12, 3.25), fill: C(12, 12, 1), tone: 2 },
+    { style: 'solid', solid: C(12, 12, 3.75) + C(12, 12, 1.25), tone: 2 });
+  add('waveform', 'waveform, audio, sound, levels, voice, recording, equaliser, amplitude',
+    bars([[3, 10, 3, 14], [12, 3, 12, 21], [21, 10.5, 21, 13.5]], 1, 3, 4.4),
+    bars([[7.5, 6, 7.5, 18], [16.5, 7.5, 16.5, 16.5]], 2, 3, 4.4));
+  {
+    const a = 'M2 12C3.75 12 4 8 5.75 8S7.5 12 8.5 14', mid = 'M8.5 14C9.25 17 9.75 20 10.75 20C12.5 20 12.25 4 14 4C15 4 15.5 8 16 12', z = 'M16 12C16.5 15 17 16.5 18 16.5C19.75 16.5 20 12 22 12';
+    add('sound-wave', 'sound, wave, signal, audio, frequency, oscillation, pitch, noise',
+      st(a, 1, a + 'Z', 2.8), st(mid, 2, mid + 'Z', 2.8), st(z, 1, z + 'Z', 2.8));
+  }
+  {
+    const driver = (name, keys, ...more) => add(name, keys,
+      sh(B(2.75, 9, 6, 15, .75), 1),
+      sh(s => s ? 'M6 9L12.5 3.5Q15 12 12.5 20.5L6 15Z' : 'M6 9L11.25 4.5Q12.5 3.5 13 5Q14.5 12 13 19Q12.5 20.5 11.25 19.5L6 15Z', 1),
+      ...more);
+    driver('volume-up', 'volume, up, louder, increase, sound, speaker, audio, plus',
+      bars([[17, 12, 22, 12], [19.5, 9.5, 19.5, 14.5]], 2, 2.6, 4));
+    driver('volume-down', 'volume, down, quieter, decrease, sound, speaker, audio, minus',
+      bars([[17, 12, 22, 12]], 2, 2.6, 4));
+    driver('volume-mute', 'volume, mute, silent, off, sound, speaker, audio, cross',
+      bars([[16.75, 9.5, 21.75, 14.5], [21.75, 9.5, 16.75, 14.5]], 2, 2.6, 4));
+    driver('mono', 'mono, single, channel, one, sound, speaker, audio, output',
+      st(O([17, 9], [19.75, 7], [19.75, 17]), 2, cap(19.75, 7, 19.75, 17, 4.5), 2.6));
+  }
+}
+
+{ /* shapes, counting, shopping */
+  const { J, B, Q, O, cap, sh, st, bars, R, add } = OwnC;
+  add('dot', 'dot, point, bullet, circle, spot, marker, status, small',
+    { line: C(12, 12, 4), fill: C(12, 12, 4), body: C(12, 12, 8.5), solid: C(12, 12, 6.5), tone: 2 },
+    { solid: C(12, 12, 9.75), tone: 1, tones: ['duotone'] });
+  add('equal', 'equal, equals, same, math, result, identical, sum, sign',
+    bars([[4.75, 8.5, 19.25, 8.5]], 1, 3.5, 5), bars([[4.75, 15.5, 19.25, 15.5]], 2, 3.5, 5));
+  add('tally-1', 'tally, one, count, stroke, score, mark, number, single',
+    bars([[12, 4, 12, 20]], 2, 3.75, 6), { style: 'solid', solid: cap(12, 4, 12, 20, 8.5), tone: 1, tones: ['duotone'] });
+  add('tally-2', 'tally, two, count, strokes, score, marks, number, pair',
+    bars([[8.5, 4, 8.5, 20]], 1, 3.5, 5.5), bars([[15.5, 4, 15.5, 20]], 2, 3.5, 5.5));
+  add('pyramid', 'pyramid, triangle, solid, geometry, three, dimensional, egypt, shape',
+    { line: Q([[12, 2.75], [14, 21], [2.75, 16.5]], .75), body: Q([[12, 2.75], [14, 21], [2.75, 16.5]], .75), tone: 1,
+      solid: Q([[11.1, 2.75], [13, 21], [2.5, 16.75]], .75) },
+    { line: Q([[12, 2.75], [21.25, 15.5], [14, 21]], .75), tone: 2, solid: Q([[13, 3.25], [21.75, 15.5], [14.75, 21]], .75) });
+  add('cuboid', 'cuboid, box, block, brick, solid, geometry, dimensional, shape',
+    sh(B(3, 9.5, 15.5, 20, .75), 1, ''),
+    { line: Q([[3, 9.5], [8.5, 4], [21, 4], [15.5, 9.5]], .5), tone: 2, solid: Q([[5.5, 7.25], [8.75, 4], [20, 4], [16.75, 7.25]], .5) },
+    { line: Q([[15.5, 9.5], [21, 4], [21, 14.5], [15.5, 20]], .5), tone: 2, solid: Q([[18, 9.25], [21.5, 5.75], [21.5, 14.25], [18, 17.75]], .5) });
+  add('receipt', 'receipt, bill, invoice, purchase, payment, total, shop, paper',
+    sh(Q([[4.75, 2.75], [19.25, 2.75], [19.25, 21.25], [16.85, 19], [14.4, 21.25], [12, 19], [9.6, 21.25], [7.15, 19], [4.75, 21.25]], .75), 1,
+      J(B(7.5, 6.25, 16.5, 8, .5), B(7.5, 10, 16.5, 11.75, .5), B(11.5, 13.75, 16.5, 16, .5))),
+    { style: 'line', line: 'M8 7L16 7M8 11L16 11' },
+    { style: 'line', line: 'M12 15L16 15', tone: 2 },
+    { style: 'solid', solid: B(11.5, 13.75, 16.5, 16, .5), tone: 2, tones: ['duotone'] });
+  add('tag', 'tag, price, label, sale, discount, category, shop, offer',
+    sh(Q([[2.5, 12], [8.25, 5.25], [21.25, 5.25], [21.25, 18.75], [8.25, 18.75]]), 1, J(C(8.5, 12, 2), B(12.5, 11, 18, 13, 1))),
+    { line: C(8.5, 12, 1.5), tone: 2 },
+    { style: 'line', line: 'M13 12L17.5 12', tone: 2 },
+    { style: 'solid', solid: B(12.5, 11, 18, 13, 1), tone: 2, tones: ['duotone'] });
+}
+
+{ /* text, code, tools and objects */
+  const { J, B, Q, O, cap, sh, st, bars, R, add } = OwnC;
+  {
+    const zero = (x, y, t) => st(B(x, y, x + 5, y + 7.5, 2.5), t, B(x, y, x + 5, y + 7.5, 2.5), 2.8);
+    const one = (x, y, t) => st(O([x - 2.25, y + 2], [x, y], [x, y + 7.5]), t, cap(x, y, x, y + 7.5, 4.5), 2.8);
+    add('binary', 'binary, ones, zeros, code, data, digital, bits, machine',
+      one(7.5, 3, 2), zero(13.5, 3, 1), zero(5, 13.75, 1), one(17, 13.75, 2));
+  }
+  add('git-branch', 'git, branch, fork, version, code, repository, split, merge',
+    st('M7 17.5L17 17.5', 1, undefined, 2.6), st('M8 17.5C13.5 17.5 10.5 6.5 16.5 6.5', 1, 'M8 17.5C13.5 17.5 10.5 6.5 16.5 6.5L19 17.5Z', 2.6),
+    sh(C(4.75, 17.5, 2.5), 2), sh(C(19.25, 17.5, 2.5), 2), sh(C(19.25, 6.5, 2.5), 2));
+  add('bug', 'bug, beetle, insect, error, defect, debug, issue, fault',
+    sh(s => s ? 'M7 9L17 9L18 12L18 18L15 21L9 21L6 18L6 12Z' : 'M7 9L17 9Q18 11 18 14.5C18 18.5 15.5 21.25 12 21.25S6 18.5 6 14.5Q6 11 7 9Z', 1, 'M11.25 11.5L12.75 11.5L12.75 23L11.25 23Z'),
+    { style: 'line', line: 'M12 9L12 21.25' },
+    sh(s => s ? 'M8.75 9L8.75 5L15.25 5L15.25 9Z' : 'M8.75 9C8.75 3.75 15.25 3.75 15.25 9Z', 2),
+    st('M9.5 4.75L7.5 2.25M14.5 4.75L16.5 2.25M6 12L2.75 10M6 15.5L2.25 15.5M6.75 18.5L3.5 21.25M18 12L21.25 10M18 15.5L21.75 15.5M17.25 18.5L20.5 21.25', 2, undefined, 2.2));
+  {
+    const head = s => {
+      const pts = [[-11, 0], [-9.5, -3.5], [-5.5, -3.5], [-4, -1.6], [4.5, -1.6], [6, -4.25], [9.5, -4.5], [11, -2.75], [7.5, -1.5], [7.5, 1.5], [11, 2.75], [9.5, 4.5], [6, 4.25], [4.5, 1.6], [-4, 1.6], [-5.5, 3.5], [-9.5, 3.5]];
+      return P(pts.map(p => R(...p)), s ? 0 : 1);
+    };
+    const eye = C(...R(-7.5, 0), 1.25);
+    add('wrench', 'wrench, spanner, repair, fix, tool, settings, maintenance, mechanic',
+      sh(head, 1, eye), { style: 'line', line: eye, tone: 2 },
+      { style: 'solid', solid: C(...R(-7.5, 0), 1.25), tone: 2, tones: ['duotone'] });
+  }
+  add('calculator', 'calculator, math, sum, numbers, compute, accounting, keypad, count',
+    sh(B(4.5, 2.5, 19.5, 21.5, 2.5), 1, J(B(7, 5, 17, 9.5, .5), C(8.5, 13.25, 1.25), C(12, 13.25, 1.25), C(8.5, 17.5, 1.25), C(12, 17.5, 1.25), B(14.75, 12, 17.25, 18.75, .75))),
+    { style: 'line', line: B(7.5, 5.5, 16.5, 9, .75), tone: 2 },
+    { style: 'line', line: 'M8.5 13.25L8.6 13.25M12 13.25L12.1 13.25M8.5 17.5L8.6 17.5M12 17.5L12.1 17.5M15.75 13.25L15.75 17.5' },
+    { style: 'solid', solid: B(7, 5, 17, 9.5, .5), tone: 2, tones: ['duotone'] });
+  {
+    const bulb = s => s ? 'M9.5 2.75L14.5 2.75L14.5 9L18.5 12.5L18.5 18L14.75 21.25L9.25 21.25L5.5 18L5.5 12.5L9.5 9Z'
+      : 'M9.5 2.75L14.5 2.75L14.5 9C17 10 18.75 12.25 18.75 14.75C18.75 18.5 15.75 21.25 12 21.25S5.25 18.5 5.25 14.75C5.25 12.25 7 10 9.5 9Z';
+    const liquid = 'M7.5 14Q9.75 12.5 12 14T16.5 14C17 17 15 19 12 19S7 17 7.5 14Z';
+    add('flask', 'flask, lab, chemistry, science, experiment, test, liquid, research',
+      sh(bulb, 1, liquid),
+      { style: 'line', line: 'M8 2.75L16 2.75' },
+      { style: 'line', line: 'M5.5 14.5Q8.75 12.5 12 14.5T18.5 14.5', tone: 2 },
+      { style: 'solid', solid: 'M8.5 14.75Q10.25 13.75 12 14.75T15.5 14.75C15.5 16.75 14 18 12 18S8.5 16.75 8.5 14.75Z', tone: 2 },
+      { style: 'solid', solid: B(8, 1.75, 16, 3.75, .75) });
+  }
+  add('bulb', 'bulb, light, idea, lamp, tip, hint, bright, inspiration',
+    sh(s => s ? 'M9 16L9 14L5.5 11L5.5 6L9 2.5L15 2.5L18.5 6L18.5 11L15 14L15 16Z' : 'M9 16C9 13.5 5.5 12.5 5.5 9A6.5 6.5 0 0 1 18.5 9C18.5 12.5 15 13.5 15 16Z', 1,
+      'M8.5 8.75L9.75 7.5L12 9.75L14.25 7.5L15.5 8.75L12.9 11.35L12.9 17L11.1 17L11.1 11.35Z'),
+    { style: 'line', line: 'M9.5 8.75L12 11.25L14.5 8.75M12 11.25L12 16', tone: 2 },
+    { style: 'solid', solid: 'M9.25 8.75L9.75 8.25L12 10.5L14.25 8.25L14.75 8.75L12.5 11L12.5 15L11.5 15L11.5 11Z', tone: 2, tones: ['duotone'] },
+    bars([[9.25, 18.75, 14.75, 18.75], [10.5, 21.75, 13.5, 21.75]], 2, 2, 2.5));
+  add('scale', 'scale, weigh, weight, balance, kitchen, measure, mass, dial',
+    bars([[4.5, 3.25, 19.5, 3.25]], 2, 2.75, 3.75), st('M12 3.25L12 8', 1, undefined, 2.5),
+    sh(Q([[7, 8], [17, 8], [20.5, 21.25], [3.5, 21.25]], 2), 1, C(12, 15, 4)),
+    { style: 'line', line: C(12, 15, 3.5) },
+    { style: 'line', line: 'M12 15L14 13', tone: 2 },
+    { style: 'solid', solid: cap(12, 15, 14, 13, 1.75), tone: 2 });
+}
