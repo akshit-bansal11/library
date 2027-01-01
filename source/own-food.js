@@ -1,6 +1,7 @@
 /* Food. Kit: own-animals.js. */
 {
   const { draw, mir, rot, E } = ZOOKIT;
+  const turn = d => rot(d, 45);
 
   draw('cheeseburger', 'cheeseburger, burger, hamburger, cheese, bun, patty, fast food, food', {
     b: 'M3 10Q3 2.8 12 2.8Q21 2.8 21 10ZM3 18.8H21Q21 21.8 18 21.8H6Q3 21.8 3 18.8Z',
