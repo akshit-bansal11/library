@@ -30,7 +30,7 @@
     /* Egg head on a handle, turned about its own centre. */
     const shaker = (cx, cy, deg) => {
       const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
-      const p = (x, y) => n(cx + x * c - y * s) + ' ' + n(cy + x * s + y * c);
+      const p = (x, y) => n(cx + .93 * (x * c - y * s)) + ' ' + n(cy + .93 * (x * s + y * c));
       return {
         head: `M${p(0, -5.25)}C${p(2.8, -5.25)} ${p(4.5, -3.5)} ${p(4.5, -1)}C${p(4.5, 2.25)} ${p(2, 5)} ${p(0, 5)}C${p(-2, 5)} ${p(-4.5, 2.25)} ${p(-4.5, -1)}C${p(-4.5, -3.5)} ${p(-2.8, -5.25)} ${p(0, -5.25)}Z`,
         grip: `M${p(0, 5)}L${p(0, 15)}`,
@@ -47,19 +47,19 @@
     ]);
   }
   {
-    const gourd = dot(-7, 0, 5), top = dot(7.5, 3.9, 2.5), neck = poly([[-2.5, -2], [13, -2], [13, 2], [-2.5, 2]], 1);
+    const gourd = dot(-7, 0, 5), top = dot(7.5, 3.9, 2.5), neck = poly([[-2.5, -2], [12, -2], [12, 2], [-2.5, 2]], 1);
     const frets = [1, 4.5, 8], rose = dot(-7, 0, 1.4);
     I('sitar', 'sitar, indian, strings, raga, gourd, classical, instrument, music', [
       B(gourd, rose), B(top),
       { tone: 2, line: neck, body: neck, solid: s => neck(s) + frets.map(u => across(u, 2.1, .45)).join('') },
       ...H(rose, frets.map(u => line(u, -2, u, 2)).join(''), rose),
-      T(line(9.75, -2, 9.75, -4) + line(12.25, -2, 12.25, -4), 1.6)
+      T(line(9, -2, 9, -3.5) + line(11, -2, 11, -3.5), 1.6)
     ]);
   }
   {
     const c = at(-6, 0), drum = C(...c, 5.75);
-    const neck = poly([[-1, -1.25], [9, -1.25], [9, -2], [13, -2], [13, 2], [9, 2], [9, 1.25], [-1, 1.25]], .5);
-    const pegs = dot(10.25, -3.1, 1) + dot(12.25, -3.1, 1) + dot(10.25, 3.1, 1);
+    const neck = poly([[-1, -1.25], [8, -1.25], [8, -1.75], [12, -1.75], [12, 1.75], [8, 1.75], [8, 1.25], [-1, 1.25]], .5);
+    const pegs = dot(8.5, -2.75, .7) + dot(10.5, -2.75, .7) + dot(8.5, 2.75, .7);
     const bridge = across(-7.5, 2, .55);
     I('banjo', 'banjo, strings, bluegrass, country, folk, instrument, music, pluck', [
       { line: drum, body: drum, solid: C(...c, 6.5) + C(...c, 4.5) + C(...c, 3.5) + bridge },
@@ -83,7 +83,7 @@
     ]);
   }
   {
-    const board = 'M2.5 5.25L6.75 5L18.75 18V21.25H16Z';
+    const board = 'M3.75 5.5L7.25 5L18.75 18V21.25H16Z';
     const neck = 'M4 5C7 2.5 9 6.5 12 6.75C15 7 16.5 3.25 19.25 2.75';
     const strings = (s, b) => b ? 'M9 5.5V12M14 6.5V17' : 'M8.25 5V11M11.5 6.5V14.5M14.75 5.5V18';
     I('harp', 'harp, strings, orchestra, classical, angel, celtic, instrument, music', [
@@ -94,7 +94,7 @@
     ]);
   }
   {
-    const body = poly([[-11.5, 0], [-11, 4], [-8.75, 5.5], [-6.5, 3.75], [-4.5, 3.75], [-1.5, 5.25, .6], [-3.25, 1.5], [-3.25, -1.5], [0, -5, .6], [-4.5, -4.5], [-6.5, -4], [-9, -5.75], [-11.25, -3.75]], 2.5);
+    const body = poly([[-11, 0], [-10.5, 3.75], [-8.75, 5.25], [-6.5, 3.75], [-4.5, 3.75], [-1.5, 5.25, .6], [-3.25, 1.5], [-3.25, -1.5], [0, -5, .6], [-4.5, -4.5], [-6.5, -4], [-8.75, -5.25], [-10.75, -3.5]], 2.5);
     const pickups = across(-8.25, 2.25, .55) + across(-5.75, 2.25, .55);
     const head = poly([[8.5, -1.25], [12.75, -2], [13.5, -.25], [11.5, 2.25], [8.5, 1.25]], .75);
     I('electric-guitar', 'electric guitar, rock, strings, music, instrument, solo, band, amp', [
@@ -105,7 +105,7 @@
     ]);
   }
   {
-    const tube = poly([[-12.25, -3], [-8, -1.75, 0], [9, -1.75, 0], [10, -1.4], [13.5, -.6], [13.5, .6], [10, 1.4], [9, 1.75, 0], [-8, 1.75, 0], [-12.25, 3]], .75);
+    const tube = poly([[-11, -2.6], [-8, -1.75, 0], [9, -1.75, 0], [10, -1.4], [13.5, -.6], [13.5, .6], [10, 1.4], [9, 1.75, 0], [-8, 1.75, 0], [-11, 2.6]], .75);
     const holes = r => [-4.75, -1.5, 1.75, 5].map(u => dot(u, 0, r)).join('');
     const bands = across(-7.75, 1.9, .4) + across(8.25, 1.9, .4);
     const keys = line(-5.5, -3.5, -1.5, -3.5) + line(1.5, -3.5, 5.5, -3.5) + line(-3.5, -3.5, -3.5, -1.75) + line(3.5, -3.5, 3.5, -1.75);
@@ -123,18 +123,18 @@
     I('cello', 'cello, violoncello, strings, orchestra, classical, bass, instrument, music', [
       B(body, mid + sound),
       ...H(mid + sound, 'M12 10V16.5M10 16.5H14M8.5 16.5V18M15.5 16.5V18'),
-      T('M12 8.25V3.5M9.5 4.75H14.5', 2),
-      T('M12 3.5C12 1 15.25 1.25 14.75 3', 1.8),
-      T('M12 20.75V23', 1.6)
+      T('M12 8.25V4M9.5 5.5H14.5', 2),
+      T('M12 4C12 2 15 2 14.5 3.75', 1.8),
+      T('M12 20.75V22.25', 1.6)
     ]);
   }
   {
-    const stick = poly([[-12.5, -2.5], [7, -2.5, 0], [7, 2.5, 0], [-12.5, 2.5]], 1);
+    const stick = poly([[-11.25, -2.5], [7, -2.5, 0], [7, 2.5, 0], [-11.25, 2.5]], 1);
     const tip = poly([[7, -2], [12.75, -.5], [12.75, .5], [7, 2]], .5);
-    const bands = across(-8.5, 2.6, .55) + across(3, 2.6, .55);
+    const bands = across(-7.75, 2.6, .55) + across(3, 2.6, .55);
     I('crayon', 'crayon, wax, colour, draw, children, art, school, stationery', [
       B(stick, bands), F(tip),
-      ...H(bands, line(-8.5, -2.5, -8.5, 2.5) + line(3, -2.5, 3, 2.5))
+      ...H(bands, line(-7.75, -2.5, -7.75, 2.5) + line(3, -2.5, 3, 2.5))
     ]);
   }
   {
