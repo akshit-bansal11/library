@@ -465,7 +465,6 @@ spirit-level|Tools and building|O
 nail|Tools and building|O
 screw|Tools and building|O
 bolt-nut|Tools and building|O
-gear|Tools and building|O
 gears|Tools and building|O
 chain|Tools and building|O
 rope|Tools and building|O

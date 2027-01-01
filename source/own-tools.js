@@ -83,8 +83,6 @@
     }
     return P(pts, sharp ? 0 : .6);
   };
-  add('gear', 'gear, cog, cogwheel, machine, mechanism, engineering, industry',
-    shape(cog(12, 12, 10, 7.25, 8), [C(12, 12, 4)]), ring(12, 12, 2.25));
   add('gears', 'gears, cogs, mechanism, machinery, process, automation, engineering',
     shape(cog(9.25, 14.5, 7, 5, 8), [C(9.25, 14.5, 2)]), draw(C(9.25, 14.5, 2)),
     shape(cog(17, 7, 4.75, 3.25, 6, .3), [C(17, 7, 1.25)], 2), draw((sharp, bold) => bold ? '' : C(17, 7, 1.25)));
