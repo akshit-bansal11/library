@@ -10,6 +10,7 @@ import html
 import json
 import pathlib
 import re
+import secrets
 import sys
 import tempfile
 import time
@@ -21,16 +22,27 @@ REVIEW = ROOT / "review"
 LIBRARY = "https://svgl.app/library/"
 STYLES = ["line-rounded-normal", "thin-rounded-normal", "bold-rounded-normal", "solid-rounded-normal",
           "line-rounded-duo", "line-rounded-tri", "solid-rounded-duo", "solid-rounded-tri", "line-sharp-normal"]
-NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-FILE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._%+-]*\.svg")
+NAME = re.compile(r"[a-z0-9-]+")  # a name becomes part of a file path
+FILE = re.compile(r"[\w.-]+\.svg", re.ASCII)
 OFF = "--host-resolver-rules=MAP * ~NOTFOUND"  # the pages below never need the network
 GROUND = "#a8a8a8"  # white and black marks both show on it
-CSP = ("<meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none';"
-       " script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:\">")
+
+
+def csp(nonce=None):
+    """Nothing loads but inline styles and data: pictures; a script runs only with this run's nonce."""
+    script = f" script-src 'nonce-{nonce}';" if nonce else ""
+    return ('<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';'
+            f"{script} style-src 'unsafe-inline'; img-src data:\">")
+
 
 # Each original is parsed into a frame whose sandbox runs no script; only this script, outside it, reads the frame.
 GEOMETRY = r"""
-const XLINK = 'http://www.w3.org/1999/xlink';
+const XLINK = 'http://www.w3.org/1999/xlink', SVGNS = 'http://www.w3.org/2000/svg';
+const ELEMENTS = new Set('svg g defs symbol use path rect circle ellipse line polyline polygon linearGradient radialGradient stop clipPath mask title style'.split(' '));
+const ATTRIBUTES = new Set(('id class style d points x y x1 y1 x2 y2 cx cy r rx ry fx fy fr width height viewBox preserveAspectRatio transform ' +
+  'gradientTransform gradientUnits spreadMethod offset stop-color stop-opacity fill fill-opacity fill-rule stroke stroke-width stroke-opacity ' +
+  'stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset opacity color display visibility clip-path clip-rule ' +
+  'clipPathUnits mask mask-type maskUnits maskContentUnits vector-effect').split(' '));
 const href = e => e.getAttribute('href') || e.getAttributeNS(XLINK, 'href') || '';
 const num = v => parseFloat(v) || 0;
 
@@ -135,13 +147,24 @@ const hex = c => { const m = c.match(/^rgba?\(([^)]*)\)$/); if (!m) return c; co
 function measure(source) {
   const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
   if (parsed.querySelector('parsererror') || parsed.documentElement.localName !== 'svg') throw new Error('not parseable SVG');
+  /* Only what is listed here reaches the frame. */
+  const dropped = new Set();
   for (const e of [...parsed.querySelectorAll('*')]) {
-    if (['script', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'iframe'].includes(e.localName)) { e.remove(); continue; }
-    for (const a of [...e.attributes]) if (/^on/i.test(a.name) || a.localName === 'href' && !a.value.startsWith('#')) e.removeAttributeNode(a);
+    const ours = e.namespaceURI === SVGNS;
+    if (ours && (e.localName === 'a' || e.localName === 'switch')) { e.replaceWith(...e.childNodes); continue; }
+    if (!ours || !ELEMENTS.has(e.localName)) {
+      if (ours && (e.localName === 'text' || e.localName === 'image')) dropped.add(`has <${e.localName}>: not in the shapes below, look at the picture`);
+      e.remove(); continue;
+    }
+    for (const a of [...e.attributes]) {
+      if (a.name === 'xmlns' || a.prefix === 'xmlns') continue;
+      if (a.localName === 'href' ? !a.value.startsWith('#') : !ATTRIBUTES.has(a.name)) e.removeAttributeNode(a);
+    }
   }
-  const frame = document.body.appendChild(document.createElement('iframe'));
-  frame.setAttribute('sandbox', 'allow-same-origin');
+  const frame = document.createElement('iframe');
+  frame.setAttribute('sandbox', 'allow-same-origin');  // set before it is in the page, and without allow-scripts
   frame.width = frame.height = 1000;
+  document.body.appendChild(frame);
   const doc = frame.contentDocument, win = frame.contentWindow;
   const root = doc.body.appendChild(doc.importNode(parsed.documentElement, true));
   const given = (root.getAttribute('viewBox') || '').split(/[\s,]+/).filter(Boolean).map(Number);
@@ -164,7 +187,7 @@ function measure(source) {
     }
     use.replaceWith(g);
   }
-  const back = root.getScreenCTM().inverse(), shapes = [], notes = new Set();
+  const back = root.getScreenCTM().inverse(), shapes = [];
   const paint = value => {
     const ref = value.match(/^url\("?#([^")]+)"?\)/);
     if (!ref) return hex(value);
@@ -173,9 +196,8 @@ function measure(source) {
     const stops = g ? [...g.querySelectorAll('stop')].map(s => hex(win.getComputedStyle(s).stopColor)) : [];
     return stops.length ? `gradient(${stops.join(' ')})` : 'pattern';
   };
-  for (const e of root.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon,text,image')) {
+  for (const e of root.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon')) {
     if (e.closest('defs,clipPath,mask,pattern,symbol,marker')) continue;
-    if (e.localName === 'text' || e.localName === 'image') { notes.add(`has <${e.localName}>: not in the shapes below, look at the picture`); continue; }
     const style = win.getComputedStyle(e);
     let opacity = 1, clip = false;
     for (let a = e; a && a !== doc.body; a = a.parentElement) {
@@ -205,7 +227,7 @@ function measure(source) {
   const ink = [0, 1].map(i => Math.min(...shapes.map(s => s.box[i]))).concat([2, 3].map(i => Math.max(...shapes.map(s => s.box[i]))));
   const w = ink[2] - ink[0], h = ink[3] - ink[1], k = 20 / Math.max(w, h);
   const f = v => +v.toFixed(2), X = x => f(2 + (20 - w * k) / 2 + (x - ink[0]) * k), Y = y => f(2 + (20 - h * k) / 2 + (y - ink[1]) * k);
-  const lines = [`viewBox ${view.join(' ')}`, `grid: 1 viewBox unit = ${+k.toFixed(4)}; visible ink ${f(w * k)} x ${f(h * k)}, centred on 12,12`, ...notes];
+  const lines = [`viewBox ${view.join(' ')}`, `grid: 1 viewBox unit = ${+k.toFixed(4)}; visible ink ${f(w * k)} x ${f(h * k)}, centred on 12,12`, ...dropped];
   shapes.forEach((s, n) => {
     const b = s.box, tile = n === 0 && shapes.length > 1 && s.fill !== 'none' && (b[2] - b[0]) >= .95 * w && (b[3] - b[1]) >= .95 * h && s.area >= .7 * w * h;
     lines.push('', `shape ${n + 1} ${s.kind}${tile ? ' FULL BACKGROUND TILE' : ''}`,
@@ -216,7 +238,7 @@ function measure(source) {
   return lines.join('\n') + '\n';
 }
 const text = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
-const result = DATA.map(([name, b64]) => { try { return [name, measure(text(b64)), '']; } catch (e) { return [name, '', String(e.message || e)]; } });
+const result = DATA.map(b64 => { try { return [measure(text(b64)), '']; } catch (e) { return ['', String(e.message || e)]; } });
 """
 
 # IoU of the filled outer silhouettes: each picture's ink is fitted into the same box, then its holes are filled.
@@ -247,13 +269,13 @@ async function silhouette(src) {
   }
   return out.map(v => 1 - v);
 }
-Promise.all(DATA.map(async ([name, theirs, ours]) => {
+Promise.all(DATA.map(async ([theirs, ours]) => {
   try {
     const [a, b] = await Promise.all([silhouette(theirs), silhouette(ours)]);
     let both = 0, any = 0;
     for (let i = 0; i < a.length; i++) { both += a[i] & b[i]; any += a[i] | b[i]; }
-    return [name, Math.round(100 * both / any), ''];
-  } catch (e) { return [name, null, String(e.message || e)]; }
+    return [Math.round(100 * both / any), ''];
+  } catch (e) { return [null, String(e.message || e)]; }
 })).then(emit);
 """
 
@@ -287,10 +309,11 @@ def fetch_all(wanted):
 
 
 def open_page(text, *flags):
+    """Chrome with its own sandbox on: these pages hold downloaded files."""
     with tempfile.TemporaryDirectory() as tmp:
         page = pathlib.Path(tmp) / "page.html"
         page.write_text(text, encoding="utf-8")
-        return run_chrome(page.as_uri(), OFF, *flags)
+        return run_chrome(page.as_uri(), OFF, *flags, sandbox=True)
 
 
 def ask(data, script):
@@ -299,18 +322,21 @@ def ask(data, script):
             " s.textContent = JSON.stringify(r).replace(/</g, '\\\\u003c'); document.body.append(s); };\n")
     if "const result =" in script:
         script += "emit(result);"
-    text = f"<!doctype html>{CSP}<body><script>const DATA = {json.dumps(data)};\n{emit}{script}</script>"
+    nonce = secrets.token_urlsafe(16)
+    text = f"<!doctype html>{csp(nonce)}<body><script nonce=\"{nonce}\">const DATA = {json.dumps(data)};\n{emit}{script}</script>"
     found = re.search(r'<script type="application/json" id="out">(.*?)</script>', open_page(text, "--dump-dom", "--virtual-time-budget=120000"), re.S)
     if not found:
         raise SystemExit("the measuring page gave no result")
-    return json.loads(found[1])
+    result = json.loads(found[1])
+    assert len(result) == len(data), "the measuring page gave a wrong number of results"
+    return result  # in the order of data: names are never taken from the page
 
 
 def sheet(body, width, height, out):
     style = (f"<style>body{{margin:0;background:{GROUND};font:13px sans-serif;color:#000}}"
              "div{display:grid;text-align:center;align-items:center;justify-items:center}"
              "img{object-fit:contain}</style>")
-    open_page(f"<!doctype html>{CSP}{style}<body>{body}", f"--screenshot={out}", f"--window-size={width},{height + 200}",
+    open_page(f"<!doctype html>{csp()}{style}<body>{body}", f"--screenshot={out}", f"--window-size={width},{height + 200}",
               "--force-device-scale-factor=1", "--hide-scrollbars", "--virtual-time-budget=20000")
     if not out.is_file():
         raise SystemExit(f"no screenshot: {out.name}")
@@ -326,10 +352,12 @@ def originals(list_file):
         if "|" not in line or line.startswith("#"):
             continue
         name, url = line.split("|")[0].strip(), line.split("|")[2].strip()
-        if NAME.fullmatch(name) and url.startswith(LIBRARY) and FILE.fullmatch(url[len(LIBRARY):]):
+        if not NAME.fullmatch(name):
+            failed.append(f"refused name {name!r}")
+        elif url.startswith(LIBRARY) and FILE.fullmatch(url[len(LIBRARY):]):
             wanted[name] = url[len(LIBRARY):]
         else:
-            failed.append(f"{name}: refused url {url}")
+            failed.append(f"{name}: refused url {url!r}")
     got = fetch_all(wanted)
     failed += [f"{name}: not fetched ({wanted[name]})" for name, data in got.items() if not data]
     (REVIEW / "geometry").mkdir(parents=True, exist_ok=True)
@@ -338,7 +366,8 @@ def originals(list_file):
         part, number = names[n:n + 20], n // 20 + 1
         cells = "".join(f'<div style="height:190px;align-content:center;gap:6px">{img(got[x], 150)}<span>{html.escape(x)}</span></div>' for x in part)
         sheet(f'<div style="grid-template-columns:repeat(5,200px)">{cells}</div>', 1000, 760, REVIEW / f"originals-{number:02}.png")
-        for name, geometry, error in ask([[x, base64.b64encode(got[x]).decode()] for x in part if got[x]], GEOMETRY):
+        able = [x for x in part if got[x]]
+        for name, (geometry, error) in zip(able, ask([base64.b64encode(got[x]).decode() for x in able], GEOMETRY)):
             if error:
                 failed.append(f"{name}: geometry: {error}")
             else:
