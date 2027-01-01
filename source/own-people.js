@@ -8,7 +8,7 @@
 
   /* A person with a sign beside. */
   const withSign = (what, keys, d) => add('user-' + what, 'user, person, account, ' + keys, bust(9, 7.25, 3.75, 14, 6.75), S(d, 2, 2.25));
-  withSign('plus', 'add, invite, new, signup, member', 'M19 7V14M15.5 10.5H22.5');
+  withSign('plus', 'add, invite, new, signup, member', 'M18.75 7.25V13.75M15.5 10.5H22');
   withSign('minus', 'remove, delete, unfollow, kick, member', 'M15.5 10.5H22.25');
   withSign('check', 'verified, approved, confirmed, done, member', 'M15.25 10.5L17.75 13L22.25 8.5');
   withSign('x', 'block, remove, deny, banned, member', 'M16.25 7.75L21.75 13.25M21.75 7.75L16.25 13.25');
@@ -22,8 +22,8 @@
     S('M15.5 4C17.5 4.25 19 5.75 19 7.5S17.5 10.75 15.5 11M18 14.5C20.25 15.25 21.75 17 21.75 19.25V21', 1, 2.25));
   add('users-three', 'users, people, team, group, crowd, three, members', bust(12, 7.5, 3.5, 14, 5.25),
     [4, 20].map(x => [head(x, 10, 2), S(x < 12 ? 'M1.75 20.5V18.5Q2 15.75 4.75 15.25' : 'M22.25 20.5V18.5Q22 15.75 19.25 15.25', 1, 2.25)]));
-  add('family', 'family, parents, child, household, people, home', bust(5.75, 5.5, 2.75, 10.75, 3.75, 20.5), bust(18.25, 5.5, 2.75, 10.75, 3.75, 20.5),
-    head(12, 12.75, 2, 2), body(12, 17, 2.75, 21.5, 2));
+  add('family', 'family, parents, child, household, people, home', bust(5, 5.5, 2.5, 10.5, 2.75, 20.5), bust(19, 5.5, 2.5, 10.5, 2.75, 20.5),
+    head(12, 11.75, 1.75, 2), body(12, 15.75, 2.25, 21.25, 2));
   {
     const curl = 'M12 5.25C12 3 13 2 14.5 2.25Q16 2.75 15.25 4';
     add('baby', 'baby, infant, newborn, child, kid, nursery', marked(C(12, 13, 7.75), C(12, 13, 8.75),
@@ -31,8 +31,7 @@
       strong(C(3.25, 13, 1.25), C(3.25, 13, 1.9)), strong(C(20.75, 13, 1.25), C(20.75, 13, 1.9)), S(curl, 2, 2));
   }
   add('child', 'child, kid, boy, girl, young, school', head(12, 6.25, 3.5),
-    shape('M8.75 11.75H15.25L18.5 14.75L16.75 16.75L15.25 15.5V17.5H8.75V15.5L7.25 16.75L5.5 14.75Z'),
-    S('M10 18V21.25M14 18V21.25', 2, 2.5));
+    shape('M9.25 11.75H14.75Q16.75 11.75 16.75 13.75V17H14.75V21.25H12.75V18H11.25V21.25H9.25V17H7.25V13.75Q7.25 11.75 9.25 11.75Z'));
   add('man', 'man, male, person, gentleman, restroom, toilet', head(12, 4.5, 2.5),
     shape('M8.5 8.75H15.5Q18 8.75 18 11.25V15.25H15.75V21.5H12.75V16H11.25V21.5H8.25V15.25H6V11.25Q6 8.75 8.5 8.75Z'));
   add('woman', 'woman, female, person, lady, restroom, toilet', head(12, 4.5, 2.5),
@@ -42,7 +41,7 @@
     S('M16.75 21.25V13Q16.75 11 18.5 11T20.25 13', 2, 1.75));
   add('couple', 'couple, partners, pair, relationship, two, love',
     head(6.5, 4.75, 2.25), shape('M4.25 8.5H8.75Q11 8.5 11 10.75V14.75H9.25V21.25H7V16H6V21.25H3.75V14.75H2V10.75Q2 8.5 4.25 8.5Z'),
-    head(17.25, 4.75, 2.25, 2), strong('M15.5 8.5H19L22.25 16.5H19.5V21.25H18V16.5H16.5V21.25H15V16.5H12.25Z'));
+    head(17.25, 4.75, 2.25, 2), strong('M15.5 8.5H19L21.25 16.5H19.5V21.25H18V16.5H16.5V21.25H15V16.5H13.25Z'));
   add('pregnant', 'pregnant, pregnancy, mother, expecting, maternity, baby', head(10.5, 4.5, 2.5),
     shape('M8.75 8.5H11.25Q13.5 9 14 11.25C17 12 18.25 13.75 18 15.5Q17.5 18 14 18V21.5H11.25V18H9.75V21.5H7V11Q7 8.75 8.75 8.5Z'),
     { tone: 2, line: C(13.75, 14.75, 1.25), solid: C(13.75, 14.75, 1.5), tones: ['duotone'] });
@@ -79,7 +78,8 @@
     shape(chin(y), chinS(y)), marked(shoulders, shouldersS, ...marks), hat && strong(hat, hatS), extra);
   const cross = (x, y, a, w) => `M${x - w} ${y - a}H${x + w}V${y - w}H${x + a}V${y + w}H${x + w}V${y + a}H${x - w}V${y + w}H${x - a}V${y - w}H${x - w}Z`;
   trade('doctor', 'doctor, physician, medical, health, stethoscope, hospital', null, null,
-    [stroke([[8, 16.75], [8, 18.75], [9.5, 20], [11, 18.75], [11, 16.5]], 1.1), spot(16, 19, 1.4)], [strong(C(12, 5.5, 2), C(12, 5.5, 2.5)), S('M7.75 8Q12 4 16.25 8', 2, 1.5)]);
+    [stroke([[8, 16.5], [8, 18.75], [9.75, 20.25], [11.5, 18.75], [11.5, 16.5]], 1.3), spot(16, 19, 1.6)],
+    [strong('M7.25 9.5C6.75 4.5 9 2.5 12 2.5S17.25 4.5 16.75 9.5Q13 9.25 11 6.5Q10 9 7.25 9.5Z')]);
   trade('nurse', 'nurse, medical, health, care, hospital, cap', 'M6.5 8.5L5.5 3.25Q12 1.5 18.5 3.25L17.5 8.5Z', undefined,
     [blob(cross(12, 19, 2.25, .75))]);
   trade('police', 'police, officer, cop, law, security, cap',
@@ -95,11 +95,11 @@
     'M3.5 9V7.75H5.5C5.5 5 7.5 3.25 10 2.75V2H14V2.75C16.5 3.25 18.5 5 18.5 7.75H20.5V9Z', undefined,
     [stroke([[8.25, 16], [8.25, 21.5]], 1.3), stroke([[15.75, 16], [15.75, 21.5]], 1.3)]);
   trade('farmer', 'farmer, farm, agriculture, straw hat, rural, gardener',
-    'M2 8.5Q4.5 6.5 7 6.75C7.25 3.5 9.25 2.25 12 2.25S16.75 3.5 17 6.75Q19.5 6.5 22 8.5Q17 10 12 10T2 8.5Z', undefined,
+    'M2.75 8.5Q5 6.5 7 6.75C7.25 3.5 9.25 2.25 12 2.25S16.75 3.5 17 6.75Q19 6.5 21.25 8.5Q17 10 12 10T2.75 8.5Z', undefined,
     [stroke([[8.75, 16.5], [10, 21.5]], 1.2), stroke([[15.25, 16.5], [14, 21.5]], 1.2)], [], 10);
   trade('student', 'student, graduate, school, university, education, pupil',
-    'M12 1.75L21.75 5.25L12 8.75L2.25 5.25Z', undefined, [stroke([[8.5, 16.5], [12, 19.75], [15.5, 16.5]], 1.2)],
-    [S('M20.5 6V11', 2, 1.5)], 8.75);
+    'M12 2.25L20.75 5.5L12 8.75L3.25 5.5Z', undefined, [stroke([[8.5, 16.5], [12, 19.75], [15.5, 16.5]], 1.2)],
+    [S('M19.75 6.25V11', 2, 1.5)], 8.75);
   add('teacher', 'teacher, lesson, class, board, professor, school',
     head(6.5, 7.75, 3), body(6.5, 13.25, 4.75, 21.25),
     S('M10 3H22V15H14', 1, 1.75), S('M9 14.5L17.5 9.5', 2, 1.75));
@@ -113,23 +113,23 @@
     const beard = 'M8 9.5Q12 12 16 9.5V11C16 14 14 15.5 12 15.5S8 14 8 11Z';
     add('king', 'king, monarch, royal, crown, ruler, chess',
       marked(shoulders, shouldersS, stroke([[12, 16.5], [12, 21.5]], 1.3)),
-      strong('M6.5 8.5L5.5 2.5L9.25 5L12 1.75L14.75 5L18.5 2.5L17.5 8.5Z'), shape(beard));
-    const hair = 'M8 8.5H16C19 9.5 17.5 13.5 19.5 15.5C17 16.25 15.25 15 15.5 12.5H8.5C8.75 15 7 16.25 4.5 15.5C6.5 13.5 5 9.5 8 8.5Z';
+      strong('M6.75 8.5L6 3.75L9.25 5.5L12 2.75L14.75 5.5L18 3.75L17.25 8.5Z'), shape(beard));
+    const hair = 'M8 8.5H16C18.5 10 18 13 19 15.25Q16.75 16.25 14.75 14.75Q16 13 15.75 11Q15 14 12 14T8.25 11Q8 13 9.25 14.75Q7.25 16.25 5 15.25C6 13 5.5 10 8 8.5Z';
     add('queen', 'queen, monarch, royal, crown, ruler, princess',
       marked(shoulders, shouldersS, spot(12, 18.75, 1.25)),
-      strong('M7.5 6.75L6 2.75L9.5 4.25L12 1.75L14.5 4.25L18 2.75L16.5 6.75Z'), shape(hair));
+      strong('M7.75 6.75L6.75 3.25L9.75 4.5L12 2.75L14.25 4.5L17.25 3.25L16.25 6.75Z'), shape(hair));
   }
   add('ninja', 'ninja, stealth, warrior, mask, assassin, japan',
     marked(C(11.5, 10, 7.75), C(11.5, 10, 8.75), blob(R(5.75, 7.75, 17.25, 12.25, 2.25)(), R(5.75, 7.75, 17.25, 12.25, 2.25))),
     { line: 'M8.75 10H9.75M13.25 10H14.25', tone: 1 }, { style: 'solid', tone: 2, solid: C(9.25, 10, 1) + C(13.75, 10, 1) },
-    S('M18.75 7L22.25 4.5M19.25 9L22.5 10', 2, 1.75), body(11.5, 19, 7.75, 22));
+    S('M18.5 6.75L21.25 4.75M19 9L21.5 9.75', 2, 1.75), body(11.5, 19, 7.75, 22));
   trade('pirate', 'pirate, corsair, eyepatch, sailor, captain, sea',
-    'M2.25 6.75Q5.5 7 7.25 5C8 2.75 10 1.75 12 1.75S16 2.75 16.75 5Q18.5 7 21.75 6.75Q20 9.5 17 9H7Q4 9.5 2.25 6.75Z', undefined,
+    'M3 6.75Q6 7 7.25 5C8 3 10 2.25 12 2.25S16 3 16.75 5Q18 7 21 6.75Q19.5 9.5 17 9H7Q4.5 9.5 3 6.75Z', undefined,
     [stroke([[8, 16.75], [16, 21.5]], 1.2)], [dot(C(14, 11.25, 1.5)), S('M8 9.25L14 11.25', 2, 1)]);
   add('wizard', 'wizard, magic, sorcerer, witch, mage, fantasy',
-    strong('M13.75 1.75Q11.25 6 7.75 10.25H16.25Q15 6 16.75 4.25Q15.5 2.25 13.75 1.75Z'),
-    S('M3.75 10.5H20.25', 2, 2.25),
-    shape('M7.75 12H16.25Q17.5 17.5 12 22Q6.5 17.5 7.75 12Z'),
+    strong('M13.5 3Q11.25 6.5 8 10.25H16Q15 7 16.75 5.25Q15.5 3.25 13.5 3Z'),
+    S('M4.25 10.5H19.75', 2, 2.25),
+    shape('M7.75 12H16.25Q17.5 17 12 21Q6.5 17 7.75 12Z'),
     { line: 'M9.5 15Q12 13.5 14.5 15', tone: 2 }, { style: 'solid', solid: band(qp([9.5, 15.25], [12, 13.5], [14.5, 15.25]), 1.1), tone: 2, tones: ['duotone'] });
   trade('detective', 'detective, spy, investigator, sleuth, fedora, search',
     'M2.75 8.5H6L7.25 3Q7.75 1.75 9.25 2.25L12 3L14.75 2.25Q16.25 1.75 16.75 3L18 8.5H21.25V10H2.75Z', undefined,

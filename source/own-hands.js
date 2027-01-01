@@ -94,10 +94,10 @@
       { style: 'solid', tone: 2, solid: ring + hole });
   }
   {
-    const d = 'M22 3.25L13.5 5.75C10.25 6.75 7.75 8 7.75 10C7.75 11.75 9.75 11.75 11.25 11.25L14.5 10.25Q17 12 14.5 13.75L11.25 12.75C9.75 12.25 7.75 12.25 7.75 14C7.75 16 10.25 17.25 13.5 18.25L22 20.75Z';
-    const thing = C(3.75, 12, 1.75);
+    const d = 'M21.25 6.25H19Q18.75 3.75 16.5 3.75T14 6.25Q12.75 4.5 11 5.25L3.75 9.5Q2.25 11 4 11.75L11.75 10.25Q13.5 11.75 12 13.25L5 13.75Q3.25 14.5 4.25 16C7 19.25 10 20.75 14 20.75L21.25 19.75Z';
+    const nails = 'M14 6.25V9.5M19 6.25V9.5';
     add('hand-pinch', 'hand, pinch, small, tiny, little, zoom, gesture', shape(d), { style: 'solid', solid: d, width: .75 },
-      strong(thing, C(3.75, 12, 2.5)));
+      { line: nails, tone: 2 }, { style: 'solid', solid: band([[14, 6], [14, 9.5]], 1) }, { style: 'solid', tones: ['duotone'], tone: 2, solid: 'M3.75 9.5L11 5.25Q12.75 4.5 14 6.25V10L4 11.75Q2.25 11 3.75 9.5Z' });
   }
   /* The thumb already in the library, turned over. */
   add('thumbs-down', 'hand, thumbs down, dislike, reject, bad, disagree, vote',
