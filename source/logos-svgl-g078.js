@@ -8,9 +8,11 @@
     const star = [[6.79, 11.29], [4.96, 11.29], [4.4, 9.55], [3.83, 11.29], [2, 11.29], [3.48, 12.36], [2.91, 14.1], [4.39, 13.02], [5.87, 14.1], [5.31, 12.36]];
     const at = k => star.map(([x, y]) => [n(12 + (x - 4.395) * k), n(12 + (y - 11.825) * k)]);
     const nick = k => fit('M5.44 12.75L5.31 12.36L4.4 13.02Z', k, 4.395, 11.825);
-    const rim = s => P(at(3.55), s ? 0 : .5);
+    const rim = s => P(at(s ? 3.15 : 3.55), s ? 0 : .5);
     add('trustpilot', 'trustpilot, reviews, rating, star, feedback, trust', [
-      { line: rim, body: rim, solid: s => P(at(4.17), s ? 0 : .3) },
+      { line: rim, body: rim },
+      { style: 'solid', tones: ['normal'], solid: s => P(at(4.17), s ? 0 : .3) + nick(4.17) },
+      { style: 'solid', tones: ['duotone'], solid: s => P(at(4.17), s ? 0 : .3) },
       { tone: 2, style: 'line', fill: nick(3.7) },
       strong(nick(4.17))
     ]);
@@ -23,7 +25,8 @@
     add('typesense', 'typesense, search engine, database, instant search, ts, api', [
       { line: t, solid: t, width: 1.6 },
       { line: ess, solid: ess, width: 2.05 },
-      { tone: 2, line: bar, solid: bar, width: 1.55 }
+      { tone: 2, line: bar, solid: bar, width: 1.55 },
+      { style: 'line', tones: ['duotone'], body: box(1.5, 4.5, 18.5, 20, 3) }
     ]);
   }
 

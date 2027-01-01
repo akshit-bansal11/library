@@ -5,17 +5,17 @@
   const strong = solid => ({ tone: 2, style: 'solid', tones: ['duotone'], solid });
 
   { /* outlook: open envelope */
-    const back = 'M3.05 10.4L3.05 8.9Q3.1 8.05 3.75 7.6L10.75 3.05Q12.55 1.95 14.3 3.05L21.3 7.6Q22 8.1 22 8.9L22 10L12.4 15.9L12.4 14.9L5.9 10.75L3.4 10.4Z';
+    const back = 'M3.05 10.6L3.05 8.9Q3.1 8.05 3.75 7.6L10.75 3.05Q12.55 1.95 14.3 3.05L21.3 7.6Q22 8.1 22 8.9L22 10L12.4 15.9L11.95 15.9L11.95 13Q11.7 10.7 9.5 10.6Z';
     const body = 'M11.9 16L22 9.7L22 18.2Q21.9 21.4 18.7 21.45L9.5 21.45L9.5 21.1Q11.9 21 11.9 18.7Z';
     const tile = s => box(2.3, 11.45, 11.15, 20.35, s ? 0 : 1.8), oh = C(6.72, 15.9, 2.6) + C(6.72, 15.9, 1.35);
     const flap = 'M4.1 11.95L14.05 5.6Q15.5 4.4 14.2 3L19.75 6.6L6.2 15.2Z';
     const rim = fit('M3.05 8.9Q3.1 8.05 3.75 7.6L10.75 3.05Q12.55 1.95 14.3 3.05L21.3 7.6Q22 8.1 22 8.9L22 18.2Q21.9 21.4 18.7 21.45L11 21.45Q8.85 21.35 8.8 19.25Q8.8 17.95 9.75 17.45L12.5 15.7L3.8 10.2Q3.1 9.75 3.05 8.9Z', .93);
     add('microsoft-outlook', 'outlook, microsoft, email, calendar, mail, envelope', [
-      { line: rim, body: rim, solid: back },
+      { line: rim, body: rim, solid: back, cuts: [{ d: flap }] },
       { style: 'line', tone: 2, line: fit('M4.1 11.95L17.75 3.3M12.5 15.7L22 9.9', .88) },
       { style: 'line', line: tile },
       { style: 'line', tone: 2, line: C(6.72, 15.9, 1.95) },
-      { style: 'solid', solid: body }, { style: 'solid', tone: 2, solid: flap },
+      { style: 'solid', solid: body }, { style: 'solid', tones: ['duotone'], tone: 2, solid: flap },
       { style: 'solid', tone: 2, solid: s => tile(s) + oh }
     ]);
   }
@@ -69,7 +69,7 @@
     const m = at('M7.2 11.4Q6.96 10.49 6.21 10.08L6.12 10.21L5.03 11.92L3.93 10.21L3.85 10.08Q3.09 10.49 2.85 11.4C2.68 11.99 2.76 12.62 3.08 13.14Q3.5 13.8 4.07 14.05L4.27 13.28C3.82 13.06 3.49 12.63 3.49 12.07Q3.49 11.65 3.73 11.28L4.67 12.76L5.38 12.76L6.32 11.28Q6.56 11.65 6.56 12.07C6.56 12.63 6.23 13.06 5.78 13.28L5.98 14.05Q6.6 13.75 6.98 13.14C7.29 12.62 7.37 11.99 7.2 11.4Z');
     const ring = C(12, 12, 9.55);
     add('mulesoft', 'mulesoft, integration, api, salesforce, connect, m', [
-      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 9.1) },
+      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.5) },
       { tone: 2, style: 'line', fill: m },
       { tone: 2, style: 'solid', solid: m }
     ]);

@@ -49,6 +49,7 @@
     const small = 'M16.75 21.25L16.75 14.75L19.25 14.75L19.25 21.25Z';
     add('reflex', 'reflex, python, web framework, full stack, r, pixel', [
       { line, body: line, solid: r },
+      { style: 'line', tones: ['duotone'], body: 'M7.25 5.25H16.75V10.75H7.25Z' },
       { tone: 2, line: small, body: small, solid: leg }
     ]);
   }
@@ -64,7 +65,7 @@
 
   { /* resend */
     const d = 'M14.23 2C18.11 2 20.41 4.3 20.41 7.36C20.41 10.42 18.11 12.72 14.23 12.72L12.28 12.72L22 22L15.13 22L7.73 14.97Q6.95 14.25 6.95 13.42C6.95 12.72 7.44 12.11 8.38 11.85L12.19 10.83C13.64 10.44 14.64 9.32 14.64 7.85C14.64 6.06 13.17 5.02 11.36 5.02L2 5.02L2 2Z';
-    const rim = fit(d, .92);
+    const rim = s => fit(d, s ? .8 : .92);
     add('resend', 'resend, email, api, developer, transactional, r', [
       { line: rim, body: rim, solid: d },
       strong('M12.28 12.72L22 22L15.13 22L7.73 14.97Q6.95 14.25 6.95 13.42C6.95 12.72 7.44 12.11 8.38 11.85L12.19 10.83L14.23 12.72Z')

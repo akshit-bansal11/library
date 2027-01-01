@@ -31,7 +31,7 @@
     const out = 'M12 3.34L22 20.65L2 20.65Z', inner = 'M12 10.52L14.43 14.75L9.57 14.75Z';
     add('google-drive', 'google drive, cloud storage, files, sync, documents, triangle', [
       { style: 'line', line: fit(out, .9) + fit(inner, .9), body: fit(out, .9) + fit(inner, .9) },
-      { style: 'line', tone: 2, line: fit('M9.57 14.75L6.2 20.65M14.43 14.75L21 14.75M12 10.52L8.4 4.6', .9) },
+      { style: 'line', tone: 2, line: 'M9.81 14.47L6.73 19.8M14.19 14.47L17.93 14.47M12 10.67L10.13 7.43' },
       { style: 'solid', solid: right }, { style: 'solid', solid: low }, { style: 'solid', tone: 2, solid: top }
     ]);
   }

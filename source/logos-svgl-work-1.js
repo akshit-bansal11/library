@@ -309,7 +309,7 @@
 
   /* arc-browser: stylized A ribbon intertwined over-under with a curved U swoosh */
   {
-    const arc = w => {
+    const arc = (w, g = 0) => {
       const O = [11.55, 7.25], Rc = 8.3, ri = n(Rc - w), ro = n(Rc + w), r = n(w);
       const A = [11.54, 5.81], BL = [5.65, 18.16], BR = [17.43, 18.16];
       const nl = [-0.9026, -0.4305], ul = [-0.4305, 0.9026];
@@ -321,14 +321,14 @@
       };
       const tip = (R, deg) => `${n(O[0] + R * Math.cos(deg * Math.PI / 180))} ${n(O[1] + R * Math.sin(deg * Math.PI / 180))}`;
       const dx = A[0] - O[0], dy = A[1] - O[1];
-      const lOi = pt(A, nl, ul, w, hit(dx, dy, nl, ul, w, ri));
-      const lOo = pt(A, nl, ul, w, hit(dx, dy, nl, ul, w, ro));
-      const lIi = pt(A, nl, ul, -w, hit(dx, dy, nl, ul, -w, ri));
-      const lIo = pt(A, nl, ul, -w, hit(dx, dy, nl, ul, -w, ro));
-      const rOi = pt(A, nr, ur, w, hit(dx, dy, nr, ur, w, ri));
-      const rOo = pt(A, nr, ur, w, hit(dx, dy, nr, ur, w, ro));
-      const rIi = pt(A, nr, ur, -w, hit(dx, dy, nr, ur, -w, ri));
-      const rIo = pt(A, nr, ur, -w, hit(dx, dy, nr, ur, -w, ro));
+      const lOi = pt(A, nl, ul, w, hit(dx, dy, nl, ul, w, ri - g));
+      const lOo = pt(A, nl, ul, w, hit(dx, dy, nl, ul, w, ro + g));
+      const lIi = pt(A, nl, ul, -w, hit(dx, dy, nl, ul, -w, ri - g));
+      const lIo = pt(A, nl, ul, -w, hit(dx, dy, nl, ul, -w, ro + g));
+      const rOi = pt(A, nr, ur, w + g, hit(dx, dy, nr, ur, w + g, ri));
+      const rOo = pt(A, nr, ur, w + g, hit(dx, dy, nr, ur, w + g, ro));
+      const rIi = pt(A, nr, ur, -w - g, hit(dx, dy, nr, ur, -w - g, ri));
+      const rIo = pt(A, nr, ur, -w - g, hit(dx, dy, nr, ur, -w - g, ro));
       const I = `${A[0]} ${n(A[1] + w / 0.4305)}`;
       return {
         aUp: `M${lOi}L${pt(A, nl, ul, w, 0)}A${r} ${r} 0 0 1 ${pt(A, nr, ur, w, 0)}L${pt(BR, nr, ur, w, 0)}A${r} ${r} 0 0 1 ${pt(BR, nr, ur, -w, 0)}L${I}L${lIi}A${ri} ${ri} 0 0 1 ${lOi}Z`,
@@ -337,7 +337,7 @@
         sR: `M${rOi}A${ri} ${ri} 0 0 0 ${tip(ri, 9)}A${r} ${r} 0 0 1 ${tip(ro, 9)}A${ro} ${ro} 0 0 1 ${rOo}Z`
       };
     };
-    const S = arc(2.17), L1 = arc(1.42), B1 = arc(1.65);
+    const S = arc(2.17, .9), L1 = arc(1.42), B1 = arc(1.65);
     const lAll = (s, b) => { const g = b ? B1 : L1; return g.aUp + g.aFoot + g.sL + g.sR; };
     icon({
       name: 'arc-browser',

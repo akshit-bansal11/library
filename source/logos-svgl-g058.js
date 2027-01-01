@@ -6,12 +6,12 @@
     const rim = C(12, 12, 9.25), hub = C(12, 12, 4.5), seams = 'M12 7.5H20.4M15.9 14.25L11.7 21.2M8.1 14.25L3.9 7';
     add('chromium', 'chromium, browser, open, source, web, chrome, engine, internet',
       { line: rim, body: rim }, { line: hub, tone: 2 }, { line: seams },
-      { style: 'solid', solid: C(12, 12, 10) + C(12, 12, 5) }, { style: 'solid', tones: ['duotone'], solid: blade, tone: 2 },
+      { style: 'solid', solid: C(12, 12, 10) + C(12, 12, 5), cuts: [{ d: 'M12 6.2H20.15A10 10 0 0 1 20.66 7H12ZM17.02 14.9L12.95 21.95A10 10 0 0 1 12 22L16.33 14.5ZM6.98 14.9L2.91 7.85A10 10 0 0 1 3.34 7L7.67 14.5Z' }] }, { style: 'solid', tones: ['duotone'], solid: blade, tone: 2 },
       { style: 'solid', solid: C(12, 12, 4.06), tone: 2 });
   }
 
   { /* The nine bars of the bridge. */
-    const bar = (x, y, Y) => ({ d: `M${x} ${y + .43}V${Y - .43}`, s: `M${x - .43} ${y + .43}a.43.43 0 0 1 .86 0V${Y - .43}a.43.43 0 0 1-.86 0Z` });
+    const bar = (x, y, Y) => ({ d: `M${x} ${y + .43}V${Y - .43}`, s: `M${x - .6} ${y + .43}a.6.6 0 0 1 1.2 0V${Y - .43}a.6.6 0 0 1-1.2 0Z` });
     const edge = [bar(2.45, 10.9, 13.3), bar(21.55, 10.9, 13.3), bar(9.2, 10.9, 13.3), bar(14.8, 10.9, 13.3)];
     const tall = [bar(7, 8.9, 15.1), bar(17, 8.9, 15.1), bar(4.7, 8.9, 15.1), bar(19.3, 8.9, 15.1)];
     const high = [bar(12, 6.6, 17.4)];
@@ -19,8 +19,8 @@
     add('cisco', 'cisco, networking, network, bridge, router, switch, infrastructure, security',
       { line: line(edge) }, { line: line([tall[0], tall[1]]) }, { line: line([tall[2], tall[3], ...high]), tone: 2 },
       { body: 'M2.45 12L7 8.9L12 6.6L17 8.9L21.55 12L17 15.1L12 17.4L7 15.1Z' },
-      { style: 'solid', solid: solid([...edge, tall[0], tall[1]]), width: .5 },
-      { style: 'solid', solid: solid([tall[2], tall[3], ...high]), width: .5, tone: 2 });
+      { style: 'solid', solid: solid([...edge, tall[0], tall[1]]) },
+      { style: 'solid', solid: solid([tall[2], tall[3], ...high]), tone: 2 });
   }
 
   { /* A peaked chevron over a smile. */
@@ -29,7 +29,7 @@
     const a = s => P([[5.15, 9.1], [12, 3], [18.85, 9.1], [17.35, 10.55], [12, 6.1], [6.65, 10.55]], s ? 0 : .35);
     const b = 'M4.85 17.35L6.5 16.05C8.1 18 10 19 12.05 19C14.1 19 15.95 18 17.5 16.1L19.15 17.35C17.3 19.85 14.85 21.25 12.05 21.25C9.25 21.25 6.75 19.9 4.85 17.35Z';
     add('clickup', 'clickup, tasks, project, management, productivity, workflow, planning, team',
-      { line: a, body: a, tone: 2 }, { line: b, body: b },
+      { line: a, body: a, tone: 2 }, { line: b, body: b }, { style: 'line', tones: ['duotone'], body: 'M6.65 10.55L12 6.1L17.35 10.55L17.5 16.1C15.95 18 14.1 19 12.05 19C10 19 8.1 18 6.5 16.05Z' },
       { style: 'solid', solid: top, tone: 2 }, { style: 'solid', solid: low });
   }
 

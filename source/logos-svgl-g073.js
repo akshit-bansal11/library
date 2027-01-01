@@ -15,8 +15,8 @@
     const cube = k => [set(top, 0, k), set(left, 60, k), set(left.map(([x, y]) => [n(24 - x), y]), 120, k)];
     const [t, l, r] = cube(1), [ti, li, ri] = cube(.75);
     add('pulumi', 'pulumi, infrastructure as code, cloud, devops, deploy, cube', [
-      { tone: 2, line: ti, body: ti, solid: t },
-      { line: li + ri, body: li + ri, solid: l + r }
+      { tone: 2, line: (s, b) => b ? '' : ti, fill: (s, b) => b ? cube(.85)[0] : '', body: ti, solid: t },
+      { line: (s, b) => b ? '' : li + ri, fill: (s, b) => b ? cube(.85).slice(1).join('') : '', body: li + ri, solid: l + r }
     ]);
   }
 
@@ -39,7 +39,7 @@
     const q = C(9.25, 11.25, 4.1) + C(9.25, 11.25, 2.5) + 'M9.5 14.75L11.2 14.75L13 17L11.1 17Z';
     const t = 'M15.2 7.75L16.7 7.75L16.7 9.6L18.4 9.6L18.4 11L16.7 11L16.7 13.6Q16.7 14.4 17.5 14.4L18.4 14.3L18.4 15.7Q15.2 16.5 15.2 13.8L15.2 11L14 11L14 9.6L15.2 9.6Z';
     add('qt', 'qt, framework, c++, cross platform, gui, development', [
-      { line: poly(small, .5), body: poly(small, .5), solid: s => P(tile, s ? 0 : .4) + C(9.25, 11.25, 4.1) + C(9.25, 11.25, 2.5) + t },
+      { line: poly(small, .5), body: poly(small, .5), solid: s => P(tile, s ? 0 : .4) + C(9.25, 11.25, 4.1) + C(9.25, 11.25, 2.5) + t + 'M9.3 15.35L11.1 15.2L13 17.5L11.3 17.5Z' },
       { tone: 2, style: 'line', line: C(9.25, 11.25, 3.3) + 'M10.25 13.75L12.25 16.25M15.9 8.25L15.9 13.75Q15.9 15.25 18 14.9M14.5 10.25L18 10.25' },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: q + t }
     ]);
@@ -62,8 +62,11 @@
     const left = 'M7 9.9C9.75 9.9 12 12.15 12 14.9L12 19.9L7 19.9C4.25 19.9 2 17.65 2 14.9C2 12.15 4.25 9.9 7 9.9Z';
     const right = 'M12 19.9L12 14.9C12 12.15 14.25 9.9 17 9.9C19.75 9.9 22 12.15 22 14.9C22 17.65 19.75 19.9 17 19.9Z';
     add('raindrop-io', 'raindrop.io, bookmarks, bookmark manager, collections, save links, drop', [
-      { tone: 2, line: drop, body: drop, solid: drop },
-      { line: left, solid: left }, { line: right, solid: right }
+      { tone: 2, line: drop, body: drop },
+      { line: left }, { line: right },
+      { style: 'solid', tones: ['normal'], solid: drop + left + right },
+      { style: 'solid', tones: ['duotone'], tone: 2, solid: drop },
+      { style: 'solid', tones: ['duotone'], solid: left }, { style: 'solid', tones: ['duotone'], solid: right }
     ]);
   }
 
@@ -75,7 +78,7 @@
     add('randevum', 'randevum, appointments, booking, calendar, scheduling, laptop', [
       { line: screen, body: 'M4.8 4.2L19.2 4.2L19.2 13.25L4.8 13.25Z', solid: screen + pins, width: 1.5 },
       { tone: 2, line: base, body: base, solid: base },
-      { tone: 2, line: pins + days, solid: days, width: 1.2 }
+      { tone: 2, line: (s, b) => b ? pins + [8.4, 11.2, 14].map(x => `M${x} 9.4L${n(x + 1.6)} 9.4`).join('') : pins + days, solid: days, width: 1.2 }
     ]);
   }
 }

@@ -34,7 +34,8 @@
     const mid = s => P([[6.075, 14.5], [6.075, 6.075], [17.9, 6.075]], s ? 0 : .6, false) + P([[17.925, 9.5], [17.925, 17.925], [6.1, 17.925]], s ? 0 : .6, false);
     const hooks = s => P([[9.5, 11.4], [9.5, 9.5], [14.5, 9.5]], s ? 0 : .4, false) + P([[14.5, 12.6], [14.5, 14.5], [9.5, 14.5]], s ? 0 : .4, false);
     add('zed', 'zed, code editor, ide, programming, rust, z', [
-      { style: 'line', line: (s, b) => outer(s) + mid(s) + hooks(s) },
+      { style: 'line', line: (s, b) => { const d = outer(s) + mid(s) + hooks(s); return s ? d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * .84) + ' ' + n(12 + (y - 12) * .84)) : d; } },
+      { style: 'line', tones: ['duotone'], body: 'M9.5 9.5H14.5V14.5H9.5Z' },
       { style: 'solid', solid },
       { style: 'solid', tone: 2, tones: ['duotone'], solid: corners }
     ]);

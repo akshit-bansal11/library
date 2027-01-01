@@ -8,10 +8,10 @@
   { /* neovim: two blades and a diagonal */
     const a = 'M3.77 6.3L8.02 2L8.02 21.97L3.77 17.73Z', b = 'M20.2 6.33L15.9 2L15.98 21.97L20.23 17.73Z';
     const d = 'M4.92 5.16L8.02 2.03L19.08 18.91L15.98 22Z';
-    const rim = fit('M3.77 6.3L8.02 2L15.93 14.1L15.9 2L20.2 6.33L20.23 17.73L15.98 21.97L8.02 9.9L8.02 21.97L3.77 17.73Z', .925);
+    const rim = s => fit('M3.77 6.3L8.02 2L15.93 14.1L15.9 2L20.2 6.33L20.23 17.73L15.98 21.97L8.02 9.9L8.02 21.97L3.77 17.73Z', s ? .86 : .925);
     add('neovim', 'neovim, vim, text editor, terminal, code, n', [
-      { line: rim, body: rim, solid: a },
-      { style: 'solid', solid: b }, { style: 'solid', tone: 2, solid: d }
+      { line: rim, body: rim, solid: a, cuts: [{ d: 'M4.92 5.16L8.02 9.9L8.02 11.6L4.1 5.95Z' }] },
+      { style: 'solid', solid: b, cuts: [{ d: 'M15.9 12.45L19.75 18.2L19.08 18.91L15.9 14.05Z' }] }, { style: 'solid', tone: 2, solid: d }
     ]);
   }
 
@@ -55,7 +55,7 @@
     });
     const all = blade + turn(120) + turn(240), ring = C(12, 12, 9.25);
     add('obs', 'obs, obs studio, streaming, screen recording, broadcast, video', [
-      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 9) },
+      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.5) },
       { tone: 2, style: 'line', fill: all },
       { tone: 2, style: 'solid', solid: all }
     ]);
@@ -66,7 +66,7 @@
     const facets = 'M6.69 10.2C7.6 10.8 8.8 11.75 9.4 13.3C10.1 14.95 10.15 17.3 8.5 20.55M12.6 2.5C13.35 4.9 11.95 6.9 11.9 9.45C11.85 11 12.2 12.3 12.9 13.9M9.7 14.25C11.25 13.9 12.75 13.7 14.17 14.22C15.5 14.7 16.7 15.85 17.65 17.95';
     const rim = fit(out, .93);
     add('obsidian', 'obsidian, notes, markdown, knowledge base, crystal, second brain', [
-      { line: rim, body: rim, solid: out },
+      { line: rim, body: rim, solid: out, cuts: [{ d: 'M12.6 2.5C13.35 4.9 11.95 6.9 11.9 9.45C11.85 11 12.2 12.3 12.9 13.9L13.9 13.9C13.2 12.3 12.85 11 12.9 9.45C12.95 6.9 14.35 4.9 13.6 2.5ZM6.69 10.2C7.6 10.8 8.8 11.75 9.4 13.3C10.1 14.95 10.15 17.3 8.5 20.55L9.5 20.65C11.15 17.4 11.1 14.95 10.4 13.3C9.8 11.75 8.6 10.8 6.9 9.4ZM10.6 14.4C11.9 14.1 13 13.95 14.17 14.22C15.5 14.7 16.7 15.85 17.65 17.95L17.3 18.7C16.4 16.8 15.4 15.7 14.17 15.25C13 14.95 11.9 15.1 10.6 15.4Z' }] },
       { tone: 2, style: 'line', line: fit(facets, .93) },
       strong('M11.71 2.34Q12.15 1.95 12.71 2.01Q13.3 2.1 13.63 2.5C13.9 4.5 11.95 6.9 11.9 9.45C11.85 11 12.2 12.3 12.9 13.9Q11.3 13.9 9.7 14.25C9.5 12.3 8.3 11.25 6.69 10.19L7.2 6.8Q7.3 6.3 7.62 6.01Z')
     ]);

@@ -2,7 +2,7 @@
 {
   { /* makehuman: thin ring round a symmetric human figure with raised arms whose body forms an H */
     const ringLine = (s, b) => C(12, 12, b ? 8.75 : 9.25);
-    const ringSolid = C(12, 12, 10) + C(12, 12, 9);
+    const ringSolid = C(12, 12, 10) + C(12, 12, 8.6);
     const head = C(12, 6.4, 1.1);
     const figSolid = s => P([
       [6.1, 7.1], [11.25, 9.4], [11.25, 10.85], [12.75, 10.85], [12.75, 9.4], [17.9, 7.1],
@@ -38,13 +38,11 @@
       [12, 2.58], [18.5, 6.29], [18.5, 9.71], [8, 15.71], [8, 19.71], [5.5, 21.14],
       [5.5, 10.86], [8.5, 12.58], [16.51, 8], [12, 5.42], [8.5, 7.42], [6.01, 6]
     ], 0);
-    const boldLine = L([6.75, 7], [12, 4], [17.25, 7], [17.25, 9], [6.75, 15]) + L([6.75, 12.5], [6.75, 20]);
-    const boldBody = 'M6.75 7L12 4L17.25 7L17.25 9L6.75 15Z';
     icon({
       name: 'poly-haven', src: 'own',
       keys: 'poly haven, polyhaven, 3d, assets, textures, hdri, models, letter p, ribbon, origami, logo',
       parts: [
-        { style: 'line', line: (s, b) => b ? boldLine : outline, body: (s, b) => b ? boldBody : outline },
+        { style: 'line', line: outline, body: outline },
         { style: 'solid', tones: ['normal'], solid: outer },
         { style: 'solid', tones: ['duotone'], tone: 1, solid: s => lavender(s) + green(s) },
         { style: 'solid', tones: ['duotone'], tone: 2, solid: s => cyan(s) + orange(s) + violet(s) }

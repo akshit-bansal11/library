@@ -20,7 +20,7 @@
     const u = 'M17.94 13.44C17.5 15.25 16.25 16.8 14.55 17.55L13.6 16.45L11.9 18.1C10 18.1 8.2 17.2 7.1 15.65Q7.35 15.75 7.65 15.75C7.9 15.75 8.2 15.65 8.2 15.2L8.2 10.7C8.2 10.2 7.75 9.85 7.25 9.95C6.5 10.15 5.9 12.05 5.9 12.05C5.85 9 8.05 6.4 11.1 5.95C10.25 6.45 9.8 7.2 9.8 7.85C9.8 8.9 10.4 8.8 10.6 8.65L10.6 14.7Q10.9 15.3 11.45 15.3C12.1 15.3 12.9 14.55 12.9 14.55L12.9 9.65Q12.85 8.8 12.15 8.35Q12.85 8.2 13.4 8.6C14.35 7.5 15.7 6.75 17.15 6.5C17.15 6.5 15.35 7.9 15.35 9.8L15.4 14.65C16.05 15.3 17.05 14.35 17.94 13.44Z';
     const ring = C(12, 12, 9.25);
     add('unreal-engine', 'unreal engine, epic games, game engine, 3d, u, rendering', [
-      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.75) },
+      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.5) },
       { tone: 2, style: 'line', fill: u },
       { tone: 2, style: 'solid', solid: u }
     ]);
@@ -39,12 +39,12 @@
 
   { /* vim: V and im across a diamond */
     const vee = 'M3.4 3.45L3.9 2.87L10.55 2.87L11.13 3.46L11.13 4.93L10.65 5.53L10.13 5.53L10.13 10.19L14.85 5.53L14.58 5.53L14.04 4.93L14.04 3.4L14.58 2.89L21.28 2.89L21.81 3.42L21.81 4.89L7.1 20L5.21 20L4.47 19.27L4.47 5.47L3.88 5.47L3.4 4.97Z';
-    const rim = 'M12.75 2.75L12 2L11.25 2.75M4.4 9.6L2 12L4.4 14.4M18 8L22 12L12 22L8.2 18.2';
+    const rim = 'M12.75 3.5L12 2.75L11.25 3.5M4.4 9.6L2.75 12L4.4 14.4M18 8L21.25 12L12 21.25L8.2 18.2';
     const im = 'M11.95 15.7L10.7 19.4M13.9 19.4L15.1 15.7M14.8 16.6Q15.8 15.5 16.7 15.8Q17.4 16.1 17.1 17.1L16.35 19.4M17.1 16.8Q18.1 15.6 19 15.8Q19.9 16.1 19.6 17.1L18.85 19.4';
     const dot = C(12.75, 13.75, .85);
     add('vim', 'vim, text editor, terminal, code, diamond, keyboard', [
-      { style: 'line', body: 'M12 2L22 12L12 22L2 12Z', line: rim },
-      { style: 'line', tone: 2, line: vee },
+      { style: 'line', body: 'M12 2.75L21.25 12L12 21.25L2.75 12Z', line: rim },
+      { style: 'line', tone: 2, fill: vee },
       { style: 'line', tone: 2, line: im, fill: dot },
       { style: 'solid', solid: rim, width: 1.6 },
       { style: 'solid', tone: 2, solid: vee + dot },
