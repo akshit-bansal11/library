@@ -16,47 +16,63 @@
     F('M21 9C21 14.5 18.5 17.5 14.5 19V16C16 15.2 17 14 17.25 12.75A3.75 3.75 0 1 1 21 9Z')
   ]);
   I('paragraph', 'paragraph, pilcrow, text, new line, writing, editor, typography, formatting', [
-    B('M9.5 3H20V6H19V21H16V6H13.5V21H10.5V13H9.5A5 5 0 0 1 9.5 3Z'),
+    { style: 'line', line: 'M19 3.5H9.75A4.75 4.75 0 0 0 9.75 13H12M12 3.5V21M17 3.5V21', body: 'M12 3.5H9.75A4.75 4.75 0 0 0 9.75 13H12Z' },
+    { style: 'solid', solid: 'M9.5 3H20V6H19V21H16V6H13.5V21H10.5V13H9.5A5 5 0 0 1 9.5 3Z' },
     strong('M9.5 3H13.5V13H9.5A5 5 0 0 1 9.5 3Z')
   ]);
   {
-    const top = 'M15.5 5.5C15 3.75 13.5 3 12 3C10 3 8.5 4.25 8.5 6C8.5 9.5 15.5 10.5 15.5 14C15.5 15.25 14.75 16.25 13.5 16.75';
-    const low = 'M8.5 18.5C9 20.25 10.5 21 12 21C14 21 15.5 19.75 15.5 18C15.5 14.5 8.5 13.5 8.5 10C8.5 8.75 9.25 7.75 10.5 7.25';
+    /* The two S are the same, half a turn apart; each ends on the other. */
+    const top = 'M15.5 5C15 3.4 13.6 2.5 12 2.5C10 2.5 8.5 3.7 8.5 5.5C8.5 8.5 15.5 10.5 15.5 14.5C15.5 15.25 15 15.9 14.24 16.23';
+    const low = 'M8.5 19C9 20.6 10.4 21.5 12 21.5C14 21.5 15.5 20.3 15.5 18.5C15.5 15.5 8.5 13.5 8.5 9.5C8.5 8.75 9 8.1 9.76 7.77';
     I('section', 'section sign, legal, law, clause, paragraph mark, document, typography, symbol', [
-      { style: 'line', body: 'M10.5 7.25C12 9 15.5 10.5 15.5 14C15.5 15.25 14.75 16.25 13.5 16.75C12 15 8.5 13.5 8.5 10C8.5 8.75 9.25 7.75 10.5 7.25Z' },
+      { style: 'line', body: 'M9.76 7.77C12 9.5 15.5 11.5 15.5 14.5C15.5 15.25 15 15.9 14.24 16.23C12 14.5 8.5 12.5 8.5 9.5C8.5 8.75 9 8.1 9.76 7.77Z' },
       T(top), { line: low, solid: low, width: 2.4 }
     ]);
   }
   {
-    /* Turned about (12, 13) in thirds. */
-    const turn = (k, x, y) => {
-      const a = k * 2 * Math.PI / 3, dx = x - 12, dy = y - 13;
-      return n(12 + dx * Math.cos(a) - dy * Math.sin(a)) + ' ' + n(13 + dx * Math.sin(a) + dy * Math.cos(a));
+    /* Three equal arrows round a triangle: each comes from one side, turns the corner and points along the next. */
+    const V = [[12, 3.8], [19.97, 17.6], [4.03, 17.6]], len = 15.93;
+    const toward = (a, b, d) => [a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len];
+    const at = p => n(p[0]) + ' ' + n(p[1]);
+    const arrow = k => {
+      const a = V[k], b = V[(k + 1) % 3], c = V[(k + 2) % 3];
+      const base = toward(b, c, 3.1), tip = toward(b, c, 6.4), px = -(c[1] - b[1]) / len * 2.8, py = (c[0] - b[0]) / len * 2.8;
+      return [`M${at(toward(b, a, 6.4))}L${at(toward(b, a, 2))}Q${at(b)} ${at(toward(b, c, 2))}L${at(base)}`,
+        `M${at(tip)}L${n(base[0] + px)} ${n(base[1] + py)}L${n(base[0] - px)} ${n(base[1] - py)}Z`];
     };
-    const shaft = k => `M${turn(k, 18.24, 13.8)}L${turn(k, 19.5, 16)}Q${turn(k, 20.66, 18)} ${turn(k, 18.4, 18)}L${turn(k, 13.75, 18)}`;
-    const head = k => `M${turn(k, 10.5, 18)}L${turn(k, 13.75, 15)}L${turn(k, 13.75, 21)}Z`;
     I('recycle', 'recycle, recycling, reuse, eco, environment, green, sustainable, arrows', [
-      { style: 'line', body: 'M12 3L20.66 18H3.34Z' },
-      ...[0, 1, 2].flatMap(k => [
-        { tone: k ? 1 : 2, line: shaft(k), solid: shaft(k), width: 2.6 },
-        { tone: k ? 1 : 2, line: head(k), solid: head(k) }
-      ])
-    ]);
-    /* A crescent with its two horns pointing outward. */
-    const moon = k => `M${turn(k, 9.42, 3.14)}A5.5 5.5 0 1 0 ${turn(k, 14.58, 3.14)}A4 4 0 1 1 ${turn(k, 9.42, 3.14)}Z`;
-    const ring = C(12, 13, 4.25);
-    I('biohazard', 'biohazard, biological hazard, danger, virus, infection, toxic, warning, lab', [
-      F(moon(0)), B(moon(1)), B(moon(2)),
-      { tone: 2, line: ring, solid: ring, width: 1.3 }
+      { style: 'line', body: `M${at(V[0])}L${at(V[1])}L${at(V[2])}Z` },
+      ...[0, 1, 2].flatMap(k => {
+        const [shaft, head] = arrow(k), tone = k ? 1 : 2;
+        return [{ tone, line: shaft, solid: shaft, width: 2.6 }, { tone, line: head, solid: head }];
+      })
     ]);
   }
   {
-    const roll = s => s ? 'M16 7.25H2.25V18.75H16' : 'M16 7.25H4.75Q2.25 7.25 2.25 9.75V16.25Q2.25 18.75 4.75 18.75H16', end = C(16, 13, 5.75);
-    const straps = (s, b) => b ? 'M8 7.25H9.5V18.75H8Z' : 'M5.75 7.25H7V18.75H5.75ZM10 7.25H11.25V18.75H10Z';
+    /* Three open horns round a small ring; the horns touch each other. Bold leaves the ring out. */
+    const horn = (x, y, a) => {
+      const p = t => `${n(x + 4.5 * Math.cos(t * Math.PI / 180))} ${n(y + 4.5 * Math.sin(t * Math.PI / 180))}`;
+      return `M${p(a + 45)}A4.5 4.5 0 1 1 ${p(a - 45)}`;
+    };
+    const at = [[12, 7.8, -90], [16.503, 15.6, 30], [7.497, 15.6, 150]], ring = C(12, 13, 2.6);
+    I('biohazard', 'biohazard, biological hazard, danger, virus, infection, toxic, warning, lab', [
+      ...at.map(([x, y, a]) => ({ line: horn(x, y, a), body: C(x, y, 4.5), solid: horn(x, y, a), width: 2.4 })),
+      { tone: 2, line: (s, b) => b ? '' : ring, solid: ring, width: 1.3 }
+    ]);
+  }
+  {
+    /* Rolled up, with the spiral of the roll at the end and two straps. */
+    const roll = s => s ? 'M15.5 6.25H2.5V18.75H15.5' : 'M15.5 6.25H5Q2.5 6.25 2.5 8.75V16.25Q2.5 18.75 5 18.75H15.5';
+    const end = C(15.5, 12.5, 6.25);
+    const spiral = 'M15.5 18.75A4.75 4.75 0 0 1 15.5 9.25A3.25 3.25 0 0 1 15.5 15.75A1.75 1.75 0 0 1 15.5 12.25';
+    const body = s => (s ? 'M11.63 6.25H2.5V18.75H11.63' : 'M11.63 6.25H5Q2.5 6.25 2.5 8.75V16.25Q2.5 18.75 5 18.75H11.63') + 'A7.35 7.35 0 0 1 11.63 6.25Z';
+    const straps = 'M4.5 6.25H5.6V18.75H4.5ZM7 6.25H8.1V18.75H7Z';
     I('sleeping-bag', 'sleeping bag, camping, bedroll, rolled, sleep, outdoor, hiking, mat', [
-      { line: roll, body: roll, solid: (s, b) => roll(s, b) + straps(s, b) },
-      { tone: 2, line: end, body: end, solid: end + C(16, 13, 2.25) },
-      { tone: 2, style: 'line', line: (s, b) => b ? 'M8.5 7.25V18.75' : 'M6.5 7.25V18.75M10.75 7.25V18.75' + C(16, 13, 2.25) },
+      { style: 'line', line: roll, body: roll },
+      { style: 'solid', solid: s => body(s) + straps },
+      { tone: 2, line: end, body: end, solid: end + C(15.5, 12.5, 3.8) + C(15.5, 12.5, 2.2) },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M6.25 6.25V18.75' : 'M5 6.25V18.75M8 6.25V18.75' + spiral },
+      { tone: 2, style: 'line', fill: (s, b) => b ? C(15.5, 12.5, 1.6) : '' },
       strong(straps)
     ]);
   }
@@ -89,7 +105,8 @@
     const dots = C(12, 6.5, 2.5) + C(5.5, 17.5, 2.5) + C(18.5, 17.5, 2.5);
     I('webhook', 'webhook, callback, event hook, integration, api trigger, developer, automation, connect', [
       { style: 'line', body: 'M12 6.5L18.5 17.5H5.5Z' },
-      T('M12 6.5L15.75 13', 2.2), T('M18.5 17.5H11', 2.2), { line: 'M5.5 17.5L9.25 11', solid: 'M5.5 17.5L9.25 11', width: 2.2 },
+      /* Each arm starts on the ring of its node and stops short of the next one. */
+      T('M13.27 8.65L15.75 13', 2.2), T('M16 17.5H11', 2.2), { line: 'M6.77 15.35L9.25 11', solid: 'M6.77 15.35L9.25 11', width: 2.2 },
       F(dots)
     ]);
   }

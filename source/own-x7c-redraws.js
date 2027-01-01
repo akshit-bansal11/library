@@ -52,7 +52,7 @@
     I('sitar', 'sitar, indian, strings, raga, gourd, classical, instrument, music', [
       B(gourd, rose), B(top),
       { tone: 2, line: neck, body: neck, solid: s => neck(s) + frets.map(u => across(u, 2.1, .45)).join('') },
-      ...H(rose, frets.map(u => line(u, -2, u, 2)).join(''), rose),
+      ...H(rose, (s, b) => b ? '' : frets.map(u => line(u, -2, u, 2)).join(''), rose),
       T(line(9, -2, 9, -3.5) + line(11, -2, 11, -3.5), 1.6)
     ]);
   }
@@ -146,13 +146,13 @@
     ]);
   }
   {
-    const base = s => box(2.25, 18.25, 21.75, 21.5, s ? 0 : 1.25);
-    const lever = s => P([[2.5, 6.25], [3.5, 2.75], [21.5, 7], [20.5, 10.5]], s ? 0 : 1.5);
-    const post = s => P([[14.5, 9.08], [20.25, 10.44], [20.75, 18.25], [13, 18.25]], s ? 0 : .75);
-    const die = s => box(3.5, 14.5, 10, 18.25, s ? 0 : .75);
+    /* Side view: the base, the block the lever turns on, and the lever with its pin. */
+    const base = s => box(2.5, 17.5, 21.5, 21, s ? 0 : 1.25);
+    const block = s => P([[13.5, 8], [20, 9.86], [20.5, 17.5], [12.5, 17.5]], s ? 0 : .5);
+    const lever = 'M2.75 4.93L20 9.86';
     I('hole-punch', 'hole punch, puncher, perforator, paper, binder, desk, office, stationery', [
-      B(base), B(post), B(die), F(lever),
-      T('M6.75 7.25V11.75', 2.4)
+      B(base), B(block),
+      T(lever, 3), T('M7 6.14V13.5', 2.4)
     ]);
   }
   {

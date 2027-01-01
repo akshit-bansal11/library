@@ -7,13 +7,13 @@
     S('M7.5 11V7A4.5 4.5 0 0 1 16.3 5.6', 2.6),
     B(bx(4, 11, 20, 22, 2.5), dot(12, 15.5, 1.8), ln([[12, 17.2], [12, 19.3]], 1.5)));
   add('lock-combination', 'combination lock, dial padlock, code, locker, secret, security, safe, numbers',
-    S('M7.5 10V6.5A4.5 4.5 0 0 1 16.5 6.5V10', 2.4),
-    B(C(12, 15, 7.5), ring(12, 15, 4), ln([[12, 15], [12, 12.5]], 1.2), dot(12, 15, 1)));
+    S('M7.5 9V6.5A4.5 4.5 0 0 1 16.5 6.5V9', 2.4),
+    B(C(12, 15, 7.5), ring(12, 15, 3.75), D((s, b) => b ? '' : 'M12 15V12.5', seg([[12, 15], [12, 12.5]], 1.2)), dot(12, 15, 1)));
   add('padlock-key', 'padlock and key, lock, unlock, secure, password, access, encryption, safety',
     S('M4.5 10V7A3.5 3.5 0 0 1 11.500 7V10', 2), B(bx(2, 10, 14, 20, 2), dot(8, 14, 1.5), ln([[8, 15], [8, 17]], 1.4)),
     B(C(19, 6.5, 3), dot(19, 6, 1)), SL([19, 9.5], [19, 21]), SL([19, 17], [22, 17]), SL([19, 20.5], [22, 20.5]));
   add('key-card', 'key card, access card, hotel key, swipe card, entry pass, badge, door, security',
-    B(bx(2, 4.5, 22, 19.5, 2.5), win(bx(4.5, 9.5, 10, 14.5, 1)), ln(arc(11, 12, 3, 3, -50, 50), 1.3), ln(arc(11, 12, 6, 5, -45, 45), 1.3),
+    B(bx(2, 4.5, 22, 19.5, 2.5), win(bx(4.5, 9.5, 10, 14.5, 1)), ln(arc(11, 12, 3, 3, -50, 50), 1.3), D((s, b) => b ? '' : P(arc(11, 12, 6, 5, -45, 45), 0, false), seg(arc(11, 12, 6, 5, -45, 45), 1.3)),
       ln([[4.5, 17], [13, 17]], 1.2)));
   add('shield-x', 'shield cross, unprotected, blocked, security failed, threat, denied, unsafe, antivirus',
     B(shield, win(pg([[7.8, 9.3], [9.3, 7.8], [12, 10.5], [14.7, 7.8], [16.2, 9.3], [13.5, 12], [16.2, 14.7], [14.7, 16.2], [12, 13.5], [9.3, 16.2], [7.8, 14.7], [10.5, 12]], .3))));
@@ -26,7 +26,8 @@
   add('fingerprint-scan', 'fingerprint scan, biometric, touch id, authentication, identity, unlock, security, scanner', ...brackets,
     S('M7 14.5V11A5 5 0 0 1 17 11V13', 1.5), S('M9.5 17V11A2.5 2.5 0 0 1 14.5 11V14Q14.500 16.500 16 17.5', 1.5), S('M12 11V15Q12 17 13 18', 1.5));
   add('iris-scan', 'iris scan, eye scan, retina, biometric, face id, authentication, identity, security', ...brackets,
-    B('M5.5 12Q8.500 7 12 7T18.500 12Q15.500 17 12 17T5.500 12Z', ring(12, 12, 2.6)));
+    B('M4.5 12Q7.5 6 12 6T19.5 12Q16.5 18 12 18T4.5 12Z', D((s, b) => b ? '' : C(12, 12, 2.6), C(12, 12, 3.15) + C(12, 12, 2.05))),
+    { tone: 2, style: 'line', fill: (s, b) => b ? C(12, 12, 2) : '' });
 
   add('security-camera', 'security camera, cctv, surveillance, monitoring, video, watch, safety, recording',
     B(pg([[2, 7.5], [4.5, 3], [19.5, 9], [17, 15]], 1.5), ln([[6, 7.2], [14, 10.4]], 1.2)),
@@ -40,8 +41,9 @@
     B(bx(10.8, 4.8, 14.2, 8, .4)), SL([9.5, 2.2], [17.5, 4]), SL([12.5, 4.8], [12.5, 2.8]),
     S('M11 6.5Q4.500 6 4.500 12V18', 1.8), B(pg([[3.3, 17.5], [5.7, 17.5], [6.5, 21], [2.5, 21]], .3)));
   add('fire-alarm', 'fire alarm, alarm bell, emergency, evacuation, ringing, safety, warning, call point',
-    B(C(12, 11, 7), ring(12, 11, 3.4), dot(12, 11, 1.3)), SL([12, 18], [12, 22]), B(C(12, 21.3, 1.3)),
-    S('M3 6.5Q1.500 11 3 15.500', 1.8), S('M21 6.5Q22.500 11 21 15.500', 1.8));
+    B(C(12, 10.5, 6.5), D('', C(12, 10.5, 3))), { tone: 2, style: 'line', fill: C(12, 10.5, 1.7) }, { tone: 2, style: 'solid', solid: C(12, 10.5, 1.7) },
+    SL([12, 17], [12, 21.5]), SL([8.5, 21.5], [15.5, 21.5]),
+    S('M3.94 5.47A9.5 9.5 0 0 0 3.94 15.53', 1.8), S('M20.06 5.47A9.5 9.5 0 0 1 20.06 15.53', 1.8));
   add('smoke-detector', 'smoke detector, smoke alarm, sensor, fire safety, ceiling, home safety, warning, detector',
     SL([2, 3], [22, 3]), B('M4 3H20V6Q20 9.500 16 11H8Q4 9.500 4 6Z', ln([[6.5, 6.5], [17.5, 6.5]], 1.2), dot(12, 9, .9)),
     S('M8 21.500Q5.500 19.500 8 17.500T8 14', 1.5), S('M13 21.500Q10.500 19.500 13 17.500T13 14', 1.5), S('M18 21.500Q15.500 19.500 18 17.500T18 14', 1.5));
@@ -59,10 +61,12 @@
     B('M7 2.500L12 11L17 2.500L20 4Q18.500 8 20.500 10V21.500H3.500V10Q5.500 8 4 4Z',
       ln([[5, 14.5], [19, 14.5]], 1.4), ln([[5, 18], [19, 18]], 1.4), ln([[12, 12], [12, 13]], 1)));
 
+  /* Two cuffs, each one ring, their locks and a short chain. Duo: one cuff is the soft part. */
+  const cuff = (x, tone) => ({ tone, line: C(x, 15.5, 4.5), body: C(x, 15.5, 4.5), solid: C(x, 15.5, 4.5), width: 2.6 });
+  const lock = (x, tone) => ({ tone, line: bx(x - 2, 7.5, x + 2, 11, .5), solid: bx(x - 2, 7.5, x + 2, 11, .5) });
   add('handcuffs', 'handcuffs, arrest, police, crime, custody, restraint, law enforcement, shackles',
-    B(C(6.8, 15.5, 5.3) + C(6.8, 15.5, 2.8)), B(C(17.2, 15.5, 5.3) + C(17.2, 15.5, 2.8)),
-    B(bx(5.3, 7.5, 8.3, 10.5, .5)), B(bx(15.7, 7.5, 18.7, 10.5, .5)),
-    S('M6.8 7.500C6.800 3 11 2.500 12 5C13 2.500 17.200 3 17.200 7.500', 1.8));
+    cuff(6.5, 1), lock(6.5, 1), cuff(17.5, 2), lock(17.5, 2),
+    S('M6.5 7.5Q6.5 4.5 9.75 4.5M17.5 7.5Q17.5 4.5 14.25 4.5' + C(12, 4.5, 2.25), 1.6));
   add('gavel', 'gavel, judge, court, law, justice, auction, verdict, hammer',
     B(pg([[10, 2], [19.5, 11.5], [16, 15], [6.5, 5.500]], 1), ln([[14.8, 4.5], [9, 10.3]], 1)),
     B(seg([[10.5, 10.5], [3.2, 17.8]], 2.6)), B(bx(10.5, 18.5, 21.5, 21.8, 1)));

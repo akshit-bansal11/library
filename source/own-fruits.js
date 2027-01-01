@@ -250,7 +250,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     const one = (x, y, deg, tone) => {
       const d = E(x, y, 4.25, 7.25, deg), w = rot(`M${x - 1.5} ${y - 3}Q${x} ${y - 1} ${x - 1} ${y + 1}M${x + 1.5} ${y - .5}Q${x} ${y + 1.5} ${x + 1} ${y + 3.5}`, deg, x, y);
       const h = rot(`M${x - 2} ${y - 3}Q${x + .75} ${y - 1} ${x - .5} ${y + 1.25}Q${x - .5} ${y - 1} ${x - 2} ${y - 3}ZM${x + 2} ${y - .5}Q${x - .75} ${y + 1.5} ${x + .5} ${y + 3.75}Q${x + .5} ${y + 1.5} ${x + 2} ${y - .5}Z`, deg, x, y);
-      return [body(d, { holes: h, tone, grow: .8 }), ln(w), stem(rot(`M${x} ${y - 7}L${x} ${y - 9}`, deg, x, y), 2.5)];
+      return [body(d, { holes: h, tone, grow: .8 }), ln((s, b) => b ? '' : w), stem(rot(`M${x} ${y - 7}L${x} ${y - 9}`, deg, x, y), 2.5)];
     };
     nat('date', 'date, dates, dried fruit, palm, ramadan, sweet, iftar, food',
       one(7.5, 13.5, -18, 1), one(16.5, 12, 22, 2));
@@ -274,7 +274,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
   {
     const pts = ring(13, 12, 14, 6.75, -90), marks = [[12, 11], [9, 13.75], [15, 13.75], [10.25, 17.5], [13.75, 17.5], [12, 14.5]];
     nat('lychee', 'lychee, litchi, fruit, tropical, asian, sweet, bumpy, food',
-      body(bumps(pts, .7), { holes: holes(marks, .95), grow: 1 }), dots(marks, .85),
+      body(bumps(pts, .7), { holes: holes(marks, .95), grow: 1 }), { style: 'line', fill: (s, b) => holes(b ? [marks[0], marks[3], marks[4]] : marks, .85), tone: 2 },
       stem('M12 6Q11.75 3.5 13.5 2', 2), body('M12 5C10.5 2.25 7.5 2 5 3C6.5 5.75 9.5 6.5 12 5Z', { tone: 2, grow: .6 }));
   }
   {
@@ -299,7 +299,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     const marks = [[10, 9.5], [14, 9.5], [8.5, 13], [12, 13], [15.5, 13], [10, 16.5], [14, 16.5]];
     nat('jackfruit', 'jackfruit, kathal, fruit, tropical, large, bumpy, vegan, food',
       body(bumps([[10, 5.5], [14, 5.5], [17, 7.5], [18.5, 11], [18.5, 15], [17, 18.5], [14, 21], [10, 21], [7, 18.5], [5.5, 15], [5.5, 11], [7, 7.5]], .65), { holes: holes(marks, 1), grow: 1 }),
-      dots(marks, .9), stem('M12 5V2', 3));
+      { style: 'line', fill: (s, b) => holes(b ? [marks[3], marks[0], marks[1]] : marks, .9), tone: 2 }, stem('M12 5V2', 3));
   }
   {
     const pts = ring(14, 0, 0, 1, -90).flatMap(([x, y], i) => {
