@@ -388,6 +388,7 @@ def sources():
     for line in read(ROOT / "icon-list.txt").splitlines():
         if "|" in line and not line.startswith("#"):
             row = [part.strip() for part in line.split("|")]
+            assert NAME.fullmatch(row[0]), f"bad icon name: {row[0]!r}"
             for source in row[2].split():
                 if source.startswith("S:"):
                     assert FILE.fullmatch(source[2:]), f"bad source: {row[0]} {source}"
@@ -406,7 +407,8 @@ def compare(names):
     able = [n for n in wanted if got[n] and ours[n][STYLES[0]]]
     scores = {}
     for n in range(0, len(able), 20):
-        for name, score, error in ask([[x, uri(got[x]), uri(ours[x][STYLES[0]])] for x in able[n:n + 20]], SCORE):
+        part = able[n:n + 20]
+        for name, (score, error) in zip(part, ask([[uri(got[x]), uri(ours[x][STYLES[0]])] for x in part], SCORE)):
             scores[name] = score
             if error:
                 print(f"FAILED {name}: {error}")
