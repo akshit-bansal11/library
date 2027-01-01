@@ -457,6 +457,46 @@ turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
 planet|Nature|O
+leaf|Trees and plants|O
+leaves|Trees and plants|O
+leaf-maple|Trees and plants|O
+leaf-oak|Trees and plants|O
+leaf-monstera|Trees and plants|O
+leaf-fern|Trees and plants|O
+leaf-ginkgo|Trees and plants|O
+tree|Trees and plants|O
+tree-pine|Trees and plants|O
+tree-palm|Trees and plants|O
+tree-bare|Trees and plants|O
+tree-willow|Trees and plants|O
+bonsai|Trees and plants|O
+bush|Trees and plants|O
+hedge|Trees and plants|O
+trunk|Trees and plants|O
+branch|Trees and plants|O
+plant-root|Trees and plants|O
+sprout|Trees and plants|O
+seed|Trees and plants|O
+seedling-pot|Trees and plants|O
+potted-plant|Trees and plants|O
+cactus|Trees and plants|O
+cactus-pot|Trees and plants|O
+succulent|Trees and plants|O
+bamboo|Trees and plants|O
+grass|Trees and plants|O
+reed|Trees and plants|O
+clover|Trees and plants|O
+clover-four|Trees and plants|O
+wheat|Trees and plants|O
+rice|Trees and plants|O
+cotton|Trees and plants|O
+vine|Trees and plants|O
+moss-rock|Trees and plants|O
+acorn|Trees and plants|O
+pinecone|Trees and plants|O
+mushroom|Trees and plants|O
+mushrooms|Trees and plants|O
+dandelion|Trees and plants|O
 apple|Fruits|O
 apple-core|Fruits|O
 pear|Fruits|O
