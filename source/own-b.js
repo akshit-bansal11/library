@@ -45,7 +45,7 @@
   }
 
   { /* A nearly complete loop with a broad clockwise head makes the return path readable. */
-    const arc = (s,b) => b ? 'M5.15 17.25A9.1 9.1 0 1 1 16.75 5.1' : 'M5.45 17.1A9 9 0 1 1 16.5 5.4';
+    const arc = 'M18.9 16A8 8 0 1 1 16 5.07';
     const head = P([[15.1,2.65],[21.15,2.85],[19.35,8.65],[17.15,6.25]],.4);
     add('refresh', 'refresh, reload, repeat, rotate, cycle, renew, clockwise, retry', [
       { line:arc, body:arc }, { style:'solid', solid:arc, width:2.8 },
@@ -172,7 +172,7 @@
       { style: 'solid', solid: tab }, { style: 'solid', solid: tab, width: 2 },
       ar(rect(2.75, 11.75, 21.25, 19.25, 1), 2).slice(1));
     const rear = rad([[3, 19], [3, 4.75], [9, 4.75], [11.25, 7.5], [18.5, 7.5], [18.5, 10.5]], 1.5, false);
-    const flap = rad([[6.25, 11], [22, 11], [19.25, 19.25], [3, 19.25]], 1.25);
+    const flap = rad([[6.25, 11], [21, 11], [18.5, 19.25], [3, 19.25]], 1.25);
     add('folder-open', 'folder, open, directory, browse, files, contents, project, expand',
       st(rear), back(rear), ar(flap, 2));
   }
