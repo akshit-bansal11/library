@@ -20,7 +20,11 @@ const box = (x, y, X, Y, r = 0) => P([[x, y], [X, y], [X, Y], [x, Y]], r);
 const L = (...p) => P(p, 0, false);
 
 const ICONS = [];
-const icon = def => ICONS.push(def);
+/* Temporary: a redrawn icon (src 'own') takes the place of the old drawing with the same name. */
+const icon = def => {
+  const i = ICONS.findIndex(x => x.name === def.name);
+  if (i < 0) ICONS.push(def); else if (def.src === 'own') ICONS[i] = def;
+};
 
 const WEIGHTS = [['thin', 'Thin', 1], ['line', 'Line', 1.5], ['bold', 'Bold', 2.5], ['solid', 'Solid', 0]];
 const ORDER = [WEIGHTS[1], WEIGHTS[0], WEIGHTS[2], WEIGHTS[3]];
