@@ -74,3 +74,48 @@
     icon({ name: 'bridge', src: 'own', keys: 'adobe, bridge, letter b, letter e, letter r, photo, assets, creative', parts: [...tile(), { line: b, body: b, tone: 1 }, { style: 'solid', solid: b, tone: 2 }, { line: e, body: e, tone: 1 }, { style: 'solid', solid: e, tone: 2 }, { line: r, body: r, tone: 1 }, { style: 'solid', solid: r, tone: 2 }] });
   }
 }
+
+{
+  const field = 'M2.85 3.1L21.15 3.1L21.15 20.9L2.85 20.9Z';
+  const frame = 'M2.75 3L21.25 3L21.25 21L2.75 21Z M3.6 3.85L3.6 20.15L20.4 20.15L20.4 3.85Z';
+  const c = 'M11.5 7L11.5 8.4C10.9 8.1 10.4 8 9.9 8C8.6 8 7.7 9.2 7.7 11.4C7.7 13.6 8.6 14.8 9.9 14.8C10.5 14.8 11 14.7 11.5 14.4L11.5 15.8C11 16 10.5 16.1 9.9 16.1C7.5 16.1 5.9 14.3 5.9 11.4C5.9 8.5 7.5 6.7 9.9 6.7C10.5 6.7 11 6.8 11.5 7Z';
+  const p = 'M12.65 9.6C13.3 9.35 14.1 9.08 15.05 9.08C17 9.08 18.05 10.5 18.05 12.4C18.05 14.9 16.35 16.1 14.6 16.1C14.45 16.1 14.3 16.1 14.15 16.08L14.15 17.9L12.7 18.05ZM14.15 10.5L14.15 14.8C14.3 14.84 14.48 14.85 14.65 14.85C15.6 14.85 16.55 14.2 16.55 12.5C16.55 11.1 15.95 10.4 14.9 10.4C14.65 10.4 14.4 10.45 14.15 10.5Z';
+  icon({ name: 'captivate', src: 'own', keys: 'adobe, captivate, captivate prime, learning, course, authoring, letter c, letter p, e learning', parts: [
+    { line: field, body: field, tone: 1 }, { style: 'solid', solid: field, tone: 1 },
+    { line: frame, body: frame, tone: 1 }, { style: 'solid', solid: frame, tone: 2 },
+    { line: c, body: c, tone: 1 }, { style: 'solid', solid: c, tone: 2 },
+    { line: p, body: p, tone: 1 }, { style: 'solid', solid: p, tone: 2 }
+  ] });
+}
+{
+  const tile = 'M5.55 2.25L18.45 2.25C20.4 2.25 22 3.85 22 5.8L22 18.2C22 20.15 20.4 21.75 18.45 21.75L5.55 21.75C3.6 21.75 2 20.15 2 18.2L2 5.8C2 3.85 3.6 2.25 5.55 2.25Z';
+  const c = 'M11.8 7.35L11.8 8.85C11.3 8.6 10.8 8.5 10.1 8.5C8.4 8.5 7.2 9.7 7.2 11.6C7.2 13.6 8.4 14.8 10.1 14.8C10.8 14.8 11.3 14.7 11.8 14.4L11.8 15.9C11.3 16.1 10.7 16.2 9.9 16.2C7.1 16.2 5.2 14.5 5.2 11.6C5.2 8.8 7.1 7.1 10.1 7.1C10.8 7.1 11.3 7.2 11.8 7.35Z';
+  const a = 'M13.4 9.7C14.1 9.4 14.8 9.25 15.6 9.25C17.5 9.25 18.4 10.2 18.4 12V15.9C17.7 16.1 16.9 16.2 15.6 16.2C13.8 16.2 12.7 15.5 12.7 14C12.7 12.5 13.8 11.75 15.5 11.75C15.8 11.75 16.1 11.8 16.4 11.85V11.7C16.4 11.1 16 10.8 15.3 10.8C14.6 10.8 14 11 13.4 11.25ZM16.4 13.15C16.1 13.1 15.9 13.1 15.7 13.1C14.9 13.1 14.6 13.35 14.6 13.9C14.6 14.45 14.9 14.7 15.6 14.7C15.9 14.7 16.2 14.65 16.4 14.55Z';
+  icon({ name: 'capture', src: 'own', keys: 'adobe, capture, letter c, letter a, camera, color, drawing, creative, assets', parts: [
+    { line: tile, body: tile, tone: 1 }, { style: 'solid', solid: tile, tone: 1 },
+    { line: c, body: c, tone: 1 }, { style: 'solid', solid: c, tone: 2 },
+    { line: a, body: a, tone: 1 }, { style: 'solid', solid: a, tone: 2 }
+  ] });
+}
+{
+  const tile = 'M5.55 2.25L18.45 2.25C20.4 2.25 22 3.85 22 5.8L22 18.2C22 20.15 20.4 21.75 18.45 21.75L5.55 21.75C3.6 21.75 2 20.15 2 18.2L2 5.8C2 3.85 3.6 2.25 5.55 2.25Z';
+  const c = 'M11.6 7L11.6 8.5C11.1 8.2 10.6 8.1 10 8.1C8.6 8.1 7.7 9.3 7.7 11.3C7.7 13.5 8.6 14.7 10 14.7C10.6 14.7 11.1 14.6 11.6 14.3L11.6 15.8C11.1 16 10.6 16.1 10 16.1C7.5 16.1 5.9 14.3 5.9 11.3C5.9 8.5 7.5 6.6 10 6.6C10.6 6.6 11.1 6.7 11.6 7Z';
+  const h = 'M12.8 6.55L14.65 6.55L14.65 9.75C15.15 9.4 15.7 9.25 16.35 9.25C17.9 9.25 18.65 10.2 18.65 11.95L18.65 15.9L16.85 15.9L16.85 12.05C16.85 11.2 16.5 10.8 15.8 10.8C15.35 10.8 14.95 10.95 14.65 11.2L14.65 15.9L12.8 15.9Z';
+  icon({ name: 'character-animator', src: 'own', keys: 'adobe, character animator, character, animation, letter c, letter h, puppets, video', parts: [
+    { line: tile, body: tile, tone: 1 }, { style: 'solid', solid: tile, tone: 1 },
+    { line: c, body: c, tone: 1 }, { style: 'solid', solid: c, tone: 2 },
+    { line: h, body: h, tone: 1 }, { style: 'solid', solid: h, tone: 2 }
+  ] });
+}
+{
+  const field = 'M2.84 3.09L21.16 3.09L21.16 20.91L2.84 20.91Z';
+  const border = 'M2 2.25L22 2.25L22 21.75L2 21.75Z M2.85 3.1L2.85 20.9L21.15 20.9L21.15 3.1Z';
+  const c = 'M11.7 6.75L11.7 8.2C11.2 8 10.7 7.9 10.1 7.9C8.6 7.9 7.7 9.1 7.7 11.3C7.7 13.5 8.6 14.65 10.1 14.65C10.7 14.65 11.2 14.55 11.7 14.3L11.7 15.75C11.2 15.95 10.7 16.05 10.1 16.05C7.55 16.05 5.95 14.25 5.95 11.3C5.95 8.35 7.55 6.55 10.1 6.55C10.7 6.55 11.2 6.6 11.7 6.75Z';
+  const f = 'M13.2 15.85L13.2 9.35C13.2 7.8 14 6.7 15.7 6.7C16.05 6.7 16.35 6.75 16.6 6.85L16.6 8.15C16.4 8.1 16.2 8.05 16 8.05C15.35 8.05 15.05 8.4 15.05 9.05L15.05 9.35L16.55 9.35L16.55 10.7L15.05 10.7L15.05 15.85Z';
+  icon({ name: 'coldfusion', src: 'own', keys: 'adobe, coldfusion, coldfusion builder, letter c, letter f, development, server, web', parts: [
+    { line: field, body: field, tone: 1 }, { style: 'solid', solid: field, tone: 1 },
+    { line: border, body: border, tone: 1 }, { style: 'solid', solid: border, tone: 2 },
+    { line: c, body: c, tone: 1 }, { style: 'solid', solid: c, tone: 2 },
+    { line: f, body: f, tone: 1 }, { style: 'solid', solid: f, tone: 2 }
+  ] });
+}

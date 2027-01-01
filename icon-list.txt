@@ -524,3 +524,7 @@ animate|Adobe logos|S:animate.svg
 audition|Adobe logos|S:audition.svg
 behance|Adobe logos|S:behance.svg
 bridge|Adobe logos|S:bridge.svg
+captivate|Adobe logos|S:captivate.svg
+capture|Adobe logos|S:capture.svg
+character-animator|Adobe logos|S:character-animator.svg
+coldfusion|Adobe logos|S:coldfusion.svg
