@@ -42,12 +42,12 @@
   put('move-diagonal', 'move, drag, diagonal, four way, resize, expand, arrows, pan', ...move(12.25, 45));
 
   /* ---------- loops ---------- */
-  const R = 8.25;
+  const R = 8;
   const polar = (a, r = R) => [12 + r * Math.cos(a * Math.PI / 180), 12 + r * Math.sin(a * Math.PI / 180)];
-  /* Right-angle head, arms 5, at the clockwise end (angle a) of an arc. */
+  /* Right-angle head, arms 4.75, at the clockwise end (angle a) of an arc. */
   const tip = a => {
     const [x, y] = polar(a);
-    const arm = turn => { const h = (a + 90 + turn) * Math.PI / 180; return [x - 5 * Math.cos(h), y - 5 * Math.sin(h)]; };
+    const arm = turn => { const h = (a + 90 + turn) * Math.PI / 180; return [x - 4.75 * Math.cos(h), y - 4.75 * Math.sin(h)]; };
     return [arm(45), [x, y], arm(-45)];
   };
   /* arcs: [from, to, tone, head?], angles clockwise from three o'clock. */
