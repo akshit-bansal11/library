@@ -335,4 +335,68 @@
     add('brackets', 'brackets, square, array, code, list, index, syntax, enclose',
       st(a), st(b, 2), back(rect(4.5, 3.5, 19.5, 20.5, 2)));
   }
+
+  { /* A two-grip controller: cross on the left, two buttons on the right. */
+    const pad = 'M7 6H17C20 6 22 12 22 15.5C22 19.5 18.75 20.25 17.25 18L15.5 15.5H8.5L6.75 18C5.25 20.25 2 19.5 2 15.5C2 12 4 6 7 6Z';
+    const keys = L([6.25, 10.75], [10.25, 10.75]) + L([8.25, 8.75], [8.25, 12.75]) + C(14.75, 12, .5) + C(17.5, 9.5, .5);
+    const holes = P([[6, 9.9], [7.4, 9.9], [7.4, 8.5], [9.1, 8.5], [9.1, 9.9], [10.5, 9.9], [10.5, 11.6], [9.1, 11.6], [9.1, 13], [7.4, 13], [7.4, 11.6], [6, 11.6]]) + C(14.75, 12, 1.2) + C(17.5, 9.5, 1.2);
+    add('gamepad', 'gamepad, controller, game, play, console, joystick, gaming, buttons',
+      { line: pad, body: pad }, { line: keys, tone: 2 },
+      { style: 'solid', solid: pad, cuts: [{ d: holes }] }, { style: 'solid', solid: pad, width: 1.5 },
+      { style: 'solid', tones: ['duotone'], solid: holes, tone: 2 });
+  }
+
+  { /* A headband with two ear cups. */
+    const band2 = 'M4.25 15V11.5a7.75 7.75 0 0 1 15.5 0V15';
+    add('headphones', 'headphones, headset, audio, music, listen, earphones, sound, device',
+      st(band2), back(band2), ar(rect(3, 14, 8, 20.5, 2), 2), ar(rect(16, 14, 21, 20.5, 2), 2));
+  }
+
+  { /* A loudspeaker cabinet: small cone above a large one. */
+    const cab = rect(5, 2.75, 19, 21.25, 3), cones = C(12, 7.25, 1.25) + C(12, 14.75, 3.5), cuts = C(12, 7.25, 1.75) + C(12, 14.75, 4);
+    add('speaker', 'speaker, loudspeaker, audio, sound, music, output, cabinet, stereo',
+      { line: cab, body: cab }, { line: cones, tone: 2 },
+      { style: 'solid', solid: cab, cuts: [{ d: cuts }] }, { style: 'solid', solid: cab, width: 2 },
+      { style: 'solid', solid: C(12, 14.75, 2), tone: 2 }, { style: 'solid', tones: ['duotone'], solid: C(12, 7.25, 1.25), tone: 2 });
+  }
+
+  { /* A square chip with two pins on every side. */
+    const die = rect(6, 6, 18, 18, 2.5), core = rect(9.75, 9.75, 14.25, 14.25, .75);
+    const pins = [[[9.5, 2.5], [9.5, 6]], [[14.5, 2.5], [14.5, 6]], [[9.5, 18], [9.5, 21.5]], [[14.5, 18], [14.5, 21.5]],
+      [[2.5, 9.5], [6, 9.5]], [[2.5, 14.5], [6, 14.5]], [[18, 9.5], [21.5, 9.5]], [[18, 14.5], [21.5, 14.5]]];
+    const legs = join(...pins.map(p => L(...p)));
+    add('cpu', 'cpu, processor, chip, computer, hardware, core, silicon, performance',
+      { line: die, body: die }, { line: core, tone: 2 }, { line: legs },
+      { style: 'solid', solid: die, cuts: [{ d: core }] }, { style: 'solid', solid: die, width: 2 },
+      { style: 'solid', solid: legs, width: 2.25 }, { style: 'solid', tones: ['duotone'], solid: core, tone: 2 },
+      { style: 'solid', solid: box(11, 11, 13, 13), tone: 2 });
+  }
+
+  { /* An opened drive seen from above: platter, spindle and reading arm. */
+    const cas = rect(4.5, 2.75, 19.5, 21.25, 3), disk = C(12, 9.75, 4.75), arm = [[16.25, 18], [12.75, 11.75]];
+    add('hard-drive', 'hard, drive, disk, storage, hdd, data, memory, hardware',
+      { line: cas, body: cas }, { line: disk, tone: 2 }, { line: L(...arm) + C(12, 9.75, .5) + C(16.25, 18, .75) },
+      { style: 'solid', solid: cas, cuts: [{ d: C(12, 9.75, 5.5) }] }, { style: 'solid', solid: cas, width: 2 },
+      { style: 'solid', solid: C(12, 9.75, 4) + C(12, 9.75, 1.25), tone: 2 });
+  }
+
+  { /* A cell lying down, with its terminal; two blocks of charge, or a bolt. */
+    const cell = rect(2.75, 6, 18.5, 18, 3), nub = L([21.5, 10], [21.5, 14]);
+    const levels = box(6, 9.25, 9, 14.75) + box(11, 9.25, 14, 14.75);
+    const flash = rad([[12.25, 8.25], [7, 12.75], [10.25, 12.75], [9, 15.75], [14.25, 11.25], [11, 11.25]], .4);
+    const cells = (name, keys, mark, holes) => add(name, keys,
+      { line: cell, body: cell }, st(nub), { line: mark, tone: 2 },
+      { style: 'solid', solid: cell, cuts: [{ d: holes }] }, { style: 'solid', solid: cell, width: 2 },
+      { style: 'solid', tones: ['duotone'], solid: holes, tone: 2 });
+    cells('battery', 'battery, power, charge, energy, level, cell, device, status', levels, levels);
+    cells('battery-charging', 'battery, charging, power, energy, plugged, bolt, cell, status', flash, flash);
+  }
+
+  { /* A stepped lightning stroke, soft above and strong below. */
+    const all = rad([[8, 2.75], [17, 2.75], [13.75, 9.5], [18.5, 9.5], [8, 21.25], [10.5, 13.75], [5.5, 13.75]], .75);
+    add('bolt', 'bolt, lightning, fast, charging, electricity, power, flash, energy',
+      { line: all, body: all },
+      ar(rad([[8, 2.75], [17, 2.75], [13.75, 9.5], [18.5, 9.5], [16.71, 11.5], [5.96, 11.5]], .4)).slice(1),
+      ar(rad([[5.96, 11.5], [16.71, 11.5], [8, 21.25], [10.5, 13.75], [5.5, 13.75]], .4), 2).slice(1));
+  }
 }
