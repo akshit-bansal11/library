@@ -313,7 +313,7 @@
     const bar = rc(4, 4.75, 20, 7, .75);
     add('app-switch', 'The arrow slides out to the right and comes in again from the left while the title bar blinks', 'own', 'switch app, next app, automatic profile, per app, window, foreground, change program, follow', [
       shape(rc(2, 3, 22, 21, 2.5), { body: s => s ? 'M2 3H22V8.5H2Z' : 'M4.5 3H19.5Q22 3 22 5.5V8.5H2V5.5Q2 3 4.5 3Z', cuts: [{ d: rc(2, 7.75, 22, 9.25, 0) }, { d: cut, ...m }, { d: bar, extra: true, move: 'blink' }] }),
-      { tone: 2, style: 'line', line: L([2, 8.5], [22, 8.5]) },
+      { tone: 1, style: 'line', line: L([2, 8.5], [22, 8.5]) },
       { tone: 2, style: 'line', line, ...m }, { tone: 2, tones: DUO, solid: cut, ...m },
       { extra: true, tone: 2, style: 'line', move: 'blink', fill: bar }
     ], {
@@ -439,8 +439,10 @@
       const solid = s => P((out_ ? [[2.25, 2.25], [9.5, 2.25], [9.5, 5.25], [5.25, 5.25], [5.25, 9.5], [2.25, 9.5]]
         : [[10.25, 2.25], [10.25, 10.25], [2.25, 10.25], [2.25, 7.25], [7.25, 7.25], [7.25, 2.25]]).map(p), R(s, .75));
       /* the soft patch in the hollow of the mark */
-      const body = out_ ? `M${xy([3.5, 9])}L${xy([3.5, 3.5])}L${xy([9, 3.5])}Q${xy([9, 9])} ${xy([3.5, 9])}Z`
-        : `M${xy([8.75, 3.5])}L${xy([8.75, 8.75])}L${xy([3.5, 8.75])}Q${xy([3.5, 3.5])} ${xy([8.75, 3.5])}Z`;
+      const body = (s, bold) => {
+        const h = bold ? 1.25 : .75, a = out_ ? 3.5 + h : 8.75 - h, b = out_ ? 9.5 : 3;
+        return `M${xy([a, a])}L${xy([b, a])}Q${xy([b, b])} ${xy([a, b])}Z`;
+      };
       const patch = out_ ? `M${xy([5.25, 5.25])}L${xy([9.5, 5.25])}Q${xy([9.5, 9.5])} ${xy([5.25, 9.5])}Z`
         : `M${xy([7.25, 7.25])}L${xy([2.25, 7.25])}Q${xy([2.25, 2.25])} ${xy([7.25, 2.25])}Z`;
       return [
@@ -456,7 +458,7 @@
       moves([[0, 0, 0, io], [260, 3, .7, io], [340, 3, .7, inn], [600, -.75, 1.03, io], [760, 0], [900, 0]]), 900);
     add('fullscreen-exit', 'The four corners travel inward and spring back', 'Lucide minimize, redrawn', 'exit full screen, leave full screen, restore, reduce, window, shrink view, corners, smaller',
       Q.flatMap((q, i) => corner(q, false, i)),
-      moves([[0, 0, 0, io], [200, -.5, 0, inn], [420, 1.75, 0, io], [500, 1.75, 0, out], [660, -.6, 0, io], [780, .2, 0, io], [860, 0], [900, 0]]), 900);
+      moves([[0, 0, 0, io], [200, -.5, 0, inn], [420, 1.25, 0, io], [500, 1.25, 0, out], [660, -.6, 0, io], [780, .2, 0, io], [860, 0], [900, 0]]), 900);
   }
   /* arrows along the diagonals: tail, tip, and the two arms of the head */
   const arrow = (tail, tip, move) => {
