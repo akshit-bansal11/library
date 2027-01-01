@@ -33,7 +33,6 @@
     const parts=[];
     waves.forEach((w,i)=>parts.push({line:w,body:w,tone:i===2?2:1},{style:'solid',solid:waveSolids[i],tone:i===2?2:1}));
     parts.push(...pair(dot,dotSolid,2));
-    add('wifi', 'wifi, wireless, network, internet, connection, radio, signal, hotspot', parts);
   }
 
   { /* Two low rising columns and a baseline show a weak, but present, reception. */
@@ -93,20 +92,7 @@
     { line: mark, tone: 2 },
     { style: 'solid', tones: ['duotone'], solid: holes, tone: 2 });
   const strokes = (...lines) => [join(...lines.map(l => L(...l))), lines.map(l => band(l)).join('')];
-  file('file-audio', 'file, audio, sound, music, recording, waveform, document, track',
-    ...strokes([[8.5, 13.5], [8.5, 16]], [[12, 11.5], [12, 18]], [[15.5, 13.5], [15.5, 16]]));
-  file('file-code', 'file, code, source, programming, script, markup, document, developer',
-    ...strokes([[10.25, 12], [8, 14.75], [10.25, 17.5]], [[13.75, 12], [16, 14.75], [13.75, 17.5]]));
-  file('file-archive', 'file, archive, zip, compressed, package, bundle, document, zipper',
-    L([10, 11], [12, 11]) + L([12, 13.5], [14, 13.5]) + L([10, 16], [12, 16]) + L([12, 18.5], [14, 18.5]),
-    box(9.75, 10, 12, 12) + box(12, 12.5, 14.25, 14.5) + box(9.75, 15, 12, 17) + box(12, 17.5, 14.25, 19.5));
-  file('file-type', 'file, type, text, font, format, letter, document, typography',
-    L([8.5, 12], [15.5, 12]) + L([12, 12], [12, 18]), band([[8.25, 12], [15.75, 12]]) + box(11.05, 12.95, 12.95, 18.25));
-  file('file-spreadsheet', 'file, spreadsheet, table, sheet, data, cells, grid, document',
-    join(rect(8, 11.5, 16, 18, .75), L([12, 11.5], [12, 18]), L([8, 14.75], [16, 14.75])),
-    box(8, 11.5, 11.25, 14) + box(12.75, 11.5, 16, 14) + box(8, 15.5, 11.25, 18) + box(12.75, 15.5, 16, 18));
   const nib = [[8, 18], [9, 14.75], [13.75, 10], [16.25, 12.5], [11.5, 17.25]];
-  file('file-pen', 'file, edit, pen, write, modify, draft, document, sign', rad(nib, .75), P(nib));
 
   { /* A filing folder: tab at the back, front flap below. */
     const body = rad([[2.75, 4.75], [9, 4.75], [11.5, 7.75], [21.25, 7.75], [21.25, 19.25], [2.75, 19.25]], 2);
@@ -129,10 +115,6 @@
 
   { /* Play and stop are split in two halves, so solid duo has a soft and a strong side. */
     const r = s => s ? 0 : 1.5;
-    add('play', 'play, start, resume, run, media, video, audio, triangle',
-      { line: s => P([[7, 4.5], [19, 12], [7, 19.5]], r(s)), body: s => P([[7, 4.5], [19, 12], [7, 19.5]], r(s)) },
-      ar(s => P([[7, 4.5], [19, 12], [7, 12]], r(s))).slice(1),
-      ar(s => P([[7, 12], [19, 12], [7, 19.5]], r(s)), 2).slice(1));
     add('stop', 'stop, end, halt, media, recording, playback, square, finish',
       { line: rect(5.5, 5.5, 18.5, 18.5, 2.5), body: rect(5.5, 5.5, 18.5, 18.5, 2.5) },
       ar(s => P([[5.5, 5.5], [18.5, 5.5], [18.5, 12, 0], [5.5, 12, 0]], s ? 0 : 2.5)).slice(1),
@@ -195,10 +177,6 @@
 
   { /* A magnetic needle in a case, its north half full. */
     const needle = rad([[12, 5.75], [15.25, 12], [12, 18.25], [8.75, 12]], .75), north = rad([[12, 5.75], [15.25, 12], [8.75, 12]], .75);
-    add('compass', 'compass, direction, north, bearing, explore, navigation, needle, heading',
-      { line: C(12, 12, 9.25), body: C(12, 12, 9.25) }, { line: needle, tone: 2 }, { fill: north, style: 'line', tone: 2 },
-      { style: 'solid', solid: C(12, 12, 10.25), cuts: [{ d: needle }] },
-      { style: 'solid', solid: north, tone: 2 });
   }
 
   { /* Two shoe prints, sole and heel, one step apart. */
@@ -318,10 +296,6 @@
 
   { /* An opened drive seen from above: platter, spindle and reading arm. */
     const cas = rect(4.5, 2.75, 19.5, 21.25, 3), disk = C(12, 9.75, 4.75), arm = [[16.25, 18], [12.75, 11.75]];
-    add('hard-drive', 'hard, drive, disk, storage, hdd, data, memory, hardware',
-      { line: cas, body: cas }, { line: disk, tone: 2 }, { line: L(...arm) + C(12, 9.75, .5) + C(16.25, 18, .75) },
-      { style: 'solid', solid: cas, cuts: [{ d: C(12, 9.75, 5.5) }] }, { style: 'solid', solid: cas, width: 2 },
-      { style: 'solid', solid: C(12, 9.75, 4) + C(12, 9.75, 1.25), tone: 2 });
   }
 
   { /* A cell lying down, with its terminal; two blocks of charge, or a bolt. */
@@ -332,8 +306,6 @@
       { line: cell, body: cell }, st(nub), { line: mark, tone: 2 },
       { style: 'solid', solid: cell, cuts: [{ d: holes }] }, { style: 'solid', solid: cell, width: 2 },
       { style: 'solid', tones: ['duotone'], solid: holes, tone: 2 });
-    cells('battery', 'battery, power, charge, energy, level, cell, device, status', levels, levels);
-    cells('battery-charging', 'battery, charging, power, energy, plugged, bolt, cell, status', flash, flash);
   }
 
   { /* A stepped lightning stroke, soft above and strong below. */

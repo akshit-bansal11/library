@@ -21,7 +21,7 @@ ICONS = ROOT / "icons"
 PAGE = ICONS / "index.html"
 PLAIN = "line-rounded-normal"  # the default style, also written as <name>.svg
 STYLES = [f"{w}-{c}-{t}" for w in ("line", "thin", "bold", "solid") for c in ("rounded", "sharp") for t in ("normal", "duo")]  # the page's VARIANTS order
-ORDER = ["sample", "devices", "media", "tools", "status"]
+ORDER = ["sample", "devices", "media", "tools", "status", "own-clothes"]  # own-clothes holds `kit`, used by files before it in the alphabet
 
 
 def read(path):
@@ -93,7 +93,8 @@ def export():
     dom = run_chrome(PAGE.as_uri() + "?export", "--dump-dom")
     block = re.search(r'<script type="application/json" id="export">(.*?)</script>', dom, re.S)
     if not block:
-        raise SystemExit("export failed: an icon file has an error; open icons/index.html?export and read the console")
+        error = re.search(r'data-error="([^"]*)"', dom)
+        raise SystemExit(f"export failed: {error[1] if error else 'no error caught'}; open icons/index.html?export")
     return json.loads(block[1])
 
 

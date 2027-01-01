@@ -284,6 +284,7 @@ tr.cat span{left:var(--s4)}
 </div>
 <div id="licence" popover><p>The library is under the MIT License, © 2026 akshit-bansal11. Logos and names belong to their owners.</p><button class="btn" type="button" popovertarget="licence" popovertargetaction="hide">Close</button></div>
 <p class="sr" role="status" id="live"></p>
+<script>addEventListener('error', e => document.documentElement.dataset.error = e.message + ' @ line ' + e.lineno + ':' + e.colno);</script>
 <script>
 'use strict';
 /*ENGINE*/
@@ -801,8 +802,8 @@ async function selftest(only) {
   search('zzzz');
   check(!$('empty').hidden && gallery.hidden && !tiles().length && $('empty').firstElementChild.textContent === 'No icon matches “zzzz”.', 'empty state');
   click($('clear')); check($('empty').hidden && tiles().length === inOpen().length, 'clear');
-  click(nav('c:Weather and time')); search('camera');
-  check(/^No match in Weather and time\. \d+ in all icons\.$/.test($('empty').firstElementChild.textContent) && !$('showall').hidden, 'empty in filter: ' + $('empty').firstElementChild.textContent);
+  click(nav('c:Time and calendar')); search('camera');
+  check(/^No match in Time and calendar\. \d+ in all icons\.$/.test($('empty').firstElementChild.textContent) && !$('showall').hidden, 'empty in filter: ' + $('empty').firstElementChild.textContent);
   click($('showall')); check(S.filter === 'all' && tiles().length > 0, 'show all');
   $('q').focus(); key($('q'), 'Escape'); check($('q').value === '' && tiles().length === inOpen().length, 'Escape clears search');
 

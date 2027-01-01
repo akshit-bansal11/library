@@ -72,25 +72,6 @@
     st('M7 17L19 5', { body: 'M12 5H19V12Z' }),
     st('M11.5 5H19V12.5', { body: 'M11.5 5H19V12.5Z' }),
     shape(C(5.25, 18.75, 2.25), C(5.25, 18.75, 3), { tone: 2 }));
-  add('rectangle', 'rectangle, shape, draw, square, frame, box, handles',
-    { line: s => s ? 'M7 6.5H19.5V15.25M17 17.5H4.5V8.75' : 'M7 6.5H17Q19.5 6.5 19.5 9V15.25M17 17.5H7Q4.5 17.5 4.5 15V8.75', body: rect(4.5, 6.5, 19.5, 17.5, 2.5) },
-    { solid: poly([[8.25, 5], [21, 5], [21, 13.75], [15.75, 13.75], [15.75, 19], [3, 19], [3, 10.25], [8.25, 10.25]], .75) },
-    shape(rect(2.25, 4.25, 6.75, 8.75, .75), rect(2, 4, 7, 9, .75), { tone: 2 }),
-    shape(rect(17.25, 15.25, 21.75, 19.75, .75), rect(17, 15, 22, 20, .75), { tone: 2 }));
-  add('undo', 'undo, back, revert, reverse, return, previous, step',
-    st('M4 8.25H14.5A5.5 5.5 0 0 1 14.5 19.25H9', { body: 'M4 8.25H14.5A5.5 5.5 0 0 1 14.5 19.25H9Z' }),
-    st('M7.5 4.75L4 8.25L7.5 11.75', { tone: 2 }));
-  {
-    const turn = (name, keys, fx) => {
-      const X = x => fx ? n(24 - x) : x, f = fx ? 0 : 1;
-      add(name, keys,
-        st(`M${X(4.25)} 13A7.75 7.75 0 0 1 ${X(19.75)} 13`.replace('0 0 1', `0 0 ${f}`), { width: 2.75, body: `M${X(4.25)} 13A7.75 7.75 0 0 ${f} ${X(19.75)} 13Z` }),
-        st(`M${X(17.25)} 10.5L${X(19.75)} 13L${X(22.25)} 10.5`, { width: 2.75 }),
-        shape(poly([[12, 11.5], [16.5, 16], [12, 20.5], [7.5, 16]], 1), poly([[12, 10.5], [17.5, 16], [12, 21.5], [6.5, 16]], 1), { tone: 2 }));
-    };
-    turn('rotate-ccw', 'rotate, counterclockwise, turn, left, spin, angle, transform', true);
-    turn('rotate-cw', 'rotate, clockwise, turn, right, spin, angle, transform', false);
-  }
   {
     const flip = (name, keys, v) => {
       const pt = ([x, y]) => v ? [y, x] : [x, y];
@@ -117,10 +98,6 @@
   {
     const page = (k, x, y, X, Y) => poly([[x, y, k], [14.25, y, 0], [X, y + 5 + (X - 19.25), 0], [X, Y, k], [x, Y, k]], k);
     const note = join(C(9.75, 16.25, 2.25), poly([[12, 9.25], [16.25, 10.75], [16.25, 13.25], [13.75, 12.25], [13.75, 16.25], [12, 16.25]]));
-    add('file-music', 'file, music, audio, song, sound, note, document',
-      shape(page(3, 4.75, 2.75, 19.25, 21.25), join(page(3, 4, 2, 20, 22), note)),
-      { line: join(C(9.75, 16.25, 2), s => 'M11.75 16.25V9.75L15.5 11.25'), tone: 2 },
-      duo(note));
   }
 
   /* layout and windows */
@@ -194,10 +171,6 @@
     const dome = 'M3.25 15.5C3.25 10 6.5 6 10.5 6C14.5 6 17.75 10 17.75 15.5Z';
     const plate = poly([[7, 15.5], [8.75, 10.5], [12.25, 10.5], [14, 15.5]]);
     const head = 'M17.75 11.5C18.25 9.5 19.25 8.75 20.5 8.75C21.75 8.75 22.25 9.75 22.25 11C22.25 12.75 20.75 13.5 19.75 15.5H17.75';
-    add('turtle', 'turtle, tortoise, slow, shell, animal, reptile, steady',
-      shape(dome, join(dome, plate)), { line: plate, tone: 2 }, duo(plate),
-      shape(head, head + 'Z'),
-      st('M6.5 15.5V19.25M15 15.5V19.25M3.5 15.5L2 17', { width: 2.75 }));
   }
 
   /* shopping and delivery */

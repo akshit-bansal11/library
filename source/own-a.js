@@ -107,9 +107,6 @@
     [[[3.5, 20.5], [9.75, 14.25]], [[4.25, 14], [10, 14], [10, 19.75]]],
     [[[20.5, 3.5], [14.25, 9.75]], [[14, 4.25], [14, 10], [19.75, 10]]], 4, 3));
   const bent = 'M3.25 3.25H11.25A9.5 9.5 0 0 1 20.75 12.75V20.75H3.25Z';
-  add('corners', 'corners, round, radius, shape, border, curve',
-    shape(bent, 'M2.5 2.5H11.25A10.25 10.25 0 0 1 21.5 12.75V21.5H2.5Z'),
-    S(P([[17, 3.25], [20.75, 3.25], [20.75, 7]], 0, false), 2, 2.5), { tone: 2, tones: ['duotone'], line: 'M11.25 3.25A9.5 9.5 0 0 1 20.75 12.75' });
   const horseshoe = 'M4.25 3.25H9.25V12A2.75 2.75 0 0 0 14.75 12V3.25H19.75V12A7.75 7.75 0 0 1 4.25 12Z';
   add('magnet', 'magnet, snap, attract, align, stick, pull',
     { line: horseshoe, body: horseshoe, solid: 'M3.5 9H10V12A2 2 0 0 0 14 12V9H20.5V12A8.5 8.5 0 0 1 3.5 12Z' },
@@ -159,11 +156,6 @@
     shape(Q(lens, 1), Q([[16.75, 10.5], [22.5, 6], [22.5, 18], [16.75, 13.5]], 1), 2),
     draw(C(6.75, 10, .75), 2), fill(C(6.75, 10, 1.25)));
   const frames = [B(9.5, 4, 14.5, 11, .75), B(9.5, 13, 14.5, 20, .75)];
-  add('film', 'film, movie, reel, strip, cinema, frames',
-    shape(B(4.25, 2.75, 19.75, 21.25, 2.5), join(B(3.5, 2, 20.5, 22, 3.25), ...frames,
-      ...[5, 10.75, 16.5].flatMap(y => [B(5, y, 7, y + 2.5, .5), B(17, y, 19, y + 2.5, .5)]))),
-    draw('M8.5 2.75V21.25M15.5 2.75V21.25M8.5 12H15.5M4.25 8H8.5M4.25 16H8.5M15.5 8H19.75M15.5 16H19.75', 2),
-    fill(join(B(10.5, 5, 13.5, 10, .5), B(10.5, 14, 13.5, 19, .5))));
   const arm = [[3, 6.25], [18.75, 2.25], [20, 6.5], [4.25, 10.5]];
   add('clapperboard', 'clapperboard, film, movie, scene, take, action, cinema',
     shape(B(3.75, 10.5, 20.75, 20.75, 2), join(B(3, 11.5, 21.5, 21.5, 2.75), B(6.25, 14.5, 18.25, 16.25, .75))),
@@ -186,13 +178,7 @@
     [[[2.25, 19.5], [7.25, 4.5], [12.25, 19.5]], [[4, 14.5], [10.5, 14.5]]],
     [[[15.25, 19.5], [18.5, 10.25], [21.75, 19.5]], [[16.5, 16.5], [20.5, 16.5]]], 3, 2.6));
   const bowl = (x, y, r) => [{ line: C(x, y, r), body: C(x, y, r), solid: C(x, y, r), width: 2.6, tone: 2 }];
-  add('case-sensitive', 'case sensitive, match, capital, small, letters, search',
-    word([[[2.25, 19.5], [7, 4.5], [11.75, 19.5]]], [[[3.9, 14.5], [10.1, 14.5]]]),
-    bowl(17.5, 16, 3.5), S('M21 11.5V19.75', 2, 2.6));
   const Bee = 'M13.75 4.5H17a3.5 3.5 0 0 1 0 7H13.75ZM13.75 11.5H17.5a4 4 0 0 1 0 8H13.75Z';
-  add('case-upper', 'uppercase, capitals, caps, letters, text, transform',
-    word([[[2.25, 19.5], [6.75, 5.25], [11.25, 19.5]]], [[[3.75, 14.5], [9.75, 14.5]]]),
-    { line: Bee, body: Bee, solid: Bee, width: 2.6, tone: 2 });
   add('case-lower', 'lowercase, small letters, text, transform, letters, type',
     bowl(6.25, 15.75, 3.75), S('M10 11V19.75', 2, 2.6), bowl(18, 15.75, 3.75).map(p => ({ ...p, tone: 1 })), S('M14.25 4.25V19.75', 1, 2.6));
   const rows = (...r) => r.map(([x, y, X]) => [[x, y], [X, y]]);
