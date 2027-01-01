@@ -51,7 +51,7 @@
     const north = [-Math.sin(dec) * Math.cos(ra), -Math.sin(dec) * Math.sin(ra), Math.cos(dec)];
     const flat = stars.map(unit).map(v => [-dot(v, east) / dot(v, centre), -dot(v, north) / dot(v, centre)]);
     const xs = flat.map(p => p[0]), ys = flat.map(p => p[1]);
-    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), k = 18.4 / Math.max(w, h);
+    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), k = 17.4 / Math.max(w, h);
     const at = flat.map(([x, y]) => [12 + (x - Math.min(...xs) - w / 2) * k, 12 + (y - Math.min(...ys) - h / 2) * k]);
     const size = stars.map(s => s[2] < 1.5 ? 1.9 : s[2] < 2.8 ? 1.5 : 1.15);
     let lines = '';
