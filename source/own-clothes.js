@@ -94,7 +94,7 @@ const kit = (() => {
   item('bow-tie', 'bow tie, bowtie, formal, party, tuxedo, clothes',
     'M9.5 10L3.25 7Q2.5 6.75 2.5 7.75V16.25Q2.5 17.25 3.25 17L9.5 14H14.5L20.75 17Q21.5 17.25 21.5 16.25V7.75Q21.5 6.75 20.75 7L14.5 10Z',
     [v([9.75, 10], [9.75, 14]), v([14.25, 10], [14.25, 14])], more(R(9.75, 9.5, 14.25, 14.5, 1)(false)));
-  item('dress', 'dress, gown, frock, woman, clothes, fashion', 'M9 2.75L10.5 5.5H13.5L15 2.75L16.5 7L14.75 10.5L19.5 21.25H4.5L9.25 10.5L7.5 7Z',
+  item('dress', 'dress, gown, frock, woman, clothes, fashion', 'M9 3.5L10.5 5.5H13.5L15 3.5L16.5 7L14.75 10.5L19.5 21.25H4.5L9.25 10.5L7.5 7Z',
     [v([9, 10.5], [15, 10.5])]);
   item('skirt', 'skirt, pleated, woman, clothes, fashion, apparel', 'M7.5 3.5H16.5L21 20.5H3Z',
     [v([7.5, 7], [16.5, 7]), v([10, 9.5], [8, 19]), v([14, 9.5], [16, 19])]);
@@ -153,8 +153,8 @@ const kit = (() => {
       S('M10 9.75Q12 8.25 14 9.75', 2, 1.75), { style: 'solid', solid: l, tone: 1 });
   }
   add('watch', 'watch, wristwatch, time, clock, accessory, strap',
-    piece(C(12, 12, 6.25)), more('M8.5 6.25L9.25 2.5H14.75L15.5 6.25Q12 4.75 8.5 6.25Z'), more('M8.5 17.75L9.25 21.5H14.75L15.5 17.75Q12 19.25 8.5 17.75Z'),
-    { line: 'M12 9V12H14.5', tone: 2 }, { style: 'solid', tone: 2, solid: C(12, 12, 4.5), tones: ['normal'] },
+    { line: C(12, 12, 6.25), body: C(12, 12, 6.25), solid: C(12, 12, 7) + C(12, 12, 4.75), tone: 1 }, more('M8.5 6.25L9.25 2.5H14.75L15.5 6.25Q12 4.75 8.5 6.25Z'), more('M8.5 17.75L9.25 21.5H14.75L15.5 17.75Q12 19.25 8.5 17.75Z'),
+    { line: 'M12 9V12H14.5', tone: 2 }, { style: 'solid', tone: 2, solid: band([[12, 9], [12, 12], [14.5, 12]], 1.4), tones: ['normal'] },
     { style: 'solid', tone: 2, solid: band([[12, 9], [12, 12], [14.5, 12]], 1.4), tones: ['duotone'] });
   {
     const ring = C(12, 15, 6.5) + C(12, 15, 4);
@@ -167,8 +167,8 @@ const kit = (() => {
     [6.5, 17.5].map((x, i) => [S(`M${x} 9.5V6.5A2 2 0 0 1 ${x + 2} 4.5`, 1, 1.75), i ? more(C(x, 14.5, 4)) : piece(C(x, 14.5, 4))]));
   {
     const o = E(12, 12, 9.25, 7), i = E(12, 11, 6.75, 4.25);
-    add('bracelet', 'bracelet, bangle, wrist, jewellery, band, accessory', { line: o + i, body: o + i, solid: o + i, tone: 1 },
-      [[6, 16.5], [12, 17.25], [18, 16.5]].map(([x, y]) => dot(C(x, y, 1.1))));
+    add('bracelet', 'bracelet, bangle, wrist, jewellery, band, accessory', { line: o + i, body: o + i, solid: o + i + C(6, 16.5, .9) + C(12, 17.25, .9) + C(18, 16.5, .9), tone: 1 },
+      [[6, 16.5], [12, 17.25], [18, 16.5]].map(([x, y]) => dot(C(x, y, .9))), { style: 'solid', tone: 2, tones: ['duotone'], solid: C(12, 3.5, 1.5) });
   }
   item('handbag', 'handbag, bag, tote, fashion, shopping, accessory', 'M4 9.5H20L21.5 21H2.5Z', [v([4, 13], [20, 13])],
     S('M8 9V7A4 4 0 0 1 16 7V9', 2, 2));
@@ -189,7 +189,7 @@ const kit = (() => {
     'M7 9.5H13Q16 9.5 16 12.5V18.5Q16 21.5 13 21.5H7Q4 21.5 4 18.5V12.5Q4 9.5 7 9.5Z', [v([4, 14], [16, 14])],
     more('M7.5 3.5H12.5V9.5H7.5Z'), dot(C(17, 4.5, 1.1)), dot(C(20.5, 3, 1.1)), dot(C(20.5, 7, 1.1)));
   item('lipstick', 'lipstick, makeup, cosmetics, beauty, lips, gloss', 'M7.5 14H16.5V21.5H7.5Z', [v([7.5, 17], [16.5, 17])],
-    more('M9.25 13.5V6L14.75 2.5V13.5Z'));
+    more('M9.25 13.5V6.5L14.75 3.5V13.5Z'));
   item('nail-polish', 'nail polish, varnish, manicure, beauty, cosmetics, bottle',
     'M8.5 11H15.5Q19 12.5 19 16V19Q19 21.5 16.5 21.5H7.5Q5 21.5 5 19V16Q5 12.5 8.5 11Z', [v([5, 15.5], [19, 15.5])],
     more('M9.5 2.5H14.5L15.25 11H8.75Z'));
@@ -197,7 +197,7 @@ const kit = (() => {
     piece('M12.5 7.5Q14 3 20.5 3.5Q21 10 16.5 11.5Z'), more('M10.75 9.25L12.5 7.5L16.5 11.5L14.75 13.25Z'),
     S('M11.5 12.5L3.75 20.25', 2, 3));
   item('saree', 'saree, sari, indian, dress, drape, traditional, woman',
-    'M9 7.5H15L16 11L20 21.25H4L8 11Z', [v([8.5, 9.5], [17, 20]), v([7.25, 15], [12.5, 21])],
+    'M9 7.5H15L16 11L20 21.25H4L8 11Z', [v([7.25, 15], [12.5, 21])],
     piece(C(12, 4.25, 2.25)), more('M9 7.5L11.5 7.5L18 15L19.5 10.5L15 7.5Z'));
   item('kurta', 'kurta, tunic, indian, traditional, men, clothes',
     'M9 2.75H15L19.5 5L21.5 16.5L18.25 17L16.75 10L18 21.25H6L7.25 10L5.75 17L2.5 16.5L4.5 5Z',
