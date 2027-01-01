@@ -744,7 +744,6 @@ bagel|Food|O
 pretzel|Food|O
 pancakes|Food|O
 waffle|Food|O
-omelette|Food|O
 cereal|Food|O
 honey|Food|O
 jam|Food|O

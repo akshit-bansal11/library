@@ -148,9 +148,12 @@
   add('treadmill', 'treadmill, running machine, gym, cardio, fitness, jogging',
     shape(disc(10, 4.25, 2), disc(10, 4.25, 2.5)), S('M10 8.5L9.5 12.5L12.5 14L12 17M9.5 12.5L7.5 15.5L4.5 15M10 9L13 11', 1, 2),
     S('M2.75 19.5H18.5', 2, 3), S('M19 19.5L17.5 7.5L14.5 6.5', 2, 2));
-  add('jump-rope', 'jump rope, skipping, cardio, fitness, exercise, boxing',
-    S('M5 11C5 25.500 19 25.500 19 11', 1, 2), [R(3, 2.5, 7, 11, 1.5), R(17, 2.5, 21, 11, 1.5)].map(d => more(d)),
-    { tones: ['duotone'], body: 'M5 11C5 25.500 19 25.500 19 11Z' });
+  {
+    /* Two slanted handles; the rope crosses itself once, like a ribbon. */
+    const rope = 'M6.25 9.5C7 14.5 16.5 15.5 16 19C15.5 23 8.5 23 8 19C7.5 15.5 17 14.5 17.75 9.5';
+    add('jump-rope', 'jump rope, skipping, cardio, fitness, exercise, boxing', S(rope, 1, 1.75),
+      [[[3.25, 3], [6.25, 9.5]], [[20.75, 3], [17.75, 9.5]]].map(l => more(band(l, 3.25)(false))));
+  }
   item('whistle', 'whistle, referee, coach, sport, signal, foul',
     'M2.75 8H14Q21.25 8 21.25 14.25T14.75 20.5Q9 20.5 8.25 13H2.75Z', [blob(disc(14.75, 14.25, 2.5)), v([8, 8], [8, 11])],
     S('M14.5 5V2.75M18 5.75L19.5 3.75M11 5.75L9.5 3.75', 2, 1.75));

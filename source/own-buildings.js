@@ -294,11 +294,17 @@ const X5 = (() => {
   add('roller-coaster', 'roller coaster, coaster, ride, theme park, amusement, thrill, track',
     S('M2.25 17C6 17 5.5 7.5 10 7.5S13.5 15.5 17 15.5C19.5 15.5 19.5 12.5 21.75 12.5', 2, 2),
     S('M4.5 16V21M10 8V21M17 16V21', 1, 1.5), shape(Q([[7, 3.75], [13, 3.75], [13, 7], [7, 7]], 1.25), [], 2), ground);
-  const horse = x => [shape(Q([[x - 3, 13.5], [x - .25, 13.5], [x + .75, 11], [x + 2.25, 10.75], [x + 3.25, 13], [x + 1.75, 13.25], [x + 1.5, 16], [x - 3, 16]], .5), [], 2),
-    S(`M${x - 2.5} 16V18M${x + 1} 16V18`, 2, 1.4)];
-  add('carousel-ride', 'carousel, merry go round, fair, amusement park, ride, funfair, horse',
-    shape('M12 2.5Q15 6.5 21.5 7.5Q19 10.5 16.75 7.5Q14.4 10.5 12 7.5Q9.6 10.5 7.25 7.5Q5 10.5 2.5 7.5Q9 6.5 12 2.5Z'),
-    S((sharp, bold) => bold ? '' : 'M3.75 9V20M20.25 9V20', 1, 1.5), S('M12 8.5V20', 1, 1.3),
-    shape(Q([[5.75, 13], [8.25, 10.75], [10.25, 11], [11, 13.5], [15.5, 13], [18, 15.5], [17, 18.5], [15.25, 16.5], [11.5, 16.75], [10, 18.75], [8.75, 17], [9.75, 15.25], [9, 13.25], [6.75, 14.25]], .5), [], 2),
-    shape(B(2.5, 20, 21.5, 22, .75)));
+  {
+    /* One carousel horse in a jump, facing right, on its pole. */
+    const horse = 'M14.5 10.5C15 8 16.5 6 18.5 6L19 4.25L20 6.25L22 9.5Q21.75 11.25 20.25 10.75L18.25 9.75C17.75 11.5 18.5 13 17.5 14.5' +
+      'L21.25 15L21.75 19H19.75L19.25 17L15.5 16.5C13 17.25 11 17.25 9 16.25L7.25 17.75L6.75 21.25H4.75L5 16.75L6 14.5C5 12.5 5.5 11 7.5 10.5C9.5 10 12 11.5 14.5 10.5Z';
+    const saddle = 'M9.5 11Q9.75 14 12 14T14.25 10.75';
+    const groove = slot([[9.5, 11], [10, 13], [11, 13.75], [12.75, 13.75], [13.75, 12.75], [14.25, 10.75]], 1);
+    add('carousel-ride', 'carousel, merry go round, fair, amusement park, ride, funfair, horse',
+      { line: horse, body: horse, solid: join(horse, (s, b) => b ? '' : groove), tone: 2 }, { style: 'solid', solid: horse, width: 1, tone: 2, tones: ['normal'] },
+      { style: 'solid', solid: horse, tone: 2, tones: ['duotone'] },
+      draw((s, b) => b ? '' : saddle),
+      S('M7.25 10.75C4.5 10 2.5 12 2.5 16', 2, 2), S('M12 4V10.5M12 17.25V22', 1, 2), dot(12, 3, 1.5, 1));
+  }
+
 }

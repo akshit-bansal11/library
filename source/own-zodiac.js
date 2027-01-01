@@ -96,18 +96,23 @@
     ]);
   }
   {
-    const claw = [[7.5, 8.5], [3.5, 8], [2, 5], [3.5, 2], [4.5, 5], [6.5, 2.5], [8.5, 5.5]];
-    const pincer = pts => (sharp) => P(pts, sharp ? 0 : .8);
-    const body = 'M10.5 8C12.500 8 13.500 10.500 13.500 12.500S12.500 17.500 10.500 17.500S7.500 14.500 7.500 12.500S8.500 8 10.500 8Z';
-    const legs = 'M7.500 11L3.500 11M7.500 14L3.500 16M13.500 11H17.500M13.500 14L16 15.500';
+    const flip = d => ZOOKIT.mir(d);
+    const body = ZOOKIT.E(12, 13, 3, 4);
+    const claw = 'M6 7.25C3 7.5 2 5 2.5 2L4.75 4.5L6.25 1.75C8.5 3.5 8.5 6.25 6 7.25Z';
+    const arm = 'M10 9.75C9.5 8 8.5 7.25 6.5 7';
+    const legs = (s, b) => (b ? ['M9 11.75L6 10.75', 'M9.25 15.25L6.25 17.25'] : ['M9 11.25L6.5 10', 'M9 13.25L6 13.75', 'M9.25 15.25L6.75 17.5'])
+      .map(d => d + flip(d)).join('');
+    const ribs = [[[9.25, 11.75], [14.75, 11.75]], [[9.25, 14.5], [14.75, 14.5]]];
+    const tail = 'M12 17C12 21 16 22.5 18.5 21S21 18 20.5 15';
+    const sting = 'M20.5 15.5C18.75 15.5 19 13 20.75 10.75C22.25 13 22.25 15.5 20.5 15.5Z';
     fig('scorpio-scorpion', 'scorpion, scorpio, sting, tail, zodiac, animal, figure, astrology', [
-      O(body),
-      { line: (sharp, bold) => bold ? '' : 'M8 11.500H13M8 14.500H13', tone: 2 }, { style: 'solid', solid: slot([[8, 11.5], [13, 11.5]], 1) + slot([[8, 14.5], [13, 14.5]], 1), tone: 2, tones: ['duotone'] },
-      O(pincer(claw), { tone: 2 }), O(pincer(claw.map(([x, y]) => [21 - x, y])), { tone: 2 }),
-      S('M9 9L6 8M12 9L15 8', 1.800),
-      S((sharp, bold) => bold ? '' : legs, 1.300),
-      S('M10.500 17.500C10.500 23 20 23 20 15.500V13', 2.400),
-      F(pincer([[17.5, 13.500], [22.500, 13.500], [21.500, 10], [15.500, 8.500], [18.500, 11]]))
+      O(body, { solid: (s, b) => body + (b ? '' : ribs.map(l => slot(l, .9)).join('')) }),
+      { line: (s, b) => b ? '' : ribs.map(([a, c]) => L(a, c)).join(''), tone: 2 },
+      { style: 'solid', solid: (s, b) => b ? '' : ribs.map(l => slot(l, .9)).join(''), tone: 2, tones: ['duotone'] },
+      ...[claw, flip(claw)].flatMap(d => [O(d, { tone: 2 }), { fill: (s, b) => b ? d : '', tone: 2 }]),
+      S(arm + flip(arm), 1.800),
+      S(legs, 1.300),
+      S(tail, 2.200), F(sting)
     ]);
   }
   {
@@ -120,22 +125,25 @@
     ]);
   }
   {
-    const goat = 'M2 10.500L6.500 5.500Q8 4.500 9.500 5.500Q10.500 9 14 10.500Q18.500 12 19 16L19.500 13.500L16.500 11.500Q19.500 11 20.500 13Q21 11 23 10Q22.500 13 21.500 14Q23 22 16 22Q10 22 8 15.500Q7 13 7.500 10.500L4.500 12.500Q2.500 13 2 10.500Z';
+    const goat = 'M2 10.500L6.500 5.500Q8 4.500 9.500 5.500Q10.500 9 13 10.500C17 11 16.500 17 18.250 18C19.750 19 20 15 19.250 11.500L16.500 8.500Q18.750 8 19.750 9.500Q20.250 7 22 6.500Q22.750 9 21 11.250C22.500 16.500 22 21.500 18 21.500C14.500 21.500 14.500 18.500 12 17.750C10 17.250 8.500 17 8 15.500Q7 13 7.500 10.500L4.500 12.500Q2.500 13 2 10.500Z';
+    const horn = 'M7.500 5C8 1.500 13.500 1.500 15 6';
     fig('capricorn-sea-goat', 'sea, goat, capricorn, tail, zodiac, animal, figure, astrology', [
       O(goat, { cuts: [hole(6.5, 8.500, 1)] }), eye(6.500, 8.500),
-      S('M7.500 5C8 1.500 14 1 15 6.500', 2.200), S('M4.500 12.500L4 15.500', 1.600),
-      S('M9 16.500L5 17.500V22', 1.800)
+      S(horn, 1.800), S((s, b) => b ? '' : 'M9.250 5.500C10 4 12 4.250 12.750 7.500', 1.600),
+      S('M4.500 12.500L4.250 14.500', 1.600),
+      S('M11 17.500L10.500 22', 1.800), S('M8.500 16L4.750 17L5.500 20.500', 1.800)
     ]);
   }
   {
-    /* a round jug drawn upright, then tipped so that its mouth points down to the left */
-    const tip = ([u, v]) => [n(14 - .5 * u + .866 * v), n(8.5 - .866 * u - .5 * v)];
-    const belly = Array.from({ length: 11 }, (_, i) => { const a = (35 + i * 29) * Math.PI / 180; return [5.6 * Math.sin(a), -5.6 * Math.cos(a)]; });
-    const jug = (sharp) => P([[-2.4, -7.5], [-3.8, -10], [3.8, -10], [2.4, -7.5], ...belly, [-2.4, -7.5]].slice(0, -1).map(tip), sharp ? 0 : .8);
-    const handle = P([[2.4, -6.8], [9.5, -6], [5.5, -.5]].map(tip), 5, false);
+    /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
+    const tip = d => ZOOKIT.rot(d, -135, 0, 0);
+    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 14, y + 9]);
+    const jug = move('M-3 -10L3 -10L1.800 -8.500L1.800 -6C5 -5 6 -2 5.500 0.500C5 4 2.500 7 0 7C-2.500 7 -5 4 -5.500 0.500C-6 -2 -5 -5 -1.800 -6L-1.800 -8.500Z');
+    const handle = 'M1.800 -8C5 -8.500 6 -6 4.250 -4.500';
+    const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(handle, 2),
-      S('M3.500 14.500C2 16 4.500 17.500 3 19S2.500 21 3 22M7.500 17.500C6 19 8.500 20 7.500 22', 1.800)
+      O(jug), S(grips, 1.600),
+      S('M4.750 18.500C2.500 19.500 5 20.500 3 22M8.500 17.500C7 19 10 20 8 22', 1.800)
     ]);
   }
   {

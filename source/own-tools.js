@@ -101,12 +101,18 @@
   {
     const loop = 'M12 2C16.5 2 18 6 18 11S16.5 20 12 20S6 16 6 11S7.5 2 12 2Z';
   {
-    const s = ZOOKIT.thick('M4.500 3.500C4.500 12 19.500 9 19 18', 5);
-    const twist = [[3.3, 7.5, 8, 5.5], [6.5, 11, 10.5, 8], [10.5, 12.5, 14.5, 9.8], [14.5, 14.5, 19, 12], [16.5, 18, 21.5, 15.5]];
+    /* A coil seen from a little above: three stacked rings, twist marks in front and one loose end. */
+    const coil = 'M2.5 8C2.5 5.8 6.3 4 11 4S19.5 5.8 19.5 8V16C19.5 18.2 15.7 20 11 20S2.5 18.2 2.5 16Z';
+    const front = y => `M2.5 ${y}C2.5 ${y + 2.2} 6.3 ${y + 4} 11 ${y + 4}S19.5 ${y + 2.2} 19.5 ${y}`;
+    const groove = y => slot([...bend([2.5, y], [2.5, y + 2.2], [6.3, y + 4], [11, y + 4]),
+      ...bend([11, y + 4], [15.7, y + 4], [19.5, y + 2.2], [19.5, y]).slice(1)], .9);
+    const hole = ZOOKIT.E(11, 8, 4.25, 1.5);
+    const marks = [[[6.5, 14.5], [8, 12.5]], [[13.5, 15], [15, 13]], [[6.5, 18.5], [8, 16.5]], [[13.5, 19], [15, 17]]];
+    const twist = (s, b) => (b ? [] : marks).map(([a, c]) => slot([a, c], .9)).join('');
     add('rope', 'rope, coil, cord, cable, knot, climbing, tie, twine',
-      shape(s), draw((sharp, bold) => (bold ? [twist[1], twist[3]] : twist).map(([a, b, c, d]) => L([a, b], [c, d])).join('')),
-      fill(twist.map(([a, b, c, d]) => slot([[a, b], [c, d]], 1.2)).join('')),
-      S('M19 19L16.500 22.500M19 19V22.500M19 19L21.500 22.500', 2, 1.4));
+      shape(coil, [hole, groove(8), groove(12), twist]), draw(hole), draw(front(8) + front(12)),
+      draw((s, b) => b ? '' : marks.map(([a, c]) => L(a, c)).join('')),
+      S('M18.5 17.5C19 20 20.5 21.25 22 21', 2, 2.5));
   }
   }
   add('hook', 'hook, crane hook, hang, lift, catch, grab, rigging',
