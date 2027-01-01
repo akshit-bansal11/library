@@ -7,18 +7,13 @@
     const aperture = 'M11.1 13.65L12.09 15.47Q13.48 14.62 13.87 13.65Z M11.23 11.8L10.32 10.13Q8.95 11.04 8.65 11.78Z M10.32 13.21L9.39 14.84Q10.49 15.55 11.64 15.51Z M12.08 12.32L13.01 10.71Q11.89 10.03 10.8 10.06Z M10.38 12.24L8.5 12.24Q8.45 13.7 9.08 14.49Z M12 13.22L13.9 13.22Q13.94 11.6 13.3 11.03Z';
     const mark = frame + ' ' + aperture;
     const bg = box(2, 2.25, 22, 21.75);
-    icon({ name: 'photoshop-elements', src: 'own', keys: 'photoshop, elements, camera, aperture, frame, adobe, photo, editor', parts: [
-      { line: bg, body: bg, solid: bg + mark },
-      { tone: 2, tones: ['duotone'], style: 'solid', solid: mark },
-      { tone: 2, style: 'line', fill: aperture },
-      { line: 'M9.61 6.22L17.7 10.63Q18.38 11.05 17.91 11.46L13.38 19.11Q13.05 19.58 12.53 19.34L4.75 14.99Q4.24 14.68 4.52 14.17L9.06 6.52Q9.25 6.18 9.61 6.22Z', body: 'M9.61 6.22L17.7 10.63Q18.38 11.05 17.91 11.46L13.38 19.11Q13.05 19.58 12.53 19.34L4.75 14.99Q4.24 14.68 4.52 14.17L9.06 6.52Q9.25 6.18 9.61 6.22Z', solid: '' }
-    ] });
+    
   }
 
   /* Photoshop Express: Ps lettering cut through the diamond mark. */
   {
     const diamond = 'M12 3.94L19.71 11.14Q20.18 12 19.71 12.86L12.86 19.71Q12 20.18 11.14 19.71L4.29 12.86Q3.82 12 4.29 11.14L11.14 4.29Q12 3.82 12 3.94Z M12 5.2L5.45 11.74Q5.2 12 5.45 12.26L11.74 18.55Q12 18.8 12.26 18.55L18.55 12.26Q18.8 12 18.55 11.74L12.26 5.45Q12 5.2 12 5.2Z';
-    const ps = 'M7.8 16.3V7.4H9.8Q13.2 7.4 13.2 10.15Q13.2 12.95 9.85 12.95H9.1V16.3Z M9.1 8.65V11.75H9.85Q11.75 11.75 11.75 10.2Q11.75 8.65 9.8 8.65Z M17.9 10.7Q16.5 10.05 15.35 10.65Q14.3 11.2 15.6 11.72L16.7 12.15Q18.65 12.9 17.85 14.45Q17.1 15.9 13.85 15.2V13.95Q15.2 14.55 16.3 14.2Q17.15 13.9 16.15 13.48L15.1 13.05Q12.95 12.1 14.15 10.55Q15.3 9.05 17.9 9.5Z';
+    const ps = 'M8.7 14.9V8.9H10.1Q12.3 8.9 12.3 10.8Q12.3 12.6 10.1 12.6H9.6V14.9Z M9.6 9.7V11.8H10.1Q11.4 11.8 11.4 10.8Q11.4 9.7 10.1 9.7Z M15.4 11.1Q14.4 10.7 13.7 11.1Q13 11.5 13.9 11.8L14.6 12.1Q15.9 12.6 15.4 13.6Q14.9 14.6 12.8 14.1V13.3Q13.7 13.7 14.4 13.5Q15 13.3 14.3 13L13.6 12.7Q12.2 12.1 13 11.1Q13.7 10.3 15.4 10.6Z';
     const bg = tile(3.55);
     const mark = diamond + ' ' + ps;
     icon({ name: 'photoshop-express', src: 'own', keys: 'photoshop, express, ps, photo, diamond, editor, adobe, app', parts: [
@@ -56,12 +51,7 @@
     const play = 'M11.2 9.88A2.88 2.88 0 1 0 11.2 15.64A2.88 2.88 0 1 0 11.2 9.88Z M9.92 11.41Q9.92 11.12 10.23 11.23L12.77 12.61Q13.05 12.76 12.77 12.95L10.23 14.32Q9.92 14.48 9.92 14.15Z';
     const bg = box(2, 2.25, 22, 21.75);
     const mark = screen + ' ' + play;
-    icon({ name: 'premiere-elements', src: 'own', keys: 'premiere, elements, video, play, screen, editing, adobe, app', parts: [
-      { line: bg, body: bg, solid: bg + mark },
-      { tone: 2, tones: ['duotone'], style: 'solid', solid: mark },
-      { tone: 2, style: 'line', fill: play },
-      { line: 'M8.2 4.35Q8.7 3.8 9.35 4.2L19.65 10.15Q20.25 10.5 19.85 11.2L14.05 20.15Q13.65 20.75 12.95 20.35L4.2 15.35Q3.55 15 3.95 14.3Z', body: 'M8.2 4.35Q8.7 3.8 9.35 4.2L19.65 10.15Q20.25 10.5 19.85 11.2L14.05 20.15Q13.65 20.75 12.95 20.35L4.2 15.35Q3.55 15 3.95 14.3Z', solid: '' }
-    ] });
+    
   }
 
   /* Premiere Rush: Ru wordmark on its blue rounded tile. */
@@ -74,4 +64,30 @@
       { tone: 2, style: 'line', fill: ru }
     ] });
   }
+}
+
+{
+  const tile = box(2, 2.25, 22, 21.75), line = box(2.75, 3, 21.25, 21);
+  const frame = P([[9,4.8],[19.4,10.8],[13.4,20],[4,14.8]], 1), inner = P([[9.4,6],[18,11],[13,18.6],[5.3,14.3]], .6);
+  const mark = C(11.5,12.4,2.7) + 'M10.7 11L13.2 12.4L10.7 13.8Z';
+  icon({ name: 'premiere-elements', src: 'own', keys: 'premiere, elements, video, play, screen, editing, adobe, app', parts: [
+    { line, body: line },
+    { style: 'line', line: frame, tone: 2 }, { style: 'line', fill: mark, tone: 2 },
+    { style: 'solid', tones: ['normal'], solid: tile + frame + inner + mark },
+    { style: 'solid', tones: ['duotone'], solid: tile },
+    { style: 'solid', tones: ['duotone'], tone: 2, solid: frame + inner + mark }
+  ] });
+}
+
+{
+  const tile = box(2, 2.25, 22, 21.75), line = box(2.75, 3, 21.25, 21);
+  const frame = P([[9,4.8],[19.4,10.8],[13.4,20],[4,14.8]], 1), inner = P([[9.4,6],[18,11],[13,18.6],[5.3,14.3]], .6);
+  const mark = 'M11.4 9.4L14.2 11V14L11.4 15.6L8.6 14V11ZM11.4 11.2L10 12V13.1L11.4 13.9L12.8 13.1V12Z';
+  icon({ name: 'photoshop-elements', src: 'own', keys: 'photoshop, elements, camera, aperture, frame, adobe, photo, editor', parts: [
+    { line, body: line },
+    { style: 'line', line: frame, tone: 2 }, { style: 'line', fill: mark, tone: 2 },
+    { style: 'solid', tones: ['normal'], solid: tile + frame + inner + mark },
+    { style: 'solid', tones: ['duotone'], solid: tile },
+    { style: 'solid', tones: ['duotone'], tone: 2, solid: frame + inner + mark }
+  ] });
 }
