@@ -17,8 +17,10 @@
     icon({ name: 'hugging-face', src: 'own', keys: 'hugging face, smile, mascot, emoji, hands, expression, ai, logo', parts: [
       ...outline((s,b) => C(11.9,11.56,b ? 7.36 : 7.61), face, 1),
       ...outline((s,b) => C(11.9,11.56,b ? 8.21 : 8.46), rim, 2),
-      { line: eyeL, body: eyeL, fill: eyeL, solid: eyeL, tone: 2 },
-      { line: eyeR, body: eyeR, fill: eyeR, solid: eyeR, tone: 2 },
+      { line: eyeL, body: eyeL, fill: eyeL, solid: eyeL, tone: 2, tones: ['duotone'] },
+      { line: C(8.69, 11, 1.2), fill: C(8.69, 11, 1.2), tone: 2, tones: ['normal'] },
+      { line: eyeR, body: eyeR, fill: eyeR, solid: eyeR, tone: 2, tones: ['duotone'] },
+      { line: C(17.92, 11, 1.2), fill: C(17.92, 11, 1.2), tone: 2, tones: ['normal'] },
       { line: smile, body: smile, fill: smile, solid: smile, tone: 2 },
       { line: tongue, body: tongue, fill: tongue, solid: tongue, tone: 2 },
       ...outline(handL, handL, 1), ...outline(handR, handR, 1)

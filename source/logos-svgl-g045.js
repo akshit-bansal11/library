@@ -35,7 +35,8 @@
     const front = s => P([[10, 10.2], [20.95, 8.2], [20.9, 19.7], [9.95, 21.4]], s ? 0 : 1.8);
     add('layers-to', 'layers, stack, cards, components, design, blocks, slides, library',
       { line: 'M3.05 15V6.2C3.1 5.1 3.7 4.35 4.7 4.15L11.7 2.8C13 2.55 14 3.4 14.05 4.5M6.5 17.9V9.1C6.55 8.1 7.1 7.25 8.15 7.05L15.15 5.7C16.5 5.45 17.5 6.3 17.5 7.4' },
-      { line: front, body: front, tone: 2 }, { style: 'solid', solid: a }, { style: 'solid', solid: b }, { style: 'solid', solid: c, tone: 2 });
+      { line: front, body: front, tone: 2 }, { style: 'solid', tones: ['duotone'], solid: a }, { style: 'solid', tones: ['duotone'], solid: b }, { style: 'solid', solid: c, tone: 2 },
+      { style: 'solid', tones: ['normal'], width: 1.6, solid: 'M3.05 15V6.2C3.1 5.1 3.7 4.35 4.7 4.15L11.7 2.8C13 2.55 14 3.4 14.05 4.5M6.5 17.9V9.1C6.55 8.1 7.1 7.25 8.15 7.05L15.15 5.7C16.5 5.45 17.5 6.3 17.5 7.4' });
   }
 
   { /* The tile with the s-shaped motion curve. */
