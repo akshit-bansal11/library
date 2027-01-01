@@ -11,11 +11,15 @@
   const ground = y => S(L([2, y], [22, y]), 1.8);
 
   add('campfire', 'campfire, fire, camping, bonfire, wood, outdoor, flame', [
-    O('M12 3C13 6.500 17.500 8.500 17.500 12C17.500 15 15 16.500 12 16.500S6.500 15 6.500 12C6.500 9.500 8 8.500 9 7C9.500 8.500 10 9 11 9.500C11 7 11 5 12 3Z'),
+    O((sharp) => `M12 ${sharp ? 5 : 3}C13 ${sharp ? 7.500 : 6.500} 17.500 8.500 17.500 12C17.500 15 15 16.500 12 16.500S6.500 15 6.500 12C6.500 9.500 8 8.500 9 7C9.500 8.500 10 9 11 9.500C11 7 11 ${sharp ? 6.500 : 5} 12 ${sharp ? 5 : 3}Z`),
     S(L([3.500, 17.500], [20.500, 21.500]) + L([20.500, 17.500], [3.500, 21.500]), 2.400)
   ]);
   const drop = (x, y, s) => `M${x} ${y}C${n(x + 2 * s)} ${n(y + 4 * s)} ${n(x + 7 * s)} ${n(y + 8 * s)} ${n(x + 7 * s)} ${n(y + 12.5 * s)}a${n(7 * s)} ${n(7 * s)} 0 0 1 ${n(-14 * s)} 0C${n(x - 7 * s)} ${n(y + 8 * s)} ${n(x - 2 * s)} ${n(y + 4 * s)} ${x} ${y}Z`;
-  add('water-drop', 'water, drop, liquid, rain, droplet, blue, drink', carved(drop(12, 2, 1.05), [bend([8.500, 14.500], [8.800, 18.200], [12, 18.700])]));
+  add('water-drop', 'water, drop, liquid, rain, droplet, blue, drink', [false, true].flatMap(tip => carved(drop(12, tip ? 4 : 2, tip ? .95 : 1.05), [bend([8.500, 14.500], [8.800, 18.200], [12, 18.700])]).map(p => {
+    /* the sharp tip is mitred, so that outline starts lower */
+    const only = g => g && ((sharp) => sharp === tip ? g : '');
+    return { ...p, line: only(p.line), body: only(p.body), solid: only(p.solid), fill: only(p.fill), cuts: p.cuts?.map(c => ({ d: only(c.d) })) };
+  })));
   add('water-drops', 'water, drops, liquid, splash, droplets, humid, rain', [
     O(drop(8.500, 2.500, .85)), O(drop(17.500, 11, .55), { tone: 2 })
   ]);
