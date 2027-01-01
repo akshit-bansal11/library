@@ -34,7 +34,7 @@
     I('donut-chart', 'donut chart, doughnut, pie, ring, statistics, share, proportion, analytics', [B(main), F(slice)]);
   }
   {
-    const d = s => P([[2.25, 3], [21.75, 3], [14.5, 12], [14.5, 21.5], [9.5, 18.5], [9.5, 12]], s ? 0 : 1.25);
+    const d = s => P([[3.25, 3.25], [20.75, 3.25], [14.5, 12], [14.5, 21.5], [9.5, 18.5], [9.5, 12]], s ? 0 : 1.25);
     const band = 'M4 6.75H20V8.25H4Z';
     I('funnel', 'funnel, filter, sales funnel, conversion, pipeline, marketing, sort, narrow', [
       B(d, band), ...H(band, 'M5.25 7.5H18.75')

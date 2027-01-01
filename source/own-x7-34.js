@@ -7,10 +7,9 @@
   /* A sign covers its own duo fill, so a soft plate behind it makes duo differ from normal. */
   const plate = s => box(2, 2, 22, 22, s ? 0 : 5);
   const sign = (name, keys, ...d) => I(name, keys, [{ tones: ['duotone'], body: plate, solid: plate }, ...d.map(x => T(x, 2.6))]);
-  const dot = (x, y) => C(x, y, .6);
   sign('plus-minus', 'plus minus, tolerance, positive, negative, sign, maths, approximate, operator', 'M12 4.5V14.5M7 9.5H17', 'M7 18.75H17');
   sign('multiply', 'multiply, times, product, multiplication, cross, maths, operator, calculate', 'M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5');
-  sign('divide', 'divide, division, obelus, quotient, maths, operator, share, calculate', 'M5 12H19', dot(12, 6.25) + dot(12, 17.75));
+  spots('divide', 'divide, division, obelus, quotient, maths, operator, share, calculate', 'M5 12H19', C(12, 6.25, 1.6) + C(12, 17.75, 1.6));
   sign('not-equal', 'not equal, unequal, different, maths, comparison, operator, sign, logic', 'M6 9H18M6 15H18', 'M15.5 5L8.5 19');
   sign('approx', 'approximately, about, almost equal, roughly, maths, estimate, sign, tilde', 'M5.5 9.5Q8.5 6.5 12 9Q15.5 11.5 18.5 8.5', 'M5.5 15.5Q8.5 12.5 12 15Q15.5 17.5 18.5 14.5');
   sign('greater', 'greater than, more than, comparison, maths, operator, bigger, sign, inequality', 'M7 5.5L17 12L7 18.5');
@@ -22,7 +21,7 @@
   sign('sigma', 'sigma, sum, total, summation, maths, greek, formula, statistics', 'M17.5 7.5V5H6.5L13 12L6.5 19H17.5V16.5');
   sign('integral', 'integral, calculus, integration, maths, area, formula, analysis, sign', 'M16.5 5.5C16.25 4 13.75 3.75 13 5.5C12.25 7.25 12 16.75 11 18.5C10.25 20.25 7.75 20 7.5 18.5');
   sign('function-fx', 'function, fx, formula, maths, equation, spreadsheet, algebra, calculate', 'M11.5 5.5C9.5 4.5 8.5 5.75 8.25 7.5L6.75 17C6.5 18.75 5.5 19.5 4 19M5 10.5H11', 'M13 11.5L19.5 19M19.5 11.5L13 19');
-  sign('percent-sign', 'percent sign, percentage, ratio, maths, symbol, rate, fraction, per cent', 'M18 6L6 18', C(7.5, 7.5, 1.4) + C(16.5, 16.5, 1.4));
+  spots('percent-sign', 'percent sign, percentage, ratio, maths, symbol, rate, fraction, per cent', 'M18 6L6 18', C(7.5, 7.5, 2) + C(16.5, 16.5, 2));
   {
     const arc = 'M12.5 20A8.5 8.5 0 0 0 10.25 13.75L4 20Z';
     I('angle', 'angle, degree, geometry, maths, measure, corner, acute, trigonometry', [
@@ -31,16 +30,16 @@
   }
   const shape = (name, keys, d) => I(name, keys, [B(d)]);
   const poly = (pts, r = 1.5) => s => P(pts, s ? 0 : r);
-  shape('triangle', 'triangle, shape, geometry, three sides, equilateral, delta, maths, polygon', poly([[12, 3], [22, 20.5], [2, 20.5]]));
+  shape('triangle', 'triangle, shape, geometry, three sides, equilateral, delta, maths, polygon', poly([[12, 3.5], [20.75, 19.75], [3.25, 19.75]]));
   shape('triangle-right', 'right triangle, shape, geometry, right angle, maths, polygon, ramp, slope', poly([[3.5, 3.5], [20.5, 20.5], [3.5, 20.5]]));
   shape('square', 'square, shape, geometry, four sides, quadrilateral, maths, polygon, box', poly([[3.25, 3.25], [20.75, 3.25], [20.75, 20.75], [3.25, 20.75]], 2));
   shape('rectangle-shape', 'rectangle, shape, geometry, oblong, quadrilateral, maths, polygon, frame', poly([[2.25, 6], [21.75, 6], [21.75, 18], [2.25, 18]], 2));
   shape('pentagon', 'pentagon, shape, geometry, five sides, maths, polygon, five, figure', poly([[12, 2.75], [21.5, 9.65], [17.9, 20.75], [6.1, 20.75], [2.5, 9.65]]));
   shape('hexagon', 'hexagon, shape, geometry, six sides, maths, polygon, honeycomb, cell', poly([[7, 3.5], [17, 3.5], [22, 12], [17, 20.5], [7, 20.5], [2, 12]]));
   shape('octagon', 'octagon, shape, geometry, eight sides, maths, polygon, stop, figure', poly([[8.25, 2.75], [15.75, 2.75], [21.25, 8.25], [21.25, 15.75], [15.75, 21.25], [8.25, 21.25], [2.75, 15.75], [2.75, 8.25]], 1));
-  shape('rhombus', 'rhombus, diamond, lozenge, shape, geometry, maths, polygon, quadrilateral', poly([[12, 2], [20, 12], [12, 22], [4, 12]]));
-  shape('parallelogram', 'parallelogram, shape, geometry, slanted, quadrilateral, maths, polygon, skew', poly([[7.5, 5.5], [22, 5.5], [16.5, 18.5], [2, 18.5]]));
-  shape('trapezoid', 'trapezoid, trapezium, shape, geometry, quadrilateral, maths, polygon, figure', poly([[7.5, 5.5], [16.5, 5.5], [22, 18.5], [2, 18.5]]));
+  shape('rhombus', 'rhombus, diamond, lozenge, shape, geometry, maths, polygon, quadrilateral', poly([[12, 3], [19.5, 12], [12, 21], [4.5, 12]]));
+  shape('parallelogram', 'parallelogram, shape, geometry, slanted, quadrilateral, maths, polygon, skew', poly([[8, 5.5], [20.75, 5.5], [16, 18.5], [3.25, 18.5]]));
+  shape('trapezoid', 'trapezoid, trapezium, shape, geometry, quadrilateral, maths, polygon, figure', poly([[8, 5.5], [16, 5.5], [20.75, 18.5], [3.25, 18.5]]));
   const oval = (x, y, a, b) => `M${n(x - a)} ${y}a${a} ${b} 0 1 0 ${n(2 * a)} 0a${a} ${b} 0 1 0 ${n(-2 * a)} 0Z`;
   shape('oval', 'oval, ellipse, shape, geometry, egg, round, maths, figure', oval(12, 12, 10, 6.75));
   shape('semicircle', 'semicircle, half circle, shape, geometry, arc, dome, maths, figure', 'M2 17A10 10 0 0 1 22 17Z');
@@ -76,8 +75,8 @@
     ]);
   }
   I('prism', 'prism, triangular prism, solid shape, geometry, three dimensional, optics, maths, refraction', [
-    { line: 'M8 4L2.5 18L13.5 20.5ZM8 4L15.5 3L21.5 16L13.5 20.5', body: 'M8 4L15.5 3L21.5 16L13.5 20.5L2.5 18Z', solid: 'M8 4L13.5 20.5L2.5 18Z' },
-    { tone: 2, style: 'solid', solid: 'M9.1 3.3L15.7 2.4L22.1 16.2L14.6 20.4Z' }
+    { line: 'M8 4.5L2.5 18L13.5 20.5ZM8 4.5L15.5 3.75L21.5 16L13.5 20.5', body: 'M8 4.5L15.5 3.75L21.5 16L13.5 20.5L2.5 18Z', solid: 'M8 4.5L13.5 20.5L2.5 18Z' },
+    { tone: 2, style: 'solid', solid: 'M9.1 3.8L15.7 3L22.1 16.2L14.6 20.4Z' }
   ]);
   {
     const outer = oval(12, 12, 10, 7), hole = 'M8 11.5C9 9.75 15 9.75 16 11.5C15 14 9 14 8 11.5Z';

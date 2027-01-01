@@ -55,7 +55,7 @@
     ]);
   }
   {
-    const roof = s => P([[12, 2.75], [20.75, 8], [3.25, 8]], s ? 0 : 1);
+    const roof = s => P([[12, 2.75], [20, 8], [4, 8]], s ? 0 : 1);
     I('bank-transfer', 'bank transfer, wire, send money, payment, transaction, deposit, iban, remittance', [
       B(roof), T('M5 10.5V13M12 10.5V13M19 10.5V13', 2.4),
       T('M3 16.75H20M17 14.5L20 16.75L17 19', 1.8),
