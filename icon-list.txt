@@ -520,3 +520,9 @@ daily-dev|Social and media logos|S:daily-dev-ligth.svg
 developer-student-club|Social and media logos|S:gdsc.svg
 devto|Social and media logos|S:devto-light.svg
 dribbble|Social and media logos|S:dribbble.svg
+hashnode|Social and media logos|S:hashnode.svg
+infojobs|Social and media logos|S:infojobs-logo.svg
+kick|Social and media logos|S:kick-light.svg
+manzdev|Social and media logos|S:manzdev.svg
+mastodon|Social and media logos|S:mastodon.svg
+matrix|Social and media logos|S:matrix-light.svg
