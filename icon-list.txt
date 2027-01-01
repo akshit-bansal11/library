@@ -570,12 +570,73 @@ mastodon|Social and media logos|S:mastodon.svg
 matrix|Social and media logos|S:matrix-light.svg
 abacatepay|Money and shop logos|S:abacatepay.svg
 algorand|Money and shop logos|S:algorand.svg
-app-store|Money and shop logos|S:appstore.svg
 binance|Money and shop logos|S:binance.svg
 bitcoin|Money and shop logos|S:btc.svg
 chainlink|Money and shop logos|S:link.svg
 coinbase|Money and shop logos|S:coinbase.svg
 dingocoin|Money and shop logos|S:dingocoin.svg
 dodo-payments|Money and shop logos|S:dodo-payments.svg
-dogecoin|Money and shop logos|S:doge.svg
-ethereum|Money and shop logos|S:eth.svg
+acrobat-reader|Adobe logos|S:acrobat-reader.svg
+acrobat-scan|Adobe logos|S:acrobat-scan.svg
+adobe|Adobe logos|S:adobe.svg
+adobe-aero|Adobe logos|S:aero.svg
+adobe-fonts|Adobe logos|S:fonts.svg
+adobe-sign|Adobe logos|S:acrobat-sign.svg
+adobe-stock|Adobe logos|S:stock.svg
+after-effects|Adobe logos|S:after-effects.svg
+animate|Adobe logos|S:animate.svg
+audition|Adobe logos|S:audition.svg
+behance|Adobe logos|S:behance.svg
+bridge|Adobe logos|S:bridge.svg
+captivate|Adobe logos|S:captivate.svg
+captivate-prime|Adobe logos|S:captivate-prime.svg
+capture|Adobe logos|S:capture.svg
+character-animator|Adobe logos|S:character-animator.svg
+coldfusion|Adobe logos|S:coldfusion.svg
+coldfusion-builder|Adobe logos|S:coldfusion-builder.svg
+connect|Adobe logos|S:connect.svg
+digital-editions|Adobe logos|S:digital-editions.svg
+dreamweaver|Adobe logos|S:dw.svg
+experience-platform|Adobe logos|S:experience-platform.svg
+fill-and-sign|Adobe logos|S:fill-and-sign.svg
+fontfolio|Adobe logos|S:fontfolio.svg
+framemaker|Adobe logos|S:framemaker.svg
+fresco|Adobe logos|S:fresco.svg
+http-dynamic-streaming|Adobe logos|S:http-dynamic-streaming.svg
+incopy|Adobe logos|S:incopy.svg
+indesign|Adobe logos|S:indesign.svg
+indesign-server|Adobe logos|S:indesign-server.svg
+lightroom|Adobe logos|S:lightroom.svg
+lightroom-classic|Adobe logos|S:lightroom-classic.svg
+media-encoder|Adobe logos|S:media-encoder.svg
+media-server|Adobe logos|S:media-server.svg
+photoshop-camera|Adobe logos|S:photoshop-camera.svg
+photoshop-elements|Adobe logos|S:photoshop-elements.svg
+photoshop-express|Adobe logos|S:photoshop-express.svg
+portfolio|Adobe logos|S:portfolio.svg
+premiere|Adobe logos|S:premiere.svg
+premiere-elements|Adobe logos|S:premiere-elements.svg
+premiere-rush|Adobe logos|S:premiere-rush.svg
+presenter-video-express|Adobe logos|S:presenter-video-express.svg
+robohelp|Adobe logos|S:robohelp.svg
+substance-3d-designer|Adobe logos|S:substance-3d-designer.svg
+substance-3d-painter|Adobe logos|S:substance-3d-painter.svg
+substance-3d-sampler|Adobe logos|S:substance-3d-sampler.svg
+substance-3d-stager|Adobe logos|S:substance-3d-stager.svg
+technical-communication-suite|Adobe logos|S:technical-communication-suite.svg
+xd|Adobe logos|S:adobe-xd.svg
+devin|AI logos|S:devin.svg
+eve|AI logos|S:eve-light.svg
+firecrawl|AI logos|S:firecrawl.svg
+fx|AI logos|S:fx.svg
+glide|AI logos|S:glide_light.svg
+goil|AI logos|S:goil.svg
+google-palm|AI logos|S:google-palm.svg
+granola|AI logos|S:granola-light.svg
+groq|AI logos|S:groq.svg
+hugging-face|AI logos|S:hugging_face.svg
+hume-ai|AI logos|S:hume-ai.svg
+inflection-ai|AI logos|S:inflectionai_light.svg
+intlayer|AI logos|S:intlayer-light.svg
+jcode|AI logos|S:jcode-light.svg
+kimi|AI logos|S:kimi-icon.svg

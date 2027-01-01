@@ -18,7 +18,7 @@
       parts: [
         { line: ringLine, body: ringLine, solid: ringSolid },
         { tone: 2, style: 'line', fill: head, line: figLine },
-        { tone: 2, style: 'solid', solid: head + figSolid }
+        { tone: 2, style: 'solid', solid: s => head + figSolid(s) }
       ]
     });
   }

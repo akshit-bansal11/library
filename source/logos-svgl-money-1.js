@@ -44,19 +44,6 @@
     });
   }
 
-  { /* app-store: the stylized A of three rounded strokes, split left and right */
-    const left = L([12.38, 7.61], [8.945, 13.56]) + L([6.48, 14.47], [12, 14.47]);
-    const foot = L([7.17, 16.62], [6.9, 17.5]);
-    const right = L([13.55, 9.45], [17.09, 17.38]) + L([12, 14.47], [12.94, 14.47]);
-    icon({
-      name: 'app-store', src: 'own', keys: 'app store, apple, apps, letter a, download, marketplace, iphone, logo',
-      parts: [
-        { tone: 1, line: left, solid: left, width: 1.85 },
-        { tone: 1, line: foot, solid: foot, width: 1.4 },
-        { tone: 2, line: right, solid: right, width: 1.85 }
-      ]
-    });
-  }
 
   { /* binance: five diamonds and chevrons of the mark inside a fine circle */
     const ring = (s, b) => C(12, 12, b ? 8.75 : 9.25);
@@ -179,35 +166,5 @@
     });
   }
 
-  { /* dogecoin: the letter D and its short crossbar on a coin */
-    const coin = (s, b) => C(12, 12, b ? 9 : 9.35);
-    const D = 'M8.62 5.19H13.1C17.07 5.19 19.12 7.61 19.12 12C19.12 16.39 17.07 18.81 13.1 18.81H8.62V13.11H6.12V10.89H8.62ZM10.84 8.12V15.88H12.88C15.44 15.88 16.47 14.82 16.47 12C16.47 9.18 15.44 8.12 12.88 8.12Z';
-    icon({
-      name: 'dogecoin', src: 'own', keys: 'dogecoin, doge, letter d, coin, cryptocurrency, crypto, currency, finance, logo',
-      parts: [
-        { tone: 1, line: coin, body: coin, solid: C(12, 12, 10) },
-        { tone: 2, line: (s, b) => b ? 'M8.62 5.19H13.1C17.07 5.19 19.12 7.61 19.12 12C19.12 16.39 17.07 18.81 13.1 18.81H8.62V13.11H6.12V10.89H8.62Z' : D, fill: (s, b) => b ? D : '', solid: D }
-      ]
-    });
-  }
 
-  { /* ethereum: the split upper and lower facets of the ether diamond on a coin */
-    const coin = (s, b) => C(12, 12, b ? 9 : 9.35);
-    const facets = [
-      [[12.33, 4], [7.33, 12.15], [12.33, 9.91]],
-      [[12.33, 4], [12.33, 9.91], [17.33, 12.15]],
-      [[7.33, 12.15], [12.33, 9.91], [12.33, 15.05]],
-      [[12.33, 9.91], [17.33, 12.15], [12.33, 15.05]],
-      [[7.33, 13.08], [12.33, 15.98], [12.33, 20]],
-      [[12.33, 15.98], [17.33, 13.08], [12.33, 20]]
-    ];
-    const facet = pts => poly(pts);
-    icon({
-      name: 'ethereum', src: 'own', keys: 'ethereum, ether, eth, diamond, blockchain, cryptocurrency, crypto, coin, logo',
-      parts: [
-        { tone: 1, line: coin, body: coin, solid: C(12, 12, 10) },
-        ...facets.map((pts, i) => ({ tone: i % 2 ? 2 : 1, line: facet(pts), body: facet(pts), solid: facet(pts) }))
-      ]
-    });
-  }
 }
