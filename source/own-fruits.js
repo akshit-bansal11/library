@@ -278,10 +278,15 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       stem('M12 6Q11.75 3.5 13.5 2', 2), body('M12 5C10.5 2.25 7.5 2 5 3C6.5 5.75 9.5 6.5 12 5Z', { tone: 2, grow: .6 }));
   }
   {
-    const pts = ring(10, 12, 12.75, 1, -90).map(([x, y], i) => { const r = i % 2 ? 4.75 : 10.25; return [n(12 + (x - 12) * r), n(12.75 + (y - 12.75) * r), i % 2 ? 1 : 2.5]; });
-    const inner = ring(5, 12, 12.75, 5.5, -90), seeds = ring(5, 12, 12.75, 2.75, -54);
+    const rIn = 5.25, rOut = 10.5, kIn = 1, kOut = 2.5, cy = 12.75;
+    const pts = Array.from({ length: 10 }, (_, i) => { const p = polar(12, cy, i % 2 ? rIn : rOut, -90 + i * 36); return [p[0], p[1], i % 2 ? kIn : kOut]; });
+    const segLen = Math.hypot(rOut * Math.sin(Math.PI / 5), rOut * Math.cos(Math.PI / 5) - rIn);
+    const rMeet = rIn + .5 * (kIn / segLen) * (rOut * Math.cos(Math.PI / 5) - rIn);
+    const inner = ring(5, 12, cy, rMeet, -54), cutEnds = ring(5, 12, cy, rMeet + 1.5, -54);
     nat('star-fruit', 'star fruit, carambola, tropical, slice, exotic, fruit, cut, yellow',
-      body(P(pts, 1), { holes: holes(seeds, .9) }), dots(seeds, .8), ln((s, b) => b ? '' : inner.map(p => L([12, 12.75], p)).join('')));
+      body(P(pts, 1), { holes: cutEnds.map(p => slot([[12, cy], p], 1.1)).join('') }),
+      ln((s, b) => b ? '' : inner.map(p => L([12, cy], p)).join('')),
+      { style: 'line', fill: (s, b) => b ? C(12, cy, 1.1) : '', tone: 2 });
   }
   nat('persimmon', 'persimmon, kaki, sharon fruit, fruit, autumn, orange, sweet, food',
     body('M12 9C15.5 7 21.5 8.5 21.5 14C21.5 19.25 17.25 21.25 12 21.25C6.75 21.25 2.5 19.25 2.5 14C2.5 8.5 8.5 7 12 9Z', { holes: 'M12 12.75C8.75 13.25 6.5 11.25 5.75 10H18.25C17.5 11.25 15.25 13.25 12 12.75Z' }),
