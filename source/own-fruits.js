@@ -2,8 +2,8 @@
 function nat(name, keys, ...parts) {
   /* Drawings whose stroke reaches past the grid: their paths are scaled down a little about the centre. */
   const tight = ('coconut dragon-fruit durian mango melon pineapple pomegranate strawberry watermelon-slice bouquet hibiscus lavender lily lotus orchid petal poppy rose tulip ' +
-    'artichoke asparagus beetroot broccoli carrot celery garlic leek lettuce okra onion radish spinach spring-onion turnip zucchini bush grass tree-palm').split(' ');
-  const k = 'bouquet cherry-blossom dragon-fruit pineapple pomegranate beetroot'.split(' ').includes(name) ? .88 : tight.includes(name) ? .92 : 1;
+    'artichoke asparagus beetroot broccoli carrot celery garlic leek lettuce okra onion radish spinach spring-onion turnip zucchini bush grass').split(' ');
+  const k = 'bouquet cherry-blossom pineapple pomegranate beetroot'.split(' ').includes(name) ? .88 : name === 'dragon-fruit' ? .85 : tight.includes(name) ? .92 : 1;
   const flat = parts.flat(Infinity);
   icon({ name, src: 'own', keys, parts: k < 1 ? flat.map(p => shrunk(p, k)) : flat });
 }
@@ -176,7 +176,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     }).join('');
     nat('grapefruit', 'grapefruit, citrus, half, breakfast, pink, fruit, diet, juice',
       body('M2.5 9.25C2.5 6.25 6.75 4 12 4C17.25 4 21.5 6.25 21.5 9.25C21.5 16 17.25 20.5 12 20.5C6.75 20.5 2.5 16 2.5 9.25Z', { holes: cut }),
-      ln(E(12, 9.25, 9.5, 5.25)), ln((s, b) => b ? '' : ring(6, 0, 0, 1).map(([x, y]) => L([12, 9.25], [n(12 + x * 7), n(9.25 + y * 3.25)])).join('')));
+      ln(E(12, 9.25, 9.5, 5.25)), ln((s, b) => b ? 'M8 8L16 10.5M16 8L8 10.5' : ring(6, 0, 0, 1).map(([x, y]) => L([12, 9.25], [n(12 + x * 7), n(9.25 + y * 3.25)])).join('')));
   }
   nat('banana', 'banana, fruit, yellow, potassium, snack, food, tropical, peel',
     body('M16.5 2.5H19.25L19 5.75C21.75 10 21.25 15.75 16.75 19.25C12.75 22.25 7 22 2.75 19.75C2.25 18.5 2.75 18 4 18C9 18 12.25 16.5 14.25 13.75C16 11.25 17 8.75 16.75 6Z', { holes: 'M18.25 8C19 12.5 14 19 6 19.5C12 17.5 16.5 13.5 18.25 8Z', grow: 1 }),
@@ -210,11 +210,10 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     nat('kiwi', 'kiwi, kiwifruit, fruit, cut, slice, green, vitamin, seeds',
       body(C(12, 12, 9.5), { holes: E(12, 12, 2.75, 2.25) + holes(seeds, .95) }), ln(E(12, 12, 2.75, 2.25)), dots(seeds, .85));
   }
-  {
-    const husk = ring(26, 12, 12, 1, -90).map(([x, y], i) => { const r = i % 2 ? 9 : 10.25; return [n(12 + (x - 12) * r), n(12 + (y - 12) * r)]; });
-    nat('coconut', 'coconut, half, tropical, palm, fruit, shell, milk, beach',
-      body(P(husk), { holes: C(12, 12, 6.75) + C(12, 12, 3), grow: .6 }), ln(C(12, 12, 6.5)), body(C(12, 12, 2.75), { tone: 2, grow: 0 }));
-  }
+  nat('coconut', 'coconut, half, tropical, palm, fruit, shell, milk, beach',
+    body('M2.5 9C2.5 6 6.75 3.5 12 3.5C17.25 3.5 21.5 6 21.5 9L21 12.5L22 13.5L20 15.5L20.5 17L18 18.25L17.75 20L15 20.25L13.5 21.75L12 20.75L10.5 21.75L9 20.25L6.25 20L6 18.25L3.5 17L4 15.5L2 13.5L3 12.5Z',
+      { holes: E(12, 9, 7.25, 3.5) + E(12, 9, 3.5, 1.25), grow: .8 }),
+    ln(E(12, 9, 7, 3.25)), body(E(12, 9, 3.25, 1.25), { tone: 2, grow: 0 }));
   {
     const stripes = 'M12 6C9.5 9 14.5 12 12 15C9.75 17.5 13 19 12 20.5M7 7.5C4.25 10 8 12.5 6 15C5 16.5 6 18 6.75 18.5M17 7.5C19.75 10 16 12.5 18 15C19 16.5 18 18 17.25 18.5';
     const cut = 'M11.25 7.5C8.75 10.5 13.5 13 11.25 15.5C9.75 17 11 18.5 11.25 19C14.5 17.5 11.75 16.5 13.25 15C15.5 12 10.75 10 13 7.25ZM6.75 9C4.75 11 8 13 6.25 15.5C5.5 16.5 6 17.25 6.75 17.5C7.75 16.25 7 15.75 8 14.5C9.5 12.5 6.5 11 8 9.25ZM17.25 9C19.25 11 16 13 17.75 15.5C18.5 16.5 18 17.25 17.25 17.5C16.25 16.25 17 15.75 16 14.5C14.5 12.5 17.5 11 16 9.25Z';

@@ -58,7 +58,7 @@
     const tips = ring(5, 12, 12.5, 4.5, -90);
     nat('cherry-blossom', 'cherry blossom, sakura, japan, spring, flower, bloom, pink, hanami',
       body(out, { holes: C(12, 12.5, 2.25) + holes(tips, .9), grow: .8 }),
-      { style: 'line', line: tips.map(p => L([12, 12.5], p)).join(''), tone: 2 }, dots(tips, 1), { tone: 2, fill: C(12, 12.5, 1.5) });
+      { style: 'line', line: (s, b) => b ? '' : tips.map(p => L([12, 12.5], p)).join(''), tone: 2 }, { style: 'line', tone: 2, fill: (s, b) => b ? '' : holes(tips, 1) }, { tone: 2, fill: C(12, 12.5, 1.5) });
   }
   {
     const ends = [[16.5, 5], [19.25, 6.25], [19, 3.25]];
