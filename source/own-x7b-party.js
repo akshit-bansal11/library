@@ -64,8 +64,8 @@
     return L([n(x + a * Math.cos(t)), n(y + a * Math.sin(t))], [n(x + b * Math.cos(t)), n(y + b * Math.sin(t))]);
   }).join('');
   add('fireworks', 'fireworks, celebration, new year, festival, sparks, diwali, show, explosion',
-    { ...S((s, b) => rays(9.5, 9.5, 3, 7, b ? 6 : 8, b ? 15 : 22.5), 1.2), free: true },
-    { ...S((s, b) => rays(18, 18, 2, 4, b ? 6 : 8, b ? 15 : 22.5), 1.2), tone: 1, free: true });
+    { ...S((s, b) => b ? rays(8.2, 8.2, 2.7, 6.2, 6, 15) : rays(9.5, 9.5, 3, 7, 8, 22.5), 1.2), boldWidth: 1.75, free: true },
+    { ...S((s, b) => b ? rays(16.7, 16.7, 1.8, 5.3, 6, 15) : rays(18, 18, 2, 4, 8, 22.5), 1.2), boldWidth: 1.75, tone: 1, free: true });
   add('firework-rocket', 'firework rocket, cracker, launch, new year, diwali, festival, sparkler, celebration',
     B(pg([[15, 2], [21.5, 2.5], [22, 9]], .6)),
     B(pg([[13.8, 4.2], [19.8, 10.2], [13.5, 16.5], [7.5, 10.5]], .8), ln([[11.5, 8.5], [15.5, 12.5]], 1.2)),

@@ -138,17 +138,16 @@
     ]);
   }
   {
-    /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
-    const tip = d => ZOOKIT.rot(d, -135, 0, 0);
-    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 15.300, y + 8.700]);
-    const jug = move('M-2.400 -8L2.400 -8L2.400 -4.800C4.600 -4 5.200 -1.600 4.900 0.800C4.500 3.600 2.500 6.800 0 6.800C-2.500 6.800 -4.500 3.600 -4.900 0.800C-5.200 -1.600 -4.600 -4 -2.400 -4.800Z');
-    const lip = move('M-3.800 -8L3.800 -8');
-    const handle = 'M2.400 -6.400C6.600 -6.400 7.200 -3.600 4.588 -2.600';
-    const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
-    const stream = 'M2.400 -8Q3.800 -9.800 2.400 -11.600Q1 -13.400 2.400 -15.200';
-    const streams = move(stream) + move(ZOOKIT.map(stream, (x, y) => [x - 4.800, y]));
+    /* round-bellied jug on the left half tilted 30 degrees right, one C-handle on its upper side, and one wavy stream of two parallel lines (3 apart) pouring from the lip to the lower right corner */
+    const place = d => ZOOKIT.map(ZOOKIT.rot(d, 30, 0, 0), (x, y) => [x + 7.800, y + 13.600]);
+    const jug = place('M-2.800 -5.200L2.800 -5.200L1.900 -3.900L1.900 -2.500C4.800 -1.800 5 2.600 2.400 5.200L-2.400 5.200C-5 2.600 -4.800 -1.800 -1.900 -2.500L-1.900 -3.900Z');
+    const handle = place('M-1.900 -3.400C-6.300 -4.200 -6.800 -0.400 -4.078 -0.236');
+    const outer = 'M9.101 8.347A4.900 4.900 0 0 1 18.244 10.797A2.700 2.700 0 0 0 18.732 12.346A5.700 5.700 0 0 1 18.732 18.884A2.700 2.700 0 0 0 18.244 20.433';
+    const inner = 'M11.699 9.847A1.900 1.900 0 0 1 15.244 10.797A5.700 5.700 0 0 0 16.275 14.066A2.700 2.700 0 0 1 16.275 17.164A5.700 5.700 0 0 0 15.244 20.433';
+    const mid = 'M10.400 9.097A3.400 3.400 0 0 1 16.744 10.797A4.200 4.200 0 0 0 17.504 13.206A4.200 4.200 0 0 1 17.504 18.024A4.200 4.200 0 0 0 16.744 20.433';
+    const streams = (s, b) => b ? mid : outer + inner;
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(grips, 1.600), S(lip, 2, { free: true }), S(streams, 1.800)
+      O(jug), S(handle, 1.600), S(streams, 1.500)
     ]);
   }
   {

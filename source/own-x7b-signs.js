@@ -21,9 +21,12 @@
     B('M12 21C6 16.5 2.5 12.8 2.5 8.6C2.5 5.5 4.8 3 7.6 3C9.5 3 11 4 12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'), half('M12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'));
   add('cross', 'cross, multiply, times, x mark, cancel, maths, wrong, symbol',
     ...both([[3, 6.5], [6.5, 3], [12, 8.5], [17.5, 3], [21, 6.5], [15.5, 12], [21, 17.5], [17.5, 21], [12, 15.5], [6.5, 21], [3, 17.5], [8.5, 12]], .8));
+  const astPts = Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-1.9, -9.4], [1.9, -9.4]]
+    .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.2], a + 120, [12, 12])]));
   add('asterisk', 'asterisk, star sign, footnote, wildcard, required, symbol, punctuation, typing',
-    ...both(Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-1.9, -9.4], [1.9, -9.4]]
-      .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.2], a + 120, [12, 12])])), .5));
+    { style: 'line', tone: 2, line: 'M12 3.5L12 20.5M4.639 7.75L19.361 16.25M4.639 16.25L19.361 7.75', body: s => box(3, 3, 21, 21, s ? 0 : 3.5) },
+    { style: 'solid', solid: pg(astPts, .5) },
+    half(pg(right(astPts), .5)));
   add('at-sign', 'at sign, email, address, mention, username, symbol, at, mail',
     B(C(12, 12, 4)), S('M16 8V13.5Q16 16 18.5 16Q21.5 16 21.5 12A9.5 9.5 0 1 0 16.5 20.4', 2.2));
   const amp = 'M19.5 21L8 8.8C6 6.5 6.8 3 10.3 3C13.8 3 14.8 6.8 12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5';
@@ -105,10 +108,10 @@
     { ...S('M13 6C14.500 9.500 20 9.500 21.500 6', 1.8), tone: 1 }, B(pg([[17.2, 1.8], [19, 3.6], [17.2, 5.4], [15.4, 3.6]], .6)));
   add('cross-christian', 'christian cross, christianity, church, jesus, faith, religion, latin cross, easter',
     ...both([[9.7, 2.5], [14.3, 2.5], [14.3, 6.7], [19, 6.7], [19, 11.3], [14.3, 11.3], [14.3, 21.5], [9.7, 21.5], [9.7, 11.3], [5, 11.3], [5, 6.7], [9.7, 6.7]], .6));
-  const st = star(16.2, 12, 4.4, 180);
+  const st = star(17, 12, 3, 180);
   add('crescent-star', 'crescent and star, islam, muslim, ramadan, eid, faith, moon, religion',
     B('M17.32 5.59A9 9 0 1 0 17.32 18.41A7 7 0 1 1 17.32 5.59Z'),
-    { tone: 2, style: 'line', line: (s, b) => b ? '' : st, fill: (s, b) => b ? st : '', body: st },
+    { tone: 2, style: 'line', fill: st },
     { tone: 2, style: 'solid', solid: st });
   /* Points 8.4 from the centre, so that the sharp bold corners stay inside the frame. */
   const t1 = 'M12 3.6L19.27 16.2H4.73Z', t2 = 'M12 20.4L4.73 7.8H19.27Z';

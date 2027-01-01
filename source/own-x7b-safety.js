@@ -80,8 +80,8 @@
   /* Two cuffs, each one ring, their locks and a short chain. Duo: one cuff is the soft part. */
   const cuff = (x, tone) => ({
     tone,
-    line: (s, b) => C(x + (b ? (x < 12 ? -.5 : .5) : 0), b ? 16 : 15.5, b ? 3.9 : 4.5),
-    body: (s, b) => C(x + (b ? (x < 12 ? -.5 : .5) : 0), b ? 16 : 15.5, b ? 3.9 : 4.5),
+    line: (s, b) => C(x, 15.5, b ? 3.75 : 4.5),
+    body: (s, b) => C(x, 15.5, b ? 3.75 : 4.5),
     solid: C(x, 15.5, 4.5),
     width: 2.6
   });
@@ -93,7 +93,7 @@
   add('handcuffs', 'handcuffs, arrest, police, crime, custody, restraint, law enforcement, shackles',
     cuff(6.5, 1), lock(6.5, 1), cuff(17.5, 2), lock(17.5, 2),
     S((s, b) => b
-      ? C(7.8, 5.8, 2.05) + C(16.2, 5.8, 2.05) + 'M6 12.1L7.237 7.771M18 12.1L16.763 7.771M9.85 5.8H14.15'
+      ? 'M8.209 6.619A2.05 2.05 0 0 1 11.319 9.291L9.391 11.531A2.05 2.05 0 0 1 6.281 8.859ZM15.791 6.619A2.05 2.05 0 0 0 12.681 9.291L14.609 11.531A2.05 2.05 0 0 0 17.719 8.859Z'
       : 'M6.5 7.5Q6.5 4.5 9.75 4.5M17.5 7.5Q17.5 4.5 14.25 4.5' + C(12, 4.5, 2.25), 1.6));
   add('gavel', 'gavel, judge, court, law, justice, auction, verdict, hammer',
     B(pg([[10, 2], [19.5, 11.5], [16, 15], [6.5, 5.500]], 1), ln([[14.8, 4.5], [9, 10.3]], 1)),
