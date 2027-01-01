@@ -154,3 +154,141 @@ const X5 = (() => {
     draw('M2.5 12.5C2.5 16 21.5 16 21.5 12.5'), panes(wins([6, 17, 2, 2.25], [11, 17.75, 2, 2.25], [16, 17, 2, 2.25])),
     S('M4.5 9.5V4.5M19.5 9.5V4.5', 2, 1.6), shape(B(2.5, 2.25, 7, 4.75, .5), [], 2), shape(B(17, 2.25, 21.5, 4.75, .5), [], 2));
 }
+/* Landmarks and outdoor structures. */
+{
+  const { n, add, join, B, Q, shape, draw, fill, S, dot, pip } = X5;
+  const ground = S('M2 21.25H22', 2, 1.75);
+  const door = (x, X, y) => `M${x} 22V${y}C${x} ${n(y - 3)} ${X} ${n(y - 3)} ${X} ${y}V22Z`;
+  const doorLine = (x, X, y) => draw(`M${x} 21.25V${y}C${x} ${n(y - 3)} ${X} ${n(y - 3)} ${X} ${y}V21.25`);
+  const body = (pts, holes = [], r = .75, tone = 1) => shape(Q(pts, r), holes, tone);
+
+  add('church', 'church, chapel, christian, cross, worship, religion, parish',
+    S('M12 1.75V6.5M10 3.5H14', 2, 1.6),
+    body([[8, 21.25], [8, 10.5], [12, 6.5], [16, 10.5], [16, 21.25]], [C(12, 12.25, 1.5), door(10.5, 13.5, 17.5)]), draw(C(12, 12.25, 1.5)), doorLine(10.5, 13.5, 17.5),
+    body([[3, 21.25], [3, 16.25], [8, 13.5], [8, 21.25]], [], .75, 2), body([[21, 21.25], [21, 16.25], [16, 13.5], [16, 21.25]], [], .75, 2), ground);
+  add('mosque', 'mosque, islam, muslim, masjid, minaret, dome, worship',
+    shape('M7 13.5C5.5 9.75 9.5 8.5 12 6C14.5 8.5 18.5 9.75 17 13.5Z', [], 2),
+    S('M12 6V3.75', 2, 1.5), dot(12, 2.75, 1),
+    body([[6.25, 13.5], [17.75, 13.5], [17.75, 21.25], [6.25, 21.25]], [door(10, 14, 18)]), doorLine(10, 14, 18),
+    [2.25, 19.5].map(x => [body([[x, 21.25], [x, 8], [x + 1.25, 5], [x + 2.5, 8], [x + 2.5, 21.25]], [], .5)]), ground);
+  add('temple', 'temple, mandir, hindu, shikhara, worship, shrine, india',
+    S('M12 5.75V1.75', 2, 1.5), shape(Q([[12, 2], [16.25, 3.25], [12, 4.75]], .25), [], 2),
+    shape('M7 13.25C7.25 8.75 10.25 7.75 12 5.5C13.75 7.75 16.75 8.75 17 13.25Z'), draw('M8.25 10H15.75'),
+    body([[3.5, 13.25], [20.5, 13.25], [20.5, 15.75], [3.5, 15.75]], [], .5, 2),
+    body([[5, 15.75], [19, 15.75], [19, 21.25], [5, 21.25]], [door(10, 14, 18.5)], .5), doorLine(10, 14, 18.5), ground);
+  const david = r => [1, -1].map(s => P([[12, n(11.5 - s * r)], [n(12 + r * .866), n(11.5 + s * r / 2)], [n(12 - r * .866), n(11.5 + s * r / 2)]])).join('');
+  add('synagogue', 'synagogue, jewish, judaism, star of david, worship, temple, shul',
+    body([[4.5, 21.25], [4.5, 10], [6.25, 6], [12, 3], [17.75, 6], [19.5, 10], [19.5, 21.25]], [C(12, 11.5, 4), door(10.25, 13.75, 18.5)], 2.5),
+    draw(david(3.5)), fill(david(3.25)), doorLine(10.25, 13.75, 18.5),
+    body([[2.25, 21.25], [2.25, 12], [4.5, 12], [4.5, 21.25]], [], 1, 2), body([[19.5, 21.25], [19.5, 12], [21.75, 12], [21.75, 21.25]], [], 1, 2), ground);
+  const merlons = (x, X, y, Y, k = 5) => {
+    const w = (X - x) / k;
+    const pts = [[x, Y], [x, y]];
+    for (let i = 0; i < k; i += 2) {
+      pts.push([n(x + w * (i + 1)), y]);
+      if (i + 1 < k) pts.push([n(x + w * (i + 1)), y + 2], [n(x + w * (i + 2)), y + 2], [n(x + w * (i + 2)), y]);
+    }
+    pts.push([X, Y]);
+    return pts;
+  };
+  add('castle', 'castle, fortress, fort, palace, kingdom, medieval, citadel',
+    body(merlons(2.5, 8.5, 5, 21.25, 3), [B(4.75, 9.5, 6.25, 12.5, .5)], .25),
+    body(merlons(15.5, 21.5, 5, 21.25, 3), [B(17.75, 9.5, 19.25, 12.5, .5)], .25),
+    body([[8.5, 21.25], [8.5, 11], [15.5, 11], [15.5, 21.25]], [door(10.25, 13.75, 16.5)], .25, 2), doorLine(10.25, 13.75, 16.5),
+    ['M5.5 9.75V12.25', 'M18.5 9.75V12.25'].map(d => draw(d)), ground);
+  add('tower', 'tower, turret, watchtower, keep, medieval, lookout, fortress',
+    body([[7.5, 21.25], [8, 11], [6.25, 9], [17.75, 9], [16, 11], [16.5, 21.25]], [door(10.25, 13.75, 17), B(11.25, 12, 12.75, 14.5, .5)], .5),
+    doorLine(10.25, 13.75, 17), draw('M12 12V14.5'), body(merlons(6.25, 17.75, 2.75, 9, 5), [], .25, 2), ground);
+  add('lighthouse', 'lighthouse, beacon, coast, sea, light, navigation, harbour',
+    body([[7.25, 21.25], [9, 9.5], [15, 9.5], [16.75, 21.25]], ['M8.6 12.25H15.4L15.75 14.5H8.25Z', 'M8 16.75H16L16.35 19H7.65Z']),
+    draw('M8.5 13H15.5M7.75 17.5H16.25'),
+    body([[9.5, 9.5], [9.5, 5.5], [12, 3], [14.5, 5.5], [14.5, 9.5]], [], .5, 2),
+    S('M7 6L2.5 4.25M7 8.5L2.5 10.25M17 6L21.5 4.25M17 8.5L21.5 10.25', 2, 1.5), ground);
+  const sail = a => {
+    const c = Math.cos(a), s = Math.sin(a), at = (u, v) => [n(12 + u * c - v * s), n(8.75 + u * s + v * c)];
+    return Q([at(1.5, 0), at(8.75, 0), at(8.75, 3), at(2.75, 3)], .25);
+  };
+  add('windmill', 'windmill, mill, wind, farm, dutch, grain, sails',
+    body([[7.25, 21.25], [9, 11], [12, 8.75], [15, 11], [16.75, 21.25]], [door(10.5, 13.5, 18)], 1), doorLine(10.5, 13.5, 18),
+    [45, 135, 225, 315].map(d => shape(sail(d * Math.PI / 180), [], 2)), dot(12, 8.75, 1.4), ground);
+  add('barn', 'barn, farm, farmhouse, stable, shed, agriculture, ranch',
+    body([[3.25, 21.25], [3.25, 10], [6.5, 5], [12, 2.75], [17.5, 5], [20.75, 10], [20.75, 21.25]], [C(12, 8, 1.5), B(7, 12.5, 17, 22, .5)], 1),
+    draw(C(12, 8, 1.5)), draw('M7.25 21.25V12.75H16.75V21.25'), S('M8.25 13.75L15.75 20.5M15.75 13.75L8.25 20.5', 2, 1.6), ground);
+  add('silo', 'silo, grain, storage, farm, agriculture, tank, elevator',
+    shape('M6.5 8C6.5 1 17.5 1 17.5 8Z', [], 2), body([[6.5, 8], [17.5, 8], [17.5, 21.25], [6.5, 21.25]], [B(8.25, 11.25, 15.75, 12.75, .25), B(8.25, 16, 15.75, 17.5, .25)], .25),
+    draw('M6.5 12H17.5M6.5 16.75H17.5'), ground);
+  add('greenhouse', 'greenhouse, glasshouse, nursery, garden, plants, conservatory, farming',
+    body([[2.75, 21.25], [2.75, 9.5], [12, 3], [21.25, 9.5], [21.25, 21.25]],
+      [Q([[5, 10.75], [11.25, 6.25], [11.25, 10.75]], .25), Q([[19, 10.75], [12.75, 6.25], [12.75, 10.75]], .25), ...[[5, 8], [9.25, 11.25], [12.75, 14.75], [16, 19]].map(([x, X]) => box(x, 12.5, X, 19.5))], 1),
+    draw('M2.75 11.5H21.25M12 3V21.25M7.25 11.5V21.25M16.75 11.5V21.25'), ground);
+  add('tent', 'tent, camping, camp, outdoor, adventure, shelter, campsite',
+    body([[2.25, 20], [12, 4.5], [21.75, 20]], [Q([[12, 10.5], [16.75, 22], [7.25, 22]], .25)], 1),
+    draw(Q([[7.75, 20], [12, 10.75], [16.25, 20]], .5, false)), shape(Q([[12, 11], [12, 20], [8, 20]], .25), [], 2),
+    S('M12 4.5L9.75 2M12 4.5L14.25 2', 2, 1.6), ground);
+  add('igloo', 'igloo, snow house, ice, arctic, eskimo, winter, shelter',
+    shape('M2.5 20V16C2.5 10.5 6.75 6.25 12 6.25S21.5 10.5 21.5 16V20Z', [door(8.5, 15.5, 16.5), B(3, 13.25, 21, 14.5, .1), box(11.4, 7, 12.6, 13.5)]),
+    draw('M3 13.75H21M12 6.25V12.25M7.25 13.75V17M16.75 13.75V17'), doorLine(8.5, 15.5, 16.5), fill('M10.25 20.5V16.5C10.25 14.5 13.75 14.5 13.75 16.5V20.5Z'), ground);
+  add('cabin', 'cabin, log cabin, cottage, hut, lodge, wood, retreat',
+    body([[4.5, 21.25], [4.5, 10], [12, 4], [19.5, 10], [19.5, 21.25]], [box(5.25, 13, 9, 14.25), box(15, 13, 18.75, 14.25), box(5.25, 17, 9, 18.25), box(15, 17, 18.75, 18.25), B(10, 13, 14, 22, .5)]),
+    draw('M4.5 13.5H9.5M14.5 13.5H19.5M4.5 17.5H9.5M14.5 17.5H19.5M9.75 21.25V13H14.25V21.25'),
+    S('M2.5 11.25L12 3.5L21.5 11.25', 2, 2), shape(B(16, 3, 18.5, 6.5, .25), [], 2), ground);
+  add('bridge-road', 'bridge, road bridge, arch, river, crossing, viaduct, overpass',
+    body([[2.25, 8.5], [21.75, 8.5], [21.75, 19], [19, 19], [17, 14], [12, 12], [7, 14], [5, 19], [2.25, 19]], [], 2.5),
+    S('M2.25 5.25H21.75', 2, 1.75), S('M5 5.5V8M12 5.5V8M19 5.5V8', 2, 1.4),
+    S('M2.25 21.5C4 22.25 5.5 22.25 7.25 21.5S10.25 20.75 12 21.5S15 22.25 16.75 21.5S20 20.75 21.75 21.5', 1, 1.5));
+  add('dam', 'dam, reservoir, hydro, water, power, barrier, river',
+    body([[8.5, 4], [13, 4], [20, 19.5], [8.5, 19.5]], [], .75), S('M12.5 8L16.25 16.25', 2, 1.6),
+    [8.5, 12.5, 16.5].map(y => S(`M2.25 ${y}C3.25 ${y + 1} 4.25 ${y + 1} 5.25 ${y}S7.25 ${y - 1} 8.25 ${y}`, 2, 1.6)),
+    S('M2 21.5H22', 2, 1.75));
+  add('fountain', 'fountain, water, park, square, spray, garden, plaza',
+    body([[2.75, 16.5], [21.25, 16.5], [19, 21.5], [5, 21.5]], [], 1),
+    shape('M7.5 10H16.5C16 13.5 8 13.5 7.5 10Z', [], 2), S('M12 12.75V16.5', 2, 2),
+    S('M12 8.5V4.5M12 4.5C12 2 7.5 2.25 7.25 6.5M12 4.5C12 2 16.5 2.25 16.75 6.5', 2, 1.5));
+  add('statue', 'statue, monument, sculpture, bust, memorial, landmark, museum',
+    shape(C(12, 5, 2.75)), shape('M6.5 14.5C6.5 10.5 8.75 9.25 12 9.25S17.5 10.5 17.5 14.5Z'),
+    body([[5, 14.5], [19, 14.5], [19, 16.75], [5, 16.75]], [], .5, 2), body([[7, 16.75], [17, 16.75], [17.75, 21.25], [6.25, 21.25]], [], .5), ground);
+  add('arch', 'arch, archway, triumphal arch, gateway, monument, landmark, paris',
+    body([[4, 21.25], [4, 7.5], [20, 7.5], [20, 21.25], [15.5, 21.25], [15.5, 16], [8.5, 16], [8.5, 21.25]], [], .25),
+    shape(B(2.5, 2.75, 21.5, 7.5, .75), [box(6, 4.5, 18, 5.75)], 2), draw('M6 5.25H18'),
+    fill(door(9.25, 14.75, 13.25)), draw('M8.5 16V13.25C8.5 9 15.5 9 15.5 13.25V16'), ground);
+  const eave = (y, w, h = 3) => `M${n(12 - w * .55)} ${y}H${n(12 + w * .55)}C${n(12 + w * .6)} ${n(y + h * .6)} ${n(12 + w * .8)} ${n(y + h * .8)} ${n(12 + w)} ${n(y + h * .7)}V${y + h}H${n(12 - w)}V${n(y + h * .7)}C${n(12 - w * .8)} ${n(y + h * .8)} ${n(12 - w * .6)} ${n(y + h * .6)} ${n(12 - w * .55)} ${y}Z`;
+  add('pagoda', 'pagoda, temple, asia, japan, china, shrine, tower',
+    S('M12 5V1.75', 2, 1.5), [[4, 6], [9.75, 7.75], [15.5, 9.5]].map(([y, w]) => shape(eave(y, w), [], 2)),
+    [[7, 9.75, 3], [12.75, 15.5, 4.25], [18.5, 21.25, 5.5]].map(([y, Y, w]) => body([[12 - w, Y], [12 - w, y], [12 + w, y], [12 + w, Y]], [], .25)), ground);
+  add('taj-mahal', 'taj mahal, india, agra, mausoleum, monument, landmark, wonder',
+    S('M12 5V2', 2, 1.4), shape('M9 11C7 7.5 10.5 7 12 4.5C13.5 7 17 7.5 15 11Z', [], 2),
+    body([[5.75, 21.25], [5.75, 11], [18.25, 11], [18.25, 21.25]], [door(9.75, 14.25, 16)], .25), doorLine(9.75, 14.25, 16),
+    [2.75, 21.25].map(x => [S(`M${x} 21V7.5`, 1, 1.75), dot(x, 6, 1.2)]), ground);
+  add('eiffel-tower', 'eiffel tower, paris, france, monument, landmark, travel, europe',
+    S('M12 5V2', 2, 1.5),
+    shape('M10.75 5H13.25C13.5 12 16 17.5 19.75 21.5H15.5C14.5 16.5 9.5 16.5 8.5 21.5H4.25C8 17.5 10.5 12 10.75 5Z'),
+    S('M8.75 9.75H15.25M6.75 15H17.25', 2, 1.75));
+  add('pyramids', 'pyramids, pyramid, egypt, giza, desert, ancient, landmark',
+    body([[7, 21], [14, 7.5], [21.75, 21]], [], .5), shape(Q([[14, 7.5], [21.75, 21], [16, 21]], .5), [], 2),
+    shape(Q([[2, 21], [6, 13.5], [10, 21]], .5), [], 2), shape(C(5, 5.75, 2.25), [], 2), S('M2 21.25H22', 2, 1.75));
+  add('gate', 'gate, entrance, iron gate, entry, driveway, garden, access',
+    [2, 19.25].map(x => [body([[x, 21.25], [x, 7], [x + 2.75, 7], [x + 2.75, 21.25]], [], .5), dot(x + 1.375, 4.5, 1.5)]),
+    S('M5.5 11C9 11 10 7 12 7S15 11 18.5 11M5.5 17.75H18.5M8.25 10.25V20.5M12 7.5V20.5M15.75 10.25V20.5', 2, 1.6));
+  const picket = x => body([[x, 20.5], [x, 7], [x + 2.25, 4], [x + 4.5, 7], [x + 4.5, 20.5]], [], .5);
+  add('fence', 'fence, picket fence, garden, boundary, barrier, yard, paling',
+    [2.25, 9.75, 17.25].map(picket), [9.5, 16].map(y => S(`M6.75 ${y}H9.75M14.25 ${y}H17.25`, 2, 2)));
+  add('well', 'well, water well, wishing well, village, bucket, water, rural',
+    body([[2.5, 8.5], [12, 2.5], [21.5, 8.5]], [], .75, 2), S('M6 9V14.5M18 9V14.5M12 8.5V11.5', 2, 1.6),
+    shape(Q([[10, 11.5], [14, 11.5], [13.25, 13.75], [10.75, 13.75]], .25), [], 2),
+    body([[3.75, 15.5], [20.25, 15.5], [19.25, 21.5], [4.75, 21.5]], [box(5, 17.9, 19, 19.1)], .75), draw('M4.25 18.5H19.75'));
+  add('playground', 'playground, slide, play, children, park, kids, fun',
+    S('M3.5 21V6.5M9 21V6.5M3.5 10.5H9M3.5 14.25H9M3.5 18H9', 1, 1.6),
+    body([[2.5, 6.5], [6.25, 2.5], [10, 6.5]], [], .5, 2),
+    shape('M9 10H10.75C14.5 10 14.5 18.75 19 18.75H21.75V21.5H18.5C13 21.5 12.75 13 10 13H9Z', [], 2), ground);
+  const spoke = [0, 1, 2, 3, 4, 5].map(i => [n(12 + 7.5 * Math.cos(i * Math.PI / 3)), n(9.75 + 7.5 * Math.sin(i * Math.PI / 3))]);
+  add('ferris-wheel', 'ferris wheel, big wheel, fair, amusement park, carnival, ride, funfair',
+    S(C(12, 9.75, 7.5), 1, 1.4), S(spoke.map(([x, y]) => `M12 9.75L${x} ${y}`).join(''), 1, 1.1),
+    spoke.map(([x, y]) => dot(x, y, 1.9)), S('M12 9.75L7 21.25M12 9.75L17 21.25', 2, 1.75), ground);
+  add('roller-coaster', 'roller coaster, coaster, ride, theme park, amusement, thrill, track',
+    S('M2.25 17C6 17 5.5 7.5 10 7.5S13.5 15.5 17 15.5C19.5 15.5 19.5 12.5 21.75 12.5', 2, 2),
+    S('M4.5 16V21M10 8V21M17 16V21', 1, 1.5), shape(Q([[7.25, 2.25], [12.75, 2.25], [12.75, 5.25], [7.25, 5.25]], 1.25), [], 2), ground);
+  add('carousel-ride', 'carousel, merry go round, fair, amusement park, ride, funfair, horse',
+    body([[2.5, 9], [12, 3], [21.5, 9]], [], .75, 2), S('M12 3V1.75', 2, 1.5), S('M6 10V20M12 10V20M18 10V20', 1, 1.25),
+    [[6, 15.5], [12, 13], [18, 15.5]].map(([x, y]) => shape(Q([[x - 2.25, y - .5], [x - .75, y - .5], [x + .5, y - 2.25], [x + 2.25, y - 1], [x + 1.5, y + 1.75], [x - 1.75, y + 1.75]], .75), [], 2)),
+    body([[2.75, 19.75], [21.25, 19.75], [21.25, 22], [2.75, 22]], [], .5));
+}

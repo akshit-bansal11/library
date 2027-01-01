@@ -562,6 +562,36 @@ library-building|Buildings and places|O
 theatre|Buildings and places|O
 cinema|Buildings and places|O
 stadium|Buildings and places|O
+church|Buildings and places|O
+mosque|Buildings and places|O
+temple|Buildings and places|O
+synagogue|Buildings and places|O
+castle|Buildings and places|O
+tower|Buildings and places|O
+lighthouse|Buildings and places|O
+windmill|Buildings and places|O
+barn|Buildings and places|O
+silo|Buildings and places|O
+greenhouse|Buildings and places|O
+tent|Buildings and places|O
+igloo|Buildings and places|O
+cabin|Buildings and places|O
+bridge-road|Buildings and places|O
+dam|Buildings and places|O
+fountain|Buildings and places|O
+statue|Buildings and places|O
+arch|Buildings and places|O
+pagoda|Buildings and places|O
+taj-mahal|Buildings and places|O
+eiffel-tower|Buildings and places|O
+pyramids|Buildings and places|O
+gate|Buildings and places|O
+fence|Buildings and places|O
+well|Buildings and places|O
+playground|Buildings and places|O
+ferris-wheel|Buildings and places|O
+roller-coaster|Buildings and places|O
+carousel-ride|Buildings and places|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
