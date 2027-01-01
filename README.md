@@ -50,7 +50,7 @@ icon-list.txt      the list: name | category | sources
 
 ## Add or change an icon
 
-No local build is needed.
+No local build is needed. How every icon must be drawn: [ICON-RULES.md](ICON-RULES.md).
 
 1. Write the drawing in a file in `source/`. For a new icon, also add its line to `icon-list.txt`.
 2. Push your branch.
