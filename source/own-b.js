@@ -233,10 +233,6 @@
 
   { /* A magnetic needle in a case, its north half full. */
     const needle = rad([[12, 5.75], [15.25, 12], [12, 18.25], [8.75, 12]], .75), north = rad([[12, 5.75], [15.25, 12], [8.75, 12]], .75);
-    add('compass', 'compass, direction, north, bearing, explore, navigation, needle, heading',
-      { line: C(12, 12, 9.25), body: C(12, 12, 9.25) }, { line: needle, tone: 2 }, { fill: north, style: 'line', tone: 2 },
-      { style: 'solid', solid: C(12, 12, 10.25), cuts: [{ d: needle }] },
-      { style: 'solid', solid: north, tone: 2 });
   }
 
   { /* Two shoe prints, sole and heel, one step apart. */

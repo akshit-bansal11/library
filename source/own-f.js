@@ -46,10 +46,6 @@
 
   { /* progress bar: the filled portion occupies just over half of a trough */
     const trough = frame(3.25, 8.25, 20.75, 15.75, 2.5);
-    icon({ name: 'progress-bar', src: 'own', keys: 'progress, bar, completion, task, loading, amount, status, control', parts: [
-      { line: trough, body: trough, solid: (sharp) => box(3, 8, 21, 16, sharp ? 0 : 2.75), cuts: [{ d: (sharp) => box(5.5, 10.5, 18.5, 13.5, sharp ? 0 : 1.25) }] },
-      { line: frame(5.5, 10.5, 13.5, 13.5, 1.25), body: frame(5.5, 10.5, 13.5, 13.5, 1.25), solid: (sharp) => box(5.5, 10.5, 13.5, 13.5, sharp ? 0 : 1.25), tone: 2 }
-    ] });
   }
 
   { /* progress ring: a circular track with a little more than half completed */
@@ -74,21 +70,12 @@
     const shell = (sharp, bold) => box(bold ? 3.1 : 3.5, bold ? 3.1 : 3.5, bold ? 20.9 : 20.5, bold ? 20.9 : 20.5, sharp ? 0 : bold ? 2.4 : 2.75);
     const inner = (sharp) => box(6, 6, 18, 18, sharp ? 0 : 1.5);
     const pips = C(7.5, 7.5, 1.15) + C(12, 12, 1.15) + C(16.5, 16.5, 1.15) + C(16.5, 7.5, 1.15);
-    icon({ name: 'dice', src: 'own', keys: 'dice, die, chance, games, roll, random, pips, play', parts: [
-      { line: shell, body: shell, solid: shell, cuts: [{ d: inner }], tone: 1 },
-      { line: pips, body: pips, solid: pips, tone: 2 }
-    ] });
   }
 
   { /* Three rails carry paired counting beads inside a compact frame. */
     const frame = (sharp, bold) => box(bold ? 3.1 : 3.5, bold ? 4.1 : 4.5, bold ? 20.9 : 20.5, bold ? 19.9 : 19.5, sharp ? 0 : bold ? 2.2 : 2.5);
     const rails = stroke([[5.5, 8], [18.5, 8]], [[5.5, 12], [18.5, 12]], [[5.5, 16], [18.5, 16]]);
     const beads = C(8, 8, 1.35) + C(13, 8, 1.35) + C(10, 12, 1.35) + C(15, 12, 1.35) + C(7, 16, 1.35) + C(12, 16, 1.35);
-    icon({ name: 'abacus', src: 'own', keys: 'abacus, count, beads, number, calculate, arithmetic, tool, game', parts: [
-      { line: frame, body: frame, solid: frame, cuts: [{ d: (sharp) => box(6, 7, 18, 17, sharp ? 0 : .75) }], tone: 1 },
-      { line: rails, solid: rails, width: 1.6, tone: 1 },
-      { line: beads, body: beads, solid: beads, tone: 2 }
-    ] });
   }
 
   { /* Five hanging balls meet on a shared impact line above their feet. */
@@ -102,22 +89,12 @@
     const beam = (sharp) => P([[8, 8], [16, 8], [21, 19], [3, 19]], sharp ? 0 : .75);
     const housing = (sharp, bold) => P([[7, 3.5], [17, 3.5], [18.5, 7.5], [5.5, 7.5]], sharp ? 0 : bold ? 1 : 1.25);
     const neck = stroke([[12, 7.5], [12, 10]], [[8, 19.75], [16, 19.75]]);
-    icon({ name: 'spotlight', src: 'own', keys: 'spotlight, stage, lamp, beam, lighting, theatre, show, light', parts: [
-      { line: beam, body: beam, solid: beam, tone: 1 },
-      { line: housing, body: housing, solid: housing, tone: 2 },
-      { line: neck, solid: neck, width: 1.8, tone: 2 }
-    ] });
   }
 
   { /* Three differently sized paper pieces and two curled streamers mark a party. */
     const papers = (sharp) => box(4, 4, 7.5, 7.5, sharp ? 0 : .5) + box(15.5, 5.5, 19, 9, sharp ? 0 : .5) + P([[9, 16], [12, 14.5], [14.5, 17], [12, 20]], sharp ? 0 : .5);
     const ribbons = stroke([[5, 13], [7, 11], [8.5, 13]], [[17, 14], [19, 12], [20, 14]]);
     const dots = C(10, 5, .85) + C(13, 8, .85) + C(6, 18, .85) + C(18, 19, .85);
-    icon({ name: 'confetti', src: 'own', keys: 'confetti, celebrate, party, paper, streamers, festive, fun, event', parts: [
-      { line: papers, body: papers, solid: papers, tone: 1 },
-      { line: ribbons, solid: ribbons, width: 1.7, tone: 2 },
-      { line: dots, body: dots, solid: dots, tone: 2 }
-    ] });
   }
 
   { /* A round world is crossed by a broad, tilted orbital band. */
@@ -175,10 +152,6 @@
   { /* raised thumb joins a broad palm, with a separate wrist cuff */
     const hand = (sharp) => P([[7, 20], [6, 18.5], [5.5, 15], [5.5, 12.5], [7.5, 12], [9, 13], [9.5, 9], [10, 6], [11.5, 4], [13.5, 4], [14.5, 5.5], [14, 10], [18, 9.5], [20, 10.5], [20, 13], [18.75, 18.5], [17, 20]], sharp ? 0 : 1);
     const cuff = stroke([[7, 14], [9, 14]]);
-    icon({ name: 'thumbs-up', src: 'own', keys: 'thumbs, up, like, agree, approve, positive, hand, reaction', parts: [
-      { line: hand, body: hand, solid: (sharp) => P([[6.75, 20.25], [5.75, 18.5], [5.25, 15], [5.25, 12.25], [7.5, 11.75], [9.25, 12.8], [9.75, 8.75], [10.25, 5.9], [11.5, 3.75], [13.75, 3.75], [14.75, 5.5], [14.25, 9.75], [18.25, 9.25], [20.25, 10.5], [20.25, 13.25], [19, 18.75], [17.25, 20.25]], sharp ? 0 : .95), tone: 1 },
-      { line: cuff, solid: cuff, width: 1.65, tone: 2 }
-    ] });
   }
 
   { /* three waiting dots sit inside a low tailed speech shape */
@@ -226,10 +199,6 @@
   { /* a rightward finger above a short motion trail, all within x=3..21 */
     const finger = contour([[4, 10.5], [13, 10.5], [13, 8], [20, 12], [13, 16], [13, 13.5], [4, 13.5]], 1);
     const trail = path([4, 7], [9, 7]) + path([3, 17], [8, 17]);
-    icon({ name: 'swipe', src: 'own', keys: 'finger, swipe, sideways, gesture, touch, drag, direction, screen', parts: [
-      { line: finger, body: finger, solid: (sharp) => P([[3.75, 10.25], [13.25, 10.25], [13.25, 7.5], [20.5, 12], [13.25, 16.5], [13.25, 13.75], [3.75, 13.75]], sharp ? 0 : 1.1) },
-      { line: trail, solid: trail, width: 2.1, tone: 2 }
-    ] });
   }
 
   { /* two distinct fingertip circles, separated vertically by 5 units */
@@ -257,11 +226,6 @@
     const page = (sharp) => box(4, 3, 20, 14, sharp ? 0 : 1.5);
     const handle = path([12, 7], [12, 18], [9, 15]) + path([12, 18], [15, 15]);
     const reload = 'M7 19A6 6 0 0 0 17 20';
-    icon({ name: 'pull-to-refresh', src: 'own', keys: 'pull, refresh, page, down, reload, touch, gesture, screen', parts: [
-      { line: page, body: page, solid: (sharp) => box(3.75, 2.75, 20.25, 14.25, sharp ? 0 : 1.75), cuts: [{ d: (sharp) => box(5.5, 4.5, 18.5, 12.5, sharp ? 0 : 0.75) }] },
-      { line: handle, solid: handle, width: 2.5, tone: 2 },
-      { line: reload, solid: reload, width: 1.8, tone: 2 }
-    ] });
   }
 
   { /* a latch travels along a framed rail toward the release notch at right */
@@ -372,11 +336,6 @@
     const tray = (sharp) => box(7.5, 12, 16.5, 19, sharp ? 0 : 1.5);
     const traySolid = (sharp) => box(7.25, 11.75, 16.75, 19.25, sharp ? 0 : 1.75) + box(9.25, 13.75, 14.75, 17.25, sharp ? 0 : 0.75);
     const down = stroke([[12, 6.5], [12, 14], [9.5, 11.5]]) + L([12, 14], [14.5, 11.5]);
-    icon({ name: 'drop-zone', src: 'own', keys: 'drop, zone, upload, file, tray, receive, drag, input', parts: [
-      { line: dash, solid: dash, width: 2.6 },
-      { line: tray, body: tray, solid: traySolid },
-      { line: down, solid: down, width: 2.6, tone: 2 }
-    ] });
   }
 
   const zoom = (name, sign) => {
@@ -399,11 +358,6 @@
     }
     const spokes = ticks.join(''), lead = L([12, 5.4], [12, 8.8]);
     const track = C(12, 12, 8.35), trackSolid = ring(12, 12, 9.25, 7.25);
-    icon({ name: 'spinner', src: 'own', keys: 'spinner, loading, wait, rotate, busy, progress, status, pending', parts: [
-      { line: track, body: trackSolid, solid: trackSolid },
-      { line: spokes, solid: spokes, width: 2.5 },
-      { line: lead, solid: lead, width: 3, tone: 2 }
-    ] });
   }
 
   { /* two glass chambers taper into a narrow neck, with sand above and below */
@@ -439,10 +393,6 @@
   const frame = (x, y, X, Y, r) => (sharp, bold) => box(x, y, X, Y, sharp ? 0 : r);
   { /* A small sun and a separate crescent share a balanced diagonal. */
     const moon = (sharp, bold) => 'M17.5 11.5C10.5 12.5 10.5 21 17.5 22C13.5 19.5 13.5 14 17.5 11.5Z';
-    icon({ name: 'day-night', src: 'own', keys: 'day, night, sun, moon, weather, time, cycle, sky', parts: [
-      { line: C(7, 7, 3), body: C(7, 7, 3), solid: C(7, 7, 3.25), tone: 2 },
-      { line: moon, body: moon, solid: moon, tone: 1 }
-    ] });
   }
 
   { /* Four rising measured points form a compact data trace. */
@@ -482,11 +432,6 @@
     const grip = (sharp, bold) => P([[7, 11], [8, 9], [8, 7], [10, 5], [14, 5], [16, 7], [16, 9], [17, 11]], sharp ? 0 : 1);
     const handleInset = (sharp) => box(10.25, 7, 13.75, 9, sharp ? 0 : .5);
     const pad = stroke([[5.5, 18], [18.5, 18]]);
-    icon({ name: 'stamp', src: 'own', keys: 'stamp, rubber, handle, ink, office, mark, tool, seal', parts: [
-      { line: head, body: head, solid: (sharp) => box(3.25, 15.25, 20.75, 21, sharp ? 0 : 1.5), cuts: [{ d: (sharp) => box(5.5, 17, 18.5, 19.25, sharp ? 0 : .75) }] },
-      { line: grip, body: grip, solid: grip, cuts: [{ d: handleInset }], tone: 1 },
-      { line: pad, solid: pad, width: 1.7, tone: 2 }
-    ] });
   }
 
   { /* A long straightedge carries a numbered edge and alternating depth marks. */

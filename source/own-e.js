@@ -47,10 +47,6 @@
   const planeSolid=(s,b)=>`M2.8 11L21.2 2.8L16.5 21.2L10.8 14.4L2.8 11Z`;
   const crease=(s,b)=>`M11.2 14.2L14.4 10.1`;
   const creaseSolid=(s,b)=>P([[10.4,14.7],[13.7,10.5],[15,11.1],[11.8,15.6]],s?0:.25);
-  icon({name:'send',src:'own',keys:'send, launch, deliver, paper, plane, transmit, share, message',parts:[
-    {line:plane,body:plane,solid:planeSolid},
-    {tone:2,line:crease,solid:creaseSolid}
-  ]});
 }
 {
   const card=(s,b)=>box(b?3.5:3.9,b?4.2:4.5,b?20.5:20.1,b?19.8:19.5,s?0:2.5);
@@ -76,11 +72,6 @@
   const lensSolid=(s,b)=>C(12,13.2,b?2.75:2.55);
   const top=(s,b)=>box(7,4.2,12.5,7.5,s?0:1);
   const topSolid=(s,b)=>box(6.7,3.8,12.8,7.8,s?0:1);
-  icon({name:'camera',src:'own',keys:'camera, photo, lens, picture, image, capture, video, record',parts:[
-    {line:body,body,solid:bodySolid,cuts:[{d:window}]},
-    {tone:2,line:lens,solid:lensSolid,cuts:[{d:(s,b)=>C(12,13.2,b?.95:1.05)}]},
-    {line:top,solid:topSolid}
-  ]});
 }
 {
   const frame = (s, b) => box(3.25, b ? 7.5 : 7, 20.75, b ? 16.5 : 17, s ? 0 : 3);
@@ -98,10 +89,6 @@
   const keys = (s, b) => [key(4.25, 9.75, s, b), key(10.25, 5.25, s, b), key(16.25, 9.75, s, b)].join('');
   const keySolids = (s, b) => [key(4.25, 9.75, s, b), key(10.25, 5.25, s, b), key(16.25, 9.75, s, b)].join('');
   const centers = (x, y, r) => C(x, y, r);
-  icon({ name: 'macro', src: 'own', keys: 'macro, keyboard, shortcut, keys, sequence, record, automation, command', parts: [
-    { line: keys, body: keys, solid: keySolids, cuts: [{ d: (s, b) => centers(6, 11.5, b ? .75 : .85) }, { d: (s, b) => centers(12, 7, b ? .75 : .85) }, { d: (s, b) => centers(18, 11.5, b ? .75 : .85) }] },
-    { tone: 2, line: (s, b) => C(12, 18.25, b ? 1.9 : 1.6), solid: (s, b) => C(12, 18.25, b ? 2.05 : 1.8) }
-  ] });
 }
 {
   const screen = (s, b) => box(b ? 3.25 : 3.6, b ? 2.75 : 3.1, b ? 20.75 : 20.4, b ? 21.25 : 20.9, s ? 0 : 3);
@@ -155,10 +142,6 @@
     for (let i = 0; i < 8; i++) { const a = (-90 + i * 45) * Math.PI / 180, r = i % 2 ? inner : outer; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
     return P(pts, s ? 0 : .45);
   };
-  icon({ name: 'sparkles', src: 'own', keys: 'sparkles, sparkle, bright, shine, star, glint, magic, highlight', parts: [
-    { line: star, body: star, solid: star },
-    { tone: 2, line: little, solid: little }
-  ] });
 }
 {
   const cropCorners = (s, b) => {
@@ -296,10 +279,6 @@
   const traySolid=(s,b)=>`M3.5 12.5V17Q3.5 20.5 7 20.5H17Q20.5 20.5 20.5 17V12.5`;
   const arrow=(s,b)=>`M12 3V15M8.5 11.5L12 15L15.5 11.5`;
   const arrowSolid=(s,b)=>`M10.8 3H13.2V12.1L15.2 10.1L16.9 11.8L12 16.7L7.1 11.8L8.8 10.1L10.8 12.1Z`;
-  icon({name:'minimize',src:'own',keys:'minimize, lower, hide, window, tray, dock, store, collapse',parts:[
-    {line:tray,body:tray,solid:traySolid},
-    {tone:2,line:arrow,solid:arrowSolid}
-  ]});
 }
 /* Status and security, measured from the sign, hardware and face of each object. */
 {
@@ -359,10 +338,6 @@
   const shield=(s,b)=>`M12 ${b?3.1:3.5}L${b?19.5:19.1} 6.4V12Q19.1 18 ${b?12:12} 21Q4.9 18 4.9 12V6.4Z`;
   const shieldSolid=(s,b)=>`M12 2.7L20 6V12Q20 18.4 12 21.4Q4 18.4 4 12V6Z`;
   const field=(s,b)=>`M12 6.1L16.8 8.1V12Q16.8 15.8 12 18.3Q7.2 15.8 7.2 12V8.1Z`;
-  icon({name:'shield',src:'own',keys:'shield, protect, security, safety, defense, secure, guard, privacy',parts:[
-    {line:shield,body:shield,solid:shieldSolid,cuts:[{d:field}]},
-    {tone:2,line:(s,b)=>`M9 11.5L11.2 13.7L15.2 9.7`,solid:(s,b)=>`M8.6 11.4L11.2 14L15.5 9.5L16.8 10.8L11.2 16.4L7.3 12.5Z`}
-  ]});
 }
 {
   const shield=(s,b)=>`M12 3.2L19.3 6.2V11.8Q19.3 17.8 12 20.8Q4.7 17.8 4.7 11.8V6.2Z`;
@@ -403,10 +378,4 @@
   const dateSolids = (s, b) => C(7.4, 12.2, b ? 1.45 : 1.3) + C(16.6, 12.2, b ? 1.45 : 1.3);
   const arrow = (s, b) => `M12 10.4V16M9.7 13.8L12 16.1L14.3 13.8`;
   const arrowSolid = (s, b) => `M10.9 10.2H13.1V13.6L14.2 12.5L15.8 14.1L12 17.9L8.2 14.1L9.8 12.5L10.9 13.6Z`;
-  icon({ name: 'calendar-arrow-down', src: 'own', keys: 'calendar, date, schedule, day, download, downward, time, reminder', parts: [
-    { line: frame, body: frame, solid: frameSolid, cuts: [{ d: opening }] },
-    { tone: 2, line: (s, b) => header(s, b) + rings(s, b), solid: (s, b) => headerSolid(s, b) + ringsSolid(s, b) },
-    { line: dates, body: dates, solid: dateSolids },
-    { tone: 2, line: arrow, solid: arrowSolid }
-  ] });
 }

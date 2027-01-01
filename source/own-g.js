@@ -14,12 +14,6 @@
     {line:'M4 14H20M5 17A7.5 2.5 0 0 0 19 17',body:'M4 14H20M5 17A7.5 2.5 0 0 0 19 17',solid:'M4 14H20V15Q20 19.5 12 19.5Q4 19.5 4 15Z'},
     {tone:2,tones:['duotone'],line:'M6 14H18',body:'M6 14H18',solid:'M5.5 13.5H18.5V15.5H5.5Z'}
   ]});
-  icon({name:'drawer',src:'own',keys:'cabinet, drawer, storage, furniture, handle, wood',parts:[
-    {line:'M5 3.5H19V20.5H5Z',body:'M5 3.5H19V20.5H5Z',solid:framed(4.5,3,19.5,21,1.5)},
-    {line:'M6.5 5.5H17.5V10.5H6.5ZM6.5 13.5H17.5V18.5H6.5Z',body:'M6.5 5.5H17.5V10.5H6.5ZM6.5 13.5H17.5V18.5H6.5Z',solid:sharp=>framed(6,5,18,11,1)(sharp)+framed(6,13,18,19,1)(sharp)},
-    {line:'M11 8H13M11 16H13',body:'M11 8H13M11 16H13',solid:bar(10.5,7.5,13.5,8.5)+bar(10.5,15.5,13.5,16.5)},
-    {tone:2,tones:['duotone'],line:'M6.5 11.5H17.5',body:'M6.5 11.5H17.5',solid:bar(6,11,18,12)}
-  ]});
 }
 {
   const dot = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
@@ -73,12 +67,6 @@
   const panelSolid = (sharp,bold) => roundBox(5.4,6.4,11.1,17.6,sharp ? 0 : 1.2);
   const panelMarks = `M7 9.5H9.5M7 12H9.5M7 14.5H9.5`;
   const panelMarksSolid = bar(6.5,9,10,10)+bar(6.5,11.5,10,12.5)+bar(6.5,14,10,15);
-  icon({name:'side-drawer',src:'own',keys:'side, drawer, panel, screen, layout, window',parts:[
-    {line:screen,body:screen,solid:screenSolid},
-    {tone:2,line:panel,body:panel,solid:panelSolid,cuts:[{d:panelMarksSolid}]},
-    {line:'M11.1 6.5V17.5',body:'M11.1 6.5V17.5',solid:bar(10.65,6.5,11.55,17.5,.4)},
-    {line:panelMarks,body:panelMarks,style:'line'}
-  ]});
 }
 {
   const bar = (x, y, X, Y, r = .75) => `M${x+r} ${y}H${X-r}Q${X} ${y} ${X} ${y+r}V${Y-r}Q${X} ${Y} ${X-r} ${Y}H${x+r}Q${x} ${Y} ${x} ${Y-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
@@ -95,10 +83,8 @@
   icon({name:'menu-short-long',src:'own',keys:'menu, short, long, right aligned, navigation, options',parts:combo(shortLong,bar(14.5,4.75,20.5,7.25)+bar(9.5,10.75,20.5,13.25)+bar(3.5,16.75,20.5,19.25),row(15,6,20),bar(14.5,4.75,20.5,7.25))});
   const wave = `M3.5 7Q6 4 8.5 7T13.5 7T18.5 7T20.5 7M3.5 12Q6 9 8.5 12T13.5 12T18.5 12T20.5 12M3.5 17Q6 14 8.5 17T13.5 17T18.5 17T20.5 17`;
   const waveSolid = `M3.5 6.2Q6 3.2 8.5 6.2T13.5 6.2T18.5 6.2T20.5 6.2V7.8Q18.5 7.8 17.3 7T13.5 7.8T9.7 7T3.5 7.8Z M3.5 11.2Q6 8.2 8.5 11.2T13.5 11.2T18.5 11.2T20.5 11.2V12.8Q18.5 12.8 17.3 12T13.5 12.8T9.7 12T3.5 12.8Z M3.5 16.2Q6 13.2 8.5 16.2T13.5 16.2T18.5 16.2T20.5 16.2V17.8Q18.5 17.8 17.3 17T13.5 17.8T9.7 17T3.5 17.8Z`;
-  icon({name:'menu-wave',src:'own',keys:'menu, wave, wavy, lines, navigation, options',parts:combo(wave,waveSolid,'M3.5 7Q6 4 8.5 7T13.5 7T18.5 7T20.5 7',`M3.5 6.2Q6 3.2 8.5 6.2T13.5 6.2T18.5 6.2T20.5 6.2V7.8Q18.5 7.8 17.3 7T13.5 7.8T9.7 7T3.5 7.8Z`)});
   const zig = `M3.5 6L7 8L10.5 4.5L14 8L17.5 4.5L20.5 6M3.5 12L7 14L10.5 10.5L14 14L17.5 10.5L20.5 12M3.5 18L7 20L10.5 16.5L14 20L17.5 16.5L20.5 18`;
   const zigSolid = `M3 5.4L6.8 7.55L10.3 4L14 7.5L17.3 4L21 5.4L20 7.2L17.7 6.2L14 9.7L10.6 6.4L7.2 9.8L3.5 7.7Z M3 11.4L6.8 13.55L10.3 10L14 13.5L17.3 10L21 11.4L20 13.2L17.7 12.2L14 15.7L10.6 12.4L7.2 15.8L3.5 13.7Z M3 17.4L6.8 19.55L10.3 16L14 19.5L17.3 16L21 17.4L20 19.2L17.7 18.2L14 21.7L10.6 18.4L7.2 21.8L3.5 19.7Z`;
-  icon({name:'menu-zigzag',src:'own',keys:'menu, zigzag, angular, lines, navigation, options',parts:combo(zig,zigSolid,'M3.5 6L7 8L10.5 4.5','M3 5.4L6.8 7.55L10.3 4L14 7.5L10.6 12.4L7.2 9.8L3.5 7.7Z')});
   const dots = `M12 4.5A1.5 1.5 0 1 0 12 7.5A1.5 1.5 0 1 0 12 4.5ZM12 10.5A1.5 1.5 0 1 0 12 13.5A1.5 1.5 0 1 0 12 10.5ZM12 16.5A1.5 1.5 0 1 0 12 19.5A1.5 1.5 0 1 0 12 16.5Z`;
   const dotsSolid = `M12 3.5A2.5 2.5 0 1 0 12 8.5A2.5 2.5 0 1 0 12 3.5ZM12 9.5A2.5 2.5 0 1 0 12 14.5A2.5 2.5 0 1 0 12 9.5ZM12 15.5A2.5 2.5 0 1 0 12 20.5A2.5 2.5 0 1 0 12 15.5Z`;
   icon({name:'more-vertical',src:'own',keys:'more, vertical, dots, actions, options, overflow',parts:combo(dots,dotsSolid,'M12 10.5A1.5 1.5 0 1 0 12 13.5A1.5 1.5 0 1 0 12 10.5','M12 9.5A2.5 2.5 0 1 0 12 14.5A2.5 2.5 0 1 0 12 9.5')});

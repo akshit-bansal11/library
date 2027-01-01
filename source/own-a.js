@@ -182,13 +182,7 @@
     [[[2.25, 19.5], [7.25, 4.5], [12.25, 19.5]], [[4, 14.5], [10.5, 14.5]]],
     [[[15.25, 19.5], [18.5, 10.25], [21.75, 19.5]], [[16.5, 16.5], [20.5, 16.5]]], 3, 2.6));
   const bowl = (x, y, r) => [{ line: C(x, y, r), body: C(x, y, r), solid: C(x, y, r), width: 2.6, tone: 2 }];
-  add('case-sensitive', 'case sensitive, match, capital, small, letters, search',
-    word([[[2.25, 19.5], [7, 4.5], [11.75, 19.5]]], [[[3.9, 14.5], [10.1, 14.5]]]),
-    bowl(17.5, 16, 3.5), S('M21 11.5V19.75', 2, 2.6));
   const Bee = 'M13.75 4.5H17a3.5 3.5 0 0 1 0 7H13.75ZM13.75 11.5H17.5a4 4 0 0 1 0 8H13.75Z';
-  add('case-upper', 'uppercase, capitals, caps, letters, text, transform',
-    word([[[2.25, 19.5], [6.75, 5.25], [11.25, 19.5]]], [[[3.75, 14.5], [9.75, 14.5]]]),
-    { line: Bee, body: Bee, solid: Bee, width: 2.6, tone: 2 });
   add('case-lower', 'lowercase, small letters, text, transform, letters, type',
     bowl(6.25, 15.75, 3.75), S('M10 11V19.75', 2, 2.6), bowl(18, 15.75, 3.75).map(p => ({ ...p, tone: 1 })), S('M14.25 4.25V19.75', 1, 2.6));
   const rows = (...r) => r.map(([x, y, X]) => [[x, y], [X, y]]);
