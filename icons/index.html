@@ -564,6 +564,18 @@ function nearestLine(subs, s) {
   }
   return best;
 }
+/* An end that meets nothing keeps 2.5 from every other line: it is drawn back by 1.2 at most (ICON-RULES.md 8). */
+function spaceEnd(subs, s) {
+  const near = nearestLine(subs, s).d;
+  if (near <= .02 || near >= 2.5) return;
+  const others = subs.filter(o => o !== s && o.len >= .1);
+  let back = 0;
+  for (let i = s.pts.length - 2; i > 0; i--) {
+    back += hypot(s.pts[i + 1], s.pts[i]);
+    if (back > 1.2 || s.len - back < Math.max(2, s.len * .6)) return;
+    if (others.every(o => nearestOn(o.pts, s.pts[i]).d >= 2.5)) { cutAt(s, s.at[i][0], s.at[i][1], s.pts[i]); return; }
+  }
+}
 function mendEnd(subs, s, max) {
   const E = endOf(s), near = nearestLine(subs, s);
   if (near.d <= .02) return;
@@ -627,6 +639,7 @@ function mend(paths, max = 1.6, free = []) {
     }
   }));
   ends();
+  if (max > 1) loose.forEach(s => { spaceEnd(subs, s); reverse(s); spaceEnd(subs, s); reverse(s); });
   return paths.map((d, i) => { const out = toPath(groups[i]); return out === before[i] ? d : out; });
 }
 /* The ends that are still wrong: 0.02 to 2.5 away from the nearest line. Returns { d, p }. */
@@ -25866,11 +25879,11 @@ const X7B = (() => {
    Counters run against the outline, so that the duo fill leaves them open. */
 {
   const oval = (x, y, a, b) => `M${n(x - a)} ${y}a${a} ${b} 0 1 0 ${n(2 * a)} 0a${a} ${b} 0 1 0 ${n(-2 * a)} 0Z`;
-  /* Line styles: one line of the style's weight, as written with a pen, x 7 to 17, y 3.5 to 20.5; duo fills the field it encloses.
+  /* Line styles: one line of the style's weight, as written with a pen, x 7 to 17, y 3.5 to 20.5; duo has a soft tile behind the figure.
      Solid: the thick figure. */
   const figure = (name, word, digit, pen, field, d, strong) => icon({
     name, src: 'own', keys: `${word}, ${digit}, number, digit, figure, numeral, count, maths`,
-    parts: [{ style: 'line', line: pen, body: field }, { style: 'solid', solid: d }, { tone: 2, style: 'solid', tones: ['duotone'], solid: strong }]
+    parts: [{ style: 'line', line: pen, body: s => box(3, 3, 21, 21, s ? 0 : 3.5) }, { style: 'solid', solid: d }, { tone: 2, style: 'solid', tones: ['duotone'], solid: strong }]
   });
   figure('number-zero', 'zero', 0, 'M7 8.5A5 5 0 0 1 17 8.5V15.5A5 5 0 0 1 7 15.5Z', 'M7 8.5A5 5 0 0 1 17 8.5V15.5A5 5 0 0 1 7 15.5Z',
     'M6.25 9.25A5.75 5.75 0 0 1 17.75 9.25V14.75A5.75 5.75 0 0 1 6.25 14.75ZM9.65 9.25V14.75A2.35 2.35 0 0 0 14.35 14.75V9.25A2.35 2.35 0 0 0 9.65 9.25Z',
