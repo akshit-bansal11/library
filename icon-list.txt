@@ -85,6 +85,7 @@ trash-full|Files|R:full
 text|Text and code|O
 text-size|Text and code|O
 text-sparkle|Text and code|R:screenshot-letter
+text-cursor|Text and code|O
 case-sensitive|Text and code|O
 case-upper|Text and code|O
 case-lower|Text and code|O
@@ -173,6 +174,8 @@ menu-fullscreen|Layout and windows|O
 radial-menu|Layout and windows|O
 bottom-sheet|Layout and windows|O
 push-panel|Layout and windows|O
+flip-card|Layout and windows|O
+blueprint|Layout and windows|O
 chevron-left|Arrows|O
 chevron-right|Arrows|O
 chevron-down|Arrows|O
@@ -229,6 +232,8 @@ image-play|Photo and video|O
 video|Photo and video|O
 film|Photo and video|O
 clapperboard|Photo and video|O
+before-after|Photo and video|O
+halftone|Photo and video|O
 sun|Weather and time|O
 sunrise|Weather and time|A:sunrise
 moon|Weather and time|O
@@ -298,6 +303,7 @@ location|Places and travel|O
 location-off|Places and travel|O
 map|Places and travel|O
 map-location|Places and travel|O
+contour-map|Places and travel|O
 route|Places and travel|O
 compass|Places and travel|O
 footprints|Places and travel|O
@@ -403,6 +409,11 @@ drawer|Tools and objects|O
 blinds|Tools and objects|O
 stamp|Tools and objects|O
 ruler|Tools and objects|O
+dice|Tools and objects|O
+abacus|Tools and objects|O
+newtons-cradle|Tools and objects|O
+spotlight|Tools and objects|O
+confetti|Tools and objects|O
 circle|Shapes and counting|O
 dot|Shapes and counting|O
 equal|Shapes and counting|O
@@ -411,12 +422,14 @@ tally-1|Shapes and counting|O
 tally-2|Shapes and counting|O
 pyramid|Shapes and counting|O
 cuboid|Shapes and counting|O
+crosshair|Shapes and counting|O
 flame|Nature|O
 apple|Nature|O
 snail|Nature|O
 turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
+planet|Nature|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
@@ -711,7 +724,6 @@ jcode|AI logos|S:jcode-light.svg
 kimi|AI logos|S:kimi-icon.svg
 biomejs|Code logos|S:biomejs.svg
 bitwarden|Code logos|S:bitwarden.svg
-d3|Code logos|S:D3.svg
 technical-communication-suite|Adobe logos|S:technical-communication-suite.svg
 devin|AI logos|S:devin.svg
 designali|Design logos|S:designali.svg

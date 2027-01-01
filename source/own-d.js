@@ -261,7 +261,7 @@
   }
   {
     const moon = 'M11 4.5A8 8 0 1 0 19.25 14.5A6.75 6.75 0 0 1 11 4.5Z';
-    const star = poly([[17.5, 3.5], [18.75, 6], [21.25, 7], [18.75, 8.25], [17.5, 10.75], [16.25, 8.25], [13.75, 7], [16.25, 6]], .4);
+    const star = poly([[17, 3.5], [18.25, 6], [20.5, 7], [18.25, 8.25], [17, 10.75], [15.75, 8.25], [13.25, 7], [15.75, 6]], .4);
     add('moon', 'moon, night, crescent, dark, sleep, theme, star',
       shape(moon, moon), { line: star, fill: star, solid: star, tone: 2 });
   }

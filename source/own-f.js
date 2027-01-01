@@ -81,96 +81,105 @@
   }
 }
 
-/* Eight general purpose symbols, measured from their physical forms. */
+/* Eight general icons, constructed from measured object parts. */
 {
   const stroke = (...p) => p.map(q => L(...q)).join('');
-  const frame = (x, y, X, Y, r) => (sharp, bold) => box(x, y, X, Y, sharp ? 0 : r);
-  const circleHole = (x, y, r) => `M${x-r} ${y}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0Z`;
 
-  { /* A small sun and a separate crescent share a balanced diagonal. */
-    const rays = stroke([[7, 2.75], [7, 4]], [[7, 10], [7, 11.25]], [[1.75, 7], [3, 7]], [[11, 7], [12.25, 7]], [[3.3, 3.3], [4.2, 4.2]], [[9.8, 9.8], [10.7, 10.7]], [[9.8, 4.2], [10.7, 3.3]], [[3.3, 10.7], [4.2, 9.8]]);
-    const moon = (sharp, bold) => 'M18.6 12.1A5.5 5.5 0 1 0 18.6 20.9A4.5 4.5 0 0 1 18.6 12.1Z';
-    icon({ name: 'day-night', src: 'own', keys: 'day, night, sun, moon, weather, time, cycle, sky', parts: [
-      { line: C(7, 7, 3), body: C(7, 7, 3), solid: C(7, 7, 3.25), tone: 2 },
-      { line: rays, solid: rays, width: 1.7 },
-      { line: moon, body: moon, solid: moon, tone: 1 }
+  { /* A die shows a diagonal throw of three pips and the opposite single pip. */
+    const shell = (sharp, bold) => box(bold ? 3.1 : 3.5, bold ? 3.1 : 3.5, bold ? 20.9 : 20.5, bold ? 20.9 : 20.5, sharp ? 0 : bold ? 2.4 : 2.75);
+    const inner = (sharp) => box(6, 6, 18, 18, sharp ? 0 : 1.5);
+    const pips = C(7.5, 7.5, 1.15) + C(12, 12, 1.15) + C(16.5, 16.5, 1.15) + C(16.5, 7.5, 1.15);
+    icon({ name: 'dice', src: 'own', keys: 'dice, die, chance, games, roll, random, pips, play', parts: [
+      { line: shell, body: shell, solid: shell, cuts: [{ d: inner }], tone: 1 },
+      { line: pips, body: pips, solid: pips, tone: 2 }
     ] });
   }
 
-  { /* Four rising measured points form a compact data trace. */
-    const trace = stroke([[3.5, 16.5], [7.5, 13.5]], [[7.5, 13.5], [11.5, 15]], [[11.5, 15], [16, 8.5]], [[16, 8.5], [20.5, 6.5]]);
-    const dots = C(3.5, 16.5, .8) + C(7.5, 13.5, .8) + C(11.5, 15, .8) + C(16, 8.5, .8) + C(20.5, 6.5, .8);
-    icon({ name: 'sparkline', src: 'own', keys: 'sparkline, data, chart, points, values, trend, graph, analytics', parts: [
-      { line: trace, solid: trace, width: 2.1 },
+  { /* Three rails carry paired counting beads inside a compact frame. */
+    const frame = (sharp, bold) => box(bold ? 3.1 : 3.5, bold ? 4.1 : 4.5, bold ? 20.9 : 20.5, bold ? 19.9 : 19.5, sharp ? 0 : bold ? 2.2 : 2.5);
+    const rails = stroke([[5.5, 8], [18.5, 8]], [[5.5, 12], [18.5, 12]], [[5.5, 16], [18.5, 16]]);
+    const beads = C(8, 8, 1.35) + C(13, 8, 1.35) + C(10, 12, 1.35) + C(15, 12, 1.35) + C(7, 16, 1.35) + C(12, 16, 1.35);
+    icon({ name: 'abacus', src: 'own', keys: 'abacus, count, beads, number, calculate, arithmetic, tool, game', parts: [
+      { line: frame, body: frame, solid: frame, cuts: [{ d: (sharp) => box(6, 7, 18, 17, sharp ? 0 : .75) }], tone: 1 },
+      { line: rails, solid: rails, width: 1.6, tone: 1 },
+      { line: beads, body: beads, solid: beads, tone: 2 }
+    ] });
+  }
+
+  { /* Five hanging balls meet on a shared impact line above their feet. */
+    const supports = stroke([[4, 4], [20, 4]], [[4, 4], [6, 13.25]], [[20, 4], [18, 13.25]]);
+    const balls = C(6, 15.25, 2) + C(9, 15.25, 2) + C(12, 15.25, 2) + C(15, 15.25, 2) + C(18, 15.25, 2);
+    const suspension = stroke([[6, 4], [6, 13.25]], [[9, 4], [9, 13.25]], [[12, 4], [12, 13.25]], [[15, 4], [15, 13.25]], [[18, 4], [18, 13.25]]);
+    const base = stroke([[4, 18.75], [20, 18.75]], [[6, 18.75], [6, 20]], [[18, 18.75], [18, 20]], [[4.5, 20], [19.5, 20]]);
+    icon({ name: 'newtons-cradle', src: 'own', keys: 'newton, cradle, swinging, balls, pendulum, physics, motion, balance', parts: [
+      { line: supports, solid: supports, width: 1.5, tone: 1 },
+      { line: suspension, solid: suspension, width: 1.5, tone: 1 },
+      { line: balls, body: balls, solid: balls, tone: 2 },
+      { line: base, solid: base, width: 1.6, tone: 1 }
+    ] });
+  }
+
+  { /* A compact lamp head aims a widening pool of light toward the floor. */
+    const beam = (sharp) => P([[8, 8], [16, 8], [21, 19], [3, 19]], sharp ? 0 : .75);
+    const housing = (sharp, bold) => P([[7, 3.5], [17, 3.5], [18.5, 7.5], [5.5, 7.5]], sharp ? 0 : bold ? 1 : 1.25);
+    const neck = stroke([[12, 7.5], [12, 10]], [[8, 19.75], [16, 19.75]]);
+    icon({ name: 'spotlight', src: 'own', keys: 'spotlight, stage, lamp, beam, lighting, theatre, show, light', parts: [
+      { line: beam, body: beam, solid: beam, tone: 1 },
+      { line: housing, body: housing, solid: housing, tone: 2 },
+      { line: neck, solid: neck, width: 1.8, tone: 2 }
+    ] });
+  }
+
+  { /* Three differently sized paper pieces and two curled streamers mark a party. */
+    const papers = (sharp) => box(4, 4, 7.5, 7.5, sharp ? 0 : .5) + box(15.5, 5.5, 19, 9, sharp ? 0 : .5) + P([[9, 16], [12, 14.5], [14.5, 17], [12, 20]], sharp ? 0 : .5);
+    const ribbons = stroke([[5, 13], [7, 11], [8.5, 13]], [[17, 14], [19, 12], [20, 14]]);
+    const dots = C(10, 5, .85) + C(13, 8, .85) + C(6, 18, .85) + C(18, 19, .85);
+    icon({ name: 'confetti', src: 'own', keys: 'confetti, celebrate, party, paper, streamers, festive, fun, event', parts: [
+      { line: papers, body: papers, solid: papers, tone: 1 },
+      { line: ribbons, solid: ribbons, width: 1.7, tone: 2 },
       { line: dots, body: dots, solid: dots, tone: 2 }
     ] });
   }
 
-  { /* Four connected samples rise from low left to high right. */
-    const trace = stroke([[3, 18.5], [8, 14.5]], [[8, 14.5], [12.5, 15.5]], [[12.5, 15.5], [20, 6.5]]);
-    const arrow = stroke([[15.5, 6.5], [20, 6.5], [20, 11]]);
-    icon({ name: 'trend-up', src: 'own', keys: 'trend, up, rise, growth, values, chart, increase, analytics', parts: [
-      { line: trace, solid: trace, width: 2.2 },
-      { line: arrow, solid: arrow, width: 2.2, tone: 2 }
+  { /* A round world is crossed by a broad, tilted orbital band. */
+    const globe = C(12, 12, 6.3);
+    const orbit = (sharp, bold) => P([[2.75, 11.4], [5, 8.5], [19.25, 12.6], [17, 15.5]], sharp ? 0 : bold ? .6 : 1);
+    const meridian = (sharp, bold) => `M12 ${bold ? 5.6 : 5.7}C${bold ? 7.5 : 7.2} 8.2 ${bold ? 7.5 : 7.2} 15.8 12 ${bold ? 18.4 : 18.3}`;
+    const equator = L([6, 12], [18, 12]);
+    icon({ name: 'planet', src: 'own', keys: 'planet, space, orbit, ring, world, astronomy, sphere, nature', parts: [
+      { line: globe, body: globe, solid: globe, tone: 1 },
+      { line: meridian, solid: meridian, width: 1.5, tone: 2 },
+      { line: equator, solid: equator, width: 1.2, tone: 2 },
+      { line: orbit, body: orbit, solid: orbit, tone: 2 }
     ] });
   }
 
-  { /* A descending value trace ends in a downward angled terminal. */
-    const trace = stroke([[3, 6.5], [8, 10.5]], [[8, 10.5], [12.5, 9.5]], [[12.5, 9.5], [20, 18.5]]);
-    const arrow = stroke([[15.5, 18.5], [20, 18.5], [20, 14]]);
-    icon({ name: 'trend-down', src: 'own', keys: 'trend, down, fall, decline, values, chart, decrease, analytics', parts: [
-      { line: trace, solid: trace, width: 2.2 },
-      { line: arrow, solid: arrow, width: 2.2, tone: 2 }
+  { /* Two picture windows flank a measured central comparison rule. */
+    const left = (sharp, bold) => box(bold ? 2.8 : 3.2, 5, bold ? 7.8 : 7.6, 19, sharp ? 0 : bold ? 1.5 : 1.8);
+    const right = (sharp, bold) => box(bold ? 16.2 : 16.4, 5, bold ? 21.2 : 20.8, 19, sharp ? 0 : bold ? 1.5 : 1.8);
+    const leftScene = (sharp) => C(5.5, 8.5, .8) + P([[4.25, 16], [5.5, 12], [6.75, 16]], sharp ? 0 : .35);
+    const rightScene = (sharp) => C(18.5, 8.5, .8) + P([[17.25, 16], [18.5, 12], [19.75, 16]], sharp ? 0 : .35);
+    const divider = stroke([[12, 3.25], [12, 20.75]]);
+    icon({ name: 'before-after', src: 'own', keys: 'before, after, compare, pictures, divider, photo, video, review', parts: [
+      { line: left, body: left, solid: left, cuts: [{ d: (sharp) => box(4.15, 7, 6.85, 17, sharp ? 0 : .75) }], tone: 1 },
+      { line: right, body: right, solid: right, cuts: [{ d: (sharp) => box(17.15, 7, 19.85, 17, sharp ? 0 : .75) }], tone: 1 },
+      { line: leftScene, solid: leftScene, tone: 2 },
+      { line: rightScene, solid: rightScene, tone: 2 },
+      { line: divider, solid: divider, width: 1.7, tone: 2 }
     ] });
   }
 
-  { /* Three separate number drums sit inside a narrow rectangular case. */
-    const caseLine = frame(2.75, 6.25, 21.25, 17.75, 2);
-    const caseSolid = (sharp) => box(2.5, 6, 21.5, 18, sharp ? 0 : 2.25);
-    const windows = (sharp) => box(4.25, 8, 9, 16, sharp ? 0 : .75) + box(10.5, 8, 15.25, 16, sharp ? 0 : .75) + box(16.75, 8, 19.75, 16, sharp ? 0 : .75);
-    const cuts = (sharp) => box(5.25, 9, 8, 15, sharp ? 0 : .35) + box(11.5, 9, 14.25, 15, sharp ? 0 : .35) + box(17.75, 9, 18.75, 15, sharp ? 0 : .35);
-    const digits = stroke([[6.25, 12], [7, 11]], [[12.5, 11], [13.25, 12], [12.5, 13]], [[18.25, 11], [18.25, 13]]);
-    const seam = stroke([[4.25, 12], [19.75, 12]]);
-    icon({ name: 'odometer', src: 'own', keys: 'odometer, number, wheels, counter, distance, digits, meter, travel', parts: [
-      { line: caseLine, body: caseLine, solid: caseSolid, cuts: [{ d: cuts }] },
-      { line: seam, solid: seam, width: 1.3 },
-      { line: digits, solid: digits, width: 1.8, tone: 2 }
-    ] });
-  }
-
-  { /* A ticket has clipped shoulders, a central tear line, and two punched holes. */
-    const ticket = (sharp, bold) => P([[5, 4], [19, 4], [19, 8], [21, 9.25], [21, 14.75], [19, 16], [19, 20], [5, 20], [5, 16], [3, 14.75], [3, 9.25], [5, 8]], sharp ? 0 : 1.2);
-    const punched = C(7.5, 12, .8) + C(16.5, 12, .8);
-    const perforation = stroke([[12, 6], [12, 8]], [[12, 10], [12, 12]], [[12, 14], [12, 16]], [[12, 18], [12, 18.5]]);
-    icon({ name: 'ticket', src: 'own', keys: 'ticket, event, travel, entry, pass, booking, perforation, fare', parts: [
-      { line: ticket, body: ticket, solid: ticket, cuts: [{ d: punched }] },
-      { line: perforation, solid: perforation, width: 1.5 },
-      { line: C(7.5, 12, .8) + C(16.5, 12, .8), solid: C(7.5, 12, 1) + C(16.5, 12, 1), tone: 2 }
-    ] });
-  }
-
-  { /* A broad stamp head, narrow neck, and flared hand grip stack on one axis. */
-    const head = frame(3.5, 15.5, 20.5, 20.75, 1.25);
-    const grip = (sharp, bold) => P([[7, 14.5], [8, 11], [8, 9], [10, 7], [14, 7], [16, 9], [16, 11], [17, 14.5]], sharp ? 0 : 1);
-    const handleInset = (sharp) => box(10.25, 9, 13.75, 12, sharp ? 0 : .5);
-    const pad = stroke([[5.5, 18], [18.5, 18]]);
-    icon({ name: 'stamp', src: 'own', keys: 'stamp, rubber, handle, ink, office, mark, tool, seal', parts: [
-      { line: head, body: head, solid: head },
-      { line: grip, body: grip, solid: grip, cuts: [{ d: handleInset }], tone: 1 },
-      { line: pad, solid: pad, width: 1.7, tone: 2 }
-    ] });
-  }
-
-  { /* A long straightedge carries a numbered edge and alternating depth marks. */
-    const body = frame(3.25, 7.25, 20.75, 16.75, 1.5);
-    const bodySolid = (sharp) => box(3, 7, 21, 17, sharp ? 0 : 1.75);
-    const window = (sharp) => box(5, 9, 19, 15, sharp ? 0 : .5);
-    const ticks = stroke([[6, 9], [6, 12]], [[8.5, 9], [8.5, 10.5]], [[11, 9], [11, 12]], [[13.5, 9], [13.5, 10.5]], [[16, 9], [16, 12]], [[18, 9], [18, 10.5]]);
-    const baseline = stroke([[5, 13.5], [19, 13.5]]);
-    icon({ name: 'ruler', src: 'own', keys: 'ruler, measure, length, scale, inches, marks, tool, distance', parts: [
-      { line: body, body, solid: bodySolid, cuts: [{ d: window }] },
-      { line: ticks, solid: ticks, width: 1.6, tone: 2 },
-      { line: baseline, solid: baseline, width: 1.2 }
+  { /* A folded corner and offset backing give the card a clear reverse side. */
+    const back = (sharp) => box(6, 3.5, 20, 18.5, sharp ? 0 : 1.5);
+    const backSolid = stroke([[6, 3.5], [20, 3.5], [20, 18.5]]);
+    const front = (sharp, bold) => P([[3.5, 7], [14.5, 7], [18, 10.5], [18, 20], [3.5, 20]], sharp ? 0 : bold ? 1.5 : 1.8);
+    const fold = P([[14.5, 7], [14.5, 10.5], [18, 10.5]]);
+    const mark = stroke([[6, 12], [12, 12]], [[6, 15], [10, 15]]);
+    icon({ name: 'flip-card', src: 'own', keys: 'flip, card, turn, reverse, flashcard, study, page, layout', parts: [
+      { line: back, body: back, solid: backSolid, width: 2.5, tone: 1 },
+      { line: front, body: front, solid: front, cuts: [{ d: (sharp) => box(5.25, 8.75, 16.25, 18.25, sharp ? 0 : .75) }], tone: 2 },
+      { line: fold, solid: fold, width: 1.4, tone: 2 },
+      { line: mark, solid: mark, width: 1.6, tone: 2 }
     ] });
   }
 }
@@ -555,6 +564,165 @@
     icon({ name: 'passcode', src: 'own', keys: 'passcode, code, hidden, digits, password, secure, access, pin', parts: [
       { line: panel, body: panel, solid: panel, cuts: [{ d: inset }] },
       { line: bullets, body: bullets, solid: bullets, tone: 2 }
+    ] });
+  }
+}
+
+/* Eight general purpose symbols, measured from their physical forms. */
+{
+  const stroke = (...p) => p.map(q => L(...q)).join('');
+  const frame = (x, y, X, Y, r) => (sharp, bold) => box(x, y, X, Y, sharp ? 0 : r);
+  { /* A small sun and a separate crescent share a balanced diagonal. */
+    const moon = (sharp, bold) => 'M17.5 11.5C10.5 12.5 10.5 21 17.5 22C13.5 19.5 13.5 14 17.5 11.5Z';
+    icon({ name: 'day-night', src: 'own', keys: 'day, night, sun, moon, weather, time, cycle, sky', parts: [
+      { line: C(7, 7, 3), body: C(7, 7, 3), solid: C(7, 7, 3.25), tone: 2 },
+      { line: moon, body: moon, solid: moon, tone: 1 }
+    ] });
+  }
+
+  { /* Four rising measured points form a compact data trace. */
+    const trace = stroke([[3.5, 16.5], [7.5, 13.5]], [[7.5, 13.5], [11.5, 15]], [[11.5, 15], [16, 8.5]], [[16, 8.5], [20.5, 6.5]]);
+    const area = P([[3.5, 16.5], [7.5, 13.5], [11.5, 15], [16, 8.5], [20.5, 6.5], [20.5, 19], [3.5, 19]]);
+    const dots = C(3.5, 16.5, .8) + C(7.5, 13.5, .8) + C(11.5, 15, .8) + C(16, 8.5, .8) + C(20.5, 6.5, .8);
+    icon({ name: 'sparkline', src: 'own', keys: 'sparkline, data, chart, points, values, trend, graph, analytics', parts: [
+      { line: trace, body: area, solid: trace, width: 2.1 },
+      { line: dots, body: dots, solid: dots, tone: 2 }
+    ] });
+  }
+
+  { /* Four connected samples rise from low left to high right. */
+    const trace = stroke([[3, 18.5], [8, 14.5]], [[8, 14.5], [12.5, 15.5]], [[12.5, 15.5], [20, 6.5]]);
+    const area = P([[3, 18.5], [8, 14.5], [12.5, 15.5], [20, 6.5], [20, 20.5], [3, 20.5]]);
+    const arrow = stroke([[15, 6.5], [20, 6.5], [20, 11.5]]);
+    icon({ name: 'trend-up', src: 'own', keys: 'trend, up, rise, growth, values, chart, increase, analytics', parts: [
+      { line: trace, body: area, solid: trace, width: 2.2 },
+      { line: arrow, solid: arrow, width: 2.2, tone: 2 }
+    ] });
+  }
+
+  { /* A descending value trace ends in a downward angled terminal. */
+    const trace = stroke([[3, 6.5], [8, 10.5]], [[8, 10.5], [12.5, 9.5]], [[12.5, 9.5], [20, 18.5]]);
+    const area = P([[3, 6.5], [8, 10.5], [12.5, 9.5], [20, 18.5], [20, 3.5], [3, 3.5]]);
+    const arrow = stroke([[15, 18.5], [20, 18.5], [20, 13.5]]);
+    icon({ name: 'trend-down', src: 'own', keys: 'trend, down, fall, decline, values, chart, decrease, analytics', parts: [
+      { line: trace, body: area, solid: trace, width: 2.2 },
+      { line: arrow, solid: arrow, width: 2.2, tone: 2 }
+    ] });
+  }
+
+  { /* Three separate number drums sit inside a narrow rectangular case. */
+    const caseLine = frame(2.75, 6.25, 21.25, 17.75, 2);
+    const caseSolid = (sharp) => box(2.5, 6, 21.5, 18, sharp ? 0 : 2.25);
+    const window = (sharp) => box(4.75, 8, 19.25, 16, sharp ? 0 : .75);
+    const drums = stroke([[9.5, 8], [9.5, 16]], [[14.5, 8], [14.5, 16]]);
+    const digits = stroke([[6, 12], [7.25, 11]], [[11.5, 11], [12.5, 12], [11.5, 13]], [[17, 11], [17, 13]]);
+    icon({ name: 'odometer', src: 'own', keys: 'odometer, number, wheels, counter, distance, digits, meter, travel', parts: [
+      { line: caseLine, body: caseLine, solid: caseSolid, cuts: [{ d: window }] },
+      { line: drums + digits, solid: drums + digits, width: 1.8, tone: 2 }
+    ] });
+  }
+
+  { /* A ticket has clipped shoulders, a central tear line, and two punched holes. */
+    const ticket = (sharp, bold) => P([[5, 4], [19, 4], [19, 8], [21, 9.25], [21, 14.75], [19, 16], [19, 20], [5, 20], [5, 16], [3, 14.75], [3, 9.25], [5, 8]], sharp ? 0 : 1.2);
+    const punched = C(7, 12, 1.5) + C(17, 12, 1.5);
+    const perforation = stroke([[12, 6], [12, 7.5]], [[12, 10.5], [12, 12]], [[12, 15], [12, 16.5]]);
+    icon({ name: 'ticket', src: 'own', keys: 'ticket, event, travel, entry, pass, booking, perforation, fare', parts: [
+      { line: ticket, body: ticket, solid: ticket, cuts: [{ d: punched }] },
+      { line: punched, tones: ['normal', 'duotone'] },
+      { line: perforation, solid: perforation, width: 1.5, tone: 2 }
+    ] });
+  }
+
+  { /* A broad stamp head, narrow neck, and flared hand grip stack on one axis. */
+    const head = frame(3.5, 15.5, 20.5, 20.75, 1.25);
+    const grip = (sharp, bold) => P([[7, 11], [8, 9], [8, 7], [10, 5], [14, 5], [16, 7], [16, 9], [17, 11]], sharp ? 0 : 1);
+    const handleInset = (sharp) => box(10.25, 7, 13.75, 9, sharp ? 0 : .5);
+    const pad = stroke([[5.5, 18], [18.5, 18]]);
+    icon({ name: 'stamp', src: 'own', keys: 'stamp, rubber, handle, ink, office, mark, tool, seal', parts: [
+      { line: head, body: head, solid: (sharp) => box(3.25, 15.25, 20.75, 21, sharp ? 0 : 1.5), cuts: [{ d: (sharp) => box(5.5, 17, 18.5, 19.25, sharp ? 0 : .75) }] },
+      { line: grip, body: grip, solid: grip, cuts: [{ d: handleInset }], tone: 1 },
+      { line: pad, solid: pad, width: 1.7, tone: 2 }
+    ] });
+  }
+
+  { /* A long straightedge carries a numbered edge and alternating depth marks. */
+    const body = frame(3.25, 7.25, 20.75, 16.75, 1.5);
+    const bodySolid = (sharp) => box(3, 7, 21, 17, sharp ? 0 : 1.75);
+    const window = (sharp) => box(5, 9, 19, 15, sharp ? 0 : .5);
+    const ticks = stroke([[6, 9], [6, 12]], [[8.5, 9], [8.5, 10.5]], [[11, 9], [11, 12]], [[13.5, 9], [13.5, 10.5]], [[16, 9], [16, 12]], [[18, 9], [18, 10.5]]);
+    const baseline = stroke([[5, 13.5], [19, 13.5]]);
+    icon({ name: 'ruler', src: 'own', keys: 'ruler, measure, length, scale, inches, marks, tool, distance', parts: [
+      { line: body, body, solid: bodySolid, cuts: [{ d: window }] },
+      { line: ticks, solid: ticks, width: 1.6, tone: 2 },
+      { line: baseline, solid: baseline, width: 1.2 }
+    ] });
+  }
+}
+/* Five general symbols measured from their physical forms on the 24 unit grid. */
+{
+  const stroke = (...p) => p.map(q => L(...q)).join('');
+  const rect = (x, y, X, Y, r) => (sharp) => box(x, y, X, Y, sharp ? 0 : r);
+  const ring = (x, y, ro, ri) => C(x, y, ro) + `M${x-ri} ${y}a${ri} ${ri} 0 1 1 ${2*ri} 0a${ri} ${ri} 0 1 1 ${-2*ri} 0Z`;
+
+  { /* A drafting sheet with measured grid, room walls, and a door opening. */
+    const sheet = rect(3.5, 3.5, 20.5, 20.5, 1.5);
+    const fullSheet = (sharp) => box(3.25, 3.25, 20.75, 20.75, sharp ? 0 : 1.75);
+    const opening = (sharp) => box(5.25, 5.25, 18.75, 18.75, sharp ? 0 : .75);
+    const grid = stroke([[7, 5.25], [7, 18.75]], [[11, 5.25], [11, 18.75]], [[15, 5.25], [15, 18.75]], [[5.25, 8], [18.75, 8]], [[5.25, 12], [18.75, 12]], [[5.25, 16], [18.75, 16]]);
+    const walls = stroke([[5.25, 5.25], [18.75, 5.25], [18.75, 8], [15, 8], [15, 12], [11, 12], [11, 16], [7, 16], [7, 18.75]]);
+    const door = stroke([[11, 16], [11, 12], [7, 12]]);
+    icon({ name: 'blueprint', src: 'own', keys: 'blueprint, plan, grid, layout, architecture, technical, rooms, design', parts: [
+      { line: sheet, body: sheet, solid: fullSheet, cuts: [{ d: opening }] },
+      { line: grid, solid: grid, width: 1.35, tone: 1 },
+      { line: walls, solid: walls, width: 2.2, tone: 2 },
+      { line: door, solid: door, width: 1.35, tone: 2 }
+    ] });
+  }
+
+  { /* Four closed elevation bands surround a small high point. */
+    const contour = (sharp, bold) => {
+      const r = sharp ? 0 : bold ? 1.1 : 1.5;
+      return P([[3.25, 7.5], [6.25, 4], [12, 3], [17.5, 4.5], [20.75, 8], [19, 13], [20, 17], [15.5, 20], [9, 20.5], [4, 18], [3, 13]], r) +
+        P([[6.5, 8], [9, 5.75], [13, 5.25], [17, 7], [18, 10], [16, 13], [17.5, 16], [13.5, 18], [9, 17.5], [6, 15], [5.5, 11]], r) +
+        P([[8.25, 9], [10, 7.5], [13, 7.25], [15.75, 9], [16, 11.5], [14.5, 14.5], [11.5, 15.5], [9, 13.75], [7.75, 11.5]], r);
+    };
+    const peak = (sharp, bold) => P([[10, 10], [12, 8.75], [14, 10], [14.5, 12.5], [12, 14], [9.5, 12.5]], sharp ? 0 : bold ? .7 : 1);
+    icon({ name: 'contour-map', src: 'own', keys: 'contour, map, elevation, terrain, landscape, height, geography, travel', parts: [
+      { line: contour, body: contour, solid: contour, width: 1.8, tone: 1 },
+      { line: peak, body: peak, solid: peak, width: 1.8, tone: 2 }
+    ] });
+  }
+
+  { /* Sixteen separated circular samples vary in size to describe a halftone image. */
+    const paleAt = [[4.5, 4.5], [14.5, 4.5], [4.5, 9.5], [14.5, 9.5], [9.5, 14.5], [19.5, 14.5], [9.5, 19.5], [19.5, 19.5]];
+    const strongAt = [[9.5, 4.5], [19.5, 4.5], [9.5, 9.5], [19.5, 9.5], [4.5, 14.5], [14.5, 14.5], [4.5, 19.5], [14.5, 19.5]];
+    const dots = (points, r) => points.map(([x, y]) => C(x, y, r)).join('');
+    icon({ name: 'halftone', src: 'own', keys: 'halftone, photo, image, dots, print, screen, picture, texture', parts: [
+      { line: (sharp, bold) => dots(paleAt, bold ? .25 : .55), body: dots(paleAt, .55), solid: dots(paleAt, .75), tone: 1 },
+      { line: (sharp, bold) => dots(strongAt, bold ? .25 : .55), body: dots(strongAt, .55), solid: dots(strongAt, .75), tone: 2 }
+    ] });
+  }
+
+  { /* Four sight arms frame two open rings and a precisely centred point. */
+    const arms = (sharp, bold) => {
+      const a = bold ? 10.75 : 10.25;
+      return stroke([[12, 2.75], [12, a]], [[12, 24-a], [12, 21.25]], [[2.75, 12], [a, 12]], [[24-a, 12], [21.25, 12]]);
+    };
+    const outer = (sharp, bold) => ring(12, 12, bold ? 6.25 : 6.5, bold ? 3.75 : 3.5);
+    const inner = (sharp, bold) => ring(12, 12, bold ? 2 : 1.75, bold ? .6 : .55);
+    icon({ name: 'crosshair', src: 'own', keys: 'crosshair, aim, target, point, focus, sight, precision, centre', parts: [
+      { line: outer, body: outer, solid: outer, tone: 1 },
+      { line: arms, solid: arms, width: 1.8, tone: 2 },
+      { line: inner, body: inner, solid: inner, tone: 2 }
+    ] });
+  }
+
+  { /* A typographic insertion mark has a central stem and short cap strokes. */
+    const stem = (sharp, bold) => P([[10.5, 4], [13.5, 4], [13.5, 20], [10.5, 20]], sharp ? 0 : bold ? .9 : 1.5);
+    const caps = stroke([[6, 4], [18, 4]], [[6, 20], [18, 20]]);
+    icon({ name: 'text-cursor', src: 'own', keys: 'text, cursor, caret, insertion, typing, writing, editor, code', parts: [
+      { line: stem, body: stem, solid: stem, tone: 1 },
+      { line: caps, solid: caps, width: 2.2, tone: 2 }
     ] });
   }
 }
