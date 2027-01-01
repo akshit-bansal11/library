@@ -75,67 +75,20 @@
   }
 
   /* paperclip: a sheet rises into it from below and the clip grips it */
-  {
-    const inner = 'M16 6L7.6 14.6A2 2 0 0 0 10.4 17.4L18.8 8.8';
-    /* the inner loop further down its length, and a little back up for the spring */
-    const open = 'M16 6L6.8 15.4A2 2 0 0 0 9.6 18.2L18.8 8.8', over = 'M16 6L7.9 14.3A2 2 0 0 0 10.7 17.1L18.8 8.8';
-    const outer = 'M18.8 8.8A3.9 3.9 0 1 0 13.2 3.2L4.8 11.8A5.9 5.9 0 1 0 13.3 20.2L21.6 11.7';
-    icon({
-      name: 'paperclip', does: 'The inner loop slides down to open the clip and springs closed', src: 'Lucide paperclip',
-      keys: 'paperclip, attach, attachment, copy, paste, clipboard, clip, file',
-      act: 800,
-      parts: [
-        { tone: 1, body: outer, line: outer, solid: outer, width: 3.25 },
-        { tone: 2, line: inner, solid: inner, width: 3, move: 'open' }
-      ],
-      moves: {
-        open: [[0, {}], [80, {}, 'io'], [330, { m: open }, 'io'], [460, { m: open }, 'in'], [580, { m: over }, 'out'], [700, {}], [800, {}]]
-      }
-    });
-  }
 
   {
     const body = poly([[3, 21], [4.5, 15.5], [13.5, 6.5], [15.5, 4.5], [19.5, 8.5], [17.5, 10.5], [8.5, 19.5]], 1.2);
     const ring = [[12.25, 7.75], [16.25, 11.75]];
     const slit = 'M11.5 8.5L13 7L17 11L15.5 12.5Z';
     const mark = L([4, 22], [11, 22]);
-    icon({
-      name: 'pen', does: 'The pen writes a short line', src: 'Lucide pen, redrawn',
-      keys: 'write, edit, pencil, draw, compose, ink, modify, rename',
-      parts: [
-        { move: 'write', parts: [
-          shape(body, { cuts: [{ d: slit }] }),
-          ink(L(...ring), { style: 'line' }),
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: slit }
-        ] },
-        ink(mark, { extra: true, move: 'mark' }, 2)
-      ],
-      moves: {
-        write: [[0, {}, 'io'], [90, { y: .5 }, 'io'], [160, { x: .8, y: -.5 }, 'io'], [230, { x: 1.4, y: .5 }, 'io'], [320, { x: 2.1 }, 'io'], [460, {}], [500, {}]],
-        mark: [[0, { o: 0 }], [40, { o: 0, d: 0 }], [70, { o: 0, d: 0 }], [100, { d: .1 }], [320, {}], [400, {}], [480, { o: 0 }], [500, { o: 0 }]]
-      }
-    });
+    
   }
 
   {
     const barrel = poly([[8, 11], [15.5, 3.5], [20.5, 8.5], [13, 16]], 1.5);
     const tip = poly([[8, 11], [13, 16], [10.5, 17], [6, 17.5], [7, 13]], .5);
     const mark = L([4, 21], [11, 21]);
-    icon({
-      name: 'highlighter', does: 'The marker goes over the line once and it thickens behind the tip', src: 'Lucide highlighter, redrawn',
-      keys: 'marker, highlight, emphasize, mark text, fluorescent, annotate text, stabilo pen, study',
-      parts: [
-        { move: 'drag', parts: [shape(barrel), ...fillAll(tip)] },
-        /* line styles cannot set a stroke width, so the band is three strokes drawn together */
-        ...[20.25, 21, 21.75].map(y => ({ tone: 2, style: 'line', line: L([4, y], [11, y]) })),
-        ink(mark, { style: 'solid' }, 3),
-        ink(L([4, 19.75], [11, 19.75]), { extra: true, move: 'wet' }, 1.5)
-      ],
-      moves: {
-        drag: [[0, {}, 'io'], [90, { x: -4, y: 2.25 }, 'io'], [370, { x: .75, y: 2.25 }, 'io'], [470, {}], [500, {}]],
-        wet: [[0, { o: 0 }], [60, { o: 0, d: 0 }], [90, { d: 0 }, 'io'], [370, {}], [430, {}, 'io'], [490, { o: 0, y: 1.25 }], [500, { o: 0 }]]
-      }
-    });
+    
   }
 
   {
@@ -167,45 +120,12 @@
     const tri = poly([[8.5, 4], [20, 4], [20, 15.5]], 1.5);
     const shaft = L([5, 19], [19, 5]);
     const tipS = (x, y, tx, ty) => s => L([x, y], s ? [14.25 + tx, 9.75 + ty] : [13.4 + tx, 10.6 + ty]);
-    icon({
-      name: 'arrow', does: 'The head pulls in along the shaft, shoots out past its place and settles as the tail follows', src: 'Lucide arrow-up-right',
-      keys: 'pointer arrow, direction, up right, draw arrow, indicate, external, diagonal, shape',
-      act: 750,
-      parts: [
-        plate,
-        ink(shaft, { tone: 1, move: 'shaftL', style: 'line' }),
-        ink(s => L([5, 19], s ? [14.25, 9.75] : [13.4, 10.6]), { tone: 1, move: 'shaftS', style: 'solid' }),
-        { move: 'head', parts: [
-          { tone: 2, line: head },
-          { tone: 2, solid: tri }
-        ] }
-      ],
-      moves: {
-        head: [[0, {}, 'io'], [210, { x: -4, y: 4 }, 'in'], [380, { x: 1.5, y: -1.5 }, 'io'], [460, { x: .8, y: -.8 }, 'io'], [570, { x: -.4, y: .4 }, 'io'], [710, {}], [750, {}]],
-        shaftL: [[0, {}, 'io'], [210, { m: L([5, 19], [15, 9]) }, 'in'], [380, { m: L([6.5, 17.5], [20.5, 3.5]) }, 'io'], [460, { m: L([7.5, 16.5], [19.8, 4.2]) }, 'io'], [570, { m: L([4.7, 19.3], [18.6, 5.4]) }, 'io'], [710, {}], [750, {}]],
-        shaftS: [[0, {}, 'io'], [210, { m: tipS(5, 19, -4, 4) }, 'in'], [380, { m: tipS(6.5, 17.5, 1.5, -1.5) }, 'io'], [460, { m: tipS(7.5, 16.5, .8, -.8) }, 'io'], [570, { m: tipS(4.7, 19.3, -.4, .4) }, 'io'], [710, {}], [750, {}]]
-      }
-    });
+    
   }
 
   {
     const panel = rect(3, 5, 21, 19, 2.5);
-    icon({
-      name: 'rectangle', does: 'The corner handle is dragged in and out again and the box follows it', src: 'Lucide rectangle-horizontal, redrawn',
-      keys: 'shape, box, square, draw rectangle, frame, region, area, outline',
-      act: 800,
-      parts: [
-        shape(panel, { tone: 2, solidTone: 1, move: 'box', cuts: [{ d: dot(17.5, 15.5, 1.75), move: 'solidDot' }] }),
-        { style: 'line', fill: dot(3.5, 5.5, 2) },
-        { style: 'line', move: 'corner', fill: dot(20.5, 18.5, 2) },
-        { tone: 2, style: 'solid', tones: ['duotone', 'tritone'], move: 'solidDot', solid: dot(17.5, 15.5, 1.75) }
-      ],
-      moves: {
-        corner: [[0, {}, 'io'], [260, { x: -9, y: -7 }, 'io'], [350, { x: -9, y: -7 }, 'io'], [620, { x: .75, y: .75 }, 'io'], [760, {}], [800, {}]],
-        box: [[0, {}], [25, {}, 'io'], [290, { m: rect(3, 5, 12, 12, 2.5) }, 'io'], [375, { m: rect(3, 5, 12, 12, 2.5) }, 'io'], [650, { m: rect(3, 5, 21.75, 19.75, 2.5) }, 'io'], [800, {}]],
-        solidDot: [[0, {}], [25, {}, 'io'], [290, { x: -9, y: -7 }, 'io'], [375, { x: -9, y: -7 }, 'io'], [650, { x: .75, y: .75 }, 'io'], [800, {}]]
-      }
-    });
+    
   }
 
   {
@@ -235,23 +155,7 @@
     const seam = [[7.25, 9.75], [14.75, 17.25]];
     const floor = L([12, 21.25], [22, 21.25]);
     const slit = 'M6.5 10.5L8 9L15.5 16.5L14 18Z';
-    icon({
-      name: 'eraser', does: 'The eraser rubs left and right and the line under it goes', src: 'Lucide eraser, redrawn',
-      keys: 'rubber, erase, delete, remove, clear, wipe, clean, undo drawing',
-      parts: [
-        { move: 'rub', parts: [
-          shape(body, { cuts: [{ d: slit }] }),
-          ink(L(...seam), { style: 'line' }),
-          { tone: 3, tones: ['duotone', 'tritone'], body: poly([[2.5, 14.5], [7.25, 9.75], [14.75, 17.25], [12, 20], [8, 20]], 1), style: 'line' },
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: slit }
-        ] },
-        ink(floor, { move: 'gone' }, 2)
-      ],
-      moves: {
-        rub: [[0, {}, 'io'], [70, { x: 1.1 }, 'io'], [150, { x: -.25 }, 'io'], [230, { x: 1.1 }, 'io'], [310, { x: -.25 }, 'io'], [420, {}], [500, {}]],
-        gone: [[0, {}], [70, {}, 'io'], [300, { d: .02 }], [320, { o: 0, d: 0 }], [370, { o: 0, d: 0 }], [400, { d: .1 }, 'out'], [490, {}], [500, {}]]
-      }
-    });
+    
   }
 
   {
@@ -345,63 +249,14 @@
   {
     const run = 'M10 20H14.5A5.25 5.25 0 0 0 14.5 9.5H4.5';
     const tri = poly([[2.5, 9.5], [9.5, 3], [9.5, 16]], 1.5);
-    icon({
-      name: 'undo', does: 'The head pulls left and the tail unwinds round the bend, then springs back', src: 'Lucide undo-2, redrawn',
-      keys: 'revert, back, reverse, rollback, previous step, cancel change, return, history',
-      act: 850,
-      parts: [
-        plate,
-        ink(run, { tone: 1, move: 'run' }),
-        { move: 'head', pivot: [6, 9.5], parts: [
-          { tone: 2, style: 'line', line: s => P([[9, 4.5], [4, 9.5], [9, 14.5]], R(s, 1), false) },
-          { tone: 2, style: 'solid', solid: tri }
-        ] }
-      ],
-      moves: {
-        head: [[0, {}, 'io'], [200, { x: -1.5 }, 'io'], [440, { x: -1.5 }, 'io'], [700, { x: .6 }, 'io'], [850, {}]],
-        run: [[0, {}, 'io'], [90, { x: -.5 }, 'io'], [220, { x: -1.3, d: 1.28 }, 'io'], [450, { x: -1.3, d: 1.66 }, 'io'], [700, { x: .5, d: 1 }, 'io'], [850, {}]]
-      }
-    });
-  }
-
-  {
-    /* a little inside the real centres, so a visiting shape stays off the edge */
-    const spots = [[12, 6.75], [16, 17], [7.75, 17]];
-    const tri = s => P([[12, s ? 3 : 2.5], [17, 10.5], [7, 10.5]], R(s, 1.2));
-    const squ = rect(3, 13.5, 10, 20.5, 1.5);
-    const circle = s => C(17.25, 17, 3.75);
-    /* each shape visits the other two places and comes home */
-    const turn = i => {
-      const to = k => ({ x: n(spots[(i + k) % 3][0] - spots[i][0]), y: n(spots[(i + k) % 3][1] - spots[i][1]) });
-      return [[0, {}, 'io'], [150, to(1), 'io'], [300, to(2), 'io'], [450, {}], [500, {}]];
-    };
-    icon({
-      name: 'shapes', does: 'Circle, square and triangle change places', src: 'Lucide shapes, redrawn',
-      keys: 'geometry, figures, objects, triangle, square, circle, elements, stickers',
-      parts: [
-        shape(tri, { tone: 2, move: 's0' }),
-        shape(circle, { move: 's1' }),
-        shape(squ, { tone: 3, move: 's2' })
-      ],
-      moves: { s0: turn(0), s1: turn(1), s2: turn(2) }
-    });
+    
   }
 
   {
     const board = 'M12 3A9 9 0 1 0 12 21C14 21 14.5 19.5 13.5 18.5C12.5 17 13.5 15.5 15.5 15.5H18C20 15.5 21 14 21 12C21 7 17 3 12 3Z';
     const spots = [[7.5, 12.5], [9.5, 8], [15, 8]];
     const dab = t => [[0, {}], [t, {}, 'out'], [t + 80, { s: .45 }, 'io'], [t + 190, { s: 1.26 }, 'io'], [t + 290, {}], [750, {}]];
-    icon({
-      name: 'palette', does: 'The paint dots are dabbed in turn, pressing in and springing up', src: 'Lucide palette, redrawn',
-      keys: 'colour, color, paint, theme, art, appearance, swatches, design',
-      act: 750,
-      parts: [
-        shape(board, { cuts: spots.map(([x, y], i) => ({ d: dot(x, y, 1.6), move: 'd' + i, pivot: [x, y] })) }),
-        ...spots.map(([x, y], i) => ({ tone: 2, style: 'line', move: 'd' + i, pivot: [x, y], fill: dot(x, y, 1.4) })),
-        ...spots.map(([x, y], i) => ({ tone: i === 1 ? 3 : 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'd' + i, pivot: [x, y], solid: dot(x, y, 1.6) }))
-      ],
-      moves: { d0: dab(40), d1: dab(210), d2: dab(380) }
-    });
+    
   }
 
   /* greyscale: three steps, empty, hatched and filled */
@@ -440,19 +295,7 @@
       : 'M11 4.25Q12 3 13 4.25C16.25 8.25 18.5 11.25 18.5 14.5A6.5 6.5 0 0 1 5.5 14.5C5.5 11.25 7.75 8.25 11 4.25Z';
     const half = x => s => x > 0 ? 'M12 6.5C14.5 9.75 16.25 12 16.25 14.5A4.25 4.25 0 0 1 12 18.75Z'
       : 'M12 6.5C9.5 9.75 7.75 12 7.75 14.5A4.25 4.25 0 0 0 12 18.75Z';
-    icon({
-      name: 'opacity', does: 'The drop empties and fills back to half', src: 'Lucide droplet, redrawn',
-      keys: 'transparency, alpha, drop, fade, see through, blend, liquid, density',
-      parts: [
-        shape(drop, { cuts: [{ d: half(-1), move: 'clear', pivot: [12, 18.75] }] }),
-        { tone: 2, style: 'line', move: 'fill', pivot: [12, 18.75], fill: half(1) },
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', move: 'clear', pivot: [12, 18.75], solid: half(-1) }
-      ],
-      moves: {
-        fill: [[0, {}, 'io'], [130, { sy: .02 }], [170, { sy: .02 }, 'io'], [370, { sy: 1.1 }, 'io'], [450, {}], [500, {}]],
-        clear: [[0, {}, 'io'], [130, { sy: .02 }], [170, { sy: .02 }, 'io'], [370, { sy: 1.1 }, 'io'], [450, {}], [500, {}]]
-      }
-    });
+    
   }
 
   {
@@ -476,70 +319,13 @@
         piece(18.25 - h, 12 - h, 18.25 + h, 19.5) + (s ? box(16.75, 19.5 - h, 19.75, 19.5 + h) : piece(16.75 - h, 19.5 - h, 19.75 + h, 19.5 + h));
     };
     const one = { move: 'big', pivot: [7, 19.5] }, two = { move: 'small', pivot: [19.5, 19.5] };
-    icon({
-      name: 'text-size', does: 'The small T grows while the large one shrinks a little, then both go back', src: 'Lucide type, redrawn',
-      keys: 'font size, type size, bigger text, smaller text, typography, scale, zoom text, macro',
-      act: 900,
-      parts: [
-        { tone: 1, style: 'line', line: large, ...one },
-        { tones: ['normal'], style: 'line', line: little, ...two },
-        { tones: ['duotone'], style: 'line', body: soft, ...two },
-        { tones: ['tritone'], style: 'line', tone: 2, line: standing, ...two },
-        { tones: ['tritone'], style: 'line', tone: 3, line: foot, ...two },
-        { tones: ['normal', 'duotone'], style: 'solid', tone: 2, solid: poly(big, .6), ...one },
-        { tones: ['tritone'], style: 'solid', tone: 1, solid: poly(big, .6), ...one },
-        { tones: ['normal', 'duotone'], style: 'solid', tone: 1, solid: poly(small, .5), ...two },
-        { tones: ['tritone'], style: 'solid', tone: 2, solid: poly(upper, .5), ...two },
-        { tones: ['tritone'], style: 'solid', tone: 3, solid: poly(base, .5), ...two }
-      ],
-      moves: {
-        big: [[0, {}, 'io'], [300, { s: .8 }], [500, { s: .8 }, 'io'], [760, { s: 1.03 }, 'io'], [850, {}], [900, {}]],
-        small: [[0, {}, 'io'], [300, { s: 1.18 }], [500, { s: 1.18 }, 'io'], [760, { s: .95 }, 'io'], [850, {}], [900, {}]]
-      }
-    });
-  }
-
-  {
-    const t = poly([[2.5, 4], [15.5, 4], [15.5, 8.5], [11, 8.5], [11, 20], [7, 20], [7, 8.5], [2.5, 8.5]], .8);
-    const wipeT = cx => {
-      const x1 = Math.max(2.58, cx), x2 = Math.max(2.56, Math.min(11, cx - .02)), x3 = Math.max(2.54, Math.min(7, cx - .04));
-      return poly([[2.5, 4], [x1, 4], [x1, 8.5], [x2, 8.5], [x2, 20], [x3, 20], [x3, 8.5], [2.5, 8.5]], .8);
-    };
-    const caret = L([20, 4], [20, 20]);
-    icon({
-      name: 'text', does: 'The caret steps back over the letter to wipe it, then types it in again', src: 'Lucide type, redrawn',
-      keys: 'type, font, letter, typography, text size, writing, input, t',
-      act: 900,
-      parts: [
-        shape(t, { move: 'letter' }),
-        ink(caret, { move: 'caret' }, 2.25)
-      ],
-      moves: {
-        letter: [[0, {}], [70, {}, 'io'], [150, { m: wipeT(11) }, 'io'], [230, { m: wipeT(7) }, 'io'], [305, { m: wipeT(2.6) }], [325, { m: wipeT(2.6), o: 0 }], [380, { m: wipeT(2.6), o: 0 }], [400, { m: wipeT(3.5) }, 'io'], [470, { m: wipeT(7) }, 'io'], [560, { m: wipeT(11) }, 'io'], [650, {}], [900, {}]],
-        caret: [[0, {}, 'io'], [70, { x: -4.5 }, 'io'], [150, { x: -9 }, 'io'], [230, { x: -13 }, 'io'], [320, { x: -17.5 }], [380, { x: -17.5 }, 'io'], [470, { x: -13 }, 'io'], [560, { x: -9 }, 'io'], [650, { x: -4.5 }, 'io'], [740, { x: .5 }, 'io'], [810, {}], [900, {}]]
-      }
-    });
+    
   }
 
   {
     const strokes = [L([4.5, 8.75], [21, 8.75]), L([3, 15.25], [19.5, 15.25]), L([10.5, 2.5], [7.5, 21.5]), L([16.5, 2.5], [13.5, 21.5])];
     const mid = s => P([[9.5, 8.75], [15.5, 8.75], [14.5, 15.25], [8.5, 15.25]]);
-    icon({
-      name: 'hash', does: 'The two pairs of bars slide opposite ways along themselves and lock back', src: 'Lucide hash',
-      keys: 'number, pound, hashtag, version, channel, tag, count, sharp sign',
-      act: 800,
-      parts: [
-        { tones: ['duotone', 'tritone'], body: mid, style: 'line' },
-        { tone: 3, tones: ['duotone', 'tritone'], style: 'solid', solid: mid },
-        ...strokes.map((d, i) => ink(d, { tone: i < 2 ? 1 : 2, move: 'h' + i }, 3.25))
-      ],
-      moves: {
-        h0: [[0, {}, 'io'], [240, { x: -1.6 }, 'io'], [400, { x: -1.6 }, 'io'], [630, { x: .4 }, 'io'], [740, {}], [800, {}]],
-        h1: [[0, {}, 'io'], [240, { x: 1.6 }, 'io'], [400, { x: 1.6 }, 'io'], [630, { x: -.4 }, 'io'], [740, {}], [800, {}]],
-        h2: [[0, {}], [120, {}, 'io'], [350, { x: .11, y: -.7 }, 'io'], [460, { x: .11, y: -.7 }, 'io'], [690, { x: -.05, y: .3 }, 'io'], [790, {}], [800, {}]],
-        h3: [[0, {}], [120, {}, 'io'], [350, { x: -.11, y: .7 }, 'io'], [460, { x: -.11, y: .7 }, 'io'], [690, { x: .05, y: -.3 }, 'io'], [790, {}], [800, {}]]
-      }
-    });
+    
   }
 
   {
@@ -548,19 +334,7 @@
     const moves = {
       swing: [[0, {}, 'io'], [100, { r: 9, y: -.35 }, 'io'], [220, { r: -8, x: -.3 }, 'io'], [330, { r: 4, y: -.15 }, 'io'], [430, {}], [500, {}]]
     };
-    icon({
-      name: 'tag', does: 'The tag swings from its hole and settles', src: 'Lucide tag, redrawn',
-      keys: 'label, price, sale, category, sticker, discount, badge, mark',
-      parts: [
-        { move: 'swing', pivot: [7.75, 7.75], parts: [
-          shape(label, { cuts: [{ d: dot(7.75, 7.75, 1.75) }, ...[0, 1, 2, 3].map(i => ({ d: s => band(price, 2, s)[i] }))] }),
-          { tone: 2, style: 'line', fill: dot(7.75, 7.75, 1.4) },
-          ink(L(price[0], price[4]), { style: 'line' }),
-          { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: s => band(price, 2, s).join('') + g(dot(7.75, 7.75, 1.75), s) }
-        ] }
-      ],
-      moves
-    });
+    
   }
 
   {
@@ -590,92 +364,7 @@
       moves['lit' + d] = [[0, { o: 0 }], [t, { o: 0 }], [t + 40, {}], [t + 90, {}], [t + 150, { o: 0 }], [500, { o: 0 }]];
       moves['pop' + d] = press(t, { s: .55 });
     }
-    icon({
-      name: 'grid', does: 'Tiles light up one after another', src: 'Lucide grid-3x3, redrawn',
-      keys: 'table, cells, layout, matrix, tiles, columns, gallery, mosaic',
-      parts: [
-        { line: frame, body: frame, style: 'line' },
-        ink(s => L([9, 3], [9, 21]) + L([15, 3], [15, 21]) + L([3, 9], [21, 9]) + L([3, 15], [21, 15]), { style: 'line' }),
-        ...cells.map(([i, j]) => ({ style: 'solid', tone: (i + j) % 2 ? 2 : 1, solidTone: (i + j) % 2 ? 2 : 1, move: 'pop' + (i + j), pivot: [n(5.25 + i * 6.75), n(5.25 + j * 6.75)], solid: sq(i, j) })),
-        ...cells.map(([i, j]) => ({ extra: true, style: 'line', tone: 2, move: 'lit' + (i + j), fill: rect(3 + i * 6, 3 + j * 6, 9 + i * 6, 9 + j * 6, 1) }))
-      ],
-      moves
-    });
-  }
-
-  {
-    const bar = y => rect(3, y, 21, y + 4, 1.5);
-    icon({
-      name: 'rows', does: 'The top row slides down as the middle one slides up, and they change back', src: 'Lucide rows-3, redrawn',
-      keys: 'list, lines, stack, layout, table rows, horizontal, items, view',
-      act: 800,
-      parts: [
-        shape(bar(17.5)),
-        shape(bar(10), { move: 'r1', pivot: [12, 12], tone: 2 }),
-        shape(bar(2.5), { move: 'r0', pivot: [12, 4.5] })
-      ],
-      moves: {
-        r0: [[0, {}, 'io'], [90, { x: .9, y: 1.5, s: 1.03 }, 'io'], [270, { x: .4, y: 7.5, s: 1.02 }, 'io'], [340, { y: 7.5 }, 'io'], [460, { y: 7.5 }, 'io'], [560, { x: .9, y: 5.5, s: 1.03 }, 'io'], [720, { y: -.4 }, 'io'], [800, {}]],
-        r1: [[0, {}, 'io'], [90, { x: -.7, y: -1.5, s: .97 }, 'io'], [270, { x: -.3, y: -7.5, s: .98 }, 'io'], [340, { y: -7.5 }, 'io'], [460, { y: -7.5 }, 'io'], [560, { x: -.7, y: -5.5, s: .97 }, 'io'], [720, { y: .4 }, 'io'], [800, {}]]
-      }
-    });
-  }
-
-  {
-    const at = [[3, 3], [14, 3], [14, 14], [3, 14]];
-    icon({
-      name: 'apps', does: 'The four tiles press in turn', src: 'Lucide layout-grid',
-      keys: 'applications, launcher, menu, tiles, controls, categories, all apps, widgets',
-      parts: at.map(([x, y], i) => shape(rect(x, y, x + 7, y + 7, 2), { tone: i === 2 ? 2 : 1, move: 't' + i, pivot: [x + 3.5, y + 3.5] })),
-      moves: Object.fromEntries(at.map((_, i) => ['t' + i, press(20 + i * 100, { s: .55 })]))
-    });
-  }
-
-  {
-    const tiles = [[3, 3, 10, 13], [14, 3, 21, 8], [14, 12, 21, 21], [3, 17, 10, 21]];
-    const panel = (x, y, X, Y) => rect(x, y, X, Y, 1.75);
-    icon({
-      name: 'dashboard', does: 'The panels trade height as the dividers slide opposite ways and back', src: 'Lucide layout-dashboard, redrawn',
-      keys: 'overview, panels, widgets, home screen, admin, overlays, summary, layout',
-      act: 850,
-      parts: tiles.map(([x, y, X, Y], i) => shape(panel(x, y, X, Y), { tone: i === 1 || i === 3 ? 2 : 1, move: 'p' + i })),
-      moves: {
-        p0: [[0, {}, 'io'], [280, { m: panel(3, 3, 10, 7.6) }, 'io'], [340, { m: panel(3, 3, 10, 8) }, 'io'], [450, { m: panel(3, 3, 10, 8) }, 'io'], [730, { m: panel(3, 3, 10, 13.4) }, 'io'], [830, {}], [850, {}]],
-        p3: [[0, {}, 'io'], [280, { m: panel(3, 11.6, 10, 21) }, 'io'], [340, { m: panel(3, 12, 10, 21) }, 'io'], [450, { m: panel(3, 12, 10, 21) }, 'io'], [730, { m: panel(3, 17.4, 10, 21) }, 'io'], [830, {}], [850, {}]],
-        p1: [[0, {}], [30, {}, 'io'], [310, { m: panel(14, 3, 21, 13.4) }, 'io'], [370, { m: panel(14, 3, 21, 13) }, 'io'], [480, { m: panel(14, 3, 21, 13) }, 'io'], [750, { m: panel(14, 3, 21, 7.7) }, 'io'], [850, {}]],
-        p2: [[0, {}], [30, {}, 'io'], [310, { m: panel(14, 17.4, 21, 21) }, 'io'], [370, { m: panel(14, 17, 21, 21) }, 'io'], [480, { m: panel(14, 17, 21, 21) }, 'io'], [750, { m: panel(14, 11.7, 21, 21) }, 'io'], [850, {}]]
-      }
-    });
-  }
-
-  {
-    const top = s => P([[12, 2.5], [s ? 20.75 : 21.5, 7.5], [12, 12.5], [s ? 3.25 : 2.5, 7.5]], R(s, 1.5));
-    const chev = y => s => s ? L([3, y], [12, y + 4.75], [21, y]) : P([[3, y], [12, y + 4.75], [21, y]], 1.5, false);
-    icon({
-      name: 'layers', does: 'The top sheet lifts and the others follow', src: 'Lucide layers',
-      keys: 'stack, profiles, sheets, levels, arrange, overlap, depth, groups',
-      parts: [
-        shape(top, { move: 'a' }),
-        ink(chev(12), { move: 'b' }),
-        ink(chev(16.5), { tone: 3, move: 'c' })
-      ],
-      moves: { a: press(1, { y: -.55 }), b: [[0, {}], [70, {}, 'out'], [170, { y: -1.5 }, 'io'], [320, {}], [500, {}]], c: [[0, {}], [140, {}, 'out'], [240, { y: -1.25 }, 'io'], [400, {}], [500, {}]] }
-    });
-  }
-
-  {
-    const mid = rect(8, 8, 16, 16, 2);
-    const q = [[[3, 8.5], [3, 3], [8.5, 3], 1, 1], [[15.5, 3], [21, 3], [21, 8.5], -1, 1], [[21, 15.5], [21, 21], [15.5, 21], -1, -1], [[8.5, 21], [3, 21], [3, 15.5], 1, -1]];
-    icon({
-      name: 'corners', does: 'Four corners close in, then open', src: 'Lucide scan, redrawn',
-      keys: 'scan, focus, frame, crop, fullscreen, viewfinder, rounded corners, bounds',
-      parts: [
-        shape(mid, { tone: 2 }),
-        ...q.map(([a, b, c], i) => ink(s => P([a, b, c], R(s, 2.5), false), { tone: 1, move: 'c' + i }))
-      ],
-      moves: Object.fromEntries(q.map(([, , , x, y], i) => ['c' + i,
-        [[0, {}, 'io'], [150, { x: x * 3, y: y * 3 }, 'io'], [240, { x: x * 3, y: y * 3 }, 'io'], [370, { x: -x * .8, y: -y * .8 }, 'io'], [470, {}], [500, {}]]]))
-    });
+    
   }
 
   {
@@ -741,21 +430,7 @@
       [0, -1, [[9, 6], [12, 2.5], [15, 6]]], [0, 1, [[9, 18], [12, 21.5], [15, 18]]],
       [-1, 0, [[6, 9], [2.5, 12], [6, 15]]], [1, 0, [[18, 9], [21.5, 12], [18, 15]]]
     ];
-    icon({
-      name: 'move', does: 'Four arrows push outward', src: 'Lucide move, redrawn',
-      keys: 'drag, reposition, arrange, layout, position, pan, arrows, relocate',
-      parts: [
-        /* bold heads cover their own soft bodies: a disc behind the dot keeps duo apart from normal */
-        { move: 'mid', fill: mid, solid: mid, body: (s, b) => dot(12, 12, b ? 4 : 2.25)(s) },
-        ...heads.map(([, , h], i) => ({ tone: 2, style: 'solid', move: 'a' + i, solid: poly(h, .8) })),
-        ...heads.map(([, , h], i) => ({ lit: true, style: 'line', move: 'a' + i, line: (s, b) => P(b ? small(h) : h, R(s, b ? 0 : .8)), body: P(h) }))
-      ],
-      moves: {
-        mid: press(1, { s: .6 }),
-        ...Object.fromEntries(heads.map(([x, y], i) => ['a' + i,
-          [[0, {}, 'io'], [90, { x: -x * 1.4, y: -y * 1.4 }, 'out'], [240, { x: x * .2, y: y * .2 }, 'io'], [420, {}], [500, {}]]]))
-      }
-    });
+    
   }
 
   {
@@ -764,18 +439,7 @@
     const gap = s => L([4, 12.5], [9, 12.5]) + L([15, 12.5], [20, 12.5]);
     const poles = s => 'M4 11.75H9V13.25H4ZM15 11.75H20V13.25H15Z';
     const piece = rect(4, 2, 20, 5, 1.5);
-    icon({
-      name: 'magnet', does: 'A small piece snaps to the poles', src: 'Lucide magnet, redrawn',
-      keys: 'snap, attract, magnetic, align, stick, pull, round numbers, horseshoe',
-      parts: [
-        shape(u, { cuts: [{ d: poles }] }),
-        ink(gap, { style: 'line' }),
-        { tone: 2, tones: ['duotone', 'tritone'], style: 'solid', solid: poles },
-        { tone: 2, fill: piece, solid: piece, move: 'snap' },
-        { style: 'line', tones: ['duotone', 'tritone'], body: u }
-      ],
-      moves: { snap: [[0, {}, 'io'], [90, { y: -1 }, 'in'], [190, { y: 4 }, 'out'], [235, { y: 3 }, 'io'], [280, { y: 4 }], [350, { y: 4 }, 'io'], [470, {}], [500, {}]] }
-    });
+    
   }
 
   {
@@ -837,27 +501,6 @@
       moves: {
         wheel: [[0, {}, 'io'], [170, { y: 4 }], [200, { o: 0, y: 4 }], [230, { o: 0, y: -2 }, 'out'], [280, { y: -1 }, 'out'], [420, {}], [500, {}]],
         page: [[0, { o: 0 }], [30, { o: 0, y: 3 }], [60, { o: 1, y: 2 }, 'io'], [340, { y: -3 }], [430, { o: 0, y: -4 }], [500, { o: 0 }]]
-      }
-    });
-  }
-
-  {
-    const hand = s => s ? 'M8 13V6A2 2 0 0 1 12 6V11C16 11.5 19 12 19 15C19 19 17 21.5 13.5 21.5C11 21.5 9.5 20.5 8 18.5L4.5 14L8 13Z'
-      : 'M8 13V6A2 2 0 0 1 12 6V11C16 11.5 19 12 19 15C19 19 17 21.5 13.5 21.5C11 21.5 9.5 20.5 8 18.5L5 14.75C4 13 6 11.25 8 13Z';
-    const wave = 'M4.25 9A6.5 6.5 0 0 1 5.5 2.5M14.5 2.5A6.5 6.5 0 0 1 15.75 9';
-    icon({
-      name: 'tap', does: 'The finger comes down, presses, and two rings leave the tip', src: 'Lucide pointer, redrawn',
-      keys: 'touch, press, finger, click, hold, gesture, hand, select',
-      act: 750,
-      parts: [
-        shape(hand, { move: 'push', pivot: [12, 21.5] }),
-        ink(wave, { move: 'ring1', pivot: [10, 6] }, 2),
-        ink(wave, { extra: true, move: 'ring2', pivot: [10, 6] }, 2)
-      ],
-      moves: {
-        push: [[0, {}, 'io'], [120, { y: -1.5, r: -4 }, 'in'], [220, { y: .65, sy: .95 }, 'out'], [310, { y: .65, sy: .95 }, 'io'], [450, { y: -.3 }, 'io'], [580, {}], [750, {}]],
-        ring1: [[0, {}, 'io'], [130, { s: .55, o: .3 }, 'in'], [220, { s: .55, o: .3 }, 'out'], [420, { s: 1.16, o: 1 }, 'io'], [680, {}], [750, {}]],
-        ring2: [[0, { o: 0 }], [300, { o: 0 }], [301, { o: 0, s: .45 }, 'out'], [360, { o: 1, s: .65 }, 'out'], [620, { o: 0, s: 1.2 }], [630, { o: 0 }], [750, { o: 0 }]]
       }
     });
   }
@@ -953,7 +596,7 @@
     });
   }
 
-  /* scissors: Lucide's two blades, each a handle ring and one straight edge through the rivet at 12,12 */
+  /* scissors: two blades, each a handle ring and one straight edge through the rivet at 12,12 */
   {
     const ring = y => C(6, y, 3); /* handles stay round in sharp, as the lens and the shackle do */
     const shank = y => L([8.12, y], [12, 12]);
@@ -965,24 +608,6 @@
     /* shut, the blades draw in a little so that handles and points stay inside the picture */
     const snip = k => [[0, {}, 'io'], [130, { r: 10 * k, s: .95 }, 'in'], [210, { r: -25 * k, s: .85 }], [280, { r: -25 * k, s: .85 }, 'io'], [360, { r: 8 * k, s: .96 }, 'io'], [480, {}], [500, {}]];
     const up = { move: 'upper', pivot: [12, 12] }, down = { move: 'lower', pivot: [12, 12] };
-    icon({
-      name: 'scissors', does: 'The blades open and snip shut along a dotted line', src: 'Lucide scissors, redrawn',
-      keys: 'cut, snip, trim, clip, crop, shears, divide, coupon',
-      parts: [
-        { ...up, style: 'line', body: ring(6), line: ring(6) + upper },
-        /* the lower ring stays full strength: a soft outline on its own soft body reads as two rings */
-        { ...down, style: 'line', body: ring(18), line: ring(18) },
-        { ...down, tone: 2, style: 'line', line: lower },
-        { ...up, style: 'solid', solid: ring(6) + shank(8.12), width: 3 },
-        { ...up, style: 'solid', solid: wedge(y => y) },
-        { ...down, tone: 2, style: 'solid', solid: ring(18) + shank(15.88), width: 3 },
-        { ...down, tone: 2, style: 'solid', solid: wedge(y => n(24 - y)) },
-        { extra: true, tone: 3, move: 'dashes', line: dashes, solid: dashes, width: 1.75 }
-      ],
-      moves: {
-        upper: snip(1), lower: snip(-1),
-        dashes: [[0, { o: 0 }], [60, { o: 1 }], [360, { o: 1 }], [440, { o: 0 }], [500, { o: 0 }]]
-      }
-    });
+    
   }
 }

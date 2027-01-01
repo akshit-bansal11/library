@@ -67,36 +67,14 @@
     const head = C(12, 11, 3), big = C(12, 11, 3.25);
     const trunk = open([[7, 22], [7, 17.75], [17, 17.75], [17, 22]], 2.5);
     const cut = poly([[7, 20.5], [7, 16], [17, 16], [17, 20.5]], 2.5);
-    add('contact', 'The person on the card rises into view, shoulders first, then the head', 'Lucide contact, redrawn',
-      'address book, person, profile, vcard, directory, phonebook, people, details', 1000, [
-        { move: 'give', pivot: [12, 22], parts: [
-          { line: card, body: card, solid: card, cuts: [{ d: big, move: 'head', pivot: [12, 11] }, { d: cut, move: 'trunk', pivot: [12, 20.5] }] },
-          ink(L([8, 2], [8, 4]) + L([16, 2], [16, 4])),
-          { tone: 2, style: 'line', move: 'head', pivot: [12, 11], line: head },
-          { tone: 2, style: 'line', move: 'trunk', pivot: [12, 22], line: trunk },
-          inlay(big, { move: 'head', pivot: [12, 11] }),
-          inlay(cut, { move: 'trunk', pivot: [12, 20.5] })
-        ] }
-      ], {
-        trunk: [[0, {}, 'io'], [240, { sy: 1.22 }, 'io'], [460, { sy: .9 }, 'io'], [620, { sy: 1.1 }, 'io'], [800, {}], [1000, {}]],
-        head: [[0, {}, 'io'], [260, { y: -2 }, 'io'], [460, { y: 1.25 }, 'io'], [620, { y: -.75 }, 'io'], [800, {}], [1000, {}]],
-        give: [[0, {}], [380, {}, 'io'], [500, { sx: 1.04, sy: .94 }, 'io'], [660, { sx: .99, sy: 1.01 }, 'io'], [800, {}], [1000, {}]]
-      });
+    
   }
 
   {
     const bubble = (x, y) => s => s ? `M21 17H7L${Math.max(x, 3.5)} ${Math.min(y, 20)}V3H21Z` : `M21 15Q21 17 19 17H7L${x} ${y}V5Q3 3 5 3H19Q21 3 21 5Z`;
     const rest = bubble(3, 21);
     const typed = L([7.5, 10], [16.5, 10]);
-    add('message-square', 'The tail flicks out of the box and a typed line runs across', 'Lucide message-square, redrawn',
-      'chat, comment, speech bubble, reply, text, conversation, sms, discussion', 1100, [
-        ...two({ move: 'tail', line: rest, body: rest, solid: rest, cuts: [{ extra: true, d: rect(7, 8.9, 17, 11.1, 1), move: 'type', pivot: [7, 10] }] }, [poly([[4.5, 13], [7.5, 15.5], [4.5, 17]], .4), { move: 'hold' }]),
-        { extra: true, tone: 2, style: 'line', move: 'type', pivot: [7.5, 10], line: typed }
-      ], {
-        tail: [[0, {}, 'io'], [120, { m: bubble(5.5, 18.5) }, 'out'], [260, { m: bubble(1.9, 22.2) }, 'io'], [380, { m: bubble(3.8, 20.4) }, 'io'], [480, {}], [1100, {}]],
-        hold: [[0, {}], [1100, {}]],
-        type: hid(1100, [330, { o: 0, sx: 0 }], [340, { sx: 0 }, 'linear'], [480, { sx: .34 }], [540, { sx: .34 }], [640, { sx: .67 }], [700, { sx: .67 }], [800, {}], [960, {}], [1060, { o: 0 }])
-      });
+    
   }
 
   {
@@ -106,19 +84,7 @@
     const eye = x => `M${x} 8Q${x} 9 ${x} 10`;
     const lips = 'M7.5 13.5H16.5C16 16.25 14.25 17.5 12 17.5S8 16.25 7.5 13.5Z';
     const beat = v => [[0, {}, 'io'], [260, v], [580, v, 'io'], [760, {}], [900, {}]];
-    add('smile', 'The mouth widens into a smile and one eye winks', 'Lucide smile, redrawn',
-      'happy, face, emoji, joy, mood, feedback, satisfied, wink', 900, [
-        { line: face, body: face, solid: face, cuts: [{ d: C(9, 9, 1.5) }, { d: C(15, 9, 1.5), move: 'shut', pivot: [15, 9] }, { d: lips, move: 'wide', pivot: [12, 13.5] }] },
-        { tone: 2, style: 'line', move: 'grin', line: mouth },
-        { tone: 2, style: 'line', line: eye(9) },
-        { tone: 2, style: 'line', move: 'wink', line: eye(15) },
-        inlay(C(9, 9, 1.5)),
-        inlay(C(15, 9, 1.5), { move: 'shut', pivot: [15, 9] }),
-        inlay(lips, { move: 'wide', pivot: [12, 13.5] })
-      ], {
-        grin: beat({ m: grin }), wink: beat({ m: 'M13.25 9.5Q15 7.5 16.75 9.5' }),
-        wide: beat({ sx: 1.15, sy: 1.25 }), shut: beat({ sy: .3, sx: 1.3 })
-      });
+    
   }
 
   {
@@ -183,17 +149,7 @@
     const case_ = rect(3, 2, 21, 22, 2.5), screen = rect(7, 5, 17, 9.5, 1);
     const keys = [13.5, 17.75].flatMap(y => [7.75, 12, 16.25].map(x => [x, y]));
     const sum = join(rect(11.75, 6.5, 13.25, 8, .3), rect(14.25, 6.5, 15.75, 8, .3));
-    add('calculator', 'Keys go down in turn and the sum appears on the display', 'Lucide calculator, redrawn',
-      'math, sum, arithmetic, numbers, total, accounting, compute, budget', 1100, [
-        { line: case_, body: case_, solid: case_, cuts: [{ d: screen }, ...keys.map(([x, y], i) => ({ d: C(x, y, 1.4), move: 'k' + i, pivot: [x, y] }))] },
-        { tone: 2, style: 'line', line: screen },
-        ...keys.map(([x, y], i) => ({ tone: 2, style: 'line', move: 'k' + i, pivot: [x, y], fill: C(x, y, 1.25) })),
-        ...keys.map(([x, y], i) => inlay(C(x, y, 1.4), { move: 'k' + i, pivot: [x, y] })),
-        { extra: true, tone: 1, move: 'sum', pivot: [15.75, 7.25], fill: sum }
-      ], {
-        ...Object.fromEntries(keys.map((_, i) => ['k' + i, [[0, {}], [i * 100 + 20, {}, 'io'], [i * 100 + 90, { y: .6, s: .5 }, 'out'], [i * 100 + 170, { s: 1.15 }, 'io'], [i * 100 + 230, {}], [1100, {}]]])),
-        sum: hid(1100, [650, { o: 0, s: .4 }, 'out'], [720, { o: 1, s: 1.15 }, 'io'], [780, {}], [1000, {}], [1080, { o: 0 }])
-      });
+    
   }
 
   {
@@ -220,21 +176,7 @@
     const still = wave(16, 16, 16, 16);
     const slosh = wave;
     const bubble = (x, t) => hid(1200, [t, { o: 0, s: .4 }, 'io'], [t + 80, { o: 1 }, 'io'], [t + 280, { x: -x, y: -3.5 }, 'io'], [t + 480, { o: 1, x: x / 2, y: -6.5 }], [t + 560, { o: 0, x: x / 2, y: -7.5, s: 1.3 }]);
-    add('flask', 'Bubbles rise through the liquid and its surface rocks', 'Lucide flask-conical, redrawn',
-      'lab, science, experiment, chemistry, research, beta, test tube, potion', 1200, [
-        { line: glass, body: join(glass, 'Z'), solid: join(glass, 'Z'), cuts: [{ d: rect(8.5, 15, 15.5, 16.75, .8), move: 'rock', pivot: [12, 16] },
-          { extra: true, d: C(10.25, 19.25, 1.1), move: 'b0', pivot: [10.25, 19.25] }, { extra: true, d: C(13.75, 19.5, 1.1), move: 'b1', pivot: [13.75, 19.5] }] },
-        ink(L([8.5, 2], [15.5, 2]), { tone: 1 }),
-        { tone: 2, style: 'line', move: 'surf', line: still },
-        patch((s, b) => b ? box(9.25, 18.6, 14.75, 19.4) : poly([[8.75, 17.75], [15.25, 17.75], [16.5, 20], [7.5, 20]], .5)(s), { tone: 3, style: 'line' }),
-        inlay(rect(8.5, 15, 15.5, 16.75, .8), { move: 'rock', pivot: [12, 16] }),
-        { extra: true, style: 'line', tone: 2, move: 'b0', pivot: [10.25, 19.25], fill: C(10.25, 19.25, 1) },
-        { extra: true, style: 'line', tone: 2, move: 'b1', pivot: [13.75, 19.5], fill: C(13.75, 19.5, 1) }
-      ], {
-        surf: [[0, {}, 'io'], [240, { m: slosh(15, 14, 17.5, 17) }], [500, { m: slosh(17, 17.5, 14, 15) }], [760, { m: slosh(15.5, 15, 17, 16.5) }], [960, { m: slosh(16.3, 16.5, 15.5, 15.7) }, 'io'], [1100, {}], [1200, {}]],
-        rock: [[0, {}, 'io'], [240, { r: 9 }, 'io'], [500, { r: -9 }, 'io'], [760, { r: 5 }, 'io'], [960, { r: -2 }, 'io'], [1100, {}], [1200, {}]],
-        b0: bubble(-1.25, 100), b1: bubble(1.25, 380)
-      });
+    
   }
 
   {
@@ -248,25 +190,7 @@
     const glint = k => join(facets[k], low[k]);
     const flash = t => hid(1000, [t, { o: 0 }, 'out'], [t + 90, { o: 1 }], [t + 220, { o: 1 }, 'in'], [t + 330, { o: 0 }]);
     const spark = 'M20 1L20.75 2.75L22.5 3.5L20.75 4.25L20 6L19.25 4.25L17.5 3.5L19.25 2.75Z';
-    add('gem', 'A glint runs across the facets from left to right', 'Lucide gem, redrawn',
-      'diamond, jewel, crystal, premium, precious, ruby, value, pro', 1000, [
-        { line: stone, body: stone, solid: stone, cuts: [
-          { d: rect(4, 8.4, 20, 9.9, .2) },
-          { d: poly([[8.75, 3.9], [10.4, 3.9], [9, 8.4], [7.4, 8.4]], .2) },
-          { d: poly([[13.6, 3.9], [15.25, 3.9], [16.6, 8.4], [15, 8.4]], .2) },
-          { d: poly([[7.25, 9.9], [9, 9.9], [12, 17.5], [12, 19]], .2) },
-          { d: poly([[15, 9.9], [16.75, 9.9], [12, 19], [12, 17.5]], .2) },
-          ...[0, 1, 2].map(k => ({ extra: true, d: glint(k), move: 'g' + k }))
-        ] },
-        { tone: 2, style: 'line', line: join(L([2, 9], [22, 9]), (s, b) => b ? L([9.5, 3], [8, 9]) + L([14.5, 3], [16, 9]) : s ? L([9.5, 3], [8, 9], [11.25, 18]) + L([14.5, 3], [16, 9], [12.75, 18]) : P([[9.5, 3], [8, 9], [12, 22], [16, 9], [14.5, 3]], .3, false)) },
-        patch(poly([[10, 11], [14, 11], [12, 16.5]], .3), { tone: 3, style: 'line' }),
-        inlay(rect(4, 8.4, 20, 9.9, .2)),
-        ...[0, 1, 2].map(k => ({ extra: true, style: 'line', tone: 2, move: 'g' + k, fill: glint(k) })),
-        { extra: true, tone: 1, move: 'spark', pivot: [20, 3.5], fill: spark }
-      ], {
-        g0: flash(60), g1: flash(230), g2: flash(400),
-        spark: hid(1000, [560, { o: 0, s: .2 }, 'out'], [680, { o: 1, s: 1.15, r: 45 }, 'io'], [800, { o: 1, r: 90 }, 'in'], [920, { o: 0, s: .2, r: 90 }])
-      });
+    
   }
 
   {
@@ -326,35 +250,10 @@
     const hex = 'M' + [0, 1, 2, 3, 4, 5].map(k => `${n(N[0] + 2.3 * Math.cos(k * Math.PI / 3))} ${n(N[1] + 2.3 * Math.sin(k * Math.PI / 3))}`).join('L') + 'Z';
     const dot = C(n(N[0] - 10.4 * Math.SQRT1_2), n(N[1] + 10.4 * Math.SQRT1_2), 1);
     const grip = shape([-8, -.75], [-4, -.75], [-4, .75], [-8, .75]);
-    add('wrench', 'The jaw grips the nut, turns it a sixth of a turn, lets go and swings back', 'own',
-      'spanner, repair, fix, tool, maintenance, settings, mechanic, service', 1400, [
-        { move: 'turn', pivot: N, parts: [
-          ...two({ line: spanner, body: spanner, solid: spanner, cuts: [{ d: dot }] }, [grip]),
-          { tone: 3, style: 'line', fill: dot },
-          inlay(dot)
-        ] },
-        { extra: true, tone: 2, move: 'nut', pivot: N, fill: hex }
-      ], {
-        turn: [[0, {}, 'io'], [260, { r: -30 }], [380, { r: -30 }, 'io'], [800, { r: 30 }], [920, { r: 30 }, 'io'], [1180, { r: -4 }, 'io'], [1300, {}], [1400, {}]],
-        nut: hid(1400, [150, { o: 0, s: 1.25 }, 'out'], [300, { o: 1 }], [380, {}, 'io'], [800, { r: 60 }], [960, { o: 1, r: 60 }], [1120, { o: 0, r: 60 }])
-      });
+    
   }
 
   /* data and AI */
-  {
-    const tall = (s, y) => s ? 12 + (y - 12) * .82 : y;
-    const spikes = s => P([[6, 12], [9, tall(s, 3.5)], [15, tall(s, 20.5)], [18, 12]], R(s, .5), false);
-    const under = s => P([[6, 12], [9, tall(s, 3.5)], [12, 12]], R(s, .3)) + P([[12, 12], [15, tall(s, 20.5)], [18, 12]], R(s, .3));
-    add('activity', 'A pulse runs along the trace and the beat jumps as it passes', 'Lucide activity, redrawn',
-      'heartbeat, pulse, monitor, health, live, vitals, status, performance', 1100, [
-        { move: 'beat', parts: [{ line: spikes, body: under }, ink(spikes, { tone: 1, style: 'solid' })] },
-        ink(L([2, 12], [6, 12]) + L([18, 12], [22, 12])),
-        { extra: true, tone: 2, move: 'dot', fill: C(3.25, 12, 2) }
-      ], {
-        beat: [[0, {}], [200, {}, 'out'], [340, { sy: 1.1 }, 'io'], [520, { sy: .82 }, 'io'], [680, { sy: 1.08 }, 'io'], [820, {}], [1100, {}]],
-        dot: hid(1100, [60, { o: 0 }], [80, { o: 1 }], [200, { x: 2.75 }], [350, { x: 5.75, y: -8.5 }], [600, { x: 11.75, y: 8.5 }], [750, { x: 14.75 }], [900, { o: 1, x: 17.5 }], [960, { o: 0, x: 17.5 }])
-      });
-  }
 
   {
     const bar = (x, y) => rect(x, y, x + 3, 21, .75);
@@ -481,33 +380,4 @@
   };
   const even = (x, y, R_, w) => star(x, y, [R_, R_, R_, R_], w);
 
-  {
-    const big = even(10, 13, 7, 1.5);
-    const small = [[19, 5, 3], [19, 19.5, 2.75]];
-    const twinkle = t => [[0, {}], [t, {}, 'io'], [t + 130, { s: .7, r: 45 }, 'out'], [t + 280, { s: 1.35, r: 90 }, 'io'], [t + 420, { r: 90 }], [t + 421, {}], [1100, {}]];
-    add('sparkles', 'The big star turns and swells while the small ones twinkle after it in turn', 'Lucide sparkles, redrawn',
-      'ai, magic, shine, new, generate, enhance, clean, stars', 1100, [
-        { move: 'big', pivot: [10, 13], parts: two({ line: big, body: big, solid: big }, [even(10, 13, 3, .6)]) },
-        ...small.map(([x, y, r], i) => ({ tone: 2, move: 't' + i, pivot: [x, y], fill: even(x, y, r, r * .24) }))
-      ], {
-        big: [[0, {}, 'io'], [200, { r: -14, s: .9 }, 'io'], [460, { r: 22, s: 1.08 }, 'io'], [640, { r: -6, s: .98 }, 'io'], [800, {}], [1100, {}]],
-        t0: twinkle(330), t1: twinkle(600)
-      });
-  }
-
-  {
-    const all = star(12, 12, [8.5, 8.5, 8.5, 8.5], 1.75);
-    /* sharp mitres reach further than round joins, so the sharp arms stretch less */
-    const pull = (v, h) => s => {
-      const k = x => s && x > 8.5 ? 8.5 + (x - 8.5) * .3 : x;
-      return star(12, 12, [k(v), k(h), k(v), k(h)], v > 8.5 && h > 8.5 || s ? 1.75 : 1.45)(s);
-    };
-    add('sparkle', 'The four points stretch long and thin one way, then the other', 'Lucide sparkle, redrawn',
-      'star, shine, magic, ai, twinkle, glint, new, highlight', 1100, [
-        ...two({ move: 'burst', line: all, body: all, solid: all }, [even(12, 12, 3.25, .7), { move: 'core', pivot: [12, 12] }])
-      ], {
-        burst: [[0, {}, 'io'], [240, { m: pull(10.25, 5.5) }, 'io'], [500, { m: pull(5.5, 10.25) }, 'io'], [700, { m: pull(9.4, 7.8) }, 'io'], [860, { m: pull(8.2, 8.8) }, 'io'], [1000, {}], [1100, {}]],
-        core: [[0, {}, 'io'], [240, { s: .7 }, 'io'], [500, { s: .7 }, 'io'], [700, { s: 1.25 }, 'io'], [900, {}], [1100, {}]]
-      });
-  }
 }

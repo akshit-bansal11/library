@@ -2,7 +2,7 @@
 
 A library of assets. It holds icons; buttons, cards and others will get their own folders beside `icons/`.
 
-There are 509 icons, drawn in one hand. Each has 16 styles, and every one is a still SVG:
+There are 714 icons, drawn in one hand. Each has 16 styles, and every one is a still SVG:
 
 - 4 weights: `thin`, `line`, `bold`, `solid`
 - 2 corners: `rounded`, `sharp`
@@ -76,7 +76,7 @@ The workflow builds the page and the SVG files, runs the page's self-test, takes
 An icon is one `icon({ name, src, keys, parts })` call. New files in `source/` are picked up.
 
 - `name`: lower case and hyphens.
-- `src`: `own`, or `Lucide <name>`.
+- `src`: `own`.
 - `keys`: 6 to 12 search words, separated by commas.
 - `parts`: leaves with these fields (a group `{ parts }` may hold them):
   - `line` (thin, line, bold), `body` (soft fill in duo), `solid`, `fill`, `cuts` (`{ d }` holes added to `solid`), `width`
@@ -96,8 +96,6 @@ Company logos are redrawn in this library's own style. They are not the brands' 
 ## Licence
 
 The library is under the MIT License: see [LICENSE](LICENSE). Use it anywhere, and keep the copyright notice.
-
-Some icons are redrawn from Lucide and stay under its licence: see [LICENSE-Lucide.txt](LICENSE-Lucide.txt).
 
 They are marked by `src` in the source files.
 

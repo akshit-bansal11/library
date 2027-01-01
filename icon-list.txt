@@ -1,348 +1,422 @@
 # The approved icon list. name | category | sources
-# Sources: E: Edgepad ic_ file, W: Whirl's icon name (Lucide 0.460.0) or the name Whirl asked for, A: asset-library micro icon. L: brand logo folder, R: own icon folder, P: the owner's project mark. S:<name>.svg: the file name on https://svgl.app/library/ (a logo tools/compare.py compares with). S:screenshot-<time>: drawn from a screenshot.
+# Sources: E: Edgepad ic_ file, W: Whirl's name for the icon, A: asset-library micro icon. L: brand logo folder, R: own icon folder, O: own drawing, P: the owner's project mark. S:<name>.svg: the file name on https://svgl.app/library/ (a logo tools/compare.py compares with). S:screenshot-<time>: drawn from a screenshot.
 # Logos: redrawn in the library's own style, not copies of the brand artwork
 # Skipped: one screenshot in own icon folder is a photo of a contact bar, not an icon.
-laptop|Devices|E:laptop
-monitor|Devices|E:system W:Monitor
+laptop|Devices|O
+monitor|Devices|O
 monitor-plain|Devices|E:monitor-plain
 displays|Devices|E:displays
-tv|Devices|W:Tv
-webcam|Devices|E:set_webcam
-phone|Devices|E:smartphone W:Smartphone
+tv|Devices|O
+webcam|Devices|O
+phone|Devices|O
 phone-receive|Devices|E:phone-receive
 rotate-screen|Devices|E:set_rotate
 device-screen-share|Devices|E:set_to_phone
 device|Devices|E:battery_other
 device-other|Devices|E:device-other
-mouse|Devices|E:battery_mouse
+mouse|Devices|O
 trackpad|Devices|E:set_trackpad
 air-mouse|Devices|E:set_air_mouse
-keyboard|Devices|E:set_keyboard
+keyboard|Devices|O
 fn-key|Devices|E:set_fn
-gamepad|Devices|E:set_gamepad W:Gamepad2
-headphones|Devices|E:battery_headphones W:Headphones
-speaker|Devices|E:battery_speaker
-vibrate|Devices|E:set_vibrate
+gamepad|Devices|O
+headphones|Devices|O
+speaker|Devices|O
+vibrate|Devices|O
 volume-keys|Devices|E:set_volume_keys
-cpu|Devices|E:set_stats
-hard-drive|Devices|W:HardDrive
-battery|Devices|
-battery-charging|Devices|A:battery
-bolt|Devices|E:battery_bolt W:Zap
+cpu|Devices|O
+hard-drive|Devices|O
+battery|Devices|O
+battery-charging|Devices|O
+bolt|Devices|O
 usb|Devices|
 plug|Devices|
-plug-upright|Devices|E:plug-upright
-power|Devices|E:power W:Power
-power-off|Devices|W:PowerOff
+plug-upright|Devices|O
+power|Devices|O
+power-off|Devices|O
 restart|Devices|W:restart
-wifi|Connection|E:set_network W:Wifi A:wifi
-signal-low|Connection|W:SignalLow
-signal-medium|Connection|W:SignalMedium
-signal-high|Connection|W:SignalHigh A:signal
-broadcast|Connection|W:Radio A:broadcast
+wifi|Connection|O
+signal-low|Connection|O
+signal-medium|Connection|O
+signal-high|Connection|O
+broadcast|Connection|O
 radar|Connection|A:radar
-network|Connection|W:Network
-link|Connection|E:set_link A:link
-unlink|Connection|
-share|Connection|E:set_share W:Share2
-reconnect|Connection|E:set_reconnect W:RefreshCw A:refresh
-globe|Connection|E:set_globe W:Globe
-qr-code|Connection|E:scan_qr_code
-file|Files|E:file
-files|Files|W:Files
-docs|Files|E:set_docs W:FileText
-file-image|Files|W:FileImage
-file-video|Files|W:FileVideo
-file-audio|Files|W:FileAudio
-file-music|Files|W:FileMusic
-file-code|Files|W:FileCode
-file-archive|Files|W:FileArchive
-file-type|Files|W:FileType
-file-spreadsheet|Files|W:FileSpreadsheet
+network|Connection|O
+link|Connection|O
+unlink|Connection|O
+share|Connection|O
+reconnect|Connection|O
+globe|Connection|O
+qr-code|Connection|O
+file|Files|O
+files|Files|O
+docs|Files|O
+file-image|Files|O
+file-video|Files|O
+file-audio|Files|O
+file-music|Files|O
+file-code|Files|O
+file-archive|Files|O
+file-type|Files|O
+file-spreadsheet|Files|O
 file-sketch|Files|R:hjvbm
 document-preview|Files|A:docpreview
-file-pen|Files|W:FilePen
+file-pen|Files|O
 file-edit|Files|R:ybjhkb
 file-click|Files|R:click-document
-file-down|Files|W:FileDown
-folder|Files|E:folder W:Folder A:folder
-folder-open|Files|W:FolderOpen
-archive|Files|W:Archive
+file-down|Files|O
+folder|Files|O
+folder-open|Files|O
+archive|Files|O
 save|Files|R:save-download
-download|Files|E:set_download W:Download A:download
+download|Files|O
 upload|Files|A:upload
 cloud-plus|Files|R:save-to-cloud
-clipboard|Files|W:Clipboard
-copy|Files|W:Copy A:copytick
-paperclip|Files|E:clipboard
-sticky-note|Files|W:StickyNote
-scroll-text|Files|W:ScrollText
-keep-pages|Files|W:FileCheck
-book|Files|E:set_book W:BookOpen A:book
-bookmark|Files|W:Bookmark A:bookmark R:save-bookmark
-trash|Files|E:clear W:Trash2 A:trash R:empty
+clipboard|Files|O
+copy|Files|O
+paperclip|Files|O
+sticky-note|Files|O
+scroll-text|Files|O
+keep-pages|Files|O
+book|Files|O
+bookmark|Files|O
+trash|Files|O
 trash-full|Files|R:full
-text|Text and code|E:set_type W:Type
-text-size|Text and code|E:text-size
+text|Text and code|O
+text-size|Text and code|O
 text-sparkle|Text and code|R:screenshot-letter
-case-sensitive|Text and code|W:CaseSensitive
-case-upper|Text and code|W:CaseUpper
-case-lower|Text and code|W:CaseLower
-align-left|Text and code|W:AlignLeft
-indent|Text and code|W:IndentIncrease
-list-ordered|Text and code|W:ListOrdered
-list-tree|Text and code|W:ListTree
-sort-az|Text and code|W:ArrowDownAZ
-hash|Text and code|E:set_version W:Hash
-code|Text and code|E:set_code W:Code
-code-window|Text and code|E:code-window
-braces|Text and code|W:Braces
-brackets|Text and code|W:Brackets
-terminal|Text and code|E:set_terminal W:Terminal
-binary|Text and code|W:Binary
-git-branch|Text and code|W:GitBranch
-bug|Text and code|W:Bug
-pen|Drawing and editing|E:tool_pen
-pen-line|Drawing and editing|W:PenLine A:edit
-brush|Drawing and editing|W:Brush
-feather|Drawing and editing|W:Feather
-highlighter|Drawing and editing|E:tool_highlighter
-eraser|Drawing and editing|E:tool_eraser
+case-sensitive|Text and code|O
+case-upper|Text and code|O
+case-lower|Text and code|O
+align-left|Text and code|O
+indent|Text and code|O
+list-ordered|Text and code|O
+list-tree|Text and code|O
+sort-az|Text and code|O
+hash|Text and code|O
+code|Text and code|O
+code-window|Text and code|O
+braces|Text and code|O
+brackets|Text and code|O
+terminal|Text and code|O
+binary|Text and code|O
+git-branch|Text and code|O
+bug|Text and code|O
+pen|Drawing and editing|O
+pen-line|Drawing and editing|O
+brush|Drawing and editing|O
+feather|Drawing and editing|O
+highlighter|Drawing and editing|O
+eraser|Drawing and editing|O
 pencil-sparkle|Drawing and editing|R:screenshot-pencil
 annotate|Drawing and editing|E:annotate
 sign|Drawing and editing|E:sign
 line|Drawing and editing|E:tool_line
-arrow|Drawing and editing|E:tool_arrow
-rectangle|Drawing and editing|E:tool_rectangle
+arrow|Drawing and editing|O
+rectangle|Drawing and editing|O
 ellipse|Drawing and editing|E:tool_ellipse
-shapes|Drawing and editing|E:set_shapes W:Shapes
+shapes|Drawing and editing|O
 whiteboard|Drawing and editing|S:screenshot-200848
 laser|Drawing and editing|E:tool_laser E:set_laser
 laser-pen|Drawing and editing|E:tool_laser_pen
 laser-size|Drawing and editing|E:set_laser_size
 laser-trail|Drawing and editing|
-presenter|Drawing and editing|E:set_presenter
-undo|Drawing and editing|E:undo W:Undo2
-rotate-ccw|Drawing and editing|W:RotateCcw
-rotate-cw|Drawing and editing|W:RotateCw
-flip-horizontal|Drawing and editing|W:FlipHorizontal2
-flip-vertical|Drawing and editing|W:FlipVertical2
-crop|Drawing and editing|W:Crop
-scissors|Drawing and editing|W:Scissors
-combine|Drawing and editing|W:Combine
-resize|Drawing and editing|W:Scaling
-palette|Drawing and editing|E:set_palette W:Palette
-opacity|Drawing and editing|E:set_opacity
+presenter|Drawing and editing|O
+undo|Drawing and editing|O
+rotate-ccw|Drawing and editing|O
+rotate-cw|Drawing and editing|O
+flip-horizontal|Drawing and editing|O
+flip-vertical|Drawing and editing|O
+crop|Drawing and editing|O
+scissors|Drawing and editing|O
+combine|Drawing and editing|O
+resize|Drawing and editing|O
+palette|Drawing and editing|O
+opacity|Drawing and editing|O
 greyscale|Drawing and editing|W:greyscale
-apps|Layout and windows|E:controls W:LayoutGrid
-add-app|Layout and windows|
-grid|Layout and windows|E:set_grid W:Sheet
-grid-2x2|Layout and windows|W:Grid2x2
+apps|Layout and windows|O
+add-app|Layout and windows|O
+grid|Layout and windows|O
+grid-2x2|Layout and windows|O
 grid-list|Layout and windows|A:gridlist
-table|Layout and windows|W:Table
-rows|Layout and windows|E:set_rows W:Rows3
-columns|Layout and windows|W:Columns2
-dashboard|Layout and windows|E:set_widgets
-layers|Layout and windows|E:set_profiles W:Layers
-app-window|Layout and windows|W:AppWindow
+table|Layout and windows|O
+rows|Layout and windows|O
+columns|Layout and windows|O
+dashboard|Layout and windows|O
+layers|Layout and windows|O
+app-window|Layout and windows|O
 app-switch|Layout and windows|E:app-switch
 modal|Layout and windows|A:modalpop
 floating|Layout and windows|E:set_floating
 float-label|Layout and windows|A:floatlabel
 carousel|Layout and windows|A:carousel
-gallery-vertical|Layout and windows|W:GalleryVertical
-rectangle-vertical|Layout and windows|W:RectangleVertical
-separator-vertical|Layout and windows|W:SeparatorVertical
-maximize|Layout and windows|W:Maximize
-minimize|Layout and windows|W:Minimize
-fullscreen|Layout and windows|E:fullscreen
-fullscreen-exit|Layout and windows|E:fullscreen-exit
-expand|Layout and windows|W:Expand
-shrink|Layout and windows|W:Shrink
-collapse|Layout and windows|W:Minimize2
+gallery-vertical|Layout and windows|O
+rectangle-vertical|Layout and windows|O
+separator-vertical|Layout and windows|O
+maximize|Layout and windows|O
+minimize|Layout and windows|O
+fullscreen|Layout and windows|O
+fullscreen-exit|Layout and windows|O
+expand|Layout and windows|O
+shrink|Layout and windows|O
+collapse|Layout and windows|O
 compress|Layout and windows|W:compress
-corners|Layout and windows|E:set_corners W:Scan
+corners|Layout and windows|O
 corner-split|Layout and windows|E:set_corner_split
 icon-size|Layout and windows|E:set_icon_size
-magnet|Layout and windows|E:set_snap
+magnet|Layout and windows|O
 theme|Layout and windows|E:set_theme
 auto-profile|Layout and windows|E:set_auto_profiles
-chevron-left|Arrows|E:chevron_left
-chevron-right|Arrows|E:chevron_right
-chevron-down|Arrows|
-chevron-first|Arrows|W:ChevronFirst
+side-drawer|Layout and windows|O
+menu-dropdown|Layout and windows|O
+menu-fullscreen|Layout and windows|O
+radial-menu|Layout and windows|O
+bottom-sheet|Layout and windows|O
+push-panel|Layout and windows|O
+chevron-left|Arrows|O
+chevron-right|Arrows|O
+chevron-down|Arrows|O
+chevron-first|Arrows|O
 chevrons-left|Arrows|R:previous
 chevrons-right|Arrows|R:next
-arrow-right|Arrows|W:ArrowRight A:next
-arrow-down|Arrows|W:ArrowDown
-arrow-right-to-line|Arrows|W:ArrowRightToLine
-sort|Arrows|W:ArrowDownUp
-swap|Arrows|E:set_reverse
+arrow-right|Arrows|O
+arrow-down|Arrows|O
+arrow-right-to-line|Arrows|O
+arrow-left|Arrows|O
+arrow-up|Arrows|O
+chevron-up|Arrows|O
+sort|Arrows|O
+swap|Arrows|O
 direction|Arrows|E:set_direction
-move|Arrows|E:set_layout
-refresh|Arrows|E:refresh_cw W:RotateCw
-iteration-cw|Arrows|W:IterationCw
-iteration-ccw|Arrows|W:IterationCcw
+move|Arrows|O
+refresh|Arrows|O
+iteration-cw|Arrows|O
+iteration-ccw|Arrows|O
 scroll|Arrows|E:set_scroll
-play|Media and sound|E:play E:play_solid E:media_play W:Play R:play R:play-hollow
-pause|Media and sound|E:pause A:playpause R:pause R:pause-hollow
-stop|Media and sound|E:stop
+play|Media and sound|O
+pause|Media and sound|O
+stop|Media and sound|O
 record|Media and sound|A:record
-previous|Media and sound|W:SkipBack
-next|Media and sound|W:SkipForward
+previous|Media and sound|O
+next|Media and sound|O
 rewind|Media and sound|R:previous-filled R:previous-hollow
-fast-forward|Media and sound|W:FastForward R:next-filled R:next-hollow
+fast-forward|Media and sound|O
 seek-back|Media and sound|
 seek-forward|Media and sound|
-repeat|Media and sound|W:Repeat A:repeat
+repeat|Media and sound|O
 media-controls|Media and sound|E:set_transport
-hide-media|Media and sound|E:set_hide_media
-captions|Media and sound|W:Captions
-volume-up|Media and sound|E:volume_up W:Volume2 A:volume
-volume-down|Media and sound|E:volume_down
-volume-mute|Media and sound|W:VolumeX
-mono|Media and sound|W:mono
-sound-wave|Media and sound|W:AudioWaveform
-waveform|Media and sound|W:AudioLines A:waveform
+hide-media|Media and sound|O
+captions|Media and sound|O
+volume-up|Media and sound|O
+volume-down|Media and sound|O
+volume-mute|Media and sound|O
+mono|Media and sound|O
+sound-wave|Media and sound|O
+waveform|Media and sound|O
 equalizer|Media and sound|A:equalizer
-microphone|Media and sound|E:mic W:Mic A:mic
-mic-off|Media and sound|A:mute
-music|Media and sound|E:music W:Music
+microphone|Media and sound|O
+mic-off|Media and sound|O
+music|Media and sound|O
 cloud-music|Media and sound|R:youtubetomp3
 music-download|Media and sound|R:download
-vinyl|Media and sound|W:Disc3 A:vinyl
+vinyl|Media and sound|O
 headphones-reel|Media and sound|R:headphones-music
-camera|Photo and video|E:set_camera W:Camera A:camera
-aperture|Photo and video|W:Aperture
-image|Photo and video|E:set_image W:Image A:photo
-gallery|Photo and video|W:Images A:gallery R:images-gallery
-image-play|Photo and video|W:ImagePlay
-video|Photo and video|W:Video
-film|Photo and video|W:Film
-clapperboard|Photo and video|W:Clapperboard
-sun|Weather and time|E:set_sun A:sun
+camera|Photo and video|O
+aperture|Photo and video|O
+image|Photo and video|O
+gallery|Photo and video|O
+image-play|Photo and video|O
+video|Photo and video|O
+film|Photo and video|O
+clapperboard|Photo and video|O
+sun|Weather and time|O
 sunrise|Weather and time|A:sunrise
-moon|Weather and time|E:set_moon W:Moon A:moon
+moon|Weather and time|O
 cloud|Weather and time|A:cloud
 rain|Weather and time|A:rain
 snow|Weather and time|A:snow
 storm|Weather and time|A:storm
-wind|Weather and time|E:set_wind A:wind
-clock|Weather and time|E:set_clock W:Clock A:clock
+wind|Weather and time|O
+clock|Weather and time|O
+flip-clock|Weather and time|O
 alarm|Weather and time|A:alarm
-timer|Weather and time|W:Timer
+timer|Weather and time|O
 countdown|Weather and time|A:countdown
 pendulum|Weather and time|A:pendulum
-history|Weather and time|W:History
+history|Weather and time|O
 calendar|Weather and time|R:date-calender
-calendar-check|Weather and time|E:set_auto_update
-calendar-arrow-down|Weather and time|W:CalendarArrowDown
-check|Status and security|E:check
+calendar-check|Weather and time|O
+calendar-arrow-down|Weather and time|O
+stopwatch|Weather and time|O
+day-night|Weather and time|O
+check|Status and security|O
 check-sparkle|Status and security|R:screenshot-check
-close|Status and security|E:close R:remove
-info|Status and security|E:set_info
-alert|Status and security|
-warning|Status and security|E:set_crash A:warning
+close|Status and security|O
+info|Status and security|O
+alert|Status and security|O
+warning|Status and security|O
 error|Status and security|A:error
-bell|Status and security|E:set_bell W:Bell
+bell|Status and security|O
 notification|Status and security|E:notification
 phone-notification|Status and security|E:set_phone_notify
 phone-ringing|Status and security|E:phone-ringing
-lock|Status and security|E:lock W:Lock A:lock R:private
+lock|Status and security|O
 auto-lock|Status and security|E:set_autolock
 laptop-lock|Status and security|E:laptop-lock
-shield|Status and security|
-shield-check|Status and security|E:set_shield
+shield|Status and security|O
+shield-check|Status and security|O
 shield-quartered|Status and security|R:shield
-eye|Status and security|
-eye-off|Status and security|E:eye_off A:hide
+eye|Status and security|O
+eye-off|Status and security|O
 heart|Status and security|R:heart-like
-mail|People and messages|E:set_mail W:Mail A:mail R:mail
-message|People and messages|W:MessageCircle
-message-square|People and messages|W:MessageSquare R:mode-comment
-send|People and messages|E:send A:send R:send R:send-share
+heart-pulse|Status and security|O
+spinner|Status and security|O
+hourglass|Status and security|O
+skeleton|Status and security|O
+thinking|Status and security|O
+passcode|Status and security|O
+face-scan|Status and security|O
+star|Status and security|O
+mail|People and messages|O
+message|People and messages|O
+message-square|People and messages|O
+voice-message|People and messages|O
+send|People and messages|O
 feedback|People and messages|E:set_feedback
 call|People and messages|R:call-phone
-contact|People and messages|W:Contact
+contact|People and messages|O
 user|People and messages|R:person-user
 avatars|People and messages|A:avatars
 support|People and messages|R:call-center
-smile|People and messages|W:Smile
+smile|People and messages|O
 yeah|People and messages|R:yeah
+thumbs-up|People and messages|O
+typing|People and messages|O
 home|Places and travel|A:home R:location
 door-open|Places and travel|R:access
-location|Places and travel|W:MapPin A:pin
-location-off|Places and travel|W:MapPinOff
-map|Places and travel|W:Map
-map-location|Places and travel|W:MapPinned
-route|Places and travel|W:Route
-compass|Places and travel|A:compass
-footprints|Places and travel|W:Footprints
-rocket|Places and travel|W:Rocket
+location|Places and travel|O
+location-off|Places and travel|O
+map|Places and travel|O
+map-location|Places and travel|O
+route|Places and travel|O
+compass|Places and travel|O
+footprints|Places and travel|O
+rocket|Places and travel|O
 cart|Shopping and delivery|A:cart
 shopping-bag|Shopping and delivery|A:bag
 card-tap|Shopping and delivery|A:cardtap
-receipt|Shopping and delivery|A:receipt
+receipt|Shopping and delivery|O
 discount|Shopping and delivery|A:discount
-tag|Shopping and delivery|E:set_tag
-gift|Shopping and delivery|E:set_whats_new A:gift
+tag|Shopping and delivery|O
+gift|Shopping and delivery|O
 delivery|Shopping and delivery|A:delivery
-package|Shopping and delivery|W:Package
-boxes|Shopping and delivery|W:Boxes
-container|Shopping and delivery|W:Container
-box|Shopping and delivery|W:Box
+package|Shopping and delivery|O
+boxes|Shopping and delivery|O
+container|Shopping and delivery|O
+box|Shopping and delivery|O
 gold-bars|Shopping and delivery|R:screenshot-gold
-settings|Controls|E:settings W:Settings A:settings
-sliders|Controls|E:sliders_horizontal
+ticket|Shopping and delivery|O
+settings|Controls|O
+sliders|Controls|O
 dial|Controls|E:set_dials
 each-dial|Controls|E:set_each_dial
-gauge|Controls|E:set_feel W:Gauge
+gauge|Controls|O
 speedometer|Controls|R:speed
-search|Controls|E:search W:Search A:search
-filter|Controls|W:ListFilter
-menu|Controls|A:menuclose
-more|Controls|E:more R:more-horiz
-grip|Controls|
+search|Controls|O
+search-field|Controls|O
+filter|Controls|O
+menu|Controls|O
+menu-two-lines|Controls|O
+menu-stairs|Controls|O
+menu-short-long|Controls|O
+long-press|Controls|O
+menu-wave|Controls|O
+menu-zigzag|Controls|O
+menu-circle|Controls|O
+close-circle|Controls|O
+menu-square|Controls|O
+close-square|Controls|O
+menu-pill|Controls|O
+menu-badge|Controls|O
+badge-count|Controls|O
+more|Controls|O
+more-vertical|Controls|O
+grip|Controls|O
 plus|Controls|A:addtick
-minus|Controls|W:Minus
-tap|Controls|E:set_tap
+minus|Controls|O
+tap|Controls|O
+double-tap|Controls|O
 pointer|Controls|E:set_pointer
 gesture|Controls|E:gesture
-pin|Controls|E:set_pin
-macro|Controls|E:macro
-usage|Data and AI|E:set_ai_usage
+pin|Controls|O
+macro|Controls|O
+dots-four|Controls|O
+dots-nine|Controls|O
+toggle|Controls|O
+checkbox|Controls|O
+radio-button|Controls|O
+slider|Controls|O
+stepper|Controls|O
+progress-bar|Controls|O
+progress-ring|Controls|O
+dropdown|Controls|O
+tabs|Controls|O
+accordion|Controls|O
+keypad|Controls|O
+swatches|Controls|O
+tooltip|Controls|O
+toast|Controls|O
+pagination|Controls|O
+swipe|Controls|O
+pinch|Controls|O
+drag|Controls|O
+pull-to-refresh|Controls|O
+slide-to-unlock|Controls|O
+drop-zone|Controls|O
+zoom-in|Controls|O
+zoom-out|Controls|O
+usage|Data and AI|O
 chart|Data and AI|A:chart
 line-chart|Data and AI|R:jvm
 pie-chart|Data and AI|R:pie
-activity|Data and AI|W:Activity
+activity|Data and AI|O
 flowchart|Data and AI|S:screenshot-200601
 database|Data and AI|L:sql
 neural-net|Data and AI|A:neuralnet
 robot|Data and AI|R:bhkm
-sparkle|Data and AI|W:Sparkle
-sparkles|Data and AI|W:Sparkles
-wrench|Tools and objects|W:Wrench
-calculator|Tools and objects|W:Calculator
-flask|Tools and objects|W:FlaskConical
-bulb|Tools and objects|E:set_bulb
-scale|Tools and objects|E:set_scale
-gem|Tools and objects|W:Gem
+sparkle|Data and AI|O
+sparkles|Data and AI|O
+sparkline|Data and AI|O
+trend-up|Data and AI|O
+trend-down|Data and AI|O
+odometer|Data and AI|O
+wrench|Tools and objects|O
+calculator|Tools and objects|O
+flask|Tools and objects|O
+bulb|Tools and objects|O
+scale|Tools and objects|O
+gem|Tools and objects|O
 target|Tools and objects|R:as
 strategy|Tools and objects|R:ds
 fan|Tools and objects|R:clean-fan
-circle|Shapes and counting|W:Circle
-dot|Shapes and counting|W:Dot
-equal|Shapes and counting|W:Equal
+drawer|Tools and objects|O
+blinds|Tools and objects|O
+stamp|Tools and objects|O
+ruler|Tools and objects|O
+circle|Shapes and counting|O
+dot|Shapes and counting|O
+equal|Shapes and counting|O
 infinity|Shapes and counting|R:unlimited
-tally-1|Shapes and counting|W:Tally1
-tally-2|Shapes and counting|W:Tally2
-pyramid|Shapes and counting|W:Pyramid
-cuboid|Shapes and counting|W:Cuboid
-flame|Nature|W:Flame
-apple|Nature|W:Apple
-snail|Nature|W:Snail
-turtle|Nature|W:Turtle
-rabbit|Nature|W:Rabbit
+tally-1|Shapes and counting|O
+tally-2|Shapes and counting|O
+pyramid|Shapes and counting|O
+cuboid|Shapes and counting|O
+flame|Nature|O
+apple|Nature|O
+snail|Nature|O
+turtle|Nature|O
+rabbit|Nature|O
+burger|Nature|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
@@ -511,3 +585,134 @@ offkit|My project logos|P:offkit
 salted|My project logos|P:salted
 tessera|My project logos|P:tessera
 whirl|My project logos|P:whirl
+ahooks|Code logos|S:ahooks.svg
+algolia|Code logos|S:algolia.svg
+amp|Code logos|S:amp.svg
+ant-design|Code logos|S:ant-design-dark-theme.svg
+ark-ui|Code logos|S:ark-ui.svg
+astro|Code logos|S:astro-icon-light.svg
+auth-js|Code logos|S:authjs.svg
+auth0|Code logos|S:auth0.svg
+authy|Code logos|S:authy.svg
+babel|Code logos|S:babel.svg
+base-ui|Code logos|S:base-ui.svg
+better-auth|Code logos|S:better-auth_light.svg
+affinity-photo|Work and system logos|S:affinity_photo.svg
+affinity-publisher|Work and system logos|S:affinity_publisher.svg
+ahrefs|Work and system logos|S:ahrefs.svg
+airbnb|Work and system logos|S:airbnb.svg
+alacritty|Work and system logos|S:alacritty.svg
+aliexpress|Work and system logos|S:aliexpress-icon.svg
+apache-kafka|Work and system logos|S:apache-kafka-light.svg
+apidog|Work and system logos|S:apidog.svg
+apollo-io|Work and system logos|S:apollo-io.svg
+apple-logo|Work and system logos|S:apple.svg
+appwrite|Work and system logos|S:appwrite.svg
+arc-browser|Work and system logos|S:arc_browser.svg
+makehuman|Design logos|S:screenshot-210101
+poly-haven|Design logos|S:screenshot-210101
+affinity|Design logos|S:affinity.svg
+affinity-designer|Design logos|S:affinity_designer.svg
+axure|Design logos|S:axure.svg
+blender|Design logos|S:blender.svg
+amazon-q|AI logos|S:amazon-q.svg
+amux-ai|AI logos|S:amux-ai-light.svg
+basewell|AI logos|S:basewell.svg
+buildship|AI logos|S:buildship.svg
+cerebras|AI logos|S:cerebras-dark.svg
+claude-code|AI logos|S:claude-code.svg
+codex|AI logos|S:codex_light.svg
+codium|AI logos|S:codium.svg
+cody|AI logos|S:cody.svg
+cohere|AI logos|S:cohere.svg
+conductor|AI logos|S:conductor_light.svg
+deepseek|AI logos|S:deepseek.svg
+arc-dev|Social and media logos|S:arc.svg
+carrd|Social and media logos|S:carrd.svg
+daily-dev|Social and media logos|S:daily-dev-ligth.svg
+developer-student-club|Social and media logos|S:gdsc.svg
+devto|Social and media logos|S:devto-light.svg
+dribbble|Social and media logos|S:dribbble.svg
+hashnode|Social and media logos|S:hashnode.svg
+infojobs|Social and media logos|S:infojobs-logo.svg
+kick|Social and media logos|S:kick-light.svg
+manzdev|Social and media logos|S:manzdev.svg
+mastodon|Social and media logos|S:mastodon.svg
+matrix|Social and media logos|S:matrix-light.svg
+abacatepay|Money and shop logos|S:abacatepay.svg
+algorand|Money and shop logos|S:algorand.svg
+binance|Money and shop logos|S:binance.svg
+bitcoin|Money and shop logos|S:btc.svg
+chainlink|Money and shop logos|S:link.svg
+coinbase|Money and shop logos|S:coinbase.svg
+dingocoin|Money and shop logos|S:dingocoin.svg
+dodo-payments|Money and shop logos|S:dodo-payments.svg
+acrobat-reader|Adobe logos|S:acrobat-reader.svg
+acrobat-scan|Adobe logos|S:acrobat-scan.svg
+adobe|Adobe logos|S:adobe.svg
+adobe-aero|Adobe logos|S:aero.svg
+adobe-fonts|Adobe logos|S:fonts.svg
+adobe-sign|Adobe logos|S:acrobat-sign.svg
+adobe-stock|Adobe logos|S:stock.svg
+after-effects|Adobe logos|S:after-effects.svg
+animate|Adobe logos|S:animate.svg
+audition|Adobe logos|S:audition.svg
+behance|Adobe logos|S:behance.svg
+bridge|Adobe logos|S:bridge.svg
+captivate|Adobe logos|S:captivate.svg
+captivate-prime|Adobe logos|S:captivate-prime.svg
+capture|Adobe logos|S:capture.svg
+character-animator|Adobe logos|S:character-animator.svg
+coldfusion|Adobe logos|S:coldfusion.svg
+coldfusion-builder|Adobe logos|S:coldfusion-builder.svg
+connect|Adobe logos|S:connect.svg
+digital-editions|Adobe logos|S:digital-editions.svg
+dreamweaver|Adobe logos|S:dw.svg
+experience-platform|Adobe logos|S:experience-platform.svg
+fill-and-sign|Adobe logos|S:fill-and-sign.svg
+fontfolio|Adobe logos|S:fontfolio.svg
+framemaker|Adobe logos|S:framemaker.svg
+fresco|Adobe logos|S:fresco.svg
+http-dynamic-streaming|Adobe logos|S:http-dynamic-streaming.svg
+incopy|Adobe logos|S:incopy.svg
+indesign|Adobe logos|S:indesign.svg
+indesign-server|Adobe logos|S:indesign-server.svg
+lightroom|Adobe logos|S:lightroom.svg
+lightroom-classic|Adobe logos|S:lightroom-classic.svg
+media-encoder|Adobe logos|S:media-encoder.svg
+media-server|Adobe logos|S:media-server.svg
+photoshop-camera|Adobe logos|S:photoshop-camera.svg
+photoshop-elements|Adobe logos|S:photoshop-elements.svg
+photoshop-express|Adobe logos|S:photoshop-express.svg
+portfolio|Adobe logos|S:portfolio.svg
+premiere|Adobe logos|S:premiere.svg
+premiere-elements|Adobe logos|S:premiere-elements.svg
+premiere-rush|Adobe logos|S:premiere-rush.svg
+presenter-video-express|Adobe logos|S:presenter-video-express.svg
+robohelp|Adobe logos|S:robohelp.svg
+substance-3d-designer|Adobe logos|S:substance-3d-designer.svg
+substance-3d-painter|Adobe logos|S:substance-3d-painter.svg
+substance-3d-sampler|Adobe logos|S:substance-3d-sampler.svg
+substance-3d-stager|Adobe logos|S:substance-3d-stager.svg
+xd|Adobe logos|S:adobe-xd.svg
+eve|AI logos|S:eve-light.svg
+firecrawl|AI logos|S:firecrawl.svg
+fx|AI logos|S:fx.svg
+glide|AI logos|S:glide_light.svg
+goil|AI logos|S:goil.svg
+google-palm|AI logos|S:google-palm.svg
+granola|AI logos|S:granola-light.svg
+groq|AI logos|S:groq.svg
+hugging-face|AI logos|S:hugging_face.svg
+hume-ai|AI logos|S:hume-ai.svg
+inflection-ai|AI logos|S:inflectionai_light.svg
+intlayer|AI logos|S:intlayer-light.svg
+jcode|AI logos|S:jcode-light.svg
+kimi|AI logos|S:kimi-icon.svg
+biomejs|Code logos|S:biomejs.svg
+bitwarden|Code logos|S:bitwarden.svg
+d3|Code logos|S:D3.svg
+technical-communication-suite|Adobe logos|S:technical-communication-suite.svg
+devin|AI logos|S:devin.svg
+designali|Design logos|S:designali.svg
+grida|Design logos|S:grida-light.svg

@@ -44,19 +44,7 @@
     const blades = [[14.31, 8, 20.05, 17.94], [9.69, 8, 21.17, 8], [7.38, 12, 13.12, 2.06], [9.69, 16, 3.95, 6.06], [14.31, 16, 2.83, 16], [16.62, 12, 10.88, 21.94]].map(b => b.map(at));
     const hex = poly(blades.map(b => [b[0], b[1]]), .75);
     const cut = ([x, y, X, Y]) => { const len = Math.hypot(X - x, Y - y), p = t => [x + (X - x) * t / len, y + (Y - y) * t / len]; return bar(...p(5.15), ...p(len - 1), 1.5); };
-    add({
-      name: 'aperture', does: 'The blades turn inward until the opening is small, then open', src: 'Lucide aperture, redrawn',
-      keys: 'camera, lens, photo, shutter, focus, exposure, iris, photography',
-      parts: [
-        { line: face, body: face, solid: face, cuts: [{ d: hex, move: 'hole' }, ...blades.map((b, i) => ({ d: cut(b), move: 'b', pivot: [b[2], b[3]] }))] },
-        ...blades.map((b, i) => ({ tone: i % 2 ? 3 : 2, style: 'line', move: 'b', pivot: [b[2], b[3]], line: L([b[0], b[1]], [b[2], b[3]]) })),
-        { tone: 2, tones: DUO, style: 'solid', move: 'hole', solid: hex }
-      ],
-      moves: {
-        b: [[0, {}, 'io'], [200, { r: -15 }], [290, { r: -15 }, 'io'], [470, {}], [500, {}]],
-        hole: [[0, {}, 'io'], [200, { s: .4, r: -30 }], [290, { s: .4, r: -30 }, 'io'], [470, {}], [500, {}]]
-      }
-    });
+    
   }
 
   /* gallery */
@@ -64,21 +52,7 @@
     const front = rect(6.5, 2.5, 21.5, 17.5, 2.5), back = open([[2.5, 6.5], [2.5, 21.5], [17.5, 21.5]], 2.5);
     const sun = C(11.25, 7, 1.75), ridge = open([[9.5, 16], [16, 10], [21.5, 14.5]], 1.5);
     const hill = poly([[9, 15.75], [16, 9.5], [21.5, 14], [21.5, 15.75]], .5);
-    add({
-      name: 'gallery', does: 'The front picture slides back onto the stack and springs out again', src: 'Lucide images, redrawn',
-      keys: 'photos, pictures, album, images, library, collection, media, stack',
-      parts: [
-        { tone: 3, ...stroke(back) },
-        { move: 'front', pivot: [14, 10], parts: [
-          { line: front, body: front, solid: front, cuts: [{ d: sun }, { d: hill }] },
-          { tone: 2, style: 'line', line: ridge },
-          { tone: 2, style: 'line', fill: sun },
-          { tone: 2, tones: DUO, style: 'solid', solid: hill },
-          { tone: 3, tones: DUO, style: 'solid', solid: sun }
-        ] }
-      ],
-      moves: { front: [[0, {}, 'io'], [60, { x: .5, y: -.5 }, 'io'], [220, { x: -4, y: 4 }], [290, { x: -4, y: 4 }, 'io'], [420, { x: .5, y: -.5 }, 'io'], [480, {}], [500, {}]] }
-    });
+    
   }
 
   /* image-play: the hills are a wave sampled at fixed points, so the line morphs as it scrolls; cuts cannot morph, so solid steps */
@@ -89,75 +63,17 @@
     const line = k => L(...pts(k));
     const mark = poly([[9.5, 6], [16, 9.25], [9.5, 12.5]], .75);
     const at = k => 60 + k * 52, ks = [1, 2, 3, 4, 5, 6, 7];
-    add({
-      name: 'image-play', does: 'The play mark presses and the hills in the picture start to scroll', src: 'Lucide image-play, redrawn',
-      keys: 'video, slideshow, live photo, animation, gif, media, preview, motion',
-      parts: [
-        { line: frame, body: frame },
-        { solid: frame, cuts: [{ d: band(0), move: 'rest' }, { d: mark, move: 'press', pivot: [12, 9.25] }, ...ks.map(k => ({ extra: true, move: 'f' + k, d: band(k) }))] },
-        { tone: 2, style: 'line', move: 'scroll', line: line(0) },
-        { tone: 2, tones: DUO, style: 'solid', move: 'rest', solid: band(0) },
-        { tone: 3, move: 'press', pivot: [12, 9.25], style: 'line', fill: mark },
-        { tone: 3, tones: DUO, move: 'press', pivot: [12, 9.25], style: 'solid', solid: mark }
-      ],
-      moves: {
-        press: [[0, {}, 'io'], [60, { s: .72 }, 'io'], [140, { s: 1.14 }, 'io'], [200, {}], [500, {}]],
-        scroll: [[0, {}], [at(0), { m: line(0) }], ...ks.map(k => [at(k), { m: line(k) }]), [at(8), { m: line(0) }], [500, {}]],
-        rest: away(at(1), at(8)),
-        ...Object.fromEntries(ks.map(k => ['f' + k, during(at(k), at(k + 1))]))
-      }
-    });
+    
   }
 
   /* video */
   {
     const body = rect(2.5, 5.5, 15.5, 18.5, 2.5), lens = poly([[15.5, 10], [20.5, 7], [20.5, 17], [15.5, 14]], 1);
     const lamp = C(7, 10, 1.75);
-    add({
-      name: 'video', does: 'The lens cone pushes out of the body and the record light blinks', src: 'Lucide video, redrawn',
-      keys: 'camera, film, movie, record, call, footage, clip, camcorder',
-      parts: [
-        { line: body, body, solid: body, cuts: [{ d: lamp, move: 'lamp', pivot: [7, 10] }] },
-        { tone: 2, move: 'lens', pivot: [15.5, 12], line: lens, solid: lens, body: inset([[15.5, 10], [20.5, 7], [20.5, 17], [15.5, 14]]) },
-        { tone: 3, style: 'line', move: 'lamp', pivot: [7, 10], fill: lamp },
-        { tone: 3, tones: DUO, style: 'solid', move: 'lamp', pivot: [7, 10], solid: lamp }
-      ],
-      moves: {
-        lens: [[0, {}, 'out'], [130, { sx: 1.25, sy: 1.1 }], [260, { sx: 1.25, sy: 1.1 }, 'io'], [400, { sx: .95 }, 'io'], [470, {}], [500, {}]],
-        lamp: [[0, {}], [150, {}], [152, { o: 0 }], [220, { o: 0 }], [222, { s: 1.3 }], [290, {}], [292, { o: 0 }], [360, { o: 0 }], [362, { s: 1.3 }], [450, {}], [500, {}]]
-      }
-    });
+    
   }
 
   /* film */
-  {
-    const face = rect(3, 3, 21, 21, 2.5), rows = [7.5, 12, 16.5];
-    const hole = (x, y) => box(x, y - 1, x + 1.75, y + 1);
-    const lanes = box(7, 4.5, 8.5, 19.5) + box(15.5, 4.5, 17, 19.5);
-    const mid = box(8.5, 11.25, 15.5, 12.75), ticks = y => L([3, y], [7.5, y]) + L([16.5, y], [21, y]);
-    add({
-      name: 'film', does: 'The sprocket holes run down both edges as the strip moves on one frame', src: 'Lucide film, redrawn',
-      keys: 'movie, cinema, reel, footage, video, strip, frames, negative',
-      parts: [
-        { line: face, body: face },
-        { tone: 2, line: L([7.5, 3], [7.5, 21]) + L([16.5, 3], [16.5, 21]) },
-        { tone: 3, move: 'run', line: rows.filter(y => y !== 12).map(ticks).join('') + L([3, 12], [7.5, 12]) + L([16.5, 12], [21, 12]) },
-        { extra: true, tone: 3, move: 'runx', line: ticks(3) },
-        { move: 'frame', line: L([7.5, 12], [16.5, 12]) },
-        { extra: true, move: 'framex', line: L([7.5, 3], [16.5, 3]) },
-        { solid: face, cuts: [{ d: lanes }, { d: rows.map(y => hole(4, y) + hole(18.25, y)).join(''), move: 'run' }, { extra: true, move: 'runx', d: hole(4, 3) + hole(18.25, 3) },
-          { d: mid, move: 'frame' }, { extra: true, move: 'framex', d: box(8.5, 2.25, 15.5, 3.75) }] },
-        { tone: 2, tones: DUO, style: 'solid', solid: lanes },
-        { tone: 3, tones: DUO, style: 'solid', move: 'run', solid: rows.map(y => hole(4, y) + hole(18.25, y)).join('') }
-      ],
-      moves: {
-        run: [[0, {}, 'in'], [220, { y: 4.5 }], [222, {}, 'out'], [450, { y: 4.5 }], [452, {}], [500, {}]],
-        frame: [[0, {}, 'io'], [450, { y: 9 }], [452, {}], [500, {}]],
-        runx: [[0, { o: 0 }], [10, {}, 'in'], [220, { y: 4.5 }], [222, {}, 'out'], [450, { y: 4.5 }], [452, { o: 0 }], [500, { o: 0 }]],
-        framex: [[0, { o: 0 }], [2, {}, 'io'], [450, { y: 9 }], [452, { o: 0 }], [500, { o: 0 }]]
-      }
-    });
-  }
 
   /* clapperboard: the arm is drawn closed, then turned open about its hinge */
   {
@@ -166,19 +82,7 @@
     const arm = poly([[3.5, 6.5], [20.5, 6.5], [20.5, 11], [3.5, 11]].map(turn), 1);
     const xs = [6, 12.5];
     const cut = x => P([[x, 6.5], [x + 2.5, 6.5], [x + 5, 11], [x + 2.5, 11]].map(turn));
-    add({
-      name: 'clapperboard', does: 'The striped arm swings up and claps shut', src: 'Lucide clapperboard, redrawn',
-      keys: 'movie, scene, take, film, action, cinema, director, slate',
-      parts: [
-        { line: body, body, solid: low },
-        { move: 'arm', pivot: [3.5, 11], parts: [
-          { line: arm, body: arm, solid: arm, cuts: xs.map(x => ({ d: cut(x) })) },
-          { tone: 2, style: 'line', line: xs.map(x => L(turn([x + 1, 6.5]), turn([x + 3.5, 11]))).join('') },
-          { tone: 2, tones: DUO, style: 'solid', solid: xs.map(cut).join('') }
-        ] }
-      ],
-      moves: { arm: [[0, {}, 'out'], [170, { r: -6 }], [220, { r: -6 }, 'in'], [300, { r: 6 }, 'out'], [350, { r: 2 }, 'in'], [390, { r: 6 }], [430, { r: 6 }, 'io'], [500, {}]] }
-    });
+    
   }
 
   /* repeat */
@@ -187,24 +91,7 @@
     const h1 = open([[16, 2.5], [19.5, 6], [16, 9.5]]), h2 = open([[8, 14.5], [4.5, 18], [8, 21.5]]);
     const f1 = poly([[15.5, 2], [20.5, 6], [15.5, 10]], .75), f2 = poly([[8.5, 14], [3.5, 18], [8.5, 22]], .75);
     const push = (a, x) => [[0, {}], [a, {}, 'io'], [a + 60, { x: -x * .6 }, 'io'], [a + 170, { x }, 'io'], [a + 240, { x: -x * .25 }, 'io'], [a + 300, {}], [500, {}]];
-    add({
-      name: 'repeat', does: 'The top arrow pushes right, then the lower one pushes left, passing the loop on', src: 'Lucide repeat, redrawn',
-      keys: 'loop, again, replay, cycle, recurring, shuffle off, playback, continuous',
-      parts: [
-        { body: rect(4.75, 7.25, 19.25, 16.75, 2.75) },
-        { move: 'top', parts: [
-          stroke(top),
-          { style: 'line', line: h1 },
-          { style: 'solid', solid: f1 }
-        ] },
-        { move: 'low', parts: [
-          { tone: 2, ...stroke(low) },
-          { tone: 2, style: 'line', line: h2 },
-          { tone: 2, style: 'solid', solid: f2 }
-        ] }
-      ],
-      moves: { top: push(0, 1.25), low: push(190, -1.25) }
-    });
+    
   }
 
   /* record */
@@ -233,20 +120,7 @@
     const grooves = spans.map(([a, b]) => `M${at(5, a)}A5 5 0 0 1 ${at(5, b)}`).join('');
     const wedge = spans.map(([a, b]) => `M${at(5.5, a)}A5.5 5.5 0 0 1 ${at(5.5, b)}L${at(4.25, b)}A4.25 4.25 0 0 0 ${at(4.25, a)}Z`).join('');
     const arm = open([[20.25, 4.5], [20.25, 11.5], [18.25, 15]], 1.5);
-    add({
-      name: 'vinyl', does: 'The record turns under a still tone arm and its light marks go round', src: 'own',
-      keys: 'record player, turntable, album, lp, music, disc, dj, analog',
-      parts: [
-        { line: disc, body: disc, solid: disc, cuts: [{ d: C(c[0], c[1], 2.75) }, { d: wedge, move: 'spin', pivot: c }] },
-        { tone: 2, style: 'line', line: (s, b) => C(c[0], c[1], b ? 2 : 2.5) },
-        { tone: 2, fill: (s, b) => b ? '' : C(c[0], c[1], 1.25) },
-        { tone: 3, style: 'line', move: 'spin', pivot: c, line: (s, b) => b ? '' : grooves },
-        { tone: 3, style: 'line', move: 'spin', pivot: c, fill: (s, b) => b ? wedge : '' },
-        { tone: 2, ...stroke(arm, { width: 2 }) },
-        { tone: 2, fill: C(20.25, 4.5, 1.75) }
-      ],
-      moves: { spin: [[0, {}, 'io'], [470, { r: 360 }], [498, { r: 360 }], [500, {}]] }
-    });
+    
   }
 
   /* equalizer: bold draws each bar as one thick stroke, so the gaps stay open */
@@ -267,74 +141,21 @@
   }
 
   /* waveform */
-  {
-    const bars = [[3.5, 8.5, 15.5], [7.75, 5.5, 18.5], [12, 3, 21], [16.25, 7.5, 16.5], [20.5, 9.5, 14.5]];
-    const env = poly([[3.5, 8.5], [12, 3], [16.25, 7.5], [20.5, 9.5], [20.5, 14.5], [16.25, 16.5], [12, 21], [3.5, 15.5]], 1.5);
-    add({
-      name: 'waveform', does: 'A pulse runs through the bars from left to right as the sound plays', src: 'Lucide audio-lines, redrawn',
-      keys: 'audio, sound, voice, playback, progress, recording, track, seek',
-      parts: [
-        { body: env },
-        ...bars.map(([x, y, Y], i) => ({ tone: i < 3 ? 1 : 2, move: 'b' + i, line: L([x, y], [x, Y]), solid: rect(x - 1.5, y - .5, x + 1.5, Y + .5, 1.5) }))
-      ],
-      moves: Object.fromEntries([1.45, 1.25, 1.08, 1.35, 1.55].map((h, i) => ['b' + i, [[0, {}], [i * 60 + 1, {}, 'io'], [i * 60 + 90, { sy: h }, 'io'], [i * 60 + 180, { sy: .75 }, 'io'], [i * 60 + 250, {}], [500, {}]]]))
-    });
-  }
 
   /* sound-wave: the wave morphs as a bump of loudness passes along it */
-  {
-    const rest = [5, 8, 8, 5];
-    const wave = h => s => {
-      const up = i => n(14 - h[i]), dn = i => n(10 + h[i]);
-      const turn = (x, y, sweep) => `A2 2 0 0 ${sweep} ${x} ${y}`;
-      return `M3 12V${up(0)}${turn(7, up(0), 1)}V${dn(1)}${turn(11, dn(1), 0)}V${up(2)}${turn(15, up(2), 1)}V${dn(3)}${turn(19, dn(3), 0)}V12`;
-    };
-    const swell = c => wave(rest.map((v, i) => { const near = Math.max(0, 1 - Math.abs(i - c) / 1.5); return n(Math.min(Math.max(v - 1.5 + near * 4.5, 3), 10)); }));
-    const travel = [[0, {}, 'io'], ...[-.5, .25, 1, 1.75, 2.5, 3.5].map((c, i) => [70 + i * 65, { m: swell(c) }]), [460, { m: wave(rest) }], [500, {}]];
-    add({
-      name: 'sound-wave', does: 'A swell travels along the line from left to right', src: 'Lucide audio-waveform, redrawn',
-      keys: 'audio, signal, frequency, voice, oscillation, pulse, noise, music',
-      parts: [
-        { body: wave(rest) },
-        { move: 'w', line: wave(rest), solid: wave(rest) },
-        { tone: 2, ...stroke(L([1.75, 12], [3, 12]) + L([19, 12], [22.25, 12])) }
-      ],
-      moves: { w: travel }
-    });
-  }
 
   /* captions */
   {
     const face = rect(2.5, 4.5, 21.5, 19.5, 3);
     const words = [[6, 9, 11.5], [12.5, 18, 11.5], [6, 12.5, 15.5], [16, 18, 15.5]];
     const block = ([x, X, y]) => box(x, y - 1, X, y + 1);
-    add({
-      name: 'captions', does: 'Each word pops up in turn as it is spoken', src: 'Lucide captions, redrawn',
-      keys: 'subtitles, cc, transcript, closed captions, text, video, accessibility, dialogue',
-      parts: [
-        { line: face, body: face, solid: face, cuts: words.map((w, i) => ({ d: block(w), move: 'c' + i, pivot: [w[0], w[2]] })) },
-        ...words.map(([x, X, y], i) => ({ tone: i % 2 ? 3 : 2, style: 'line', move: 'w' + i, line: L([x, y], [X, y]) })),
-        ...words.map((w, i) => ({ tone: i % 2 ? 3 : 2, tones: DUO, style: 'solid', move: 'c' + i, pivot: [w[0], w[2]], solid: block(w) }))
-      ],
-      moves: Object.fromEntries(words.flatMap((_, i) => {
-        const hop = [[0, {}], [i * 90 + 1, {}, 'io'], [i * 90 + 90, { y: -1.5 }, 'io'], [i * 90 + 160, { y: .4 }, 'io'], [i * 90 + 210, {}], [500, {}]];
-        return [['w' + i, hop], ['c' + i, hop]];
-      }))
-    });
+    
   }
 
   /* fast-forward, rewind */
   {
     const lp = [[2.5, 5.5], [10.5, 12], [2.5, 18.5]], left = poly(lp, 1.5), right = poly([[11.5, 5.5], [19.5, 12], [11.5, 18.5]], 1.5);
-    add({
-      name: 'fast-forward', does: 'Both are pressed like a button, then the rear triangle shoves the front one forward', src: 'Lucide fast-forward, redrawn',
-      keys: 'speed up, skip ahead, forward, media, playback, scrub, advance, quick',
-      parts: [
-        { move: 'front', pivot: [14.2, 12], ...shape(right) },
-        { tone: 2, move: 'rear', pivot: [5.2, 12], line: left, solid: left, body: inset(lp) }
-      ],
-      moves: { rear: shove(150, 2.25), front: shove(210, 1.75) }
-    });
+    
     const rp = [[20.5, 5.5], [12.5, 12], [20.5, 18.5]], l = poly([[11.5, 5.5], [3.5, 12], [11.5, 18.5]], 1.5), r = poly(rp, 1.5);
     add({
       name: 'rewind', does: 'Both are pressed like a button, then the rear triangle shoves the front one back', src: 'own',
@@ -551,21 +372,7 @@
   {
     const face = C(12, 14, 8), c = [12, 14];
     const hand = L([12, 14], [15, 11]);
-    add({
-      name: 'timer', does: 'The top button is pressed and the hand sweeps once round the dial', src: 'Lucide timer, redrawn',
-      keys: 'stopwatch, time, lap, race, speed, duration, chronometer, measure',
-      parts: [
-        { line: face, body: face, solid: face, cuts: [{ d: bar(12, 14, 15.5, 10.5, 2), move: 'sweep', pivot: c }] },
-        { tone: 2, style: 'line', move: 'sweep', pivot: c, line: hand },
-        { tone: 2, tones: DUO, style: 'solid', move: 'sweep', pivot: c, solid: bar(12, 14, 15.5, 10.5, 2) },
-        { tone: 2, move: 'push', ...stroke(L([9.5, 2.5], [14.5, 2.5])) },
-        { tone: 3, move: 'push', ...stroke(L([12, 2.5], [12, 5.5])) }
-      ],
-      moves: {
-        push: [[0, {}, 'in'], [60, { y: 1.75 }], [110, { y: 1.75 }, 'out'], [170, {}], [500, {}]],
-        sweep: [[0, {}], [90, {}, 'io'], [460, { r: 360 }], [498, { r: 360 }], [500, {}]]
-      }
-    });
+    
   }
 
   /* countdown */
@@ -622,22 +429,7 @@
     const head = open([[6.5, 3.75], [6.7, 6.7], [9.65, 6.5]], .75), disc = C(12, 12, 5);
     const hands = L([12, 7.5], [12, 12], [15, 13.6]);
     const cut = poly([[11.1, 7.25], [12.9, 7.25], [12.9, 11.5], [15.6, 12.95], [14.75, 14.5], [11.1, 12.55]], .4);
-    add({
-      name: 'history', does: 'The hands run backward while the arrow winds back round the dial', src: 'Lucide history, redrawn',
-      keys: 'recent, past, log, undo, revisions, time, activity, restore',
-      parts: [
-        { body: C(12, 12, 7.5) },
-        { move: 'wind', ...stroke(ring) },
-        { move: 'wind', ...stroke(head) },
-        { solid: disc, cuts: [{ d: cut, move: 'min' }] },
-        { tone: 2, style: 'line', move: 'min', line: hands },
-        { tone: 2, tones: DUO, style: 'solid', move: 'min', solid: cut }
-      ],
-      moves: {
-        wind: [[0, {}, 'io'], [440, { r: -360 }], [498, { r: -360 }], [500, {}]],
-        min: [[0, {}, 'io'], [470, { r: -360 }], [498, { r: -360 }], [500, {}]]
-      }
-    });
+    
   }
 
   /* calendar family: the body of calendar-check */
@@ -674,22 +466,6 @@
     const down = L([15.75, 13], [15.75, 17.75]) + L([14, 16], [15.75, 17.75], [17.5, 16]);
     const dots = [[7, 13.5], [11, 13.5], [7, 17.75]];
     const dot = ([x, y]) => s => s ? box(x - 1.25, y - 1.25, x + 1.25, y + 1.25) : C(x, y, 1.35);
-    add({
-      name: 'calendar-arrow-down', does: 'The arrow runs down beside the page and the date marks light from first to last', src: 'Lucide calendar-arrow-down, redrawn',
-      keys: 'sort by date, export event, download schedule, import, date order, agenda, newest, planner',
-      parts: [
-        ...top,
-        { solid: cal, cuts: [{ d: header }, { d: arrow, move: 'run' }, ...dots.map((p, i) => ({ d: dot(p), move: 'm' + i, pivot: p }))] },
-        { tone: 2, ...stroke(hooks, { width: 2 }) },
-        { tone: 2, style: 'line', move: 'run', line: down },
-        { tone: 2, tones: DUO, style: 'solid', move: 'run', solid: arrow },
-        ...dots.map((p, i) => ({ tone: 3, style: 'line', move: 'm' + i, pivot: p, fill: dot(p) })),
-        ...dots.map((p, i) => ({ tone: 3, tones: DUO, style: 'solid', move: 'm' + i, pivot: p, solid: dot(p) }))
-      ],
-      moves: {
-        run: [[0, {}, 'io'], [90, { y: -.9 }, 'io'], [220, { y: .7 }, 'io'], [320, { y: -.3 }, 'io'], [400, {}], [500, {}]],
-        ...Object.fromEntries(dots.map((_, i) => ['m' + i, [[0, {}], [100 + i * 90, {}, 'io'], [170 + i * 90, { s: 1.45 }, 'io'], [250 + i * 90, { s: .9 }, 'io'], [300 + i * 90, {}], [500, {}]]]))
-      }
-    });
+    
   }
 }

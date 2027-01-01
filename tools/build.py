@@ -56,7 +56,6 @@ def page():
     )
     text = read(TOOLS / "page.html")
     for marker, part in (
-        ("<!--LICENSE-->", html.escape(read(ROOT / "LICENSE-Lucide.txt").strip(), quote=False)),
         ("/*ENGINE*/", read(TOOLS / "engine.js").strip()),
         ("/*LIST*/", "const LIST = " + json.dumps(icon_list()) + "; const COUNTS = " + json.dumps(counts()) + ";"),
         ("/*ICONS*/", "\n".join(read(p).strip() for p in sources)),
