@@ -39,7 +39,7 @@
     const q = C(9.25, 11.25, 4.1) + C(9.25, 11.25, 2.5) + 'M9.5 14.75L11.2 14.75L13 17L11.1 17Z';
     const t = 'M15.2 7.75L16.7 7.75L16.7 9.6L18.4 9.6L18.4 11L16.7 11L16.7 13.6Q16.7 14.4 17.5 14.4L18.4 14.3L18.4 15.7Q15.2 16.5 15.2 13.8L15.2 11L14 11L14 9.6L15.2 9.6Z';
     add('qt', 'qt, framework, c++, cross platform, gui, development', [
-      { line: poly(small, .5), body: poly(small, .5), solid: s => P(tile, s ? 0 : .4) + C(9.25, 11.25, 4.1) + C(9.25, 11.25, 2.5) + t },
+      { line: poly(small, .5), body: poly(small, .5), solid: s => P(tile, s ? 0 : .4) + C(9.25, 11.25, 4.1) + C(9.25, 11.25, 2.5) + t + 'M9.3 15.35L11.1 15.2L13 17.5L11.3 17.5Z' },
       { tone: 2, style: 'line', line: C(9.25, 11.25, 3.3) + 'M10.25 13.75L12.25 16.25M15.9 8.25L15.9 13.75Q15.9 15.25 18 14.9M14.5 10.25L18 10.25' },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: q + t }
     ]);

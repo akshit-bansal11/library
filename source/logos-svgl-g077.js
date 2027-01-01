@@ -19,7 +19,7 @@
   { /* tabby: folded chevron */
     const face = [[6.8, 18], [3.34, 16], [13.73, 10], [3.34, 4], [6.8, 2], [20.66, 10]];
     const small = face.map(([x, y]) => [n(12 + (x - 12) * .93), n(12 + (y - 12) * .93)]);
-    const sides = 'M6.8 22L20.66 14L20.66 10L6.8 18ZM3.34 16L3.34 20L6.8 22L6.8 18ZM3.34 4L3.34 8L10.27 12L13.73 10Z';
+    const sides = 'M6.8 22L20.66 14L20.66 11L6.8 19ZM3.34 17L3.34 20L6.8 22L6.8 19ZM3.34 5L3.34 8L10.27 12L12.8 10.55Z';
     const edges = fit('M20.66 10L20.66 14L6.8 22L3.34 20L3.34 16M6.8 18L6.8 22M3.34 4L3.34 8L10.27 12', .93);
     add('tabby', 'tabby, terminal, shell, ssh, command line, chevron', [
       { tone: 2, line: s => P(small, s ? 0 : .5), body: s => P(small, s ? 0 : .5), solid: s => P(face, s ? 0 : .5) },
