@@ -516,3 +516,7 @@ uneed|Social and media logos|S:screenshot-075942|The u dips like a cup and sprin
 reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
 makehuman|Design logos|S:screenshot-210101
 poly-haven|Design logos|S:screenshot-210101
+affinity|Design logos|S:affinity.svg
+affinity-designer|Design logos|S:affinity_designer.svg
+axure|Design logos|S:axure.svg
+blender|Design logos|S:blender.svg
