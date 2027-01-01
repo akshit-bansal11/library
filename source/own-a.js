@@ -48,12 +48,12 @@
     fill(B(x + 2.5, y + 2.5, X - 2.5, Y - 2.5, .75))
   ];
   const star = (x, y, r) => sharp => {
-    const k = r * .24;
+    const k = r * (sharp ? .36 : .24);
     return sharp ? P([[x, y - r], [x + k, y - k], [x + r, y], [x + k, y + k], [x, y + r], [x - k, y + k], [x - r, y], [x - k, y - k]])
       : `M${x} ${n(y - r)}Q${n(x + k)} ${n(y - k)} ${n(x + r)} ${y}Q${n(x + k)} ${n(y + k)} ${x} ${n(y + r)}Q${n(x - k)} ${n(y + k)} ${n(x - r)} ${y}Q${n(x - k)} ${n(y - k)} ${x} ${n(y - r)}Z`;
   };
   add('sparkle', 'sparkle, ai, magic, shine, star, new, generate',
-    shape(star(10.5, 13.5, 8.25), star(10.5, 13.5, 9)), shape(star(18.25, 5.75, 3.5), star(18.25, 5.75, 4.25), 2));
+    shape(star(10.75, 13.25, 7.5), star(10.75, 13.25, 8.25)), shape(star(17.75, 6.25, 3), star(17.75, 6.25, 3.75), 2));
   add('laptop', 'laptop, computer, notebook, device, screen, work',
     screen(5, 4.75, 19, 15.25, 2), S('M2.75 19.25H21.25', 2, 2.75), { body: B(2.75, 17.5, 21.25, 21, 1.75) });
   add('phone', 'phone, mobile, smartphone, device, cell, handset',
@@ -164,11 +164,11 @@
     S(sharp => P([[2.75, 17], [2.75, 3.25], [17, 3.25]], sharp ? 0 : 2.5, false), 1, 2.75), { body: B(2.75, 3.25, 17, 17, 2.5) },
     shape(B(6.5, 7, 21.25, 20.75, 2.5), join(B(5.75, 6.25, 22, 21.5, 3.25), B(8.25, 8.75, 19.5, 19, 1)), 2),
     draw(Q(small, .5), 2), fill(join(Q(small, .5), C(16.25, 11.5, 1.5))));
-  const play = [[13.75, 13], [21.5, 17.25], [13.75, 21.5]];
+  const play = [[13.5, 13.25], [20.5, 17], [13.5, 20.75]];
   const view = [[6.25, 15], [9.75, 10.5], [12.25, 13.25]];
   add('image-play', 'image, play, slideshow, animation, picture, media',
     S(sharp => P([[10, 19.25], [3.25, 19.25], [3.25, 3.25], [20.75, 3.25], [20.75, 9.5]], sharp ? 0 : 3, false), 1, 2.75), { body: B(3.25, 3.25, 20.75, 19.25, 3) },
-    shape(Q(play, 1), Q([[13, 11.75], [23, 17.25], [13, 22.75]], 1.25), 2),
+    shape(Q(play, 1), Q([[12.75, 12], [22, 17], [12.75, 22]], 1.25), 2),
     draw(C(15, 8, 1), 2), fill(C(15, 8, 2)), S(L(...view), 2, 2.75));
   const lens = [[17.25, 10.25], [21.75, 7], [21.75, 17], [17.25, 13.75]];
   add('video', 'video, camera, record, movie, film, call',
@@ -206,7 +206,7 @@
   add('case-sensitive', 'case sensitive, match, capital, small, letters, search',
     word([[[2.25, 19.5], [7, 4.5], [11.75, 19.5]]], [[[3.9, 14.5], [10.1, 14.5]]]),
     bowl(17.5, 16, 3.5), S('M21 11.5V19.75', 2, 2.6));
-  const Bee = 'M14.75 4.5H18a3.5 3.5 0 0 1 0 7H14.75ZM14.75 11.5H18.5a4 4 0 0 1 0 8H14.75Z';
+  const Bee = 'M13.75 4.5H17a3.5 3.5 0 0 1 0 7H13.75ZM13.75 11.5H17.5a4 4 0 0 1 0 8H13.75Z';
   add('case-upper', 'uppercase, capitals, caps, letters, text, transform',
     word([[[2.25, 19.5], [6.75, 4.5], [11.25, 19.5]]], [[[3.75, 14.5], [9.75, 14.5]]]),
     { line: Bee, body: Bee, solid: Bee, width: 2.6, tone: 2 });
