@@ -16,15 +16,15 @@
   });
 }
 {
-  /* trademark: geometric sans T and M, no enclosing circle */
-  const t = 'M2.5 3 H8.5 V6.6 H7.2 V21 H3.8 V6.6 H2.5 Z';
-  const m = 'M12.2 3 H15.6 L16.85 6.09 L18.1 3 H21.5 V21 H18.1 V11.41 L16.85 14.49 L15.6 11.41 V21 H12.2 Z';
+  /* trademark: single-line sans T and M, no enclosing circle */
+  const t = 'M2.5 5.5H8M5.25 5.5V18.5';
+  const m = 'M11.75 18.5V5.5L16.5 11.5L21.25 5.5V18.5';
   icon({
     name: 'trademark', src: 'own',
     keys: 'trademark, brand, legal, letters, t, m, sign, mark, symbol',
     parts: [
-      { line: t, body: t, solid: t },
-      { line: m, body: m, solid: m, tone: 2 }
+      { line: t, solid: t, width: 2.5 },
+      { line: m, solid: m, width: 2.5, tone: 2 }
     ]
   });
 }
