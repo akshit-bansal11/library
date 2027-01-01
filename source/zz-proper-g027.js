@@ -1,10 +1,9 @@
 /* Logos of g027 to g054 whose inner parts melted away in solid normal: one path there, so that they are holes. */
 {
   /* Parts of these lie inside or across each other. */
-  const merge = ['mariadb', 'microsoft-access', 'microsoft-sharepoint', 'microsoft-onedrive', 'playwright', 'pinia', 'oxc', 'redis',
-    'rxjs', 'svg', 'swc', 'shiki', 'vue', 'vueuse'];
+  const merge = ['microsoft-access', 'playwright', 'pinia', 'oxc', 'rxjs', 'svg'];
   /* These already cut the hole, then filled it again with the inner part. */
-  const cut = ['pdf', 'swift', 'svgl', 'spring', 'socket-io', 'runframe', 'remotion', 'r', 'react-wheel-picker', 'react-query',
+  const cut = ['pdf', 'swift', 'svgl', 'spring', 'socket-io', 'runframe', 'remotion', 'r', 'react-wheel-picker',
     'redwoodjs', 'shopify', 'planetscale', 'pandacss'];
   for (const ic of ICONS) {
     if (!merge.includes(ic.name) && !cut.includes(ic.name)) continue;
@@ -22,7 +21,7 @@
   }
   /* One strength only: a soft plate sets duo apart, as in zz-duo.js. */
   const plate = s => box(2, 2, 22, 22, s ? 0 : 4);
-  for (const ic of ICONS) if (['neon', 'nestjs', 'php', 'rowy'].includes(ic.name)) ic.parts = [{ tones: ['duotone'], body: plate, solid: plate }, ...ic.parts];
+  for (const ic of ICONS) if (['neon', 'nestjs', 'php', 'rowy', 'mediawiki', 'microsoft-sql-server', 'swc', 't3-stack'].includes(ic.name)) ic.parts = [{ tones: ['duotone'], body: plate, solid: plate }, ...ic.parts];
 }
 /* Sharp corners reached the edge of the frame: scaled down a little about the centre, as in zz-fit.js. */
 {
@@ -53,6 +52,6 @@
     return q;
   });
   const names = ['mariadb', 'matlab', 'microsoft-sql-server', 'million', 'nestjs', 'nuxthub', 'nx', 'parcel', 'pm2', 'r', 'rsbuild',
-    'rspack', 'rust', 'sass', 'sequelize', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform'];
-  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .93);
+    'rspack', 'rust', 'sass', 'sequelize', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform', 'vue'];
+  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, ['matlab', 'parcel', 'solidity', 't3-stack', 'vue'].includes(ic.name) ? .89 : .93);
 }

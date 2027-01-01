@@ -12,7 +12,8 @@
     const quill = 'M21.5 2.75C15 3.5 11 9 10.75 17L10.25 21.5L12.5 18C17.5 16.5 21.5 9.5 21.5 2.75Z';
     icon({ name: 'sqlite', src: 'own', keys: 'database, sql, feather, sqlite, storage, query, code, brand', parts: [
       { line: tile, body: tile, solid: tile + quill, tone: 1 },
-      { line: quill, body: quill, tone: 2, solid: quill, tones: ['duotone'] }
+      { line: quill, body: quill, tone: 2, style: 'line' },
+      { solid: quill, tone: 2, style: 'solid', tones: ['duotone'] }
     ] });
   }
 

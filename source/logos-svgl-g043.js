@@ -4,7 +4,7 @@
   const inner = 'M6.57 2H10.41V12.73A1.59 1.59 0 0 0 12 14.32A1.59 1.59 0 0 0 13.59 12.73V2H17.43V12.73A5.43 5.43 0 0 1 12 18.16A5.43 5.43 0 0 1 6.57 12.73Z';
   icon({ name: 'vueuse', src: 'own', keys: 'vueuse, vue, composables, utilities, javascript, framework', parts: [
     { line: outer, body: outer, solid: 'M2.73 2H6.57V12.73A5.43 5.43 0 0 0 12 18.16A5.43 5.43 0 0 0 17.43 12.73V2H21.27V12.73A9.27 9.27 0 0 1 12 22A9.27 9.27 0 0 1 2.73 12.73Z', tone: 1 },
-    { line: inner, body: inner, solid: inner, tone: 2 }
+    { line: inner, body: inner, solid: 'M7.6 2H10.41V12.73A1.59 1.59 0 0 0 13.59 12.73V2H16.4V12.73A4.4 4.4 0 0 1 7.6 12.73Z', tone: 2 }
   ] });
 }
 {

@@ -46,15 +46,18 @@
   const sweep = 'M7.52 7.73C4.47 7.73 2.18 10.05 2.01 12.63C2.11 13.18 2.46 14.28 3.01 14.22C3.7 14.15 5.42 14.22 6.9 11.76C7.97 9.96 10.18 7.73 7.52 7.73Z';
   const topcloud = 'M7.54 18.14C7.54 18.14 15.99 18.15 17.42 18.15C20.02 18.15 22 16.19 22 13.9C22 11.61 19.98 9.65 17.42 9.65C14.86 9.65 13.39 11.43 12.28 13.36C10.98 15.63 9.33 18.11 7.54 18.14Z';
   icon({ name: 'microsoft-onedrive', src: 'own', keys: 'cloud, storage, microsoft, drive, files, sync', parts: [
-    { line: cloud, body: cloud, solid: cloud }, { line: sweep, body: sweep, solid: sweep, tone: 2 }, { line: topcloud, body: topcloud, solid: topcloud, tone: 2 }
+    { line: cloud, body: cloud, solid: cloud },
+    { style: 'solid', tones: ['normal'], tone: 2, solid: cloud + 'M7.54 18.14C9.33 18.11 10.98 15.63 12.28 13.36C13.39 11.43 14.86 9.65 17.42 9.65L17.3 10.7C15.5 10.8 14.3 12.1 13.3 13.9C11.9 16.4 10.3 18.1 8.9 18.14ZM7.4 8C9.6 8.2 7.9 10 6.9 11.76C5.6 13.9 4 14.3 2.6 14L2.5 13C3.8 13.2 5 12.6 6 11.1C7 9.6 8.2 8.9 7.4 8Z' },
+    { line: sweep, body: sweep, solid: sweep, tone: 2 }, { line: topcloud, body: topcloud, solid: topcloud, tone: 2 }
   ] });
 }
 {
-  const c1 = C(10.51, 8, 6), c2 = C(15.99, 13, 5.01), c3 = C(11.26, 17.75, 4.25);
-  const tile = 'M4.63 11.5H9.39C10.28 11.5 11.01 12.23 11.01 13.13V17.87C11.01 18.77 10.28 19.5 9.39 19.5H4.63C3.73 19.5 3 18.77 3 17.87V13.13C3 12.23 3.73 11.5 4.63 11.5Z';
+  const c1 = C(10.5, 6.75, 4.75), c2 = C(17.3, 13.3, 4.4), c3 = C(13.5, 19.6, 2.4);
+  const tile = box(3, 12, 11, 19.8, 1.6);
   const letter = 'M5.28 16.89L6.15 16.43C6.25 16.63 6.37 16.78 6.53 16.87C6.69 16.96 6.87 17.01 7.06 17.01C7.27 17.01 7.43 16.97 7.54 16.88C7.65 16.8 7.7 16.66 7.7 16.49C7.7 16.35 7.65 16.24 7.54 16.15C7.44 16.05 7.25 15.98 6.98 15.93C6.46 15.84 6.09 15.67 5.85 15.44C5.62 15.2 5.51 14.91 5.51 14.56C5.51 14.13 5.66 13.78 5.97 13.53C6.27 13.27 6.68 13.14 7.18 13.14C7.52 13.14 7.82 13.21 8.07 13.34C8.33 13.48 8.54 13.68 8.69 13.94L7.84 14.37C7.74 14.23 7.64 14.12 7.54 14.06C7.43 14 7.29 13.96 7.13 13.96C6.93 13.96 6.78 14 6.68 14.09C6.58 14.18 6.53 14.29 6.53 14.42C6.53 14.54 6.58 14.64 6.67 14.73C6.77 14.82 6.97 14.89 7.26 14.94C7.75 15.04 8.12 15.21 8.37 15.45C8.61 15.7 8.73 16.01 8.73 16.38C8.73 16.84 8.59 17.2 8.29 17.46C8 17.73 7.59 17.86 7.05 17.86C6.65 17.86 6.3 17.78 5.99 17.61C5.67 17.43 5.44 17.19 5.28 16.89Z';
   icon({ name: 'microsoft-sharepoint', src: 'own', keys: 'microsoft, sharepoint, collaboration, team, site, files', parts: [
     { line: c1, body: c1, solid: c1 }, { line: c2, body: c2, solid: c2, tone: 2 }, { line: c3, body: c3, solid: c3 },
-    { line: tile, body: tile, solid: tile, tone: 2 }, { fill: letter, solid: letter, tone: 2, style: 'line' }
-  ] });
+    { line: tile, body: tile, solid: tile + letter, tone: 2 }, { fill: letter, tone: 2, style: 'line' },
+      { solid: letter, tone: 1, style: 'solid', tones: ['duotone'] }
+    ] });
 }
