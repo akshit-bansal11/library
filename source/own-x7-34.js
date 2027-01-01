@@ -7,6 +7,7 @@
   /* A sign covers its own duo fill, so a soft plate behind it makes duo differ from normal. */
   const plate = s => box(2, 2, 22, 22, s ? 0 : 5);
   const sign = (name, keys, ...d) => I(name, keys, [{ tones: ['duotone'], body: plate, solid: plate }, ...d.map(x => T(x, 2.6))]);
+  const spots = (name, keys, bar, dots) => I(name, keys, [{ tones: ['duotone'], body: plate, solid: plate }, T(bar, 2.6), { tone: 2, fill: dots, solid: dots }]);
   sign('plus-minus', 'plus minus, tolerance, positive, negative, sign, maths, approximate, operator', 'M12 4.5V14.5M7 9.5H17', 'M7 18.75H17');
   sign('multiply', 'multiply, times, product, multiplication, cross, maths, operator, calculate', 'M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5');
   spots('divide', 'divide, division, obelus, quotient, maths, operator, share, calculate', 'M5 12H19', C(12, 6.25, 1.6) + C(12, 17.75, 1.6));
