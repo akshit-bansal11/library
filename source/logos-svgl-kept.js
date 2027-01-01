@@ -18,7 +18,7 @@
   const back = 'M2 2.25H22V21.75H2Z';
   icon({ name:'technical-communication-suite', src:'own', keys:'adobe, technical, communication, suite, ts, publishing, tile, logo', parts:[
     { line: (s,b)=> frame + inset, body: back, solid: back + ts, tone:1 },
-    { tone:2, fill:ts, solid:ts, style:'solid' },
-    { tone:2, fill:ts, tones:['normal','duotone'] }
+    { tone:2, fill:ts, solid:ts, style:'solid', tones:['duotone'] },
+    { tone:2, fill:ts, style:'line' }
   ] });
 }
