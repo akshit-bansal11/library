@@ -481,6 +481,29 @@ turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
 planet|Nature|O
+dog-face|Animals: pets and farm|O
+cat-face|Animals: pets and farm|O
+dog|Animals: pets and farm|O
+cat|Animals: pets and farm|O
+hamster|Animals: pets and farm|O
+mouse-animal|Animals: pets and farm|O
+guinea-pig|Animals: pets and farm|O
+horse|Animals: pets and farm|O
+pony-head|Animals: pets and farm|O
+cow|Animals: pets and farm|O
+bull|Animals: pets and farm|O
+pig|Animals: pets and farm|O
+sheep|Animals: pets and farm|O
+goat|Animals: pets and farm|O
+donkey|Animals: pets and farm|O
+chicken|Animals: pets and farm|O
+rooster|Animals: pets and farm|O
+chick|Animals: pets and farm|O
+duck|Animals: pets and farm|O
+goose|Animals: pets and farm|O
+turkey|Animals: pets and farm|O
+paw|Animals: pets and farm|O
+bone|Animals: pets and farm|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
