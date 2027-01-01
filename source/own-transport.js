@@ -74,7 +74,7 @@
     draw('M4.75 11H19.25'), pip(6.75, 14.5, 1.25), pip(17.25, 14.5, 1.25), S('M5.75 18.5V21M18.25 18.5V21', 2, 3));
 
   /* Open wheels for two wheelers and machines: a ring with a hub dot. */
-  const wheel = (x, y, r, tone = 1) => [{ line: C(x, y, r), solid: C(x, y, r + .9) + C(x, y, r - .9), tone }, dot(x, y, .9, tone)];
+  const wheel = (x, y, r, tone = 1) => [{ line: C(x, y, r), body: C(x, y, r), solid: C(x, y, r + .9) + C(x, y, r - .9), tone }, dot(x, y, .9, tone)];
 
   add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
     wheel(6, 16, 3.75), wheel(18, 16, 3.75),
@@ -92,7 +92,7 @@
     shape(B(8, 16.25, 15.25, 19, 1.25)), S('M15.25 17.75H16.25L19 18.75L15.25 3.5M12.5 3.5H18', 2, 2));
   add('skateboard', 'skateboard, skate, board, skating, sport, street, deck',
     S('M2.25 8.75C3.25 11.75 4.75 12.25 7 12.25H17C19.25 12.25 20.75 11.75 21.75 8.75', 1, 2.5),
-    [7, 17].map(x => ({ line: C(x, 16.75, 2), solid: C(x, 16.75, 2.75) + C(x, 16.75, .9), tone: 2 })),
+    [7, 17].map(x => ({ line: C(x, 16.75, 2), body: C(x, 16.75, 2), solid: C(x, 16.75, 2.75) + C(x, 16.75, .9), tone: 2 })),
     S('M7 12.25V14.5M17 12.25V14.5', 2, 2));
   add('rickshaw', 'rickshaw, auto, tuk tuk, autorickshaw, three wheeler, taxi, ride',
     veh([[2.5, 17], [2.5, 8], [5.5, 4], [14.5, 4], [17.25, 11], [21.75, 13.5], [21.75, 17]],
@@ -137,8 +137,8 @@
       ['M14.5 10.25C17 10.5 19 11.75 19.75 13.5H14.5Z']),
     draw('M13.75 8.5V13.5H21.5'), S('M8.25 11.75L3 11M3 7.5V14.5M13 8.5V5M4.5 4.5H21.5M12 17V20.5M17 17V20.5M9 20.5H19.5L21.5 19', 2, 1.75));
   add('drone', 'drone, quadcopter, uav, fly, camera, aerial, remote',
-    shape(B(8.5, 10, 15.5, 15, 2)), S('M8.5 11.75H4.5V8M15.5 11.75H19.5V8M2.25 7.25H7.25M16.75 7.25H21.75', 2, 1.75),
-    S('M9.75 15L7.5 20M14.25 15L16.5 20', 1, 1.75), { line: C(12, 17.25, 1.5), solid: C(12, 17.25, 2.25), tone: 2 });
+    [[5.5, 5.5], [18.5, 5.5], [5.5, 18.5], [18.5, 18.5]].map(([x, y]) => wheel(x, y, 3)),
+    S('M7.75 7.75L10 10M16.25 7.75L14 10M7.75 16.25L10 14M16.25 16.25L14 14', 2, 2), shape(B(9, 9, 15, 15, 2), [C(12, 12, 1.25)], 2), pip(12, 12, 1.1));
 
   const sea = S('M2.25 20.5C3.75 21.75 5.5 21.75 7.25 20.5C9 19.25 10.25 19.25 12 20.5C13.75 21.75 15 21.75 16.75 20.5C18.5 19.25 20.25 19.25 21.75 20.5', 2, 1.75);
 
