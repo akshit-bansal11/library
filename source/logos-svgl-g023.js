@@ -16,9 +16,9 @@
   const smile = 'M11 13.75Q12 15.85 13 13.75';
   const mouth = 'M10.97 13.54Q12 15.48 13.03 13.54Q13.03 14.86 12 14.86Q10.97 14.86 10.97 13.54Z';
   icon({ name: 'gleam', src: 'own', keys: 'gleam, star, mascot, smile, face, logo', parts: [
-    { line: star, body: star, solid: starfill },
-    { line: eyes, body: eyes, solid: eyes, tone: 2 },
-    { line: smile, body: smile, solid: mouth, tone: 2 }
+    { line: star, body: star, solid: starfill + eyes + mouth },
+    { style: 'line', line: eyes + smile, body: eyes + smile, tone: 2 },
+    { style: 'solid', tones: ['duotone'], solid: eyes + mouth, tone: 2 }
   ] });
 }
 {

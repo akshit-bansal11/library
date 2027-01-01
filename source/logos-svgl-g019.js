@@ -55,8 +55,7 @@
     const dSolid = d + holeD;
     icon({ name: 'django', src: 'own', keys: 'django, python, web, framework, development, d, j, logo', parts: [
       { line: d, body: d, solid: dSolid, tone: 1 },
-      { line: j, body: j, solid: j, tone: 2 },
-      { solid: holeD, tone: 2, tones: ['duotone'] }
+      { line: j, body: j, solid: j, tone: 2 }
     ] });
   }
 

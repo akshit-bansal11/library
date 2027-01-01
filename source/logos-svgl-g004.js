@@ -50,10 +50,9 @@
     ribbon(6.88,13.58,3.85,2,-.12), ribbon(10.98,13.58,2.64,2,-.2), ribbon(13.62,13.58,4.49,2,-.28),
     ribbon(7.36,16.17,3.5,2,-.28), ribbon(11.46,16.17,1.68,2,-.35), ribbon(13.14,16.17,6.16,2,-.4)
   ].join('');
-  const bandCore = [ribbon(6.5,10.25,3.5,2,.15), ribbon(10.9,10.25,3.5,2,.08), ribbon(15.2,10.25,3.5,2,0)].join('');
   const stripeLine = 'M5.05 5.83H8.5 M10 5.83H12.75 M12.24 5.83H16.82 M5.85 8.42H9.35 M10.58 8.42H13.17 M13.17 8.42H17.29 M6.06 11H9.91 M10.61 11H13.56 M13.56 11H17.67 M6.88 13.58H10.73 M10.98 13.58H13.62 M13.62 13.58H18.11 M7.36 16.17H10.86 M11.46 16.17H13.14 M13.14 16.17H19.3';
   icon({ name: 'http-dynamic-streaming', src: 'own', keys: 'adobe, streaming, http, dynamic, video, media, delivery, bands', parts: [
-    { line: stripeLine, body: bandsSoft + bandCore, solid: bandsSoft, tone: 1 },
-    { tone: 2, style: 'solid', solid: bandCore, tones: ['duotone'] }
+    { line: stripeLine, body: bandsSoft, solid: bandsSoft, tone: 1 },
+    { tone: 2, style: 'solid', solid: [ribbon(6.06,11,3.85,2,.15), ribbon(10.61,11,2.95,2,.08), ribbon(13.56,11,4.11,2,0)].join(''), tones: ['duotone'] }
   ] });
 }

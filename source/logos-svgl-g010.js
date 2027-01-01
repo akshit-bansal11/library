@@ -15,13 +15,17 @@
     const handL = 'M5.1 13.25Q4.55 12.85 4.2 13.2Q3.75 13.65 4.25 14.25L6.6 17.2Q7.65 18.35 9.35 18.1Q10.55 17.9 11.05 17.05L9.4 14.9Q8.55 14.45 7.8 15.15L6.05 13.6Q5.55 13.15 5.1 13.25Z';
     const handR = 'M18.7 13.25Q19.25 12.85 19.6 13.2Q20.05 13.65 19.55 14.25L17.2 17.2Q16.15 18.35 14.45 18.1Q13.25 17.9 12.75 17.05L14.4 14.9Q15.25 14.45 16 15.15L17.75 13.6Q18.25 13.15 18.7 13.25Z';
     icon({ name: 'hugging-face', src: 'own', keys: 'hugging face, smile, mascot, emoji, hands, expression, ai, logo', parts: [
-      ...outline((s,b) => C(11.9,11.56,b ? 7.36 : 7.61), face, 1),
-      ...outline((s,b) => C(11.9,11.56,b ? 8.21 : 8.46), rim, 2),
-      { line: eyeL, body: eyeL, fill: eyeL, solid: eyeL, tone: 2 },
-      { line: eyeR, body: eyeR, fill: eyeR, solid: eyeR, tone: 2 },
-      { line: smile, body: smile, fill: smile, solid: smile, tone: 2 },
-      { line: tongue, body: tongue, fill: tongue, solid: tongue, tone: 2 },
-      ...outline(handL, handL, 1), ...outline(handR, handR, 1)
+      { line: (s,b) => C(11.9,11.56,b ? 7.36 : 7.61), body: (s,b) => C(11.9,11.56,b ? 7.36 : 7.61) },
+      { style: 'solid', tones: ['normal'], solid: C(11.9,11.56,8.21) + eyeL + eyeR + smile + handL + handR },
+      { style: 'solid', tones: ['duotone'], solid: face },
+      { tone: 2, line: (s,b) => C(11.9,11.56,b ? 8.21 : 8.46), body: C(11.9,11.56,8.21) },
+      { tone: 2, style: 'solid', tones: ['duotone'], solid: rim },
+      { line: eyeL, body: eyeL, fill: eyeL, tone: 2, style: 'line' }, { style: 'solid', tones: ['duotone'], solid: eyeL, tone: 2 },
+      { line: eyeR, body: eyeR, fill: eyeR, tone: 2, style: 'line' }, { style: 'solid', tones: ['duotone'], solid: eyeR, tone: 2 },
+      { line: smile, body: smile, fill: smile, tone: 2, style: 'line' }, { style: 'solid', tones: ['duotone'], solid: smile, tone: 2 },
+      { line: tongue, body: tongue, fill: tongue, tone: 2, style: 'line' }, { style: 'solid', tones: ['duotone'], solid: tongue, tone: 2 },
+      { line: handL, body: handL }, { line: handR, body: handR },
+      { style: 'solid', tones: ['duotone'], solid: handL + handR, tone: 2 }
     ] });
   }
 

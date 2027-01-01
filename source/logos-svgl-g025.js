@@ -55,7 +55,9 @@
   const low = 'M2 12L2 22H12L12 12Z';
   const high = 'M2 2H22L12 12H2Z';
   icon({ name: 'kotlin', src: 'own', keys: 'kotlin, programming, language, code, letter k, compiler, android, logo', parts: [
-    { line: k, body: k, solid: low, tone: 1 },
-    { line: k, body: k, solid: high, tone: 2 }
+    { line: k, body: k, solid: k, tones: ['normal'] },
+    { line: k, body: k, solid: k, tones: ['duotone'], style: 'line' },
+    { solid: 'M2 12H12L22 22H2Z', tone: 1, style: 'solid', tones: ['duotone'] },
+    { solid: 'M2 2H22L12 12H2Z', tone: 2, style: 'solid', tones: ['duotone'] }
   ] });
 }

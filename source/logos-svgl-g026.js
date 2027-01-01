@@ -14,7 +14,8 @@
   const left = 'M21.2 6.6L17.75 4.65L14.05 6.75V10.75L10.15 13V4.48L6.37 2.3L2.8 4.4V17.35L10.25 21.65L17.7 17.35V13.25L21.2 11.2Z';
   const facets = 'M6.37 2.68L3.23 4.49L6.37 6.29L9.49 4.49ZM6.67 6.83V14.69L9.8 12.89V5.02ZM14.2 7.15V10.71L17.33 12.53V8.95ZM10.28 13.34L7 15.23L10.12 17L17.01 13.06L13.89 11.26Z';
   icon({ name:'laravel', src:'own', keys: 'laravel, php, framework, cube, ribbon, code', parts:[
-    { line:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', body:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', solid:left },
+    { line:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', body:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', solid:left, tones:['duotone'] },
+    { solid:left+facets, style:'solid', tones:['normal'] },
     { tone:2, line:'M6.37 2.68L3.23 4.49L6.37 6.29L9.49 4.49ZM6.67 6.83V14.69L9.8 12.89V5.02ZM14.2 7.15V10.71L17.33 12.53V8.95ZM10.28 13.34L7 15.23L10.12 17L17.01 13.06L13.89 11.26Z', fill:facets, solid:facets, tones:['duotone'] }
   ] });
 }
@@ -50,7 +51,8 @@
   const hole='M17.41 8.83A2.24 2.24 0 1 1 12.93 8.83A2.24 2.24 0 1 1 17.41 8.83Z';
   const bubble='M21.88 4.36A2.24 2.24 0 1 1 17.41 4.36A2.24 2.24 0 1 1 21.88 4.36Z';
   icon({ name:'lua', src:'own', keys: 'lua, programming, language, wordmark, disc, code', parts:[
-    { line:disc, body:disc, solid:disc+hole },
+    { line:disc, body:disc, solid:disc+hole+letters, tones:['normal'] },
+    { line:disc, body:disc, solid:disc+hole, tones:['duotone'] },
     { tone:2, fill:letters, style:'line' },
     { tone:2, solid:letters, tones:['duotone'], style:'solid' },
     { tone:2, line:bubble, body:bubble, solid:bubble }

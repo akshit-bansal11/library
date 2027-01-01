@@ -11,7 +11,7 @@
   const v = 'M13.65 12.55H14.65L15.75 15.85L16.85 12.55H17.85L16.15 17H15.2Z';
   const letters = [dot, e, n, v].join('');
   icon({ name: 'dotenvx', src: 'own', keys: 'dotenv, environment, config, variables, env, developer, code, logo', parts: [
-    item(letters, letters, 2)
+    item(dot, dot, 2), item(e + n + v, e + n + v)
   ] });
 }
 
@@ -72,9 +72,9 @@
   const muzzle = 'M15.2 7.2L18 8.2L20.8 10.8L18.5 11.3L16.6 10.7Z';
   const tail = 'M4.1 16.5L2.7 15.6L3.2 13.3L5.5 12.2L7.1 13.4L6.5 15.4Z';
   icon({ name: 'elysiajs', src: 'own', keys: 'elysia, fox, javascript, server, framework, web, mascot, code', parts: [
-    { line:fox, body:fox, solid:fox, tone:1 },
-    { line:ear, body:ear, solid:ear, tone:2 },
-    { line:muzzle, body:muzzle, solid:muzzle, tone:2 },
+    { line:fox, body:fox, solid:fox+ear+muzzle, tone:1 },
+    { style:'line', line:ear+muzzle, body:ear+muzzle, tone:2 },
+    { style:'solid', tones:['duotone'], solid:ear+muzzle, tone:2 },
     { line:tail, body:tail, solid:tail, tone:1 }
   ] });
 }

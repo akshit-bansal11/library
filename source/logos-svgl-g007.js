@@ -28,7 +28,7 @@
       {line:frameLines,body:frameOuter+holeReverse,solid:frameOuter+frameHole},
       {line:stand,body:stand,solid:stand+play},
       {line:monitor,body:monitor,solid:solidMonitor,tone:2},
-      {line:play,fill:play,solid:play,tone:2}
+      {style:'line',line:play,fill:play,tone:2},{style:'solid',tones:['duotone'],solid:play,tone:2}
     ]});
   }
 

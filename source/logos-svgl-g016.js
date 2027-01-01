@@ -25,8 +25,8 @@
   const mountain = 'M12 3.34L22 20.66H2Z';
   const arch = 'M5.23 16.2C7.25 14.45 9.9 13.82 12.46 14.42L13.12 11.62C10.85 11.1 8.62 11.3 6.58 12.12L8.65 8.54C10.3 8.2 12 8.2 13.76 8.62L16.2 9.2L14.55 16.23L12.96 15.86C10.65 15.32 8.35 16.2 7.25 18.2Z';
   icon({ name: 'biomejs', src: 'own', keys: 'biome, biomejs, formatter, lint, code, triangle, arch, logo', parts: [
-    { line: mountain, body: mountain, solid: mountain, tone: 1 },
-    { line: arch, body: arch, solid: arch, tone: 2 }
+    { line: mountain, body: mountain, solid: mountain + arch, tone: 1 },
+    { style: 'line', line: arch, body: arch, tone: 2 }, { style: 'solid', tones: ['duotone'], solid: arch, tone: 2 }
   ] });
 }
 {

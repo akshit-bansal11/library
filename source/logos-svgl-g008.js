@@ -24,8 +24,8 @@
   const mark = s + g;
   icon({ name:'substance-3d-stager', src:'own', keys: 'adobe, substance, 3d, stager, design, staging, tile, logo', parts:[
     { line:tile, body:tile, solid:tile + mark, tone:1 },
-    { tone:2, fill:mark, solid:mark, style:'solid' },
-    { tone:2, fill:mark, tones:['normal','duotone'] }
+    { tone:2, solid:mark, style:'solid', tones:['duotone'] },
+    { tone:2, style:'line', fill:mark }
   ] });
 }
 {
@@ -35,7 +35,7 @@
   const mark = xd + d;
   icon({ name:'xd', src:'own', keys: 'adobe, xd, design, experience, vector, prototype, tile, logo', parts:[
     { line:tile, body:tile, solid:tile + mark, tone:1 },
-    { tone:2, fill:mark, solid:mark, style:'solid' },
-    { tone:2, fill:mark, tones:['normal','duotone'] }
+    { tone:2, solid:mark, style:'solid', tones:['duotone'] },
+    { tone:2, style:'line', fill:mark }
   ] });
 }

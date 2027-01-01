@@ -5,7 +5,7 @@
     name: 'fx', src: 'own', keys: 'fx, developer, tools, code, functions, platform, logo',
     parts: [
       { line: tile, body: tile, solid: tile + fxmark },
-      { tone: 2, fill: fxmark, tones: ['normal', 'duotone'] },
+      { tone: 2, style: 'line', fill: fxmark },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: fxmark }
     ]
   });
@@ -30,7 +30,7 @@
     name: 'goil', src: 'own', keys: 'goil, oil, energy, face, smile, circle, logo',
     parts: [
       { line: disc, body: disc, solid: disc + face },
-      { tone: 2, fill: face, tones: ['normal', 'duotone'] },
+      { tone: 2, style: 'line', fill: face },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: face }
     ]
   });
@@ -76,7 +76,7 @@
     name: 'groq', src: 'own', keys: 'groq, ai, inference, chip, platform, g, logo',
     parts: [
       { line: tile, body: tile, solid: tile + gmark },
-      { tone: 2, fill: gmark, tones: ['normal', 'duotone'] },
+      { tone: 2, style: 'line', fill: gmark },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: gmark }
     ]
   });

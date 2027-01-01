@@ -56,11 +56,11 @@
     const scene = path(canopy) + path(mountain) + path(loop) + dot;
     icon({ name: 'fly', src: 'own', keys: 'fly, parachute, landscape, cloud, balloon, icon, logo', parts: [
       { line: tile, body: tile, solid: tile + scene },
-      ...piece(path(canopy), path(canopy), 2),
+      { style: 'line', line: path(canopy), body: path(canopy), tone: 2 },
       { line: path(leftLines, false), body: path(leftLines, false) },
       { line: path(rightLines, false), body: path(rightLines, false) },
-      ...piece(path(loop), path(loop), 2), ...piece(path(mountain), path(mountain), 2),
-      { line: dot, body: dot, solid: dot, tone: 2 }
+      { style: 'line', line: path(loop) + path(mountain) + dot, body: path(loop) + path(mountain) + dot, tone: 2 },
+      { style: 'solid', tones: ['duotone'], solid: scene, tone: 2 }
     ] });
   }
 
@@ -70,7 +70,7 @@
     icon({ name: 'fortran', src: 'own', keys: 'fortran, language, letter, f, tile, code, logo', parts: [
       { line: tile, body: tile, solid: tile + f },
       { tone: 2, style: 'line', fill: f },
-      { tone: 2, style: 'solid', solid: f }
+      { tone: 2, style: 'solid', tones: ['duotone'], solid: f }
     ] });
   }
 
