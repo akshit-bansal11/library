@@ -61,11 +61,13 @@ const ZOOKIT = (() => {
     return `M${left.join('L')}${cap(right[0])}L${right.slice(1).join('L')}${cap(left[0])}Z`;
   };
   /* Pull a drawing that reaches too far back inside the grid: miters and bold strokes need the room. */
-  const fit = o => {
+  /* Points and beaks whose sharp miters reach past the grid in bold. */
+  const POINTED = 'bird dolphin goldfish grasshopper pigeon shark shrimp chopsticks ice-cream-cone martini pie chameleon dinosaur hedgehog jam kangaroo llama moose squirrel wolf zebra goat sandwich'.split(' ');
+  const fit = (o, tight) => {
     let far = 0;
     const paths = ['l', 'h', 'x', 'o', 's'].flatMap(key => o[key] || []).concat(o.b || '');
     for (const p of paths) map(p, (x, y) => { far = Math.max(far, Math.abs(x - 12), Math.abs(y - 12)); return [x, y]; });
-    const k = Math.max(.88, Math.min(1, 9.7 / far));
+    const k = Math.max(.88, Math.min(1, 9.7 / far)) * tight;
     if (k === 1) return o;
     const move = p => map(p, (x, y) => [12 + (x - 12) * k, 12 + (y - 12) * k]);
     const out = {};
@@ -83,7 +85,7 @@ const ZOOKIT = (() => {
     t   regions of the silhouette that solid duo paints strong
   */
   const draw = (name, keys, spec) => {
-    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(spec);
+    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(spec, POINTED.includes(name) ? .95 : 1);
     const dots = (bold, extra = 0) => d.map(([cx, cy, r]) => C(cx, cy, n(r + extra + (bold ? .15 : 0)))).join('');
     const cuts = (sharp, bold) => dots(bold) + h.join('') + l.map(p => thick(p, bold ? 1.2 : 1, sharp)).join('');
     const parts = [];
