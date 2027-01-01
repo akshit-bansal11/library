@@ -120,18 +120,57 @@
     S('M3.5 2.5Q5.5 2.5 5.5 4.5V19Q5.5 21.5 8 21.5H16Q18.5 21.5 18.5 19V2.5', 2),
     B('M7.5 12Q9.8 10.800 12 12T16.5 12V18.5Q16.5 19.5 15.5 19.5H8.5Q7.5 19.5 7.5 18.5Z'),
     SL([14.5, 5], [18, 5]), SL([15.5, 8], [18, 8]));
-  add('lab-burner', 'bunsen burner, lab burner, flame, gas, chemistry, heating, laboratory, science',
-    B('M12 1.5C15 5 16 7 15 9.2C14 11.3 10 11.3 9 9.2C8 7 9 5 12 1.5Z', win('M12 6C13.200 7.500 13.500 8.300 13 9Q12 10 11 9C10.5 8.3 10.8 7.5 12 6Z')),
-    B(bx(10, 11.5, 14, 19, .3), dot(12, 16.5, .9)), B(pg([[5, 22], [7, 19], [17, 19], [19, 22]], .8)),
-    S('M10 17H6Q4 17 4 15V14', 1.8));
+  {
+    const flame = 'M12 1.5C15 5 16 7 15 9.2C14 11.3 10 11.3 9 9.2C8 7 9 5 12 1.5Z';
+    const flameIn = win('M12 6C13.200 7.500 13.500 8.300 13 9Q12 10 11 9C10.5 8.3 10.8 7.5 12 6Z');
+    const flameBold = 'M12 0.8C15.5 4.6 16.5 6.8 15.4 9.1C14.2 11.2 9.8 11.2 8.6 9.1C7.5 6.8 8.5 4.6 12 0.8ZM12 5.2C13.1 6.7 13.6 7.8 13.1 8.8Q12 9.9 10.9 8.8C10.4 7.8 10.9 6.7 12 5.2Z';
+    const barrel = bx(10, 11.5, 14, 19, .3);
+    const air = dot(12, 16.5, .9);
+    const base = pg([[5, 22], [7, 19], [17, 19], [19, 22]], .8);
+    const baseBold = s => P([[4.5, 22.8], [6.8, 18.8], [17.2, 18.8], [19.5, 22.8]], s ? 0 : .8);
+    const barrelBold = s => box(9.6, 12.2, 14.4, 19.2, s ? 0 : .3);
+    const hoseBold = s => P([[9.8, 15.8], [3.6, 15.8], [3.6, 12.2]], s ? 0 : 2, false);
+    add('lab-burner', 'bunsen burner, lab burner, flame, gas, chemistry, heating, laboratory, science',
+      { line: (s, b) => b ? '' : flame, body: (s, b) => b ? '' : flame, fill: (s, b) => b ? flameBold : '', solid: flame, cuts: [{ d: flameIn.hole }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : flameIn.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: flameIn.hole },
+      { line: (s, b) => b ? '' : barrel(s), body: (s, b) => b ? '' : barrel(s), fill: (s, b) => b ? barrelBold(s) : '', solid: barrel, cuts: [{ d: air.hole }] },
+      { tone: 2, style: 'line', fill: (s, b) => b ? '' : air.fill },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: air.hole },
+      { line: (s, b) => b ? '' : base(s), body: (s, b) => b ? '' : base(s), fill: (s, b) => b ? baseBold(s) : '', solid: base },
+      S((s, b) => b ? hoseBold(s) : 'M10 17H6Q4 17 4 15V14', 1.8));
+  }
   add('gyroscope', 'gyroscope, gyro, rotation, balance, orientation, sensor, physics, spin',
-    S(C(12, 11, 9), 1.8), S('M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z', 1.4), SL([12, 2], [12, 7]), SL([12, 15], [12, 20]), B(C(12, 11, 3)),
-    SL([12, 20], [12, 22.3]), SL([8, 22.3], [16, 22.3]));
-  add('solar-panel', 'solar panel, solar energy, photovoltaic, renewable, sun power, green energy, electricity, roof',
-    B(pg([[5, 9.5], [19, 9.5], [22.5, 19], [1.5, 19]], .6),
-      ln([[3.4, 14], [20.6, 14]], 1), ln([[10, 10.5], [8.8, 18]], 1), ln([[14, 10.5], [15.2, 18]], 1)),
-    SL([12, 19], [12, 22]), SL([8, 22.3], [16, 22.3]), B(C(12, 3.8, 2.2)),
-    SL([6.5, 3.8], [7.8, 3.8]), SL([16.2, 3.8], [17.5, 3.8]), SL([7.8, 7], [8.8, 6.2]), SL([15.2, 6.2], [16.2, 7]));
+    S((s, b) => b ? C(12, 12, 9.2) : C(12, 11, 9), 1.8),
+    { tone: 2, line: (s, b) => b ? 'M2.8 12A9.2 3.8 0 0 0 21.2 12A9.2 3.8 0 0 0 2.8 12Z' : 'M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z',
+      body: (s, b) => b ? 'M2.8 12A9.2 3.8 0 0 0 21.2 12A9.2 3.8 0 0 0 2.8 12Z' : '',
+      solid: 'M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z', width: 1.4 },
+    S((s, b) => b ? 'M12 2.8V21.2' : P([[12, 2], [12, 7]], 0, false)),
+    S((s, b) => b ? '' : P([[12, 15], [12, 20]], 0, false)),
+    { line: (s, b) => b ? '' : C(12, 11, 3), body: (s, b) => b ? '' : C(12, 11, 3), solid: C(12, 11, 3) },
+    S((s, b) => b ? '' : P([[12, 20], [12, 22.3]], 0, false)),
+    S((s, b) => b ? '' : P([[8, 22.3], [16, 22.3]], 0, false)));
+  {
+    const panel = pg([[5, 9.5], [19, 9.5], [22.5, 19], [1.5, 19]], .6);
+    const panelBold = pg([[5, 9], [19, 9], [22.2, 18], [1.8, 18]], .6);
+    const grid = [ln([[3.4, 14], [20.6, 14]], 1), ln([[10, 10.5], [8.8, 18]], 1), ln([[14, 10.5], [15.2, 18]], 1)];
+    const gridBold = 'M3.4 13.5H20.6M12 9V18';
+    const sun = C(12, 3.8, 2.2);
+    const sunBold = C(12, 3.8, 2.6);
+    const rays = [[[6.5, 3.8], [7.8, 3.8]], [[16.2, 3.8], [17.5, 3.8]], [[7.8, 7], [8.8, 6.2]], [[15.2, 6.2], [16.2, 7]]];
+    add('solar-panel', 'solar panel, solar energy, photovoltaic, renewable, sun power, green energy, electricity, roof',
+      { line: (s, b) => (b ? panelBold : panel)(s), body: (s, b) => (b ? panelBold : panel)(s), solid: panel, cuts: grid.map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', line: (s, b) => b ? gridBold : grid[0].line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: grid[0].hole },
+      ...grid.slice(1).flatMap(c => [
+        { tone: 2, style: 'line', line: (s, b) => b ? '' : c.line },
+        { tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole }
+      ]),
+      S((s, b) => b ? 'M12 18V22' : P([[12, 19], [12, 22]], 0, false)),
+      S((s, b) => b ? 'M7.8 22H16.2' : P([[8, 22.3], [16, 22.3]], 0, false)),
+      { line: (s, b) => b ? '' : sun, body: (s, b) => b ? '' : sun, fill: (s, b) => b ? sunBold : '', solid: sun },
+      ...rays.map((r, i) => S((s, b) => b ? (i === 0 ? 'M4.5 3.8H6.5' : i === 1 ? 'M17.5 3.8H19.5' : '') : P(r, 0, false))));
+  }
   /* Line styles: each blade one line from the hub. Duo: the tower is the soft part. */
   {
     const turn = (a, u, v) => { const q = a * Math.PI / 180; return `${n(12 + u * Math.cos(q) - v * Math.sin(q))} ${n(9.5 + u * Math.sin(q) + v * Math.cos(q))}`; };
