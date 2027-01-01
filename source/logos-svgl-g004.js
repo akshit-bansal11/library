@@ -51,8 +51,16 @@
     ribbon(7.36,16.17,3.5,2,-.28), ribbon(11.46,16.17,1.68,2,-.35), ribbon(13.14,16.17,6.16,2,-.4)
   ].join('');
   const stripeLine = 'M5.05 5.83H8.5 M10 5.83H12.75 M12.24 5.83H16.82 M5.85 8.42H9.35 M10.58 8.42H13.17 M13.17 8.42H17.29 M6.06 11H9.91 M10.61 11H13.56 M13.56 11H17.67 M6.88 13.58H10.73 M10.98 13.58H13.62 M13.62 13.58H18.11 M7.36 16.17H10.86 M11.46 16.17H13.14 M13.14 16.17H19.3';
+  
+}
+
+{
+  const wave = 'M2.75 3H7C9.5 8 9.5 16 10 21H7C5.5 16 4.75 8 2.75 3ZM21.25 3H17C14.5 8 14.5 16 14 21H17C18.5 16 19.25 8 21.25 3ZM12 3C14 8 14 16 12 21C10 16 10 8 12 3Z';
+  const left = 'M2 3H7L8.4 7.8H4ZM4.5 9.6H8.8L9.4 14.4H5.6ZM5.9 16.2H9.6L10 21H7Z', right = 'M22 3H17L15.6 7.8H20ZM19.5 9.6H15.2L14.6 14.4H18.4ZM18.1 16.2H14.4L14 21H17Z';
+  const mid = 'M12 3L13.2 7.8H10.8ZM10.6 9.6H13.4Q13.8 12 13.4 14.4H10.6Q10.2 12 10.6 9.6ZM10.8 16.2H13.2L12 21Z';
   icon({ name: 'http-dynamic-streaming', src: 'own', keys: 'adobe, streaming, http, dynamic, video, media, delivery, bands', parts: [
-    { line: stripeLine, body: bandsSoft, solid: bandsSoft, tone: 1 },
-    { tone: 2, style: 'solid', solid: [ribbon(6.06,11,3.85,2,.15), ribbon(10.61,11,2.95,2,.08), ribbon(13.56,11,4.11,2,0)].join(''), tones: ['duotone'] }
+    { line: wave, body: wave },
+    { solid: left + right, style: 'solid' },
+    { tone: 2, style: 'solid', solid: mid }
   ] });
 }

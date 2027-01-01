@@ -32,10 +32,7 @@
     const t = 'M2 10.35H4.1V10.9H3.35V13.65H2.75V10.9H2Z';
     const o = 'M4.35 12.25C4.35 11.4 4.9 10.85 5.65 10.85C6.4 10.85 6.95 11.4 6.95 12.25C6.95 13.1 6.4 13.65 5.65 13.65C4.9 13.65 4.35 13.1 4.35 12.25ZM5 12.25C5 12.75 5.25 13.05 5.65 13.05C6.05 13.05 6.3 12.75 6.3 12.25C6.3 11.75 6.05 11.45 5.65 11.45C5.25 11.45 5 11.75 5 12.25Z';
     const word = 'M7.2 10.35H7.8V11.05C8 10.9 8.25 10.85 8.5 10.85C9.2 10.85 9.6 11.35 9.6 12.15V13.65H9V12.2C9 11.7 8.85 11.45 8.45 11.45C8 11.45 7.8 11.75 7.8 12.2V13.65H7.2Z M10.1 10.35H10.7V11H11.3V11.5H10.7V12.75Q10.7 13.1 11.05 13.1H11.3V13.65H10.95Q10.1 13.65 10.1 12.8V11.5H9.75V11H10.1Z M11.55 12.25Q11.55 10.85 12.75 10.85Q13.9 10.85 13.9 12.15V12.45H12.15Q12.2 13.1 12.8 13.1Q13.15 13.1 13.4 12.85L13.75 13.2Q13.35 13.65 12.75 13.65Q11.55 13.65 11.55 12.25ZM12.15 12H13.3Q13.25 11.4 12.75 11.4Q12.2 11.4 12.15 12Z M14.35 10.35H14.95V11.05Q15.2 10.85 15.55 10.85Q16.6 10.85 16.6 12.25Q16.6 13.65 15.55 13.65Q15.2 13.65 14.95 13.4V13.65H14.35ZM14.95 12.25Q14.95 13.05 15.45 13.05Q16 13.05 16 12.25Q16 11.45 15.45 11.45Q14.95 11.45 14.95 12.25Z M17.1 10.35H17.7V13.65H17.1Z M18 12.25Q18 10.85 19.2 10.85Q20.4 10.85 20.4 12.25Q20.4 13.65 19.2 13.65Q18 13.65 18 12.25ZM18.6 12.25Q18.6 13.05 19.2 13.05Q19.8 13.05 19.8 12.25Q19.8 11.45 19.2 11.45Q18.6 11.45 18.6 12.25Z M21 11H21.6V13.65H21Z';
-    icon({ name: 'together-ai', src: 'own', keys: 'together, ai, wordmark, text, letters, company, logo, brand', parts: [
-      { line: '', body: t + o + word, fill: t + o + word, solid: t + o + word },
-      { tone: 2, line: C(18.31, 12.68, .32), fill: C(18.31, 12.68, .32), solid: C(18.31, 12.68, .32) }
-    ] });
+    
   }
 
   { /* TypeSafe: three interlocking outlined cube faces with their real inner edges. */
@@ -46,17 +43,14 @@
     const innerL = 'M8.24 8.48V14L12 16.44V10.92Z';
     const innerR = 'M15.76 8.48V14L12 16.44V10.92Z';
     icon({ name: 'typesafe-ai', src: 'own', keys: 'cube, geometry, interlocking, security, typesafe, ai, logo, brand', parts: [
-      ...outline(top, top, { tone: 2 }), ...outline(left, left), ...outline(right, right, { tone: 2 }),
-      ...outline(center, center), ...outline(innerL, innerL), ...outline(innerR, innerR, { tone: 2 })
+      { tone: 2, line: top, body: top, solid: top, width: 1.7 }, { line: left, body: left, solid: left, width: 1.7 }, { tone: 2, line: right, body: right, solid: right, width: 1.7 },
+      { line: center, body: center, solid: center, width: 1.7 }, { line: innerL, body: innerL, solid: innerL, width: 1.7 }, { tone: 2, line: innerR, body: innerR, solid: innerR, width: 1.7 }
     ] });
   }
 
   { /* Windsurf: a single continuous W ribbon, open channels retained as cutouts. */
     const ribbon = 'M2 6.4C2 6.2 2.25 6.15 2.36 6.3L6.98 12.92C7.26 13.32 7.73 13.56 8.2 13.56C9.01 13.56 9.67 12.9 9.67 12.09V8.01C9.67 7.02 10.52 6.22 11.46 6.22C12.07 6.22 12.63 6.51 12.97 7L17.12 12.92C17.4 13.32 17.87 13.56 18.34 13.56C19.14 13.56 19.81 12.9 19.81 12.09V8.04C19.81 7.03 20.62 6.22 21.63 6.22H22V10.44H21.65C20.84 10.44 20.19 11.1 20.19 11.91V15.99C20.19 16.98 19.36 17.78 18.4 17.78C17.76 17.78 17.23 17.49 16.89 17L12.74 11.08C12.46 10.68 12.01 10.44 11.52 10.44C10.71 10.44 10.05 11.1 10.05 11.91V15.99C10.05 17.11 8.99 17.99 7.85 17.73C7.39 17.63 6.99 17.34 6.72 16.96L2.16 10.44C2.05 10.3 2 10.12 2 9.94Z';
-    icon({ name: 'windsurf', src: 'own', keys: 'wind, surf, w, ribbon, wave, editor, logo, brand', parts: [
-      { line: (s,b) => b ? 'M2 8.1L6.72 14.8Q8.4 16.8 10.05 14.2L10.05 11.91Q10.05 10.44 11.52 10.44Q12.4 10.44 13.1 11.3L16.89 17Q18.4 18.6 20.19 15.99L20.19 11.91Q20.19 10.44 21.65 10.44H22' : 'M2.45 8.1L6.72 14.8Q8.4 16.8 10.05 14.2L10.05 11.91Q10.05 10.44 11.52 10.44Q12.4 10.44 13.1 11.3L16.89 17Q18.4 18.6 20.19 15.99L20.19 11.91Q20.19 10.44 21.65 10.44H21.8', body: ribbon, solid: ribbon },
-      { tone: 2, tones: ['duotone'], style: 'solid', solid: 'M2 6.4L6.98 12.92Q8.2 14.5 9.67 12.09V8.01Q9.67 6.22 11.46 6.22Q12.4 6.22 12.97 7L17.12 12.92Q18.34 14.5 19.81 12.09V8.04Q19.81 6.22 21.63 6.22H22V10.44H21.65Q20.19 10.44 20.19 11.91V15.99Q18.4 18.6 16.89 17L12.74 11.08Q11.52 9.5 10.05 11.91V15.99Q8.2 18.6 6.72 16.96L2.16 10.44Z' }
-    ] });
+    
   }
 
   { /* Xata: four independent tapered leaves around a clear central cross. */
@@ -68,4 +62,20 @@
       ...outline(a, a), ...outline(b, b, { tone: 2 }), ...outline(c, c, { tone: 2 }), ...outline(d, d)
     ] });
   }
+}
+
+{
+  const t = 'M5 5V15Q5 18 8 18M3 9.5H8.5', dot = C(10.8,18,1), ai = C(15,15,3) + 'M18 12V18M21.5 12V18M21.5 8.5V9';
+  icon({ name: 'together-ai', src: 'own', keys: 'together, ai, wordmark, text, letters, company, logo, brand', parts: [
+    { line: t, body: t, solid: t, width: 3 },
+    { tone: 2, line: dot, fill: dot, solid: dot },
+    { line: ai, body: ai, solid: ai, width: 2.4 }
+  ] });
+}
+
+{
+  const ribbon = 'M2 6.4C2 6.2 2.25 6.15 2.36 6.3L6.98 12.92C7.26 13.32 7.73 13.56 8.2 13.56C9.01 13.56 9.67 12.9 9.67 12.09V8.01C9.67 7.02 10.52 6.22 11.46 6.22C12.07 6.22 12.63 6.51 12.97 7L17.12 12.92C17.4 13.32 17.87 13.56 18.34 13.56C19.14 13.56 19.81 12.9 19.81 12.09V8.04C19.81 7.03 20.62 6.22 21.63 6.22H22V10.44H21.65C20.84 10.44 20.19 11.1 20.19 11.91V15.99C20.19 16.98 19.36 17.78 18.4 17.78C17.76 17.78 17.23 17.49 16.89 17L12.74 11.08C12.46 10.68 12.01 10.44 11.52 10.44C10.71 10.44 10.05 11.1 10.05 11.91V15.99C10.05 17.11 8.99 17.99 7.85 17.73C7.39 17.63 6.99 17.34 6.72 16.96L2.16 10.44C2.05 10.3 2 10.12 2 9.94Z';
+  icon({ name: 'windsurf', src: 'own', keys: 'wind, surf, w, ribbon, wave, editor, logo, brand', parts: [
+    { line: ribbon, body: ribbon, solid: ribbon }
+  ] });
 }

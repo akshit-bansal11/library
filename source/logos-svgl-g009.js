@@ -44,18 +44,7 @@
   const rightTop = 'M12.99 4.64C11.3 6.33 10.98 8.86 12 10.91L18.7 4.21C18.97 3.93 18.87 3.46 18.5 3.34C16.61 2.73 14.47 3.16 12.99 4.64Z';
   const leftTop = 'M11.01 4.64C12.7 6.33 13.02 8.86 12 10.91L5.3 4.21C5.03 3.93 5.13 3.46 5.5 3.34C7.39 2.73 9.53 3.16 11.01 4.64Z';
   const leftMid = 'M6.87 7.18C9.25 7.18 11.28 8.74 12 10.91H2.53C2.14 10.91 1.88 10.5 2.06 10.15C2.96 8.38 4.77 7.18 6.87 7.18Z';
-  icon({
-    name: 'google-palm', src: 'own', keys: 'google, palm, ai, flower, petals, artificial intelligence, logo',
-    parts: [
-      { line: 'M12 8.15V19.53M10.6 8.15H13.4', body: stem, solid: stem },
-      { tone: 2, line: 'M17.55 12.5L18 16.7L14.1 12.8', body: rightLow, solid: rightLow },
-      { line: 'M6.45 12.5L6 16.7L9.9 12.8', body: leftLow, solid: leftLow },
-      { tone: 2, line: 'M13 10.2H21', body: rightMid, solid: rightMid },
-      { line: 'M12.1 9.8L18 4.2', body: rightTop, solid: rightTop },
-      { tone: 2, line: 'M11.9 9.8L6 4.2', body: leftTop, solid: leftTop },
-      { line: 'M11 10.2H3', body: leftMid, solid: leftMid }
-    ]
-  });
+  
 }
 
 {
@@ -80,4 +69,12 @@
       { tone: 2, style: 'solid', tones: ['duotone'], solid: gmark }
     ]
   });
+}
+
+{
+  const a = 'M12 14.5V20.5M8.5 11H3.5M9.5 8.5L6 5M15.5 13.5L18.5 16.5', b = 'M15.5 11H20.5M14.5 8.5L18 5M8.5 13.5L5.5 16.5';
+  icon({ name: 'google-palm', src: 'own', keys: 'google, palm, ai, flower, petals, artificial intelligence, logo', parts: [
+    { line: a, body: a, solid: a, width: 2.8 },
+    { tone: 2, line: b, body: b, solid: b, width: 2.8 }
+  ] });
 }

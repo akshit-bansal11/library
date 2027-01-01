@@ -1,10 +1,7 @@
 /* Code logos redrawn from review/ref/geometry and the originals sheet. */
 {
   const emberE = 'M3.1 8.1Q3.1 7.9 3.35 7.9H10.1Q10.35 7.9 10.35 8.15V9.25Q10.35 9.5 10.1 9.5H5V11.1H9.45Q9.7 11.1 9.7 11.35V12.55Q9.7 12.8 9.45 12.8H5V14.5H10.15Q10.4 14.5 10.4 14.75V15.85Q10.4 16.1 10.15 16.1H3.35Q3.1 16.1 3.1 15.85Z';
-  icon({ name: 'ember', src: 'own', keys: 'ember, framework, javascript, web, frontend, code, logo', parts: [
-    { line: emberE, body: emberE, solid: emberE },
-    { tone: 2, style: 'solid', tones: ['duotone'], solid: 'M3.1 11.1H9.45V12.8H3.1Z' }
-  ] });
+  
 }
 {
   const disc = C(12, 12, 10), chevrons = 'M7.4 6.6L12.8 12L7.4 17.4L6.1 16.1L10.2 12L6.1 7.9Z M13.4 6.6L18.8 12L13.4 17.4L12.1 16.1L16.2 12L12.1 7.9Z';
@@ -43,5 +40,13 @@
   icon({ name: 'flask-logo', src: 'own', keys: 'flask, python, framework, web, pallets, code, logo', parts: [
     { line: horn, body: horn, solid: horn },
     { tone: 2, style: 'solid', tones: ['duotone'], solid: 'M12 11.5Q14.1 14.4 17.8 16.5Q19.6 17.6 22 17.7Q20.3 18.6 17.8 18.4Q14.5 18.2 11.8 16.6Z' }
+  ] });
+}
+
+{
+  const e = 'M5.8 12H18.2C18.2 8.4 15.6 5.8 12 5.8S5.8 8.6 5.8 12S8.6 18.2 12.4 18.2Q15.4 18.2 17.6 16.4';
+  icon({ name: 'ember', src: 'own', keys: 'ember, framework, javascript, web, frontend, code, logo', parts: [
+    { line: e, body: e, solid: e, width: 3.4 },
+    { tone: 2, style: 'solid', tones: ['duotone'], solid: 'M6 12H17.5', width: 3.4 }
   ] });
 }

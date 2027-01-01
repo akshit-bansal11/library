@@ -2,13 +2,11 @@
 {
   const tile = P([[6.33,2],[17.67,2],[22,6.33],[22,17.67],[17.67,22],[6.33,22],[2,17.67],[2,6.33]], 2.1);
   const k = 'M8.64 15.65C7.28 18.68 10.19 19.44 12.34 17.67C12.97 19.66 15.35 18.17 16.2 16.63C17.42 14.29 17.75 11.6 17.13 9.04C15.79 4.16 9.13 4.15 7.98 9.07C7.71 9.92 7.71 10.9 7.56 11.92C7.47 12.42 7.42 12.75 7.22 13.29C7.12 13.61 6.96 13.87 6.72 14.34C6.33 15.06 6.49 16.45 8.47 15.72L8.65 15.64Z';
-  const dot = C(16.15,7.05,.72);
+  const eyes = 'M11.6 11a.8 1.2 0 1 0 1.6 0a.8 1.2 0 1 0 -1.6 0ZM14.2 11a.8 1.2 0 1 0 1.6 0a.8 1.2 0 1 0 -1.6 0Z';
   icon({ name:'kiro', src:'own', keys: 'kiro, ai, assistant, code, editor, developer, logo, tile', parts:[
-    { line:tile, body:tile, solid:tile+k+dot },
-    { tone:2, style:'line', fill:k },
-    { tone:2, style:'solid', tones:['duotone'], solid:k },
-    { tone:2, style:'line', fill:dot },
-    { tone:2, style:'solid', tones:['duotone'], solid:dot }
+    { line:tile, body:tile, solid:tile+k+eyes },
+    { tone:2, style:'line', fill:k+eyes },
+    { tone:2, style:'solid', tones:['duotone'], solid:k+eyes }
   ]});
 }
 {
@@ -19,18 +17,16 @@
   ]});
 }
 {
-  const petal = (a) => { const rad=a*Math.PI/180, x=12+5.7*Math.cos(rad), y=12+5.7*Math.sin(rad); return `M12 12C${12+3.1*Math.cos((a-25)*Math.PI/180)} ${12+3.1*Math.sin((a-25)*Math.PI/180)} ${x-2.2*Math.sin(rad)} ${y+2.2*Math.cos(rad)} ${x} ${y}C${x+2.2*Math.sin(rad)} ${y-2.2*Math.cos(rad)} ${12+3.1*Math.cos((a+25)*Math.PI/180)} ${12+3.1*Math.sin((a+25)*Math.PI/180)} 12 12Z`; };
+  const petal = (a) => { const rad=a*Math.PI/180, x=12+9*Math.cos(rad), y=12+9*Math.sin(rad); return `M12 12C${12+5*Math.cos((a-25)*Math.PI/180)} ${12+5*Math.sin((a-25)*Math.PI/180)} ${x-3.4*Math.sin(rad)} ${y+3.4*Math.cos(rad)} ${x} ${y}C${x+3.4*Math.sin(rad)} ${y-3.4*Math.cos(rad)} ${12+5*Math.cos((a+25)*Math.PI/180)} ${12+5*Math.sin((a+25)*Math.PI/180)} 12 12Z`; };
   const flower=[-90,-18,54,126,198].map(petal).join('');
   icon({ name:'leedlime', src:'own', keys: 'leedlime, flower, petals, leaf, ai, green, mark, logo', parts:[
     { line:flower, body:flower, solid:flower },
-    { tone:2, tones:['duotone'], style:'solid', solid:C(12,12,.75) }
+    { tone:2, tones:['duotone'], style:'solid', solid:petal(-90) }
   ]});
 }
 {
   const bolt='M9.49 6.34C9.32 7.15 8.47 11.66 8.3 12.6C8.13 13.53 8.89 14.34 9.62 14.34L10.77 14.34C11.06 14.34 11.53 14.55 11.36 15.36C11.19 16.13 11.02 16.94 10.85 17.7C10.68 18.47 11.57 18.77 11.96 18.17C12.34 17.57 15.19 13.02 15.49 12.43C15.79 11.83 15.28 10.89 14.47 10.89L12.89 10.89C12.47 10.89 12.43 10.6 12.55 9.96C12.72 9.32 12.89 8.51 13.19 7.32C13.49 6.13 12.34 5.49 11.74 5.49L10.3 5.49C10.13 5.49 9.66 5.53 9.49 6.34Z';
-  icon({ name:'locofy', src:'own', keys: 'locofy, lightning, bolt, design, code, builder, ai, logo', parts:[
-    { line:bolt, body:bolt, solid:bolt }
-  ]});
+  
 }
 {
   const head='M6.1 14.2C6.1 11.6 7.4 9.7 9.2 9.1C9.4 7.8 10.5 7.1 12 7.1C13.5 7.1 14.6 7.8 14.8 9.1C16.6 9.7 17.9 11.6 17.9 14.2C17.9 16.9 15.4 18.5 12 18.5C8.6 18.5 6.1 16.9 6.1 14.2Z';
@@ -39,7 +35,7 @@
   const crown=[C(6.1,5.1,1.05),C(12,3.5,1.1),C(17.9,5.1,1.05),C(8.2,7.2,.76),C(10,6.6,.76),C(12,6.3,.76),C(14,6.6,.76),C(15.8,7.2,.76)].join('');
   const stalk='M6.1 6.1L5.4 8.2M12 4.6V6M17.9 6.1L18.6 8.2';
   icon({ name:'manifest', src:'own', keys: 'manifest, peacock, bird, ai, agent, head, feathers, logo', parts:[
-    { line:head, body:head, solid:head + beak },
+    { line:head, body:head, solid:head + beak + C(9,12.6,1.2) + C(15,12.6,1.2) },
     { line:eyes, body:eyes, solid:eyes, width:.65 },
     { line:stalk, solid:stalk, width:.65 },
     { tone:2, line:crown, body:crown, solid:crown },
@@ -52,4 +48,11 @@
     { line:mark, body:mark, solid:mark },
     { tone:2, tones:['duotone'], style:'solid', solid:C(4.72,15.5,2.72) }
   ]});
+}
+
+{
+  const bolt = P([[8.5,2.75],[15.5,2.75],[13.8,9.5],[18,9.5],[10.5,21.25],[9,20.5],[10.3,14.5],[6,14.5]], 1);
+  icon({ name: 'locofy', src: 'own', keys: 'locofy, lightning, bolt, design, code, builder, ai, logo', parts: [
+    { line: bolt, body: bolt, solid: bolt }
+  ] });
 }

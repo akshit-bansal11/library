@@ -16,9 +16,7 @@
     const mid = 'M2 9.57H14.7C17.7 9.57 18.8 10.75 20.1 12.05C21 12.95 21.7 13.57 22 13.57V16.43H19.9C18.6 16.43 17.7 15.55 16.9 14.75C16.1 13.95 15.7 13.57 14.7 13.57H2Z';
     const low = 'M2 17.45H14.7C15.8 17.45 16.6 17.05 17.5 16.2L19.55 18.2C18.1 19.65 16.7 20.3 14.7 20.3H2Z';
     const f = (d, b) => b ? d : d;
-    icon({ name: 'depot', src: 'own', keys: 'depot, build, deployment, pipeline, delivery, infrastructure, code, logo', parts: [
-      ...[top, mid, low].map((d, i) => ({ line: (s,b) => f(d,b), body: d, solid: d, tone: i === 1 ? 2 : 1 }))
-    ] });
+    
   }
 
   /* Directus: purple app tile and the white running animal mark. */
@@ -39,10 +37,10 @@
     const d = 'M5.4 8.03H8.2C10.1 8.03 11.05 9.2 11.05 11.05V12.1C11.05 13.95 10.1 14.05 8.2 14.05H5.4Z';
     const dhole = 'M6.85 9.32V12.75H7.76C8.65 12.75 9.25 12.05 9.25 11.05C9.25 9.9 8.65 9.32 7.76 9.32Z';
     const js = 'M11.66 8.04H13.02V13.3C13.02 15.15 12.05 16.2 10.65 16.2C9.55 16.2 8.65 15.65 8.2 14.75L9.45 14.15C9.75 14.65 10.15 14.9 10.6 14.9C11.3 14.9 11.66 14.35 11.66 13.3Z M14.15 14.7L15.35 14.2C15.65 14.75 16.1 15.02 16.7 15.02C17.25 15.02 17.6 14.8 17.6 14.4C17.6 14.05 17.35 13.9 16.45 13.6C14.95 13.1 14.35 12.65 14.35 11.6C14.35 10.45 15.25 9.7 16.65 9.7C17.7 9.7 18.5 10.15 18.95 11.05L17.8 11.7C17.55 11.2 17.2 10.95 16.65 10.95C16.15 10.95 15.85 11.15 15.85 11.5C15.85 11.85 16.15 12 17.05 12.3C18.55 12.8 19.1 13.3 19.1 14.3C19.1 15.55 18.15 16.3 16.65 16.3C15.5 16.3 14.55 15.7 14.15 14.7Z';
-    const word = d + js;
+    const word = d + dhole + js;
     icon({ name: 'discord-js', src: 'own', keys: 'discord, javascript, js, community, chat, library, code, logo', parts: [
       { line: tile, body: tile, solid: tile + word, tone: 1 },
-      { line: word, fill: word, solid: word, tone: 2, style: 'line' },
+      { fill: word, tone: 2, style: 'line' },
       { solid: word, tone: 2, tones: ['duotone'] }
     ] });
   }
@@ -74,4 +72,15 @@
       { solid: right + rightEyes, tone: 2, tones: ['duotone'] }
     ] });
   }
+}
+
+{
+  const top = 'M2 2H15.1C17.9 2 18.8 2.8 20.1 4.1C21 5 21.7 5.7 22 5.7V8.55H19.9C18.6 8.55 17.7 7.65 16.9 6.85C16.1 6.05 15.7 5.7 14.7 5.7H2Z';
+  const mid = 'M2 9.57H14.7C17.7 9.57 18.8 10.75 20.1 12.05C21 12.95 21.7 13.57 22 13.57V16.43H19.9C18.6 16.43 17.7 15.55 16.9 14.75C16.1 13.95 15.7 13.57 14.7 13.57H2Z';
+  const low = 'M2 17.45H14.7C15.8 17.45 16.6 17.05 17.5 16.2L19.55 18.2C18.1 19.65 16.7 20.3 14.7 20.3H2Z';
+  icon({ name: 'depot', src: 'own', keys: 'depot, build, deployment, pipeline, delivery, infrastructure, code, logo', parts: [
+    { style: 'line', line: 'M3 3.8H14.5C18 3.8 18 7 21 7' }, { style: 'line', tone: 2, line: 'M3 11.6H14.5C18 11.6 18 15 21 15' }, { style: 'line', line: 'M3 19H14.5Q16.8 19 18.5 17.2' },
+    { style: 'solid', solid: top + low }, { style: 'solid', tone: 2, solid: mid },
+    { style: 'line', body: top + mid + low }
+  ] });
 }

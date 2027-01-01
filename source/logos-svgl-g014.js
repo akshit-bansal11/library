@@ -24,10 +24,7 @@
     const b=face([[7,2.01],[22,2.01],[22,7.01],[7,7.01]]);
     const c=face([[11.05,11.04],[14.58,11.04],[22,18.46],[18.46,21.99]]);
     const d='M19.11 7.01C19.07 13.68 13.67 19.08 7 19.11L7 14.11C10.91 14.08 14.07 10.92 14.11 7.01Z';
-    icon({ name:'radius', src:'own', keys: 'radius, geometry, quarter, bands, blocks, curve', parts:[
-      {line:a,body:a,solid:a,tone:1},{line:b,body:b,solid:b,tone:2},
-      {line:c,body:c,solid:c,tone:1},{line:d,body:d,solid:d,tone:2}
-    ] });
+    
   }
 
   /* Replicate: three nested square corner strokes. */
@@ -37,7 +34,7 @@
       face([[6.77,6.28],[22,6.28],[22,8.54],[9.3,8.54],[9.3,22],[6.77,22]]),
       face([[11.54,10.55],[22,10.55],[22,12.81],[14.07,12.81],[14.07,22],[11.54,22]])
     ];
-    icon({ name:'replicate', src:'own', keys: 'replicate, nested, corner, brackets, layers, code', parts:paths.map((p,i)=>({line:p,body:p,solid:p,tone:i===1?2:1})) });
+    
   }
 
   /* Runway: a tile with its monogram cut through as one compound silhouette. */
@@ -58,7 +55,7 @@
     /* Capsule outlines for solid silhouettes; line paths remain the stroke centre lines. */
     const capsule=(x1,y1,x2,y2,r)=>{
       const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len*r,ny=dx/len*r;
-      return `M${(x1+nx).toFixed(3)} ${(y1+ny).toFixed(3)}L${(x2+nx).toFixed(3)} ${(y2+ny).toFixed(3)}A${r} ${r} 0 0 1 ${(x2-nx).toFixed(3)} ${(y2-ny).toFixed(3)}L${(x1-nx).toFixed(3)} ${(y1-ny).toFixed(3)}A${r} ${r} 0 0 1 ${(x1+nx).toFixed(3)} ${(y1+ny).toFixed(3)}Z`;
+      return `M${(x1+nx).toFixed(3)} ${(y1+ny).toFixed(3)}L${(x2+nx).toFixed(3)} ${(y2+ny).toFixed(3)}A${r} ${r} 0 0 0 ${(x2-nx).toFixed(3)} ${(y2-ny).toFixed(3)}L${(x1-nx).toFixed(3)} ${(y1-ny).toFixed(3)}A${r} ${r} 0 0 0 ${(x1+nx).toFixed(3)} ${(y1+ny).toFixed(3)}Z`;
     };
     const full=[capsule(9.28,3.25,14.72,20.75,1.3),capsule(17.3,5.85,6.7,18.15,1.3),capsule(3.35,9.4,20.65,14.6,1.3)];
     icon({ name:'sourcegraph', src:'own', keys: 'sourcegraph, graph, crossing, bars, search, code', parts:lines.map((p,i)=>({line:p,body:p,solid:full[i],tone:i===2?2:1})) });
@@ -72,4 +69,23 @@
       {line:s,body:s,solid:s,tone:1},{line:dot,body:dot,solid:dot,tone:2}
     ] });
   }
+}
+
+{
+  const a = 'M2 7H7V22H2Z', b = 'M7 2H22V7H7Z', c = 'M11.05 11.04H14.58L22 18.46L18.46 22Z';
+  const d = 'M19.11 7C19.07 13.68 13.67 19.08 7 19.11V14.11C10.91 14.08 14.07 10.92 14.11 7Z';
+  icon({ name: 'radius', src: 'own', keys: 'radius, geometry, quarter, bands, blocks, curve', parts: [
+    { line: 'M4.5 9.5V20M9.5 4.5H20', body: a + b },
+    { style: 'line', tone: 2, line: 'M16.5 9.5C16.5 13.5 13.5 16.5 9.5 16.5M14.5 14.5L19.5 19.5' },
+    { style: 'solid', solid: a }, { style: 'solid', tone: 2, solid: b }, { style: 'solid', solid: c }, { style: 'solid', tone: 2, solid: d }
+  ] });
+}
+
+{
+  const a = 'M2 2H22V4.3H4.5V22H2Z', b = 'M6.8 6.3H22V8.6H9.3V22H6.8Z', c = 'M11.5 10.6H22V12.8H14V22H11.5Z';
+  icon({ name: 'replicate', src: 'own', keys: 'replicate, nested, corner, brackets, layers, code', parts: [
+    { line: L([21,3.2],[3.2,3.2],[3.2,21]), body: a, solid: a },
+    { tone: 2, line: L([21,7.6],[7.9,7.6],[7.9,21]), body: b, solid: b },
+    { line: L([21,11.9],[12.6,11.9],[12.6,21]), body: c, solid: c }
+  ] });
 }

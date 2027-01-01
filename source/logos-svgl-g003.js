@@ -6,15 +6,7 @@
   const sqA = box(6.59, 13.74, 10.28, 17.42), sqB = box(14.12, 14.11, 17.05, 17.04);
   const sqC = box(14.12, 6.96, 17.05, 9.88), sqD = box(6.97, 6.97, 9.9, 9.9);
   const all = sqA + sqB + sqC + sqD + linkA + linkB + linkC;
-  icon({
-    name: 'connect', src: 'own', keys: 'nodes, network, connect, diagram, links, squares, workflow, logo',
-    parts: [
-      { style: 'line', line: all, body: all },
-      { style: 'solid', tones: ['normal'], solid: all },
-      { style: 'solid', tone: 1, tones: ['duotone'], solid: linkA + linkB + linkC },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: sqA + sqB + sqC + sqD }
-    ]
-  });
+  
 }
 
 {
@@ -26,16 +18,7 @@
   const leftLines = 'M7.58 10H11.25V10.17H7.58Z M7.58 10.76H11.25V10.93H7.58Z M7.58 11.5H11.25V11.67H7.58Z M7.58 12.25H11.25V12.42H7.58Z M7.58 13.01H11.25V13.18H7.58Z M7.58 13.75H11.25V13.92H7.58Z';
   const rightLines = 'M12.77 9.96H14.82V10.13H12.77Z M12.77 10.72L16.41 10.73V10.9L12.77 10.88Z M12.77 13.71H16.44V13.88H12.77Z M12.77 12.97H16.44V13.13H12.77Z M12.77 12.21H16.44V12.38H12.77Z M12.77 11.46H16.44V11.63H12.77Z M15.19 8.28L17.08 10.13H15.19Z';
   const pages = leftPage + rightPage + leftLines + rightLines;
-  icon({
-    name: 'digital-editions', src: 'own', keys: 'ebook, reader, book, pages, document, publishing, digital, logo',
-    parts: [
-      { style: 'line', line: border, body: box(4, 5.4, 20, 18.5, 2) },
-      { style: 'line', line: leftPage + rightPage + leftLines + rightLines, body: leftPage + rightPage },
-      { style: 'solid', tones: ['normal'], solid: border + pages },
-      { style: 'solid', tone: 1, tones: ['duotone'], solid: leftPage + rightPage },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: border + leftLines + rightLines }
-    ]
-  });
+  
 }
 
 {
@@ -54,31 +37,14 @@
 
 {
   const aMark = 'M6.19 16.64L10.3 6.76Q10.51 6.42 10.82 6.42H13.18Q13.49 6.42 13.7 6.76L17.82 16.5Q17.85 16.64 17.55 16.91H15.18Q14.88 16.91 14.69 16.6L12.11 10.57Q12.07 10.49 12 10.49Q11.93 10.49 11.89 10.57L10.29 14.39L12.18 14.58Q12.38 14.58 12.43 14.75L13.2 16.47Q13.29 16.91 12.91 16.91H6.48Q6.18 16.91 6.19 16.64Z';
-  icon({
-    name: 'experience-platform', src: 'own', keys: 'experience, platform, adobe, business, letter a, cloud, digital, logo',
-    parts: [
-      { style: 'line', line: aMark, body: aMark, fill: (s, b) => b ? aMark : '' },
-      { style: 'solid', tones: ['normal'], solid: aMark },
-      { style: 'solid', tone: 1, tones: ['duotone'], solid: 'M6.19 16.64L10.3 6.76Q10.51 6.42 10.82 6.42H12V10.49Q11.93 10.49 11.89 10.57L10.29 14.39L12.18 14.58L12.91 16.91H6.48Q6.18 16.91 6.19 16.64Z' },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M12 6.42H13.18Q13.49 6.42 13.7 6.76L17.82 16.5Q17.85 16.64 17.55 16.91H15.18Q14.88 16.91 14.69 16.6L12.11 10.57Q12.07 10.49 12 10.49Z' }
-    ]
-  });
+  
 }
 
 {
   const nib = 'M13.3 6.87L7.45 12.72L6.71 15.72L9.69 14.97L15.54 9.11Z';
   const signLine = 'M7.04 17.01H10.06Q11.5 17.01 12.78 16.11Q12.7 14.7 13.49 14.05Q14.05 13.58 14.42 13.92Q14.79 14.29 14.39 14.92Q13.96 15.68 13.14 16.28Q13.26 16.87 13.6 16.88Q14.34 16.97 15.39 15.87Q15.74 15.49 15.91 15.52Q16.14 15.54 15.72 16.83Q15.82 16.89 15.93 16.89Q16.48 16.89 16.89 16.21Q17.01 16.07 17.1 16.1Q17.24 16.21 16.89 16.64Q16.29 17.22 15.93 17.22Q15.69 17.22 15.44 17.01Q15.3 16.79 15.5 16.22Q14.47 17.21 13.72 17.21Q12.96 17.21 12.82 16.45Q11.6 17.17 10.06 17.17H7.04';
   const signSolid = 'M7.04 16.84H10.06Q11.58 16.84 12.78 16.11Q12.74 15.36 13.49 14.05Q13.77 13.81 14.42 13.92Q14.79 14.29 14.39 14.92Q13.96 15.68 13.14 16.28Q13.26 16.87 13.6 16.88Q14.34 16.97 15.39 15.87Q15.74 15.49 15.88 15.52Q16.09 15.75 15.5 16.22Q15.3 16.79 15.44 17.01Q15.69 17.22 15.93 17.22Q16.6 17.22 17.1 16.1L17.21 16.31Q17.11 16.64 15.93 17.22Q15.69 17.22 15.44 17.01Q15.3 16.79 15.5 16.22Q14.47 17.21 13.72 17.21Q12.96 17.21 12.82 16.45Q11.6 17.17 10.06 17.17H7.04Z';
-  icon({
-    name: 'fill-and-sign', src: 'own', keys: 'sign, fill, pdf, pen, signature, document, acrobat, logo',
-    parts: [
-      { style: 'line', line: nib, body: nib, fill: (s, b) => b ? nib : '' },
-      { style: 'line', line: signLine, body: signLine },
-      { style: 'solid', tones: ['normal'], solid: nib + signSolid },
-      { style: 'solid', tone: 1, tones: ['duotone'], solid: signSolid },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: nib }
-    ]
-  });
+  
 }
 
 {
@@ -93,4 +59,40 @@
       { style: 'solid', tone: 2, tones: ['duotone'], solid: f }
     ]
   });
+}
+
+{
+  const a = P([[2.5,20.5],[9.4,3.5],[14.6,3.5],[21.5,20.5],[16.3,20.5],[12,10.2],[9.6,16],[12.8,16.5],[14.4,20.5]], .6);
+  icon({ name: 'experience-platform', src: 'own', keys: 'experience, platform, adobe, business, letter a, cloud, digital, logo', parts: [
+    { line: a, body: a, solid: a, tone: 2 }
+  ] });
+}
+
+{
+  const nib = P([[15,2.5],[19.5,7],[10.5,16],[4,17.5],[5.5,11.5]], .6), sign = 'M4 21H10.5C13 21 13.5 16.5 15.5 17C17 18 13.5 21 15.5 21C17 21 17.5 19 18.5 19C19.5 19 19 21 21 20.5';
+  icon({ name: 'fill-and-sign', src: 'own', keys: 'sign, fill, pdf, pen, signature, document, acrobat, logo', parts: [
+    { tone: 2, line: nib, body: nib, solid: nib },
+    { tone: 2, line: sign, solid: sign, width: 1.5 }
+  ] });
+}
+
+{
+  const boxes = box(3.3,14.8,9.2,20.7) + box(15.4,15.4,20.1,20.1) + box(15.4,3.9,20.1,8.6) + box(4,4,8.6,8.6);
+  const links = 'M6.3 8.6V11.9L9.2 14.8L15.4 3.9M9.2 14.8H15.4';
+  icon({ name: 'connect', src: 'own', keys: 'nodes, network, connect, diagram, links, squares, workflow, logo', parts: [
+    { line: boxes + links, body: boxes },
+    { solid: links, width: 1.2, style: 'solid' },
+    { tone: 2, solid: boxes, style: 'solid' }
+  ] });
+}
+
+{
+  const frame = box(2.75,4.75,21.25,19.25,1.5), spine = 'M12 4.75V19.25', rows = 'M6 9.5H9M6 14.5H9M15 9.5H18M15 14.5H18';
+  const cover = box(2,4,22,20,2), holes = box(5,8.5,10,10.5) + box(5,13.5,10,15.5) + box(14,8.5,19,10.5) + box(14,13.5,19,15.5);
+  icon({ name: 'digital-editions', src: 'own', keys: 'ebook, reader, book, pages, document, publishing, digital, logo', parts: [
+    { line: frame + spine, body: frame },
+    { style: 'line', tone: 2, line: rows },
+    { style: 'solid', solid: cover + holes },
+    { style: 'solid', tones: ['duotone'], tone: 2, solid: holes }
+  ] });
 }

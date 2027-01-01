@@ -14,12 +14,7 @@
   const right = 'M20.75 16.04L21.45 5.37L14.24 2L12 6.45L14.55 13.61Z';
   const center = 'M12.04 7.33L14.55 13.61H9.45Z';
   const base = 'M16.9 19.18L12.04 22L7.1 19.18L8.04 16.75H15.96Z';
-  icon({ name: 'angular', src: 'own', keys: 'angular, code, framework, facets, triangle, developer, web, logo', parts: [
-    { line: left, body: left, solid: left, tone: 1 },
-    { line: right, body: right, solid: right, tone: 2 },
-    { line: center, body: center, solid: center, tone: 1 },
-    { line: base, body: base, solid: base, tone: 1 }
-  ] });
+  
 }
 {
   const mountain = 'M12 3.34L22 20.66H2Z';
@@ -35,7 +30,8 @@
   const shell = shield + cutout;
   icon({ name: 'bitwarden', src: 'own', keys: 'bitwarden, vault, password, security, shield, lock, account, logo', parts: [
     { line: shield, body: shield, solid: shell, tone: 1 },
-    { tone: 2, line: cutout, body: cutout, solid: cutout, tones: ['duotone'] }
+    { tone: 2, style: 'line', line: cutout, body: cutout },
+    { tone: 2, style: 'solid', solid: cutout, tones: ['duotone'] }
   ] });
 }
 {
@@ -55,5 +51,16 @@
   icon({ name: 'bolt-new', src: 'own', keys: 'bolt, bolt new, startup, builder, code, javascript, wordmark, logo', parts: [
     { fill: b, solid: b, tone: 1 }, { fill: o, solid: o, tone: 2 },
     { fill: l, solid: l, tone: 1 }, { fill: t, solid: t, tone: 1 }
+  ] });
+}
+
+{
+  const a = P([[2.8,5.6],[9.8,2.5],[4.2,16]], .5), b = P([[21.2,5.6],[14.2,2.5],[19.8,16]], .5);
+  const c = P([[12,7.8],[14.9,14.6],[9.1,14.6]], .3), d = P([[8,17],[16,17],[16.8,19],[12,21.5],[7.2,19]], .5);
+  icon({ name: 'angular', src: 'own', keys: 'angular, code, framework, facets, triangle, developer, web, logo', parts: [
+    { line: a, body: a, solid: a },
+    { tone: 2, line: b, body: b, solid: b },
+    { line: c, body: c, solid: c },
+    { line: d, body: d, solid: d }
   ] });
 }

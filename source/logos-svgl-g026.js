@@ -14,7 +14,8 @@
   const left = 'M21.2 6.6L17.75 4.65L14.05 6.75V10.75L10.15 13V4.48L6.37 2.3L2.8 4.4V17.35L10.25 21.65L17.7 17.35V13.25L21.2 11.2Z';
   const facets = 'M6.37 2.68L3.23 4.49L6.37 6.29L9.49 4.49ZM6.67 6.83V14.69L9.8 12.89V5.02ZM14.2 7.15V10.71L17.33 12.53V8.95ZM10.28 13.34L7 15.23L10.12 17L17.01 13.06L13.89 11.26Z';
   icon({ name:'laravel', src:'own', keys: 'laravel, php, framework, cube, ribbon, code', parts:[
-    { line:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', body:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', solid:left, tones:['duotone'] },
+    { line:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', body:'M21.7 6.6V10.9L17.95 13.1V17.35L10.25 21.8L2.65 17.4V4.5L6.37 2.35L10.1 4.5V12.6L13.65 10.6V6.6L17.65 4.45Z', },
+    { solid:left, tones:['duotone'], style:'solid' },
     { solid:left+facets, style:'solid', tones:['normal'] },
     { tone:2, line:'M6.37 2.68L3.23 4.49L6.37 6.29L9.49 4.49ZM6.67 6.83V14.69L9.8 12.89V5.02ZM14.2 7.15V10.71L17.33 12.53V8.95ZM10.28 13.34L7 15.23L10.12 17L17.01 13.06L13.89 11.26Z', fill:facets, solid:facets, tones:['duotone'] }
   ] });
@@ -67,4 +68,36 @@
     { tone:2, fill:mark+' '+dot, style:'line' },
     { tone:2, solid:mark+' '+dot, tones:['duotone'], style:'solid' }
   ] });
+}
+
+/* Marks of this lane whose ink reached past the live area, scaled down about the centre. */
+{
+  const ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
+  const shrink = (d, k) => {
+    let out = '', i = 0, cmd = '';
+    const skip = () => { while (i < d.length && ' ,\n'.includes(d[i])) i++; };
+    const number = () => { skip(); const m = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(d.slice(i)); i += m[0].length; return +m[0]; };
+    const flag = () => { skip(); return d[i++]; };
+    while (skip(), i < d.length) {
+      if (/[a-z]/i.test(d[i])) cmd = d[i++];
+      const up = cmd.toUpperCase(), abs = cmd === up;
+      const at = v => n(abs ? 12 + (v - 12) * k : v * k);
+      const size = v => n(v * k);
+      out += cmd;
+      if (up === 'A') out += [size(number()), size(number()), number(), flag(), flag(), at(number()), at(number())].join(' ');
+      else out += Array.from({ length: ARGS[up] }, () => at(number())).join(' ');
+      if (up === 'M') cmd = abs ? 'L' : 'l';
+    }
+    return out;
+  };
+  const fit = (g, k) => typeof g === 'function' ? (s, b) => shrink(g(s, b), k) : g && shrink(g, k);
+  const walk = (parts, k) => parts.map(p => {
+    const q = { ...p };
+    if (q.parts) q.parts = walk(q.parts, k);
+    for (const key of ['line', 'body', 'solid', 'fill']) if (q[key]) q[key] = fit(q[key], k);
+    if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
+    return q;
+  });
+  const names = ['elysiajs', 'fastify', 'flask-logo', 'kokonut-ui', 'kotlin', 'lit', 'biomejs', 'langchain', 'microsoft-editor', 'qdrant', 'xata'];
+  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .92);
 }
