@@ -8,7 +8,7 @@
   const inDesignI = 'M7.41 7.35Q7.41 7.24 7.53 7.24H9.14Q9.26 7.24 9.26 7.35V15.9Q9.26 16.03 9.14 16.03H7.52Q7.41 16.03 7.41 15.9Z';
   const inDesignD = 'M14.88 6.61Q14.88 6.52 14.97 6.52H16.66Q16.74 6.52 16.74 6.6V14.53Q16.74 14.9 16.79 15.51Q16.8 15.58 16.71 15.64Q15.4 16.17 14.07 16.17C11.88 16.17 10.56 14.9 10.56 12.76C10.56 10.58 12.08 9.23 14.46 9.23Q14.67 9.23 14.88 9.26ZM14.88 10.84Q14.63 10.79 14.39 10.79C13.16 10.79 12.47 11.48 12.47 12.68C12.47 13.9 13.14 14.57 14.24 14.57Q14.57 14.57 14.88 14.5Z';
   {
-    icon({ name: 'indesign-server', src: 'own', keys: 'adobe, indesign, server, design, publishing, layout, letters', parts: [
+    icon({ name: 'indesign-server', src: 'own', keys: 'adobe, indesign, server, design, publishing, layout, letters, logo, brand, company, icon, symbol', parts: [
       ...shape(inDesignI, 2), ...shape(inDesignD)
     ] });
   }
@@ -17,24 +17,24 @@
   const rGlyph = 'M10.2 10.01Q10.18 9.36 10.21 9.36H11.53Q11.65 9.36 11.68 9.5Q11.78 9.82 11.79 10.25C12.3 9.58 13 9.23 13.71 9.23Q13.82 9.23 13.82 9.35V10.97Q13.82 11.08 13.7 11.07C12.93 11.02 12.3 11.23 11.88 11.66V15.91Q11.88 16.03 11.78 16.03H10.32Q10.2 16.03 10.2 15.9Z';
   const cGlyph = 'M19.72 8.13Q18.98 7.94 18.31 7.94C15.8 7.94 14.32 9.55 14.32 12.09C14.32 14.68 15.8 16.19 18.13 16.19Q18.98 16.19 19.66 15.97Q19.81 15.93 19.78 15.75V14.5Q19.78 14.32 19.61 14.39C18.9 14.64 18.13 14.66 17.65 14.48C16.55 14.12 15.98 13.25 15.99 12.04C15.98 10.52 16.81 9.5 18.27 9.52Q19.03 9.53 19.65 9.78Q19.81 9.84 19.81 9.66V8.33Q19.81 8.18 19.72 8.13Z';
   {
-    icon({ name: 'lightroom', src: 'own', keys: 'adobe, lightroom, photo, photography, editing, letters, image', parts: [
+    icon({ name: 'lightroom', src: 'own', keys: 'adobe, lightroom, photo, photography, editing, letters, image, logo, brand, company, icon, symbol', parts: [
       ...shape(LrL), ...shape(rGlyph, 2)
     ] });
   }
   {
-    icon({ name: 'lightroom-classic', src: 'own', keys: 'adobe, lightroom, classic, photo, photography, editing, letters', parts: [
+    icon({ name: 'lightroom-classic', src: 'own', keys: 'adobe, lightroom, classic, photo, photography, editing, letters, logo, brand, company, icon, symbol', parts: [
       ...shape(LcL), ...shape(rGlyph, 2), ...shape(cGlyph)
     ] });
   }
   const mediaM = 'M4.82 7.32Q4.82 7.24 4.92 7.24H7.27Q7.38 7.24 7.41 7.34L8.92 13.55L10.62 7.34Q10.65 7.24 10.73 7.24H13.02Q13.13 7.24 13.13 7.34L13.44 15.91Q13.44 16.03 13.33 16.03H11.68Q11.59 16.03 11.59 15.94L11.59 8.57L9.54 15.92Q9.52 16.03 9.42 16.03H8.1Q7.97 16.03 7.94 15.92L6.21 8.56L6.04 15.92Q6.04 16.03 5.94 16.03H4.46Q4.34 16.03 4.36 15.91Z';
   const eGlyph = 'M18.39 13.1H15.75C15.83 14.05 16.47 14.5 17.68 14.5Q18.57 14.5 19.33 14.19Q19.4 14.16 19.4 14.26V15.53Q19.4 15.66 19.32 15.69C18.68 15.98 17.97 16.09 17.26 16.08C15.13 16.08 13.87 14.82 13.87 12.69C13.87 10.55 15.16 9.15 17.1 9.15C18.88 9.15 19.93 10.34 19.93 12.06Q19.93 12.53 19.88 12.94Q19.88 13.05 19.76 13.05ZM15.75 11.8H18.17C18.17 11.05 17.73 10.62 17.03 10.62C16.35 10.62 15.86 11.05 15.75 11.8Z';
   {
-    icon({ name: 'media-encoder', src: 'own', keys: 'adobe, media, encoder, video, encoding, letters, export', parts: [
+    icon({ name: 'media-encoder', src: 'own', keys: 'adobe, media, encoder, video, encoding, letters, export, logo, brand, company, icon, symbol', parts: [
       ...shape(mediaM), ...shape(eGlyph, 2)
     ] });
   }
   {
-    icon({ name: 'media-server', src: 'own', keys: 'adobe, media, server, streaming, video, symbol, broadcast', parts: [
+    icon({ name: 'media-server', src: 'own', keys: 'adobe, media, server, streaming, video, symbol, broadcast, logo, brand, company, icon, symbol', parts: [
       ...shape('M12.01 4.08L13.1 5.17L6.11 12.01L13.07 18.98L11.96 20.08L4 12.05Z'),
       ...shape('M13.03 6.99L13.97 6.05L20 12.06L14.01 18.04L12.96 16.98L18.02 11.97Z M14.06 11.93L11.05 8.96L12.08 7.9L16.13 11.97L12.03 16.05L10.98 15.01Z M8.01 12.05L10.18 9.97L12.25 12.05L10.13 14.15Z', 2)
     ] });
@@ -43,7 +43,7 @@
   const cameraS = 'M10 11.33C10 9.96 10.89 9.27 12.37 9.27C13 9.27 13.55 9.36 13.9 9.54Q13.99 9.58 13.98 9.71V11.06Q13.98 11.2 13.86 11.15C13.39 10.88 12.85 10.76 12.33 10.76C11.82 10.76 11.58 10.92 11.58 11.21C11.58 11.49 11.84 11.61 12.44 11.92C13.65 12.45 14.36 13.05 14.36 14.08C14.36 15.45 13.42 16.2 11.87 16.2C11.17 16.2 10.54 16.08 10.11 15.83Q10.01 15.78 10.01 15.69V14.24Q10.01 14.11 10.12 14.16C10.65 14.52 11.29 14.69 11.91 14.69C12.48 14.69 12.73 14.53 12.73 14.22C12.73 13.91 12.48 13.77 11.81 13.49C10.56 12.97 10 12.37 10 11.33Z';
   const cameraC = cGlyph.replaceAll('19.72','19.9').replaceAll('18.98','19.17').replaceAll('18.31','18.49').replaceAll('15.8 7.94 14.32','15.99 7.94 14.5').replaceAll('15.99 12.04','16.17 12.04').replaceAll('15.98 10.52','16.16 10.52');
   {
-    icon({ name: 'photoshop-camera', src: 'own', keys: 'adobe, photoshop, camera, photo, photography, letters, capture', parts: [
+    icon({ name: 'photoshop-camera', src: 'own', keys: 'adobe, photoshop, camera, photo, photography, letters, capture, logo, brand, company, icon, symbol', parts: [
       ...shape(cameraP), ...shape(cameraS), ...shape(cameraC, 2)
     ] });
   }

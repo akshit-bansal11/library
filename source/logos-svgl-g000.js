@@ -7,16 +7,16 @@
     { line: tile, body: tile, solid: tile + acrobat },
     { tone: 2, fill: acrobat, solid: acrobat }
   ];
-  icon({ name: 'acrobat-reader', src: 'own', keys: 'adobe, acrobat, reader, pdf, document, signature, software, logo', parts: readerParts });
+  icon({ name: 'acrobat-reader', src: 'own', keys: 'adobe, acrobat, reader, pdf, document, signature, software, logo, logo, brand, company, icon, symbol', parts: readerParts });
   const scanParts = [{ line: tile, body: tile, solid: tile + scanMark }, { tone: 2, fill: scanMark, solid: scanMark }];
-  icon({ name: 'acrobat-scan', src: 'own', keys: 'adobe, acrobat, scan, scanner, pdf, document, mobile, logo', parts: scanParts });
-  icon({ name: 'adobe-sign', src: 'own', keys: 'adobe, sign, acrobat, pdf, signature, document, software, logo', parts: scanParts });
+  icon({ name: 'acrobat-scan', src: 'own', keys: 'adobe, acrobat, scan, scanner, pdf, document, mobile, logo, logo, brand, company, icon, symbol', parts: scanParts });
+  icon({ name: 'adobe-sign', src: 'own', keys: 'adobe, sign, acrobat, pdf, signature, document, software, logo, logo, brand, company, icon, symbol', parts: scanParts });
 }
 {
   const left = 'M9.4 3.15H2L2 20.85Z';
   const right = 'M14.6 3.15H22V20.85Z';
   const cross = 'M12 9.67L16.71 20.85H13.63L12.22 17.3H8.77Z';
-  icon({ name: 'adobe', src: 'own', keys: 'adobe, letter, a, creative, software, design, brand, logo', parts: [
+  icon({ name: 'adobe', src: 'own', keys: 'adobe, letter, a, creative, software, design, brand, logo, logo, brand, company, icon, symbol', parts: [
     { line: left, body: left, solid: left, tone: 1 },
     { line: right, body: right, solid: right, tone: 1 },
     { line: cross, body: cross, solid: cross, tone: 2 }
@@ -27,7 +27,7 @@
   const A = 'M5.44 16L8.13 8.16Q8.26 7.8 8.26 7.35H10.49L13.64 16H11.73L11 13.92H7.9L7.27 16Z M8.38 12.26H10.5L9.43 8.79Z';
   const r = 'M14.5 16V9.33H16.27L16.29 10.25Q17.16 9.23 18.49 9.33V11.07Q17.15 10.95 16.33 11.66V16Z';
   const word = A + r;
-  icon({ name: 'adobe-aero', src: 'own', keys: 'adobe, aero, ar, augmented, reality, letter, software, logo', parts: [
+  icon({ name: 'adobe-aero', src: 'own', keys: 'adobe, aero, ar, augmented, reality, letter, software, logo, logo, brand, company, icon, symbol', parts: [
     { line: tile, body: tile, solid: tile + word },
     { tone: 2, fill: word, solid: word }
   ] });
@@ -35,7 +35,7 @@
 {
   const tile = 'M5.54 2.25H18.46A3.54 3.54 0 0 1 22 5.79V18.21A3.54 3.54 0 0 1 18.46 21.75H5.54A3.54 3.54 0 0 1 2 18.21V5.79A3.54 3.54 0 0 1 5.54 2.25Z';
   const f = 'M13.02 10.42C12.56 11.98 12.16 13.49 11.7 14.97C11.43 15.8 11.14 16.59 10.78 17.1C10.37 17.67 9.62 18.21 8.71 18.21C8.06 18.21 7.43 17.91 7.43 17.24C7.43 16.82 7.86 16.43 8.2 16.43C8.56 16.43 8.72 17.53 9.31 17.53C9.45 17.53 9.56 17.34 9.79 16.52L11.45 10.42H10.26Q10.18 9.9 10.45 9.77L11.63 9.77C11.86 9.04 12.13 8.29 12.51 7.62C13.07 6.6 13.98 5.79 15.23 5.79C16.18 5.79 16.57 6.24 16.57 6.83C16.56 7.44 16.01 7.76 15.76 7.76C15.56 7.76 15.46 7.61 15.4 7.39C15.18 6.59 14.9 6.35 14.74 6.35C14.58 6.35 14.32 6.65 14.05 7.28C13.68 8.07 13.43 8.94 13.21 9.77H14.65Q14.74 10.2 14.45 10.42Z';
-  icon({ name: 'adobe-fonts', src: 'own', keys: 'adobe, fonts, font, type, typography, letter, creative, logo', parts: [
+  icon({ name: 'adobe-fonts', src: 'own', keys: 'adobe, fonts, font, type, typography, letter, creative, logo, logo, brand, company, icon, symbol', parts: [
     { line: tile, body: tile, solid: tile + f },
     { tone: 2, fill: f, solid: f }
   ] });
