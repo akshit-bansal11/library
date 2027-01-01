@@ -64,7 +64,7 @@
       const dx=x-cx, dy=y-cy, r=Math.hypot(dx,dy);
       if (r<4.2 || r>9.55) continue;
       const d=C(x,y,.9);
-      parts.push({ line:(s,b)=>C(x,y,b?.05:.2), body:d, solid:d, tone:(row+col)%5===0?2:1 });
+      parts.push({ line:(s,b)=>b?'':C(x,y,.25), body:d, fill:(s,b)=>b?C(x,y,1.15):'', solid:d, tone:(row+col)%5===0?2:1 });
     }
     icon({ name: 'jcode', src: 'own', keys: 'jcode, halftone, dots, ring, code, texture, circle, logo', parts });
   }

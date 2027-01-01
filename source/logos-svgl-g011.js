@@ -19,10 +19,7 @@
 {
   const petal = (a) => { const rad=a*Math.PI/180, x=12+9*Math.cos(rad), y=12+9*Math.sin(rad); return `M12 12C${12+5*Math.cos((a-25)*Math.PI/180)} ${12+5*Math.sin((a-25)*Math.PI/180)} ${x-3.4*Math.sin(rad)} ${y+3.4*Math.cos(rad)} ${x} ${y}C${x+3.4*Math.sin(rad)} ${y-3.4*Math.cos(rad)} ${12+5*Math.cos((a+25)*Math.PI/180)} ${12+5*Math.sin((a+25)*Math.PI/180)} 12 12Z`; };
   const flower=[-90,-18,54,126,198].map(petal).join('');
-  icon({ name:'leedlime', src:'own', keys: 'leedlime, flower, petals, leaf, ai, green, mark, logo', parts:[
-    { line:flower, body:flower, solid:flower },
-    { tone:2, tones:['duotone'], style:'solid', solid:petal(-90) }
-  ]});
+  
 }
 {
   const bolt='M9.49 6.34C9.32 7.15 8.47 11.66 8.3 12.6C8.13 13.53 8.89 14.34 9.62 14.34L10.77 14.34C11.06 14.34 11.53 14.55 11.36 15.36C11.19 16.13 11.02 16.94 10.85 17.7C10.68 18.47 11.57 18.77 11.96 18.17C12.34 17.57 15.19 13.02 15.49 12.43C15.79 11.83 15.28 10.89 14.47 10.89L12.89 10.89C12.47 10.89 12.43 10.6 12.55 9.96C12.72 9.32 12.89 8.51 13.19 7.32C13.49 6.13 12.34 5.49 11.74 5.49L10.3 5.49C10.13 5.49 9.66 5.53 9.49 6.34Z';
@@ -54,5 +51,14 @@
   const bolt = P([[8.5,2.75],[15.5,2.75],[13.8,9.5],[18,9.5],[10.5,21.25],[9,20.5],[10.3,14.5],[6,14.5]], 1);
   icon({ name: 'locofy', src: 'own', keys: 'locofy, lightning, bolt, design, code, builder, ai, logo', parts: [
     { line: bolt, body: bolt, solid: bolt }
+  ] });
+}
+
+{
+  const a = 'M12 12.5V4.8M12 12.5L16.6 18.8M12 12.5L4.6 10.1', b = 'M12 12.5L19.4 10.1M12 12.5L7.4 18.8';
+  icon({ name: 'leedlime', src: 'own', keys: 'leedlime, flower, petals, leaf, ai, green, mark, logo', parts: [
+    { line: a, solid: a, width: 4.2 },
+    { tone: 2, line: b, solid: b, width: 4.2 },
+    { style: 'line', body: C(12,12,8) }
   ] });
 }

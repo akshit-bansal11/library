@@ -75,8 +75,8 @@
   const a = 'M2 7H7V22H2Z', b = 'M7 2H22V7H7Z', c = 'M11.05 11.04H14.58L22 18.46L18.46 22Z';
   const d = 'M19.11 7C19.07 13.68 13.67 19.08 7 19.11V14.11C10.91 14.08 14.07 10.92 14.11 7Z';
   icon({ name: 'radius', src: 'own', keys: 'radius, geometry, quarter, bands, blocks, curve', parts: [
-    { line: 'M4.5 9.5V20M9.5 4.5H20', body: a + b },
-    { style: 'line', tone: 2, line: 'M16.5 9.5C16.5 13.5 13.5 16.5 9.5 16.5M14.5 14.5L19.5 19.5' },
+    { line: 'M4.5 8.5V20.5M8.5 4.5H20.5', body: a + b },
+    { style: 'line', tone: 2, line: 'M17 8.5C17 14 14 17 8.8 17M15 15L20 20' },
     { style: 'solid', solid: a }, { style: 'solid', tone: 2, solid: b }, { style: 'solid', solid: c }, { style: 'solid', tone: 2, solid: d }
   ] });
 }
