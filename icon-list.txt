@@ -1969,3 +1969,261 @@ wind-sock|Weather|O
 weather-vane|Weather|O
 earthquake|Weather|O
 flood|Weather|O
+face-happy|Faces and hands|O
+face-laugh|Faces and hands|O
+face-wink|Faces and hands|O
+face-neutral|Faces and hands|O
+face-sad|Faces and hands|O
+face-cry|Faces and hands|O
+face-angry|Faces and hands|O
+face-surprised|Faces and hands|O
+face-love|Faces and hands|O
+face-cool|Faces and hands|O
+face-sleepy|Faces and hands|O
+face-sick|Faces and hands|O
+face-thinking|Faces and hands|O
+face-confused|Faces and hands|O
+face-tongue|Faces and hands|O
+face-kiss|Faces and hands|O
+face-mask|Faces and hands|O
+face-dead|Faces and hands|O
+skull|Faces and hands|O
+ghost|Faces and hands|O
+alien|Faces and hands|O
+clown|Faces and hands|O
+poop|Faces and hands|O
+hand|Faces and hands|O
+hand-point-up|Faces and hands|O
+hand-point-right|Faces and hands|O
+hand-point-down|Faces and hands|O
+hand-point-left|Faces and hands|O
+hand-fist|Faces and hands|O
+hand-peace|Faces and hands|O
+hand-rock|Faces and hands|O
+hand-wave|Faces and hands|O
+hand-ok|Faces and hands|O
+hand-pinch|Faces and hands|O
+thumbs-down|Faces and hands|O
+clap|Faces and hands|O
+pray|Faces and hands|O
+handshake|Faces and hands|O
+hands-heart|Faces and hands|O
+hand-hold|Faces and hands|O
+muscle|Faces and hands|O
+writing-hand|Faces and hands|O
+user-plus|People|O
+user-minus|People|O
+user-check|People|O
+user-x|People|O
+user-circle|People|O
+users|People|O
+users-three|People|O
+family|People|O
+baby|People|O
+child|People|O
+man|People|O
+woman|People|O
+elder|People|O
+couple|People|O
+pregnant|People|O
+walk|People|O
+run|People|O
+sit|People|O
+stand|People|O
+dance|People|O
+wheelchair|People|O
+blind|People|O
+deaf|People|O
+doctor|People|O
+nurse|People|O
+police|People|O
+firefighter|People|O
+chef|People|O
+construction-worker|People|O
+farmer|People|O
+teacher|People|O
+student|People|O
+judge|People|O
+soldier|People|O
+king|People|O
+queen|People|O
+ninja|People|O
+pirate|People|O
+wizard|People|O
+detective|People|O
+id-card|People|O
+name-tag|People|O
+crowd|People|O
+t-shirt|Clothes and accessories|O
+shirt|Clothes and accessories|O
+polo|Clothes and accessories|O
+sweater|Clothes and accessories|O
+hoodie|Clothes and accessories|O
+jacket|Clothes and accessories|O
+coat|Clothes and accessories|O
+suit|Clothes and accessories|O
+tie|Clothes and accessories|O
+bow-tie|Clothes and accessories|O
+dress|Clothes and accessories|O
+skirt|Clothes and accessories|O
+trousers|Clothes and accessories|O
+jeans|Clothes and accessories|O
+shorts|Clothes and accessories|O
+underwear|Clothes and accessories|O
+bra|Clothes and accessories|O
+socks|Clothes and accessories|O
+sneaker|Clothes and accessories|O
+shoe|Clothes and accessories|O
+boot|Clothes and accessories|O
+heel|Clothes and accessories|O
+sandal|Clothes and accessories|O
+slipper|Clothes and accessories|O
+hat|Clothes and accessories|O
+cap|Clothes and accessories|O
+beanie|Clothes and accessories|O
+straw-hat|Clothes and accessories|O
+crown|Clothes and accessories|O
+scarf|Clothes and accessories|O
+glove|Clothes and accessories|O
+mitten|Clothes and accessories|O
+belt|Clothes and accessories|O
+sunglasses|Clothes and accessories|O
+watch|Clothes and accessories|O
+ring-jewel|Clothes and accessories|O
+necklace|Clothes and accessories|O
+earring|Clothes and accessories|O
+bracelet|Clothes and accessories|O
+handbag|Clothes and accessories|O
+backpack|Clothes and accessories|O
+suitcase|Clothes and accessories|O
+briefcase|Clothes and accessories|O
+wallet|Clothes and accessories|O
+purse|Clothes and accessories|O
+perfume|Clothes and accessories|O
+lipstick|Clothes and accessories|O
+nail-polish|Clothes and accessories|O
+makeup-brush|Clothes and accessories|O
+saree|Clothes and accessories|O
+kurta|Clothes and accessories|O
+turban|Clothes and accessories|O
+ear|Body and health|O
+nose|Body and health|O
+mouth|Body and health|O
+lips|Body and health|O
+tooth|Body and health|O
+tongue|Body and health|O
+brain|Body and health|O
+heart-organ|Body and health|O
+lungs|Body and health|O
+stomach|Body and health|O
+liver|Body and health|O
+kidney|Body and health|O
+bone-joint|Body and health|O
+spine|Body and health|O
+skeleton-body|Body and health|O
+foot|Body and health|O
+hair|Body and health|O
+fingerprint|Body and health|O
+dna|Body and health|O
+blood-drop|Body and health|O
+blood-type|Body and health|O
+blood-pressure|Body and health|O
+pulse|Body and health|O
+pill|Body and health|O
+pills|Body and health|O
+pill-bottle|Body and health|O
+syringe|Body and health|O
+vaccine|Body and health|O
+stethoscope|Body and health|O
+thermometer-medical|Body and health|O
+bandage|Body and health|O
+first-aid|Body and health|O
+medical-cross|Body and health|O
+x-ray|Body and health|O
+microscope|Body and health|O
+test-tube|Body and health|O
+petri-dish|Body and health|O
+crutch|Body and health|O
+prosthesis|Body and health|O
+glasses|Body and health|O
+contact-lens|Body and health|O
+hearing-aid|Body and health|O
+mask-medical|Body and health|O
+virus|Body and health|O
+bacteria|Body and health|O
+hospital-bed|Body and health|O
+ambulance-star|Body and health|O
+weight-scale|Body and health|O
+sleep|Body and health|O
+yoga|Body and health|O
+meditation|Body and health|O
+football|Sports and games|O
+american-football|Sports and games|O
+basketball|Sports and games|O
+volleyball|Sports and games|O
+tennis-ball|Sports and games|O
+tennis-racket|Sports and games|O
+badminton|Sports and games|O
+shuttlecock|Sports and games|O
+table-tennis|Sports and games|O
+cricket-bat|Sports and games|O
+cricket-ball|Sports and games|O
+wicket|Sports and games|O
+baseball|Sports and games|O
+baseball-bat|Sports and games|O
+baseball-glove|Sports and games|O
+golf|Sports and games|O
+golf-flag|Sports and games|O
+hockey-stick|Sports and games|O
+ice-hockey|Sports and games|O
+rugby|Sports and games|O
+bowling|Sports and games|O
+billiards|Sports and games|O
+darts-board|Sports and games|O
+archery|Sports and games|O
+boxing-glove|Sports and games|O
+martial-arts|Sports and games|O
+fencing|Sports and games|O
+swimming|Sports and games|O
+diving-mask|Sports and games|O
+surfing|Sports and games|O
+ski|Sports and games|O
+snowboard|Sports and games|O
+ice-skate|Sports and games|O
+roller-skate|Sports and games|O
+climbing|Sports and games|O
+hiking|Sports and games|O
+dumbbell|Sports and games|O
+barbell|Sports and games|O
+kettlebell|Sports and games|O
+treadmill|Sports and games|O
+jump-rope|Sports and games|O
+whistle|Sports and games|O
+medal|Sports and games|O
+trophy|Sports and games|O
+podium|Sports and games|O
+racing-flag|Sports and games|O
+chess-king|Sports and games|O
+chess-queen|Sports and games|O
+chess-rook|Sports and games|O
+chess-bishop|Sports and games|O
+chess-knight|Sports and games|O
+chess-pawn|Sports and games|O
+card-spade|Sports and games|O
+card-heart|Sports and games|O
+card-diamond|Sports and games|O
+card-club|Sports and games|O
+playing-cards|Sports and games|O
+dominoes|Sports and games|O
+puzzle|Sports and games|O
+rubiks-cube|Sports and games|O
+kite|Sports and games|O
+yo-yo|Sports and games|O
+teddy-bear|Sports and games|O
+balloon|Sports and games|O
+balloons|Sports and games|O
+slide-toy|Sports and games|O
+swing|Sports and games|O
+toy-blocks|Sports and games|O
+joystick|Sports and games|O
+arcade|Sports and games|O
