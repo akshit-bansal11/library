@@ -495,7 +495,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null) {
         }
       } else {
         if (p.body && duo && !(p.halo && accent)) layers.fill.push(`<path d="${geo(p.body)}" fill="${accent || ink}"/>`);
-        if (p.line) layers[t].push(stroked(geo(p.line), bold && p.boldWidth));
+        if (p.line) layers[t].push(stroked(lines.get(p) ?? geo(p.line), bold && p.boldWidth));
       }
     }
   };

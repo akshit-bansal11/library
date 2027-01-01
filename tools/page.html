@@ -814,6 +814,7 @@ async function selftest(only) {
   const plus = analyse('M0 0H10V10H0ZM2 4H8V6H2ZM4 2H6V8H4Z');
   check(plus.depth.join() === '0,1,1' && plus.bad, 'depth ' + plus.depth);
   const cut = flatten(mend(['M0 5H11', 'M10 0V10'])[0])[0].pts;
+  check(ICONS.every(ic => [...mended(ic, false, false, 'normal').values()].every(d => svg(ic, WEIGHTS[1], 'rounded', 'normal').includes(d))), 'mended lines are drawn');
   check(Math.abs(cut[cut.length - 1][0] - 10) < .01, 'cut at a crossing');
   const joins = report();
   lap('joins');
