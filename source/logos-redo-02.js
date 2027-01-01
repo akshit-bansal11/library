@@ -1,15 +1,15 @@
 /* Redrawn brand logos (still icons, 16 styles). */
 {
   /* electron: three whole crossing orbits, each from its node round to its node, and a core */
-  const rx = 4.4, ry = 8.7, rNode = 1.5;
+  const rx = 3.6, ry = 8.7, rNode = 1.5;
   const rots = [0, 120, 240];
   const pt = (rot, deg, a = rx, b = ry) => {
     const t = deg * Math.PI / 180, c = Math.cos(rot * Math.PI / 180), s = Math.sin(rot * Math.PI / 180);
     const x = a * Math.sin(t), y = -b * Math.cos(t);
     return n(12 + x * c - y * s) + ' ' + n(12 + x * s + y * c);
   };
-  /* 19 degrees off the tip, the orbit is on the node's ring. */
-  const orbits = rots.map(r => `M${pt(r, 19)}A${rx} ${ry} ${r} 1 1 ${pt(r, 341)}`).join('');
+  /* 22 degrees off the tip, the orbit is on the node's ring. */
+  const orbits = rots.map(r => `M${pt(r, 22)}A${rx} ${ry} ${r} 1 1 ${pt(r, 338)}`).join('');
   const full = rots.map(r => `M${pt(r, 0)}A${rx} ${ry} ${r} 0 1 ${pt(r, 180)}A${rx} ${ry} ${r} 0 1 ${pt(r, 0)}Z`).join('');
   const nodes = rots.map(r => pt(r, 0).split(' ').map(Number));
   const at = f => nodes.map(([x, y]) => f(x, y)).join('');

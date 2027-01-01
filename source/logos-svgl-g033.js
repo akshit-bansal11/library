@@ -21,7 +21,8 @@
   const marks = 'M7.2 7.5a1.5 .9 0 1 0 3 0a1.5 .9 0 1 0 -3 0Z' + P([[12.5, 5], [14, 6.9], [11, 6.8]]) + P([[12, 8.3], [14.8, 7.9], [13.3, 9.6]]);
   const layers = L([2.5, 11.6], [12, 16.6], [21.5, 11.6]) + L([2.5, 15.7], [12, 20.7], [21.5, 15.7]);
   icon({ name: 'redis', src: 'own', keys: 'redis, database, cache, stack, server, storage, logo', parts: [
-    { line: top, fill: (s, b) => b ? top + marks : '', body: top },
+    /* The side of the middle layer is soft in duo. */
+    { line: top, fill: (s, b) => b ? top + marks : '', body: top + P([[2.5, 11.6], [12, 16.6], [21.5, 11.6], [21.5, 15.7], [12, 20.7], [2.5, 15.7]]) },
     { style: 'line', tone: 2, fill: (s, b) => b ? '' : marks },
     { style: 'solid', solid: top + marks },
     { style: 'solid', tones: ['duotone'], tone: 2, solid: marks },
