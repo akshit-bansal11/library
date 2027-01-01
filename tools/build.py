@@ -1,4 +1,4 @@
-"""Build icons/index.html and each icon's SVG files, animated with an on/off switch. Standard library and an installed Chrome; same input, same output.
+"""Build icons/index.html and each icon's SVG files. Standard library and an installed Chrome; same input, same output.
 
 Usage: python tools/build.py [name ...|all]
        python tools/build.py --selftest [name ...|all]
@@ -20,7 +20,7 @@ ROOT = TOOLS.parent
 ICONS = ROOT / "icons"
 PAGE = ICONS / "index.html"
 PLAIN = "line-rounded-normal"  # the default style, also written as <name>.svg
-STYLES = [f"{w}-{c}-{t}" for w in ("line", "thin", "bold", "solid") for c in ("rounded", "sharp") for t in ("normal", "duo", "tri")]  # the page's VARIANTS order
+STYLES = [f"{w}-{c}-{t}" for w in ("line", "thin", "bold", "solid") for c in ("rounded", "sharp") for t in ("normal", "duo")]  # the page's VARIANTS order
 ORDER = ["sample", "devices", "media", "tools", "status"]
 
 
@@ -122,6 +122,10 @@ def main(wanted):
     for name in names:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name), f"bad icon name: {name}"
         assert name in drawn, f"not drawn: {name}"
+        keep = {f"{name}.svg", *(f"{name}-{style}.svg" for style in STYLES)}
+        for old in (ICONS / name).glob("*.svg"):
+            if old.name not in keep:
+                old.unlink()
         for style, text in drawn[name]:
             write(ICONS / name / f"{name}-{style}.svg", text)
             if style == PLAIN:

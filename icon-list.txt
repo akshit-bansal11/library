@@ -1,516 +1,516 @@
-# The approved icon list. name | category | sources | animation (blank = the library already has it; its sentence is in the drawing source)
+# The approved icon list. name | category | sources
 # Sources: E: Edgepad ic_ file, W: Whirl's icon name (Lucide 0.460.0) or the name Whirl asked for, A: asset-library micro icon. L: brand logo folder, R: own icon folder, P: the owner's project mark. S:<name>.svg: the file name on https://svgl.app/library/ (a logo tools/compare.py compares with). S:screenshot-<time>: drawn from a screenshot.
-laptop|Devices|E:laptop|The lid opens from the base and the screen lights
-phone|Devices|E:smartphone W:Smartphone|Lines of content scroll up the screen
-monitor|Devices|E:system W:Monitor|The old pulse runs out and a new one draws
-monitor-plain|Devices|E:monitor-plain|The screen lights and a sheen runs across it, then it rests
-displays|Devices|E:displays|The front screen slides out of the back one, then fills
-webcam|Devices|E:set_webcam|The lens looks left, then right, and the light blinks
-tv|Devices|W:Tv|The picture shrinks to a bright line, goes dark and opens again
-mouse|Devices|E:battery_mouse|The left button clicks and the wheel rolls one notch
-keyboard|Devices|E:set_keyboard|The keys go down one after another, then the space bar
-fn-key|Devices|E:set_fn|The key goes down and up, letters with it
-trackpad|Devices|E:set_trackpad|A finger glides across, then clicks the lower edge
-air-mouse|Devices|E:set_air_mouse|The hand-held mouse tilts while its waves pulse outward one after the other
-gamepad|Devices|E:set_gamepad W:Gamepad2|The d-pad and then the two buttons are pressed
-headphones|Devices|E:battery_headphones W:Headphones|The two cups press in as if put on
-speaker|Devices|E:battery_speaker|The cone pushes out and a sound arc leaves
-device|Devices|E:battery_other|The status light turns on
-device-other|Devices|E:device-other|The three dots light up one after another, as if searching
-cpu|Devices|E:set_stats|Signals run in along the pins and the core lights
-hard-drive|Devices|W:HardDrive|The two drive lights blink in turn as data is written
-battery|Devices||The charge drains one step and comes back
-battery-charging|Devices|A:battery|The charge fills up behind the bolt
-bolt|Devices|E:battery_bolt W:Zap|The bolt jabs down, sparks leave its tip, and it flickers twice
-usb|Devices||The plug pushes in
-plug|Devices||The plug meets the socket with a small spark
-plug-upright|Devices|E:plug-upright|The prongs push up into the socket and a small pulse runs down the cable
-power|Devices|E:power W:Power|The stem is pressed into the ring, the ring closes round it, then both spring back
-restart|Devices|W:restart|The stem is pressed in, the arrow ring runs round once and the stem comes back up
-power-off|Devices|W:PowerOff|The slash strikes down through the ring and the stem drops out of its gap, then slots back
-vibrate|Devices|E:set_vibrate|The phone buzzes and the side marks beat outward
-volume-keys|Devices|E:set_volume_keys|The upper key goes in and the plus reacts, then the lower key and the minus
-rotate-screen|Devices|E:set_rotate|The arrow sweeps as the phone turns flat and back
-device-screen-share|Devices|E:set_to_phone|The arrow travels from the laptop into the phone
-phone-receive|Devices|E:phone-receive|The arrow drops into the phone and the home bar gives under it
-wifi|Connection|E:set_network W:Wifi A:wifi|The dot lights, then the arcs light outward
-signal-low|Connection|W:SignalLow|The single bar sinks and struggles back up
-signal-medium|Connection|W:SignalMedium|Two bars rise in turn, then a third tries and falls back
-signal-high|Connection|W:SignalHigh A:signal|The bars rise in turn from the shortest to the tallest
-broadcast|Connection|W:Radio A:broadcast|Waves leave the mast on both sides, the inner pair first
-radar|Connection|A:radar|The sweep turns once round the dish and a blip lights as it passes
-network|Connection|W:Network|A signal leaves the top box, runs down the lines and lights the two boxes below
-link|Connection|E:set_link A:link|The two links slide together and lock
-unlink|Connection||The two halves pull apart from joined and the break marks fly off
-share|Connection|E:set_share W:Share2|A signal travels from one dot to the other two
-reconnect|Connection|E:set_reconnect W:RefreshCw A:refresh|Both arrows chase each other half a turn
-globe|Connection|E:set_globe W:Globe|The meridians travel round as the globe turns
-qr-code|Connection|E:scan_qr_code|A scan line sweeps the code and the corners close in
-file|Files|E:file|The corner peels open toward the top right and folds back, smoothly
-keep-pages|Files|W:FileCheck|The tick draws itself on the page and the corner gives a small nod
-docs|Files|E:set_docs W:FileText|The page stays while each line shrinks to its left end and writes out again, one after another
-files|Files|W:Files|The two sheets slide apart, back up and front down, then close
-file-down|Files|W:FileDown|The arrow drops down the page and lands on its foot
-file-image|Files|W:FileImage|A small hill grows on the page and the sun comes up behind it
-file-video|Files|W:FileVideo|The play mark on the page presses in and springs out
-file-audio|Files|W:FileAudio|Sound bars on the page rise and fall
-file-code|Files|W:FileCode|The two brackets on the page part and close, like typed code
-file-archive|Files|W:FileArchive|The zip pulls up the page, opening the teeth, then runs down and closes them
-file-type|Files|W:FileType|The letter T is struck onto the page like a typewriter key, bar first, then stem
-file-spreadsheet|Files|W:FileSpreadsheet|The cells pop one after another, row by row
-file-pen|Files|W:FilePen|The pen dips to the line, writes it longer and lifts off
-folder|Files|E:folder W:Folder A:folder|The front opens forward and a sheet peeks out
-folder-open|Files|W:FolderOpen|The front flap swings wider, a sheet rises from inside and sinks back
-archive|Files|W:Archive|The lid lifts, a sheet drops into the box and the lid closes
-clipboard|Files|W:Clipboard|The clip opens, a page slides up under it and the clip bites shut
-copy|Files|W:Copy A:copytick|A second sheet slides out from behind the first and settles beside it
-sticky-note|Files|W:StickyNote|The folded corner peels back and presses flat again
-scroll-text|Files|W:ScrollText|The paper rolls up with its lines and unrolls again
-document-preview|Files|A:docpreview|The page lifts out of its frame to show its lines, then slides back
-book|Files|E:set_book W:BookOpen A:book|A page turns
-bookmark|Files|W:Bookmark A:bookmark R:save-bookmark|The ribbon drops down the page and fills from the top
-paperclip|Files|E:clipboard|The inner loop slides down to open the clip and springs closed
-download|Files|E:set_download W:Download A:download|The arrow drops into the tray and the tray gives
-upload|Files|A:upload|The arrow rises out of the tray and the tray springs back
-trash|Files|E:clear W:Trash2 A:trash R:empty|The lid opens, something drops in and the lid closes
-text|Text and code|E:set_type W:Type|The caret steps back over the letter to wipe it, then types it in again
-text-size|Text and code|E:text-size|The small T grows while the large one shrinks a little, then both go back
-case-sensitive|Text and code|W:CaseSensitive|The small a grows to a capital and shrinks back beside the big A
-case-upper|Text and code|W:CaseUpper|The two capitals are struck onto the line one after the other, like typebars
-case-lower|Text and code|W:CaseLower|Each letter drops from capital height to lower case, one after the other
-align-left|Text and code|W:AlignLeft|The ragged lines slide in until they all touch the left edge
-indent|Text and code|W:IndentIncrease|The arrow pushes the text lines one step to the right
-list-ordered|Text and code|W:ListOrdered|The numbers tick down the list and each line answers its number
-list-tree|Text and code|W:ListTree|The child lines fold up under the parent and drop back down their branches
-sort-az|Text and code|W:ArrowDownAZ|A and Z change places while the arrow runs down beside them
-hash|Text and code|E:set_version W:Hash|The two pairs of bars slide opposite ways along themselves and lock back
-code|Text and code|E:set_code W:Code|The brackets push apart and close while the slash leans and comes back
-code-window|Text and code|E:code-window|The brackets push apart and close while the slash leans
-terminal|Text and code|E:set_terminal W:Terminal|The prompt stays, the line types again, and the cursor blinks twice
-braces|Text and code|W:Braces|The middle points of the two braces pinch inward together and spring out
-brackets|Text and code|W:Brackets|The brackets slide apart, a cursor blinks between them and they close
-binary|Text and code|W:Binary|The digits flip between 0 and 1 one at a time
-git-branch|Text and code|W:GitBranch|A commit dot leaves the trunk, travels up the branch line and docks at its end
-bug|Text and code|W:Bug|The legs scuttle in pairs and the feelers twitch while the shell stays put
-pen|Drawing and editing|E:tool_pen|The pen writes a short line
-brush|Drawing and editing|W:Brush|The bristles bend along a stroke and leave a band of paint
-feather|Drawing and editing|W:Feather|The quill writes a small stroke, its tip bending and springing back
-highlighter|Drawing and editing|E:tool_highlighter|The marker goes over the line once and it thickens behind the tip
-eraser|Drawing and editing|E:tool_eraser|The eraser rubs left and right and the line under it goes
-line|Drawing and editing|E:tool_line|The end handle is dragged round and out, the line follows, and it comes back
-arrow|Drawing and editing|E:tool_arrow|The head pulls in along the shaft, shoots out past its place and settles as the tail follows
-rectangle|Drawing and editing|E:tool_rectangle|The corner handle is dragged in and out again and the box follows it
-ellipse|Drawing and editing|E:tool_ellipse|The side handles are pushed in and pulled out, and the ellipse narrows and widens with them
-annotate|Drawing and editing|E:annotate|The line runs out ahead, then the pen writes a new one across the screen and lifts off
-sign|Drawing and editing|E:sign|The old signature runs out ahead and a new one writes itself above the line
-undo|Drawing and editing|E:undo W:Undo2|The head pulls left and the tail unwinds round the bend, then springs back
-rotate-ccw|Drawing and editing|W:RotateCcw|The ring unwinds anticlockwise behind its arrowhead and winds up again
-rotate-cw|Drawing and editing|W:RotateCw|The ring unwinds clockwise behind its arrowhead and winds up again
-flip-horizontal|Drawing and editing|W:FlipHorizontal2|The left half folds over the centre line onto the right half and back
-flip-vertical|Drawing and editing|W:FlipVertical2|The top half folds down over the centre line onto the lower half and back
-crop|Drawing and editing|W:Crop|The two crop corners slide inward and the cut-off edges fall away
-scissors|Drawing and editing|W:Scissors|The blades open and snip shut along a dotted line
-combine|Drawing and editing|W:Combine|Two squares slide over each other and join into one shape
-resize|Drawing and editing|W:Scaling|The corner handle is dragged outward and the inner frame stretches after it
-palette|Drawing and editing|E:set_palette W:Palette|The paint dots are dabbed in turn, pressing in and springing up
-opacity|Drawing and editing|E:set_opacity|The drop empties and fills back to half
-greyscale|Drawing and editing|W:greyscale|The colour drains step by step from left to right, then the steps come back
-shapes|Drawing and editing|E:set_shapes W:Shapes|Circle, square and triangle change places
-laser|Drawing and editing|E:tool_laser E:set_laser|The beam fires in pulses and the dot and splash marks flare at each hit
-laser-pen|Drawing and editing|E:tool_laser_pen|The button is pressed, the beam fires, and the dot flares
-laser-size|Drawing and editing|E:set_laser_size|The dot grows from small to large
-laser-trail|Drawing and editing||The dot runs back along the curve and forward again with its trail stretching behind it
-presenter|Drawing and editing|E:set_presenter|The front slide moves left behind the bars as the next one comes forward
-apps|Layout and windows|E:controls W:LayoutGrid|The four tiles press in turn
-grid|Layout and windows|E:set_grid W:Sheet|Tiles light up one after another
-rows|Layout and windows|E:set_rows W:Rows3|The top row slides down as the middle one slides up, and they change back
-columns|Layout and windows|W:Columns2|The divider slides left and right and the two columns change width
-table|Layout and windows|W:Table|The header row drops down and the rows below spread and settle
-dashboard|Layout and windows|E:set_widgets|The panels trade height as the dividers slide opposite ways and back
-layers|Layout and windows|E:set_profiles W:Layers|The top sheet lifts and the others follow
-app-window|Layout and windows|W:AppWindow|The title bar buttons press one by one and the page below loads in
-app-switch|Layout and windows|E:app-switch|The arrow slides out to the right and comes in again from the left while the title bar blinks
-modal|Layout and windows|A:modalpop|A dialog opens over the page while the page dims behind it
-float-label|Layout and windows|A:floatlabel|The label climbs to the top of the field as a cursor types below it
-carousel|Layout and windows|A:carousel|The slides move on one place and the dot below follows
-grid-list|Layout and windows|A:gridlist|The tiles stretch into rows and fold back into tiles
-gallery-vertical|Layout and windows|W:GalleryVertical|The middle slide scrolls up and the next one takes its place
-rectangle-vertical|Layout and windows|W:RectangleVertical|A wide frame narrows and rises into an upright one
-separator-vertical|Layout and windows|W:SeparatorVertical|The divider is dragged left, then right, and the side arrows press outward
-maximize|Layout and windows|W:Maximize|The small window inside grows until it fills the corner marks
-minimize|Layout and windows|W:Minimize|The four corner marks fold inward and press the window down to small
-fullscreen|Layout and windows|E:fullscreen|The four corners travel outward to their place from a smaller frame
-fullscreen-exit|Layout and windows|E:fullscreen-exit|The four corners travel inward and spring back
-expand|Layout and windows|W:Expand|Four arrows push out from the centre together, overshoot and settle
-shrink|Layout and windows|W:Shrink|Arrows drive in from the corners and squeeze a dot at the centre
-corners|Layout and windows|E:set_corners W:Scan|Four corners close in, then open
-corner-split|Layout and windows|E:set_corner_split|The two halves of the corner slide apart along the cut and close
-floating|Layout and windows|E:set_floating|The panel lifts off and its shadow stays
-icon-size|Layout and windows|E:set_icon_size|The small tile grows into the large one
-magnet|Layout and windows|E:set_snap|A small piece snaps to the poles
-theme|Layout and windows|E:set_theme|The dark half sweeps across to the other side
-add-app|Layout and windows||A new tile arrives in the empty place
-auto-profile|Layout and windows|E:set_auto_profiles|The front window changes and the profile mark follows
-chevron-left|Arrows|E:chevron_left|The tip leads left and the arms follow, twice
-chevron-right|Arrows|E:chevron_right|The tip leads right and the arms follow, twice
-chevron-down|Arrows||The arms fold flat, then bend down again and settle, like a menu opening
-chevron-first|Arrows|W:ChevronFirst|The chevron runs back and the end bar gives as it is hit
-arrow-right|Arrows|W:ArrowRight A:next|The head steps to the right and the shaft draws its tail up after it
-arrow-down|Arrows|W:ArrowDown|The head drops first and the shaft pours down after it
-arrow-right-to-line|Arrows|W:ArrowRightToLine|The arrow runs up to the end line and the line quivers from the stop
-sort|Arrows|W:ArrowDownUp|One arrow runs up while the other runs down, then they trade places
-swap|Arrows|E:set_reverse|The two arrows slide past each other the way they point and spring back
-direction|Arrows|E:set_direction|The up arrow stretches and returns, then the right one
-move|Arrows|E:set_layout|Four arrows push outward
-refresh|Arrows|E:refresh_cw W:RotateCw|The arrow goes round once
-iteration-cw|Arrows|W:IterationCw|A dot runs clockwise round the loop and drives the arrowhead home
-iteration-ccw|Arrows|W:IterationCcw|A dot runs anticlockwise round the loop and drives the arrowhead home
-scroll|Arrows|E:set_scroll|The wheel mark moves and the page slides
-play|Media and sound|E:play E:play_solid E:media_play W:Play R:play R:play-hollow|The triangle is pressed in and springs back like a play button
-pause|Media and sound|E:pause A:playpause R:pause R:pause-hollow|The bars turn into the play triangle and back
-stop|Media and sound|E:stop|The square turns into the play triangle and back
-next|Media and sound|W:SkipForward|The triangle pushes right against the bar, which gives and springs back
-previous|Media and sound|W:SkipBack|The triangle pushes left against the bar, which gives and springs back
-seek-forward|Media and sound||The ring turns forward a step and the marks hop right
-seek-back|Media and sound||The ring turns back a step and the marks hop left
-repeat|Media and sound|W:Repeat A:repeat|The top arrow pushes right, then the lower one pushes left, passing the loop on
-record|Media and sound|A:record|The centre dot goes down like a pressed button and one ring leaves it
-media-controls|Media and sound|E:set_transport|Previous, play and next are pressed in turn
-hide-media|Media and sound|E:set_hide_media|The slash pulls back, the note dances, then the slash strikes again
-music|Media and sound|E:music W:Music|The note dances and a small note rises
-vinyl|Media and sound|W:Disc3 A:vinyl|The record turns under a still tone arm and its light marks go round
-equalizer|Media and sound|A:equalizer|Four bars rise and fall out of step, each from the floor
-waveform|Media and sound|W:AudioLines A:waveform|A pulse runs through the bars from left to right as the sound plays
-sound-wave|Media and sound|W:AudioWaveform|A swell travels along the line from left to right
-volume-up|Media and sound|E:volume_up W:Volume2 A:volume|Sound arcs leave the speaker one after another
-volume-down|Media and sound|E:volume_down|The outer sound shrinks back to one arc
-volume-mute|Media and sound|W:VolumeX|The cross folds away, a sound arc leaves, then the cross snaps back
-mono|Media and sound|W:mono|The cone pushes once and the single bar beside it grows and settles
-microphone|Media and sound|E:mic W:Mic A:mic|The sound level in the capsule rises and falls as someone speaks
-mic-off|Media and sound|A:mute|The slash pulls back, the microphone picks up sound, then the slash strikes again
-captions|Media and sound|W:Captions|Each word pops up in turn as it is spoken
-camera|Photo and video|E:set_camera W:Camera A:camera|The shutter closes to a point and opens while the flash goes off
-aperture|Photo and video|W:Aperture|The blades turn inward until the opening is small, then open
-image|Photo and video|E:set_image W:Image A:photo|The sun sinks behind the hills and rises again
-gallery|Photo and video|W:Images A:gallery R:images-gallery|The front picture slides back onto the stack and springs out again
-image-play|Photo and video|W:ImagePlay|The play mark presses and the hills in the picture start to scroll
-video|Photo and video|W:Video|The lens cone pushes out of the body and the record light blinks
-film|Photo and video|W:Film|The sprocket holes run down both edges as the strip moves on one frame
-clapperboard|Photo and video|W:Clapperboard|The striped arm swings up and claps shut
-sun|Weather and time|E:set_sun A:sun|The ring of rays turns one step while the rays breathe out and in
-sunrise|Weather and time|A:sunrise|The sun climbs over the horizon line and its rays open
-moon|Weather and time|E:set_moon W:Moon A:moon|The moon rocks like a cradle and the two stars twinkle in turn
-cloud|Weather and time|A:cloud|The puffs of the cloud swell one after the other as it gathers
-rain|Weather and time|A:rain|Drops fall from the cloud in turn
-snow|Weather and time|A:snow|Flakes drift down from side to side under the cloud
-storm|Weather and time|A:storm|The bolt strikes down out of the cloud and flashes twice
-wind|Weather and time|E:set_wind A:wind|Each gust runs out at its curl and the next follows in, one line after another
-clock|Weather and time|E:set_clock W:Clock A:clock|The minute hand goes round once and the hour hand moves one step
-alarm|Weather and time|A:alarm|The hammer strikes the two bells in turn and the ring marks jump
-timer|Weather and time|W:Timer|The top button is pressed and the hand sweeps once round the dial
-countdown|Weather and time|A:countdown|The ring drains as the digit steps 3, 2, 1, then both reset
-pendulum|Weather and time|A:pendulum|The weight swings left and right from its fixed pivot
-history|Weather and time|W:History|The hands run backward while the arrow winds back round the dial
-calendar-check|Weather and time|E:set_auto_update|The page with its tick turns up and over, then the new page's tick strikes
-calendar-arrow-down|Weather and time|W:CalendarArrowDown|The arrow runs down beside the page and the date marks light from first to last
-check|Status and security|E:check|The long arm pulls back into the corner, then shoots out past its end and settles
-close|Status and security|E:close R:remove|The two strokes fold onto one line about the centre and snap open into the cross
-info|Status and security|E:set_info|The dot hops up and lands on the stem, which dips under it
-alert|Status and security||The ring stays while the mark hops up, lands with a small squash, and its dot bounces once
-warning|Status and security|E:set_crash A:warning|The triangle rocks once from one base corner to the other while the mark hops and lands
-error|Status and security|A:error|The cross strikes into the stop sign, one stroke after the other
-bell|Status and security|E:set_bell W:Bell|The bell swings from its top and the clapper follows late
-notification|Status and security|E:notification|The badge squeezes in, pops up past its size and settles, one ring leaves it
-phone-notification|Status and security|E:set_phone_notify|The banner swipes up out of the screen while the next one slides down into its place
-phone-ringing|Status and security|E:phone-ringing|The phone shakes in place and the sound arcs leave it one after the other
-lock|Status and security|E:lock W:Lock A:lock R:private|The shackle lifts, then snaps shut
-auto-lock|Status and security|E:set_autolock|The phone moves away and the lock shuts
-laptop-lock|Status and security|E:laptop-lock|The shackle snaps shut, and the laptop screen dims and comes back
-shield|Status and security||A band of light passes over the shield
-shield-check|Status and security|E:set_shield|The shield stays while the tick pulls back and strikes again, and the shield gives a little
-eye|Status and security||The lid blinks and the pupil looks aside
-eye-off|Status and security|E:eye_off A:hide|The slash pulls back, the eye looks and blinks, and the slash strikes again
-mail|People and messages|E:set_mail W:Mail A:mail R:mail|The flap opens, the letter comes out and the flap closes
-message|People and messages|W:MessageCircle|Three dots type inside the bubble
-feedback|People and messages|E:set_feedback|The bubble stays while each line shrinks to its left end and writes out again, one after another
-send|People and messages|E:send A:send R:send R:send-share|The plane is thrown out at top right and comes back in from bottom left
-contact|People and messages|W:Contact|The person on the card rises into view, shoulders first, then the head
-avatars|People and messages|A:avatars|The overlapping heads spread apart, then close up
-smile|People and messages|W:Smile|The mouth widens into a smile and one eye winks
-home|Places and travel|A:home R:location|The door swings open and shuts
-location|Places and travel|W:MapPin A:pin|The pin hops up inside the picture, lands, and the ground ring widens once
-location-off|Places and travel|W:MapPinOff|The slash draws back and strikes, knocking the two sides of the pin apart
-map|Places and travel|W:Map|The folded panels open out one by one and lie flat
-map-location|Places and travel|W:MapPinned|The pin lands on the map and a ring runs out across the sheet
-route|Places and travel|W:Route|A dot sets off from the start, follows the winding road and reaches the end mark
-compass|Places and travel|A:compass|The needle swings widely and settles back on its bearing
-footprints|Places and travel|W:Footprints|The left foot lifts and stamps, then the right one does the same
-rocket|Places and travel|W:Rocket|The rocket lifts off with a flame and comes back
-cart|Shopping and delivery|A:cart|An item drops into the basket and the wheels roll a little
-shopping-bag|Shopping and delivery|A:bag|An item drops in, the bag gives at the bottom and the handle stretches
-card-tap|Shopping and delivery|A:cardtap|The card moves up to the reader and the waves answer
-discount|Shopping and delivery|A:discount|The two dots of the percent sign roll along the slash and trade places
-receipt|Shopping and delivery|A:receipt|The paper feeds out of the slot line by line
-tag|Shopping and delivery|E:set_tag|The tag swings from its hole and settles
-gift|Shopping and delivery|E:set_whats_new A:gift|The lid lifts, the ribbon opens and the lid closes
-delivery|Shopping and delivery|A:delivery|The wheels turn and the road marks run past under the truck
-package|Shopping and delivery|W:Package|The two flaps fold shut and the tape runs down the middle
-boxes|Shopping and delivery|W:Boxes|The top box is set down onto the two below
-container|Shopping and delivery|W:Container|The end doors swing open on their hinges and shut
-settings|Controls|E:settings W:Settings A:settings|The gear turns by one tooth and stops
-sliders|Controls|E:sliders_horizontal|The knobs slide to new places and back
-dial|Controls|E:set_dials|The knob turns a quarter and the level ticks follow
-each-dial|Controls|E:set_each_dial|The dials turn one after another
-gauge|Controls|E:set_feel W:Gauge|The needle swings up and settles
-search|Controls|E:search W:Search A:search|The lens glides along a small arc, looking, and returns
-filter|Controls|W:ListFilter|Specks fall through the three lines, fewer getting past each one
-menu|Controls|A:menuclose|The outer lines cross into an X as the middle one hides, then all return
-more|Controls|E:more R:more-horiz|The dots dip one after another
-grip|Controls||The dots shift up and down as when dragged
-plus|Controls|A:addtick|The plus turns a quarter turn about the centre with a small overshoot
-minus|Controls|W:Minus|The bar shortens to half, stretches just past its length and settles
-macro|Controls|E:macro|The three lines press in turn like steps being played, then the play mark is pressed
-tap|Controls|E:set_tap|The finger comes down, presses, and two rings leave the tip
-pointer|Controls|E:set_pointer|The arrow dips towards its tip and the click marks flash outward and settle
-gesture|Controls|E:gesture|A fingertip runs along the loop to the arrowhead, which nudges forward
-pin|Controls|E:set_pin|The pin is pushed in
-usage|Data and AI|E:set_ai_usage|The slice slides out, swells a little and slides home
-chart|Data and AI|A:chart|The bars grow from the floor one after another
-activity|Data and AI|W:Activity|A pulse runs along the trace and the beat jumps as it passes
-neural-net|Data and AI|A:neuralnet|A signal passes through the three layers of nodes and lights each in turn
-sparkles|Data and AI|W:Sparkles|The big star turns and swells while the small ones twinkle after it in turn
-wrench|Tools and objects|W:Wrench|The jaw grips the nut, turns it a sixth of a turn, lets go and swings back
-calculator|Tools and objects|W:Calculator|Keys go down in turn and the sum appears on the display
-flask|Tools and objects|W:FlaskConical|Bubbles rise through the liquid and its surface rocks
-bulb|Tools and objects|E:set_bulb|The light goes off, flickers, and comes back on as the rays push out
-scale|Tools and objects|E:set_scale|The pans tip one way, then the other, and balance
-gem|Tools and objects|W:Gem|A glint runs across the facets from left to right
-circle|Shapes and counting|W:Circle|A compass arm swings once round the centre, tracing over the circle
-dot|Shapes and counting|W:Dot|The dot hops up, falls, lands flat and rounds up again
-equal|Shapes and counting|W:Equal|The two bars slide opposite ways along themselves and lock back level
-tally-1|Shapes and counting|W:Tally1|The stroke lifts, is struck down, gives and springs back
-tally-2|Shapes and counting|W:Tally2|The first stroke is struck down and then the second, and each gives and springs back
-pyramid|Shapes and counting|W:Pyramid|The middle edge turns from one side to the other and both faces change width with it
-cuboid|Shapes and counting|W:Cuboid|The top face lifts and the sides grow up under it
-flame|Nature|W:Flame|The inner flame licks up and the outer tip flickers
-apple|Nature|W:Apple|The leaf flutters on its stem while the fruit hangs still
-snail|Nature|W:Snail|The feelers stretch, the body reaches forward and the shell is drawn after it
-turtle|Nature|W:Turtle|The head and legs draw into the shell and come out again
-rabbit|Nature|W:Rabbit|The ears prick up one after the other and the nose twitches
+laptop|Devices|E:laptop
+phone|Devices|E:smartphone W:Smartphone
+monitor|Devices|E:system W:Monitor
+monitor-plain|Devices|E:monitor-plain
+displays|Devices|E:displays
+webcam|Devices|E:set_webcam
+tv|Devices|W:Tv
+mouse|Devices|E:battery_mouse
+keyboard|Devices|E:set_keyboard
+fn-key|Devices|E:set_fn
+trackpad|Devices|E:set_trackpad
+air-mouse|Devices|E:set_air_mouse
+gamepad|Devices|E:set_gamepad W:Gamepad2
+headphones|Devices|E:battery_headphones W:Headphones
+speaker|Devices|E:battery_speaker
+device|Devices|E:battery_other
+device-other|Devices|E:device-other
+cpu|Devices|E:set_stats
+hard-drive|Devices|W:HardDrive
+battery|Devices|
+battery-charging|Devices|A:battery
+bolt|Devices|E:battery_bolt W:Zap
+usb|Devices|
+plug|Devices|
+plug-upright|Devices|E:plug-upright
+power|Devices|E:power W:Power
+restart|Devices|W:restart
+power-off|Devices|W:PowerOff
+vibrate|Devices|E:set_vibrate
+volume-keys|Devices|E:set_volume_keys
+rotate-screen|Devices|E:set_rotate
+device-screen-share|Devices|E:set_to_phone
+phone-receive|Devices|E:phone-receive
+wifi|Connection|E:set_network W:Wifi A:wifi
+signal-low|Connection|W:SignalLow
+signal-medium|Connection|W:SignalMedium
+signal-high|Connection|W:SignalHigh A:signal
+broadcast|Connection|W:Radio A:broadcast
+radar|Connection|A:radar
+network|Connection|W:Network
+link|Connection|E:set_link A:link
+unlink|Connection|
+share|Connection|E:set_share W:Share2
+reconnect|Connection|E:set_reconnect W:RefreshCw A:refresh
+globe|Connection|E:set_globe W:Globe
+qr-code|Connection|E:scan_qr_code
+file|Files|E:file
+keep-pages|Files|W:FileCheck
+docs|Files|E:set_docs W:FileText
+files|Files|W:Files
+file-down|Files|W:FileDown
+file-image|Files|W:FileImage
+file-video|Files|W:FileVideo
+file-audio|Files|W:FileAudio
+file-code|Files|W:FileCode
+file-archive|Files|W:FileArchive
+file-type|Files|W:FileType
+file-spreadsheet|Files|W:FileSpreadsheet
+file-pen|Files|W:FilePen
+folder|Files|E:folder W:Folder A:folder
+folder-open|Files|W:FolderOpen
+archive|Files|W:Archive
+clipboard|Files|W:Clipboard
+copy|Files|W:Copy A:copytick
+sticky-note|Files|W:StickyNote
+scroll-text|Files|W:ScrollText
+document-preview|Files|A:docpreview
+book|Files|E:set_book W:BookOpen A:book
+bookmark|Files|W:Bookmark A:bookmark R:save-bookmark
+paperclip|Files|E:clipboard
+download|Files|E:set_download W:Download A:download
+upload|Files|A:upload
+trash|Files|E:clear W:Trash2 A:trash R:empty
+text|Text and code|E:set_type W:Type
+text-size|Text and code|E:text-size
+case-sensitive|Text and code|W:CaseSensitive
+case-upper|Text and code|W:CaseUpper
+case-lower|Text and code|W:CaseLower
+align-left|Text and code|W:AlignLeft
+indent|Text and code|W:IndentIncrease
+list-ordered|Text and code|W:ListOrdered
+list-tree|Text and code|W:ListTree
+sort-az|Text and code|W:ArrowDownAZ
+hash|Text and code|E:set_version W:Hash
+code|Text and code|E:set_code W:Code
+code-window|Text and code|E:code-window
+terminal|Text and code|E:set_terminal W:Terminal
+braces|Text and code|W:Braces
+brackets|Text and code|W:Brackets
+binary|Text and code|W:Binary
+git-branch|Text and code|W:GitBranch
+bug|Text and code|W:Bug
+pen|Drawing and editing|E:tool_pen
+brush|Drawing and editing|W:Brush
+feather|Drawing and editing|W:Feather
+highlighter|Drawing and editing|E:tool_highlighter
+eraser|Drawing and editing|E:tool_eraser
+line|Drawing and editing|E:tool_line
+arrow|Drawing and editing|E:tool_arrow
+rectangle|Drawing and editing|E:tool_rectangle
+ellipse|Drawing and editing|E:tool_ellipse
+annotate|Drawing and editing|E:annotate
+sign|Drawing and editing|E:sign
+undo|Drawing and editing|E:undo W:Undo2
+rotate-ccw|Drawing and editing|W:RotateCcw
+rotate-cw|Drawing and editing|W:RotateCw
+flip-horizontal|Drawing and editing|W:FlipHorizontal2
+flip-vertical|Drawing and editing|W:FlipVertical2
+crop|Drawing and editing|W:Crop
+scissors|Drawing and editing|W:Scissors
+combine|Drawing and editing|W:Combine
+resize|Drawing and editing|W:Scaling
+palette|Drawing and editing|E:set_palette W:Palette
+opacity|Drawing and editing|E:set_opacity
+greyscale|Drawing and editing|W:greyscale
+shapes|Drawing and editing|E:set_shapes W:Shapes
+laser|Drawing and editing|E:tool_laser E:set_laser
+laser-pen|Drawing and editing|E:tool_laser_pen
+laser-size|Drawing and editing|E:set_laser_size
+laser-trail|Drawing and editing|
+presenter|Drawing and editing|E:set_presenter
+apps|Layout and windows|E:controls W:LayoutGrid
+grid|Layout and windows|E:set_grid W:Sheet
+rows|Layout and windows|E:set_rows W:Rows3
+columns|Layout and windows|W:Columns2
+table|Layout and windows|W:Table
+dashboard|Layout and windows|E:set_widgets
+layers|Layout and windows|E:set_profiles W:Layers
+app-window|Layout and windows|W:AppWindow
+app-switch|Layout and windows|E:app-switch
+modal|Layout and windows|A:modalpop
+float-label|Layout and windows|A:floatlabel
+carousel|Layout and windows|A:carousel
+grid-list|Layout and windows|A:gridlist
+gallery-vertical|Layout and windows|W:GalleryVertical
+rectangle-vertical|Layout and windows|W:RectangleVertical
+separator-vertical|Layout and windows|W:SeparatorVertical
+maximize|Layout and windows|W:Maximize
+minimize|Layout and windows|W:Minimize
+fullscreen|Layout and windows|E:fullscreen
+fullscreen-exit|Layout and windows|E:fullscreen-exit
+expand|Layout and windows|W:Expand
+shrink|Layout and windows|W:Shrink
+corners|Layout and windows|E:set_corners W:Scan
+corner-split|Layout and windows|E:set_corner_split
+floating|Layout and windows|E:set_floating
+icon-size|Layout and windows|E:set_icon_size
+magnet|Layout and windows|E:set_snap
+theme|Layout and windows|E:set_theme
+add-app|Layout and windows|
+auto-profile|Layout and windows|E:set_auto_profiles
+chevron-left|Arrows|E:chevron_left
+chevron-right|Arrows|E:chevron_right
+chevron-down|Arrows|
+chevron-first|Arrows|W:ChevronFirst
+arrow-right|Arrows|W:ArrowRight A:next
+arrow-down|Arrows|W:ArrowDown
+arrow-right-to-line|Arrows|W:ArrowRightToLine
+sort|Arrows|W:ArrowDownUp
+swap|Arrows|E:set_reverse
+direction|Arrows|E:set_direction
+move|Arrows|E:set_layout
+refresh|Arrows|E:refresh_cw W:RotateCw
+iteration-cw|Arrows|W:IterationCw
+iteration-ccw|Arrows|W:IterationCcw
+scroll|Arrows|E:set_scroll
+play|Media and sound|E:play E:play_solid E:media_play W:Play R:play R:play-hollow
+pause|Media and sound|E:pause A:playpause R:pause R:pause-hollow
+stop|Media and sound|E:stop
+next|Media and sound|W:SkipForward
+previous|Media and sound|W:SkipBack
+seek-forward|Media and sound|
+seek-back|Media and sound|
+repeat|Media and sound|W:Repeat A:repeat
+record|Media and sound|A:record
+media-controls|Media and sound|E:set_transport
+hide-media|Media and sound|E:set_hide_media
+music|Media and sound|E:music W:Music
+vinyl|Media and sound|W:Disc3 A:vinyl
+equalizer|Media and sound|A:equalizer
+waveform|Media and sound|W:AudioLines A:waveform
+sound-wave|Media and sound|W:AudioWaveform
+volume-up|Media and sound|E:volume_up W:Volume2 A:volume
+volume-down|Media and sound|E:volume_down
+volume-mute|Media and sound|W:VolumeX
+mono|Media and sound|W:mono
+microphone|Media and sound|E:mic W:Mic A:mic
+mic-off|Media and sound|A:mute
+captions|Media and sound|W:Captions
+camera|Photo and video|E:set_camera W:Camera A:camera
+aperture|Photo and video|W:Aperture
+image|Photo and video|E:set_image W:Image A:photo
+gallery|Photo and video|W:Images A:gallery R:images-gallery
+image-play|Photo and video|W:ImagePlay
+video|Photo and video|W:Video
+film|Photo and video|W:Film
+clapperboard|Photo and video|W:Clapperboard
+sun|Weather and time|E:set_sun A:sun
+sunrise|Weather and time|A:sunrise
+moon|Weather and time|E:set_moon W:Moon A:moon
+cloud|Weather and time|A:cloud
+rain|Weather and time|A:rain
+snow|Weather and time|A:snow
+storm|Weather and time|A:storm
+wind|Weather and time|E:set_wind A:wind
+clock|Weather and time|E:set_clock W:Clock A:clock
+alarm|Weather and time|A:alarm
+timer|Weather and time|W:Timer
+countdown|Weather and time|A:countdown
+pendulum|Weather and time|A:pendulum
+history|Weather and time|W:History
+calendar-check|Weather and time|E:set_auto_update
+calendar-arrow-down|Weather and time|W:CalendarArrowDown
+check|Status and security|E:check
+close|Status and security|E:close R:remove
+info|Status and security|E:set_info
+alert|Status and security|
+warning|Status and security|E:set_crash A:warning
+error|Status and security|A:error
+bell|Status and security|E:set_bell W:Bell
+notification|Status and security|E:notification
+phone-notification|Status and security|E:set_phone_notify
+phone-ringing|Status and security|E:phone-ringing
+lock|Status and security|E:lock W:Lock A:lock R:private
+auto-lock|Status and security|E:set_autolock
+laptop-lock|Status and security|E:laptop-lock
+shield|Status and security|
+shield-check|Status and security|E:set_shield
+eye|Status and security|
+eye-off|Status and security|E:eye_off A:hide
+mail|People and messages|E:set_mail W:Mail A:mail R:mail
+message|People and messages|W:MessageCircle
+feedback|People and messages|E:set_feedback
+send|People and messages|E:send A:send R:send R:send-share
+contact|People and messages|W:Contact
+avatars|People and messages|A:avatars
+smile|People and messages|W:Smile
+home|Places and travel|A:home R:location
+location|Places and travel|W:MapPin A:pin
+location-off|Places and travel|W:MapPinOff
+map|Places and travel|W:Map
+map-location|Places and travel|W:MapPinned
+route|Places and travel|W:Route
+compass|Places and travel|A:compass
+footprints|Places and travel|W:Footprints
+rocket|Places and travel|W:Rocket
+cart|Shopping and delivery|A:cart
+shopping-bag|Shopping and delivery|A:bag
+card-tap|Shopping and delivery|A:cardtap
+discount|Shopping and delivery|A:discount
+receipt|Shopping and delivery|A:receipt
+tag|Shopping and delivery|E:set_tag
+gift|Shopping and delivery|E:set_whats_new A:gift
+delivery|Shopping and delivery|A:delivery
+package|Shopping and delivery|W:Package
+boxes|Shopping and delivery|W:Boxes
+container|Shopping and delivery|W:Container
+settings|Controls|E:settings W:Settings A:settings
+sliders|Controls|E:sliders_horizontal
+dial|Controls|E:set_dials
+each-dial|Controls|E:set_each_dial
+gauge|Controls|E:set_feel W:Gauge
+search|Controls|E:search W:Search A:search
+filter|Controls|W:ListFilter
+menu|Controls|A:menuclose
+more|Controls|E:more R:more-horiz
+grip|Controls|
+plus|Controls|A:addtick
+minus|Controls|W:Minus
+macro|Controls|E:macro
+tap|Controls|E:set_tap
+pointer|Controls|E:set_pointer
+gesture|Controls|E:gesture
+pin|Controls|E:set_pin
+usage|Data and AI|E:set_ai_usage
+chart|Data and AI|A:chart
+activity|Data and AI|W:Activity
+neural-net|Data and AI|A:neuralnet
+sparkles|Data and AI|W:Sparkles
+wrench|Tools and objects|W:Wrench
+calculator|Tools and objects|W:Calculator
+flask|Tools and objects|W:FlaskConical
+bulb|Tools and objects|E:set_bulb
+scale|Tools and objects|E:set_scale
+gem|Tools and objects|W:Gem
+circle|Shapes and counting|W:Circle
+dot|Shapes and counting|W:Dot
+equal|Shapes and counting|W:Equal
+tally-1|Shapes and counting|W:Tally1
+tally-2|Shapes and counting|W:Tally2
+pyramid|Shapes and counting|W:Pyramid
+cuboid|Shapes and counting|W:Cuboid
+flame|Nature|W:Flame
+apple|Nature|W:Apple
+snail|Nature|W:Snail
+turtle|Nature|W:Turtle
+rabbit|Nature|W:Rabbit
 # Kept apart from a similar icon because the drawing is less than 90% alike
-grid-2x2|Layout and windows|W:Grid2x2|The cross lines slide apart and back, so the four panes trade size
-message-square|People and messages|W:MessageSquare R:mode-comment|The tail flicks out of the box and a typed line runs across
-collapse|Layout and windows|W:Minimize2|Two arrows drive toward each other along the diagonal and stop short of touching
-compress|Layout and windows|W:compress|The two arrows press in, the block gets thinner under them, then springs back
-box|Shopping and delivery|W:Box|The lid flaps swing open and drop shut
-sparkle|Data and AI|W:Sparkle|The four points stretch long and thin one way, then the other
-file-music|Files|W:FileMusic|The note on the page bounces on its stem as a beat plays
-fast-forward|Media and sound|W:FastForward R:next-filled R:next-hollow|Both are pressed like a button, then the rear triangle shoves the front one forward
-rewind|Media and sound|R:previous-filled R:previous-hollow|Both are pressed like a button, then the rear triangle shoves the front one back
-pen-line|Drawing and editing|W:PenLine A:edit|The pen runs along the line, then comes back
+grid-2x2|Layout and windows|W:Grid2x2
+message-square|People and messages|W:MessageSquare R:mode-comment
+collapse|Layout and windows|W:Minimize2
+compress|Layout and windows|W:compress
+box|Shopping and delivery|W:Box
+sparkle|Data and AI|W:Sparkle
+file-music|Files|W:FileMusic
+fast-forward|Media and sound|W:FastForward R:next-filled R:next-hollow
+rewind|Media and sound|R:previous-filled R:previous-hollow
+pen-line|Drawing and editing|W:PenLine A:edit
 # From own icon folder
-door-open|Places and travel|R:access|The door swings to nearly shut and opens again
-target|Tools and objects|R:as|The arrow flies in and hits the centre, and the rings quiver outward
-robot|Data and AI|R:bhkm|The eyes blink, then one arm waves its plug
-call|People and messages|R:call-phone|The handset shakes as it rings while two ring marks leave the earpiece
-support|People and messages|R:call-center|The microphone arm swings down to the mouth and a voice mark leaves
-file-click|Files|R:click-document|The pointer moves onto the page and clicks, and the page corner answers
-calendar|Weather and time|R:date-calender|The top page tears up and over, showing the next date
-strategy|Tools and objects|R:ds|The runner's arrow curves up the field between the two crosses
-trash-full|Files|R:full|The lid presses down, the paper gives under it and pushes the lid back up
-heart|Status and security|R:heart-like|Two beats squeeze the lobes in, the second softer
-file-sketch|Files|R:hjvbm|The pencil makes short strokes beside the figure while its arm waves once
-line-chart|Data and AI|R:jvm|The line climbs from point to point, each dot hopping as it is reached
-chevrons-right|Arrows|R:next|The rear chevron catches up with the front one and falls back
-chevrons-left|Arrows|R:previous|The rear chevron catches up with the front one, leftward, and falls back
-user|People and messages|R:person-user|The head looks to one side and nods, and the shoulders follow
-pie-chart|Data and AI|R:pie|The three slices part from the centre one by one and close up
-save|Files|R:save-download|The arrow drops into the tray inside the box and the tray dips
-gold-bars|Shopping and delivery|R:screenshot-gold|The top bar is set on the two below and a glint opens over it
-pencil-sparkle|Drawing and editing|R:screenshot-pencil|The pencil makes a short stroke and a sparkle opens at its end
-check-sparkle|Status and security|R:screenshot-check|The dotted ring turns, the tick punches and the sparkle opens on top
-text-sparkle|Text and code|R:screenshot-letter|The sparkle turns a quarter and swells, and the letter A hops after it
-shield-quartered|Status and security|R:shield|The four quarters of the shield light up in turn, clockwise
-speedometer|Controls|R:speed|The needle sweeps up the marks to the top and falls back
-infinity|Shapes and counting|R:unlimited|A bead runs once round the whole figure of eight
-file-edit|Files|R:ybjhkb|The pencil runs along the short line and writes it again
-yeah|People and messages|R:yeah|The bubble bursts open and its letters jump up one by one
-fan|Tools and objects|R:clean-fan|The blades spin up round the hub and coast to a stop
-headphones-reel|Media and sound|R:headphones-music|The film reel between the ear cups turns
-cloud-plus|Files|R:save-to-cloud|The plus rises inside the cloud, turns a quarter and lands as the cloud swells
-cloud-music|Media and sound|R:youtubetomp3|The note sways and bobs inside the cloud, and the cloud gives a little
-music-download|Media and sound|R:download|The arrow dips down inside the note head and bounces back
+door-open|Places and travel|R:access
+target|Tools and objects|R:as
+robot|Data and AI|R:bhkm
+call|People and messages|R:call-phone
+support|People and messages|R:call-center
+file-click|Files|R:click-document
+calendar|Weather and time|R:date-calender
+strategy|Tools and objects|R:ds
+trash-full|Files|R:full
+heart|Status and security|R:heart-like
+file-sketch|Files|R:hjvbm
+line-chart|Data and AI|R:jvm
+chevrons-right|Arrows|R:next
+chevrons-left|Arrows|R:previous
+user|People and messages|R:person-user
+pie-chart|Data and AI|R:pie
+save|Files|R:save-download
+gold-bars|Shopping and delivery|R:screenshot-gold
+pencil-sparkle|Drawing and editing|R:screenshot-pencil
+check-sparkle|Status and security|R:screenshot-check
+text-sparkle|Text and code|R:screenshot-letter
+shield-quartered|Status and security|R:shield
+speedometer|Controls|R:speed
+infinity|Shapes and counting|R:unlimited
+file-edit|Files|R:ybjhkb
+yeah|People and messages|R:yeah
+fan|Tools and objects|R:clean-fan
+headphones-reel|Media and sound|R:headphones-music
+cloud-plus|Files|R:save-to-cloud
+cloud-music|Media and sound|R:youtubetomp3
+music-download|Media and sound|R:download
 # Logos: redrawn in the library's own style, not copies of the brand artwork
-chatgpt|AI logos|L:chatgpt|The six loops of the knot tighten one after another round the centre
-claude|AI logos|L:claude|The rays shoot out from the centre one after another
-claude-brain|AI logos|L:claude-brain|Signals run along the folds from node to node
-anthropic|AI logos|L:anthropic|The slanted stroke slides in beside the A and stops
-eleven-labs|AI logos|L:eleven-labs|The two bars rise and fall in turn like a voice level
-firebase-studio|AI logos|L:firebase-studio|The upper flame half slides over the lower one and locks
-kilo-code|AI logos|L:kilo-code|The four letters light up in reading order inside the frame
-lovable|AI logos|L:lovable|The two lobes swell one after the other like a heartbeat
-manus|AI logos|L:manus|The fingers fold in one by one and open
-midjourney|AI logos|L:midjourney|The sails fill with wind and the wave runs under the hull
-n8n|AI logos|L:n8n|A signal runs from the first node, splits and reaches the last two
-ollama|AI logos|L:ollama R:ollama|The llama's ears twitch in turn and its eyes blink
-openclaw|AI logos|L:openclaw|The two claws snap while the feelers sway
-opencode|AI logos|L:opencode|The inner block fills from the bottom like a cursor cell
-openrouter|AI logos|L:openrouter R:openrouter|A signal comes in on the single path and leaves by both arrows
-qwen|AI logos|L:qwen|The three folded arms turn past each other and lock
-recraft|AI logos|L:recraft|The leg of the R swings out while the slot in the bowl narrows
-replit|AI logos|L:replit|The three blocks slide in from the left, top, middle, bottom
-xai|AI logos|L:xai|The long stroke slashes down across the short one
-grok|AI logos|L:grok|The slash cuts through the ring from below and the two halves part a little
-gemini|AI logos|L:gemini|The four points pinch in and open like a star twinkling
-perplexity|AI logos|L:perplexity|The page leaves of the mark open outward from the spine
-genspark|AI logos|L:genspark|The stars twinkle in turn over the bar as it fills
-antigravity|AI logos|L:antigravity|The arch springs up from its two feet and settles
-cursor|AI logos|L:cursor|The facet of the cube folds open to the pointer shape
-model-context-protocol|AI logos|L:model-context-protocol|The looped line threads itself from end to end
-c|Code logos|L:c|The C opens like a jaw inside the hexagon and closes
-c-plus-plus|Code logos|L:c-pp|The two plus signs count in one after the other beside the C
-c-sharp|Code logos|L:c-sharp|The four strokes of the sharp are struck one after another
-dotnet|Code logos|L:dotnet|The dot drops in and the three letters type after it
-latex|Code logos|L:latex|The hummingbird beats its wing
-markdown|Code logos|L:markdown|The M is pressed like a key and the arrow drops beside it
-mermaid|Code logos|L:mermaid|The two tail fins sweep down and up
-python|Code logos|L:python|The two snakes pull apart, slide round each other and link
-javascript|Code logos|L:javascript|The J swings like a hook and the S springs up after it
-typescript|Code logos|L:typescript|The bar of the T lands, the stem drops and the S springs up
-json|Code logos|L:json|The two curves of the twisted ring slide round and lock again
-html5|Code logos|L:html5|The 5 lifts off the shield and stamps back down onto it
-css|Code logos|L:css|The three letters hop up on the foot of the tile in turn
-css3|Code logos|L:css-old|The 3 lifts off the shield and is stamped back onto it
-webgl|Code logos|L:webgl|The ring swings round the letters and the letters hop
-bash|Code logos|L:bash|The prompt is typed: a letter appears and the cursor steps along
-powershell|Code logos|L:powershell|The prompt jumps forward and the underscore types
-yt-dlp|Code logos|L:yt-dlp|The prompt jumps, the letters hop and the l drops like a download
-ffmpeg|Code logos|L:ffmpeg L:ffmpeg-wasm|A scan runs along the zigzag from corner to corner
-bootstrap|Code logos|L:bootstrap|The two braces squeeze the B and let go
-bun|Code logos|L:bun|The bun squashes, puffs its cheeks and blinks
-dotenv|Code logos|L:dotenv|The dot drops onto the foot of the tile and ENV types after it
-express|Code logos|L:express|The two strokes of the x turn over in turn after the e
-jquery|Code logos|L:jquery|The three waves sweep round one after another
-jwt|Code logos|L:jwt|The rays pump in and out in turn round the wheel
-magic-ui|Code logos|L:magicui|The M leans like a brush stroke and springs upright
-material-ui|Code logos|L:materialui|The square dot hops up and drops back as the M ribbon presses down
-motion|Code logos|L:motion|The slanted bars dash forward one after another and the dot shoots ahead
-nextjs|Code logos|L:nextjs|The right stem of the N slides down to the diagonal and springs back
-nodejs|Code logos|L:nodejs|The two folds slide across the hexagon and back
-postcss|Code logos|L:postcss|The triangle rocks and the square turns a quarter round the inner circle
-radix-ui|Code logos|L:radix-ui|The dot rolls over to the square and the half disc fans open under them
-react|Code logos|L:react R:react|The core pulses and the three rings turn past each other
-react-router|Code logos|L:reactrouter|A signal hops from dot to dot and up the winding route
-redux|Code logos|L:redux|The three loops swell in turn, each passing its dot on
-remix|Code logos|L:remix|The R slides in from the left and the lower bar drops into place
-rolldown|Code logos|L:rolldown|The top of the arrow presses into its head and springs back
-shadcn-ui|Code logos|L:shadcn-ui|The two slashes slide along their own line one after the other
-tailwindcss|Code logos|L:tailwindcss|The two waves blow one after the other
-vite|Code logos|L:vite|The bolt strikes down and its lower tip flashes
-hero-ui|Code logos|L:heroui|The U rises like a cup and the I drops in beside it
-kibo-ui|Code logos|L:kibo-ui|The two triangles climb toward the corner and knock the arrow
-mintlify|Code logos|L:mintlify|The two lower leaves swing in from the stem and fold back
-passport-js|Code logos|L:passport-js|The four pieces of the P pull apart and join one after another
-prettier|Code logos|L:prettier|Ragged lines snap into even rows from top to bottom
-eslint|Code logos|L:eslint|The outer hexagon turns a notch round the still inner one, like a nut
-jest|Code logos|L:jest|The bells on the jester cap swing in turn
-vitest|Code logos|L:vitest|The tick strikes down and flashes back up like a bolt
-postman|Code logos|L:postman|The rocket sets off up the disc and comes back
-happy-dom|Code logos|L:happy-dom|The thumb of the hand curls in and flicks back up
-jsdom|Code logos|L:jsdom|The two branches of the tree spread apart and settle
-npm|Code logos|L:npm|The n hops out of the box and slots back in
-pnpm|Code logos|L:pnpm|The tiles slot in one after another from the bottom row
-git|Code logos|L:git|The branch grows out from its node and springs back into place
-github|Code logos|L:github E:github|The cat's tail flicks and its ears twitch
-azure-blob|Code logos|L:azure-blob|The four binary digits on the page flip over one by one
-aws|Code logos|L:aws|The three letters hop in turn and the smile arrow grins wider
-firebase|Code logos|L:firebase|The front flame licks up before the back one follows
-render|Code logos|L:render|The round top swells up and settles back over the block
-vercel|Code logos|L:vercel|The triangle presses flat and rises from its base to the tip
-cloudinary|Code logos|L:cloudinary|The three arrows rise into the cloud in turn
-firestore|Code logos|L:firestore|The two folded rows slide down and the last one tucks under
-mongodb|Code logos|L:mongodb|The leaf opens from its centre vein and closes
-mysql|Code logos|L:mysql|The dolphin leaps and its tail fluke kicks
-postgresql|Code logos|L:postgre-sql R:postgresql|The elephant swings its trunk from side to side
-supabase|Code logos|L:supabase|The two halves of the bolt slide past each other and lock
-vercel-blob|Code logos|L:vercel-blob|The blob squeezes and drops a piece into the small disk stack
-cpanel|Code logos|L:c-panel|The c rolls up to the P and the P drops into place
-google-cloud|Code logos|L:google-cloud|The three arcs of the cloud push out in turn and link up again
-clion|Code logos|L:c-lion|The splash behind springs out and closes in while CL types
-intellij-idea|Code logos|L:intellij-idea|The two letters are typed in turn as the cursor bar steps along under them
-pycharm|Code logos|L:py-charm|The plate turns behind the tile while PC types
-webstorm|Code logos|L:web-storm|The plate bursts out from behind the tile while WS types
-vs-code|Code logos|L:vs-code|The ribbon folds in from the left and the side panel shuts
-figma|Design logos|L:figma|The five pieces pop out and click back together one by one
-framer|Design logos|L:framer|The top and bottom flaps fold in and spring open
-canva|Design logos|L:canva|A pen nib runs along the C as it is written
-illustrator|Design logos|L:illustrator|A pen point traces the A and the dot of the i drops into place
-photoshop|Design logos|L:photoshop|The P is stamped down and the s hops in after it
-chrome|Work and system logos|L:chrome|The three outer sectors turn a third round the still centre
-comet|Work and system logos|L:comet|The inner and middle hooks stretch in turn like a tail and spring back
-zen-browser|Work and system logos|L:zen-browser|A calm ripple leaves the centre through the rings
-linux|Work and system logos|L:linux|The penguin waddles: its feet tap in turn and its eyes blink
-windows|Work and system logos|L:windows|The four panes light up in turn round the window
-bluetooth|Work and system logos|E:bluetooth|A signal dot pulses out of each side of the rune
-google|Work and system logos|L:google|A search dot runs once round the inside of the G
-google-analytics|Work and system logos|L:google-analytics|The dot hops and the two bars rise in turn
-google-calendar|Work and system logos|L:google-calendar|The date flips over and the folded corner turns down
-google-chat|Work and system logos|L:google-chat|The two bubbles part and meet again
-google-meet|Work and system logos|L:google-meet|The lens edge swings out from the window and the fold flaps
-google-sheets|Work and system logos|L:google-sheets|The three rows of the table squeeze in turn
-google-slides|Work and system logos|L:google-slides|The slide in the middle of the frame widens and springs back
-google-maps|Work and system logos|L:googlemaps|The pin hops and its eye blinks
-microsoft-office|Work and system logos|L:microsoft-office|The folded door swings open and shut
-notion|Work and system logos|L:notion|The N lifts off the cover of the block and is stamped back
-stripe|Work and system logos|L:stripe|The slant tips the other way like a swiped card and springs back
-buy-me-a-coffee|Work and system logos|L:bu-me-a-coffee|The coffee fills the cup and the lid lifts and taps back
-stack-overflow|Work and system logos|L:stack-overflow|The sheets drop onto the stack one by one
-hacker-rank|Work and system logos|L:hacker-rank|The H is typed and the block cursor bounces after it
-leetcode|Work and system logos|L:leetcode|The bracket bends and shoots the dash out of it
-facebook|Social and media logos|L:facebook|The head of the f dips into the disc and springs back up
-instagram|Social and media logos|L:instagram R:camera-instagram|The lens focuses and the flash dot lights
-linkedin|Social and media logos|L:linkedin|The dot drops onto the i and the n arches over from it
-twitter|Social and media logos|L:twitter|The bird beats its wing
-discord|Social and media logos|E:discord|The controller face blinks and its lower edges flick like ears
-youtube|Social and media logos|L:youtube|The play mark is pressed and a progress line runs under it
-youtube-music|Social and media logos|L:youtube-music|The thin ring draws in and the play mark beats
-spotify|Social and media logos|L:spotify|The three waves sound one after another, longest first
-apple-music|Social and media logos|L:apple-music|The beamed note rocks from foot to foot on the beat
-apple-tv|Social and media logos|L:apple-tv|The leaf lifts off the apple and the letters t and v hop in turn
-apple-tv-plus|Social and media logos|L:apple-tv-plus|The plus beside the apple turns a quarter and lands
-crunchyroll|Social and media logos|L:crunchyroll|The crescent sweeps round and the disc rolls its bite after it
-disney-plus|Social and media logos|L:disney-plus|The arc swings over the script D and the plus turns
-hbo-max|Social and media logos|L:hbo-max|The m and a hop, then the strokes of the x swing across each other
-hulu|Social and media logos|L:hulu|The four letters rise in turn like levels
-netflix|Social and media logos|L:netflix|The ribbon folds down the first post and then down the second
-paramount|Social and media logos|L:paramount|The stars flare one after another round the arc over the peak
-peacock|Social and media logos|L:peacock L:peakcock|The six feather dots pop out one after another beside the P
-prime-video|Social and media logos|L:prime-video|The words hop and the smile arrow stretches under them
-sky|Social and media logos|L:sky|A light sweeps through the three letters, each swelling as it passes
-epic-games|Social and media logos|L:epic-games|The letters of EPIC hop in turn and GAMES follows
-gog|Social and media logos|L:gog|The letters of gog and com lift and click back in turn
-playstation|Social and media logos|L:playstation|The P lifts off and drops back while the two halves of the S part under it
-steam|Social and media logos|L:steam|The crank swings on the wheel and the wheel winds up
-xbox|Social and media logos|L:xbox|The four pieces of the ball draw together and settle
-curse-forge|Social and media logos|L:curse-forge|A hammer strikes the anvil and sparks fly
-ab11|My project logos|L:ab11-logo L:ab11-logo-dot L:akshit-bansal-logo-white L:favicon L:logo-akshitbansal|A pen runs through the signature in writing order and the top dot hops and lands last
-medishare|My project logos|L:medishare|The sleeves draw back, then the hands shake under the cross and the fingers tap in turn
-canopy|My project logos|L:canopy|The leaves unfold in turn from the middle outward
-edgepad|My project logos|E:launcher_foreground E:launcher_monochrome|The needle turns round the dial and each tick answers
-flick|My project logos|P:flick|The crossbar flicks right and the dot hops up from the hit and lands
-whirl|My project logos|P:whirl|The eight segments push outward one after another round the ring, then the centre presses
-salted|My project logos|P:salted|The keyhole turns a little like a lock, then the top face lifts and snaps shut
-lorestep|My project logos|P:lorestep|The two stair pieces step apart and lock back together, one step after the other
-inlay|My project logos|P:inlay|Each piece lifts out of its place and is pressed back in, in turn
-offkit|My project logos|P:offkit|The knob slides across to the ring, which gives way, and slides back
-tessera|My project logos|P:tessera|The accent tile presses down and the press travels along the diagonal to the far corner
-kiteloom|My project logos|P:kiteloom|The large sail fills with wind from its straight edge, then the small one answers
+chatgpt|AI logos|L:chatgpt
+claude|AI logos|L:claude
+claude-brain|AI logos|L:claude-brain
+anthropic|AI logos|L:anthropic
+eleven-labs|AI logos|L:eleven-labs
+firebase-studio|AI logos|L:firebase-studio
+kilo-code|AI logos|L:kilo-code
+lovable|AI logos|L:lovable
+manus|AI logos|L:manus
+midjourney|AI logos|L:midjourney
+n8n|AI logos|L:n8n
+ollama|AI logos|L:ollama R:ollama
+openclaw|AI logos|L:openclaw
+opencode|AI logos|L:opencode
+openrouter|AI logos|L:openrouter R:openrouter
+qwen|AI logos|L:qwen
+recraft|AI logos|L:recraft
+replit|AI logos|L:replit
+xai|AI logos|L:xai
+grok|AI logos|L:grok
+gemini|AI logos|L:gemini
+perplexity|AI logos|L:perplexity
+genspark|AI logos|L:genspark
+antigravity|AI logos|L:antigravity
+cursor|AI logos|L:cursor
+model-context-protocol|AI logos|L:model-context-protocol
+c|Code logos|L:c
+c-plus-plus|Code logos|L:c-pp
+c-sharp|Code logos|L:c-sharp
+dotnet|Code logos|L:dotnet
+latex|Code logos|L:latex
+markdown|Code logos|L:markdown
+mermaid|Code logos|L:mermaid
+python|Code logos|L:python
+javascript|Code logos|L:javascript
+typescript|Code logos|L:typescript
+json|Code logos|L:json
+html5|Code logos|L:html5
+css|Code logos|L:css
+css3|Code logos|L:css-old
+webgl|Code logos|L:webgl
+bash|Code logos|L:bash
+powershell|Code logos|L:powershell
+yt-dlp|Code logos|L:yt-dlp
+ffmpeg|Code logos|L:ffmpeg L:ffmpeg-wasm
+bootstrap|Code logos|L:bootstrap
+bun|Code logos|L:bun
+dotenv|Code logos|L:dotenv
+express|Code logos|L:express
+jquery|Code logos|L:jquery
+jwt|Code logos|L:jwt
+magic-ui|Code logos|L:magicui
+material-ui|Code logos|L:materialui
+motion|Code logos|L:motion
+nextjs|Code logos|L:nextjs
+nodejs|Code logos|L:nodejs
+postcss|Code logos|L:postcss
+radix-ui|Code logos|L:radix-ui
+react|Code logos|L:react R:react
+react-router|Code logos|L:reactrouter
+redux|Code logos|L:redux
+remix|Code logos|L:remix
+rolldown|Code logos|L:rolldown
+shadcn-ui|Code logos|L:shadcn-ui
+tailwindcss|Code logos|L:tailwindcss
+vite|Code logos|L:vite
+hero-ui|Code logos|L:heroui
+kibo-ui|Code logos|L:kibo-ui
+mintlify|Code logos|L:mintlify
+passport-js|Code logos|L:passport-js
+prettier|Code logos|L:prettier
+eslint|Code logos|L:eslint
+jest|Code logos|L:jest
+vitest|Code logos|L:vitest
+postman|Code logos|L:postman
+happy-dom|Code logos|L:happy-dom
+jsdom|Code logos|L:jsdom
+npm|Code logos|L:npm
+pnpm|Code logos|L:pnpm
+git|Code logos|L:git
+github|Code logos|L:github E:github
+azure-blob|Code logos|L:azure-blob
+aws|Code logos|L:aws
+firebase|Code logos|L:firebase
+render|Code logos|L:render
+vercel|Code logos|L:vercel
+cloudinary|Code logos|L:cloudinary
+firestore|Code logos|L:firestore
+mongodb|Code logos|L:mongodb
+mysql|Code logos|L:mysql
+postgresql|Code logos|L:postgre-sql R:postgresql
+supabase|Code logos|L:supabase
+vercel-blob|Code logos|L:vercel-blob
+cpanel|Code logos|L:c-panel
+google-cloud|Code logos|L:google-cloud
+clion|Code logos|L:c-lion
+intellij-idea|Code logos|L:intellij-idea
+pycharm|Code logos|L:py-charm
+webstorm|Code logos|L:web-storm
+vs-code|Code logos|L:vs-code
+figma|Design logos|L:figma
+framer|Design logos|L:framer
+canva|Design logos|L:canva
+illustrator|Design logos|L:illustrator
+photoshop|Design logos|L:photoshop
+chrome|Work and system logos|L:chrome
+comet|Work and system logos|L:comet
+zen-browser|Work and system logos|L:zen-browser
+linux|Work and system logos|L:linux
+windows|Work and system logos|L:windows
+bluetooth|Work and system logos|E:bluetooth
+google|Work and system logos|L:google
+google-analytics|Work and system logos|L:google-analytics
+google-calendar|Work and system logos|L:google-calendar
+google-chat|Work and system logos|L:google-chat
+google-meet|Work and system logos|L:google-meet
+google-sheets|Work and system logos|L:google-sheets
+google-slides|Work and system logos|L:google-slides
+google-maps|Work and system logos|L:googlemaps
+microsoft-office|Work and system logos|L:microsoft-office
+notion|Work and system logos|L:notion
+stripe|Work and system logos|L:stripe
+buy-me-a-coffee|Work and system logos|L:bu-me-a-coffee
+stack-overflow|Work and system logos|L:stack-overflow
+hacker-rank|Work and system logos|L:hacker-rank
+leetcode|Work and system logos|L:leetcode
+facebook|Social and media logos|L:facebook
+instagram|Social and media logos|L:instagram R:camera-instagram
+linkedin|Social and media logos|L:linkedin
+twitter|Social and media logos|L:twitter
+discord|Social and media logos|E:discord
+youtube|Social and media logos|L:youtube
+youtube-music|Social and media logos|L:youtube-music
+spotify|Social and media logos|L:spotify
+apple-music|Social and media logos|L:apple-music
+apple-tv|Social and media logos|L:apple-tv
+apple-tv-plus|Social and media logos|L:apple-tv-plus
+crunchyroll|Social and media logos|L:crunchyroll
+disney-plus|Social and media logos|L:disney-plus
+hbo-max|Social and media logos|L:hbo-max
+hulu|Social and media logos|L:hulu
+netflix|Social and media logos|L:netflix
+paramount|Social and media logos|L:paramount
+peacock|Social and media logos|L:peacock L:peakcock
+prime-video|Social and media logos|L:prime-video
+sky|Social and media logos|L:sky
+epic-games|Social and media logos|L:epic-games
+gog|Social and media logos|L:gog
+playstation|Social and media logos|L:playstation
+steam|Social and media logos|L:steam
+xbox|Social and media logos|L:xbox
+curse-forge|Social and media logos|L:curse-forge
+ab11|My project logos|L:ab11-logo L:ab11-logo-dot L:akshit-bansal-logo-white L:favicon L:logo-akshitbansal
+medishare|My project logos|L:medishare
+canopy|My project logos|L:canopy
+edgepad|My project logos|E:launcher_foreground E:launcher_monochrome
+flick|My project logos|P:flick
+whirl|My project logos|P:whirl
+salted|My project logos|P:salted
+lorestep|My project logos|P:lorestep
+inlay|My project logos|P:inlay
+offkit|My project logos|P:offkit
+tessera|My project logos|P:tessera
+kiteloom|My project logos|P:kiteloom
 # Skipped: one screenshot in own icon folder is a photo of a contact bar, not an icon.
 # From the owner's screenshots, 2026-12-31 (own drawing of the idea, not a trace)
-flowchart|Data and AI|S:screenshot-200601|A pulse runs from the top box down the branches and each box gives as it arrives
-database|Data and AI|L:sql|The three disks press down one after another and spring back
-whiteboard|Drawing and editing|S:screenshot-200848|The pen writes the squiggle across the board and comes to rest in its corner
-hacker-news|Social and media logos|S:screenshot-075942|The arms of the Y open wide and snap back as the Y hops
-peerlist|Social and media logos|S:screenshot-075942|The ring pulses inside the badge and the P pops in answer
-uneed|Social and media logos|S:screenshot-075942|The u dips like a cup and springs back, tossing the sparks off its rim
-reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
+flowchart|Data and AI|S:screenshot-200601
+database|Data and AI|L:sql
+whiteboard|Drawing and editing|S:screenshot-200848
+hacker-news|Social and media logos|S:screenshot-075942
+peerlist|Social and media logos|S:screenshot-075942
+uneed|Social and media logos|S:screenshot-075942
+reddit|Social and media logos|S:screenshot-075942

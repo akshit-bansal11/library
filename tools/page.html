@@ -45,7 +45,7 @@ h1,h2{margin:0;font-weight:600}
 h1{font-size:var(--t-title);line-height:1.2}
 h2{font-size:var(--t-head)}
 input,select,button,textarea{font:inherit;color:var(--ink)}
-button,select,input[type=color],label.switch,.seg label{cursor:pointer}
+button,select,input[type=color],.seg label{cursor:pointer}
 input[type=search],input[type=number],select,.btn{min-height:var(--hit);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-control);padding:0 var(--s3)}
 .btn{transition:transform var(--press) var(--ease-out)}
 button:active{transform:scale(.97)}
@@ -74,10 +74,6 @@ header h1{min-width:200px}
 .seg label span{display:grid;place-items:center;flex:1;min-height:calc(var(--hit) - 6px);min-width:var(--hit);padding:0 var(--s3);border-radius:calc(var(--r-control) - 2px);white-space:nowrap}
 .seg input:checked+span{background:var(--ink);color:var(--ground)}
 .seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-
-label.switch{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit)}
-.switch input{appearance:none;width:40px;height:24px;margin:0;border:1px solid var(--border);border-radius:var(--r-stage);background:radial-gradient(circle at 12px 50%,var(--muted) 8px,transparent 9px);cursor:pointer}
-.switch input:checked{border-color:var(--ink);background:radial-gradient(circle at 26px 50%,var(--ground) 8px,var(--ink) 9px)}
 
 #app{flex:1;min-height:0;display:flex;position:relative}
 #side{flex:none;width:232px;overflow-y:auto;padding:var(--s4) var(--s3);border-right:1px solid var(--line)}
@@ -112,9 +108,9 @@ main.table .styleseg{display:none}
 #empty .btn{margin:0 var(--s1)}
 #lic{margin:var(--s5) 0 0}
 
-/* Table view: one icon per row, 24 styles. */
+/* Table view: one icon per row, 16 styles. */
 .wrap{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;--name:216px;scroll-padding:93px 0 0 var(--name)}
-table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 24));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 24 * var(--c) + 176px)}
+table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 16));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 16 * var(--c) + 176px)}
 col.name{width:var(--name)}col.c{width:var(--c)}col.w{width:calc(var(--c) + 32px)}col.k{width:calc(var(--c) + 12px)}col.kw{width:var(--kw)}
 th,td{padding:0;font-weight:400;background:var(--ground);vertical-align:middle;text-align:center}
 tbody th,tbody td{height:81px;border-bottom:1px solid var(--line)}
@@ -133,7 +129,7 @@ thead tr>.kw{padding-bottom:var(--s2)}
 tbody th button{display:block;width:100%;height:80px;padding:0 var(--s2) 0 var(--s5);border:0;background:none;text-align:left;overflow:hidden;cursor:default}
 tbody th b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-tbody th small,td.kw .clamp{font-size:var(--t-small);line-height:1.35;color:var(--muted)}
+td.kw .clamp{font-size:var(--t-small);line-height:1.35;color:var(--muted)}
 td.kw .clamp{-webkit-line-clamp:3}
 tbody tr.cat th{position:static;height:48px;padding:var(--s4) 0 var(--s1);text-align:left;font-size:var(--t-head);font-weight:600}
 tr.cat span{position:sticky;left:var(--s5)}
@@ -157,11 +153,10 @@ td button[aria-expanded=true]{background:var(--raised);outline:2px solid var(--i
 .pbody>*{flex:none}
 .pbody p{margin:0}
 #stage{position:relative;display:grid;place-items:center;width:176px;height:176px;align-self:center;border-radius:var(--r-stage);background:var(--raised)}
-#replay{position:absolute;right:calc(-1 * var(--s7) - var(--s1));bottom:0}
 #bnote,#keys{font-size:var(--t-small);color:var(--muted)}
-#styles{display:grid;grid-template-columns:40px repeat(6,40px);gap:var(--s1);justify-content:center;align-items:center}
+#styles{display:grid;grid-template-columns:40px repeat(4,40px);gap:var(--s1);justify-content:center;align-items:center}
 #styles>span{font-size:var(--t-small);color:var(--muted)}
-#styles>span.h{grid-column:span 3;text-align:center}
+#styles>span.h{grid-column:span 2;text-align:center}
 #styles button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-control);background:var(--ground);cursor:pointer}
 #styles button[aria-pressed=true]{background:var(--marker);color:var(--on-marker);outline:2px solid var(--ink);outline-offset:-2px}
 #styles button[aria-pressed=true]:focus-visible{outline-offset:2px}
@@ -196,7 +191,7 @@ input[type=color]{width:var(--hit);height:var(--hit);padding:var(--s1);backgroun
 #gallery,#tools{padding-left:var(--s4);padding-right:var(--s4)}
 header h1{min-width:0}
 .seg label span{min-height:var(--hit)}
-#styles{grid-template-columns:repeat(6,44px)}
+#styles{grid-template-columns:repeat(4,44px)}
 #styles>span:not(.h){display:none}
 #styles button{width:44px;height:44px}
 #accents input.swatch{width:44px;height:44px}
@@ -232,7 +227,6 @@ tr.cat span{left:var(--s4)}
 <h1>Library</h1>
 <div id="search"><span class="ico" data-ico="search" aria-hidden="true"></span><input id="q" type="search" placeholder="arrow, github, battery" aria-label="Search icons by name or keyword" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
 <fieldset class="seg" id="viewseg"><legend class="sr">View</legend><span class="opts"><label><input type="radio" name="view" value="gallery" checked><span>Gallery</span></label><label><input type="radio" name="view" value="table"><span>Table</span></label></span></fieldset>
-<label class="switch" id="animlab"><input type="checkbox" role="switch" id="anim" checked><span>Animation</span></label>
 <button id="theme" class="btn icon" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme"></button>
 </header>
 <div id="app">
@@ -243,18 +237,17 @@ tr.cat span{left:var(--s4)}
 <label id="showlab">Show <select id="show"></select></label>
 <fieldset class="seg styleseg"><legend>Weight</legend><span class="opts"><label><input type="radio" name="weight" value="thin"><span>Thin</span></label><label><input type="radio" name="weight" value="line" checked><span>Line</span></label><label><input type="radio" name="weight" value="bold"><span>Bold</span></label><label><input type="radio" name="weight" value="solid"><span>Solid</span></label></span></fieldset>
 <fieldset class="seg styleseg"><legend>Corners</legend><span class="opts"><label><input type="radio" name="corners" value="rounded" checked><span>Rounded</span></label><label><input type="radio" name="corners" value="sharp"><span>Sharp</span></label></span></fieldset>
-<fieldset class="seg styleseg"><legend>Tone</legend><span class="opts"><label><input type="radio" name="tone" value="normal" checked><span>Normal</span></label><label><input type="radio" name="tone" value="duotone"><span>Duo</span></label><label><input type="radio" name="tone" value="tritone"><span>Tri</span></label></span></fieldset>
+<fieldset class="seg styleseg"><legend>Tone</legend><span class="opts"><label><input type="radio" name="tone" value="normal" checked><span>Normal</span></label><label><input type="radio" name="tone" value="duotone"><span>Duo</span></label></span></fieldset>
 </div>
 <div id="gallery"></div>
 <div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button><button id="showall" class="btn" type="button"></button></div>
 </div>
-<div class="wrap" tabindex="0" role="region" aria-label="Icon table" hidden><table><caption class="sr">Icons in 24 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<div class="wrap" tabindex="0" role="region" aria-label="Icon table" hidden><table><caption class="sr">Icons in 16 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
 </main>
 <dialog id="panel" aria-labelledby="pname">
 <div class="phead"><h2 id="pname"></h2><span class="pill" id="pbrand">Brand</span><button id="close" class="btn icon" type="button" aria-label="Close" title="Close"><span class="ico" data-ico="close" aria-hidden="true"></span></button></div>
 <div class="pbody">
-<div id="stage"><div id="preview"></div><button id="replay" class="btn icon" type="button" aria-label="Play" title="Play"><span class="ico" data-ico="play" aria-hidden="true"></span></button></div>
-<p id="does"></p>
+<div id="stage"><div id="preview"></div></div>
 <p id="bnote">Redrawn in this library's style. The name and mark belong to their owner.</p>
 <div id="styles" role="group" aria-label="Style"></div>
 <div class="group">
@@ -275,15 +268,12 @@ tr.cat span{left:var(--s4)}
 </div>
 <div class="group">
 <label class="field">Size <input id="size" type="number" min="8" max="512" value="24"></label>
-<fieldset class="seg"><legend>Speed</legend><span class="opts"><label><input type="radio" name="speed" value="1" checked><span>Normal</span></label><label><input type="radio" name="speed" value="5"><span>Slow</span></label></span></fieldset>
-<fieldset class="seg"><legend>Plays</legend><span class="opts"><label><input type="radio" name="plays" value="hover" checked><span>On hover</span></label><label><input type="radio" name="plays" value="once"><span>Once</span></label><label><input type="radio" name="plays" value="loop"><span>Loop</span></label></span></fieldset>
 </div>
 <div id="refused" hidden><p>The browser refused the clipboard. Copy the text below by hand.</p><textarea readonly aria-label="SVG text"></textarea></div>
 <p id="keys"></p>
 </div>
 <div class="pfoot">
 <button id="still" class="btn primary" type="button">Copy SVG</button>
-<button id="animated" class="btn" type="button">Copy animated SVG</button>
 </div>
 <p class="sr" role="status" id="plive"></p>
 </dialog>
@@ -302,10 +292,9 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 const tbody = document.querySelector('tbody'), wrap = document.querySelector('.wrap'), gallery = $('gallery'), panel = $('panel');
 const narrow = matchMedia('(max-width:1099px)'), tiny = matchMedia('(max-width:599px)');
 /* The one state: what is shown, how it is drawn, which icon is chosen. */
-const S = { view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', speed: 1, plays: 'hover', icon: null };
+const S = { view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', icon: null };
 const variant = () => VARIANTS.findIndex(([w, c, t]) => w[0] === S.weight && c === S.corners && t === S.tone);
 const colours = () => ({ main: S.color === 'custom' ? $('mainc').value : null, accent: (S.accent === 'custom' ? $('accentc').value : S.accent) || null });
-let animate = true;
 const words = v => `${v[0][0]} ${v[1]} ${TONES.find(t => t[0] === v[2])[1].toLowerCase()}`;
 
 /* Brand marks are worked out from the category, never flagged per icon. */
@@ -352,29 +341,6 @@ function counts() {
 /* Gallery: one button per icon, one Tab stop for all of them. */
 const tiles = () => [...gallery.querySelectorAll('.tile')];
 const tileOf = i => gallery.querySelector(`.tile[data-i="${i}"]`);
-let playing = null; // { key, list: [[element, icon, variant, size]] }
-function stop() {
-  if (!playing) return;
-  for (const [el, i, v, size] of playing.list) el.innerHTML = svg(ICONS[i], ...v, size, colours());
-  playing = null;
-}
-function play(target) {
-  const tile = target.closest('.tile'), cellB = target.closest('td button'), head = target.closest('tbody th');
-  const key = tile || cellB || (head && head.parentNode);
-  if (!animate || !key) return stop();
-  if (playing && playing.key === key) return;
-  stop();
-  playing = { key, list: tile ? [[tile.firstElementChild, +tile.dataset.i, VARIANTS[variant()], 36]]
-    : (cellB ? [cellB] : [...key.querySelectorAll('td button')]).map(b => [b, +b.closest('tr').dataset.i, VARIANTS[b.dataset.v], 32]) };
-  const anim = { mode: S.plays === 'loop' ? 'loop' : 'once', speed: S.speed };
-  for (const [el, i, v, size] of playing.list) el.innerHTML = svg(ICONS[i], ...v, size, colours(), anim);
-}
-for (const box of [gallery, tbody]) {
-  box.addEventListener('pointerover', e => play(e.target));
-  box.addEventListener('focusin', e => play(e.target));
-  box.addEventListener('pointerleave', stop);
-  box.addEventListener('focusout', stop);
-}
 function rove(tile) {
   for (const t of gallery.querySelectorAll('.tile[tabindex="0"]')) t.tabIndex = -1;
   if (tile) tile.tabIndex = 0;
@@ -422,7 +388,7 @@ document.querySelector('thead').innerHTML =
   '<tr>' + ORDER.map(() => CORNERS.map((c, i) => `<th class="${i ? 'k' : 'w'}" colspan="${TONE_N}" scope="colgroup">${cap(c)}</th>`).join('')).join('') + '</tr>' +
   '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
 const iconRows = () => [...tbody.querySelectorAll('tr[data-i]')];
-const rowHead = r => `<button type="button" aria-label="${label(r)}" aria-describedby="d${r}"><b>${ICONS[r].name}${pill(r)}</b><small class="clamp" id="d${r}">${ICONS[r].does}</small></button>`;
+const rowHead = r => `<button type="button" aria-label="${label(r)}"><b>${ICONS[r].name}${pill(r)}</b></button>`;
 const cell = (ic, v) => svg(ic, ...v, 32, colours());
 /* A row without its cells; the name button keeps the row's height. */
 const blank = r => `<th scope="row">${rowHead(+r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
@@ -437,7 +403,6 @@ function fill(tr) {
 /* Empties a row that left the view, unless it holds the focus or the panel's cell. */
 function empty(tr) {
   if (!tr.dataset.full || tr.contains(document.activeElement) || tr.contains(opener)) return;
-  if (playing && tr.contains(playing.key)) playing = null;
   delete tr.dataset.full;
   tr.innerHTML = blank(tr.dataset.i);
 }
@@ -455,7 +420,6 @@ function renderTable() {
 
 /* Search, filter or view changed. */
 function render() {
-  playing = null;
   if (panel.open && !panel.classList.contains('inline')) closePanel(false);
   opener = null;
   counts(); renderGallery(); renderTable();
@@ -485,21 +449,19 @@ $('showall').addEventListener('click', () => { setFilter('all'); $('q').focus();
 /* The panel: inline beside the gallery, over the table, or a bottom sheet on narrow screens. */
 const preview = $('preview');
 let opener = null;
-const show = () => { if (S.icon !== null) preview.innerHTML = svg(ICONS[S.icon], ...VARIANTS[variant()], 128, colours(), { mode: 'once', speed: S.speed, off: !animate }); };
 function draw() {
   const i = S.icon;
   if (i === null) return;
   const ic = ICONS[i], v = variant();
   $('pname').textContent = ic.name;
   $('pbrand').hidden = $('bnote').hidden = !isBrand(i);
-  $('does').textContent = ic.does;
   $('keys').textContent = 'Search words: ' + ic.keys;
   const held = $('styles').contains(document.activeElement) && document.activeElement.dataset.v;
   $('styles').innerHTML = '<span></span><span class="h">Rounded</span><span class="h">Sharp</span>' + WEIGHTS.map(w => `<span>${w[1]}</span>` +
     VARIANTS.map((x, n) => x[0] !== w ? '' : `<button type="button" data-v="${n}" aria-pressed="${n === v}" aria-label="${words(x)}" title="${words(x)}">${svg(ic, ...x, 24, colours())}</button>`).join('')).join('');
   if (held) $('styles').querySelector(`[data-v="${held}"]`).focus();
   $('refused').hidden = true;
-  show();
+  preview.innerHTML = svg(ic, ...VARIANTS[v], 128, colours());
 }
 function select(i) {
   S.icon = i;
@@ -517,7 +479,6 @@ function openPanel(from) {
   else panel.setAttribute('open', ''); // show() would move the focus
   if (from && from.matches('td button')) from.setAttribute('aria-expanded', 'true');
   if (kind !== 'inline') $('still').focus({ preventScroll: true });
-  show();
 }
 function closePanel(back = true) {
   if (!panel.open) return;
@@ -530,8 +491,6 @@ function closePanel(back = true) {
 $('close').addEventListener('click', () => closePanel());
 panel.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });
 panel.addEventListener('click', e => { if (e.target === panel && panel.classList.contains('sheet')) closePanel(); }); // the backdrop
-preview.addEventListener('pointerenter', show);
-$('replay').addEventListener('click', show);
 function pickStyle(n) {
   const [w, c, t] = VARIANTS[n];
   Object.assign(S, { weight: w[0], corners: c, tone: t });
@@ -552,11 +511,10 @@ async function copy(text) {
     const ok = document.execCommand('copy'); a.remove(); return ok;
   }
 }
-const unique = s => { const tail = Math.random().toString(36).slice(2, 6); return s.replace(/\bic-[a-z0-9-]+-[a-z0-9]+-[ckm]\d+\b/g, `$&-${tail}`); };
-for (const id of ['still', 'animated']) $(id).addEventListener('click', async () => {
-  const button = $(id), ic = ICONS[S.icon], v = VARIANTS[variant()];
+$('still').addEventListener('click', async () => {
+  const button = $('still'), ic = ICONS[S.icon], v = VARIANTS[variant()];
   const size = Math.min(512, Math.max(8, +$('size').value || 24));
-  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: S.plays, off: !animate }));
+  const text = svg(ic, ...v, size, colours());
   const ok = await copy(text);
   $('refused').hidden = ok;
   if (!ok) {
@@ -566,7 +524,7 @@ for (const id of ['still', 'animated']) $(id).addEventListener('click', async ()
     return;
   }
   button.focus();
-  $('plive').textContent = `Copied ${id} ${ic.name}, ${words(v)}`;
+  $('plive').textContent = `Copied ${ic.name}, ${words(v)}`;
   button.dataset.label ||= button.textContent;
   button.textContent = 'Copied';
   clearTimeout(button.timer);
@@ -575,7 +533,6 @@ for (const id of ['still', 'animated']) $(id).addEventListener('click', async ()
 
 /* The style or a colour changed: redraw in place, so scroll positions stay. */
 function repaint() {
-  playing = null;
   const v = VARIANTS[variant()];
   for (const t of tiles()) t.firstElementChild.innerHTML = svg(ICONS[t.dataset.i], ...v, 36, colours());
   const view = wrap.getBoundingClientRect();
@@ -599,13 +556,10 @@ document.addEventListener('change', e => {
   const { name, value } = e.target;
   if (name === 'view') { S.view = value; closePanel(false); render(); layout(); }
   else if (name === 'weight' || name === 'corners' || name === 'tone' || name === 'accent') { S[name] = value; repaint(); }
-  else if (name === 'speed') { S.speed = +value; show(); }
-  else if (name === 'plays') S.plays = value;
 });
 $('color').addEventListener('change', () => { S.color = $('color').value; $('mainc').hidden = S.color !== 'custom'; repaint(); });
 $('mainc').addEventListener('input', repaint);
 $('accentc').addEventListener('input', () => { $('custom').checked = true; S.accent = 'custom'; repaint(); });
-$('anim').addEventListener('change', () => { animate = $('anim').checked; stop(); show(); });
 
 function theme(dark) {
   const root = document.documentElement;
@@ -634,9 +588,9 @@ function layout() {
   const header = document.querySelector('header'), h1 = header.querySelector('h1');
   if (tiny.matches) {
     header.append(h1, $('theme'), $('search'));
-    $('tools').prepend($('showlab'), $('viewseg'), $('animlab'));
+    $('tools').prepend($('showlab'), $('viewseg'));
   } else {
-    header.append(h1, $('search'), $('viewseg'), $('animlab'), $('theme'));
+    header.append(h1, $('search'), $('viewseg'), $('theme'));
     $('tools').prepend($('showlab'));
   }
   if (narrow.matches) $('scroll').append($('lic')); else $('side').append($('lic'));
@@ -662,21 +616,19 @@ if (byName.has(params.get('icon'))) {
 }
 /* ?export: names, keywords, the files and table rows, read by build.py and check.py from the dumped DOM. */
 if (params.has('export')) {
-  const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
+  const short = { normal: 'normal', duotone: 'duo' };
   const out = document.createElement('script');
   out.type = 'application/json'; out.id = 'export';
   out.textContent = JSON.stringify({
     icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) =>
-      [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t, 24, null, { mode: 'loop' })])]),
+      [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t)])]),
     rows: iconRows().map(tr => ICONS[tr.dataset.i].name)
   });
   document.body.append(out);
 }
-if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
-if (params.has('strip')) strip(params.get('strip'));
+if (params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('sheet')) sheet(params.get('sheet'));
 if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
-if (params.has('motion')) { document.documentElement.style.overflow = 'auto'; motion(params.get('motion')); }
 if (params.has('selftest')) selftest(params.get('selftest'));
 if (params.has('layout')) setTimeout(() => parent.postMessage({ layout: measure() }, '*'), 1000);
 
@@ -721,7 +673,7 @@ function measure() {
 /* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
 function contact(names) {
   near.disconnect();
-  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'tritone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
+  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'duotone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
   const cols = '150px repeat(9,80px)';
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
   document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
@@ -729,40 +681,6 @@ function contact(names) {
     names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
       `<div style="display:grid;grid-template-columns:${cols};height:80px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
       styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
-}
-
-/* ?motion=<icon,icon>: one row per icon, eight moments of its act in line and solid rounded normal at 64 px. */
-function motion(names) {
-  near.disconnect();
-  const cols = '150px repeat(16,68px)';
-  let k = 0;
-  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
-  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
-    ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => `<span>${w} ${i + 1}</span>`)).join('') + '</div>' +
-    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
-      `<div style="display:grid;grid-template-columns:${cols};height:72px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
-      ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => {
-        const id = 'm' + k++, t = Math.round((ic.act || 500) * (i + .5) / 8);
-        return `<span id="${id}">` + svg(ic, WEIGHTS.find(x => x[0] === w), 'rounded', 'normal', 64, null, { mode: 'once' }).replaceAll(`ic-${ic.name}-`, `ic-${ic.name}-${id}-`) +
-          `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
-      })).join('') + '</div>').join('');
-}
-
-/* ?strip=<icon>: eight moments of the act in six styles. */
-function strip(name) {
-  near.disconnect(); // the table goes: nothing left to fill
-  const ic = ICONS.find(i => i.name === name);
-  const times = Array.from({ length: 8 }, (_, i) => Math.round((ic.act || 500) * i / 7));
-  const styles = ['line', 'bold', 'solid'].flatMap(w => TONES.map(t => t[0]).map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
-  let k = 0;
-  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
-  document.body.innerHTML = `<b>${name}</b> <small>${ic.does}</small><div style="display:grid;grid-template-columns:90px repeat(8,104px);gap:4px;align-items:center"><span></span>` +
-    times.map(t => `<small>${t} ms</small>`).join('') + styles.map(v => `<small>${v[0][0]} ${v[2]}</small>` + times.map(t => {
-      const id = 'cell' + k++;
-      return `<span id="${id}" style="outline:1px solid var(--line);height:96px;width:96px">` +
-        svg(ic, ...v, 96, colours(), { mode: 'once' }).replaceAll(`ic-${name}-`, `ic-${name}-${id}-`) +
-        `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
-    }).join('')).join('') + '</div>';
 }
 
 /* ?sheet=<icon,icon> or ?sheet=all: still pictures at 96 px. */
@@ -786,7 +704,7 @@ async function selftest(only) {
   const fails = [], check = (ok, what) => { if (!ok && !fails.includes(what)) fails.push(what); };
   const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|§|\[object/.test(s);
+  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|\[object/.test(s);
   const total = ICONS.length * VARIANTS.length;
   check(!only || SUBJECT.length === wanted.length, 'unknown icon in ' + only);
   check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
@@ -797,46 +715,7 @@ async function selftest(only) {
   check(distinct === all.length && !bad.length, 'strings');
   SUBJECT.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
 
-  /* Animated: parse, names, reduced motion, and first and last frame at rest. */
-  const names = new Map(), stage = document.body.appendChild(document.createElement('div'));
-  let animated = 0, frames = 0;
   lap('strings');
-  for (const ic of SUBJECT) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
-    const s = svg(ic, ...v, 24, null, { mode }), where = `${ic.name} ${v[0][0]} ${v[1]} ${v[2]} ${mode}`;
-    animated++;
-    check(parses(s) && !/var\(|<script|<animate/.test(s), 'parse ' + where);
-    const css = s.match(/<style>(.*)<\/style>/)[1];
-    const used = [...s.matchAll(/ (?:class|id)="([^"]*)"/g)].map(m => m[1]).concat([...css.matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]));
-    for (const name of used) {
-      check(name.startsWith(`ic-${ic.name}-`), 'prefix ' + name);
-      const content = s.replace(/ (width|height)="24"/g, '');
-      check(!names.has(name) || names.get(name) === content, 'conflict ' + name);
-      names.set(name, content);
-    }
-    /* a path can only morph into one with the same commands */
-    for (const [, block] of css.matchAll(/@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}/g)) {
-      check(new Set([...block.matchAll(/d:path\("([^"]*)"\)/g)].map(m => m[1].replace(/[^A-Za-z]/g, ''))).size < 2, 'morph commands ' + where);
-    }
-    const reduced = css.split('@media (prefers-reduced-motion:reduce)')[1] || '';
-    check(/animation:none!important/.test(reduced) && [...s.matchAll(/ class="([^"]*)"/g)].every(m => reduced.includes('.' + m[1])), 'reduced motion ' + where);
-    if (mode !== 'once') continue;
-    stage.innerHTML = s;
-    const anims = stage.getAnimations({ subtree: true });
-    check(anims.length === new Set([...s.matchAll(/ class="([^"]*)"/g)].flatMap((m, i, a) => [m[1] + '#' + a.slice(0, i).filter(x => x[1] === m[1]).length])).size, 'animation count ' + where);
-    for (const t of [0, ic.act || 500]) {
-      anims.forEach(a => { a.pause(); a.currentTime = t; });
-      for (const a of anims) {
-        const el = a.effect.target, cs = getComputedStyle(el);
-        const rest = el.getAttribute('opacity') === '0' ? 0 : 1;
-        frames++;
-        check(cs.transform === 'none' || cs.transform === 'matrix(1, 0, 0, 1, 0, 0)', `transform ${t} ${where} ${cs.transform}`);
-        check(+cs.opacity === rest, `opacity ${t} ${where}`);
-        check(parseFloat(cs.strokeDashoffset) === 0, `dash ${t} ${where}`);
-      }
-    }
-  }
-  stage.remove();
-  lap('animated');
 
   /* The page. */
   const click = el => el.click();
@@ -886,13 +765,6 @@ async function selftest(only) {
   step('End', list[list.length - 1]); step('Home', list[0]);
   document.activeElement.blur();
 
-  const moving = () => document.querySelectorAll('#gallery .tile:has(style), td button:has(style)').length;
-  play(tiles()[0]); check(moving() === 1, 'play tile');
-  play(tiles()[1]); check(moving() === 1, 'play one tile');
-  stop(); check(moving() === 0, 'stop');
-  click($('anim')); play(tiles()[0]); check(!animate && moving() === 0, 'animation off');
-  click($('anim')); check(animate, 'animation on again');
-
   /* a style change reaches the gallery and the panel */
   select(ORDERED[0]);
   pick('weight', 'bold'); pick('corners', 'sharp'); pick('tone', 'duotone');
@@ -903,11 +775,11 @@ async function selftest(only) {
   check(S.weight === 'line' && document.querySelector('[name=weight]:checked').value === 'line', 'panel style reaches toolbar');
 
   const BLUE = '#2771e7';
-  /* An accent reaches every duo and tri string, still and animated, at full strength, and changes no normal one. */
-  for (const ic of SUBJECT) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
-    const s = svg(ic, ...v, 24, { accent: BLUE }, anim), where = `${ic.name} ${words(v)}`;
-    if (v[2] === 'normal') check(s === svg(ic, ...v, 24, null, anim), 'accent changed normal ' + where);
-    else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
+  /* An accent reaches every duo string, at full strength, and changes no normal one. */
+  for (const ic of SUBJECT) for (const v of VARIANTS) {
+    const s = svg(ic, ...v, 24, { accent: BLUE }), where = `${ic.name} ${words(v)}`;
+    if (v[2] === 'normal') check(s === svg(ic, ...v, 24), 'accent changed normal ' + where);
+    else check(s.includes(BLUE) && !/opacity="0\.(25|35)"/.test(s), 'accent ' + where);
   }
   pick('accent', BLUE);
   check(tiles().every(t => !t.firstElementChild.innerHTML.includes(BLUE)), 'no accent in normal');
@@ -922,9 +794,6 @@ async function selftest(only) {
   const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
   check(labels === total, 'labels');
   check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] !== 'normal')), 'accent in table');
-  play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
-  play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
-  stop();
   wrap.scrollTop = 500; wrap.scrollLeft = 100;
   const at = [wrap.scrollTop, wrap.scrollLeft], t0 = performance.now();
   pick('accent', ''); pick('accent', BLUE);
@@ -948,29 +817,21 @@ async function selftest(only) {
   copy = async t => { got = t; return true; };
   const press = async id => { got = null; $(id).click(); await wait(10); };
   const first_ = ICONS[ORDERED[0]];
-  const plain = s => s.replace(/(-[ckm]\d+)-[a-z0-9]{1,4}\b/g, '$1');
   select(ORDERED[0]);
-  check(preview.innerHTML.includes('<style>') && preview.innerHTML.includes(BLUE), 'preview');
+  check(preview.innerHTML.includes(BLUE), 'preview');
   const paintMain = value => { $('color').value = value; $('color').dispatchEvent(new Event('change')); };
   for (const [accent, main, size] of [['', null, 24], [BLUE, null, 48], [BLUE, '#ff0000', 48]]) {
     paintMain(main ? 'custom' : 'auto'); if (main) fire($('mainc'), main);
     pick('accent', accent); $('size').value = size;
     const c = { main, accent: accent || null }, v = VARIANTS[variant()], tag = `${accent} ${main} ${size}`;
     await press('still'); check(got === svg(first_, ...v, size, c), 'copied still ' + tag);
-    for (const m of ['hover', 'once', 'loop']) {
-      pick('plays', m);
-      await press('animated');
-      const first = got;
-      check(first !== svg(first_, ...v, size, c, { mode: m }) && plain(first) === svg(first_, ...v, size, c, { mode: m }), `copied ${m} ${tag}`);
-      await press('animated'); check(got !== first, 'two copies share names ' + m);
-    }
   }
-  check($('animated').textContent === 'Copied' && $('plive').textContent === `Copied animated ${first_.name}, line rounded duo`, 'announce: ' + $('plive').textContent);
+  check($('still').textContent === 'Copied' && $('plive').textContent === `Copied ${first_.name}, line rounded duo`, 'announce: ' + $('plive').textContent);
   copy = async () => false;
   await press('still');
   check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(first_, ...VARIANTS[variant()], 48, colours()), 'refused');
   copy = real;
-  paintMain('auto'); pick('accent', ''); pick('tone', 'normal'); pick('plays', 'hover'); $('size').value = 24;
+  paintMain('auto'); pick('accent', ''); pick('tone', 'normal'); $('size').value = 24;
 
   /* contrast of every token pair, both themes */
   const was = document.documentElement.dataset.theme;
@@ -1012,58 +873,31 @@ async function selftest(only) {
     return context.getImageData(0, 0, side, side).data;
   };
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
-  /* The animated picture without its style must look like the still one (masks and hidden actors). */
-  let worst = 0, at_ = '';
-  for (const ic of SUBJECT) await Promise.all(VARIANTS.flatMap(v => (v[2] === 'normal' ? [null] : [null, { accent: BLUE }]).map(async c => {
-    const [still, moving] = await Promise.all([pixels(svg(ic, ...v, 32, c)), pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, ''))]);
-    const d = diff(still, moving);
-    if (d > worst) { worst = d; at_ = `${ic.name} ${words(v)}${c ? ' accent' : ''}`; }
-  })));
-  check(worst < 2, 'rest pixels ' + at_); // a mask edge is anti-aliased a little differently from an evenodd hole
   let min = Infinity, where = '';
-  lap('rest pixels');
-  for (const ic of SUBJECT) for (const w of ORDER) for (const k of CORNERS) {
-    const [a, b, c] = await Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))));
-    for (const [pair, x, y] of [['normal/duo', a, b], ['normal/tri', a, c], ['duo/tri', b, c]]) {
-      const d = diff(x, y), what = `${pair} ${ic.name} ${w[0]} ${k}`;
+  for (const ic of SUBJECT) for (const k of CORNERS) {
+    const px = await Promise.all(ORDER.map(w => Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))))));
+    ORDER.forEach((w, i) => {
+      const d = diff(px[i][0], px[i][1]), what = `normal/duo ${ic.name} ${w[0]} ${k}`;
       check(d > 0, 'same picture ' + what);
       if (d < min) { min = d; where = what; }
-    }
+    });
+    const bold = ORDER.indexOf(WEIGHTS[2]), solid = ORDER.indexOf(WEIGHTS[3]);
+    TONES.forEach((t, j) => check(diff(px[bold][j], px[solid][j]) > 0, `same picture bold/solid ${ic.name} ${k} ${t[1]}`));
   }
-  lap('tone pixels');
-  /* Each file: "off" looks like the still picture even mid-act, and "on" differs from rest at some moment. */
-  const at_ms = (s, t) => s.replace(/<\/svg>$/, `<style>*{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></svg>`);
-  const seen = (a, z) => a.filter((x, i) => i % 4 === 3 && Math.abs(x - z[i]) > 32).length;
-  for (const ic of SUBJECT) await Promise.all(VARIANTS.map(async v => {
-    const file = svg(ic, ...v, 32, null, { mode: 'loop' }), what = `${ic.name} ${words(v)}`, rest = await pixels(svg(ic, ...v, 32));
-    check(file.includes('data-animate="on"'), 'no switch ' + what);
-    const off = await pixels(at_ms(file.replace('data-animate="on"', 'data-animate="off"'), 130));
-    check(diff(off, rest) < 2, 'off is not the still ' + what);
-    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t * (ic.act || 500) / 500)), rest) > 1) return;
-    check(false, 'on does not move ' + what);
-  }));
-  lap('switch');
-  /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
-     LEAVES: icons whose animation is meant to leave the picture; only their still picture is checked. */
-  const LEAVES = ['rocket', 'send'];
+  lap('style pixels');
+  /* In bold nothing may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off. */
   /* The sides (LTRB) with ink in the outermost half unit. */
   const onEdge = px => { const hit = new Set(); for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (px[(y * 96 + x) * 4 + 3] > 32) { if (x < 2) hit.add('L'); if (y < 2) hit.add('T'); if (x > 93) hit.add('R'); if (y > 93) hit.add('B'); } return [...hit].join(''); };
   const edges = [];
   for (const ic of SUBJECT) await Promise.all(CORNERS.map(async k => {
-    const found = [], rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
-    if (rest) found.push(`still:${rest}`);
-    for (const t of LEAVES.includes(ic.name) ? [] : [40, 100, 160, 220, 280, 340, 400, 460]) { const hit = onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96)); if (hit) found.push(`${t}:${hit}`); }
-    if (found.length) edges.push(`${ic.name}(${k} ${found.join(' ')})`);
+    const rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
+    if (rest) edges.push(`${ic.name}(${k} ${rest})`);
   }));
   check(!edges.length, 'ink on the edge');
   lap('edges');
-  /* Still-picture parts that are gone within 40 ms of the start: listed for the owner, not failed. */
-  const gone = (ic, parts) => parts.some(p => (!p.extra && p.move && ic.moves[p.move].some(([t, v]) => t <= 40 && v.o === 0)) ||
-    (p.parts && gone(ic, p.parts)) || (p.cuts || []).some(c => !c.extra && c.move && ic.moves[c.move].some(([t, v]) => t <= 40 && v.o === 0)));
-  const vanish = ICONS.filter(ic => gone(ic, ic.parts)).map(ic => ic.name).sort();
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''} VANISH ${vanish.join(' ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} pictures (${distinct} distinct, ${bad.length} invalid), ${labels} labels, repaint ${paintMs.toFixed(0)} ms, smallest duo diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}`;
   document.body.prepend(out);
 }
 </script>

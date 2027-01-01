@@ -14,9 +14,9 @@ from pathlib import Path
 from build import ICONS, STYLES, export, icon_list
 
 KEBAB = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-KEYFRAMES = re.compile(r"@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}")
 LOCAL = ("F:" + chr(92), "C:" + chr(92) + "Users", "file:///")  # a published file never names this machine
-PATH_DATA = re.compile(r'''(?: d="|path\(")([^"]*)"''')  # d attributes and CSS path("...")
+PATH_DATA = re.compile(r' d="([^"]*)"')
+MOVING = ("<style", "data-animate", "@keyframes", " class=")  # the files are still pictures
 NUMBER = re.compile(r"[\s,]*[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?")
 FLAG = re.compile(r"[\s,]*[01]")  # an arc flag may touch what follows: 01.5.5
 COMMAND = re.compile(r"[\s,]*([MmZzLlHhVvCcSsQqTtAa])")
@@ -46,16 +46,6 @@ def expected(name):
     return {f"{name}.svg", *(f"{name}-{s}.svg" for s in STYLES)}
 
 
-def moves(svg):
-    """True when some @keyframes rule has two frames that differ in more than their timing."""
-    for block in KEYFRAMES.findall(svg):
-        states = {";".join(d for d in body.split(";") if not d.startswith("animation-timing-function"))
-                  for body in re.findall(r"\{([^{}]*)\}", block)}
-        if len(states) > 1:
-            return True
-    return False
-
-
 def files(folder, fails):
     """The content checks of one folder."""
     for path in sorted(folder.glob("*.svg")):
@@ -71,10 +61,7 @@ def files(folder, fails):
             continue
         if not any(el.tag.endswith("path") and el.get("d") for el in root.iter()):
             fails["empty"].append(where)
-        if root.get("data-animate") != "on":
-            fails["switch"].append(where)
-        if not moves(text):
-            fails["moves"].append(where)
+        fails["still"] += [f"{where} has {m.strip()}" for m in MOVING if m in text]
 
 
 def check(root, names, data, listed):
@@ -85,11 +72,10 @@ def check(root, names, data, listed):
         "rows": "every icon has a table row",
         "keywords": "every icon has 6 to 12 keywords",
         "folders": "no folder outside the list",
-        "files": "every folder has exactly its 25 files",
+        "files": "every folder has exactly its 17 files",
         "empty": "every SVG parses and draws something",
         "paths": "every path is valid path data",
-        "switch": "every file has data-animate=\"on\"",
-        "moves": "every file has keyframes that change something",
+        "still": "no style, class or animation in a file",
         "private": "no local path in a published file",
     }
     fails = {key: [] for key in titles}
@@ -132,12 +118,12 @@ def self_test(name, data, listed):
         shutil.copytree(ICONS / name, folder)
         (folder / f"{name}-line-rounded-duo.svg").unlink()
         stuck = folder / f"{name}-line-rounded-normal.svg"
-        stuck.write_text(KEYFRAMES.sub("", stuck.read_text(encoding="utf-8")), encoding="utf-8")
+        stuck.write_text(stuck.read_text(encoding="utf-8").replace("</svg>", "<style></style></svg>"), encoding="utf-8")
         leaked = folder / f"{name}-line-sharp-normal.svg"
         leaked.write_text(leaked.read_text(encoding="utf-8").replace(' d="', ' d="s => P(s)', 1), encoding="utf-8")
         print(f"self-test: put program text in a path of {leaked.name}")
-        print(f"self-test: removed {name}-line-rounded-duo.svg and the keyframes of {stuck.name}; the check must fail")
-        if not {"files", "moves", "paths"} <= check(Path(tmp), [name], data, listed).keys():
+        print(f"self-test: removed {name}-line-rounded-duo.svg and put a style block in {stuck.name}; the check must fail")
+        if not {"files", "still", "paths"} <= check(Path(tmp), [name], data, listed).keys():
             raise SystemExit("self-test failed: the broken copy passed")
     print("self-test PASS: the check failed on the broken copy")
 

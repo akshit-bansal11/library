@@ -21,7 +21,7 @@ from build import ICONS, ROOT, read, run_chrome
 REVIEW = ROOT / "review"
 LIBRARY = "https://svgl.app/library/"
 STYLES = ["line-rounded-normal", "thin-rounded-normal", "bold-rounded-normal", "solid-rounded-normal",
-          "line-rounded-duo", "line-rounded-tri", "solid-rounded-duo", "solid-rounded-tri", "line-sharp-normal"]
+          "line-rounded-duo", "bold-rounded-duo", "solid-rounded-duo", "line-sharp-normal", "solid-sharp-normal"]
 NAME = re.compile(r"[a-z0-9-]+")  # a name becomes part of a file path
 FILE = re.compile(r"[\w.-]+\.svg", re.ASCII)
 OFF = "--host-resolver-rules=MAP * ~NOTFOUND"  # the pages below never need the network
