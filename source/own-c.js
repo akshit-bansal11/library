@@ -52,7 +52,7 @@ const OwnC = (() => {
     /* a chain link along the rising diagonal, from u = a to u = b */
     const ring = (a, b, h = 3.5) => s => {
       const p = (u, v) => R(u, v).join(' ');
-      return s ? `M${p(a, -h)}L${p(b, -h)}L${p(b, h)}L${p(a, h)}Z`
+      return s ? `M${p(a + 1.5, -h)}L${p(b - 1.5, -h)}L${p(b, 1.5 - h)}L${p(b, h - 1.5)}L${p(b - 1.5, h)}L${p(a + 1.5, h)}L${p(a, h - 1.5)}L${p(a, 1.5 - h)}Z`
         : `M${p(a + h, -h)}L${p(b - h, -h)}A${h} ${h} 0 0 1 ${p(b - h, h)}L${p(a + h, h)}A${h} ${h} 0 0 1 ${p(a + h, -h)}Z`;
     };
     const line = (u, v, U, V) => `M${R(u, v).join(' ')}L${R(U, V).join(' ')}`;
@@ -98,9 +98,9 @@ const OwnC = (() => {
   {
     const at = (u, v) => R(u, v).join(' ');
     add('pen', 'pen, write, ink, ballpoint, compose, sign, edit, draw',
-      sh(Q([R(-12.5, 0), R(-8, -2.75), R(11, -2.75), R(11, 2.75), R(-8, 2.75)], 1), 1, `M${at(.25, -3)}L${at(1.75, -3)}L${at(1.75, 3)}L${at(.25, 3)}Z`),
+      sh(Q([R(-12.5, 0), R(-8, -2.75), R(10, -2.75), R(10, 2.75), R(-8, 2.75)], 1), 1, `M${at(.25, -3)}L${at(1.75, -3)}L${at(1.75, 3)}L${at(.25, 3)}Z`),
       { style: 'line', line: `M${at(1, -2.75)}L${at(1, 2.75)}` },
-      st(O(R(9.5, -2.75), R(9.5, -5.5), R(2.5, -5.5)), 2, undefined, 2.4));
+      st(O(R(8.5, -2.75), R(8.5, -5.25), R(2, -5.25)), 2, undefined, 2.4));
   }
   add('brush', 'brush, paint, paintbrush, decorate, art, colour, bristles, draw',
     sh(B(10, 2.5, 14, 9.5, 2), 1, C(12, 5.25, 1)),
@@ -149,7 +149,7 @@ const OwnC = (() => {
     { style: 'line', line: 'M8.5 2.5L8.5 21.5' },
     sh(B(12.5, 7, 16, 9.5, .5), 2));
   add('bookmark', 'bookmark, save, ribbon, favourite, mark, later, keep, page',
-    sh(Q([[5.75, 2.75], [18.25, 2.75], [18.25, 21.25], [12, 16], [5.75, 21.25]]), 1, B(8.5, 6, 15.5, 8.5, 1)),
+    sh(Q([[5.75, 2.75], [18.25, 2.75], [18.25, 20], [12, 15.5], [5.75, 20]]), 1, B(8.5, 6, 15.5, 8.5, 1)),
     bars([[9.5, 7.25, 14.5, 7.25]], 2, 2.5, 3.5));
   add('paperclip', 'paperclip, attach, attachment, clip, file, office, fasten, enclose',
     st('M14 6A3.75 3.75 0 0 0 6.5 6L6.5 16.5A5.5 5.5 0 0 0 17.5 16.5L17.5 7', 1, 'M6.5 6A3.75 3.75 0 0 1 14 6L17.5 7L17.5 16.5A5.5 5.5 0 0 1 6.5 16.5Z', 2.6),
@@ -205,15 +205,15 @@ const OwnC = (() => {
   add('tally-2', 'tally, two, count, strokes, score, marks, number, pair',
     bars([[8.5, 4, 8.5, 20]], 1, 3.5, 5.5), bars([[15.5, 4, 15.5, 20]], 2, 3.5, 5.5));
   add('pyramid', 'pyramid, triangle, solid, geometry, three, dimensional, egypt, shape',
-    { line: Q([[12, 2.75], [14, 21], [2.75, 16.5]], .75), body: Q([[12, 2.75], [14, 21], [2.75, 16.5]], .75), tone: 1,
-      solid: Q([[11.1, 2.75], [13, 21], [2.5, 16.75]], .75) },
-    { line: Q([[12, 2.75], [21.25, 15.5], [14, 21]], .75), tone: 2, solid: Q([[13, 3.25], [21.75, 15.5], [14.75, 21]], .75) });
+    { line: Q([[12, 4], [14, 21], [2.75, 16.5]], .75), body: Q([[12, 4], [14, 21], [2.75, 16.5]], .75), tone: 1,
+      solid: Q([[11.1, 4], [13, 21], [2.5, 16.75]], .75) },
+    { line: Q([[12, 4], [21.25, 15.5], [14, 21]], .75), tone: 2, solid: Q([[13, 4.5], [21.75, 15.5], [14.75, 21]], .75) });
   add('cuboid', 'cuboid, box, block, brick, solid, geometry, dimensional, shape',
-    sh(B(3, 9.5, 15.5, 20, .75), 1, ''),
-    { line: Q([[3, 9.5], [8.5, 4], [21, 4], [15.5, 9.5]], .5), tone: 2, solid: Q([[5.5, 7.25], [8.75, 4], [20, 4], [16.75, 7.25]], .5) },
-    { line: Q([[15.5, 9.5], [21, 4], [21, 14.5], [15.5, 20]], .5), tone: 2, solid: Q([[18, 9.25], [21.5, 5.75], [21.5, 14.25], [18, 17.75]], .5) });
+    sh(B(4, 9.5, 14.5, 20, .75), 1, ''),
+    { line: Q([[4, 9.5], [9, 5], [19.75, 5], [14.5, 9.5]], .5), tone: 2, solid: Q([[6.5, 7.25], [9.25, 4.75], [18.75, 4.75], [15.75, 7.25]], .5) },
+    { line: Q([[14.5, 9.5], [19.75, 5], [19.75, 15.5], [14.5, 20]], .5), tone: 2, solid: Q([[17, 9.25], [20.25, 6.5], [20.25, 15.25], [17, 18]], .5) });
   add('receipt', 'receipt, bill, invoice, purchase, payment, total, shop, paper',
-    sh(Q([[4.75, 2.75], [19.25, 2.75], [19.25, 21.25], [16.85, 19], [14.4, 21.25], [12, 19], [9.6, 21.25], [7.15, 19], [4.75, 21.25]], .75), 1,
+    sh(Q([[4.75, 2.75], [19.25, 2.75], [19.25, 20.5], [16.85, 18.5], [14.4, 20.5], [12, 18.5], [9.6, 20.5], [7.15, 18.5], [4.75, 20.5]], .75), 1,
       J(B(7.5, 6.25, 16.5, 8, .5), B(7.5, 10, 16.5, 11.75, .5), B(11.5, 13.75, 16.5, 16, .5))),
     { style: 'line', line: 'M8 7L16 7M8 11L16 11' },
     { style: 'line', line: 'M12 15L16 15', tone: 2 },
@@ -231,7 +231,7 @@ const OwnC = (() => {
     const zero = (x, y, t) => st(B(x, y, x + 5, y + 7.5, 2.5), t, B(x, y, x + 5, y + 7.5, 2.5), 2.8);
     const one = (x, y, t) => st(O([x - 2.25, y + 2], [x, y], [x, y + 7.5]), t, cap(x, y, x, y + 7.5, 4.5), 2.8);
     add('binary', 'binary, ones, zeros, code, data, digital, bits, machine',
-      one(7.5, 3, 2), zero(13.5, 3, 1), zero(5, 13.75, 1), one(17, 13.75, 2));
+      one(7.5, 3.75, 2), zero(13.5, 3.75, 1), zero(5, 13.75, 1), one(17, 13.75, 2));
   }
   add('git-branch', 'git, branch, fork, version, code, repository, split, merge',
     st('M7 17.5L17 17.5', 1, undefined, 2.6), st('M8 17.5C13.5 17.5 10.5 6.5 16.5 6.5', 1, 'M8 17.5C13.5 17.5 10.5 6.5 16.5 6.5L19 17.5Z', 2.6),
