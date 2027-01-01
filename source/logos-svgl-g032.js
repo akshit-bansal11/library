@@ -10,6 +10,14 @@
   ]});
 }
 {
+  /* Polars: narrow histogram bars following the measured stepped envelope. */
+  const bars = [[2,14.5,16.45],[3.02,12.25,16.88],[4.04,9.98,15.2],[5.05,8.36,14.77],[6.07,7.87,15.15],[7.09,7.46,15.83],[8.11,7.06,16.59],[9.12,7.01,16.83],[10.14,7.06,14.07],[11.16,7.26,14.07],[12.18,7.36,14.88],[13.19,7.51,15.88],[14.2,7.36,16.84],[15.22,7.31,16.99],[16.25,7.56,16.83],[17.25,7.87,11.61],[18.28,8.12,11.71],[19.3,8.42,11.86],[20.31,9.32,11.76],[21.31,10.48,11.41]];
+  const stripe = (s,b) => bars.map(([x,y,Y])=>box(x,y,x+.46,Y,s?0:.08)).join('');
+  icon({name:'polars',src:'own',keys: 'data, dataframe, analytics, chart, bars, database, rust, logo',parts:[
+    {style:'line',line:stripe,body:stripe},{style:'solid',tones:['normal'],solid:stripe},{style:'solid',tone:1,tones:['duotone'],solid:(s,b)=>bars.slice(0,10).map(([x,y,Y])=>box(x,y,x+.46,Y,s?0:.08)).join('')},{style:'solid',tone:2,tones:['duotone'],solid:(s,b)=>bars.slice(10).map(([x,y,Y])=>box(x,y,x+.46,Y,s?0:.08)).join('')}
+  ]});
+}
+{
   /* PostHog: three rising diagonal colour bands and a detached tail. */
   const blue = 'M2 15.21L2.71 14.92L8.79 16.83L8.49 17.54H2.42Q2 17.54 2 17.12Z M2 11.04L2.71 10.75L10.51 17.54H6.34L2.12 13.49Q2 13.38 2 13.2Z M2 6.88L2.71 6.58L14.5 16.53V17.54H10.51L2.12 9.33Q2 9.22 2 9.03Z';
   const orange = 'M6.17 6.88L6.88 6.58L14.38 14.08Q14.5 14.2 14.5 14.38V16.53Q14.5 17.1 13.79 16.83L6.17 9.03Z M10.33 6.88L11.04 6.58L14.38 9.92Q14.5 10.03 14.5 10.21V12.37Q14.5 12.92 13.79 12.66L10.33 9.03Z';

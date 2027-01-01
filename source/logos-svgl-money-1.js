@@ -111,6 +111,32 @@
     });
   }
 
+  { /* dingocoin: a coin rim around the upright-eared Dingo head */
+    const rim = (s, b) => C(12, 12, b ? 9 : 9.35);
+    const ring = C(12, 12, 10) + hole(12, 12, 8.7);
+    const sm = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * .8) + ' ' + n(12 + (y - 12) * .8));
+    const head0 = 'M5.55 9.35L4.77 3.26Q4.67 2.54 5.28 2.93L9.15 5.52Q12 4.63 14.78 5.6L18.64 2.82Q19.13 2.46 19.04 3.18L18.18 9.28Q19.1 10.7 18.59 12.62C18.13 14.54 16.61 16.37 14.64 17.34L12.36 20.18Q12.02 20.61 11.61 20.22L9.52 18.45C7.12 17.45 5.56 15.29 5.22 12.67Z';
+    const muzzle0 = 'M9.11 12.12C9.65 11.56 10.48 11.25 11.36 11.32L12.16 11.42L13.09 11.19C14.16 11.02 15.15 11.46 15.67 12.19L15.17 14.42C14.48 15.51 13.36 16.2 12.2 16.25C10.86 16.14 9.8 15.33 9.28 14.18Z';
+    const eyes = C(9.47, 9.84, .7) + C(14.44, 9.84, .7);
+    const nose = C(12.2, 12.5, .8);
+    const chest0 = 'M8.7 16.96Q10.4 17.9 12.07 17.92Q13.74 17.82 15.42 16.91L14.18 19.14L12.23 20.38L10.14 19.05Z';
+    const head = sm(head0), muzzle = sm(muzzle0), chest = sm(chest0);
+    icon({
+      name: 'dingocoin', src: 'own', keys: 'dingocoin, dingo, dog, coin, cryptocurrency, crypto, currency, finance, logo',
+      parts: [
+        { tone: 1, line: (s, b) => b ? '' : rim(s, b), body: rim, solid: ring },
+        { tone: 1, line: head, body: head, solid: head + muzzle + eyes + chest },
+        { style: 'line', tone: 2, line: (s, b) => b ? '' : muzzle },
+        { style: 'line', tone: 2, line: (s, b) => b ? '' : eyes, fill: (s, b) => b ? eyes : '' },
+        { style: 'line', tone: 2, fill: nose },
+        { style: 'line', tone: 2, line: chest, fill: chest },
+        { style: 'solid', tone: 2, solid: nose },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: muzzle + nose },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: eyes + chest }
+      ]
+    });
+  }
+
   { /* dodo-payments: the side-facing dodo silhouette and its eye */
     const bird = 'M19.72 11.53C18.69 9.16 15.92 9.25 14.15 9.45C13.75 9.49 13.55 9.36 13.37 9.04C12.14 7.12 9.95 6.15 7.91 6.67C7.11 6.47 6.01 6.55 5.13 7.04L6.07 7.37C5.57 7.56 5.22 7.87 5 8.2L5.82 8.42C4.35 10.56 5.7 13.61 7.12 15.74L8.94 18.72L13.58 18.72C12.8 17.38 12.02 15.65 12.29 14.57C12.38 14.23 12.62 14.08 13.02 14.08C14.39 14.04 16.54 13.75 17.99 14.62C18.47 14.9 18.8 15.3 19.02 15.83C19.14 16.11 19.34 16.05 19.45 15.78C19.91 14.61 20.19 12.8 19.72 11.53Z';
     const face = 'M14.58 10.55C14.35 10.96 14.2 11.49 14.16 11.96C14.14 12.25 14.17 12.54 14.2 12.84C14.21 13 14.21 13.21 14.08 13.31C13.97 13.41 13.78 13.42 13.59 13.43C12.66 13.43 10.4 13.43 9.52 12.84C8.25 12.06 7.57 10.31 8.32 8.95C8.57 8.49 9.01 8.19 9.53 8.07C10.19 7.92 10.91 8.04 11.5 8.34C11.74 8.47 12.03 8.63 12.24 8.81C12.68 9.19 13.05 9.58 13.62 9.7C13.88 9.78 14.15 9.77 14.41 9.82C14.9 9.94 14.78 10.22 14.58 10.55Z';

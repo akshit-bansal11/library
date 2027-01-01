@@ -191,21 +191,3 @@
   });
 }
 
-{ /* together-ai: signature lowercase t and blue dot from wordmark */
-  const tLine = s => s
-    ? `M7.2 2.75V20.75H12.1M3.3 8H11.9`
-    : `M7.2 2.75V17.5A3.25 3.25 0 0 0 10.45 20.75H12.1M3.3 8H11.9`;
-  const tSolid = s => s
-    ? `M5.75 2H8.65V6.7H12.1V9.4H8.65V19.3H12.6V22H5.75V9.4H2.5V6.7H5.75Z`
-    : `M5.75 2H8.65V6.7H12.1V9.4H8.65V17.6Q8.65 19.3 10.35 19.3H12.6V22H10.15Q5.75 22 5.75 17.6V9.4H2.5V6.7H5.75Z`;
-  icon({
-    name: 'together-ai', src: 'own',
-    keys: 'together, ai, dot, letter t, cloud, inference, llm, model',
-    parts: [
-      { style: 'line', line: tLine },
-      { style: 'line', tone: 2, line: C(18.4, 18.45, 2.3), body: C(18.4, 18.45, 2.3) },
-      { style: 'solid', solid: tSolid },
-      { style: 'solid', tone: 2, solid: C(18.4, 19.4, 2.6) }
-    ]
-  });
-}

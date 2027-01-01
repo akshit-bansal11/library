@@ -15,6 +15,21 @@
       S(outer, 1.7), S(inner, 1.7, 2), [{ body: inner }]);
   }
 
+  { /* The dinosaur: spiked back, snout with its mouth, closed eye, two nostrils, keyboard. */
+    const dino = 'M6.1 4.1L6.4 3.5L7.15 4.1L7.65 3.5L8.15 4.1L8.65 3.5L9.2 4.1H18.4C19.55 4.1 20.46 5 20.46 6.15V18.45C20.46 19.6 19.55 20.5 18.4 20.5H6.1C4.95 20.5 4.05 19.6 4.05 18.45C3.3 18.45 2.65 18.05 2.3 17.4C2.8 17 3.6 17.2 4.05 17.6V16.4L3.5 16L4.05 15.4L3.5 14.8L4.05 14.35L3.5 13.8L4.05 13.3L3.5 12.8L4.05 12.3L3.5 11.8L4.05 11.25L3.5 10.75L4.05 10.25L3.5 9.7L4.05 9.2L3.5 8.7L4.05 8.2L3.5 7.7L4.05 7.15L3.5 6.65L4.05 6.15C4.05 5 4.95 4.1 6.1 4.1Z';
+    const mouth = s => s ? 'M20.46 7.2L13.3 7.65H12.3V9.75H13.3L20.46 10.25' : 'M20.46 7.2L13.3 7.65C12.7 7.65 12.3 8.15 12.3 8.7C12.3 9.3 12.7 9.75 13.3 9.8L20.46 10.25';
+    const eye = 'M6.9 7.6a1.35 1.35 0 0 1 2.7 0';
+    const dots = C(15.2, 5.9, .35) + C(17.3, 5.8, .35);
+    const keys = s => P([[12.2, 13], [20.8, 10.5], [21.75, 13.75], [13.15, 16.25]], s ? 0 : .6);
+    const slot = 'M20.46 7.6L13.3 8.1C12.5 8.2 12.5 9.25 13.3 9.35L20.46 9.8Z';
+    add('docusaurus', 'docusaurus, documentation, docs, dinosaur, static, site, generator, react',
+      { line: dino, body: dino }, { line: mouth }, { line: eye, tone: 2 }, { fill: dots, tone: 2, style: 'line' },
+      { line: keys, tone: 2 },
+      { style: 'solid', solid: dino, cuts: [{ d: (s) => slot + keys(s) + C(15.2, 5.9, .6) + C(17.3, 5.8, .6) + 'M6.3 7.7a1.95 1.95 0 0 1 3.9 0h-1.2a.75.75 0 0 0-1.5 0Z' }] },
+      { style: 'solid', solid: s => P([[13.6, 13.35], [19.9, 11.5], [20.5, 13.4], [14.15, 15.25]], s ? 0 : .4), tone: 2 },
+      { style: 'solid', tones: ['duotone'], solid: slot, tone: 2 });
+  }
+
   { /* A disc with a round counter and the ascender cut through its rim. */
     const disc = 'M16.73 4.65A9.32 9.32 0 1 1 14.59 3.73V9.14A4.78 4.78 0 1 0 16.73 13.12Z';
     const line = 'M17.45 6.07A8.57 8.57 0 1 1 13.85 4.31V7.93A5.53 5.53 0 1 0 17.45 12.5Z';

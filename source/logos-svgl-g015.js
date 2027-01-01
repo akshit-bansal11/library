@@ -65,6 +65,15 @@
 }
 
 {
+  const t = 'M5 5V15Q5 18 8 18M3 9.5H8.5', dot = C(10.8,18,1), ai = C(15,15,3) + 'M18 12V18M21.5 12V18M21.5 8.5V9';
+  icon({ name: 'together-ai', src: 'own', keys: 'together, ai, wordmark, text, letters, company, logo, brand', parts: [
+    { line: t, body: t, solid: t, width: 3 },
+    { tone: 2, line: dot, fill: dot, solid: dot },
+    { line: ai, body: ai, solid: ai, width: 2.4 }
+  ] });
+}
+
+{
   const ribbon = 'M2 6.4C2 6.2 2.25 6.15 2.36 6.3L6.98 12.92C7.26 13.32 7.73 13.56 8.2 13.56C9.01 13.56 9.67 12.9 9.67 12.09V8.01C9.67 7.02 10.52 6.22 11.46 6.22C12.07 6.22 12.63 6.51 12.97 7L17.12 12.92C17.4 13.32 17.87 13.56 18.34 13.56C19.14 13.56 19.81 12.9 19.81 12.09V8.04C19.81 7.03 20.62 6.22 21.63 6.22H22V10.44H21.65C20.84 10.44 20.19 11.1 20.19 11.91V15.99C20.19 16.98 19.36 17.78 18.4 17.78C17.76 17.78 17.23 17.49 16.89 17L12.74 11.08C12.46 10.68 12.01 10.44 11.52 10.44C10.71 10.44 10.05 11.1 10.05 11.91V15.99C10.05 17.11 8.99 17.99 7.85 17.73C7.39 17.63 6.99 17.34 6.72 16.96L2.16 10.44C2.05 10.3 2 10.12 2 9.94Z';
   icon({ name: 'windsurf', src: 'own', keys: 'wind, surf, w, ribbon, wave, editor, logo, brand', parts: [
     { line: ribbon, body: ribbon, solid: ribbon }

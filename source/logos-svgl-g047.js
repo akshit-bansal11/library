@@ -30,6 +30,18 @@
     disc('ethereum', 'ethereum, eth, crypto, coin, ether, web3, blockchain, crystal', gem);
   }
 
+  { /* Eight petals round the hub, turned in steps of an eighth. */
+    const turn = ([x, y], k) => {
+      const a = k * Math.PI / 4, c = Math.cos(a), s = Math.sin(a), u = x - 12, v = y - 12;
+      return [+(12 + u * c - v * s).toFixed(3), +(12 + u * s + v * c).toFixed(3)];
+    };
+    const wide = k => s => P([[9.35, 2.4], [11.2, 2.05], [11.2, 4.55], [12.8, 4.55], [12.8, 2.05], [14.65, 2.4], [13.05, 7.4], [12, 8.2], [10.95, 7.4]].map(p => turn(p, k)), s ? 0 : .35);
+    const thin = k => s => P([[10, 3.1], [12, 2.75], [14, 3.1], [12.6, 7], [12, 7.4], [11.4, 7]].map(p => turn(p, k)), s ? 0 : .4);
+    const part = (k, tone) => [{ line: thin(k), body: thin(k), tone }, { style: 'solid', solid: wide(k), tone }];
+    add('formance', 'formance, ledger, fintech, payments, infrastructure, money, flows, open',
+      [0, 1, 2, 3, 4, 5, 6, 7].map(k => part(k, k % 2 ? 1 : 2)).flat());
+  }
+
   { /* The play triangle in its four facets. */
     const left = 'M2.95 3.64C2.9 3.8 2.9 4.02 2.9 4.23V19.77C2.9 19.99 2.9 20.15 2.95 20.37L11.4 11.97Z';
     const top = 'M10.69 12.68L15.76 7.67L6.33 2.33C6 2.11 5.57 2 5.13 2C4.1 2 3.17 2.71 2.95 3.64Z';

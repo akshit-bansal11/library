@@ -32,6 +32,9 @@
     ]);
     ic.parts.push({ style: 'solid', tones: ['normal'], solid });
   };
+  own('parcel', 'M5.1 11.2L11.6 14.5V20.9L5.1 17.55ZM12.4 14.5L18.9 11.2V17.55L12.4 20.9Z' +
+    'M2.4 8.1L8.7 9.85L11.4 12.25L5.1 10.45ZM21.6 8.1L15.3 9.85L12.6 12.25L18.9 10.45Z' +
+    'M2.6 7.2L9.45 4.4L11.3 6.8L8.6 8.9ZM21.4 7.2L14.55 4.4L12.7 6.8L15.4 8.9Z');
   own('solidjs', 'M22 5.65C18.6 3.15 14.3 1.1 10.2 1.85Q8.5 2.2 7.8 3.5L5.9 6.8L9.2 7.4Q11.7 8.7 14 8.2L19.75 9.4Z' +
     'M19.75 10.4C16.3 7.85 12.1 6.05 8 6.65Q5.6 7 5.35 9.4Q5.2 10.5 5.9 11.2Q8 13.8 11.95 13.05Z' +
     'M18.5 13.6C16.5 12.4 14.5 13.6 12 14.2Q8.5 15 5.5 13.6L4.5 14.05L2 18.45C5.9 20.2 12.4 21.9 16.1 20.8L18.6 16.3Q19.3 14.9 18.5 13.6Z');
@@ -75,6 +78,6 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const names = ['matlab', 'million', 'nestjs', 'nx', 'pm2', 'r', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform', 'vue'];
-  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, ['matlab', 'solidity', 't3-stack', 'vue'].includes(ic.name) ? .85 : .93);
+  const names = ['matlab', 'million', 'nestjs', 'nx', 'parcel', 'pm2', 'r', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform', 'vue', 'redis'];
+  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, ['matlab', 'parcel', 'solidity', 't3-stack', 'vue', 'redis'].includes(ic.name) ? .85 : .93);
 }

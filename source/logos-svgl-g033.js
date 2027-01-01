@@ -16,6 +16,19 @@
   ] });
 }
 {
+  /* Three stacked slabs with a gap between them; the marks on the top are holes. */
+  const top = P([[2, 7.25], [12, 3], [22, 7.25], [12, 11.5]]);
+  const marks = C(8, 7.25, 1.4) + P([[12.25, 5], [13.9, 7], [10.9, 6.9]]) + P([[14, 7.75], [17.5, 7], [16.25, 9]]);
+  const slab = y => P([[2, y], [12, y + 4.25], [22, y], [22, y + 2], [12, y + 6.25], [2, y + 2]]);
+  icon({ name: 'redis', src: 'own', keys: 'redis, database, cache, stack, server, storage, logo', parts: [
+    { line: top, body: top, solid: top + marks },
+    { line: marks, tone: 2, style: 'line' },
+    { solid: marks, tone: 2, style: 'solid', tones: ['duotone'] },
+    { line: slab(10.25), body: slab(10.25), solid: slab(10.25), tone: 2 },
+    { line: slab(14.75), body: slab(14.75), solid: slab(14.75) }
+  ] });
+}
+{
   const tile = 'M13.49 2.35C12.55 1.88 11.45 1.88 10.51 2.35L3.84 5.69C2.71 6.25 2 7.4 2 8.67V15.33C2 16.6 2.71 17.75 3.84 18.31L10.51 21.65C11.45 22.12 12.55 22.12 13.49 21.65L20.16 18.31C21.29 17.75 22 16.6 22 15.33V8.67C22 7.4 21.29 6.25 20.16 5.69Z';
   const hole = 'M12 5.33C13.84 5.33 15.33 6.83 15.33 8.67V15.33C15.33 17.17 13.84 18.67 12 18.67C10.16 18.67 8.67 17.17 8.67 15.33V8.67C8.67 6.83 10.16 5.33 12 5.33Z';
   const dot = 'M12 7C12.92 7 13.67 7.75 13.67 8.67C13.67 9.59 12.92 10.33 12 10.33C11.08 10.33 10.33 9.59 10.33 8.67C10.33 7.75 11.08 7 12 7Z';

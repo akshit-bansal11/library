@@ -17,6 +17,15 @@
     ] });
   }
 
+  { /* Stimulus: three linked horizontal ribbons */
+    const top = 'M2.6 2H21.4Q22 2 22 2.6V4.94H17.31Q16.7 4.94 16.21 5.23L7.21 10.52Q6.7 10.82 6.12 10.82H2V7.29H6.12Q6.7 7.3 7.21 7.59L8.21 8.17Q8.65 8.39 9.15 8.2L10.49 7.42Q10.8 7.22 10.53 6.84L7.8 5.24Q7.3 4.98 6.71 4.94H2Z';
+    const middle = 'M2 13.18H6.69Q7.3 13.17 7.79 12.88L16.79 7.59Q17.3 7.29 17.88 7.29H22V10.82H17.31Q16.7 10.84 16.21 11.12L7.21 16.41Q6.7 16.68 6.12 16.71H2Z';
+    const bottom = 'M2 19.07H6.69Q7.3 19.06 7.79 18.77L16.79 13.49Q17.3 13.22 17.88 13.19H22V16.72H17.88Q17.3 16.7 16.79 16.42L15.79 15.84Q15.4 15.62 14.85 15.81L13.51 16.59Q13.2 16.78 13.47 17.16L16.2 18.76Q16.7 19.03 17.29 19.06H22V21.42Q22 22 21.4 22H2.6Q2 22 2 21.4Z';
+    icon({ name: 'stimulus', src: 'own', keys: 'javascript, framework, ribbons, signal, layers, web, code, brand', parts: [
+      ...outline(top, top), ...outline(middle, middle, 2), ...outline(bottom, bottom)
+    ] });
+  }
+
   { /* Storyblok: speech tile with a stepped B punched through it */
     const tile = 'M8.93 2H15.07Q22 2 22 8.93V15.07Q22 22 15.07 22H10.2L6.63 22V18.94H4.36Q3.5 18.94 3.5 18.18V2.86Q3.5 2 4.36 2Z';
     const b = 'M9.07 8.07H15.8Q15.93 8.07 15.93 8.2V14.93H12.5V11.5H9.07Z M12.37 11.5H12.5V11.63H12.37Z M9.07 11.5H12.37Q12.5 11.5 12.5 11.63V14.93H9.2Q9.07 14.93 9.07 14.8Z';

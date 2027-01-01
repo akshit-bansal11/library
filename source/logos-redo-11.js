@@ -10,25 +10,27 @@
 {
   const low='M10.38 15.08V17.39Q10.38 19.22 12.54 19.19Q14.06 19.16 14.06 17.62V15.07 M15.1 15.1V18.75 M15.86 15.13Q16.35 14.56 17.33 14.56Q18.87 14.56 18.87 16.51V18.79';
   const letters='M10.38 15.08V17.39Q10.38 19.22 12.54 19.19Q14.06 19.16 14.06 17.62V15.07 M15.1 15.1V18.75 M15.86 15.13Q15.9 14.75 16.25 14.63Q17.4 14.25 18.2 15Q18.87 15.45 18.87 16.51V18.79';
-  icon({name:'unjs',src:'own',keys:'unjs, javascript, framework, letters, open source, code, logo, web',parts:[
-    {line:low,body:low,solid:letters},{tone:2,tones:['duotone'],style:'solid',solid:letters}
+  const u = 'M3 6.5V13.5Q3 17.5 7 17.5Q11 17.5 11 13.5V6.5', en = 'M13.5 17.5V6.5M13.5 10.5Q13.5 6.5 17.25 6.5Q21 6.5 21 10.5V17.5';
+  icon({name:'unjs',src:'own',keys:'unjs, javascript, framework, letters, open source, code, logo, web',parts: [
+    { line: u, body: u, solid: u, width: 3.4 }, { tone: 2, line: en, body: en, solid: en, width: 3.4 }
   ]});
 }
 {
   const upper='M7.49 16.51C4.17 13.19 4.17 7.81 7.49 4.49C10.81 1.17 16.19 1.17 19.51 4.49L18.01 5.99C15.52 3.5 11.48 3.5 9 5.99C6.51 8.48 6.51 12.52 9 15Z M10.5 13.5C8.84 11.84 8.84 9.15 10.5 7.49C12.16 5.83 14.85 5.83 16.51 7.49L15 9C14.17 8.17 12.83 8.17 12 9C11.17 9.83 11.17 11.17 12 12Z';
   const lower='M16.51 7.49C19.83 10.81 19.83 16.19 16.51 19.51C13.19 22.83 7.81 22.83 4.49 19.51L5.99 18.01C8.48 20.5 12.52 20.5 15 18.01C17.49 15.52 17.49 11.48 15 9Z M13.5 10.5C15.16 12.16 15.16 14.85 13.5 16.51C11.84 18.17 9.15 18.17 7.49 16.51L9 15C9.83 15.83 11.17 15.83 12 15C12.83 14.17 12.83 12.83 12 12Z';
-  icon({name:'upstash',src:'own',keys:'upstash, swirl, loops, serverless, database, cloud, logo, green',parts:[
-    {line:upper,body:upper,solid:upper},{tone:2,line:lower,body:lower,solid:lower},
-    {tone:2,tones:['duotone'],style:'solid',solid:lower}
+  icon({name:'upstash',src:'own',keys:'upstash, swirl, loops, serverless, database, cloud, logo, green',parts: [
+    { line: (s, b) => b ? 'M8.25 15.75A7.43 7.43 0 0 1 18.75 5.25M11.25 12.75A3.18 3.18 0 0 1 15.75 8.25' : upper, body: upper, solid: upper },
+    { tone: 2, line: (s, b) => b ? 'M15.75 8.25A7.43 7.43 0 0 1 5.25 18.75M12.75 11.25A3.18 3.18 0 0 1 8.25 15.75' : lower, body: lower, solid: lower }
   ]});
 }
 {
   const outer='M4.5 7.45C2.1 10.02 2.1 14 4.5 16.57H5.85C4.05 14 4.05 10.02 5.85 7.45Z M19.5 7.45C21.9 10.02 21.9 14 19.5 16.57H18.15C19.95 14 19.95 10.02 18.15 7.45Z';
   const zero='M12 7.46C14.52 7.46 16.55 9.5 16.55 12.01C16.55 14.52 14.52 16.56 12 16.56C9.49 16.56 7.46 14.52 7.46 12.01C7.46 9.5 9.49 7.46 12 7.46Z M14.4 9.6L9.6 14.4 M13.44 8.81L9.61 13.98Q9.5 14.11 9.24 13.93 M14.77 10.1Q15.11 10.6 15.11 12.01Q15.11 15.46 12 15.46';
   const glyph='M4.5 7.45C2.1 10.02 2.1 14 4.5 16.57H5.85C4.05 14 4.05 10.02 5.85 7.45Z M19.5 7.45C21.9 10.02 21.9 14 19.5 16.57H18.15C19.95 14 19.95 10.02 18.15 7.45Z M12 7.46A4.55 4.55 0 1 1 12 16.56A4.55 4.55 0 1 1 12 7.46Z M14.35 9.65L9.65 14.35';
-  icon({name:'voidzero',src:'own',keys:'voidzero, zero, parentheses, slash, javascript, runtime, tooling, logo',parts:[
-    {line:outer,body:outer,solid:outer},{tone:2,line:zero,body:zero,solid:glyph},
-    {tone:2,tones:['duotone'],style:'solid',solid:zero}
+  const arcs = 'M4.75 6.5Q2.75 9 2.75 12T4.75 17.5M19.25 6.5Q21.25 9 21.25 12T19.25 17.5', ring = C(12, 12, 4.75), slash = 'M14.75 9.25L9.25 14.75';
+  icon({name:'voidzero',src:'own',keys:'voidzero, zero, parentheses, slash, javascript, runtime, tooling, logo',parts: [
+    { line: arcs, solid: arcs, width: 2.6 }, { tone: 2, line: ring, body: ring, solid: ring, width: 2.6 },
+    { tone: 2, line: slash, solid: slash, width: 2 }
   ]});
 }
 {
@@ -37,10 +39,13 @@
   const top='M9.68 8L11.76 4.48L16.88 4.48L18.96 8L14.16 8.64L19.28 8.64L21.04 11.68L15.92 11.68Z';
   const bottom='M9.68 16L11.76 19.52L16.88 19.52L18.96 16L14.16 15.36L19.28 15.36L21.04 12.32L15.92 12.32Z';
   const right='M21.2 12L19.28 15.36L16.4 12L19.28 8.64Z';
-  icon({name:'web-components',src:'own',keys:'web components, hexagon, browser, standard, web, framework, logo, technology',parts:[
-    {line:edge,body:edge,solid:edge},{tone:2,line:left,body:left,solid:left},
-    {tone:2,line:top,body:top,solid:top},{tone:2,line:bottom,body:bottom,solid:bottom},
-    {line:right,body:right,solid:right},{tone:2,tones:['duotone'],style:'solid',solid:left+top+bottom}
+  const half = 'M6.96 4.48H11.76L7.28 12L11.76 19.52H6.96L2.64 12Z';
+  const upper = 'M12.9 4.48H16.9L21 11.4H15.6L13.8 8.4H10.6Z', lower = 'M12.9 19.52H16.9L21 12.6H15.6L13.8 15.6H10.6Z';
+  icon({name:'web-components',src:'own',keys:'web components, hexagon, browser, standard, web, framework, logo, technology',parts: [
+    { line: edge, body: edge }, { style: 'line', tone: 2, line: left, body: left },
+    { style: 'line', tone: 2, line: top, body: top }, { style: 'line', tone: 2, line: bottom, body: bottom }, { style: 'line', line: right, body: right },
+    { style: 'solid', tones: ['normal'], solid: half + upper + lower },
+    { style: 'solid', tones: ['duotone'], solid: half }, { style: 'solid', tone: 2, tones: ['duotone'], solid: upper + lower }
   ]});
 }
 {

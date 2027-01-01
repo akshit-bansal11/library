@@ -43,6 +43,19 @@
       { style: 'solid', solid: left }, { style: 'solid', solid: foot, tone: 2 }, { style: 'solid', solid: right }, { style: 'solid', solid: knob, tone: 2 });
   }
 
+  { /* The pixel-art computer with its smiling screen. */
+    const out = 'M7.6 3.7H19.15V4.5H20.1V7.6H20.6V11.7H21.1V14.75H22V17.3H20.6V18.3H19.5V20.3H4.5V18.3H3.3V17.1H2.5V15.6H2V10H2.5V8.8H3.2V7H4V5.8H5.1V4.7H6.2V4.2H7.6Z';
+    const screen = box(9.5, 5.5, 19.05, 13.3);
+    const face = box(12.4, 7.3, 13, 9.2) + box(15.7, 7.3, 16.3, 9.2) + box(14.55, 8.4, 15.15, 10.2) + 'M13 10.6H13.55V11.2H15.9V10.6H16.45V11.75H13Z';
+    const ports = box(10.05, 14.75, 12.2, 16.5) + box(17, 14.75, 19.1, 16.5);
+    const slot = box(8.5, 18.35, 18, 19.35);
+    const line = 'M8 4.45H18.4V5.2H19.35V8.3H19.85V12.4H20.35V15.5H21.25V16.55H19.85V17.55H18.75V19.55H5.25V17.55H4.05V16.35H3.25V14.85H2.75V10.75H3.25V9.55H3.95V7.75H4.75V6.55H5.85V5.45H8Z';
+    add('openhunts', 'openhunts, launch, products, directory, computer, retro, pixel, discover',
+      { line, body: line }, { line: box(9.75, 6, 18.25, 12.75), tone: 2 }, { fill: face, style: 'line', tone: 2 },
+      { line: 'M8.75 16.9H18M10.4 15.3H11.9M17.2 15.3H18.7' },
+      { style: 'solid', solid: out + screen + face + ports + slot }, { style: 'solid', tones: ['duotone'], solid: screen + face, tone: 2 });
+  }
+
   { /* The single flowing blob. */
     const out = 'M21 7.9C20.9 11 19.2 13 16.7 13.6C15.7 13.85 14.8 13.9 13.6 14.3C12.3 14.95 11.8 15.8 11.4 16.6C10.6 18.6 10.3 20.2 9.3 21.2C8.6 21.8 8 22 7.1 22C5.9 21.9 5.1 21 4.45 19.7C3.6 17.5 3 14 3 11C3 7 4.6 4.4 7.3 3.1C8.8 2.4 10.6 2 12.3 2C17.3 2 21 4.3 21 7.9Z';
     const line = 'M20.25 7.9C20.15 10.5 18.7 12.3 16.5 12.85C15.5 13.1 14.5 13.15 13.3 13.6C11.9 14.3 11.2 15.25 10.7 16.3C9.9 18.3 9.6 19.8 8.75 20.65C8.2 21.1 7.75 21.25 7.15 21.25C6.25 21.2 5.65 20.5 5.1 19.35C4.3 17.25 3.75 14 3.75 11C3.75 7.35 5.15 5 7.65 3.8C9 3.15 10.7 2.75 12.3 2.75C16.9 2.75 20.25 4.75 20.25 7.9Z';

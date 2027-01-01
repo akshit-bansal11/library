@@ -5,66 +5,10 @@
   const middle = 'M17.4 5.1C15.18 5.1 13.62 6.79 13.62 9H15.4C15.4 7.9 16.2 7.1 17.4 7.1C18.6 7.1 19.2 7.9 19.2 9C19.2 10.1 18.42 11.01 16.3 11.01H2.8V13.02H16.6C19.74 13.02 21.2 11 21.2 9C21.2 6.79 19.7 5.1 17.4 5.1Z';
   const short = 'M2.8 14.97H5.43V16.99H2.8Z';
   icon({ name: 'windicss', src: 'own', keys: 'windicss, wind, css, framework, cloud, breeze, brand', parts: [
-    { line: upperLeft, body: upperLeft, solid: upperLeft },
-    { line: middle, body: middle, solid: middle, tone: 2 },
-    { line: lowerRight, body: lowerRight, solid: lowerRight },
-    { line: short, body: short, solid: short, tone: 2 }
-  ] });
-}
-
-{
-  const device = 'M7.8 3.7H19.1V4.5H19.6V5H20.1V7.6H20.6V11.7H21.1V14.8H21.6V17.3H21.1V17.8H20.6V18.3H18.6V19.9H18.5V20.2H6.1V19.9H5.6V19.3H5.4V17.8H4.4V17.3H3.9V16.8H3.4V16.3H2.9V15.3H2.4V10.2H2.9V9.2H3.4V8.4H3.9V7.1H4.4V6.7H4.9V6H5.4V5.5H6V5H6.5V4.5H7.9Z';
-  const screen = 'M10.05 6.11H18.05V7.68H18.52V11.71H18.96V12.71H10.54V10.2H10.05Z';
-  const top = 'M9.52 5.53H18.56V6.66H19.05V10.63H19.56V13.33H9.96V10.23H9.52Z';
-  const pixels = ['M12.38 7.3H12.98V9.16H12.4Z','M15.73 7.3H16.32V9.16H15.73Z','M14.57 8.39H15.15V10.23H14.57Z','M13.02 10.56H15.9V11.76H13.53V11.18H13.02Z','M15.9 10.56H16.43V11.18H15.9Z','M10.05 14.74H11.71V15.19H10.54V16.5H10.05Z','M11.71 15.19H12.2V16.5H11.71Z','M18.45 14.74H20.11V15.19H18.93V16.5H18.45Z','M20.11 15.19H20.59V16.5H20.11Z'];
-  const holeScreen = 'M10.05 6.11H18.05V7.68H18.52V11.71H18.96V12.71H10.54V10.2H10.05Z';
-  const cuts = pixels.join('');
-  icon({ name: 'openhunts', src: 'own', keys: 'openhunts, handheld, game, pixel, console, screen, brand', parts: [
-    { line: device, body: device, solid: device + holeScreen + cuts },
-    { line: top, body: top },
-    { tone: 1, tones: ['duotone'], style: 'solid', solid: screen },
-    { tone: 2, style: 'line', fill: cuts },
-    { tone: 2, style: 'solid', tones: ['duotone'], solid: cuts }
-  ] });
-}
-
-{
-  const oval = 'M22 11.62C22 8.02 17.51 5.1 12 5.1C6.47 5.1 2 8.02 2 11.62V11.99C2 15.8 5.92 18.9 12 18.9C18.13 18.9 22 15.8 22 11.99Z';
-  const inner = 'M21.6 11.62C21.6 15.01 17.31 17.76 12 17.76C6.69 17.76 2.4 15.01 2.4 11.62C2.4 8.22 6.69 5.47 12 5.47C17.31 5.5 21.6 8.22 21.6 11.62Z';
-  const handshake = 'M17.21 12.58C16.4 11.8 14.1 9.86 13.41 9.34C13.02 9.04 12.79 8.96 12.55 8.92C12.25 8.92 11.8 9.06 11.01 9.63C10.61 9.96 10.24 10.23 9.92 10.3C9.49 10.43 8.95 10.3 8.7 10.15C8.5 10.01 8.53 9.93 8.6 9.86L9.74 8.32C9.47 8.35 9.22 8.42 8.97 8.49C8.67 8.57 8.38 8.67 8.08 8.67C7.96 8.67 7.29 8.57 7.16 8.52C6.39 8.32 5.72 8.1 4.7 7.63C3.49 8.52 2.69 9.63 2.47 10.87C2.65 10.92 2.92 11 3.04 11.02C5.77 11.62 6.62 12.26 6.79 12.38C6.96 12.21 7.19 12.09 7.46 12.09C7.76 12.09 8.03 12.24 8.2 12.48C8.58 12.26 9.49 12.73 9.79 12.83C10.16 12.65 11.18 13.08 11.16 13.94C11.85 13.94 12.35 14.44 12.35 15.04C12.4 15.38 13.17 15.8 13.61 15.6C13.89 15.41 12.74 14.49 12.79 14.44C12.84 14.39 12.92 14.47 12.97 14.51L14.06 15.43C14.48 15.43 14.8 15.13 14.8 15.13C15 14.89 14.78 14.64 14.78 14.64L13.89 13.62C13.76 13.5 13.81 13.45 13.86 13.5L15.92 14.51C16.19 14.34 16.24 14.12 16.24 13.94L14.8 12.33C14.68 12.24 14.68 12.16 14.73 12.16C14.78 12.11 14.85 12.19 14.9 12.24L16.37 13.52C16.74 13.8 17.21 13.5 17.21 13.5C17.48 13.25 17.43 12.78 17.21 12.58Z';
-  icon({ name: 'mercado-libre', src: 'own', keys: 'mercado libre, handshake, market, commerce, oval, hands, brand', parts: [
-    { line: oval, body: oval, solid: oval + inner, tone: 2 },
-    { body: inner, tone: 1, style: 'line' },
-    { tone: 1, style: 'solid', solid: inner },
-    { line: handshake, body: handshake, solid: handshake, tone: 2 }
-  ] });
-}
-
-{
-  const sector = (mid, half, inner, outer) => {
-    const pt = (a, r) => `${(12 + r * Math.cos(a * Math.PI / 180)).toFixed(3)} ${(12 + r * Math.sin(a * Math.PI / 180)).toFixed(3)}`;
-    const a = mid - half, b = mid + half;
-    return `M${pt(a, inner)}L${pt(a, outer)}A${outer} ${outer} 0 0 1 ${pt(b, outer)}L${pt(b, inner)}A${inner} ${inner} 0 0 0 ${pt(a, inner)}Z`;
-  };
-  const segments = Array.from({ length: 8 }, (_, i) => {
-    const d = sector(90 + i * 45, 17, 4.8, 10);
-    return { line: d, body: d, solid: d, tone: i % 2 ? 2 : 1 };
-  });
-  icon({ name: 'formance', src: 'own', keys: 'formance, radial, wheel, circle, spokes, finance, brand', parts: segments });
-}
-
-{
-  const head = 'M6.25 6.4C6.25 6.4 7.5 8.98 10.43 8.91C16.55 8.75 17.63 5.56 17.78 5.1C17.93 4.63 18.17 4.7 18.22 5.13C20.22 23.27 4.36 15.48 3.79 12.4C6.94 11.47 6.18 9.71 6.18 9.71Z';
-  const smile = 'M8.58 14.05C11.51 14.64 13.01 14.09 13.88 13.42C13.65 13.12 13.25 12.8 13.25 12.8C14.28 13.08 14.64 13.55 14.68 14.89C14.47 14.37 14.08 14.17 14.02 13.96C13.24 15.05 11.28 15 8.58 14.05Z';
-  const eyeL = 'M5.7 10.3A1.8 1.8 0 1 0 9.3 10.3A1.8 1.8 0 1 0 5.7 10.3Z';
-  const eyeR = 'M9.2 10.5A2.2 2.2 0 1 0 13.6 10.5A2.2 2.2 0 1 0 9.2 10.5Z';
-  const brush = 'M13.49 14.46L17.65 16.67L18.05 15.87C16.55 14.77 13.79 13.98 13.79 13.98C13.31 13.75 13.16 14.18 13.49 14.46Z';
-  icon({ name: 'gimp', src: 'own', keys: 'gimp, mascot, gnu, head, eye, brush, image editor', parts: [
-    { line: head, body: head, solid: head },
-    { line: (s, b) => b ? '' : smile, fill: (s, b) => b ? smile : '', body: smile, solid: smile, tone: 2 },
-    { line: (s, b) => b ? '' : eyeL, fill: (s, b) => b ? eyeL : '', body: eyeL, solid: eyeL, tone: 2 },
-    { line: (s, b) => b ? '' : eyeR, fill: (s, b) => b ? eyeR : '', body: eyeR, solid: eyeR, tone: 2 },
-    { line: (s, b) => b ? '' : brush, fill: (s, b) => b ? brush : '', body: brush, solid: brush, tone: 2 }
+    { line: (s, b) => b ? 'M4 8H8.75A2.75 2.75 0 1 0 6.5 4' : upperLeft, body: upperLeft, solid: upperLeft },
+    { line: (s, b) => b ? 'M4 12H17.5A3 3 0 1 0 14.5 9' : middle, body: middle, solid: middle, tone: 2 },
+    { line: (s, b) => b ? 'M8 16H13A2.75 2.75 0 1 1 10.75 20' : lowerRight, body: lowerRight, solid: lowerRight },
+    { line: (s, b) => b ? 'M3.5 16H4.5' : short, body: short, solid: short, tone: 2 }
   ] });
 }
 

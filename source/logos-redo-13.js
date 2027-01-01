@@ -16,49 +16,6 @@
     ] });
   }
   {
-    /* Parcel's open cardboard box: top flaps, front faces and the small stamped mark. */
-    const lidL = 'M2.6 6.2L9 4.5L11.3 7.9L7 9.5Z', lidR = 'M11.4 7.9L13.4 4.9L20.8 6.2L16.5 9.1Z';
-    const boxFront = 'M2 8.3L10.2 10.3L12.9 12.1L13 19.5L5.5 16.7L5.1 10.2Z', boxSide = 'M13 12.3L18.9 9.6L22 6.8L21.9 15.9L13 19.5Z';
-    const line = lidL + lidR + boxFront + boxSide + 'M10.8 7.8L11.3 7.7L11.4 11.1L10.8 10.8Z';
-    const solid = lidL + lidR + boxFront + boxSide + 'M9.6 15.1L12.5 16V18.9L9.7 17.8Z M16.5 13.2L18.5 13.2L18.3 15.7L16.5 16.9Z';
-    icon({ name: 'parcel', src: 'own', keys: 'parcel, box, package, bundler, shipping, javascript, web, logo', parts: [
-      { line, body: line }, { style: 'solid', tones: ['normal'], solid },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: lidL + lidR + 'M13 12.3L18.9 9.6L22 6.8L21.9 15.9L13 19.5Z' }
-    ] });
-  }
-  {
-    /* Redis stack: three separated, shallow database plates and the top star/key mark. */
-    const plate = y => `M2 ${y+1.1}C5 ${y} 9 ${y-.7} 11 ${y-.9}C13 ${y-1.1} 18 ${y+.2} 22 ${y+1}L22 ${y+1.8}C18 ${y+3.1} 15 ${y+3.5} 13 ${y+3.7}C11 ${y+3.9} 6 ${y+2.2} 2 ${y+1.8}Z`;
-    const stacks = [3.4,5,6.7,8.35,10,11.65].map(plate).join('');
-    const line = stacks;
-    const solid = stacks+'M5.3 7.45C5.3 6.9 6.4 6.5 7.8 6.5C9.2 6.5 10.2 6.9 10.2 7.45C10.2 8 9.2 8.4 7.8 8.4C6.4 8.4 5.3 8 5.3 7.45Z M10.7 5.3L12.2 5.8L13.5 5.4L13.1 6.2L14.5 6.7L12.8 6.9L12.3 7.8L11.7 6.8L9.7 6.6Z';
-    icon({ name: 'redis', src: 'own', keys: 'redis, database, cache, server, stack, key value, data, logo', parts: [
-      { line, body: line }, { style: 'solid', tones: ['normal'], solid },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M5.3 7.45C5.3 6.9 6.4 6.5 7.8 6.5C9.2 6.5 10.2 6.9 10.2 7.45C10.2 8 9.2 8.4 7.8 8.4C6.4 8.4 5.3 8 5.3 7.45Z M10.7 5.3L12.2 5.8L13.5 5.4L13.1 6.2L14.5 6.7L12.8 6.9L12.3 7.8L11.7 6.8L9.7 6.6Z' }
-    ] });
-  }
-  {
-    /* Webflow's compact W: three rising diagonal strokes form one angular monogram. */
-    const mark = 'M2 11.1H6.8L2 5.8H7.3L9.6 10.2L11.8 5.8H13.7V10.2L16.1 5.8H22L15.6 18.2H9.6L12.3 13.1H12.2C10 16 6.7 17.8 2 18.2V13.1C2 13.1 5 13 6.8 11.1Z';
-    const line = 'M2 8.4H7.1L9.6 13.1L12 8.4H13.7V13.1L16.1 8.4H22L15.6 15.6H9.6L12.3 12.7H12.2C10 14.6 6.7 15.8 2 16.1';
-    icon({ name: 'webflow', src: 'own', keys: 'webflow, web design, website, cms, builder, visual, development, logo', parts: [
-      { line, body: mark }, { style: 'solid', tones: ['normal'], solid: mark },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M2 5.8H7.3L9.6 10.2L11.8 5.8H13.7V10.2L16.1 5.8H22L18.8 12.1H13.7V10.3L12.3 13.1H9.6L7.5 9.1H2Z' }
-    ] });
-  }
-  {
-    /* Polars' bar-built fish, with the rising back and tapering tail. */
-    const heights = [2,3,4,5,6,7,8,9,10,10,9,8,7,6,5,4,3,2,1,1];
-    const bar = (i, top) => { const h=heights[i], x=2+i*1.02, y=12-h/2, cut=y+h/2; const y1=top?y:cut, y2=top?cut:y+h; return `M${x} ${y1}Q${x} ${y1-.12} ${x+.12} ${y1-.12}H${x+.34}Q${x+.46} ${y1-.12} ${x+.46} ${y1}V${y2-.12}Q${x+.46} ${y2} ${x+.34} ${y2}H${x+.12}Q${x} ${y2} ${x} ${y2-.12}Z`; };
-    const bars = heights.map((_,i) => bar(i,false)).join(''), tops = heights.map((_,i) => bar(i,true)).join('');
-    const spine = 'M2.2 12.2C6 9.4 11 8.1 15.1 9.3C18.3 10.1 20.2 11 22 12C20 13 18 14.2 15.1 14.8C10.8 15.9 6.2 14.4 2.2 12.2Z';
-    icon({ name: 'polars', src: 'own', keys: 'polars, dataframe, data, analytics, fish, columnar, query, logo', parts: [
-      { line: bars, body: bars }, { style: 'solid', tones: ['normal'], solid: bars+tops },
-      { style: 'solid', tone: 1, tones: ['duotone'], solid: bars },
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: tops }
-    ] });
-  }
-  {
     /* TensorFlow's three-piece angular T, with the central stem and split crossbar. */
     const left = 'M2 7.2L7.5 4.1V20L4.2 18.1V9.1Z';
     const right = 'M13 4L22 9.2V13L16.3 9.7V15L13 13.1Z';
@@ -66,6 +23,7 @@
     const line = left+right+stem;
     icon({ name: 'tensorflow', src: 'own', keys: 'tensorflow, machine learning, neural, artificial intelligence, model, data, framework, logo', parts: [
       { line, body: line }, { style: 'solid', tones: ['normal'], solid: left+right+stem },
+      { style: 'solid', tones: ['duotone'], solid: left+stem },
       { style: 'solid', tone: 2, tones: ['duotone'], solid: right }
     ] });
   }

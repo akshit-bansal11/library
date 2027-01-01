@@ -39,6 +39,24 @@
     ]);
   }
 
+  { // Parcel: open carton, four raised flaps and two visible box faces
+    const leftFlap = 'M2.4 8.1L8.7 9.85L11.4 12.25L5.1 10.45Z';
+    const rightFlap = 'M21.6 8.1L15.3 9.85L12.6 12.25L18.9 10.45Z';
+    const backL = 'M2.4 8.1L9.45 5.15L11.45 7.75L8.7 9.85Z';
+    const backR = 'M21.6 8.1L14.55 5.15L12.55 7.75L15.3 9.85Z';
+    const boxBody = 'M5.1 10.45L12 12.25L18.9 10.45V17.55L12 21.15L5.1 17.55Z';
+    const seam = 'M12 12.25V21.15M5.1 10.45L12 14.15L18.9 10.45';
+    add('parcel', 'parcel, package, box, shipping, bundler, javascript, build, logo', [
+      ...pair(boxBody, boxBody, { tone: 1 }),
+      ...pair(leftFlap, leftFlap, { tone: 2 }),
+      ...pair(rightFlap, rightFlap, { tone: 2 }),
+      ...pair(backL, backL, { tone: 1 }),
+      ...pair(backR, backR, { tone: 1 }),
+      { line: seam, body: seam, tone: 2 },
+      { style: 'solid', solid: seam, width: .42, tone: 2 }
+    ]);
+  }
+
   { // Payload: angular interrupted hexagonal loop with a diagonal inset bar
     const outer = 'M12 2.4L20.2 7.15V15.15L17.3 16.85V9.05L12 6L8.55 8L5.65 6.35Z';
     const lower = 'M12 21.6L3.8 16.85V8.85L6.7 7.15V14.95L12 18L15.45 16L18.35 17.65Z';
