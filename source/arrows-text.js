@@ -29,23 +29,6 @@
       moves: Object.fromEntries(Object.entries(m).map(([k, frames]) => [k, frames.map(([t, ...rest]) => [Math.round(t * act / 500), ...rest])])) });
   };
 
-  /* ---------- arrows ---------- */
-
-  const shaftSolid = (a, b, o) => ({ style: 'solid', solid: L(a, b), width: 2.5, ...o });
-
-  for (const [name, does, mirror, keys] of [
-    ['chevrons-right', 'The rear chevron catches up with the front one and falls back', false, 'fast forward, next, double arrow, skip, expand, last, more, caret'],
-    ['chevrons-left', 'The rear chevron catches up with the front one, leftward, and falls back', true, 'rewind, previous, double arrow, back, collapse, first, less, caret']
-  ]) {
-    const m = pts => mirror ? flip(pts) : pts, k = mirror ? -1 : 1;
-    add(name, does, 'own', keys, [
-      plate,
-      run(m([[4, 5], [11, 12], [4, 19]]), { tone: 2, move: 'rear' }),
-      run(m([[12, 5], [19, 12], [12, 19]]), { move: 'front' })
-    ], { rear: moves([40, {}, 'in'], [220, { x: 6 * k }, 'out'], [270, { x: 5.5 * k }, 'io'], [450, {}]),
-         front: moves([200, {}, 'out'], [260, { x: 1.5 * k }, 'io'], [380, {}]) });
-  }
-
   /* ---------- text and code ---------- */
 
   /* letters: thinner solid strokes so the counters stay open */

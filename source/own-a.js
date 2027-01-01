@@ -25,19 +25,6 @@
   ]);
   const strokes = (soft, strong, w, bar) => [halo([...soft, ...strong], w), soft.length ? S(Z(...soft), 1, bar) : [], S(Z(...strong), 2, bar)];
 
-  /* Arrows. Chevrons share one right angle: the whole mark, with its second arm strong in duo. */
-  const chevron = (name, keys, pts) => add(name, keys, halo([pts]), S(L(...pts)), S(L(pts[1], pts[2]), 2));
-  chevron('chevron-left', 'chevron, left, back, previous, angle, navigation', [[15.5, 5], [8.5, 12], [15.5, 19]]);
-  chevron('chevron-right', 'chevron, right, next, forward, angle, navigation', [[8.5, 5], [15.5, 12], [8.5, 19]]);
-  chevron('chevron-down', 'chevron, down, open, dropdown, angle, navigation', [[5, 8.5], [12, 15.5], [19, 8.5]]);
-  add('chevron-first', 'first, start, beginning, jump, skip, sequence', strokes(
-    [[[18, 5], [11, 12], [18, 19]]], [[[5.5, 5], [5.5, 19]]]));
-  add('arrow-right', 'arrow, right, next, forward, continue, direction', strokes(
-    [[[3.25, 12], [20.5, 12]]], [[[15, 6.5], [20.5, 12], [15, 17.5]]]));
-  add('arrow-down', 'arrow, down, lower, below, scroll, direction', strokes(
-    [[[12, 3.25], [12, 20.5]]], [[[6.5, 15], [12, 20.5], [17.5, 15]]]));
-  add('arrow-right-to-line', 'arrow, right, tab, boundary, end, stop, jump', strokes(
-    [[[3, 12], [16, 12]]], [[[11, 7], [16, 12], [11, 17]], [[20.75, 5], [20.75, 19]]]));
   add('sort', 'sort, order, ascending, descending, arrange, up, down', strokes(
     [[[7.5, 20], [7.5, 4.5]], [[3.5, 8.5], [7.5, 4.5], [11.5, 8.5]]],
     [[[16.5, 4], [16.5, 19.5]], [[12.5, 15.5], [16.5, 19.5], [20.5, 15.5]]], 4, 3));
