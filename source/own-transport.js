@@ -73,4 +73,71 @@
     shape(Q([[2.75, 18], [2.75, 12.25], [4.75, 11], [6.75, 4.75], [17.25, 4.75], [19.25, 11], [21.25, 12.25], [21.25, 18]], 1.75),
       [Q([[8, 6.75], [16, 6.75], [17, 10.25], [7, 10.25]], .75), C(6.75, 14.5, 1.25), C(17.25, 14.5, 1.25)]),
     draw('M4.75 11H19.25'), pip(6.75, 14.5, 1.25), pip(17.25, 14.5, 1.25), S('M5.75 18.5V21M18.25 18.5V21', 2, 3));
+
+  /* Open wheels for two wheelers and machines: a ring with a hub dot. */
+  const wheel = (x, y, r, tone = 1) => [{ line: C(x, y, r), solid: C(x, y, r + .9) + C(x, y, r - .9), tone }, dot(x, y, .9, tone)];
+
+  add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
+    wheel(6, 16, 3.75), wheel(18, 16, 3.75),
+    S('M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7));
+  add('motorcycle', 'motorcycle, motorbike, bike, ride, two wheeler, biker, vehicle',
+    wheel(5.5, 16.25, 3.25, 2), wheel(18.5, 16.25, 3.25, 2),
+    shape(Q([[3.5, 9.25], [10, 10], [11.5, 7.75], [15, 7.75], [16.25, 11], [13.5, 16.25], [9, 16.25], [7.25, 11.75]], 1)),
+    S('M13.75 5H16L18.5 16.25M5.5 16.25L9.5 14.5', 2, 1.8));
+  add('scooter', 'scooter, moped, motor scooter, ride, two wheeler, delivery, city',
+    wheel(5.75, 17.75, 2.5, 2), wheel(18.25, 17.75, 2.5, 2),
+    shape('M2.75 14.25C2.75 11.5 5 10.25 7.75 10.25H10C11.5 10.25 11.75 13 13 15H9.25C8.5 13.75 7.25 13.25 5.75 13.25C4.5 13.25 3.5 13.5 2.75 14.25Z'),
+    S('M4.75 7.5H10.25', 2, 2.5), S('M12.75 17.25H14.75L17.75 8.75L18.25 17.75M17.75 8.75L16.25 4.25H19.5', 2, 2));
+  add('kick-scooter', 'kick scooter, push scooter, scooter, e-scooter, micromobility, ride, toy',
+    wheel(5, 18.75, 2.25, 2), wheel(19, 18.75, 2.25, 2),
+    shape(B(8, 16.25, 15.25, 19, 1.25)), S('M15.25 17.75H16.25L19 18.75L15.25 3.5M12.5 3.5H18', 2, 2));
+  add('skateboard', 'skateboard, skate, board, skating, sport, street, deck',
+    S('M2.25 8.75C3.25 11.75 4.75 12.25 7 12.25H17C19.25 12.25 20.75 11.75 21.75 8.75', 1, 2.5),
+    [7, 17].map(x => ({ line: C(x, 16.75, 2), solid: C(x, 16.75, 2.75) + C(x, 16.75, .9), tone: 2 })),
+    S('M7 12.25V14.5M17 12.25V14.5', 2, 2));
+  add('rickshaw', 'rickshaw, auto, tuk tuk, autorickshaw, three wheeler, taxi, ride',
+    veh([[2.5, 17], [2.5, 8], [5.5, 4], [14.5, 4], [17.25, 11], [21.75, 13.5], [21.75, 17]],
+      { rad: 2, holes: [B(5.75, 7.25, 11.25, 11.75, 1), Q([[13.75, 6.75], [14, 6.75], [15.5, 10.5], [13.75, 10.5]], .25)] }),
+    draw(B(5.75, 7.25, 11, 11.5, 1)), draw('M13.25 4V11H17.25'));
+
+  add('tractor', 'tractor, farm, agriculture, field, vehicle, farming, plough',
+    wheel(6.75, 15.5, 4.25, 2), wheel(18.5, 17.5, 2.25, 2),
+    shape(sharp => sharp ? 'M6.75 9.25V2.75H12.75L14 9.25H21V13.5H13L12.75 15.5A6 6 0 0 0 6.75 9.25Z'
+      : 'M6.75 9.25V3.75Q6.75 2.75 7.75 2.75H12Q12.75 2.75 13 3.75L14 9.25H20Q21 9.25 21 10.25V13.5H13Q12.75 14.25 12.75 15.5A6 6 0 0 0 6.75 9.25Z',
+      [B(8.75, 4.75, 11, 7.5, .25)]),
+    S('M17.75 9V5', 2, 1.75));
+  add('excavator', 'excavator, digger, construction, dig, machine, site, earthmover',
+    shape(B(2.25, 16.25, 15, 21, 2.25), [C(5.25, 18.75, .9), C(8.75, 18.75, .9), C(12, 18.75, .9)], 2),
+    pip(5.25, 18.75, .8), pip(8.75, 18.75, .8), pip(12, 18.75, .8),
+    shape(Q([[3, 14.5], [3, 7], [8.25, 7], [10.5, 14.5]], 1.25), [B(4.75, 8.75, 7.25, 11, .25)]),
+    S('M9 12.5L14.5 4L19.5 10.5', 2, 2.25), shape(Q([[18.25, 10.25], [22, 11.5], [20.75, 15.5], [16.5, 14]], 1), [], 2));
+  add('crane', 'crane, tower crane, construction, lift, hoist, building site, heavy',
+    S('M7.5 21V3M3.5 21.5H11.5', 1, 2.5), S('M2.5 7H21.5M2.5 7L7.5 2.75L18 7M17.25 7V13.5C17.25 15 20 15 20 13.25', 2, 1.75),
+    shape(B(9, 8.25, 12.5, 12, .75)), shape(B(2.5, 8, 5, 11.5, .5)));
+  add('forklift', 'forklift, warehouse, lift truck, pallet, cargo, loading, logistics',
+    wheel(5.5, 18.25, 2.25, 2), wheel(12.5, 18.25, 2.25, 2),
+    shape(Q([[2.5, 14.5], [2.5, 10], [5.25, 10], [6.25, 3], [11.25, 3], [13, 11], [15, 11], [15, 14.5]], .75),
+      [Q([[7.75, 4.75], [9.75, 4.75], [11, 10.5], [7, 10.5]], .25)]),
+    S('M17.75 3V19.25H22', 2, 2));
+
+  add('plane', 'plane, airplane, aeroplane, flight, travel, airport, aircraft',
+    shape('M12 2C13 2 13.75 3.25 13.75 4.5V8.75L22 13.75V16.25L13.75 13.75V17.5L16.25 19.5V21.75L12 20.5L7.75 21.75V19.5L10.25 17.5V13.75L2 16.25V13.75L10.25 8.75V4.5C10.25 3.25 11 2 12 2Z'),
+    fill(B(10.25, 2, 13.75, 19.5, 1.75)), draw('M12 5V8'));
+  const turn = (pts, deg) => {
+    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return pts.map(([x, y]) => [n(12 + (x - 12) * c - (y - 11) * s), n(11 + (x - 12) * s + (y - 11) * c)]);
+  };
+  const flight = deg => [
+    shape(Q(turn([[2.75, 6.75], [5.75, 6.75], [8.75, 9.75], [18, 9.75], [21.5, 11.5], [21, 13.5], [4.75, 13.5]], deg), 1.25)),
+    shape(Q(turn([[9.25, 11.5], [14.5, 11.5], [10.5, 17.25], [8.5, 17.25]], deg), .75), [], 2),
+    S('M2.75 21.5H21.25', 2, 2)];
+  add('plane-takeoff', 'plane takeoff, departure, flight, airport, take off, leaving, airplane', flight(-17));
+  add('plane-landing', 'plane landing, arrival, flight, airport, land, arriving, airplane', flight(17));
+  add('helicopter', 'helicopter, chopper, copter, aircraft, rescue, flight, rotor',
+    shape('M8 11.75C8 9.75 10 8.5 13 8.5C18 8.5 21.75 11 21.75 14C21.75 16 19.75 17 17 17H12.5C10 17 8 14.5 8 11.75Z',
+      ['M14.5 10.25C17 10.5 19 11.75 19.75 13.5H14.5Z']),
+    draw('M13.75 8.5V13.5H21.5'), S('M8.25 11.75L3 11M3 7.5V14.5M13 8.5V5M4.5 4.5H21.5M12 17V20.5M17 17V20.5M9 20.5H19.5L21.5 19', 2, 1.75));
+  add('drone', 'drone, quadcopter, uav, fly, camera, aerial, remote',
+    shape(B(8.5, 10, 15.5, 15, 2)), S('M8.5 11.75H4.5V8M15.5 11.75H19.5V8M2.25 7.25H7.25M16.75 7.25H21.75', 2, 1.75),
+    S('M9.75 15L7.5 20M14.25 15L16.5 20', 1, 1.75), { line: C(12, 17.25, 1.5), solid: C(12, 17.25, 2.25), tone: 2 });
 }

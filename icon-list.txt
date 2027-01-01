@@ -495,6 +495,21 @@ tram|Transport|O
 train|Transport|O
 metro|Transport|O
 high-speed-train|Transport|O
+bicycle|Transport|O
+motorcycle|Transport|O
+scooter|Transport|O
+kick-scooter|Transport|O
+skateboard|Transport|O
+rickshaw|Transport|O
+tractor|Transport|O
+excavator|Transport|O
+crane|Transport|O
+forklift|Transport|O
+plane|Transport|O
+plane-takeoff|Transport|O
+plane-landing|Transport|O
+helicopter|Transport|O
+drone|Transport|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
