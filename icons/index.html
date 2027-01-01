@@ -564,17 +564,20 @@ function nearestLine(subs, s) {
   }
   return best;
 }
-/* An end that meets nothing keeps 2.5 from every other line: it is drawn back by 1.2 at most (ICON-RULES.md 8). */
+/* An end that meets nothing keeps 2.5 from every other line (ICON-RULES.md 8): it is drawn back by 2 at most, and where 2.5 cannot be had, to the clearest point on the way. */
 function spaceEnd(subs, s) {
   const near = nearestLine(subs, s).d;
   if (near <= .02 || near >= 2.5) return;
   const others = subs.filter(o => o !== s && o.len >= .1);
-  let back = 0;
+  let back = 0, best = null, most = near + .4;
   for (let i = s.pts.length - 2; i > 0; i--) {
     back += hypot(s.pts[i + 1], s.pts[i]);
-    if (back > 1.2 || s.len - back < Math.max(2, s.len * .6)) return;
-    if (others.every(o => nearestOn(o.pts, s.pts[i]).d >= 2.5)) { cutAt(s, s.at[i][0], s.at[i][1], s.pts[i]); return; }
+    if (back > 2 || s.len - back < Math.max(2, s.len * .5)) break;
+    const clear = Math.min(...others.map(o => nearestOn(o.pts, s.pts[i]).d));
+    if (clear > most) { most = clear; best = i; }
+    if (clear >= 2.5) break;
   }
+  if (best !== null) cutAt(s, s.at[best][0], s.at[best][1], s.pts[best]);
 }
 function mendEnd(subs, s, max) {
   const E = endOf(s), near = nearestLine(subs, s);
@@ -642,14 +645,15 @@ function mend(paths, max = 1.6, free = []) {
   if (max > 1) loose.forEach(s => { spaceEnd(subs, s); reverse(s); spaceEnd(subs, s); reverse(s); });
   return paths.map((d, i) => { const out = toPath(groups[i]); return out === before[i] ? d : out; });
 }
-/* The ends that are still wrong: 0.02 to 2.5 away from the nearest line. Returns { d, p }. */
+/* The ends that are still wrong: 0.02 to 2.5 away from the nearest line. Returns { d, p }. A line may reach past a line it touches, as the top of an hourglass does. */
 function looseEnds(paths, free = []) {
   const groups = paths.map(d => flatten(d)), subs = groups.flat(), out = [];
   for (const s of openSubs(subs)) {
     if (free[groups.findIndex(g => g.includes(s))]) continue;
     for (let turn = 0; turn < 2; turn++, reverse(s)) {
-      const { d } = nearestLine(subs, s);
-      if (d > .02 && d < 2.5) out.push({ d, p: endOf(s).map(n) });
+      if (nearestLine(subs, s).d <= .02) continue;
+      const { d } = nearestLine(subs.filter(o => o === s || !s.pts.some(p => nearestOn(o.pts, p).d <= .15)), s);
+      if (d < 2.5) out.push({ d, p: endOf(s).map(n) });
     }
   }
   return out;
@@ -2572,20 +2576,24 @@ const kit = (() => {
     piece('M12.5 7.5Q14 3 20.5 3.5Q21 10 16.5 11.5Z'), more('M10.75 9.25L12.5 7.5L16.5 11.5L14.75 13.25Z'),
     S('M11.5 12.5L3.75 20.25', 2, 3));
   {
-    /* The sari alone: blouse with two sleeves, flared skirt, and over them the filled pallu, which hides what runs under it. */
-    const blouse = 'M9 3H15L19 5L17.5 8L15.5 7V9.5H8.5V7L6.5 8L5 5Z', skirt = 'M8.5 9.5H15.5L20 21.5H4Z';
-    const sash = 'M8.5 10.5L13.25 3H15.75L19.75 16L17.75 16.75L14.25 7.25L10.25 12.5Z';
-    const quad = pts => P(pts, 0);
-    const pleats = quad([[8.6, 17], [9.6, 17], [9, 22.25], [8, 22.25]]) + quad([[11.5, 17], [12.5, 17], [12.5, 22.25], [11.5, 22.25]]) +
-      quad([[14.4, 17], [15.4, 17], [16, 22.25], [15, 22.25]]);
-    const blouseS = 'M12.1 2.5H8.9L4.5 5L6.4 8.75L8 8V8.75Z', sleeveS = 'M17.75 3.5L19.5 5L18.9 7.25Z';
-    const skirtS = 'M7.9 12L10.9 13.5L14.5 9L17.5 17.75L19 17.5L20.75 22.25H3.25Z';
-    const cloth = (d, solid) => ({ line: d, body: d, solid, tone: 1 });
+    /* The sari alone: blouse with two short sleeves, waist seam, flared skirt, pleats, and an unfilled diagonal sash from left hip to right shoulder. */
+    const dress = 'M9 3H15L19.75 4.5L18.5 8L15 6.75V9L20 21.5H4L9 9V6.75L5.5 8L4.25 4.5Z';
+    const sashA = 'M9 6.75L12.75 3', sashB = 'M7.672 12.321L16.514 3.478';
+    const sashBody = 'M9 6.75L12.75 3H15L16.514 3.478L7.672 12.321L9 9Z';
+    const pleatsL = (s, b) => (b ? ['M9.75 17L9.25 21.5', 'M14.25 17L14.75 21.5'] : ['M8.75 17L8.25 21.5', 'M12 17V21.5', 'M15.25 17L15.75 21.5']).join('');
+    const sashCut = P([[12.901, 2], [18.841, 2], [2, 18.841], [2, 12.901]], 0);
+    const sashS = P([[14.599, 2], [17.144, 2], [2, 17.144], [2, 14.599]], 0);
+    const waistCut = P([[11, 8.4], [17, 8.4], [17, 9.6], [11, 9.6]], 0);
+    const pleatsCut = [band([[8.75, 17], [8.111, 22.75]], 1.2), band([[12, 17], [12, 22.75]], 1.2), band([[15.25, 17], [15.889, 22.75]], 1.2)];
     add('saree', 'saree, sari, indian, dress, drape, traditional, woman',
-      cloth(blouse, blouseS + sleeveS), cloth(skirt, skirtS + pleats),
-      { line: (s, b) => (b ? ['M9.5 17L9 21.5', 'M14.5 17L15 21.5'] : ['M9 17L8.5 21.5', 'M12 17V21.5', 'M15 17L15.5 21.5']).join(''), tone: 2 },
-      { line: (s, b) => b ? '' : sash, fill: sash, solid: sash, tone: 2 },
-      { style: 'solid', tones: ['duotone'], tone: 2, solid: pleats });
+      { line: dress, tone: 2 },
+      { line: (s, b) => b ? '' : sashA + sashB, tone: 2 },
+      { line: (s, b) => b ? 'M9 9H15' : 'M10.993 9H15', tone: 2 },
+      { line: pleatsL, tone: 2 },
+      { body: sashBody, tones: ['duotone'], tone: 1 },
+      { style: 'solid', solid: dress, cuts: [{ d: sashCut }, { d: waistCut }, ...pleatsCut.map(d => ({ d }))], tone: 2 },
+      { style: 'solid', solid: dress, width: 1.5, tone: 2 },
+      { style: 'solid', solid: sashS, body: dress, rim: 1.5, tone: 1 });
   }
   item('kurta', 'kurta, tunic, indian, traditional, men, clothes',
     'M9 2.75H15L19.5 5L21.5 16.5L18.25 17L16.75 10L18 21.25H6L7.25 10L5.75 17L2.5 16.5L4.5 5Z',
@@ -17300,7 +17308,8 @@ const ZOOKIT = (() => {
     h: [E(12, 15.5, 4.8, 4)],
     d: [...eyes(10.2, 14.8, .85), [12, 17, .8]],
     l: ['M9.8 13.8L8 16', mir('M9.8 13.8L8 16')],
-    o: ['M2 3.5L22 3.5']
+    o: ['M2 3.5L22 3.5'],
+    fat: { l: [], h: [], d: [[10.1, 14.5, .7], [13.9, 14.5, .7], [12, 17.1, .65]] }
   });
   draw('otter', 'otter, river, swim, water, wild, playful, float, animal', {
     b: 'M7 3.5Q8 2.3 9.3 3.2Q12 2.2 14.7 3.2Q16 2.3 17 3.5Q18.5 5 17.3 6.5Q18.5 9 16.5 10.5Q18 13 17.5 16Q17 19.5 12 19.5Q7 19.5 6.5 16Q6 13 7.5 10.5Q5.5 9 6.7 6.5Q5.5 5 7 3.5Z',
@@ -17485,9 +17494,10 @@ const ZOOKIT = (() => {
     l: ['M9 9.5Q11 12.8 9 16', 'M17.5 12L20 10', 'M17.5 13L20 15.5']
   });
   draw('shark', 'shark, jaws, predator, sea, ocean, fin, danger, animal', {
-    b: 'M1.5 13.5Q6 8.5 11 8.5L15 2.5Q15.5 6 16.5 9Q18 9.8 19 11L23 5.5Q22.5 10 21 13L22.5 18L18.5 14.5Q15 16.5 11.5 16.5L9 20.5Q8.5 18 8.5 16.3Q4 15.5 1.5 13.5Z',
-    d: [[6, 11.8, .75]],
-    l: ['M3.5 14.2L8 13.8', 'M10.5 11L10 14', 'M12.5 11L12 14']
+    b: 'M2.3 13Q6.5 7.5 9.5 8L13 3.8L15 8Q16.5 8.8 17.75 10.5L21 7.25L19.25 12.25L21 17L17.5 14.5Q14.75 16.5 11.75 16.5L9 19.5L8.25 16.25Q4.75 15.75 2.3 13Z',
+    d: [[6.5, 12.35, .7]],
+    l: ['M10.8 10.8L10.3 13.6', 'M13.6 10.8L13.1 13.6'],
+    fat: { l: [] }
   });
   draw('whale', 'whale, ocean, sea, blue whale, spout, giant, mammal, animal', {
     b: 'M2 13Q3 8 9 8Q14 8.5 17 12.5Q19.5 12 19 8.5Q17 8 16.5 5.5Q19 5.5 20.3 7Q21.5 5 23 5Q23 8 21 8.8Q22 14 18 18Q14 21.5 8 20Q2 18.5 2 13Z',
@@ -18293,8 +18303,15 @@ const X5 = (() => {
     draw(Q([[7.75, 20], [12, 10.75], [16.25, 20]], .5, false)), shape(Q([[12, 11], [12, 20], [8, 20]], .25), [], 2),
     S('M12 4.5L9.75 2M12 4.5L14.25 2', 2, 1.6), ground);
   add('igloo', 'igloo, snow house, ice, arctic, eskimo, winter, shelter',
-    shape('M2.5 20V16C2.5 10.5 6.75 6.25 12 6.25S21.5 10.5 21.5 16V20Z', [door(8.5, 15.5, 16.5), B(3, 13.25, 21, 14.5, .1), box(11.4, 7, 12.6, 13.5)]),
-    draw('M3 13.75H21M12 6.25V12.25M7.25 13.75V17M16.75 13.75V17'), doorLine(8.5, 15.5, 16.5), fill('M10.25 20.5V16.5C10.25 14.5 13.75 14.5 13.75 16.5V20.5Z'), ground);
+    shape('M2.5 21.25A9.5 14.5 0 0 1 21.5 21.25Z', [
+      'M9.25 22.5V18.5A2.75 2.75 0 0 1 14.75 18.5V22.5Z',
+      box(3, 11.2, 21, 12.3), box(11.45, 5.5, 12.55, 11.8),
+      box(1.5, 15.95, 10.6, 17.05), box(13.4, 15.95, 22.5, 17.05),
+      box(5.325, 16.5, 6.425, 22.5), box(17.575, 16.5, 18.675, 22.5)]),
+    draw((s, b) => 'M4.823 11.75H19.177M12 6.75V11.75M3.024 16.5H10.113M13.887 16.5H20.976' + (b ? '' : 'M5.875 16.5V21.25M18.125 16.5V21.25')),
+    draw('M9.25 21.25V18.5A2.75 2.75 0 0 1 14.75 18.5V21.25'),
+    fill('M10.4 21.25V18.5A1.6 1.6 0 0 1 13.6 18.5V21.25Z'),
+    S('M2.5 21.25H21.5', 2, 1.75));
   add('cabin', 'cabin, log cabin, cottage, hut, lodge, wood, retreat',
     body([[4.5, 21.25], [4.5, 10], [12, 4], [19.5, 10], [19.5, 21.25]], [box(5.25, 13, 9, 14.25), box(15, 13, 18.75, 14.25), box(5.25, 17, 9, 18.25), box(15, 17, 18.75, 18.25), B(10, 13, 14, 22, .5)]),
     draw('M4.5 13.5H9.5M14.5 13.5H19.5M4.5 17.5H9.5M14.5 17.5H19.5M9.75 21.25V13H14.25V21.25'),
@@ -20182,7 +20199,8 @@ const OwnC = (() => {
     const head = 'M12 2.5C17 2.5 19.5 5.5 19 9.5C18.5 13.5 15.5 15.5 12 15.5C8.5 15.5 5.5 13.5 5 9.5C4.5 5.5 7 2.5 12 2.5Z';
     nat('rose', 'rose, flower, love, romance, valentine, bloom, gift, red',
       body(head, { holes: 'M12 5C15 5 16.75 6.75 16.5 9C16.25 11.25 13.5 12.25 11.75 11C10.25 10 10.5 8 12.25 7.75C13.25 7.75 13.75 8.75 13.25 9.25L14 10C15.5 9 15 6.5 12.25 6.5C9.5 6.75 8.75 9.5 10.5 11.75L9.75 12.5C7 10 7.5 5.25 12 5Z' }),
-      ln('M13 9C13.75 7.5 11 7.25 10.75 9C10.5 11.25 14.75 11.75 15.75 9C16.5 6.5 14 4.75 11.5 5.25C8 6 7.25 10 10 12.5'), ln('M5.25 8C6 12 8.5 13.5 12 15.5'),
+      ln((s, b) => b ? 'M10 7C9 12 14.8 12.4 14.2 7.4' : 'M13 9C13.75 7.5 11 7.25 10.75 9C10.5 11.25 14.75 11.75 15.75 9C16.5 6.5 14 4.75 11.5 5.25C8 6 7.25 10 10 12.5'),
+      ln((s, b) => b ? '' : 'M5.25 8C6 12 8.5 13.5 12 15.5'),
       stem('M12 16V22.5', 2), body(leaf(12, 20, 19.5, 17.5), { tone: 2, grow: .6 }), body(leaf(12, 20.5, 5, 18), { tone: 2, grow: .6 }));
   }
   {
@@ -20686,13 +20704,10 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       body('M10 7.5C11.25 4.5 13.5 2.75 16.5 2.75C19 2.75 20 3 21 2.75C21 4 21.5 5.25 21.5 7.75C21.5 11.5 19 15 16.25 15.75C16.25 11.25 13.75 8.25 10 7.5Z', { tone: 2, grow: .6 }));
   }
   {
-    const cut = [0, 1, 2, 3, 4, 5].map(i => {
-      const a = i * 60, p = polar(0, 0, 1, a + 8), q = polar(0, 0, 1, a + 52), m = polar(0, 0, 1, a + 30);
-      return `M${n(12 + m[0] * 1.6)} ${n(9.25 + m[1] * .9)}L${n(12 + p[0] * 7.25)} ${n(9.25 + p[1] * 3.5)}A7.25 3.5 0 0 1 ${n(12 + q[0] * 7.25)} ${n(9.25 + q[1] * 3.5)}Z`;
-    }).join('');
+    const cut = [0, 1, 2, 3, 4, 5].map(i => wedge(12, 12, 7, i * 60, i * 60 + 60, 1.2)).join('');
     nat('grapefruit', 'grapefruit, citrus, half, breakfast, pink, fruit, diet, juice',
-      body('M2.5 9.25C2.5 6.25 6.75 4 12 4C17.25 4 21.5 6.25 21.5 9.25C21.5 16 17.25 20.5 12 20.5C6.75 20.5 2.5 16 2.5 9.25Z', { holes: cut }),
-      ln(E(12, 9.25, 9.5, 5.25)), ln((s, b) => b ? 'M8 8L16 10.5M16 8L8 10.5' : ring(6, 0, 0, 1).map(([x, y]) => L([12, 9.25], [n(12 + x * 7), n(9.25 + y * 3.25)])).join('')));
+      body(C(12, 12, 9.5), { holes: cut }),
+      ln((s, b) => (b ? '' : C(12, 12, 7)) + ring(6, 12, 12, b ? 9.5 : 7).map(p => L([12, 12], p)).join('')));
   }
   nat('banana', 'banana, fruit, yellow, potassium, snack, food, tropical, peel',
     body('M16.5 2.5H19.25L19 5.75C21.75 10 21.25 15.75 16.75 19.25C12.75 22.25 7 22 2.75 19.75C2.25 18.5 2.75 18 4 18C9 18 12.25 16.5 14.25 13.75C16 11.25 17 8.75 16.75 6Z', { holes: 'M18.25 8C19 12.5 14 19 6 19.5C12 17.5 16.5 13.5 18.25 8Z', grow: 1 }),
@@ -20797,10 +20812,15 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       stem('M12 6Q11.75 3.5 13.5 2', 2), body('M12 5C10.5 2.25 7.5 2 5 3C6.5 5.75 9.5 6.5 12 5Z', { tone: 2, grow: .6 }));
   }
   {
-    const pts = ring(10, 12, 12.75, 1, -90).map(([x, y], i) => { const r = i % 2 ? 4.75 : 10.25; return [n(12 + (x - 12) * r), n(12.75 + (y - 12.75) * r), i % 2 ? 1 : 2.5]; });
-    const inner = ring(5, 12, 12.75, 5.5, -90), seeds = ring(5, 12, 12.75, 2.75, -54);
+    const rIn = 5.25, rOut = 10.5, kIn = 1, kOut = 2.5, cy = 12.75;
+    const pts = Array.from({ length: 10 }, (_, i) => { const p = polar(12, cy, i % 2 ? rIn : rOut, -90 + i * 36); return [p[0], p[1], i % 2 ? kIn : kOut]; });
+    const segLen = Math.hypot(rOut * Math.sin(Math.PI / 5), rOut * Math.cos(Math.PI / 5) - rIn);
+    const rMeet = rIn + .5 * (kIn / segLen) * (rOut * Math.cos(Math.PI / 5) - rIn);
+    const inner = ring(5, 12, cy, rMeet, -54), cutEnds = ring(5, 12, cy, rMeet + 1.5, -54);
     nat('star-fruit', 'star fruit, carambola, tropical, slice, exotic, fruit, cut, yellow',
-      body(P(pts, 1), { holes: holes(seeds, .9) }), dots(seeds, .8), ln((s, b) => b ? '' : inner.map(p => L([12, 12.75], p)).join('')));
+      body(P(pts, 1), { holes: cutEnds.map(p => slot([[12, cy], p], 1.1)).join('') }),
+      ln((s, b) => b ? '' : inner.map(p => L([12, cy], p)).join('')),
+      { style: 'line', fill: (s, b) => b ? C(12, cy, 1.1) : '', tone: 2 });
   }
   nat('persimmon', 'persimmon, kaki, sharon fruit, fruit, autumn, orange, sweet, food',
     body('M12 9C15.5 7 21.5 8.5 21.5 14C21.5 19.25 17.25 21.25 12 21.25C6.75 21.25 2.5 19.25 2.5 14C2.5 8.5 8.5 7 12 9Z', { holes: 'M12 12.75C8.75 13.25 6.5 11.25 5.75 10H18.25C17.5 11.25 15.25 13.25 12 12.75Z' }),
@@ -21157,9 +21177,14 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
   add('window', 'window, glass, pane, frame, view, home, house',
     R(4, 2.75, 20, 18.5, 1.5, [box(6, 4.75, 11.25, 10), box(12.75, 4.75, 18, 10), box(6, 11.5, 11.25, 16.5), box(12.75, 11.5, 18, 16.5)]),
     draw('M12 2.75V18.5M4 10.75H20'), S('M2.5 20.75H21.5'));
-  add('stairs', 'stairs, staircase, steps, floor, climb, upstairs, building',
-    poly([[2.5, 21.5], [2.5, 16.75], [7.25, 16.75], [7.25, 12], [12, 12], [12, 7.25], [16.75, 7.25], [16.75, 2.5], [21.5, 2.5], [21.5, 21.5]], .25),
-    S('M3.25 16.75H6.5M8 12H11.25M12.75 7.25H16M17.5 2.5H20.75'));
+  {
+    const steps = Q([[2.5, 21.5], [2.5, 16.75], [7.25, 16.75], [7.25, 12], [12, 12], [12, 7.25], [16.75, 7.25], [16.75, 2.5], [21.5, 2.5], [21.5, 21.5]], .25);
+    const band = P([[1.75, 16], [6.5, 16], [6.5, 11.25], [11.25, 11.25], [11.25, 6.5], [16, 6.5], [16, 1.75], [22.25, 1.75],
+      [22.25, 3.75], [18, 3.75], [18, 8.5], [13.25, 8.5], [13.25, 13.25], [8.5, 13.25], [8.5, 18], [1.75, 18]]);
+    add('stairs', 'stairs, staircase, steps, floor, climb, upstairs, building',
+      shape(steps),
+      { tone: 2, style: 'solid', tones: ['duotone'], solid: band, body: steps, rim: 1.5 });
+  }
   add('elevator', 'elevator, lift, floor, building, up, down, access',
     R(4, 7.25, 20, 21.5, 1, [box(11.4, 9.5, 12.6, 21), box(6.25, 9.5, 9, 21), box(15, 9.5, 17.75, 21)]),
     draw('M7 21.5V10H17V21.5M12 10V21.5'), fill(box(6.75, 10, 8.5, 20.5) + box(15.5, 10, 17.25, 20.5)),
@@ -21684,17 +21709,19 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     'M12 2C7.5 2 5.25 5 5.25 8.5C3.75 9.25 3.75 11 5 11.75C4 13 4.75 15 7 15C8.25 15 9 14 8.25 13C9.25 11.5 7.5 10.5 8 9C10 9 11.25 7.75 12 6.5C12.75 7.75 14 9 16 9C16.5 10.5 14.75 11.5 15.75 13C15 14 15.75 15 17 15C19.25 15 20 13 19 11.75C20.25 11 20.25 9.25 18.75 8.5C18.75 5 16.5 2 12 2Z', undefined,
     [stroke([[10, 16.5], [11, 21.5]], 1.2), stroke([[14, 16.5], [13, 21.5]], 1.2)], [], 7);
   {
-    const face = 'M7.5 10V10.5C7.5 13 9.5 15 12 15S16.5 13 16.5 10.5V10Z';
-    const straps = [[[8.5, 10], [9.93, 14.5]], [[15.5, 10], [14.07, 14.5]]];
-    const features = C(10, 12.25, .9) + C(14, 12.25, .9);
-    const dome = 'M5 10C5 5.5 8 2.5 12 2.5S19 5.5 19 10Z';
+    const helmet = 'M5 9A7 6.5 0 0 1 19 9Z';
+    const face = 'M7.5 9V11.5A4.5 4.5 0 0 0 16.5 11.5V9Z';
+    const faceS = 'M7.5 10.65V11.5A4.5 4.5 0 0 0 16.5 11.5V10.65Z';
+    const eyesHole = C(10.6, 12.5, .85) + C(13.4, 12.5, .85);
+    const shouldersOpen = 'M3.25 21.5C3.25 19.5 6.5 18.5 12 18.5S20.75 19.5 20.75 21.5';
+    const shouldersL = shouldersOpen + 'Z';
+    const shouldersS = 'M2.5 22C2.5 19.5 6 18 12 18S21.5 19.5 21.5 22Z';
     add('soldier', 'soldier, army, military, helmet, troop, defence',
-      shape(face, join('M7.5 11.6H16.5C16.25 13.75 14.5 15.25 12 15.25S7.75 13.75 7.5 11.6Z', features)),
-      marked(shoulders, shouldersS, spot(16, 19.25, 1.25)),
-      strong(dome), { style: 'solid', solid: dome, width: 1.5, tone: 2 }, S('M3.75 10H20.25', 2, 1.75),
-      { style: 'line', fill: (s, b) => C(10.75, 12.25, b ? .9 : .7) + C(13.25, 12.25, b ? .9 : .7), tone: 2 },
-      { line: (s, b) => b ? '' : straps.map(l => path(l)).join(''), tone: 2 },
-      { style: 'solid', tones: ['duotone'], tone: 2, solid: features });
+      shape(face, join(faceS, eyesHole)),
+      { line: (s, b) => b ? shouldersOpen : shouldersL, body: shouldersL, solid: shouldersS, tone: 1 },
+      strong(helmet), { style: 'solid', solid: helmet, width: 1.5, tone: 2 }, S('M3.75 9H20.25', 2, 1.75),
+      { style: 'line', fill: C(10.6, 12.5, .7) + C(13.4, 12.5, .7), tone: 2 },
+      { style: 'solid', tones: ['duotone'], tone: 2, solid: eyesHole });
   }
   {
     const beard = 'M8 9.5Q12 12 16 9.5V11C16 14 14 15.5 12 15.5S8 14 8 11Z';
@@ -23226,10 +23253,19 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     draw(B(8.25, 10.25, 15.75, 13.75, 1.75)), ring(12, 12, 1.1), pip(4.75, 12), pip(19.25, 12));
   add('nail', 'nail, pin, hardware, hammer, carpentry, fix, metal',
     T([[-9, -4.5], [-6, -4.5], [-6, 4.5], [-9, 4.5]], .75, [], 2), T([[-6, -1.9], [7, -1.9], [11.5, 0], [7, 1.9], [-6, 1.9]], .25));
-  add('screw', 'screw, hardware, thread, fastener, fix, metal, diy',
-    poly([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75, [box(9.5, 3.9, 14.5, 5.1)], 2), draw('M10 4.5H14'),
-    poly([[9.75, 7], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17]], .25),
-    S('M7.75 11L16.25 9M7.75 14.5L16.25 12.5M7.75 18L16.25 16', 2, 1.5));
+  {
+    const shaft = Q([[9.75, 7], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17]], .25);
+    const threads = [[[9.75, 11.1], [14.25, 10.1]], [[9.75, 14.7], [14.25, 13.7]], [[10.4, 18.16], [14.25, 17.3]]];
+    const threadCuts = threads.map(([a, b]) => {
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / len * 1.4, dy = (b[1] - a[1]) / len * 1.4;
+      return slot([[a[0] - dx, a[1] - dy], [b[0] + dx, b[1] + dy]], 1.1);
+    });
+    add('screw', 'screw, hardware, thread, fastener, fix, metal, diy',
+      poly([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75, [box(9.5, 3.9, 14.5, 5.1)], 2), draw('M10 4.5H14'),
+      shape(shaft, threadCuts),
+      draw(threads.map(([a, b]) => L(a, b)).join('')),
+      { solid: threadCuts.join(''), body: shaft, rim: 1.5, style: 'solid', tone: 2, tones: ['duotone'] });
+  }
   const hex = (x, y, r) => sharp => P([0, 1, 2, 3, 4, 5].map(i => [n(x + r * Math.cos(i * Math.PI / 3)), n(y + r * Math.sin(i * Math.PI / 3))]), sharp ? 0 : 1);
   add('bolt-nut', 'bolt, nut, hardware, fastener, mechanic, assembly, hex',
     shape(hex(7, 7, 5), [C(7, 7, 2)], 2), draw(C(7, 7, 1.75)),
@@ -23360,10 +23396,11 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
 
   /* A body whose bottom edge arches over its wheels. pts run from the rear bottom over the top to the front bottom. */
   const veh = (pts, { xs = [7, 17], y = 17, r = 2, rad = 1.5, holes = [], tone = 1 } = {}) => {
-    const out = R => sharp => P(pts, sharp ? 0 : rad, false) +
-      [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('') + 'Z';
-    /* In bold the arches are wider, so that a gap stays round each wheel, which stays centred on the lower edge. */
-    const line = (sharp, bold) => out(bold ? 4.6 : r + 1.75)(sharp);
+    const out = (R, flat) => sharp => P(pts, sharp ? 0 : rad, false) +
+      (flat ? `L${n(xs[xs.length - 1] + R)} ${y}A${R} ${R} 0 0 0 ${n(xs[xs.length - 1])} ${n(y - R)}L${n(xs[0])} ${n(y - R)}A${R} ${R} 0 0 0 ${n(xs[0] - R)} ${y}`
+        : [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('')) + 'Z';
+    /* In bold the arches are wider, so that a gap stays round each wheel, and the lower edge runs straight between them. */
+    const line = (sharp, bold) => out(bold ? 4.6 : r + 1.75, bold)(sharp);
     return [{ line, body: line, solid: join(out(r + 2.25), ...holes), tone }, { solid: out(r + 2.25), width: 1.5, tone },
       xs.map(x => [{ line: (sharp, bold) => bold ? '' : C(x, y, r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 },
         { fill: (sharp, bold) => bold ? C(x, y, 2.6) : '', tone: 2 }])];
@@ -23387,11 +23424,11 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
   add('ambulance', 'ambulance, emergency, medical, hospital, rescue, paramedic, vehicle',
     veh([[2.25, 17], [2.25, 6], [14.5, 6], [14.5, 9], [18, 9], [21.75, 13], [21.75, 17]],
       { holes: [plus(8, 10.25, .9, 2.4), Q([[15.75, 10.75], [17.25, 10.75], [19.25, 13], [15.75, 13]], .5)] }),
-    { fill: plus(8, 10.25, .75, 2.5), tone: 2, style: 'line' }, lines('M14.5 9V13H21'), shape(B(5.75, 3, 10.25, 6, 1), [], 2));
+    { fill: plus(8, 10.25, .75, 2.5), tone: 2, style: 'line' }, lines('M14.5 9V13H21', 'M14.5 9V12.4H21.19'), shape(B(5.75, 3, 10.25, 6, 1), [], 2));
   add('fire-truck', 'fire truck, fire engine, ladder, emergency, rescue, firefighter, vehicle',
     veh([[2.25, 17], [2.25, 10.5], [13.5, 10.5], [13.5, 7], [19.5, 7], [21.75, 12], [21.75, 17]],
       { holes: [Q([[15.25, 8.75], [18.25, 8.75], [19.5, 11.5], [15.25, 11.5]], .5)] }),
-    lines('M15 11.5H20M13.5 10.5V13'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
+    lines('M15 11.5H20M13.5 10.5V13', 'M15 11.5H20M13.5 10.5V12.4'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
   add('van', 'van, delivery, minivan, vehicle, courier, transport, cargo',
     veh([[2.25, 17], [2.25, 6.5], [15.5, 6.5], [21.75, 13], [21.75, 17]],
       { rad: 2.5, holes: [Q([[13.25, 8.5], [15.25, 8.5], [18.5, 12], [13.25, 12]], .75), B(9.75, 8.5, 11.25, 14.5, .5)] }),
@@ -23399,7 +23436,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
   add('truck', 'truck, lorry, cargo, freight, haul, delivery, transport',
     veh([[2.25, 17], [2.25, 4.75], [13.75, 4.75], [13.75, 8.5], [18.5, 8.5], [21.75, 13], [21.75, 17]],
       { rad: 1, holes: [box(13.25, 8.5, 14.5, 15), Q([[16, 10.25], [17.75, 10.25], [19.5, 12.75], [16, 12.75]], .5)] }),
-    lines('M13.75 8.5V15.13M16.5 12.75H21', 'M13.75 8.5V15'));
+    lines('M13.75 8.5V15.13M16.5 12.75H21', 'M13.75 8.5V12.4'));
   const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 10.5, .5));
   add('bus', 'bus, coach, public transport, transit, commute, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [21.75, 5.5], [21.75, 17]], { rad: 2.5, holes: panes }),
@@ -23900,10 +23937,10 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       dots(pores, .9), body(C(16.75, 16.75, 4.75), { holes: holes(seeds, .95), tone: 2, grow: .6 }), dots(seeds, .85));
   }
   nat('zucchini', 'zucchini, courgette, vegetable, squash, green, marrow, cooking, food',
-    body(rot('M3.5 10.25C7 9.75 9 9.75 13 8.75C17.5 7.5 22 8.5 22 12C22 15.5 17.5 16.5 13 15.25C9 14.25 7 14.25 3.5 13.75C2.25 13.25 2.25 10.75 3.5 10.25Z', -40),
-      { holes: rot('M6 11.5C11 11.5 14 9.75 19 10.5C14 10.75 11 12.5 6 12.5Z', -40) + rot('M7 13C11 13.25 14 14 18.5 13.5C14 15 11 14 7 13Z', -40) }),
-    ln((s, b) => rot(b ? 'M7 12C11 12 14 11 18 11.5' : 'M5.5 12C11 12 14 10 19.5 10.75M6.5 13C11 13 14 14.25 19 13.5', -40)),
-    body(rot('M3 10.25L.75 10.5L.75 13.5L3 13.75Z', -40), { tone: 2, grow: .8 }));
+    body('M5.347 13.977A17 17 0 0 1 15.103 5.791A4 4 0 0 1 17.574 13.399A9 9 0 0 0 12.41 17.733A4 4 0 0 1 5.347 13.977Z',
+      { holes: 'M8.585 13.407A14.55 14.55 0 0 1 10.067 11.67L10.845 12.448A13.45 13.45 0 0 0 9.475 14.053ZM13.158 11.678A12.55 12.55 0 0 1 14.855 10.679L15.337 11.667A11.45 11.45 0 0 0 13.788 12.58Z' }),
+    ln((s, b) => b ? '' : 'M9.03 13.73A14 14 0 0 1 10.456 12.059M13.473 12.129A12 12 0 0 1 15.096 11.173'),
+    body('M5.726 18.318L3.735 18.472L3.179 16.76L4.88 15.715Z', { tone: 2, grow: .6 }));
   nat('eggplant', 'eggplant, aubergine, brinjal, vegetable, purple, cooking, food, emoji',
     body('M14.5 7.5C17.5 9 20 12.5 18.5 16.5C16.5 21.5 10 23 5.75 20.25C2 17.5 2.75 13 6.5 12.25C9.5 11.75 10.5 10.5 11.5 8.75C12.25 7.5 13.25 7 14.5 7.5Z', { holes: 'M5.25 16C5.25 18 6.75 19.5 9 20C7.5 19 6.75 17.75 6.75 16Z' }),
     body('M10.5 8.5C11 5.5 13.5 4 16 5C18.75 5.5 20 8 19.5 11.5L17 9.5L15.5 12L14.5 8.5L12.5 10.5Z', { tone: 2, grow: .8 }), stem('M16.5 5.5Q18 3 21 2.5', 2.5));
@@ -25259,15 +25296,15 @@ const own26 = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
   });
 }
 {
-  /* trademark: geometric sans T and M, no enclosing circle */
-  const t = 'M2.5 3 H8.5 V6.6 H7.2 V21 H3.8 V6.6 H2.5 Z';
-  const m = 'M12.2 3 H15.6 L16.85 6.09 L18.1 3 H21.5 V21 H18.1 V11.41 L16.85 14.49 L15.6 11.41 V21 H12.2 Z';
+  /* trademark: single-line sans T and M, no enclosing circle */
+  const t = 'M2.5 5.5H8M5.25 5.5V18.5';
+  const m = 'M11.75 18.5V5.5L16.5 11.5L21.25 5.5V18.5';
   icon({
     name: 'trademark', src: 'own',
     keys: 'trademark, brand, legal, letters, t, m, sign, mark, symbol',
     parts: [
-      { line: t, body: t, solid: t },
-      { line: m, body: m, solid: m, tone: 2 }
+      { line: t, solid: t, width: 2.5 },
+      { line: m, solid: m, width: 2.5, tone: 2 }
     ]
   });
 }
@@ -25437,9 +25474,13 @@ const X7B = (() => {
   add('party-hat', 'party hat, birthday, cone hat, celebration, fun, event, cap, anniversary',
     B(pg([[12, 5], [19.5, 21.5], [4.5, 21.5]], 1), ln([[9.4, 12.5], [15.8, 15.2]], 1.3), ln([[7.5, 17], [13.5, 20]], 1.3)),
     B(C(12, 3.8, 2.3)));
-  const burst = (x, y, a, b, k) => Array.from({ length: k }, (_, i) => S(P([arc(x, y, a, a, i * 360 / k, 0, 1)[0], arc(x, y, b, b, i * 360 / k, 0, 1)[0]].map(p => p.map(n)), 0, false), 1.6));
+  const rays = (x, y, a, b, k, start) => Array.from({ length: k }, (_, i) => {
+    const t = (start + i * 360 / k) * Math.PI / 180;
+    return L([n(x + a * Math.cos(t)), n(y + a * Math.sin(t))], [n(x + b * Math.cos(t)), n(y + b * Math.sin(t))]);
+  }).join('');
   add('fireworks', 'fireworks, celebration, new year, festival, sparks, diwali, show, explosion',
-    ...burst(9, 9, 3.4, 7, 8), ...burst(17.5, 17.5, 2.6, 4.5, 8), B(C(9, 9, 1.6)), B(C(17.5, 17.5, 1)));
+    { ...S((s, b) => rays(9.5, 9.5, 3, 7, b ? 6 : 8, b ? 15 : 22.5), 1.2), free: true },
+    { ...S((s, b) => rays(18, 18, 2, 4, b ? 6 : 8, b ? 15 : 22.5), 1.2), tone: 1, free: true });
   add('firework-rocket', 'firework rocket, cracker, launch, new year, diwali, festival, sparkler, celebration',
     B(pg([[15, 2], [21.5, 2.5], [22, 9]], .6)),
     B(pg([[13.8, 4.2], [19.8, 10.2], [13.5, 16.5], [7.5, 10.5]], .8), ln([[11.5, 8.5], [15.5, 12.5]], 1.2)),
@@ -25475,7 +25516,9 @@ const X7B = (() => {
   const brackets = [[[2, 7], [2, 2], [7, 2]], [[17, 2], [22, 2], [22, 7]], [[22, 17], [22, 22], [17, 22]], [[7, 22], [2, 22], [2, 17]]]
     .map(p => S(P(p.map(([x, y]) => [x < 12 ? x + .3 : x - .3, y < 12 ? y + .3 : y - .3]), .8, false), 2));
   add('fingerprint-scan', 'fingerprint scan, biometric, touch id, authentication, identity, unlock, security, scanner', ...brackets,
-    S('M7 14.5V11A5 5 0 0 1 17 11V13', 1.5), S('M9.5 17V11A2.5 2.5 0 0 1 14.5 11V14Q14.500 16.500 16 17.5', 1.5), S('M12 11V15Q12 17 13 18', 1.5));
+    S((s, b) => b ? 'M6.2 16V12A5.8 5.8 0 0 1 17.8 12V14.5' : 'M7 14.5V11A5 5 0 0 1 17 11V13', 1.5),
+    S((s, b) => b ? 'M9.9 17V12A2.1 2.1 0 0 1 14.1 12V15.5' : 'M9.5 17V11A2.5 2.5 0 0 1 14.5 11V14Q14.500 16.500 16 17.5', 1.5),
+    S((s, b) => b ? '' : 'M12 11V15Q12 17 13 18', 1.5));
   add('iris-scan', 'iris scan, eye scan, retina, biometric, face id, authentication, identity, security', ...brackets,
     B('M4.5 12Q7.5 6 12 6T19.5 12Q16.5 18 12 18T4.5 12Z', D((s, b) => b ? '' : C(12, 12, 2.6), C(12, 12, 3.15) + C(12, 12, 2.05))),
     { tone: 2, style: 'line', fill: (s, b) => b ? C(12, 12, 2) : '' });
@@ -25498,10 +25541,23 @@ const X7B = (() => {
   add('smoke-detector', 'smoke detector, smoke alarm, sensor, fire safety, ceiling, home safety, warning, detector',
     SL([2, 3], [22, 3]), B('M4 3H20V6Q20 9.500 16 11H8Q4 9.500 4 6Z', ln([[6.5, 6.5], [17.5, 6.5]], 1.2), dot(12, 9, .9)),
     S('M8 21.500Q5.500 19.500 8 17.500T8 14', 1.5), S('M13 21.500Q10.500 19.500 13 17.500T13 14', 1.5), S('M18 21.500Q15.500 19.500 18 17.500T18 14', 1.5));
-  add('emergency-exit', 'emergency exit, fire exit, way out, escape, evacuation, running, door, safety sign',
-    B(bx(2, 3, 22, 21, 2), dot(10.5, 7, 1.7),
-      win(pg([[8, 9.3], [11.8, 9.3], [13.3, 11.5], [15, 11.8], [14.8, 13.4], [12.2, 13], [11.6, 12.2], [10.8, 14], [12.8, 15.8], [12.2, 19], [10.6, 18.7], [11, 16.5], [9.2, 15], [8, 17.3], [4.8, 17.8], [4.6, 16.2], [6.9, 15.800], [9, 11], [8, 11], [7, 13], [5.6, 12.4], [6.8, 9.800]], .2)),
-      win(pg([[15.5, 7], [18, 7], [18, 5.5], [20.3, 8], [18, 10.5], [18, 9], [15.5, 9]], .2))));
+  {
+    const door = bx(2, 3, 22, 21, 2), head = dot(10.5, 7, 1.7);
+    const runner = win(pg([[8, 9.3], [11.8, 9.3], [13.3, 11.5], [15, 11.8], [14.8, 13.4], [12.2, 13], [11.6, 12.2], [10.8, 14], [12.8, 15.8], [12.2, 19], [10.6, 18.7], [11, 16.5], [9.2, 15], [8, 17.3], [4.8, 17.8], [4.6, 16.2], [6.9, 15.800], [9, 11], [8, 11], [7, 13], [5.6, 12.4], [6.8, 9.800]], .2));
+    const arrow = win(pg([[15.5, 7], [18, 7], [18, 5.5], [20.3, 8], [18, 10.5], [18, 9], [15.5, 9]], .2));
+    const boldFrame = s => P([[20, 3], [2.5, 3], [2.5, 21], [20, 21]], s ? 0 : 2, false);
+    const boldBody = s => box(2.5, 3, 20, 21, s ? 0 : 2);
+    const boldMan = s => C(10.5, 7.2, 1.65) + P([[8.4, 10.1], [11.6, 10.1], [14.3, 12.1], [13.5, 13.4], [11.3, 12], [10.6, 13.9], [13, 15.4], [12.3, 18.5], [10.6, 18.2], [11, 16], [9.2, 14.6], [7.8, 17.2], [5.1, 17.4], [5, 15.8], [6.9, 15.6], [8.2, 12.2], [6.7, 13.2], [5.6, 12.1]], s ? 0 : .2);
+    const boldArrow = s => P([[15.6, 7.6], [18, 7.6], [18, 6.1], [20.6, 8.6], [18, 11.1], [18, 9.6], [15.6, 9.6]], s ? 0 : .2);
+    add('emergency-exit', 'emergency exit, fire exit, way out, escape, evacuation, running, door, safety sign',
+      { line: (s, b) => b ? boldFrame(s) : door(s), body: (s, b) => b ? boldBody(s) : door(s), solid: door, cuts: [head, runner, arrow].map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', fill: (s, b) => b ? boldMan(s) : head.fill },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: head.hole },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : runner.line(s) },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: runner.hole },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : arrow.line(s), fill: (s, b) => b ? boldArrow(s) : '' },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: arrow.hole });
+  }
   add('life-buoy', 'life buoy, life ring, lifesaver, rescue, help, support, swimming, sea safety',
     B(C(12, 12, 10) + C(12, 12, 4.5), ...[45, 135, 225, 315].map(a => ln([arc(12, 12, 5.6, 5.6, a, a, 1)[0], arc(12, 12, 8.9, 8.9, a, a, 1)[0]].map(p => p.map(n)), 2.4))));
   add('life-jacket', 'life jacket, life vest, flotation, boat safety, swimming, rescue, water, buoyancy',
@@ -25513,21 +25569,65 @@ const X7B = (() => {
       ln([[5, 14.5], [19, 14.5]], 1.4), ln([[5, 18], [19, 18]], 1.4), ln([[12, 12], [12, 13]], 1)));
 
   /* Two cuffs, each one ring, their locks and a short chain. Duo: one cuff is the soft part. */
-  const cuff = (x, tone) => ({ tone, line: C(x, 15.5, 4.5), body: C(x, 15.5, 4.5), solid: C(x, 15.5, 4.5), width: 2.6 });
-  const lock = (x, tone) => ({ tone, line: bx(x - 2, 7.5, x + 2, 11, .5), solid: bx(x - 2, 7.5, x + 2, 11, .5) });
+  const cuff = (x, tone) => ({
+    tone,
+    line: (s, b) => C(x + (b ? (x < 12 ? -.5 : .5) : 0), b ? 16 : 15.5, b ? 3.9 : 4.5),
+    body: (s, b) => C(x + (b ? (x < 12 ? -.5 : .5) : 0), b ? 16 : 15.5, b ? 3.9 : 4.5),
+    solid: C(x, 15.5, 4.5),
+    width: 2.6
+  });
+  const lock = (x, tone) => ({
+    tone,
+    line: (s, b) => b ? '' : bx(x - 2, 7.5, x + 2, 11, .5)(s),
+    solid: bx(x - 2, 7.5, x + 2, 11, .5)
+  });
   add('handcuffs', 'handcuffs, arrest, police, crime, custody, restraint, law enforcement, shackles',
     cuff(6.5, 1), lock(6.5, 1), cuff(17.5, 2), lock(17.5, 2),
-    S('M6.5 7.5Q6.5 4.5 9.75 4.5M17.5 7.5Q17.5 4.5 14.25 4.5' + C(12, 4.5, 2.25), 1.6));
+    S((s, b) => b
+      ? C(7.8, 5.8, 2.05) + C(16.2, 5.8, 2.05) + 'M6 12.1L7.237 7.771M18 12.1L16.763 7.771M9.85 5.8H14.15'
+      : 'M6.5 7.5Q6.5 4.5 9.75 4.5M17.5 7.5Q17.5 4.5 14.25 4.5' + C(12, 4.5, 2.25), 1.6));
   add('gavel', 'gavel, judge, court, law, justice, auction, verdict, hammer',
     B(pg([[10, 2], [19.5, 11.5], [16, 15], [6.5, 5.500]], 1), ln([[14.8, 4.5], [9, 10.3]], 1)),
     B(seg([[10.5, 10.5], [3.2, 17.8]], 2.6)), B(bx(10.5, 18.5, 21.5, 21.8, 1)));
-  add('firewall', 'firewall, network security, protection, brick wall, defence, cyber, block, filter',
-    B(bx(2, 8, 22, 21.5, 1), ln([[3, 12.5], [21, 12.5]], 1), ln([[3, 17], [21, 17]], 1), ln([[9, 9], [9, 11.5]], 1), ln([[15, 9], [15, 11.5]], 1),
-      ln([[6, 13.5], [6, 16]], 1), ln([[12, 13.5], [12, 16]], 1), ln([[18, 13.5], [18, 16]], 1), ln([[9, 18], [9, 20.5]], 1), ln([[15, 18], [15, 20.5]], 1)),
-    B('M12.500 1.500C13 3.500 15.500 4 15 6H9C8.500 4.500 9.500 3.500 10 3C10 4 10.500 4.500 11 4.500C10.800 3 11.500 2 12.500 1.5Z'));
-  add('two-factor', 'two factor authentication, 2fa, otp, verification code, phone security, login, mfa, passcode',
-    B(bx(5, 1.5, 19, 22.5, 2.5), ln([[10, 4], [14, 4]], 1), win(bx(8.5, 11, 15.5, 16, .8)), ln(arc(12, 11, 2.2, 2.8, 180, 360), 1.3),
-      dot(8.8, 19.2, .9), dot(12, 19.2, .9), dot(15.2, 19.2, .9)));
+  {
+    const wall = bx(2, 8, 22, 21.5, 1);
+    const wallBold = bx(2, 9, 22, 21, 1);
+    const mortar = [ln([[3, 12.5], [21, 12.5]], 1), ln([[3, 17], [21, 17]], 1), ln([[9, 9], [9, 11.5]], 1), ln([[15, 9], [15, 11.5]], 1),
+      ln([[6, 13.5], [6, 16]], 1), ln([[12, 13.5], [12, 16]], 1), ln([[18, 13.5], [18, 16]], 1), ln([[9, 18], [9, 20.5]], 1), ln([[15, 18], [15, 20.5]], 1)];
+    const mortarBold = 'M2 15H22M12 9V15M8.5 15V21M15.5 15V21';
+    const flame = 'M12.500 1.500C13 3.500 15.500 4 15 6H9C8.500 4.500 9.500 3.500 10 3C10 4 10.500 4.500 11 4.500C10.800 3 11.500 2 12.500 1.5Z';
+    const flameBold = 'M12.5 0.8C13.2 2.9 15.8 3.6 15.2 6.4H8.8C8.2 4.6 9.3 3.4 9.9 2.7C10 3.8 10.6 4.2 11.1 4.2C10.9 2.5 11.5 1.4 12.5 0.8Z';
+    add('firewall', 'firewall, network security, protection, brick wall, defence, cyber, block, filter',
+      { line: (s, b) => (b ? wallBold : wall)(s), body: (s, b) => (b ? wallBold : wall)(s), solid: wall, cuts: mortar.map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', line: (s, b) => b ? mortarBold : mortar[0].line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: mortar[0].hole },
+      ...mortar.slice(1).flatMap(c => [
+        { tone: 2, style: 'line', line: (s, b) => b ? '' : c.line },
+        { tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole }
+      ]),
+      { line: (s, b) => b ? '' : flame, body: (s, b) => b ? '' : flame, fill: (s, b) => b ? flameBold : '', solid: flame });
+  }
+  {
+    const phone = bx(5, 1.5, 19, 22.5, 2.5);
+    const spk = ln([[10, 4], [14, 4]], 1);
+    const body = win(bx(8.5, 11, 15.5, 16, .8));
+    const shackle = ln(arc(12, 11, 2.2, 2.8, 180, 360), 1.3);
+    const dots = [dot(8.8, 19.2, .9), dot(12, 19.2, .9), dot(15.2, 19.2, .9)];
+    const boldBody = s => box(8.2, 11.4, 15.8, 17.6, s ? 0 : .9);
+    const boldShackle = 'M9.6 12.2V10.2A2.4 2.4 0 0 1 14.4 10.2V12.2';
+    add('two-factor', 'two factor authentication, 2fa, otp, verification code, phone security, login, mfa, passcode',
+      { line: phone, body: phone, solid: phone, cuts: [spk, body, shackle, ...dots].map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : spk.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: spk.hole },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : body.line(s), fill: (s, b) => b ? boldBody(s) : '' },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: body.hole },
+      { tone: 2, style: 'line', line: (s, b) => b ? boldShackle : shackle.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: shackle.hole },
+      ...dots.flatMap(d => [
+        { tone: 2, style: 'line', fill: (s, b) => b ? '' : d.fill },
+        { tone: 3, tones: ['duotone'], style: 'solid', solid: d.hole }
+      ]));
+  }
   add('bug-shield', 'bug shield, antivirus, malware protection, security, threat, debugging, defence, software safety',
     B(shield, win('M12 8C14.200 8 15.200 9.800 15.200 12.500S14 17 12 17S8.800 15.200 8.800 12.500S9.800 8 12 8Z'),
       ln([[8, 12.5], [5.8, 12.5]], 1.1), ln([[16, 12.5], [18.2, 12.5]], 1.1), ln([[8.3, 10], [6.5, 8.3]], 1.1), ln([[15.7, 10], [17.5, 8.3]], 1.1),
@@ -25540,10 +25640,14 @@ const X7B = (() => {
     B('M7.500 9.800H16.500Q16.500 15 12 15T7.500 9.800Z', dot(10, 11.5, .8), dot(14, 11.5, .8)),
     B(pg([[3, 22], [5, 16], [8, 14], [12, 19], [16, 14], [19, 16], [21, 22]], 1), ln([[12, 20], [12, 21.5]], 1)));
   add('atom-science', 'atom, physics, science, nucleus, electrons, nuclear, chemistry, research',
-    ...[0, 60, 120].map(a => {
-      const t = a * Math.PI / 180, x = n(9.8 * Math.cos(t)), y = n(9.8 * Math.sin(t));
-      return S(`M${12 - x} ${12 - y}A9.800 4 ${a} 0 0 ${12 + x} ${12 + y}A9.800 4 ${a} 0 0 ${12 - x} ${12 - y}Z`, 1.5);
-    }), B(C(12, 12, 2.2)));
+    ...[0, 60, 120].map((a, i) => {
+      const orbit = (ang, rx, ry) => {
+        const t = ang * Math.PI / 180, x = n(rx * Math.cos(t)), y = n(rx * Math.sin(t));
+        return `M${12 - x} ${12 - y}A${rx} ${ry} ${ang} 0 0 ${12 + x} ${12 + y}A${rx} ${ry} ${ang} 0 0 ${12 - x} ${12 - y}Z`;
+      };
+      return S((s, b) => b ? (i < 2 ? orbit(i ? 135 : 45, 10.5, 4.6) : '') : orbit(a, 9.8, 4), 1.5);
+    }),
+    { line: (s, b) => b ? '' : C(12, 12, 2.2), body: (s, b) => b ? '' : C(12, 12, 2.2), fill: (s, b) => b ? C(12, 12, 1.9) : '', solid: C(12, 12, 2.2) });
   add('molecule', 'molecule, chemistry, compound, atoms, bonds, science, structure, dna lab',
     SL([10, 12], [6, 6]), SL([10, 12], [18.5, 8]), SL([10, 12], [14.5, 19]),
     B(C(10, 12, 3.8)), B(C(5.5, 5.5, 2.8)), B(C(18.8, 7.5, 2.8)), B(C(15, 19.3, 2.6)));
@@ -25570,20 +25674,31 @@ const X7B = (() => {
   add('heart-shape', 'heart, love, like, favourite, romance, shape, valentine, care',
     B('M12 21C6 16.5 2.5 12.8 2.5 8.6C2.5 5.5 4.8 3 7.6 3C9.5 3 11 4 12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'), half('M12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'));
   add('cross', 'cross, multiply, times, x mark, cancel, maths, wrong, symbol',
-    ...both([[3, 6], [6, 3], [12, 9], [18, 3], [21, 6], [15, 12], [21, 18], [18, 21], [12, 15], [6, 21], [3, 18], [9, 12]], .8));
+    ...both([[3, 6.5], [6.5, 3], [12, 8.5], [17.5, 3], [21, 6.5], [15.5, 12], [21, 17.5], [17.5, 21], [12, 15.5], [6.5, 21], [3, 17.5], [8.5, 12]], .8));
   add('asterisk', 'asterisk, star sign, footnote, wildcard, required, symbol, punctuation, typing',
-    ...both(Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-2.2, -1.9], [-1.6, -9.5], [1.6, -9.5], [2.2, -1.9]].slice(1, 3)
-      .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.8], a + 120, [12, 12])])), .5));
+    ...both(Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-1.9, -9.4], [1.9, -9.4]]
+      .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.2], a + 120, [12, 12])])), .5));
   add('at-sign', 'at sign, email, address, mention, username, symbol, at, mail',
     B(C(12, 12, 4)), S('M16 8V13.5Q16 16 18.5 16Q21.5 16 21.5 12A9.5 9.5 0 1 0 16.5 20.4', 2.2));
+  const amp = 'M19.5 21L8 8.8C6 6.5 6.8 3 10.3 3C13.8 3 14.8 6.8 12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5';
   add('ampersand', 'ampersand, and sign, symbol, punctuation, conjunction, typography, join, plus',
-    S('M19.5 21L8 8.8C6 6.5 6.8 3 10.3 3C13.8 3 14.8 6.8 12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5', 2.6));
+    { style: 'line', tone: 2, line: amp },
+    { style: 'solid', solid: amp, width: 2.6 },
+    { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M19.5 21L8 8.8M12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5', width: 2.6 });
+  const tile = s => box(3, 3, 21, 21, s ? 0 : 3.5);
+  const markDot = { style: 'line', tone: 2, fill: (s, b) => C(12, 20, b ? 1.75 : 1.25) };
   add('question', 'question mark, help, ask, unknown, query, punctuation, faq, support',
-    B(seg([[6.8, 8.2], ...arc(12, 8.2, 5.2, 5.2, 180, 380, 20), [13.2, 13.4], [12, 15], [12, 16.5]], 3.4)), F(C(12, 20.5, 2)));
+    { style: 'line', line: 'M7.5 8.25C7.5 5.5 9.5 3.5 12 3.5C14.75 3.5 16.5 5.25 16.5 7.75C16.5 11 12 11.5 12 15.25', body: tile },
+    markDot,
+    { style: 'solid', solid: seg([[6.8, 8.2], ...arc(12, 8.2, 5.2, 5.2, 180, 380, 20), [13.2, 13.4], [12, 15], [12, 16.5]], 3.4) },
+    { tone: 2, style: 'solid', solid: C(12, 20.5, 2) });
   add('question-circle', 'question circle, help, support, faq, info, ask, unknown, assistance',
     B(C(12, 12, 10), win(seg([[8.6, 9.3], ...arc(12, 9.3, 3.4, 3.2, 180, 385, 18), [12.4, 13], [12, 14.5]], 2)), dot(12, 17.5, 1.25)));
   add('exclamation', 'exclamation mark, attention, important, warning, alert, punctuation, notice, caution',
-    B(pg([[9.6, 2.5], [14.4, 2.5], [13.4, 15], [10.6, 15]], 1)), F(C(12, 19.5, 2.2)));
+    { style: 'line', line: 'M12 3.5L12 15', body: tile },
+    markDot,
+    { style: 'solid', solid: pg([[9.6, 2.5], [14.4, 2.5], [13.4, 15], [10.6, 15]], 1) },
+    { tone: 2, style: 'solid', solid: C(12, 19.5, 2.2) });
   add('copyright', 'copyright, c in circle, legal, rights reserved, licence, law, intellectual property, symbol',
     B(C(12, 12, 10), win(seg(arc(12, 12, 4.6, 4.6, 45, 315, 30), 1.9))));
 
@@ -25612,10 +25727,16 @@ const X7B = (() => {
   const tri = pg([[12, 2.5], [22, 20.5], [2, 20.5]], 2);
   add('high-voltage', 'high voltage, electric shock, danger, electricity, warning, power, hazard, lightning',
     B(tri, D('M13.25 8L10 14H14L11.25 18', pg([[13, 7], [9, 14], [11.6, 14], [10.6, 19], [15.2, 12], [12.5, 12], [14, 7]], .2))));
+  const diamond = pg([[12, 1.8], [22.2, 12], [12, 22.2], [1.8, 12]], 1.2);
+  const flame = 'M12.5 6C13 8.500 16.500 10 16.500 13C16.500 15.500 14.500 16.500 12 16.500S7.500 15.500 7.500 13C7.500 11.500 8.300 10.500 9.300 9.800C9.300 11 9.800 11.800 10.600 12C10 9.500 11 7 12.500 6Z';
+  const flameBold = 'M12.5 5.25C13 7.75 16.5 9.25 16.5 12.25C16.5 14.75 14.5 15.75 12 15.75S7.5 14.75 7.5 12.25C7.5 10.75 8.3 9.75 9.3 9.05C9.3 10.25 9.8 11.05 10.6 11.25C10 8.75 11 6.25 12.5 5.25Z';
+  const bar = [[8, 18], [16, 18]];
   add('flammable', 'flammable, fire hazard, inflammable, combustible, warning, flame, danger, label',
-    B(pg([[12, 1.8], [22.2, 12], [12, 22.2], [1.8, 12]], 1.2),
-      win('M12.5 6C13 8.500 16.500 10 16.500 13C16.500 15.500 14.500 16.500 12 16.500S7.500 15.500 7.500 13C7.500 11.500 8.300 10.500 9.300 9.800C9.300 11 9.800 11.800 10.600 12C10 9.500 11 7 12.500 6Z'),
-      ln([[8, 18], [16, 18]], 1.3)));
+    { line: diamond, body: diamond, solid: diamond, cuts: [{ d: flame }, { d: seg(bar, 1.3) }] },
+    { tone: 2, style: 'line', line: (s, b) => b ? '' : flame, fill: (s, b) => b ? flameBold : '' },
+    { tone: 2, style: 'line', line: P(bar, 0, false) },
+    { tone: 3, tones: ['duotone'], style: 'solid', solid: flame },
+    { tone: 3, tones: ['duotone'], style: 'solid', solid: seg(bar, 1.3) });
   add('no-smoking', 'no smoking, smoke free, ban, prohibited, cigarette, health, forbidden, sign',
     S(C(12, 12, 9.8), 2), B(bx(5.5, 13, 18.5, 16, .4), ln([[15, 13.5], [15, 15.5]], 1)),
     S('M15.5 11Q17 9.5 15.5 8T15.5 5.5', 1.4), SL([5, 5], [19, 19]));
@@ -25623,8 +25744,8 @@ const X7B = (() => {
     B(bx(2, 16, 22, 20.5, 1), ln([[16, 17], [16, 19.5]], 1.2)),
     S('M17 13.5C17 10.5 12 11 12 8S15 5.5 14.5 2.5', 1.8), S('M21 13.5C21 10 17.5 10.5 17.5 7.5', 1.8));
   add('wifi-off', 'wifi off, no internet, offline, disconnected, no signal, network, wireless, slash',
-    ...[5.5, 10.5].map(r => S(P(arc(12, 19, r, r, 225, 315).map(p => p.map(n)), 0, false), 2.2)),
-    S(P(arc(12, 19, 15, 15, 229, 311).map(p => p.map(n)), 0, false), 2.2), O(12, 19, 1.8), SL([4, 3], [20, 21]));
+    ...[5.5, 10.5].map(r => ({ ...S(P(arc(12, 19, r, r, 225, 315).map(p => p.map(n)), 0, false), 2.2), solidTone: 1 })),
+    { ...S(P(arc(12, 19, 15, 15, 229, 311).map(p => p.map(n)), 0, false), 2.2), solidTone: 1 }, O(12, 19, 1.8), SL([4, 3], [20, 21]));
   add('airplane-mode', 'airplane mode, flight mode, plane, aeroplane, offline, travel, flying, setting',
     B('M12 1.8Q14 1.800 14 4.500V9L22 14V16.500L14 14V18.500L17 20.800V22.500L12 21L7 22.500V20.800L10 18.500V14L2 16.500V14L10 9V4.500Q10 1.800 12 1.8Z'),
     half('M12 1.8Q14 1.8 14 4.5V9L22 14V16.5L14 14V18.5L17 20.8V22.5L12 21Z'));
@@ -25637,9 +25758,12 @@ const X7B = (() => {
     { ...S('M9.5 13C13 9.500 20 10 21.2 14.5C22 18.5 18.5 20.5 16.5 18.5C15 17 15 14.500 13 13.5', 2.2), tone: 1 },
     { ...S('M13 6C14.500 9.500 20 9.500 21.500 6', 1.8), tone: 1 }, B(pg([[17.2, 1.8], [19, 3.6], [17.2, 5.4], [15.4, 3.6]], .6)));
   add('cross-christian', 'christian cross, christianity, church, jesus, faith, religion, latin cross, easter',
-    ...both([[10, 2], [14, 2], [14, 7], [19, 7], [19, 11], [14, 11], [14, 22], [10, 22], [10, 11], [5, 11], [5, 7], [10, 7]], .6));
+    ...both([[9.7, 2.5], [14.3, 2.5], [14.3, 6.7], [19, 6.7], [19, 11.3], [14.3, 11.3], [14.3, 21.5], [9.7, 21.5], [9.7, 11.3], [5, 11.3], [5, 6.7], [9.7, 6.7]], .6));
+  const st = star(16.2, 12, 4.4, 180);
   add('crescent-star', 'crescent and star, islam, muslim, ramadan, eid, faith, moon, religion',
-    B('M17.32 5.59A9 9 0 1 0 17.32 18.41A7 7 0 1 1 17.32 5.59Z'), F(star(16.2, 12, 4.4, 180)));
+    B('M17.32 5.59A9 9 0 1 0 17.32 18.41A7 7 0 1 1 17.32 5.59Z'),
+    { tone: 2, style: 'line', line: (s, b) => b ? '' : st, fill: (s, b) => b ? st : '', body: st },
+    { tone: 2, style: 'solid', solid: st });
   /* Points 8.4 from the centre, so that the sharp bold corners stay inside the frame. */
   const t1 = 'M12 3.6L19.27 16.2H4.73Z', t2 = 'M12 20.4L4.73 7.8H19.27Z';
   const david = 'M12 3.6L14.42 7.8H19.27L16.85 12L19.27 16.2H14.42L12 20.4L9.58 16.2H4.73L7.15 12L4.73 7.8H9.58Z';
@@ -25772,18 +25896,57 @@ const X7B = (() => {
     S('M3.5 2.5Q5.5 2.5 5.5 4.5V19Q5.5 21.5 8 21.5H16Q18.5 21.5 18.5 19V2.5', 2),
     B('M7.5 12Q9.8 10.800 12 12T16.5 12V18.5Q16.5 19.5 15.5 19.5H8.5Q7.5 19.5 7.5 18.5Z'),
     SL([14.5, 5], [18, 5]), SL([15.5, 8], [18, 8]));
-  add('lab-burner', 'bunsen burner, lab burner, flame, gas, chemistry, heating, laboratory, science',
-    B('M12 1.5C15 5 16 7 15 9.2C14 11.3 10 11.3 9 9.2C8 7 9 5 12 1.5Z', win('M12 6C13.200 7.500 13.500 8.300 13 9Q12 10 11 9C10.5 8.3 10.8 7.5 12 6Z')),
-    B(bx(10, 11.5, 14, 19, .3), dot(12, 16.5, .9)), B(pg([[5, 22], [7, 19], [17, 19], [19, 22]], .8)),
-    S('M10 17H6Q4 17 4 15V14', 1.8));
+  {
+    const flame = 'M12 1.5C15 5 16 7 15 9.2C14 11.3 10 11.3 9 9.2C8 7 9 5 12 1.5Z';
+    const flameIn = win('M12 6C13.200 7.500 13.500 8.300 13 9Q12 10 11 9C10.5 8.3 10.8 7.5 12 6Z');
+    const flameBold = 'M12 0.8C15.5 4.6 16.5 6.8 15.4 9.1C14.2 11.2 9.8 11.2 8.6 9.1C7.5 6.8 8.5 4.6 12 0.8ZM12 5.2C13.1 6.7 13.6 7.8 13.1 8.8Q12 9.9 10.9 8.8C10.4 7.8 10.9 6.7 12 5.2Z';
+    const barrel = bx(10, 11.5, 14, 19, .3);
+    const air = dot(12, 16.5, .9);
+    const base = pg([[5, 22], [7, 19], [17, 19], [19, 22]], .8);
+    const baseBold = s => P([[4.5, 22.8], [6.8, 18.8], [17.2, 18.8], [19.5, 22.8]], s ? 0 : .8);
+    const barrelBold = s => box(9.6, 12.2, 14.4, 19.2, s ? 0 : .3);
+    const hoseBold = s => P([[9.8, 15.8], [3.6, 15.8], [3.6, 12.2]], s ? 0 : 2, false);
+    add('lab-burner', 'bunsen burner, lab burner, flame, gas, chemistry, heating, laboratory, science',
+      { line: (s, b) => b ? '' : flame, body: (s, b) => b ? '' : flame, fill: (s, b) => b ? flameBold : '', solid: flame, cuts: [{ d: flameIn.hole }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : flameIn.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: flameIn.hole },
+      { line: (s, b) => b ? '' : barrel(s), body: (s, b) => b ? '' : barrel(s), fill: (s, b) => b ? barrelBold(s) : '', solid: barrel, cuts: [{ d: air.hole }] },
+      { tone: 2, style: 'line', fill: (s, b) => b ? '' : air.fill },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: air.hole },
+      { line: (s, b) => b ? '' : base(s), body: (s, b) => b ? '' : base(s), fill: (s, b) => b ? baseBold(s) : '', solid: base },
+      S((s, b) => b ? hoseBold(s) : 'M10 17H6Q4 17 4 15V14', 1.8));
+  }
   add('gyroscope', 'gyroscope, gyro, rotation, balance, orientation, sensor, physics, spin',
-    S(C(12, 11, 9), 1.8), S('M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z', 1.4), SL([12, 2], [12, 7]), SL([12, 15], [12, 20]), B(C(12, 11, 3)),
-    SL([12, 20], [12, 22.3]), SL([8, 22.3], [16, 22.3]));
-  add('solar-panel', 'solar panel, solar energy, photovoltaic, renewable, sun power, green energy, electricity, roof',
-    B(pg([[5, 9.5], [19, 9.5], [22.5, 19], [1.5, 19]], .6),
-      ln([[3.4, 14], [20.6, 14]], 1), ln([[10, 10.5], [8.8, 18]], 1), ln([[14, 10.5], [15.2, 18]], 1)),
-    SL([12, 19], [12, 22]), SL([8, 22.3], [16, 22.3]), B(C(12, 3.8, 2.2)),
-    SL([6.5, 3.8], [7.8, 3.8]), SL([16.2, 3.8], [17.5, 3.8]), SL([7.8, 7], [8.8, 6.2]), SL([15.2, 6.2], [16.2, 7]));
+    S((s, b) => b ? C(12, 12, 9.2) : C(12, 11, 9), 1.8),
+    { tone: 2, line: (s, b) => b ? 'M2.8 12A9.2 3.8 0 0 0 21.2 12A9.2 3.8 0 0 0 2.8 12Z' : 'M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z',
+      body: (s, b) => b ? 'M2.8 12A9.2 3.8 0 0 0 21.2 12A9.2 3.8 0 0 0 2.8 12Z' : '',
+      solid: 'M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z', width: 1.4 },
+    S((s, b) => b ? 'M12 2.8V21.2' : P([[12, 2], [12, 7]], 0, false)),
+    S((s, b) => b ? '' : P([[12, 15], [12, 20]], 0, false)),
+    { line: (s, b) => b ? '' : C(12, 11, 3), body: (s, b) => b ? '' : C(12, 11, 3), solid: C(12, 11, 3) },
+    S((s, b) => b ? '' : P([[12, 20], [12, 22.3]], 0, false)),
+    S((s, b) => b ? '' : P([[8, 22.3], [16, 22.3]], 0, false)));
+  {
+    const panel = pg([[5, 9.5], [19, 9.5], [22.5, 19], [1.5, 19]], .6);
+    const panelBold = pg([[5, 9], [19, 9], [22.2, 18], [1.8, 18]], .6);
+    const grid = [ln([[3.4, 14], [20.6, 14]], 1), ln([[10, 10.5], [8.8, 18]], 1), ln([[14, 10.5], [15.2, 18]], 1)];
+    const gridBold = 'M3.4 13.5H20.6M12 9V18';
+    const sun = C(12, 3.8, 2.2);
+    const sunBold = C(12, 3.8, 2.6);
+    const rays = [[[6.5, 3.8], [7.8, 3.8]], [[16.2, 3.8], [17.5, 3.8]], [[7.8, 7], [8.8, 6.2]], [[15.2, 6.2], [16.2, 7]]];
+    add('solar-panel', 'solar panel, solar energy, photovoltaic, renewable, sun power, green energy, electricity, roof',
+      { line: (s, b) => (b ? panelBold : panel)(s), body: (s, b) => (b ? panelBold : panel)(s), solid: panel, cuts: grid.map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', line: (s, b) => b ? gridBold : grid[0].line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: grid[0].hole },
+      ...grid.slice(1).flatMap(c => [
+        { tone: 2, style: 'line', line: (s, b) => b ? '' : c.line },
+        { tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole }
+      ]),
+      S((s, b) => b ? 'M12 18V22' : P([[12, 19], [12, 22]], 0, false)),
+      S((s, b) => b ? 'M7.8 22H16.2' : P([[8, 22.3], [16, 22.3]], 0, false)),
+      { line: (s, b) => b ? '' : sun, body: (s, b) => b ? '' : sun, fill: (s, b) => b ? sunBold : '', solid: sun },
+      ...rays.map((r, i) => S((s, b) => b ? (i === 0 ? 'M4.5 3.8H6.5' : i === 1 ? 'M17.5 3.8H19.5' : '') : P(r, 0, false))));
+  }
   /* Line styles: each blade one line from the hub. Duo: the tower is the soft part. */
   {
     const turn = (a, u, v) => { const q = a * Math.PI / 180; return `${n(12 + u * Math.cos(q) - v * Math.sin(q))} ${n(9.5 + u * Math.sin(q) + v * Math.cos(q))}`; };
@@ -25949,20 +26112,26 @@ const X7B = (() => {
   }
   {
     /* Three equal arrows round a triangle: each comes from one side, turns the corner and points along the next. */
-    const V = [[12, 4.3], [19.53, 17.35], [4.47, 17.35]], len = 15.07;
+    const cx = 12, len = 16.8, H = len * Math.sqrt(3) / 2, topY = 3.8;
+    const V = [[cx, topY], [cx + len / 2, topY + H], [cx - len / 2, topY + H]];
     const toward = (a, b, d) => [a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len];
     const at = p => n(p[0]) + ' ' + n(p[1]);
     const arrow = k => {
       const a = V[k], b = V[(k + 1) % 3], c = V[(k + 2) % 3];
-      const base = toward(b, c, 3.1), tip = toward(b, c, 6.4), px = -(c[1] - b[1]) / len * 2.8, py = (c[0] - b[0]) / len * 2.8;
-      return [`M${at(toward(b, a, 6.4))}L${at(toward(b, a, 2))}Q${at(b)} ${at(toward(b, c, 2))}L${at(base)}`,
-        `M${at(tip)}L${n(base[0] + px)} ${n(base[1] + py)}L${n(base[0] - px)} ${n(base[1] - py)}Z`];
+      const base = toward(b, c, 5), tip = toward(b, c, 8.6), px = -(c[1] - b[1]) / len * 2.4, py = (c[0] - b[0]) / len * 2.4;
+      const shaft = s => `M${at(toward(b, a, 5))}` + (s ? `L${at(b)}` : `L${at(toward(b, a, 1.6))}Q${at(b)} ${at(toward(b, c, 1.6))}`) + `L${at(base)}`;
+      const head = `M${at(tip)}L${n(base[0] + px)} ${n(base[1] + py)}L${n(base[0] - px)} ${n(base[1] - py)}Z`;
+      return [shaft, head];
     };
     I('recycle', 'recycle, recycling, reuse, eco, environment, green, sustainable, arrows', [
-      { style: 'line', body: `M${at(V[0])}L${at(V[1])}L${at(V[2])}Z` },
+      { style: 'line', body: s => s ? `M${at(V[0])}L${at(V[1])}L${at(V[2])}Z` : P(V, 1.6) },
       ...[0, 1, 2].flatMap(k => {
         const [shaft, head] = arrow(k), tone = k ? 1 : 2;
-        return [{ tone, line: shaft, solid: shaft, width: 2.6 }, { tone, line: head, solid: head }];
+        return [
+          { tone, line: shaft, solid: shaft, width: 2.5 },
+          { tone, style: 'line', line: (s, b) => b ? '' : head, fill: (s, b) => b ? head : '' },
+          { tone, style: 'solid', solid: head }
+        ];
       })
     ]);
   }
@@ -26132,7 +26301,7 @@ const X7B = (() => {
     const head = poly([[8.5, -1.25], [12.75, -2], [13.5, -.25], [11.5, 2.25], [8.5, 1.25]], .75);
     I('electric-guitar', 'electric guitar, rock, strings, music, instrument, solo, band, amp', [
       B(body, pickups),
-      ...H(pickups, line(-8.25, -2, -8.25, 2) + line(-5.75, -2, -5.75, 2)),
+      ...H(pickups, (s, b) => b ? '' : line(-8.25, -2, -8.25, 2) + line(-5.75, -2, -5.75, 2), (s, b) => b ? across(-7.25, 2, .75) : ''),
       T(line(-3.25, 0, 8.5, 0), 2.2),
       F(head)
     ]);
@@ -26228,11 +26397,12 @@ const X7B = (() => {
   const hole = (x, y, r = 1) => ({ d: C(x, y, r) });
 
   {
-    const face = 'M8 8.500Q12 5.500 16 8.500C17 11 15.500 16 14.500 19.500Q12 22 9.500 19.500C8.500 16 7 11 8 8.500Z';
-    const horns = 'M8.500 7.500C6 2.500 1.500 4 2 9C2.300 12.500 6 13 6.500 10.500M15.500 7.500C18 2.500 22.500 4 22 9C21.700 12.500 18 13 17.500 10.500';
+    const face = 'M7.25 8.500Q12 5.500 16.75 8.500C17.75 11.250 16.25 16.500 15 19.750Q12 22.250 9 19.750C7.75 16.500 6.25 11.250 7.25 8.500Z';
+    const horns = 'M7.25 8.500C5.25 2.750 2.300 4.250 2.300 8.750C2.300 12.750 5.200 13.500 6.951 11.529M16.75 8.500C18.75 2.750 21.700 4.250 21.700 8.750C21.700 12.750 18.800 13.500 17.049 11.529';
     fig('aries-ram', 'ram, aries, sheep, horns, zodiac, animal, figure, astrology', [
-      O(face, { cuts: [hole(10, 11.500), hole(14, 11.500), { d: 'M10.500 17.500H13.500L12 19.500Z' }] }), eye(10, 11.500), eye(14, 11.500),
-      S(L([10.800, 18], [12, 19]) + L([13.200, 18], [12, 19]), 1, { style: 'line' }), S(horns, 2.400)
+      O(face, { cuts: [hole(10, 11.500, .95), hole(14, 11.500, .95), { d: 'M10.600 16.500H13.400L12 18.500Z' }] }),
+      { fill: C(10, 11.500, .75), tone: 2, style: 'line' }, { fill: C(14, 11.500, .75), tone: 2, style: 'line' },
+      S((s, b) => b ? '' : 'M10.800 16.650L12 17.850L13.200 16.650', 1, { style: 'line' }), S(horns, 2.400)
     ]);
   }
   {
@@ -26305,7 +26475,8 @@ const X7B = (() => {
       .map(d => d + flip(d)).join('');
     const ribs = [[[9.15, 11.75], [14.85, 11.75]], [[9.22, 14.5], [14.78, 14.5]]];
     const grooves = [[[9.6, 11.75], [14.4, 11.75]], [[9.67, 14.5], [14.33, 14.5]]].map(l => slot(l, .9)).join('');
-    const tail = 'M12 17C12 21 16 22.5 18.5 21S21 18 20.5 15.5';
+    const tail = 'M12 17C12 21 16 22.5 18.5 21S20.5 18 20.5 15.5';
+    const tailSolid = 'M12 17C12 21 16 22.5 18.5 21S20.5 18 20.5 14.5';
     const sting = 'M20.5 15.5C18.75 15.5 19 13 20.75 10.75C22.25 13 22.25 15.5 20.5 15.5Z';
     fig('scorpio-scorpion', 'scorpion, scorpio, sting, tail, zodiac, animal, figure, astrology', [
       O(body, { solid: (s, b) => body + (b ? '' : grooves) }),
@@ -26314,7 +26485,7 @@ const X7B = (() => {
       ...[claw, flip(claw)].flatMap(d => [O(d, { tone: 2 }), { fill: (s, b) => b ? d : '', tone: 2 }]),
       S(arm + flip(arm), 1.800),
       S(legs, 1.300),
-      S(tail, 2.200), F(sting)
+      S(tail, 2.200, { solid: tailSolid }), F(sting)
     ]);
   }
   {
@@ -26339,13 +26510,15 @@ const X7B = (() => {
   {
     /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
     const tip = d => ZOOKIT.rot(d, -135, 0, 0);
-    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 14.600, y + 8.800]);
-    const jug = move('M-3 -10L3 -10L1.800 -8.500L1.800 -4.500C5 -3.500 6 -1 5.500 1.500C5 4.500 2.500 7 0 7C-2.500 7 -5 4.500 -5.500 1.500C-6 -1 -5 -3.500 -1.800 -4.500L-1.800 -8.500Z');
-    const handle = 'M1.800 -7.500C5 -8 6 -5 4.100 -3.240';
+    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 15.300, y + 8.700]);
+    const jug = move('M-2.400 -8L2.400 -8L2.400 -4.800C4.600 -4 5.200 -1.600 4.900 0.800C4.500 3.600 2.500 6.800 0 6.800C-2.500 6.800 -4.500 3.600 -4.900 0.800C-5.200 -1.600 -4.600 -4 -2.400 -4.800Z');
+    const lip = move('M-3.800 -8L3.800 -8');
+    const handle = 'M2.400 -6.400C6.600 -6.400 7.200 -3.600 4.588 -2.600';
     const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
+    const stream = 'M2.400 -8Q3.800 -9.800 2.400 -11.600Q1 -13.400 2.400 -15.200';
+    const streams = move(stream) + move(ZOOKIT.map(stream, (x, y) => [x - 4.800, y]));
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(grips, 1.600),
-      S('M6.460 14.800C4 15.500 5 18 3 19S3 21 3 22M8.580 16.950C7 18.500 9.500 20 7.500 22', 1.800)
+      O(jug), S(grips, 1.600), S(lip, 2, { free: true }), S(streams, 1.800)
     ]);
   }
   {
