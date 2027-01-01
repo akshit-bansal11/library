@@ -31,7 +31,7 @@
   }
   {
     /* Three equal arrows round a triangle: each comes from one side, turns the corner and points along the next. */
-    const V = [[12, 3.8], [19.97, 17.6], [4.03, 17.6]], len = 15.93;
+    const V = [[12, 4.3], [19.53, 17.35], [4.47, 17.35]], len = 15.07;
     const toward = (a, b, d) => [a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len];
     const at = p => n(p[0]) + ' ' + n(p[1]);
     const arrow = k => {
@@ -56,7 +56,9 @@
     };
     const at = [[12, 7.8, -90], [16.503, 15.6, 30], [7.497, 15.6, 150]], ring = C(12, 13, 2.6);
     I('biohazard', 'biohazard, biological hazard, danger, virus, infection, toxic, warning, lab', [
-      ...at.map(([x, y, a]) => ({ line: horn(x, y, a), body: C(x, y, 4.5), solid: horn(x, y, a), width: 2.4 })),
+      /* Solid duo: a soft disc behind the mark. */
+      { style: 'solid', tones: ['duotone'], solid: C(12, 13, 7) },
+      ...at.map(([x, y, a]) => ({ tone: 2, line: horn(x, y, a), body: C(x, y, 4.5), solid: horn(x, y, a), width: 2.4 })),
       { tone: 2, line: (s, b) => b ? '' : ring, solid: ring, width: 1.3 }
     ]);
   }

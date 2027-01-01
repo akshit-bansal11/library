@@ -134,14 +134,14 @@
     SL([6.5, 3.8], [7.8, 3.8]), SL([16.2, 3.8], [17.5, 3.8]), SL([7.8, 7], [8.8, 6.2]), SL([15.2, 6.2], [16.2, 7]));
   /* Line styles: each blade one line from the hub. Duo: the tower is the soft part. */
   {
-    const turn = (a, u, v) => { const q = a * Math.PI / 180; return `${n(12 + u * Math.cos(q) - v * Math.sin(q))} ${n(9 + u * Math.sin(q) + v * Math.cos(q))}`; };
-    const angles = [-90, 30, 150], hub = C(12, 9, 2), tower = pg([[11, 10.73], [13, 10.73], [14.5, 22], [9.5, 22]], .2);
+    const turn = (a, u, v) => { const q = a * Math.PI / 180; return `${n(12 + u * Math.cos(q) - v * Math.sin(q))} ${n(9.5 + u * Math.sin(q) + v * Math.cos(q))}`; };
+    const angles = [-90, 30, 150], hub = C(12, 9.5, 2), tower = pg([[11, 11.23], [13, 11.23], [14.5, 22], [9.5, 22]], .2);
     const vanes = angles.map(a => `M${turn(a, 1.5, -.9)}L${turn(a, 3.75, -1.4)}L${turn(a, 7.75, 0)}L${turn(a, 3.75, .9)}L${turn(a, 1.5, .9)}Z`).join('');
     add('wind-turbine', 'wind turbine, windmill, wind energy, renewable, green power, electricity, blades, climate',
       { line: tower, body: tower, solid: tower },
-      { tone: 2, style: 'line', line: hub + angles.map(a => `M${turn(a, 2, 0)}L${turn(a, 7.5, 0)}`).join('') },
+      { tone: 2, style: 'line', line: hub + angles.map(a => `M${turn(a, 2, 0)}L${turn(a, 7, 0)}`).join('') },
       { tone: 2, style: 'solid', solid: vanes },
-      { tone: 2, style: 'solid', solid: C(12, 9, 2.2) });
+      { tone: 2, style: 'solid', solid: C(12, 9.5, 2.2) });
   }
   add('nuclear-plant', 'nuclear power plant, cooling tower, reactor, atomic energy, electricity, steam, industry, radiation',
     B('M3 10H12C11 13 11.500 18 13.500 21.500H1.500C3.500 18 4 13 3 10Z'),

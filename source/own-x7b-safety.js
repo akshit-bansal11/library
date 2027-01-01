@@ -1,5 +1,6 @@
 /* Locks, safety gear and security. */
 {
+  const F = d => ({ tone: 2, line: d, body: d, solid: d });
   const { join, pg, bx, arc, bez, seg, D, ln, dot, ring, win, flat, B, S, SL, O, add } = X7B;
   const shield = 'M12 1.8L20.5 5V11C20.5 16.5 17 20 12 22.2C7 20 3.5 16.5 3.5 11V5Z';
 
@@ -42,7 +43,7 @@
     S('M11 6.5Q4.500 6 4.500 12V18', 1.8), B(pg([[3.3, 17.5], [5.7, 17.5], [6.5, 21], [2.5, 21]], .3)));
   add('fire-alarm', 'fire alarm, alarm bell, emergency, evacuation, ringing, safety, warning, call point',
     B(C(12, 10.5, 6.5), D('', C(12, 10.5, 3))), { tone: 2, style: 'line', fill: C(12, 10.5, 1.7) }, { tone: 2, style: 'solid', solid: C(12, 10.5, 1.7) },
-    SL([12, 17], [12, 21.5]), SL([8.5, 21.5], [15.5, 21.5]),
+    SL([12, 17], [12, 20]), F(C(12, 20.8, 1.3)),
     S('M3.94 5.47A9.5 9.5 0 0 0 3.94 15.53', 1.8), S('M20.06 5.47A9.5 9.5 0 0 1 20.06 15.53', 1.8));
   add('smoke-detector', 'smoke detector, smoke alarm, sensor, fire safety, ceiling, home safety, warning, detector',
     SL([2, 3], [22, 3]), B('M4 3H20V6Q20 9.500 16 11H8Q4 9.500 4 6Z', ln([[6.5, 6.5], [17.5, 6.5]], 1.2), dot(12, 9, .9)),
