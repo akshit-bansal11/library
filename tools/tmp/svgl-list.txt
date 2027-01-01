@@ -1,0 +1,550 @@
+acrobat-reader|Adobe logos|https://svgl.app/library/acrobat-reader.svg|Acrobat Reader|https://www.adobe.com/acrobat/pdf-reader.html
+acrobat-scan|Adobe logos|https://svgl.app/library/acrobat-scan.svg|Acrobat Scan|https://www.adobe.com/acrobat/mobile/acrobat-scan.html
+adobe|Adobe logos|https://svgl.app/library/adobe.svg|Adobe|https://www.adobe.com/
+adobe-aero|Adobe logos|https://svgl.app/library/aero.svg|Adobe Aero|https://www.adobe.com/products/aero
+adobe-fonts|Adobe logos|https://svgl.app/library/fonts.svg|Adobe Fonts|https://fonts.adobe.com
+adobe-sign|Adobe logos|https://svgl.app/library/adobe-sign.svg|Adobe Sign|https://www.adobe.com/sign
+adobe-stock|Adobe logos|https://svgl.app/library/stock.svg|Adobe Stock|https://stock.adobe.com
+after-effects|Adobe logos|https://svgl.app/library/after-effects.svg|After Effects|https://www.adobe.com/products/aftereffects
+animate|Adobe logos|https://svgl.app/library/animate.svg|Animate|https://www.adobe.com/products/animate
+audition|Adobe logos|https://svgl.app/library/audition.svg|Audition|https://www.adobe.com/products/audition
+behance|Adobe logos|https://svgl.app/library/behance.svg|Behance|https://www.behance.net
+bridge|Adobe logos|https://svgl.app/library/bridge.svg|Bridge|https://www.adobe.com/products/bridge
+captivate|Adobe logos|https://svgl.app/library/captivate.svg|Captivate|https://www.adobe.com/products/captivate
+captivate-prime|Adobe logos|https://svgl.app/library/captivate-prime.svg|Captivate Prime|https://www.adobe.com/learning/learningmanager.html
+capture|Adobe logos|https://svgl.app/library/capture.svg|Capture|https://www.adobe.com/products/capture
+character-animator|Adobe logos|https://svgl.app/library/character-animator.svg|Character Animator|https://www.adobe.com/products/character-animator
+coldfusion|Adobe logos|https://svgl.app/library/coldfusion.svg|ColdFusion|https://www.adobe.com/products/coldfusion
+coldfusion-builder|Adobe logos|https://svgl.app/library/coldfusion-builder.svg|ColdFusion Builder|https://www.adobe.com/products/coldfusion
+connect|Adobe logos|https://svgl.app/library/connect.svg|Connect|https://www.adobe.com/products/adobe-connect
+digital-editions|Adobe logos|https://svgl.app/library/digital-editions.svg|Digital Editions|https://www.adobe.com/solutions/ebook/digital-editions
+dreamweaver|Adobe logos|https://svgl.app/library/dw.svg|Dreamweaver|https://www.adobe.com/products/dreamweaver.html
+experience-platform|Adobe logos|https://svgl.app/library/experience-platform.svg|Experience Platform|https://business.adobe.com/products/adobe-experience-platform
+fill-and-sign|Adobe logos|https://svgl.app/library/fill-and-sign.svg|Fill and Sign|https://www.adobe.com/acrobat/online/fill-pdf
+fontfolio|Adobe logos|https://svgl.app/library/fontfolio.svg|Fontfolio|https://www.adobe.com/creativecloud/services-fonts.html
+framemaker|Adobe logos|https://svgl.app/library/framemaker.svg|FrameMaker|https://www.adobe.com/products/framemaker
+framemaker-server|Adobe logos|https://svgl.app/library/framemaker-server.svg|FrameMaker Server|https://www.adobe.com/products/framemaker
+fresco|Adobe logos|https://svgl.app/library/fresco.svg|Fresco|https://www.adobe.com/products/fresco
+http-dynamic-streaming|Adobe logos|https://svgl.app/library/http-dynamic-streaming.svg|HTTP Dynamic Streaming|https://www.adobe.com/flash/technology.html
+incopy|Adobe logos|https://svgl.app/library/incopy.svg|InCopy|https://www.adobe.com/products/incopy
+indesign|Adobe logos|https://svgl.app/library/indesign.svg|InDesign|https://www.adobe.com/products/indesign
+indesign-server|Adobe logos|https://svgl.app/library/indesign-server.svg|InDesign Server|https://www.adobe.com/products/indesign
+lightroom|Adobe logos|https://svgl.app/library/lightroom.svg|Lightroom|https://www.adobe.com/products/photoshop-lightroom
+lightroom-classic|Adobe logos|https://svgl.app/library/lightroom-classic.svg|Lightroom Classic|https://www.adobe.com/products/photoshop-lightroom-classic
+media-encoder|Adobe logos|https://svgl.app/library/media-encoder.svg|Media Encoder|https://www.adobe.com/products/media-encoder
+media-server|Adobe logos|https://svgl.app/library/media-server.svg|Media Server|https://www.adobe.com/products/flashmediaserver
+photoshop-camera|Adobe logos|https://svgl.app/library/photoshop-camera.svg|Photoshop Camera|https://www.adobe.com/products/photoshop-camera
+photoshop-elements|Adobe logos|https://svgl.app/library/photoshop-elements.svg|Photoshop Elements|https://www.adobe.com/products/photoshop-elements
+photoshop-express|Adobe logos|https://svgl.app/library/photoshop-express.svg|Photoshop Express|https://www.adobe.com/express/photoshop
+portfolio|Adobe logos|https://svgl.app/library/portfolio.svg|Portfolio|https://www.adobe.com/creativecloud/photography/portfolio
+premiere|Adobe logos|https://svgl.app/library/premiere.svg|Premiere|https://www.adobe.com/products/premiere
+premiere-elements|Adobe logos|https://svgl.app/library/premiere-elements.svg|Premiere Elements|https://www.adobe.com/products/premiere-elements
+premiere-rush|Adobe logos|https://svgl.app/library/premiere-rush.svg|Premiere Rush|https://www.adobe.com/products/premiere-rush
+presenter-video-express|Adobe logos|https://svgl.app/library/presenter-video-express.svg|Presenter Video Express|https://www.adobe.com/products/presenter.html
+robohelp|Adobe logos|https://svgl.app/library/robohelp.svg|RoboHelp|https://www.adobe.com/products/robohelp
+robohelp-server|Adobe logos|https://svgl.app/library/robohelp-server.svg|RoboHelp Server|https://www.adobe.com/products/robohelp
+substance-3d-designer|Adobe logos|https://svgl.app/library/substance-3d-designer.svg|Substance 3D Designer|https://www.adobe.com/products/substance3d/apps/designer.html
+substance-3d-painter|Adobe logos|https://svgl.app/library/substance-3d-painter.svg|Substance 3D Painter|https://www.adobe.com/products/substance3d/apps/painter.html
+substance-3d-sampler|Adobe logos|https://svgl.app/library/substance-3d-sampler.svg|Substance 3D Sampler|https://www.adobe.com/products/substance3d/apps/sampler.html
+substance-3d-stager|Adobe logos|https://svgl.app/library/substance-3d-stager.svg|Substance 3D Stager|https://www.adobe.com/products/substance3d/apps/stager.html
+technical-communication-suite|Adobe logos|https://svgl.app/library/technical-communication-suite.svg|Technical Communication Suite|https://www.adobe.com/products/technicalcommunicationsuite
+xd|Adobe logos|https://svgl.app/library/adobe-xd.svg|XD|https://www.adobe.com/products/xd
+amazon-q|AI logos|https://svgl.app/library/amazon-q.svg|Amazon Q|https://aws.amazon.com/q
+amux-ai|AI logos|https://svgl.app/library/amux-ai-light.svg|Amux AI|https://amux.ai/
+basewell|AI logos|https://svgl.app/library/basewell.svg|Basewell|https://www.basewell.com/
+buildship|AI logos|https://svgl.app/library/buildship.svg|BuildShip|https://buildship.com/
+cerebras|AI logos|https://svgl.app/library/cerebras-dark.svg|Cerebras|https://www.cerebras.ai/
+claude-code|AI logos|https://svgl.app/library/claude-code.svg|Claude Code|https://claude.com/product/claude-code
+codex|AI logos|https://svgl.app/library/codex_light.svg|Codex|https://openai.com/codex/
+codium|AI logos|https://svgl.app/library/codium.svg|Codium|https://www.codium.ai/
+cody|AI logos|https://svgl.app/library/cody.svg|Cody|https://about.sourcegraph.com/
+cohere|AI logos|https://svgl.app/library/cohere.svg|Cohere|https://cohere.com/
+conductor|AI logos|https://svgl.app/library/conductor_light.svg|Conductor|https://www.conductor.build/
+deepseek|AI logos|https://svgl.app/library/deepseek.svg|DeepSeek|https://deepseek.com/
+devin|AI logos|https://svgl.app/library/devin.svg|Devin|https://devin.ai/
+eve|AI logos|https://svgl.app/library/eve-light.svg|eve|https://vercel.com/eve
+firecrawl|AI logos|https://svgl.app/library/firecrawl.svg|Firecrawl|https://www.firecrawl.dev/
+fx|AI logos|https://svgl.app/library/fx.svg|fx|https://fx.sh/
+glide|AI logos|https://svgl.app/library/glide_light.svg|Glide|https://www.glideapps.com/
+goil|AI logos|https://svgl.app/library/goil.svg|Goil|https://www.goil.app/
+google-palm|AI logos|https://svgl.app/library/google-palm.svg|Google PaLM|https://ai.google/discover/palm2/
+granola|AI logos|https://svgl.app/library/granola-light.svg|Granola|https://www.granola.ai/
+groq|AI logos|https://svgl.app/library/groq.svg|Groq|https://groq.com/
+hugging-face|AI logos|https://svgl.app/library/hugging_face.svg|Hugging Face|https://huggingface.co/
+hume-ai|AI logos|https://svgl.app/library/hume-ai.svg|Hume AI|https://hume.ai/
+inflection-ai|AI logos|https://svgl.app/library/inflectionai_light.svg|Inflection AI|https://inflection.ai/
+intlayer|AI logos|https://svgl.app/library/intlayer-light.svg|Intlayer|https://intlayer.org
+jcode|AI logos|https://svgl.app/library/jcode-light.svg|jcode|https://jcode.sh/
+kimi|AI logos|https://svgl.app/library/kimi-icon.svg|Kimi|https://kimi.ai
+kiro|AI logos|https://svgl.app/library/kiro.svg|Kiro|https://kiro.dev/
+langchain|AI logos|https://svgl.app/library/langchain-logo.svg|LangChain|https://www.langchain.com/
+leedlime|AI logos|https://svgl.app/library/leedlime.svg|Leedlime|https://leedlime.com
+locofy|AI logos|https://svgl.app/library/locofy.svg|Locofy|https://www.locofy.ai/
+manifest|AI logos|https://svgl.app/library/manifest.svg|Manifest|https://manifest.build
+mastra|AI logos|https://svgl.app/library/mastra-icon-light.svg|Mastra|https://mastra.ai/
+microsoft-copilot|AI logos|https://svgl.app/library/microsoft-copilot.svg|Microsoft Copilot|https://copilot.microsoft.com/
+microsoft-designer|AI logos|https://svgl.app/library/microsoft-designer.svg|Microsoft Designer|https://designer.microsoft.com/
+microsoft-editor|AI logos|https://svgl.app/library/microsoft-editor.svg|Microsoft Editor|https://www.microsoft.com/microsoft-365/microsoft-editor
+midday|AI logos|https://svgl.app/library/midday.svg|Midday|https://midday.ai/
+mistral-ai|AI logos|https://svgl.app/library/mistral-ai_logo.svg|Mistral AI|https://mistral.ai/
+mocha|AI logos|https://svgl.app/library/mocha-light.svg|Mocha|https://getmocha.com/
+muse|AI logos|https://svgl.app/library/muse.svg|Muse|https://ai.meta.com/muse/
+nvidia|AI logos|https://svgl.app/library/nvidia-icon-light.svg|NVIDIA|https://www.nvidia.com
+open-webui|AI logos|https://svgl.app/library/openwebui.svg|Open WebUI|https://openwebui.com/
+orshot|AI logos|https://svgl.app/library/orshot.svg|Orshot|https://orshot.com
+pi|AI logos|https://svgl.app/library/pi.svg|Pi|https://pi.dev
+poper|AI logos|https://svgl.app/library/poper.svg|Poper|https://www.poper.ai
+qdrant|AI logos|https://svgl.app/library/qdrant-icon-light.svg|Qdrant|https://qdrant.tech/
+radius|AI logos|https://svgl.app/library/radius.svg|Radius|https://radius.earendil.com
+replicate|AI logos|https://svgl.app/library/replicate_light.svg|Replicate|https://replicate.com/
+runway|AI logos|https://svgl.app/library/runway.svg|Runway|https://runwayml.com/
+sourcegraph|AI logos|https://svgl.app/library/sourcegraph.svg|Sourcegraph|https://about.sourcegraph.com/
+stability-ai|AI logos|https://svgl.app/library/stability-ai.svg|Stability AI|https://stability.ai/
+suno|AI logos|https://svgl.app/library/suno.svg|Suno|https://suno.com/
+tembo|AI logos|https://svgl.app/library/tembo.svg|Tembo|https://www.tembo.io/
+together-ai|AI logos|https://svgl.app/library/togetherai_light.svg|Together AI|https://www.together.ai/
+typesafe-ai|AI logos|https://svgl.app/library/typesafe-ai-light.svg|TypeSafe AI|https://typesafe.ai/
+windsurf|AI logos|https://svgl.app/library/windsurf-light.svg|Windsurf|https://windsurf.com/editor
+xata|AI logos|https://svgl.app/library/xata.svg|Xata|https://xata.io/
+zaia-endless|AI logos|https://svgl.app/library/zaia-endless.svg|Zaia Endless|https://zaia.app/
+ahooks|Code logos|https://svgl.app/library/ahooks.svg|ahooks|https://ahooks.js.org/
+algolia|Code logos|https://svgl.app/library/algolia.svg|Algolia|https://www.algolia.com/
+amp|Code logos|https://svgl.app/library/amp.svg|AMP|https://amp.dev/
+angular|Code logos|https://svgl.app/library/angular.svg|Angular|https://angular.dev/
+ant-design|Code logos|https://svgl.app/library/ant-design-dark-theme.svg|Ant Design|https://ant.design/
+ark-ui|Code logos|https://svgl.app/library/ark-ui.svg|Ark UI|https://ark-ui.com/
+astro|Code logos|https://svgl.app/library/astro-icon-light.svg|Astro|https://astro.build
+auth-js|Code logos|https://svgl.app/library/authjs.svg|Auth.js|https://authjs.dev
+auth0|Code logos|https://svgl.app/library/auth0.svg|Auth0|https://auth0.com/
+authy|Code logos|https://svgl.app/library/authy.svg|Authy|https://authy.com/
+babel|Code logos|https://svgl.app/library/babel.svg|Babel|https://babeljs.io/
+base-ui|Code logos|https://svgl.app/library/base-ui.svg|Base UI|https://base-ui.com/
+better-auth|Code logos|https://svgl.app/library/better-auth_light.svg|Better Auth|https://www.better-auth.com/
+biomejs|Code logos|https://svgl.app/library/biomejs.svg|Biomejs|https://biomejs.dev/
+bitwarden|Code logos|https://svgl.app/library/bitwarden.svg|Bitwarden|https://bitwarden.com/
+blitz|Code logos|https://svgl.app/library/blitzjs.svg|Blitz|https://blitzjs.com/
+bolt-new|Code logos|https://svgl.app/library/bolt-new.svg|bolt|https://bolt.new/
+builder|Code logos|https://svgl.app/library/builder.svg|Builder|https://builder.io/
+chakra-ui|Code logos|https://svgl.app/library/chakra-ui.svg|Chakra UI|https://chakra-ui.com
+chart-js|Code logos|https://svgl.app/library/chartjs.svg|Chart.js|https://www.chartjs.org/
+clerk|Code logos|https://svgl.app/library/clerk-icon-light.svg|Clerk|https://clerk.com
+cobol|Code logos|https://svgl.app/library/cobol.svg|Cobol|https://en.wikipedia.org/wiki/COBOL
+cockroach-labs|Code logos|https://svgl.app/library/cockroachlabs-light.svg|Cockroach Labs|https://www.cockroachlabs.com/
+convex|Code logos|https://svgl.app/library/convex.svg|Convex|https://www.convex.dev/
+crossplane|Code logos|https://svgl.app/library/crossplane.svg|Crossplane|https://crossplane.io/
+cypress|Code logos|https://svgl.app/library/cypress.svg|Cypress|https://www.cypress.io/
+d3|Code logos|https://svgl.app/library/D3.svg|D3.js|https://d3js.org/
+daisyui|Code logos|https://svgl.app/library/daisyui.svg|daisyUI|https://daisyui.com/
+dart|Code logos|https://svgl.app/library/dart.svg|Dart|https://dart.dev/
+deno|Code logos|https://svgl.app/library/deno.svg|Deno|https://deno.com/
+depot|Code logos|https://svgl.app/library/depot-light.svg|Depot|https://depot.dev/
+directus|Code logos|https://svgl.app/library/directus.svg|Directus|https://directus.io/
+discord-js|Code logos|https://svgl.app/library/djs.svg|Discord.js|https://discord.js.org/
+django|Code logos|https://svgl.app/library/django.svg|Django|https://www.djangoproject.com/
+docus|Code logos|https://svgl.app/library/docus-light.svg|Docus|https://docus.dev/
+dotenvx|Code logos|https://svgl.app/library/dotenvx.svg|dotenvx|https://dotenvx.com
+drizzle-orm|Code logos|https://svgl.app/library/drizzle-orm_light.svg|Drizzle ORM|https://orm.drizzle.team/
+dropbox|Code logos|https://svgl.app/library/dropbox.svg|Dropbox|https://www.dropbox.com/
+effect-ts|Code logos|https://svgl.app/library/effect_light.svg|Effect TS|https://effect.website/
+electron|Code logos|https://svgl.app/library/electron.svg|Electron|https://www.electronjs.org
+elysiajs|Code logos|https://svgl.app/library/elysiajs.svg|ElysiaJS|https://elysiajs.com/
+ember|Code logos|https://svgl.app/library/ember.svg|Ember|https://emberjs.com/
+esbuild|Code logos|https://svgl.app/library/esbuild.svg|Esbuild|https://esbuild.github.io/
+exome|Code logos|https://svgl.app/library/exome.svg|Exome|https://exome.dev/
+fastapi|Code logos|https://svgl.app/library/fastapi.svg|FastAPI|https://fastapi.tiangolo.com/
+fastify|Code logos|https://svgl.app/library/fastify.svg|Fastify|https://www.fastify.io
+flask-logo|Code logos|https://svgl.app/library/flask-light.svg|Flask|https://flask.palletsprojects.com/
+flow-launcher|Code logos|https://svgl.app/library/FlowLauncher.svg|Flow Launcher|https://www.flowlauncher.com/
+flowbite|Code logos|https://svgl.app/library/flowbite.svg|Flowbite|https://flowbite.com/
+flutter|Code logos|https://svgl.app/library/flutter.svg|Flutter|https://flutter.dev/
+fly|Code logos|https://svgl.app/library/fly.svg|Fly|https://fly.io
+fortran|Code logos|https://svgl.app/library/fortran.svg|Fortran|https://fortran-lang.org/
+fresh|Code logos|https://svgl.app/library/fresh.svg|Fresh|https://fresh.deno.dev/
+gatsby|Code logos|https://svgl.app/library/gatsby.svg|Gatsby|https://www.gatsbyjs.org/
+gleam|Code logos|https://svgl.app/library/gleam.svg|Gleam|https://gleam.run/
+go|Code logos|https://svgl.app/library/golang.svg|Go|https://go.dev/
+godaddy|Code logos|https://svgl.app/library/godaddy.svg|GoDaddy|https://www.godaddy.com/
+graphql|Code logos|https://svgl.app/library/graphql.svg|GraphQL|https://graphql.org/
+haskell|Code logos|https://svgl.app/library/haskell.svg|Haskell|https://www.haskell.org/
+headless-ui|Code logos|https://svgl.app/library/headlessui.svg|Headless UI|https://headlessui.dev/
+hono|Code logos|https://svgl.app/library/hono.svg|Hono|https://hono.dev/
+hostgator|Code logos|https://svgl.app/library/hostgator.svg|Hostgator|https://www.hostgator.com/
+hugo|Code logos|https://svgl.app/library/hugo.svg|Hugo|https://gohugo.io/
+ivy-framework|Code logos|https://svgl.app/library/ivy-framework.svg|Ivy Framework|https://github.com/Ivy-Interactive/Ivy-Framework
+jasmine|Code logos|https://svgl.app/library/jasmine.svg|Jasmine|https://jasmine.github.io/
+java|Code logos|https://svgl.app/library/java.svg|Java|https://www.java.com/
+json-schema|Code logos|https://svgl.app/library/json-schema.svg|JSON Schema|https://json-schema.org/
+julia|Code logos|https://svgl.app/library/julia.svg|Julia|https://julialang.org/
+keycloak|Code logos|https://svgl.app/library/keycloak.svg|Keycloak|https://keycloak.org
+kokonut-ui|Code logos|https://svgl.app/library/kokonutui-light.svg|Kokonut UI|https://kokonutui.com/
+kotlin|Code logos|https://svgl.app/library/kotlin.svg|Kotlin|https://kotlinlang.org/
+krakenjs|Code logos|https://svgl.app/library/krakenjs.svg|KrakenJS|https://krakenjs.com/
+laravel|Code logos|https://svgl.app/library/laravel.svg|Laravel|https://laravel.com/
+lit|Code logos|https://svgl.app/library/lit.svg|Lit|https://lit.dev/
+logbrew|Code logos|https://svgl.app/library/logbrew.svg|LogBrew|https://logbrew.co/
+lua|Code logos|https://svgl.app/library/lua.svg|Lua|https://lua.org/
+mantine|Code logos|https://svgl.app/library/mantine.svg|Mantine|https://mantine.dev
+mariadb|Code logos|https://svgl.app/library/mariadb.svg|MariaDB|https://mariadb.org/
+matlab|Code logos|https://svgl.app/library/matlab.svg|matlab|https://www.mathworks.com/products/matlab.html
+mediawiki|Code logos|https://svgl.app/library/mediawiki.svg|MediaWiki|https://www.mediawiki.org/
+microsoft-access|Code logos|https://svgl.app/library/microsoft-access.svg|Microsoft Access|https://www.microsoft.com/microsoft-365/access
+microsoft-onedrive|Code logos|https://svgl.app/library/microsoft-onedrive.svg|Microsoft OneDrive|https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage
+microsoft-sharepoint|Code logos|https://svgl.app/library/microsoft-sharepoint.svg|Microsoft SharePoint|https://www.microsoft.com/microsoft-365/sharepoint/collaboration-software
+microsoft-sql-server|Code logos|https://svgl.app/library/sql-server.svg|Microsoft SQL Server |https://www.microsoft.com/en-us/sql-server/
+million|Code logos|https://svgl.app/library/million.svg|Million|https://million.dev/
+moon-js|Code logos|https://svgl.app/library/moon.svg|Moon|https://moonjs.org/
+neon|Code logos|https://svgl.app/library/neon.svg|Neon|https://neon.com/
+nestjs|Code logos|https://svgl.app/library/nestjs.svg|NestJS|https://nestjs.com/
+netlify|Code logos|https://svgl.app/library/netlify_light.svg|Netlify|https://www.netlify.com/
+nhost|Code logos|https://svgl.app/library/nhost.svg|NHost|https://nhost.io/
+nuqs|Code logos|https://svgl.app/library/nuqs.svg|nuqs|https://nuqs.47ng.com/
+nuxt|Code logos|https://svgl.app/library/nuxt.svg|Nuxt|https://nuxt.com/
+nuxt-content|Code logos|https://svgl.app/library/nuxt-content-wordmark-light.svg|Nuxt Content|https://content.nuxt.com/
+nuxt-studio|Code logos|https://svgl.app/library/nuxt-studio-wordmark-light.svg|Nuxt Studio|https://studio.nuxt.com/
+nuxt-ui|Code logos|https://svgl.app/library/nuxt-ui-wordmark-light.svg|Nuxt UI|https://ui.nuxt.com/
+nuxthub|Code logos|https://svgl.app/library/nuxthub.svg|NuxtHub|https://hub.nuxt.com/
+nx|Code logos|https://svgl.app/library/nx_light.svg|Nx|https://nx.dev
+oxc|Code logos|https://svgl.app/library/oxc.svg|Oxc|https://oxc.rs/
+pandacss|Code logos|https://svgl.app/library/pandacss.svg|PandaCSS|https://panda-css.com/
+parcel|Code logos|https://svgl.app/library/parcel.svg|Parcel|https://parceljs.org/
+payload-cms|Code logos|https://svgl.app/library/payload.svg|Payload CMS|https://payloadcms.com
+pdf|Code logos|https://svgl.app/library/pdf.svg|PDF|https://www.adobe.com/acrobat.html
+php|Code logos|https://svgl.app/library/php.svg|Php|https://www.php.net/
+pinia|Code logos|https://svgl.app/library/pinia.svg|Pinia|https://pinia.vuejs.org/
+planetscale|Code logos|https://svgl.app/library/planetscale.svg|PlanetScale|https://planetscale.com/
+playwright|Code logos|https://svgl.app/library/playwright.svg|Playwright|https://playwright.dev/
+pm2|Code logos|https://svgl.app/library/pm2.svg|PM2|https://pm2.io/
+pocketbase|Code logos|https://svgl.app/library/pocket-base.svg|Pocketbase|https://pocketbase.io/
+polars|Code logos|https://svgl.app/library/polars-logo.svg|Polars|https://pola.rs/
+posthog|Code logos|https://svgl.app/library/posthog.svg|PostHog|https://posthog.com/
+powersync|Code logos|https://svgl.app/library/powersync.svg|PowerSync|https://powersync.com/
+preact|Code logos|https://svgl.app/library/preact.svg|Preact|https://preactjs.com/
+qwik|Code logos|https://svgl.app/library/qwik.svg|Qwik|https://qwik.builder.io/
+r|Code logos|https://svgl.app/library/r.svg|R|https://www.r-project.org/
+react-query|Code logos|https://svgl.app/library/reactquery.svg|React Query|https://tanstack.com/query/v4
+react-wheel-picker|Code logos|https://svgl.app/library/react-wheel-picker_light.svg|React Wheel Picker|https://react-wheel-picker.chanhdai.com
+redis|Code logos|https://svgl.app/library/redis.svg|Redis|https://redis.io/
+redwoodjs|Code logos|https://svgl.app/library/redwoodjs.svg|RedwoodJS|https://redwoodjs.com/
+refine|Code logos|https://svgl.app/library/refine_dark.svg|Refine|https://refine.dev/
+remotion|Code logos|https://svgl.app/library/remotion.svg|Remotion|https://www.remotion.dev/
+rowy|Code logos|https://svgl.app/library/rowy.svg|Rowy|https://www.rowy.io/
+rsbuild|Code logos|https://svgl.app/library/rsbuild.svg|Rsbuild|https://rsbuild.rs
+rspack|Code logos|https://svgl.app/library/rspack.svg|Rspack|https://rspack.rs/
+ruby|Code logos|https://svgl.app/library/ruby.svg|Ruby|https://www.ruby-lang.org/
+runframe|Code logos|https://svgl.app/library/runframe.svg|Runframe|https://runframe.io
+rust|Code logos|https://svgl.app/library/rust.svg|Rust|https://www.rust-lang.org/
+rxjs|Code logos|https://svgl.app/library/rxjs.svg|RxJS|https://rxjs.dev/
+sanity|Code logos|https://svgl.app/library/sanity-light.svg|Sanity|https://www.sanity.io/
+sass|Code logos|https://svgl.app/library/sass.svg|Sass|https://sass-lang.com/
+scala|Code logos|https://svgl.app/library/scala.svg|Scala|https://www.scala-lang.org/
+sequelize|Code logos|https://svgl.app/library/sequelize.svg|Sequelize|https://sequelize.org/
+shiki|Code logos|https://svgl.app/library/shiki.svg|Shiki|https://shiki.style/
+shopify|Code logos|https://svgl.app/library/shopify.svg|Shopify|https://www.shopify.com
+socket-io|Code logos|https://svgl.app/library/socketio-icon-light.svg|Socket.IO|https://socket.io
+solidity|Code logos|https://svgl.app/library/solidity.svg|Solidity|https://soliditylang.org/
+solidjs|Code logos|https://svgl.app/library/solidjs.svg|Solidjs|https://www.solidjs.com/
+spring|Code logos|https://svgl.app/library/spring.svg|Spring|https://spring.io/
+sqlite|Code logos|https://svgl.app/library/sqlite.svg|SQLite|https://www.sqlite.org/
+sst|Code logos|https://svgl.app/library/sst.svg|SST|https://sst.dev/
+stimulus|Code logos|https://svgl.app/library/stimulus.svg|Stimulus|https://stimulus.hotwired.dev/
+storyblok|Code logos|https://svgl.app/library/storyblok.svg|Storyblok|https://www.storyblok.com/
+strapi|Code logos|https://svgl.app/library/strapi.svg|Strapi|https://strapi.io/
+styled-components|Code logos|https://svgl.app/library/styledcomponents.svg|Styled Components|https://styled-components.com/
+surrealdb|Code logos|https://svgl.app/library/surrealdb.svg|Surrealdb|https://surrealdb.com/
+svelte|Code logos|https://svgl.app/library/svelte.svg|Svelte|https://svelte.dev/
+svg|Code logos|https://svgl.app/library/svg.svg|SVG|https://www.w3.org/TR/SVG/
+svgl|Code logos|https://svgl.app/library/svgl.svg|Svgl|https://svgl.app
+swc|Code logos|https://svgl.app/library/swc.svg|SWC|https://swc.rs/
+swift|Code logos|https://svgl.app/library/swift.svg|Swift|https://swift.org/
+swr|Code logos|https://svgl.app/library/swr-light.svg|SWR|https://swr.vercel.app/
+t3-stack|Code logos|https://svgl.app/library/t3-dark.svg|T3 Stack|https://create.t3.gg/
+tanstack|Code logos|https://svgl.app/library/tanstack_light.svg|TanStack|https://tanstack.com/
+tauri|Code logos|https://svgl.app/library/tauri.svg|Tauri|https://tauri.app/
+tensorflow|Code logos|https://svgl.app/library/tensorflow-icon-light.svg|TensorFlow|https://www.tensorflow.org/
+terraform|Code logos|https://svgl.app/library/terraform.svg|Terraform|https://terraform.io
+three-js|Code logos|https://svgl.app/library/threejs-light.svg|Three.js|https://threejs.org/
+tina|Code logos|https://svgl.app/library/tina.svg|Tina|https://tina.io/
+trpc|Code logos|https://svgl.app/library/trpc.svg|tRPC|https://trpc.io/
+turbopack|Code logos|https://svgl.app/library/turbopack-icon-light.svg|Turbopack|https://nextjs.org/docs/app/api-reference/turbopack
+turborepo|Code logos|https://svgl.app/library/turborepo-icon-light.svg|Turborepo|https://turborepo.com
+turso|Code logos|https://svgl.app/library/turso-light.svg|Turso|https://turso.tech
+twilio|Code logos|https://svgl.app/library/twilio.svg|Twilio|https://twilio.com
+typegpu|Code logos|https://svgl.app/library/typegpu-light.svg|TypeGPU|https://typegpu.com
+typeorm|Code logos|https://svgl.app/library/typeorm.svg|TypeORM|https://typeorm.io/
+unjs|Code logos|https://svgl.app/library/unjs.svg|UnJS|https://unjs.io/
+unocss|Code logos|https://svgl.app/library/unocss.svg|UnoCSS|https://unocss.dev/
+upstash|Code logos|https://svgl.app/library/upstash.svg|Upstash|https://upstash.com/
+uv|Code logos|https://svgl.app/library/uv.svg|UV|https://docs.astral.sh/uv/
+v0|Code logos|https://svgl.app/library/v0_light.svg|v0|https://v0.dev/
+valibot|Code logos|https://svgl.app/library/valibot.svg|Valibot|https://valibot.dev
+voidzero|Code logos|https://svgl.app/library/voidzero.svg|VoidZero|https://voidzero.dev/
+vue|Code logos|https://svgl.app/library/vue.svg|Vue|https://vuejs.org/
+vuetify|Code logos|https://svgl.app/library/vuetify.svg|Vuetify|https://vuetifyjs.com/
+vueuse|Code logos|https://svgl.app/library/vueuse.svg|VueUse|https://vueuse.org/
+wakatime|Code logos|https://svgl.app/library/wakatime-dark.svg|WakaTime|https://wakatime.com
+web-components|Code logos|https://svgl.app/library/webcomponents.svg|Web Components|https://www.webcomponents.org/
+webflow|Code logos|https://svgl.app/library/webflow.svg|Webflow|https://www.webflow.com
+windicss|Code logos|https://svgl.app/library/windicss.svg|WindiCSS|https://windicss.org/
+wordpress|Code logos|https://svgl.app/library/wordpress.svg|WordPress|https://wordpress.org/
+workos|Code logos|https://svgl.app/library/workos.svg|WorkOS|https://workos.com/
+xstate|Code logos|https://svgl.app/library/xstate.svg|XState|https://github.com/statelyai/xstate
+zeabur|Code logos|https://svgl.app/library/zeabur-light.svg|Zeabur|https://zeabur.com/
+zig|Code logos|https://svgl.app/library/zig.svg|Zig|https://ziglang.org/
+zod|Code logos|https://svgl.app/library/zod.svg|Zod|https://zod.dev/
+zyft|Code logos|https://svgl.app/library/zyft.svg|Zyft|https://zyft.com
+affinity|Design logos|https://svgl.app/library/affinity.svg|Affinity|https://www.affinity.studio/
+affinity-designer|Design logos|https://svgl.app/library/affinity_designer.svg|Affinity Designer|https://affinity.serif.com/en-us/designer/
+axure|Design logos|https://svgl.app/library/axure.svg|Axure|https://www.axure.com/
+blender|Design logos|https://svgl.app/library/blender.svg|Blender|https://blender.org/
+designali|Design logos|https://svgl.app/library/designali.svg|Designali|https://designali.in
+gimp|Design logos|https://svgl.app/library/gimp.svg|Gimp|https://www.gimp.org/
+grida|Design logos|https://svgl.app/library/grida-light.svg|Grida|https://grida.co
+layers-to|Design logos|https://svgl.app/library/layers_light.svg|Layers|https://layers.to/
+lottiefiles|Design logos|https://svgl.app/library/lottiefiles.svg|LottieFiles|https://lottiefiles.com/
+lottielab|Design logos|https://svgl.app/library/lottielab.svg|Lottielab|https://www.lottielab.com/
+microsoft-powerpoint|Design logos|https://svgl.app/library/microsoft-powerpoint.svg|Microsoft PowerPoint|https://www.microsoft.com/microsoft-365/powerpoint
+paper|Design logos|https://svgl.app/library/paper.svg|Paper|https://paper.design/
+penpot|Design logos|https://svgl.app/library/penpot.svg|Penpot|https://penpot.app/
+photopea|Design logos|https://svgl.app/library/photopea.svg|Photopea|https://www.photopea.com/
+pitch|Design logos|https://svgl.app/library/pitch.svg|Pitch|https://pitch.com
+sketch|Design logos|https://svgl.app/library/sketch_light.svg|Sketch|https://www.sketch.com/
+abacatepay|Money and shop logos|https://svgl.app/library/abacatepay.svg|AbacatePay|https://abacatepay.com
+algorand|Money and shop logos|https://svgl.app/library/algorand.svg|Algorand|https://algorand.org/
+app-store|Money and shop logos|https://svgl.app/library/appstore.svg|App Store|https://www.apple.com/app-store/
+binance|Money and shop logos|https://svgl.app/library/binance.svg|Binance|https://binance.com/
+bitcoin|Money and shop logos|https://svgl.app/library/btc.svg|Bitcoin|https://bitcoin.org/
+bnb|Money and shop logos|https://svgl.app/library/bnb.svg|BNB|https://www.bnbchain.org/
+chainlink|Money and shop logos|https://svgl.app/library/link.svg|Link|https://chain.link/
+coinbase|Money and shop logos|https://svgl.app/library/coinbase.svg|Coinbase|https://www.coinbase.com/
+dingocoin|Money and shop logos|https://svgl.app/library/dingocoin.svg|Dingocoin|https://dingocoin.com/
+dodo-payments|Money and shop logos|https://svgl.app/library/dodo-payments.svg|Dodo Payments|https://dodopayments.com/
+dogecoin|Money and shop logos|https://svgl.app/library/doge.svg|Dogecoin|https://dogecoin.com/
+ethereum|Money and shop logos|https://svgl.app/library/eth.svg|Ethereum|https://ethereum.org/
+formance|Money and shop logos|https://svgl.app/library/formance-light.svg|Formance|https://www.formance.com/
+google-play|Money and shop logos|https://svgl.app/library/googleplay.svg|Google Play|https://play.google.com
+hotmart|Money and shop logos|https://svgl.app/library/hotmart.svg|Hotmart|https://www.hotmart.com/
+leap-wallet|Money and shop logos|https://svgl.app/library/leap-wallet.svg|Leap Wallet|https://leapwallet.io/
+litecoin|Money and shop logos|https://svgl.app/library/litecoin.svg|Litecoin|https://litecoin.org/
+mercado-libre|Money and shop logos|https://svgl.app/library/mercado-libre.svg|Mercado Libre|https://www.mercadolibre.com
+mercado-pago|Money and shop logos|https://svgl.app/library/mercado-pago.svg|Mercado Pago|https://www.mercadopago.com/developers/
+metamask|Money and shop logos|https://svgl.app/library/metamask.svg|MetaMask|https://metamask.io/
+monero|Money and shop logos|https://svgl.app/library/monero.svg|Monero|https://www.getmonero.org/
+nano|Money and shop logos|https://svgl.app/library/nano.svg|Nano|https://nano.org
+opensea|Money and shop logos|https://svgl.app/library/opensea.svg|OpenSea|https://opensea.io/
+paypal|Money and shop logos|https://svgl.app/library/paypal.svg|PayPal|https://paypal.com
+polar|Money and shop logos|https://svgl.app/library/polar-sh_light.svg|Polar|https://polar.sh/
+polygon|Money and shop logos|https://svgl.app/library/matic.svg|Polygon|https://polygon.technology/
+procure|Money and shop logos|https://svgl.app/library/procure.svg|Procure|https://procure.biz/
+solana|Money and shop logos|https://svgl.app/library/sol.svg|Solana|https://solana.com/
+soldera|Money and shop logos|https://svgl.app/library/soldera-icon-light.svg|Soldera|https://www.soldera.org
+tether|Money and shop logos|https://svgl.app/library/tether.svg|Tether|https://tether.to/
+ton|Money and shop logos|https://svgl.app/library/ton.svg|Ton|https://ton.org/
+tron|Money and shop logos|https://svgl.app/library/tron.svg|Tron|https://tron.network/
+trust-wallet|Money and shop logos|https://svgl.app/library/trust.svg|Trust Wallet|https://trustwallet.com/
+whop|Money and shop logos|https://svgl.app/library/whop.svg|Whop|https://whop.com/
+xrp|Money and shop logos|https://svgl.app/library/xrp.svg|XRP|https://xrpl.org/
+arc-dev|Social and media logos|https://svgl.app/library/arc.svg|Arc|https://arc.dev
+bluesky|Social and media logos|https://svgl.app/library/bluesky.svg|Bluesky|https://blueskyweb.xyz/
+carrd|Social and media logos|https://svgl.app/library/carrd.svg|Carrd|https://carrd.co/
+daily-dev|Social and media logos|https://svgl.app/library/daily-dev-ligth.svg|daily.dev|https://daily.dev/
+developer-student-club|Social and media logos|https://svgl.app/library/gdsc.svg|Developer Student Club|https://gdsc.community.dev/
+devto|Social and media logos|https://svgl.app/library/devto-light.svg|Devto|https://dev.to/
+dribbble|Social and media logos|https://svgl.app/library/dribbble.svg|Dribbble|https://dribbble.com/
+hashnode|Social and media logos|https://svgl.app/library/hashnode.svg|Hashnode|https://hashnode.com
+infojobs|Social and media logos|https://svgl.app/library/infojobs-logo.svg|Infojobs|https://www.infojobs.net/
+kick|Social and media logos|https://svgl.app/library/kick-light.svg|Kick|https://kick.com/
+manzdev|Social and media logos|https://svgl.app/library/manzdev.svg|ManzDev|https://manz.dev/
+mastodon|Social and media logos|https://svgl.app/library/mastodon.svg|Mastodon|https://joinmastodon.org/
+matrix|Social and media logos|https://svgl.app/library/matrix-light.svg|Matrix|https://matrix.org/
+messenger|Social and media logos|https://svgl.app/library/messenger.svg|Messenger|https://www.messenger.com/
+meta|Social and media logos|https://svgl.app/library/meta.svg|Meta|https://about.meta.com/es/
+microsoft-clipchamp|Social and media logos|https://svgl.app/library/microsoft-clipchamp.svg|Microsoft Clipchamp|https://clipchamp.com/
+microsoft-teams|Social and media logos|https://svgl.app/library/microsoft-teams.svg|Microsoft Teams|https://www.microsoft.com/microsoft-teams/group-chat-software
+midudev|Social and media logos|https://svgl.app/library/midudev.svg|midudev|https://midu.dev
+openhunts|Social and media logos|https://svgl.app/library/openhunts.svg|OpenHunts|https://openhunts.com
+patreon|Social and media logos|https://svgl.app/library/patreon.svg|Patreon|https://www.patreon.com/
+pinterest|Social and media logos|https://svgl.app/library/pinterest.svg|Pinterest|https://pinterest.com/
+proton-mail|Social and media logos|https://svgl.app/library/protonmail.svg|Proton Mail|https://mail.proton.me
+skype|Social and media logos|https://svgl.app/library/skype.svg|Skype|https://www.skype.com/
+soundcloud|Social and media logos|https://svgl.app/library/soundcloud-logo.svg|SoundCloud|https://soundcloud.com/
+telegram|Social and media logos|https://svgl.app/library/telegram.svg|Telegram|https://web.telegram.org/
+threads|Social and media logos|https://svgl.app/library/threads.svg|Threads|https://threads.net/
+tidal|Social and media logos|https://svgl.app/library/tidal_light.svg|TIDAL|https://tidal.com/
+tiktok|Social and media logos|https://svgl.app/library/tiktok-icon-light.svg|TikTok|https://www.tiktok.com
+twitch|Social and media logos|https://svgl.app/library/twitch.svg|Twitch|https://twitch.tv
+uxanarangel|Social and media logos|https://svgl.app/library/uxanarangel-light.svg|UXAnaRangel|https://uxanarangel.com/
+uxcorprangel|Social and media logos|https://svgl.app/library/uxcorprangel-light.svg|UXCorpRangel|https://github.com/UXCorpRangel/
+vk|Social and media logos|https://svgl.app/library/vk.svg|VK|https://vk.com
+voicemod|Social and media logos|https://svgl.app/library/voicemod_light.svg|Voicemod|https://voicemod.net/
+whatsapp|Social and media logos|https://svgl.app/library/whatsapp-icon.svg|WhatsApp|https://web.whatsapp.com
+x-twitter|Social and media logos|https://svgl.app/library/x.svg|X (formerly Twitter)|https://x.com
+zulip|Social and media logos|https://svgl.app/library/zulip.svg|Zulip|https://zulip.com/
+1password|Work and system logos|https://svgl.app/library/1password-light.svg|1Password|https://1password.com
+affinity-photo|Work and system logos|https://svgl.app/library/affinity_photo.svg|Affinity Photo|https://affinity.serif.com/en-us/photo/
+affinity-publisher|Work and system logos|https://svgl.app/library/affinity_publisher.svg|Affinity Publisher|https://affinity.serif.com/en-us/publisher/
+ahrefs|Work and system logos|https://svgl.app/library/ahrefs.svg|Ahrefs|https://ahrefs.com/
+airbnb|Work and system logos|https://svgl.app/library/airbnb.svg|Airbnb|https://www.airbnb.com
+alacritty|Work and system logos|https://svgl.app/library/alacritty.svg|Alacritty|https://alacritty.org
+aliexpress|Work and system logos|https://svgl.app/library/aliexpress-icon.svg|Aliexpress|https://aliexpress.com/
+android|Work and system logos|https://svgl.app/library/android-icon.svg|Android|https://www.android.com/
+apache-kafka|Work and system logos|https://svgl.app/library/apache-kafka-light.svg|Apache Kafka|https://kafka.apache.org/
+apidog|Work and system logos|https://svgl.app/library/apidog.svg|Apidog|https://apidog.com/
+apollo-io|Work and system logos|https://svgl.app/library/apollo-io.svg|Apollo.io|https://www.apollo.io/
+apple-logo|Work and system logos|https://svgl.app/library/apple.svg|Apple|https://www.apple.com
+appwrite|Work and system logos|https://svgl.app/library/appwrite.svg|Appwrite|https://appwrite.io/
+arc-browser|Work and system logos|https://svgl.app/library/arc_browser.svg|Arc|https://arc.net/
+arc-fintech|Work and system logos|https://svgl.app/library/arc_fintech_light.svg|Arc|https://arc.tech
+asana|Work and system logos|https://svgl.app/library/asana-logo.svg|Asana|https://asana.com
+atlassian|Work and system logos|https://svgl.app/library/atlassian.svg|Atlassian|https://www.atlassian.com/
+atom|Work and system logos|https://svgl.app/library/atom.svg|Atom|https://atom.io/
+attio|Work and system logos|https://svgl.app/library/attio-light.svg|Attio|https://attio.com/
+axiom|Work and system logos|https://svgl.app/library/axiom-light.svg|Axiom|https://axiom.co/
+beacon|Work and system logos|https://svgl.app/library/Beacon-Logo.svg|Beacon|https://www.beacon.com
+bento|Work and system logos|https://svgl.app/library/bento.svg|Bento|https://bento.me/home
+bing|Work and system logos|https://svgl.app/library/bing.svg|Bing|https://www.bing.com/
+bklit|Work and system logos|https://svgl.app/library/bklit-light.svg|Bklit|https://bklit.com/
+brave-browser|Work and system logos|https://svgl.app/library/brave.svg|Brave Browser|https://brave.com/
+cal-com|Work and system logos|https://svgl.app/library/cal.svg|Cal.com|https://cal.com
+calendly|Work and system logos|https://svgl.app/library/calendly.svg|Calendly|https://calendly.com/
+chromium|Work and system logos|https://svgl.app/library/chromium.svg|Chromium|https://www.chromium.org
+cisco|Work and system logos|https://svgl.app/library/cisco_light.svg|Cisco|https://www.cisco.com/
+clickup|Work and system logos|https://svgl.app/library/clickup.svg|ClickUp|https://clickup.com/
+cloudflare|Work and system logos|https://svgl.app/library/cloudflare.svg|Cloudflare|https://www.cloudflare.com/
+cloudflare-workers|Work and system logos|https://svgl.app/library/cloudflare-workers.svg|Cloudflare Workers|https://workers.cloudflare.com/
+codesandbox|Work and system logos|https://svgl.app/library/codesandbox-square.svg|Codesandbox|https://codesandbox.io/
+coursera|Work and system logos|https://svgl.app/library/coursera.svg|Coursera|https://www.coursera.org/
+datadog|Work and system logos|https://svgl.app/library/datadog.svg|Datadog|https://www.datadoghq.com/
+digital-ocean|Work and system logos|https://svgl.app/library/digitalocean.svg|Digital Ocean|https://www.digitalocean.com/
+discourse|Work and system logos|https://svgl.app/library/discourse.svg|Discourse|https://discourse.org/
+docker|Work and system logos|https://svgl.app/library/docker.svg|Docker|https://www.docker.com/
+docker-new|Work and system logos|https://svgl.app/library/docker-new-light.svg|Docker (New)|https://www.docker.com/
+documenso|Work and system logos|https://svgl.app/library/documenso.svg|Documenso|https://documenso.com
+docusaurus|Work and system logos|https://svgl.app/library/docusaurus.svg|Docusaurus|https://docusaurus.io/
+dracula|Work and system logos|https://svgl.app/library/dracula-dark.svg|Dracula|https://draculatheme.com/
+dub|Work and system logos|https://svgl.app/library/dub.svg|Dub|https://dub.co
+duckduckgo|Work and system logos|https://svgl.app/library/duckduckgo.svg|DuckDuckGo|https://duckduckgo.com/
+ebay|Work and system logos|https://svgl.app/library/ebay.svg|Ebay|https://www.ebay.com
+eclipse-ide|Work and system logos|https://svgl.app/library/eclipse.svg|Eclipse IDE|https://www.eclipse.org/
+edge|Work and system logos|https://svgl.app/library/edge.svg|Edge|https://www.microsoft.com/en-us/edge
+elementor|Work and system logos|https://svgl.app/library/elementor.svg|Elementor|https://elementor.com/
+emacs|Work and system logos|https://svgl.app/library/emacs.svg|Emacs|https://www.gnu.org/software/emacs/
+expo|Work and system logos|https://svgl.app/library/expo.svg|Expo|https://expo.dev/
+firefox|Work and system logos|https://svgl.app/library/firefox.svg|Firefox|https://www.mozilla.org/en-US/firefox/
+front|Work and system logos|https://svgl.app/library/front.svg|Front|https://front.com
+ghostty|Work and system logos|https://svgl.app/library/ghostty.svg|Ghostty|https://ghostty.org/
+github-copilot|Work and system logos|https://svgl.app/library/copilot.svg|GitHub Copilot|https://github.com/features/copilot
+gitlab|Work and system logos|https://svgl.app/library/gitlab.svg|GitLab|https://gitlab.com/
+gmail|Work and system logos|https://svgl.app/library/gmail.svg|Gmail|https://www.gmail.com
+godot-engine|Work and system logos|https://svgl.app/library/godot_engine.svg|Godot Engine|https://godotengine.org/
+google-classroom|Work and system logos|https://svgl.app/library/google-classroom.svg|Google Classroom|https://edu.google.com/workspace-for-education/products/classroom/
+google-colaboratory|Work and system logos|https://svgl.app/library/Google_Colaboratory.svg|Google Colaboratory|https://colab.research.google.com/
+google-drive|Work and system logos|https://svgl.app/library/drive.svg|Google Drive|https://www.google.com/drive/
+google-idx|Work and system logos|https://svgl.app/library/google-idx.svg|Google Idx|https://idx.dev/
+gradio|Work and system logos|https://svgl.app/library/gradio.svg|Gradio|https://www.gradio.app/
+grafana|Work and system logos|https://svgl.app/library/grafana.svg|Grafana|https://grafana.com/
+hack-the-box|Work and system logos|https://svgl.app/library/hack-the-box.svg|Hack The Box|https://www.hackthebox.com/
+hcaptcha|Work and system logos|https://svgl.app/library/hcaptcha.svg|hCaptcha|https://www.hcaptcha.com/
+heptabase|Work and system logos|https://svgl.app/library/heptabase.svg|Heptabase|https://heptabase.com/
+heroku|Work and system logos|https://svgl.app/library/heroku.svg|Heroku|https://www.heroku.com/
+home-assistant|Work and system logos|https://svgl.app/library/home-assistant.svg|Home Assistant|https://github.com/home-assistant/assets/tree/master/logo
+homebrew|Work and system logos|https://svgl.app/library/homebrew.svg|Homebrew|https://brew.sh/
+hoppscotch|Work and system logos|https://svgl.app/library/hoppscotch.svg|Hoppscotch|https://hoppscotch.com
+ibm|Work and system logos|https://svgl.app/library/ibm.svg|IBM|https://www.ibm.com
+inngest|Work and system logos|https://svgl.app/library/inngest-light.svg|Inngest|https://inngest.com/
+instatus|Work and system logos|https://svgl.app/library/instatus.svg|Instatus|https://instatus.com
+intello|Work and system logos|https://svgl.app/library/intello-dark.svg|Intello|https://intelloai.com/
+interfere|Work and system logos|https://svgl.app/library/interfere_black.svg|Interfere|https://interfere.com/
+jetbrains|Work and system logos|https://svgl.app/library/jetbrains.svg|JetBrains|https://www.jetbrains.com/
+jetbrains-fleet|Work and system logos|https://svgl.app/library/fleet.svg|JetBrains Fleet|https://www.jetbrains.com/fleet/
+jetbrains-phpstorm|Work and system logos|https://svgl.app/library/phpstorm.svg|JetBrains PhpStorm|https://www.jetbrains.com/phpstorm/
+jetbrains-rider|Work and system logos|https://svgl.app/library/rider.svg|JetBrains Rider|https://www.jetbrains.com/rider/
+jetbrains-rubymine|Work and system logos|https://svgl.app/library/rubymine.svg|JetBrains RubyMine|https://www.jetbrains.com/ruby/
+jetbrains-space|Work and system logos|https://svgl.app/library/jetbrains-space.svg|Jetbrains Space|https://www.jetbrains.com/space/
+kubernetes|Work and system logos|https://svgl.app/library/kubernetes.svg|Kubernetes|https://kubernetes.io/
+learnthis|Work and system logos|https://svgl.app/library/learnthis.svg|LearnThis|https://learnthisacademy.com
+lemon-squeezy|Work and system logos|https://svgl.app/library/lemonsqueezy.svg|Lemon Squeezy|https://www.lemonsqueezy.com
+linear|Work and system logos|https://svgl.app/library/linear.svg|Linear|https://linear.app/
+loom|Work and system logos|https://svgl.app/library/loom.svg|Loom|https://www.loom.com/
+mattermost|Work and system logos|https://svgl.app/library/mattermost-light.svg|Mattermost|http://mattermost.com/
+medusa|Work and system logos|https://svgl.app/library/medusa.svg|Medusa|https://medusajs.com/
+microsoft|Work and system logos|https://svgl.app/library/microsoft.svg|Microsoft|https://www.microsoft.com/
+microsoft-azure|Work and system logos|https://svgl.app/library/azure.svg|Microsoft Azure|https://azure.microsoft.com/
+microsoft-defender|Work and system logos|https://svgl.app/library/microsoft-defender.svg|Microsoft Defender|https://www.microsoft.com/microsoft-365/microsoft-defender-for-individuals
+microsoft-excel|Work and system logos|https://svgl.app/library/microsoft-excel.svg|Microsoft Excel|https://www.microsoft.com/microsoft-365/excel
+microsoft-onenote|Work and system logos|https://svgl.app/library/microsoft-onenote.svg|Microsoft OneNote|https://www.microsoft.com/microsoft-365/onenote/digital-note-taking-app
+microsoft-outlook|Work and system logos|https://svgl.app/library/microsoft-outlook.svg|Microsoft Outlook|https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-application
+microsoft-todo|Work and system logos|https://svgl.app/library/microsoft-todo.svg|Microsoft Todo|https://to-do.office.com/
+microsoft-word|Work and system logos|https://svgl.app/library/microsoft-word.svg|Microsoft Word|https://www.microsoft.com/microsoft-365/word
+milanote|Work and system logos|https://svgl.app/library/milanote-light.svg|Milanote|https://milanote.com
+monkeytype|Work and system logos|https://svgl.app/library/monkeytype.svg|Monkeytype|https://monkeytype.com/
+mulesoft|Work and system logos|https://svgl.app/library/mulesoft.svg|Mulesoft|https://www.mulesoft.com/
+neovim|Work and system logos|https://svgl.app/library/neovim.svg|Neovim|https://neovim.io/
+nginx|Work and system logos|https://svgl.app/library/nginx.svg|Nginx|https://nginx.org/
+ngrok|Work and system logos|https://svgl.app/library/ngrok-light.svg|Ngrok|https://ngrok.com
+nuget|Work and system logos|https://svgl.app/library/nuget.svg|Nuget|https://www.nuget.org/
+obs|Work and system logos|https://svgl.app/library/obs.svg|OBS|https://obsproject.com/
+obsidian|Work and system logos|https://svgl.app/library/obsidian.svg|Obsidian|https://obsidian.md/
+openbootcamp|Work and system logos|https://svgl.app/library/openbootcamp.svg|OpenBootcamp|https://open-bootcamp.com/
+opera|Work and system logos|https://svgl.app/library/opera.svg|Opera|https://www.opera.com
+ossium|Work and system logos|https://svgl.app/library/ossium_logo.svg|Ossium|https://ossium.in/
+perspective|Work and system logos|https://svgl.app/library/perspective-light.svg|Perspective|https://perspective.co/
+plainsignal|Work and system logos|https://svgl.app/library/plainsignal.svg|PlainSignal|https://plainsignal.com/
+platzi|Work and system logos|https://svgl.app/library/platzi.svg|Platzi|https://platzi.com/
+plausible-analytics|Work and system logos|https://svgl.app/library/plausible.svg|Plausible Analytics|https://plausible.io/
+postqued|Work and system logos|https://svgl.app/library/postqued-light.svg|Postqued|https://postqued.com
+powertoys|Work and system logos|https://svgl.app/library/powertoys.svg|PowerToys|https://learn.microsoft.com/en-us/windows/powertoys/
+prisma|Work and system logos|https://svgl.app/library/prisma.svg|Prisma|https://prisma.io/
+product-hunt|Work and system logos|https://svgl.app/library/producthunt.svg|Product Hunt|https://www.producthunt.com/
+proton-vpn|Work and system logos|https://svgl.app/library/protonvpn.svg|Proton VPN|https://protonvpn.com/
+pulumi|Work and system logos|https://svgl.app/library/pulumi.svg|Pulumi|https://www.pulumi.com/
+putio|Work and system logos|https://svgl.app/library/putio.svg|putio|https://put.io/
+qt|Work and system logos|https://svgl.app/library/qt.svg|Qt|https://www.qt.io/
+railway|Work and system logos|https://svgl.app/library/railway.svg|Railway|https://railway.app/
+raindrop-io|Work and system logos|https://svgl.app/library/raindrop.svg|Raindrop.io|https://raindrop.io/
+randevum|Work and system logos|https://svgl.app/library/randevum.svg|Randevum|https://www.randevum.co
+rapid-api|Work and system logos|https://svgl.app/library/rapidapi.svg|Rapid API|https://rapidapi.com
+raspberry-pi|Work and system logos|https://svgl.app/library/raspberry_pi.svg|Raspberry PI|https://www.raspberrypi.com/
+raycast|Work and system logos|https://svgl.app/library/raycast.svg|Raycast|https://raycast.com/
+reflex|Work and system logos|https://svgl.app/library/reflex-dark.svg|Reflex|https://reflex.dev/
+relagit|Work and system logos|https://svgl.app/library/relagit-icon-light.svg|RelaGit|https://rela.dev
+resend|Work and system logos|https://svgl.app/library/resend-icon-black.svg|Resend|https://resend.com/
+retain|Work and system logos|https://svgl.app/library/retain-light.svg|Retain|https://retain.so/
+roblox|Work and system logos|https://svgl.app/library/roblox_light.svg|Roblox|https://www.roblox.com/
+safari|Work and system logos|https://svgl.app/library/safari.svg|Safari|https://www.apple.com/safari
+salesforce|Work and system logos|https://svgl.app/library/salesforce.svg|Salesforce|https://www.salesforce.com
+sentry|Work and system logos|https://svgl.app/library/sentry.svg|Sentry|https://sentry.io/
+slack|Work and system logos|https://svgl.app/library/slack.svg|Slack|https://www.slack.com
+snapchat|Work and system logos|https://svgl.app/library/snapchat.svg|Snapchat|https://www.snapchat.com
+spinnaker|Work and system logos|https://svgl.app/library/spinnaker.svg|Spinnaker|https://spinnaker.io/
+stackblitz|Work and system logos|https://svgl.app/library/stackblitz.svg|Stackblitz|https://stackblitz.com/
+stately-ai|Work and system logos|https://svgl.app/library/stately.svg|Stately.ai|https://stately.ai/
+storybook|Work and system logos|https://svgl.app/library/storybook.svg|Storybook|https://storybook.js.org/
+sublime-text|Work and system logos|https://svgl.app/library/sublimetext.svg|Sublime Text|https://www.sublimetext.com/
+swagger|Work and system logos|https://svgl.app/library/swagger.svg|Swagger|https://swagger.io/
+tabby|Work and system logos|https://svgl.app/library/tabby.svg|Tabby|https://tabby.sh/
+todoist|Work and system logos|https://svgl.app/library/todoist.svg|Todoist|https://todoist.com/
+tor|Work and system logos|https://svgl.app/library/tor.svg|Tor|https://www.torproject.org/
+travelperk|Work and system logos|https://svgl.app/library/travelperk-light.svg|TravelPerk|https://www.travelperk.com/
+trello|Work and system logos|https://svgl.app/library/trello.svg|Trello|https://trello.com/
+trustpilot|Work and system logos|https://svgl.app/library/trustpilot.svg|TrustPilot|https://www.trustpilot.com
+typesense|Work and system logos|https://svgl.app/library/typesense.svg|Typesense|https://typesense.org/
+uber|Work and system logos|https://svgl.app/library/uber_light.svg|Uber|https://www.uber.com
+ubuntu|Work and system logos|https://svgl.app/library/ubuntu.svg|Ubuntu|https://ubuntu.com/
+udacity|Work and system logos|https://svgl.app/library/udacity.svg|Udacity|https://www.udacity.com/
+udemy|Work and system logos|https://svgl.app/library/udemy.svg|Udemy|https://www.udemy.com/
+unity|Work and system logos|https://svgl.app/library/unity.svg|Unity|https://unity.com/
+unreal-engine|Work and system logos|https://svgl.app/library/unreal_engine.svg|Unreal Engine|https://www.unrealengine.com/
+upleveled|Work and system logos|https://svgl.app/library/upleveled.svg|UpLeveled|https://upleveled.io/
+vim|Work and system logos|https://svgl.app/library/vim.svg|Vim|https://www.vim.org/
+visual-studio|Work and system logos|https://svgl.app/library/visual-studio.svg|Visual Studio|https://visualstudio.microsoft.com
+vivaldi|Work and system logos|https://svgl.app/library/vivaldi.svg|Vivaldi|https://vivaldi.com
+vlt|Work and system logos|https://svgl.app/library/vlt-light.svg|vlt|https://www.vlt.sh
+volta|Work and system logos|https://svgl.app/library/volta-dark.svg|Volta|https://volta.net/
+vscodium|Work and system logos|https://svgl.app/library/vscodium.svg|VSCodium|https://vscodium.com/
+warp|Work and system logos|https://svgl.app/library/warp.svg|Warp|https://www.warp.dev/
+web-dev|Work and system logos|https://svgl.app/library/webdev.svg|Web.dev|https://web.dev/
+webkit|Work and system logos|https://svgl.app/library/webkit.svg|WebKit|https://webkit.org/
+yarn|Work and system logos|https://svgl.app/library/yarn.svg|Yarn|https://yarnpkg.com/
+ygeeker|Work and system logos|https://svgl.app/library/ygeeker.svg|YGeeker|https://www.ygeeker.com
+zed|Work and system logos|https://svgl.app/library/zed-logo.svg|Zed|https://zed.dev/
+zoom|Work and system logos|https://svgl.app/library/zoom.svg|Zoom|https://zoom.us/
