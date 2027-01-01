@@ -556,6 +556,41 @@ popcorn|Food|O
 chips|Food|O
 nuts|Food|O
 peanut|Food|O
+lion|Animals: wild|O
+tiger|Animals: wild|O
+leopard|Animals: wild|O
+elephant|Animals: wild|O
+rhino|Animals: wild|O
+hippo|Animals: wild|O
+giraffe|Animals: wild|O
+zebra|Animals: wild|O
+monkey|Animals: wild|O
+gorilla|Animals: wild|O
+bear|Animals: wild|O
+panda|Animals: wild|O
+polar-bear|Animals: wild|O
+koala|Animals: wild|O
+fox|Animals: wild|O
+wolf|Animals: wild|O
+deer|Animals: wild|O
+moose|Animals: wild|O
+camel|Animals: wild|O
+llama|Animals: wild|O
+kangaroo|Animals: wild|O
+sloth|Animals: wild|O
+otter|Animals: wild|O
+beaver|Animals: wild|O
+raccoon|Animals: wild|O
+squirrel|Animals: wild|O
+hedgehog|Animals: wild|O
+bat|Animals: wild|O
+skunk|Animals: wild|O
+snake|Animals: wild|O
+lizard|Animals: wild|O
+crocodile|Animals: wild|O
+chameleon|Animals: wild|O
+frog|Animals: wild|O
+dinosaur|Animals: wild|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
