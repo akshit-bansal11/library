@@ -1,49 +1,27 @@
 /* Redrawn brand logos (still icons, 16 styles). */
 {
-  /* electron: 3 open 240-deg elliptical orbits with crossing breaks, 3 electron rings/dots, 1 center nucleus */
-  const rx = 4.4, ry = 8.8, rDot = 8.75;
+  /* electron: three whole crossing orbits, each from its node round to its node, and a core */
+  const rx = 3.6, ry = 8.7, rNode = 1.5;
+  const rots = [0, 120, 240];
   const pt = (rot, deg, a = rx, b = ry) => {
     const t = deg * Math.PI / 180, c = Math.cos(rot * Math.PI / 180), s = Math.sin(rot * Math.PI / 180);
-    const x0 = a * Math.sin(t), y0 = -b * Math.cos(t);
-    return [n(12 + x0 * c - y0 * s), n(12 + x0 * s + y0 * c)];
+    const x = a * Math.sin(t), y = -b * Math.cos(t);
+    return n(12 + x * c - y * s) + ' ' + n(12 + x * s + y * c);
   };
-  const pStr = p => p[0] + ' ' + p[1];
-  const arc = (rot, d1, d2, a = rx, b = ry, sweep = 0) => {
-    const large = Math.abs(d1 - d2) > 180 ? 1 : 0;
-    return `M${pStr(pt(rot, d1, a, b))}A${a} ${b} ${rot} ${large} ${sweep} ${pStr(pt(rot, d2, a, b))}`;
-  };
-  const fullEllipse = rot =>
-    `M${pStr(pt(rot, 0))}A${rx} ${ry} ${rot} 0 1 ${pStr(pt(rot, 180))}A${rx} ${ry} ${rot} 0 1 ${pStr(pt(rot, 0))}Z`;
-  const ribbon = (rot, d1, d2, s) => {
-    const ao = 4.85, bo = 9.25, ai = 3.95, bi = 8.35;
-    const large = Math.abs(d1 - d2) > 180 ? 1 : 0;
-    const o1 = pStr(pt(rot, d1, ao, bo)), o2 = pStr(pt(rot, d2, ao, bo));
-    const i1 = pStr(pt(rot, d1, ai, bi)), i2 = pStr(pt(rot, d2, ai, bi));
-    const cap2 = s ? `L${i2}` : `A0.45 0.45 0 0 0 ${i2}`;
-    const cap1 = s ? `L${o1}` : `A0.45 0.45 0 0 0 ${o1}`;
-    return `M${o1}A${ao} ${bo} ${rot} ${large} 0 ${o2}${cap2}A${ai} ${bi} ${rot} ${large} 1 ${i1}${cap1}Z`;
-  };
-  const rots = [0, 120, 240];
-  const nodes = rots.map(r => pt(r, 0, rDot, rDot));
-  const orbitsLine = (_, b) => rots.map(r => b
-    ? arc(r, 216, 15)
-    : arc(r, 232, 150) + arc(r, 112, 15)
-  ).join('');
-  const orbitsBody = rots.map(fullEllipse).join('');
-  const orbitsSolid = s => rots.map(r => ribbon(r, 232, 150, s) + ribbon(r, 112, 16, s)).join('');
-  const nodeRings = nodes.map(([x, y]) => C(x, y, 1.15)).join('');
-  const nodeBold = nodes.map(([x, y]) => C(x, y, 1.4)).join('');
-  const nodeSolid = nodes.map(([x, y]) => C(x, y, 1.5) + C(x, y, 0.6)).join('');
-
+  /* 22 degrees off the tip, the orbit is on the node's ring. */
+  const orbits = rots.map(r => `M${pt(r, 22)}A${rx} ${ry} ${r} 1 1 ${pt(r, 338)}`).join('');
+  const full = rots.map(r => `M${pt(r, 0)}A${rx} ${ry} ${r} 0 1 ${pt(r, 180)}A${rx} ${ry} ${r} 0 1 ${pt(r, 0)}Z`).join('');
+  const nodes = rots.map(r => pt(r, 0).split(' ').map(Number));
+  const at = f => nodes.map(([x, y]) => f(x, y)).join('');
   icon({
     name: 'electron', src: 'own',
     keys: 'electron, atom, desktop, javascript, framework, orbits, app, logo',
     parts: [
-      { style: 'line', line: orbitsLine, body: orbitsBody },
-      { style: 'line', tone: 2, line: (_, b) => b ? '' : nodeRings, fill: (_, b) => b ? nodeBold : '' },
-      { style: 'line', tone: 2, fill: (_, b) => C(12, 12, b ? 1.1 : 1) },
-      { style: 'solid', tone: 1, solid: orbitsSolid },
-      { style: 'solid', tone: 2, solid: nodeSolid + C(12, 12, 1.1) }
+      { style: 'line', line: orbits, body: full },
+      { style: 'line', tone: 2, line: (_, b) => b ? '' : at((x, y) => C(x, y, rNode)), fill: (_, b) => b ? at((x, y) => C(x, y, 2)) : '' },
+      { style: 'line', tone: 2, fill: (_, b) => C(12, 12, b ? 1.3 : 1.2) },
+      { style: 'solid', solid: orbits, width: 1.4 },
+      { style: 'solid', tone: 2, solid: at((x, y) => C(x, y, 2) + C(x, y, .7)) + C(12, 12, 1.3) }
     ]
   });
 }
@@ -155,10 +133,10 @@
   const biomeTop = s => `M12 3.34L16.91 11.85L14.32 11.23L12.82 10.87C11.05 10.46 9.24 10.53 7.55 11.06Z`;
   const biomeBase = s => `M14.32 11.23L16.91 11.85L22 20.66L2 20.66C2 18.06 3.19 15.6 5.23 13.99C7.27 12.38 9.93 11.78 12.46 12.38L11.75 15.37C9.19 14.77 6.68 16.1 5.62 18.29L7.01 18.97C7.76 17.42 9.55 16.44 11.4 16.88L12.91 17.23Z`;
   const biomeBody = (_, b) => b
-    ? `M12 4.9L20.4 19.6L3.1 19.6C3.1 17.5 3.7 15.6 5.2 14.2L8.7 15.8C9.5 15.6 10.4 15.6 11.4 15.9L11.4 11.4C10.3 11.1 9.2 11.0 7.8 11.3Z`
+    ? `M12 4.9L20.4 19.6L3.1 19.6C3.1 17.5 3.7 15.6 5.2 14.2L8.4 16.3C9.3 15.9 10.2 15.9 11 16.2L11.5 11C10.3 10.7 9 10.7 7.8 11.3Z`
     : `M12 4.7L20.7 19.8L2.8 19.8C2.8 17.6 3.6 15.6 5.3 14.1C7.4 12.6 9.8 12.1 12.1 12.6L11.5 15.4C9.5 14.9 7.8 15.8 7.2 17.6C8.2 16.4 10.2 15.8 12.1 16.4L13.3 11.1C11.4 10.6 9.5 10.6 7.7 11.2Z`;
   const biomeLine = (s, b) => b
-    ? `M5.2 14.2C3.7 15.6 3.1 17.5 3.1 19.6L20.4 19.6L12 4.9L7.8 11.3C9.2 11.0 10.3 11.1 11.4 11.4L11.4 15.9C10.4 15.6 9.5 15.6 8.7 15.8`
+    ? `M5.2 14.2C3.7 15.6 3.1 17.5 3.1 19.6L20.4 19.6L12 4.9L7.8 11.3C9 10.7 10.3 10.7 11.5 11L11 16.2C10.2 15.9 9.3 15.9 8.4 16.3`
     : `M5.3 14.1C3.6 15.6 2.8 17.6 2.8 19.8L20.7 19.8L12 4.7L7.7 11.2C9.5 10.6 11.4 10.6 13.3 11.1L12.1 16.4C10.2 15.8 8.2 16.4 7.2 17.6`;
 
   icon({

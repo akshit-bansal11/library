@@ -23,12 +23,6 @@
     () => leaf(10.4, 12.9, 6.3, 16.8, 3.0, 0.4, s, f)
   ][k]();
 
-  const boldSpine = (k, f) => [
-    () => `M${mir(5.3, 4.2, f)}Q${mir(8.2, 4.1, f)} ${mir(9.8, 5.7, f)}`,
-    () => `M${mir(3.6, 9.5, f)}Q${mir(6.5, 8.5, f)} ${mir(9.8, 9.5, f)}`,
-    () => `M${mir(6.3, 16.0, f)}Q${mir(7.4, 13.7, f)} ${mir(8.9, 13.3, f)}`
-  ][k]();
-
   const stemSolid = s => s
     ? 'M10.6 14.3L12 13L13.4 14.3V20.93H10.6Z'
     : 'M10.6 14.3L12 13L13.4 14.3V19.53A1.4 1.4 0 0 1 12 20.93A1.4 1.4 0 0 1 10.6 19.53Z';
@@ -39,7 +33,7 @@
     ? 'M10.6 15.2H13.4V20.93H10.6Z'
     : 'M10.6 15.2H13.4V19.53A1.4 1.4 0 0 1 12 20.93A1.4 1.4 0 0 1 10.6 19.53Z';
 
-  const leavesLine = (s, b) => [0, 1, 2].flatMap(k => [0, 1].map(f => (b ? boldSpine(k, f) : lineLeaf(k, s, f)))).join('');
+  const leavesLine = s => [0, 1, 2].flatMap(k => [0, 1].map(f => lineLeaf(k, s, f))).join('');
   const leavesBody = s => [0, 1, 2].flatMap(k => [0, 1].map(f => lineLeaf(k, s, f))).join('');
   const leavesSolid = s => [0, 1, 2].flatMap(k => [0, 1].map(f => fullLeaf(k, s, f))).join('');
 
@@ -120,51 +114,6 @@
   });
 }
 
-{
-  /* jcode: halftone circle with off-center upper-right hole and graduated dot sizes */
-  const hole = (x, y, r) => `M${n(x - r)} ${y}a${r} ${r} 0 1 1 ${n(2 * r)} 0a${r} ${r} 0 1 1 ${n(-2 * r)} 0Z`;
-  const hx = 13.2, hy = 10.5;
-
-  const lineDots = b => {
-    let d = '';
-    for (let iy = -4; iy <= 4; iy++) for (let ix = -4; ix <= 4; ix++) {
-      const x = 12 + ix * 1.75, y = 12 + iy * 1.75;
-      const d12 = Math.hypot(x - 12, y - 12), dH = Math.hypot(x - hx, y - hy);
-      if (b ? (d12 <= 6.35 && dH >= 5.85) : (d12 <= 7.35 && dH >= 4.95)) {
-        const t = Math.max(0, Math.min(1, ((y - 5) / 14) * 0.6 + ((19 - x) / 14) * 0.4));
-        const r = b ? 0.42 : +(0.26 + 0.18 * t).toFixed(2);
-        d += C(x, y, r);
-      }
-    }
-    return d;
-  };
-
-  let solidLight = '', solidDark = '';
-  for (let iy = 0; iy < 11; iy++) for (let ix = 0; ix < 11; ix++) {
-    const x = 2.5 + ix * 1.9, y = 2.5 + iy * 1.9;
-    const d12 = Math.hypot(x - 12, y - 12), dH = Math.hypot(x - hx, y - hy);
-    if (d12 <= 9.55 && dH >= 3.4) {
-      const t = Math.max(0, Math.min(1, ((y - 3) / 18) * 0.55 + ((20 - x) / 18) * 0.30 + Math.min(1, (dH - 3.4) / 4.5) * 0.25));
-      const r = +(0.22 + 0.26 * t).toFixed(2);
-      if (r >= 0.38) solidDark += C(x, y, r);
-      else solidLight += C(x, y, r);
-    }
-  }
-
-  const ring = C(12, 12, 9.25) + C(hx, hy, 3.0);
-  const ringBody = C(12, 12, 9.25) + hole(hx, hy, 3.0);
-
-  icon({
-    name: 'jcode', src: 'own',
-    keys: 'jcode, halftone, dots, circle, ring, matrix, ai, code, gradient',
-    parts: [
-      { style: 'line', line: ring, body: ringBody },
-      { style: 'line', tone: 2, fill: (_, b) => lineDots(b) },
-      { style: 'solid', solid: solidLight },
-      { style: 'solid', tone: 2, solid: solidDark }
-    ]
-  });
-}
 
 {
   /* java: two S-curved steam flames above a 3-ring cup with handle and 2-arc saucer */

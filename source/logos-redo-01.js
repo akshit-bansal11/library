@@ -52,54 +52,6 @@
   });
 }
 
-{ /* hugo: four pointy-top hexagons in a horizontal row spelling H U G O */
-  const cxs = [3.75, 9.25, 14.75, 20.25];
-  const hex = (cx, w, h, r) => P([[cx, 12 - h], [cx + w, 12 - h / 2], [cx + w, 12 + h / 2], [cx, 12 + h], [cx - w, 12 + h / 2], [cx - w, 12 - h / 2]], r);
-  const letter = (i, cx, lw, lh, t, s) => {
-    const cy = 12, ht = n(t / 2);
-    if (i === 0) { /* H */
-      return `M${n(cx - lw)} ${n(cy - lh)}H${n(cx - lw + t)}V${n(cy - ht)}H${n(cx + lw - t)}V${n(cy - lh)}H${n(cx + lw)}V${n(cy + lh)}H${n(cx + lw - t)}V${n(cy + ht)}H${n(cx - lw + t)}V${n(cy + lh)}H${n(cx - lw)}Z`;
-    }
-    if (i === 1) { /* U */
-      if (s) return `M${n(cx - lw)} ${n(cy - lh)}H${n(cx - lw + t)}V${n(cy + lh - t)}H${n(cx + lw - t)}V${n(cy - lh)}H${n(cx + lw)}V${n(cy + lh)}H${n(cx - lw)}Z`;
-      const ir = n(lw - t), b = n(cy + lh - lw);
-      return `M${n(cx - lw)} ${n(cy - lh)}H${n(cx - lw + t)}V${b}A${ir} ${ir} 0 0 0 ${n(cx + lw - t)} ${b}V${n(cy - lh)}H${n(cx + lw)}V${b}A${lw} ${lw} 0 0 1 ${n(cx - lw)} ${b}Z`;
-    }
-    if (i === 2) { /* G */
-      if (s) return `M${n(cx + lw)} ${n(cy - lh)}V${n(cy - lh + t)}H${n(cx - lw + t)}V${n(cy + lh - t)}H${n(cx + lw - t)}V${n(cy + ht)}H${cx}V${n(cy - ht)}H${n(cx + lw)}V${n(cy + lh)}H${n(cx - lw)}V${n(cy - lh)}Z`;
-      const rx = lw, ry = lh, ix = n(lw - t), iy = n(lh - t);
-      const a = 0.72, ca = Math.cos(a), sa = Math.sin(a);
-      const ox = n(cx + rx * ca), oy = n(cy - ry * sa), jx = n(cx + ix * ca), jy = n(cy - iy * sa);
-      const xOut = n(cx + rx * Math.sqrt(1 - (ht / ry) ** 2)), xIn = n(cx + ix * Math.sqrt(1 - (ht / iy) ** 2));
-      return `M${ox} ${oy}A${rx} ${ry} 0 1 0 ${xOut} ${n(cy - ht)}H${cx}V${n(cy + ht)}H${xIn}A${ix} ${iy} 0 1 1 ${jx} ${jy}Z`;
-    }
-    /* O */
-    if (s) return box(cx - lw, cy - lh, cx + lw, cy + lh) + box(cx - lw + t, cy - lh + t, cx + lw - t, cy + lh - t);
-    const ix = n(lw - t), iy = n(lh - t);
-    return `M${n(cx - lw)} ${cy}A${lw} ${lh} 0 1 0 ${n(cx + lw)} ${cy}A${lw} ${lh} 0 1 0 ${n(cx - lw)} ${cy}Z` +
-      `M${n(cx - ix)} ${cy}A${ix} ${iy} 0 1 0 ${n(cx + ix)} ${cy}A${ix} ${iy} 0 1 0 ${n(cx - ix)} ${cy}Z`;
-  };
-
-  const parts = [];
-  cxs.forEach((cx, i) => {
-    const tone = i % 2 ? 2 : 1;
-    const tileBody = (s, b) => hex(cx, b ? 2.45 : 2.15, b ? 2.85 : 2.5, s ? 0 : 0.45);
-    const tileLine = (s, b) => b ? '' : hex(cx, 1.70, 2.05, s ? 0 : 0.35);
-    const tileBoldRing = s => hex(cx, 2.5, 2.95, s ? 0 : 0.45) + hex(cx, 0.85, 1.25, s ? 0 : 0.15);
-    const glyphLine = (s, b) => b ? letter(i, cx, 0.48, 0.72, 0.25, s) : letter(i, cx, 0.58, 0.82, 0.28, s);
-    const solidTile = s => hex(cx, 2.28, 2.65, s ? 0 : 0.45) + letter(i, cx, 0.82, 1.12, 0.42, s);
-    parts.push(
-      { style: 'line', tone: 2, line: tileLine, body: tileBody, fill: (s, b) => b ? tileBoldRing(s) : '' },
-      { style: 'line', tone: 2, fill: glyphLine },
-      { style: 'solid', tone, solid: solidTile }
-    );
-  });
-
-  icon({
-    name: 'hugo', src: 'own', keys: 'hugo, static, site, generator, go, hexagons, letters, web',
-    parts
-  });
-}
 
 { /* logbrew: pixel-art beer mug with puffy foam, left foam drip, handle, three vertical ribs */
   const mugPts = b => {

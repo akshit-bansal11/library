@@ -21,19 +21,6 @@
     ] });
   }
 
-  // Shiki: the block S cuts across its three bars; the colored overlaps remain separate.
-  {
-    const bars = [
-      'M2 5.61H22V10.5H2Z',
-      'M13.43 2H18.32V22H13.43Z',
-      'M18.32 2H19.64C21 2 22 3.42 22 5.5V5.61H18.32Z'
-    ];
-    const s = 'M10.23 12.86C10.2 12.44 10.04 12.11 9.75 11.87C9.47 11.63 9.05 11.51 8.48 11.51C7.53 11.51 6.9 11.86 6.9 12.5C6.89 12.66 6.92 12.8 6.98 12.93C7.16 13.16 7.63 13.45 8.65 13.75L9.72 13.98C12.45 14.55 13.79 15.92 13.79 17.97C13.78 20.45 11.85 21.96 8.5 21.96C5.04 21.96 2.95 20.27 2.88 17.23H6.24C6.3 18.43 7.06 19.06 8.45 19.06C9.55 19.06 10.18 18.64 10.18 17.97C10.18 17.32 9.68 17.02 8.22 16.7L6.93 16.42C4.48 15.88 3.21 14.7 3.21 12.76C3.21 10.23 5.29 8.61 8.48 8.61C11.63 8.61 13.55 10.17 13.61 12.86Z';
-    const parts = [];
-    bars.forEach((d, i) => parts.push({ line: d, body: d, solid: d, tone: i === 1 ? 2 : 1 }));
-    parts.push({ line: s, body: s, fill: s, solid: s, tone: 2 });
-    icon({ name: 'shiki', src: 'own', keys: 'shiki, letter s, bars, code, language, block, stripe, logo', parts });
-  }
 }
 
 {

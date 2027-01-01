@@ -16,16 +16,17 @@
   ] });
 }
 {
-  /* Three stacked slabs with a gap between them; the marks on the top are holes. */
-  const top = P([[2, 7.25], [12, 3], [22, 7.25], [12, 11.5]]);
-  const marks = C(8, 7.25, 1.4) + P([[12.25, 5], [13.9, 7], [10.9, 6.9]]) + P([[14, 7.75], [17.5, 7], [16.25, 9]]);
-  const slab = y => P([[2, y], [12, y + 4.25], [22, y], [22, y + 2], [12, y + 6.25], [2, y + 2]]);
+  /* Three layers: the top one with its three marks, the two below as their front edges. */
+  const top = P([[3.5, 7.5], [12, 2.5], [20.5, 7.5], [12, 12.5]]);
+  const marks = 'M7.2 7.5a1.5 .9 0 1 0 3 0a1.5 .9 0 1 0 -3 0Z' + P([[12.5, 5], [14, 6.9], [11, 6.8]]) + P([[12, 8.3], [14.8, 7.9], [13.3, 9.6]]);
+  const layers = L([3.5, 11.6], [12, 16.6], [20.5, 11.6]) + L([3.5, 15.7], [12, 20.7], [20.5, 15.7]);
   icon({ name: 'redis', src: 'own', keys: 'redis, database, cache, stack, server, storage, logo', parts: [
-    { line: top, body: top, solid: top + marks },
-    { line: marks, tone: 2, style: 'line' },
-    { solid: marks, tone: 2, style: 'solid', tones: ['duotone'] },
-    { line: slab(10.25), body: slab(10.25), solid: slab(10.25), tone: 2 },
-    { line: slab(14.75), body: slab(14.75), solid: slab(14.75) }
+    /* The side of the middle layer is soft in duo. */
+    { line: top, fill: (s, b) => b ? top + marks : '', body: top + P([[3.5, 11.6], [12, 16.6], [20.5, 11.6], [20.5, 15.7], [12, 20.7], [3.5, 15.7]]) },
+    { style: 'line', tone: 2, fill: (s, b) => b ? '' : marks },
+    { style: 'solid', solid: top + marks },
+    { style: 'solid', tones: ['duotone'], tone: 2, solid: marks },
+    { tone: 2, line: layers, solid: layers, width: 2.2 }
   ] });
 }
 {
