@@ -10,9 +10,9 @@
   icon({
     name: 'microsoft-sql-server', src: 'own', keys: 'database, sql, server, microsoft, web, network, code, logo',
     parts: [
-      { line: sqlGrey, solid: sqlGrey, width: .5, tone: 1 },
-      { line: sqlRed, solid: sqlRed, width: .5, tone: 2 },
-      ...sqlBars.map(d => ({ line: d, body: d, solid: d, width: .32, tone: 1 }))
+      { line: sqlGrey, solid: sqlGrey, width: 1.3, tone: 1 },
+      { line: sqlRed, solid: sqlRed, width: 1.3, tone: 2 },
+      ...sqlBars.map(d => ({ line: d, body: d, solid: d, width: .9, tone: 1 }))
     ]
   });
 }

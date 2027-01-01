@@ -19,15 +19,15 @@
 }
 {
   const petal = i => {
-    const a = -90 + i * 15, r = a * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), vx = -uy, vy = ux;
+    const a = -90 + i * 30, r = a * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), vx = -uy, vy = ux;
     const point = (t, w) => `${(12 + t * ux + w * vx).toFixed(3)} ${(12 + t * uy + w * vy).toFixed(3)}`;
     return `M${point(4.4,0)}C${point(5.6,1.35)} ${point(7.5,1.35)} ${point(8.7,0)}C${point(7.5,-1.35)} ${point(5.6,-1.35)} ${point(4.4,0)}Z`;
   };
-  const petalsA = Array.from({length:24}, (_,i) => i % 2 ? '' : petal(i)).join('');
-  const petalsB = Array.from({length:24}, (_,i) => i % 2 ? petal(i) : '').join('');
+  const half = n => Array.from({ length: 12 }, (_, i) => i % 2 === n ? petal(i) : '').join('');
+  const a = half(0), b = half(1);
   icon({ name: 'mediawiki', src: 'own', keys: 'wiki, media, petals, flower, knowledge, community', parts: [
-    { line: petalsA + petalsB, body: petalsA + petalsB, solid: petalsA, tone: 1 },
-    { tone: 2, style: 'solid', tones: ['duotone'], solid: petalsB }
+    { line: a, body: a, solid: a },
+    { line: b, body: b, solid: b, tone: 2 }
   ] });
 }
 {

@@ -14,12 +14,12 @@
     const frameB = 'M8.25 18.25L14.55 8.05L21.65 17.2H15.75';
     const web = 'M4.6 14.75L6.95 10.8L9.15 14.55L11.35 10.45L13.3 13.75L15.35 10.2L18.8 15.95';
     add('nuxthub', 'nuxt, hub, triangles, wireframe, cloud, deployment, platform, logo', [
-      { line: frameA, body: frameA, width: .48, tone: 1 },
-      { style: 'solid', solid: frameA, width: .48, tone: 1 },
-      { line: frameB, body: frameB, width: .48, tone: 2 },
-      { style: 'solid', solid: frameB, width: .48, tone: 2 },
-      { line: web, body: web, width: .38, tone: 2 },
-      { style: 'solid', solid: web, width: .38, tone: 2 }
+      { line: frameA, body: frameA, width: 1.4, tone: 1 },
+      { style: 'solid', solid: frameA, width: 1.4, tone: 1 },
+      { line: frameB, body: frameB, width: 1.4, tone: 2 },
+      { style: 'solid', solid: frameB, width: 1.4, tone: 2 },
+      { line: web, body: web, width: 1, tone: 2 },
+      { style: 'solid', solid: web, width: 1, tone: 2 }
     ]);
   }
 
