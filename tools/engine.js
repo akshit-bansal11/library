@@ -275,6 +275,18 @@ function nearestLine(subs, s) {
   }
   return best;
 }
+/* An end that meets nothing keeps 2.5 from every other line: it is drawn back by 1.2 at most (ICON-RULES.md 8). */
+function spaceEnd(subs, s) {
+  const near = nearestLine(subs, s).d;
+  if (near <= .02 || near >= 2.5) return;
+  const others = subs.filter(o => o !== s && o.len >= .1);
+  let back = 0;
+  for (let i = s.pts.length - 2; i > 0; i--) {
+    back += hypot(s.pts[i + 1], s.pts[i]);
+    if (back > 1.2 || s.len - back < Math.max(2, s.len * .6)) return;
+    if (others.every(o => nearestOn(o.pts, s.pts[i]).d >= 2.5)) { cutAt(s, s.at[i][0], s.at[i][1], s.pts[i]); return; }
+  }
+}
 function mendEnd(subs, s, max) {
   const E = endOf(s), near = nearestLine(subs, s);
   if (near.d <= .02) return;
@@ -338,6 +350,7 @@ function mend(paths, max = 1.6, free = []) {
     }
   }));
   ends();
+  if (max > 1) loose.forEach(s => { spaceEnd(subs, s); reverse(s); spaceEnd(subs, s); reverse(s); });
   return paths.map((d, i) => { const out = toPath(groups[i]); return out === before[i] ? d : out; });
 }
 /* The ends that are still wrong: 0.02 to 2.5 away from the nearest line. Returns { d, p }. */
