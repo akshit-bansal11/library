@@ -20,20 +20,31 @@
   add('heart-shape', 'heart, love, like, favourite, romance, shape, valentine, care',
     B('M12 21C6 16.5 2.5 12.8 2.5 8.6C2.5 5.5 4.8 3 7.6 3C9.5 3 11 4 12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'), half('M12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'));
   add('cross', 'cross, multiply, times, x mark, cancel, maths, wrong, symbol',
-    ...both([[3, 6], [6, 3], [12, 9], [18, 3], [21, 6], [15, 12], [21, 18], [18, 21], [12, 15], [6, 21], [3, 18], [9, 12]], .8));
+    ...both([[3, 6.5], [6.5, 3], [12, 8.5], [17.5, 3], [21, 6.5], [15.5, 12], [21, 17.5], [17.5, 21], [12, 15.5], [6.5, 21], [3, 17.5], [8.5, 12]], .8));
   add('asterisk', 'asterisk, star sign, footnote, wildcard, required, symbol, punctuation, typing',
-    ...both(Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-2.2, -1.9], [-1.6, -9.5], [1.6, -9.5], [2.2, -1.9]].slice(1, 3)
-      .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.8], a + 120, [12, 12])])), .5));
+    ...both(Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-1.9, -9.4], [1.9, -9.4]]
+      .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.2], a + 120, [12, 12])])), .5));
   add('at-sign', 'at sign, email, address, mention, username, symbol, at, mail',
     B(C(12, 12, 4)), S('M16 8V13.5Q16 16 18.5 16Q21.5 16 21.5 12A9.5 9.5 0 1 0 16.5 20.4', 2.2));
+  const amp = 'M19.5 21L8 8.8C6 6.5 6.8 3 10.3 3C13.8 3 14.8 6.8 12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5';
   add('ampersand', 'ampersand, and sign, symbol, punctuation, conjunction, typography, join, plus',
-    S('M19.5 21L8 8.8C6 6.5 6.8 3 10.3 3C13.8 3 14.8 6.8 12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5', 2.6));
+    { style: 'line', tone: 2, line: amp },
+    { style: 'solid', solid: amp, width: 2.6 },
+    { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M19.5 21L8 8.8M12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5', width: 2.6 });
+  const tile = s => box(3, 3, 21, 21, s ? 0 : 3.5);
+  const markDot = { style: 'line', tone: 2, fill: (s, b) => C(12, 20, b ? 1.75 : 1.25) };
   add('question', 'question mark, help, ask, unknown, query, punctuation, faq, support',
-    B(seg([[6.8, 8.2], ...arc(12, 8.2, 5.2, 5.2, 180, 380, 20), [13.2, 13.4], [12, 15], [12, 16.5]], 3.4)), F(C(12, 20.5, 2)));
+    { style: 'line', line: 'M7.5 8.25C7.5 5.5 9.5 3.5 12 3.5C14.75 3.5 16.5 5.25 16.5 7.75C16.5 11 12 11.5 12 15.25', body: tile },
+    markDot,
+    { style: 'solid', solid: seg([[6.8, 8.2], ...arc(12, 8.2, 5.2, 5.2, 180, 380, 20), [13.2, 13.4], [12, 15], [12, 16.5]], 3.4) },
+    { tone: 2, style: 'solid', solid: C(12, 20.5, 2) });
   add('question-circle', 'question circle, help, support, faq, info, ask, unknown, assistance',
     B(C(12, 12, 10), win(seg([[8.6, 9.3], ...arc(12, 9.3, 3.4, 3.2, 180, 385, 18), [12.4, 13], [12, 14.5]], 2)), dot(12, 17.5, 1.25)));
   add('exclamation', 'exclamation mark, attention, important, warning, alert, punctuation, notice, caution',
-    B(pg([[9.6, 2.5], [14.4, 2.5], [13.4, 15], [10.6, 15]], 1)), F(C(12, 19.5, 2.2)));
+    { style: 'line', line: 'M12 3.5L12 15', body: tile },
+    markDot,
+    { style: 'solid', solid: pg([[9.6, 2.5], [14.4, 2.5], [13.4, 15], [10.6, 15]], 1) },
+    { tone: 2, style: 'solid', solid: C(12, 19.5, 2.2) });
   add('copyright', 'copyright, c in circle, legal, rights reserved, licence, law, intellectual property, symbol',
     B(C(12, 12, 10), win(seg(arc(12, 12, 4.6, 4.6, 45, 315, 30), 1.9))));
 
@@ -62,10 +73,16 @@
   const tri = pg([[12, 2.5], [22, 20.5], [2, 20.5]], 2);
   add('high-voltage', 'high voltage, electric shock, danger, electricity, warning, power, hazard, lightning',
     B(tri, D('M13.25 8L10 14H14L11.25 18', pg([[13, 7], [9, 14], [11.6, 14], [10.6, 19], [15.2, 12], [12.5, 12], [14, 7]], .2))));
+  const diamond = pg([[12, 1.8], [22.2, 12], [12, 22.2], [1.8, 12]], 1.2);
+  const flame = 'M12.5 6C13 8.500 16.500 10 16.500 13C16.500 15.500 14.500 16.500 12 16.500S7.500 15.500 7.500 13C7.500 11.500 8.300 10.500 9.300 9.800C9.300 11 9.800 11.800 10.600 12C10 9.500 11 7 12.500 6Z';
+  const flameBold = 'M12.5 5.25C13 7.75 16.5 9.25 16.5 12.25C16.5 14.75 14.5 15.75 12 15.75S7.5 14.75 7.5 12.25C7.5 10.75 8.3 9.75 9.3 9.05C9.3 10.25 9.8 11.05 10.6 11.25C10 8.75 11 6.25 12.5 5.25Z';
+  const bar = [[8, 18], [16, 18]];
   add('flammable', 'flammable, fire hazard, inflammable, combustible, warning, flame, danger, label',
-    B(pg([[12, 1.8], [22.2, 12], [12, 22.2], [1.8, 12]], 1.2),
-      win('M12.5 6C13 8.500 16.500 10 16.500 13C16.500 15.500 14.500 16.500 12 16.500S7.500 15.500 7.500 13C7.500 11.500 8.300 10.500 9.300 9.800C9.300 11 9.800 11.800 10.600 12C10 9.500 11 7 12.500 6Z'),
-      ln([[8, 18], [16, 18]], 1.3)));
+    { line: diamond, body: diamond, solid: diamond, cuts: [{ d: flame }, { d: seg(bar, 1.3) }] },
+    { tone: 2, style: 'line', line: (s, b) => b ? '' : flame, fill: (s, b) => b ? flameBold : '' },
+    { tone: 2, style: 'line', line: P(bar, 0, false) },
+    { tone: 3, tones: ['duotone'], style: 'solid', solid: flame },
+    { tone: 3, tones: ['duotone'], style: 'solid', solid: seg(bar, 1.3) });
   add('no-smoking', 'no smoking, smoke free, ban, prohibited, cigarette, health, forbidden, sign',
     S(C(12, 12, 9.8), 2), B(bx(5.5, 13, 18.5, 16, .4), ln([[15, 13.5], [15, 15.5]], 1)),
     S('M15.5 11Q17 9.5 15.5 8T15.5 5.5', 1.4), SL([5, 5], [19, 19]));
@@ -73,8 +90,8 @@
     B(bx(2, 16, 22, 20.5, 1), ln([[16, 17], [16, 19.5]], 1.2)),
     S('M17 13.5C17 10.5 12 11 12 8S15 5.5 14.5 2.5', 1.8), S('M21 13.5C21 10 17.5 10.5 17.5 7.5', 1.8));
   add('wifi-off', 'wifi off, no internet, offline, disconnected, no signal, network, wireless, slash',
-    ...[5.5, 10.5].map(r => S(P(arc(12, 19, r, r, 225, 315).map(p => p.map(n)), 0, false), 2.2)),
-    S(P(arc(12, 19, 15, 15, 229, 311).map(p => p.map(n)), 0, false), 2.2), O(12, 19, 1.8), SL([4, 3], [20, 21]));
+    ...[5.5, 10.5].map(r => ({ ...S(P(arc(12, 19, r, r, 225, 315).map(p => p.map(n)), 0, false), 2.2), solidTone: 1 })),
+    { ...S(P(arc(12, 19, 15, 15, 229, 311).map(p => p.map(n)), 0, false), 2.2), solidTone: 1 }, O(12, 19, 1.8), SL([4, 3], [20, 21]));
   add('airplane-mode', 'airplane mode, flight mode, plane, aeroplane, offline, travel, flying, setting',
     B('M12 1.8Q14 1.800 14 4.500V9L22 14V16.500L14 14V18.500L17 20.800V22.500L12 21L7 22.500V20.800L10 18.500V14L2 16.500V14L10 9V4.500Q10 1.800 12 1.8Z'),
     half('M12 1.8Q14 1.8 14 4.5V9L22 14V16.5L14 14V18.5L17 20.8V22.5L12 21Z'));
@@ -87,9 +104,12 @@
     { ...S('M9.5 13C13 9.500 20 10 21.2 14.5C22 18.5 18.5 20.5 16.5 18.5C15 17 15 14.500 13 13.5', 2.2), tone: 1 },
     { ...S('M13 6C14.500 9.500 20 9.500 21.500 6', 1.8), tone: 1 }, B(pg([[17.2, 1.8], [19, 3.6], [17.2, 5.4], [15.4, 3.6]], .6)));
   add('cross-christian', 'christian cross, christianity, church, jesus, faith, religion, latin cross, easter',
-    ...both([[10, 2], [14, 2], [14, 7], [19, 7], [19, 11], [14, 11], [14, 22], [10, 22], [10, 11], [5, 11], [5, 7], [10, 7]], .6));
+    ...both([[9.7, 2.5], [14.3, 2.5], [14.3, 6.7], [19, 6.7], [19, 11.3], [14.3, 11.3], [14.3, 21.5], [9.7, 21.5], [9.7, 11.3], [5, 11.3], [5, 6.7], [9.7, 6.7]], .6));
+  const st = star(16.2, 12, 4.4, 180);
   add('crescent-star', 'crescent and star, islam, muslim, ramadan, eid, faith, moon, religion',
-    B('M17.32 5.59A9 9 0 1 0 17.32 18.41A7 7 0 1 1 17.32 5.59Z'), F(star(16.2, 12, 4.4, 180)));
+    B('M17.32 5.59A9 9 0 1 0 17.32 18.41A7 7 0 1 1 17.32 5.59Z'),
+    { tone: 2, style: 'line', line: (s, b) => b ? '' : st, fill: (s, b) => b ? st : '', body: st },
+    { tone: 2, style: 'solid', solid: st });
   /* Points 8.4 from the centre, so that the sharp bold corners stay inside the frame. */
   const t1 = 'M12 3.6L19.27 16.2H4.73Z', t2 = 'M12 20.4L4.73 7.8H19.27Z';
   const david = 'M12 3.6L14.42 7.8H19.27L16.85 12L19.27 16.2H14.42L12 20.4L9.58 16.2H4.73L7.15 12L4.73 7.8H9.58Z';
