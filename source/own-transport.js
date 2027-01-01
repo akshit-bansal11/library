@@ -6,22 +6,21 @@
   const veh = (pts, { xs = [7, 17], y = 17, r = 2, rad = 1.5, holes = [], tone = 1 } = {}) => {
     const out = R => sharp => P(pts, sharp ? 0 : rad, false) +
       [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('') + 'Z';
-    const line = (sharp, bold) => out(r + (bold ? 2.25 : 1.75))(sharp);
+    const line = (sharp, bold) => out(bold ? r + 2.5 : r + 1.75)(sharp);
     return [{ line, body: line, solid: join(out(r + 2.25), ...holes), tone }, { solid: out(r + 2.25), width: 1.5, tone },
-      xs.map(x => ({ line: C(x, y, r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
+      xs.map(x => ({ line: (sharp, bold) => C(x, y, bold ? r - .5 : r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
   };
   /* The saloon that car, taxi and police car share. */
-  const saloon = (...more) => veh([[2.25, 17], [2.25, 11.75], [5.5, 11], [8.25, 7], [15, 7], [18.25, 11], [21.75, 12.25], [21.75, 17]],
-    { holes: [Q([[8.75, 8.5], [11, 8.5], [11, 10.5], [7.4, 10.5]], .5), Q([[12.75, 8.5], [14.5, 8.5], [16.2, 10.5], [12.75, 10.5]], .5), ...more] });
-  const glass = draw('M5.5 11H18.25M11.75 7V11');
+  const saloon = (...more) => veh([[2.25, 17], [2.25, 11.75], [5.5, 10.5], [8.25, 6], [15, 6], [18.25, 10.5], [21.75, 12.25], [21.75, 17]],
+    { holes: [Q([[8.75, 7.75], [11, 7.75], [11, 10], [7.3, 10]], .5), Q([[12.75, 7.75], [14.5, 7.75], [16.2, 10], [12.75, 10]], .5), ...more] });
+  const glass = draw('M5.5 10.5H18.25M11.75 6V10.5');
 
   add('car', 'car, automobile, vehicle, sedan, drive, auto, transport', saloon(), glass);
-  const checks = [[9, 12.25], [10.75, 14], [12.5, 12.25]].map(([x, y]) => box(x, y, x + 1.75, y + 1.75));
   add('taxi', 'taxi, cab, ride, hire, car, fare, transport',
-    saloon(...checks), glass, checks.map(d => ({ fill: d, tone: 2, style: 'line' })), shape(B(9.25, 3.75, 14, 7, 1), [], 2));
+    saloon(), glass, shape(B(9, 2.75, 14.25, 6, 1), [], 2));
   add('police-car', 'police, car, cop, patrol, siren, law, emergency, vehicle',
-    saloon(), glass, shape('M9.25 7V6.5a2.5 2.5 0 0 1 5 0V7Z', [], 2),
-    S('M11.75 2V2.75M6.75 3.5L7.75 4.5M16.75 3.5L15.75 4.5', 2, 1.6));
+    saloon(), glass, shape('M9.25 6V5.5a2.5 2.5 0 0 1 5 0V6Z', [], 2),
+    S('M11.75 1.75V1.9M6.75 2.75L7.75 3.75M16.75 2.75L15.75 3.75', 2, 1.6));
 
   const plus = (x, y, a, b) => P([[x - a, y - b], [x - a, y - a], [x - b, y - a], [x - b, y + a], [x - a, y + a], [x - a, y + b],
     [x + a, y + b], [x + a, y + a], [x + b, y + a], [x + b, y - a], [x + a, y - a], [x + a, y - b]]);
@@ -32,23 +31,23 @@
   add('fire-truck', 'fire truck, fire engine, ladder, emergency, rescue, firefighter, vehicle',
     veh([[2.25, 17], [2.25, 10.5], [13.5, 10.5], [13.5, 7], [19.5, 7], [21.75, 12], [21.75, 17]],
       { holes: [Q([[15.25, 8.75], [18.25, 8.75], [19.5, 11.5], [15.25, 11.5]], .5)] }),
-    draw('M15 11.5H20M13.5 10.5V13'), S('M2.25 4H12M2.25 7.5H12M4.25 4V7.5M7.25 4V7.5M10.25 4V7.5', 2, 1.4));
+    draw('M15 11.5H20M13.5 10.5V13'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
   add('van', 'van, delivery, minivan, vehicle, courier, transport, cargo',
     veh([[2.25, 17], [2.25, 6.5], [15.5, 6.5], [21.75, 13], [21.75, 17]],
       { rad: 2.5, holes: [Q([[13.25, 8.5], [15.25, 8.5], [18.5, 12], [13.25, 12]], .75), B(9.75, 8.5, 11.25, 14.5, .5)] }),
-    draw(Q([[13.25, 6.5], [13.25, 12], [20.75, 12]], 0, false)), draw('M9.5 6.5V13.5'));
+    draw(Q([[13.25, 6.5], [13.25, 12], [20.75, 12]], 0, false)), draw('M9.5 6.5V12'));
   add('truck', 'truck, lorry, cargo, freight, haul, delivery, transport',
     veh([[2.25, 17], [2.25, 4.75], [13.75, 4.75], [13.75, 8.5], [18.5, 8.5], [21.75, 13], [21.75, 17]],
       { rad: 1, holes: [box(13.25, 8.5, 14.5, 15), Q([[16, 10.25], [17.75, 10.25], [19.5, 12.75], [16, 12.75]], .5)] }),
     draw('M13.75 8.5V15.5M16.5 12.75H21'));
-  const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 11, .5));
+  const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 10.5, .5));
   add('bus', 'bus, coach, public transport, transit, commute, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [21.75, 5.5], [21.75, 17]], { rad: 2.5, holes: panes }),
-    draw('M2.25 11.5H21.75M8.25 5.5V11.5M13 5.5V11.5M17.75 5.5V11.5'));
+    draw('M2.25 11H21.75M8.25 5.5V11M13 5.5V11M17.75 5.5V11'));
   add('school-bus', 'school bus, students, pupils, school, transport, ride, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [16, 5.5], [17.5, 11.5], [21.75, 12], [21.75, 17]],
       { rad: 1.25, holes: [B(4, 7.75, 7, 11, .5), B(8.75, 7.75, 11.25, 11, .5), Q([[13, 7.75], [14.75, 7.75], [15.5, 11], [13, 11]], .5)] }),
-    draw('M2.25 11.5H17.5M7.75 5.5V11.5M12 5.5V11.5'), S('M12 2.75H16', 2, 2));
+    draw('M2.25 11H17.5M7.75 5.5V11M12 5.5V11'), S('M12 2.75H16', 2, 2));
 
   add('tram', 'tram, streetcar, trolley, light rail, public transport, city, pantograph',
     shape(B(5, 6.5, 19, 18.75, 3), [B(7.25, 8.75, 16.75, 13, 1), C(8.75, 15.75, 1.1), C(15.25, 15.75, 1.1)]),
