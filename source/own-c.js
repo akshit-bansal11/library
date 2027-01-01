@@ -110,9 +110,6 @@ const OwnC = (() => {
   {
     const vane = s => s ? 'M12 2.25L17.5 6.5L18.5 10L14.5 11.5L18 13L16 17.5L12.5 18.5L8 15L6.5 9Z'
       : 'M12 2.25C15.5 3.75 18 6.5 18.5 10L14.5 11.5L18 13Q17.25 16.5 12.5 18.5C8 15.5 5.5 8.5 12 2.25Z';
-    add('feather', 'feather, quill, light, bird, write, soft, plume, lightweight',
-      sh(vane, 1, 'M14.1 5.6Q10.4 12 11.9 18L13.4 17.6Q12.4 12 15.3 6.4Z'),
-      st('M14 6.5Q10.75 13 12.5 18.5Q13 20.5 14.5 22', 2));
   }
   add('highlighter', 'highlighter, marker, mark, emphasise, pen, annotate, study, text',
     sh(Q([[7.5, 2.5], [16.5, 2.5], [16.5, 10], [14.5, 13], [9.5, 13], [7.5, 10]]), 1, 'M6 6.5L18 6.5L18 8L6 8Z'),
@@ -135,22 +132,10 @@ const OwnC = (() => {
     sh(Q([[8.5, 7], [15.5, 7], [20.5, 12], [20.5, 21.5], [8.5, 21.5]]), 2, 'M14.25 8.5L15.75 8.5L15.75 11.75L19 11.75L19 13.25L14.25 13.25Z'),
     { style: 'line', line: 'M15.5 7L15.5 12L20.5 12', tone: 2 },
     st(O([5.5, 17.5], [3.5, 17.5], [3.5, 2.5], [14, 2.5], [14, 4]), 1, B(3.5, 2.5, 14, 17.5), 2.6));
-  add('sticky-note', 'sticky, note, memo, reminder, tape, paper, jot, postit',
-    sh(s => s ? 'M3.5 4.5L20.5 4.5L20.5 18Q12 18 3.5 21.5Z' : 'M5 4.5L19 4.5Q20.5 4.5 20.5 6L20.5 18Q12 18 3.5 21.5L3.5 6Q3.5 4.5 5 4.5Z', 1,
-      J(B(7, 3, 17, 8), B(7, 10, 17, 12, 1), B(7, 14, 13, 16, 1))),
-    sh(B(9, 2.25, 15, 6.25, .75), 2),
-    { style: 'line', line: 'M7.5 11L16.5 11M7.5 14.5L12.5 14.5', tone: 2 });
-  add('scroll-text', 'scroll, text, document, parchment, script, terms, history, roll',
-    sh(B(3, 2.5, 21, 6.5, 2), 2), sh(B(3, 17.5, 21, 21.5, 2), 2),
-    sh(B(5.5, 8.5, 18.5, 15.5, 0), 1, 'M8.5 9.5L15.5 9.5L15.5 11.25L8.5 11.25ZM8.5 12.75L13.5 12.75L13.5 14.5L8.5 14.5Z'),
-    { style: 'line', line: 'M9 10.5L15 10.5M9 13.5L13 13.5', tone: 2 });
   add('book', 'book, read, library, manual, novel, cover, study, literature',
     sh(B(4.5, 2.5, 19.5, 21.5, 2.5), 1, J('M7.75 1L9.25 1L9.25 23L7.75 23Z', B(11.5, 6, 17, 10.5, .75))),
     { style: 'line', line: 'M8.5 2.5L8.5 21.5' },
     sh(B(12.5, 7, 16, 9.5, .5), 2));
-  add('bookmark', 'bookmark, save, ribbon, favourite, mark, later, keep, page',
-    sh(Q([[5.75, 2.75], [18.25, 2.75], [18.25, 20], [12, 15.5], [5.75, 20]]), 1, B(8.5, 6, 15.5, 8.5, 1)),
-    bars([[9.5, 7.25, 14.5, 7.25]], 2, 2.5, 3.5));
   add('paperclip', 'paperclip, attach, attachment, clip, file, office, fasten, enclose',
     st('M14 6A3.75 3.75 0 0 0 6.5 6L6.5 16.5A5.5 5.5 0 0 0 17.5 16.5L17.5 7', 1, 'M6.5 6A3.75 3.75 0 0 1 14 6L17.5 7L17.5 16.5A5.5 5.5 0 0 1 6.5 16.5Z', 2.6),
     st('M14 6L14 15.5A2 2 0 0 1 10 15.5L10 7.5', 2, undefined, 2.6));
@@ -204,14 +189,6 @@ const OwnC = (() => {
     bars([[12, 4, 12, 20]], 2, 3.75, 6), { style: 'solid', solid: cap(12, 4, 12, 20, 8.5), tone: 1, tones: ['duotone'] });
   add('tally-2', 'tally, two, count, strokes, score, marks, number, pair',
     bars([[8.5, 4, 8.5, 20]], 1, 3.5, 5.5), bars([[15.5, 4, 15.5, 20]], 2, 3.5, 5.5));
-  add('pyramid', 'pyramid, triangle, solid, geometry, three, dimensional, egypt, shape',
-    { line: Q([[12, 5], [14, 21], [2.75, 16.5]], .75), body: Q([[12, 5], [14, 21], [2.75, 16.5]], .75), tone: 1,
-      solid: Q([[11.1, 5], [13, 21], [2.5, 16.75]], .75) },
-    { line: Q([[12, 5], [21.25, 15.5], [14, 21]], .75), tone: 2, solid: Q([[13, 5.5], [21.75, 15.5], [14.75, 21]], .75) });
-  add('cuboid', 'cuboid, box, block, brick, solid, geometry, dimensional, shape',
-    sh(B(4, 9.5, 14.5, 20, .75), 1, ''),
-    { line: Q([[4, 9.5], [9, 5], [19.75, 5], [14.5, 9.5]], .5), tone: 2, solid: Q([[6.5, 7.25], [9.25, 4.75], [18.75, 4.75], [15.75, 7.25]], .5) },
-    { line: Q([[14.5, 9.5], [19.75, 5], [19.75, 15.5], [14.5, 20]], .5), tone: 2, solid: Q([[17, 9.25], [20.25, 6.5], [20.25, 15.25], [17, 18]], .5) });
   add('receipt', 'receipt, bill, invoice, purchase, payment, total, shop, paper',
     sh(Q([[4.75, 2.75], [19.25, 2.75], [19.25, 20.5], [16.85, 18.5], [14.4, 20.5], [12, 18.5], [9.6, 20.5], [7.15, 18.5], [4.75, 20.5]], .75), 1,
       J(B(7.5, 6.25, 16.5, 8, .5), B(7.5, 10, 16.5, 11.75, .5), B(11.5, 13.75, 16.5, 16, .5))),

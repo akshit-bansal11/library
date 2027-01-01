@@ -2,10 +2,6 @@
 {
   const gripRow = (y, bold) => [7, 12, 17].map(x => C(x, y, bold ? .78 : 1.05)).join('');
   const gripSolid = (y, bold) => [7, 12, 17].map(x => C(x, y, bold ? 1.55 : 1.45)).join('');
-  icon({ name: 'grip', src: 'own', keys: 'grip, drag, handle, dots, control, reorder, touch, interface', parts: [
-    { line: (s, b) => gripRow(8, b), body: (s, b) => gripRow(8, b), solid: (s, b) => gripSolid(8, b) },
-    { tone: 2, line: (s, b) => gripRow(16, b), solid: (s, b) => gripSolid(16, b) }
-  ] });
 }
 /* Animals and communication, drawn from their recognizable parts. */
 {
@@ -15,12 +11,6 @@
   const earBars = (s,b) => `M6.4 3.3L8.8 7.2L6.4 7.2Z M17.6 3.3L15.2 7.2L17.6 7.2Z`;
   const eyes = (s,b) => C(9,13.2,b?.72:.8)+C(15,13.2,b?.72:.8);
   const nose = (s,b) => P([[12,15.2],[13.3,16.4],[12,17.1],[10.7,16.4]],s?0:.35);
-  icon({name:'rabbit',src:'own',keys:'rabbit, animal, bunny, ears, nature, face, wildlife, hare',parts:[
-    {line:head,body:head,solid:headSolid,cuts:[{d:eyes}]},
-    {tone:2,line:ears,solid:earBars},
-    {line:eyes,tones:['normal','duotone']},
-    {line:nose,solid:nose}
-  ]});
 }
 {
   const shell=(s,b)=>box(b?3.4:3.8,b?6.2:6.5,b?20.6:20.2,b?18.8:18.5,s?0:2.5);
@@ -38,10 +28,6 @@
   const bubbleSolid=(s,b)=>`M3 4Q3 3 4 3H20Q21 3 21 4V17Q21 18 20 18H10L4.5 21V18Q3 18 3 17Z`;
   const slots=(s,b)=>`M7 8H17M7 11.8H14`;
   const slotBars=(s,b)=>box(6.5,7.3,17.5,8.7,0)+box(6.5,11.2,14.5,12.6,0);
-  icon({name:'message',src:'own',keys:'message, chat, note, speech, reply, text, conversation, inbox',parts:[
-    {line:bubble,body:bubble,solid:bubbleSolid,cuts:[{d:slots}]},
-    {tone:2,line:slots,solid:slotBars}
-  ]});
 }
 {
   const frame=(s,b)=>box(b?3.5:3.9,b?3.5:3.9,b?20.5:20.1,b?20.5:20.1,s?0:3);
@@ -49,10 +35,6 @@
   const inner=(s,b)=>box(b?5.8:6.1,b?5.8:6.1,b?18.2:17.9,b?18.2:17.9,s?0:1.5);
   const marks=(s,b)=>`M8 9H16M8 12H16M8 15H13`;
   const markBars=(s,b)=>box(7.5,8.2,16.5,9.5,0)+box(7.5,11.2,16.5,12.5,0)+box(7.5,14.2,13.5,15.5,0);
-  icon({name:'message-square',src:'own',keys:'message, square, chat, note, text, conversation, panel, reply',parts:[
-    {line:frame,body:frame,solid:frameSolid,cuts:[{d:inner}]},
-    {tone:2,line:marks,solid:markBars}
-  ]});
 }
 {
   const plane=(s,b)=>`M${b?3.2:3.6} 11.3L20.5 3.5L16 20.5L11.2 14.2L3.2 11.3Z`;
@@ -72,11 +54,6 @@
   const portraitCut=(s,b)=>C(8.4,10.2,b?1.4:1.55)+`M6.3 15.8Q8.4 13.1 10.5 15.8V16.6H6.3Z`;
   const details=(s,b)=>`M13.5 9H17.5M13.5 12H17.5M13.5 15H16`;
   const detailBars=(s,b)=>box(13,8.3,18,9.6,0)+box(13,11.3,18,12.6,0)+box(13,14.3,16.5,15.6,0);
-  icon({name:'contact',src:'own',keys:'contact, card, person, address, profile, details, directory, identity',parts:[
-    {line:card,body:card,solid:cardSolid,cuts:[{d:panel}]},
-    {tone:2,line:portrait,solid:portraitCut},
-    {line:details,solid:detailBars}
-  ]});
 }
 {
   const face=(s,b)=>C(12,12,b?8.7:8.4);
@@ -84,11 +61,6 @@
   const mouth=(s,b)=>`M7.8 14.2Q12 ${b?19:18.5} 16.2 14.2`;
   const mouthSolid=(s,b)=>`M7.2 13.8Q12 19.8 16.8 13.8L17.7 15Q12 21 6.3 15Z`;
   const eyes=(s,b)=>C(8.7,9.5,b?.72:.85)+C(15.3,9.5,b?.72:.85);
-  icon({name:'smile',src:'own',keys:'smile, happy, face, mood, joy, expression, friendly, reaction',parts:[
-    {line:face,body:face,solid:faceSolid,cuts:[{d:eyes}]},
-    {line:eyes,tones:['normal','duotone']},
-    {tone:2,line:mouth,solid:mouthSolid}
-  ]});
 }
 {
   const body=(s,b)=>box(b?3.4:3.8,b?7.2:7.5,b?20.6:20.2,b?18.8:18.5,s?0:2.5);
@@ -133,10 +105,6 @@
     return `M${x} 18.8V${y}a1.5 1.5 0 0 1 3 0v4.2h1a1.25 1.25 0 0 1 2.5 0v1h1a1.25 1.25 0 0 1 2.5 0v2.8c0 1.8-1.5 3.2-3.5 3.2h-2c-1.5 0-2.8-.6-3.8-1.6l-1.8-1.8a1.4 1.4 0 0 1 1.9-2.05l1.2 1Z`;
   };
   const fingerSolid = (s, b) => finger(s, b);
-  icon({ name: 'tap', src: 'own', keys: 'tap, touch, finger, screen, press, pointer, mobile, gesture', parts: [
-    { line: screen, body: screen, solid: screenSolid, cuts: [{ d: (s, b) => box(b ? 4.9 : 5.2, 4.8, b ? 19.1 : 18.8, b ? 19.2 : 18.9, s ? 0 : 1.5) }] },
-    { tone: 2, line: finger, solid: fingerSolid }
-  ] });
 }
 {
   const pinPath = (s, b) => {
@@ -145,10 +113,6 @@
   };
   const pinSolid = (s, b) => pinPath(s, b);
   const inner = (s, b) => C(12, 9.2, b ? 2.45 : 2.65);
-  icon({ name: 'pin', src: 'own', keys: 'pin, location, place, map, marker, destination, navigation, address', parts: [
-    { line: pinPath, body: pinPath, solid: pinSolid, cuts: [{ d: (s, b) => C(12, 9.2, b ? 2.35 : 2.55) }] },
-    { tone: 2, line: inner, solid: (s, b) => C(12, 9.2, b ? .95 : 1.1) }
-  ] });
 }
 {
   const arcLine = (s, b) => {
@@ -161,11 +125,6 @@
   };
   const needle = (s, b) => `M12 17.7L${b ? 15.9 : 16.2} ${b ? 10.4 : 10.1}`;
   const needleSolid = (s, b) => b ? 'M10.9 18.1L15.1 9.15L17.1 10.55L13.1 18.8Z' : 'M11.2 18.4L15.55 9.5L16.85 10.25L12.8 18.7Z';
-  icon({ name: 'usage', src: 'own', keys: 'usage, quota, meter, capacity, limit, gauge, amount, allowance', parts: [
-    { line: arcLine, body: arcSolid, solid: arcSolid },
-    { tone: 2, line: needle, solid: needleSolid },
-    { tone: 2, line: (s, b) => C(12, 18, b ? 1.5 : 1.25), solid: (s, b) => C(12, 18, b ? 1.8 : 1.5) }
-  ] });
 }
 {
   const frame = (s, b) => box(b ? 3.25 : 3.6, b ? 5.1 : 5.4, b ? 20.75 : 20.4, b ? 18.9 : 18.6, s ? 0 : 2.5);
@@ -209,10 +168,6 @@
     + box(b ? 15.7 : 15.9, b ? 5.6 : 5.8, b ? 18.4 : 18.2, b ? 8.3 : 8.1, s ? 0 : .75)
     + box(b ? 5.6 : 5.8, b ? 15.7 : 15.9, b ? 8.3 : 8.1, b ? 18.4 : 18.2, s ? 0 : .75)
     + box(b ? 15.7 : 15.9, b ? 15.7 : 15.9, b ? 18.4 : 18.2, b ? 18.4 : 18.2, s ? 0 : .75);
-  icon({ name: 'crop', src: 'own', keys: 'crop, trim, frame, corner, image, boundary, edit, select', parts: [
-    { line: cropCorners, body: cropCorners, solid: cropSolid, cuts: [{ d: cropCut }] },
-    { tone: 2, line: (s,b) => P([[10.4,12],[12,10.4],[13.6,12],[12,13.6]], s ? 0 : .5), solid: (s,b) => P([[10.1,12],[12,10.1],[13.9,12],[12,13.9]], s ? 0 : .5) }
-  ] });
 }
 {
   const ring = (x,y,r,q) => C(x,y,r) + `M${x-q} ${y}a${q} ${q} 0 1 1 ${2*q} 0a${q} ${q} 0 1 1 ${-2*q} 0Z`;
@@ -220,11 +175,6 @@
   const loopSolid = (s,b) => ring(6.7,17,b?3.9:4,b?1.15:1.3) + ring(17.3,17,b?3.9:4,b?1.15:1.3);
   const blade = (s,b) => b ? 'M8.2 14.9L17.9 4.8Q18.8 3.9 19.65 4.75Q20.45 5.55 19.65 6.4L10.7 16.1Z' : 'M8.9 14.5L17.7 5.1Q18.8 4 19.7 4.9Q20.5 5.7 19.6 6.5L10.4 15.8Z';
   const blade2 = (s,b) => b ? 'M15.8 14.9L6.1 4.8Q5.2 3.9 4.35 4.75Q3.55 5.55 4.35 6.4L13.3 16.1Z' : 'M15.1 14.5L6.3 5.1Q5.2 4 4.3 4.9Q3.5 5.7 4.4 6.5L13.6 15.8Z';
-  icon({ name: 'scissors', src: 'own', keys: 'scissors, cut, snip, trim, blade, craft, tool, edit', parts: [
-    { line: loop, body: loop, solid: loopSolid, cuts: [{ d: (s,b) => ring(6.7,17,b?1.05:1.2,b?.01:.01) + ring(17.3,17,b?1.05:1.2,b?.01:.01) }] },
-    { tone: 2, line: blade, solid: blade },
-    { line: blade2, solid: blade2 }
-  ] });
 }
 {
   const mergeLine = (s,b) => `M${b?6.3:6.6} 8.4H9.3Q12 8.4 12 11.1V12.9Q12 15.6 14.7 15.6H${b?17.7:17.4}M${b?6.3:6.6} 15.6H9.3Q12 15.6 12 12.9V11.1Q12 8.4 14.7 8.4H${b?17.7:17.4}`;
@@ -233,10 +183,6 @@
     return C(6.2,y1,r)+C(17.8,y2,r)+box(8.1,10.2,15.9,13.8,s?0:1.2);
   };
   const lobesCut = (s,b) => C(6.2,b?8.4:8.6,b?1.2:1.35)+C(17.8,b?15.6:15.4,b?1.2:1.35);
-  icon({ name: 'combine', src: 'own', keys: 'combine, merge, unite, join, shapes, overlap, union, edit', parts: [
-    { line: mergeLine, body: mergeLine, solid: lobes, cuts: [{ d: lobesCut }] },
-    { tone: 2, line: (s,b) => box(10.2,10.6,13.8,13.4,s?0:.75), solid: (s,b) => box(10,10.4,14,13.6,s?0:.75) }
-  ] });
 }
 {
   const frame = (s,b) => box(b?4.3:4.7,b?4.3:4.7,b?19.7:19.3,b?19.7:19.3,s?0:3);
@@ -244,20 +190,12 @@
   const aperture = (s,b) => box(b?6.6:6.9,b?6.6:6.9,b?17.4:17.1,b?17.4:17.1,s?0:1.5);
   const arrows = (s,b) => `M9.2 5.5H5.5V9.2M14.8 5.5H18.5V9.2M5.5 14.8V18.5H9.2M18.5 14.8V18.5H14.8`;
   const arrowsSolid = (s,b) => box(5,5,9.7,7.4,0)+box(14.3,5,19,7.4,0)+box(5,16.6,9.7,19,0)+box(14.3,16.6,19,19,0);
-  icon({ name: 'resize', src: 'own', keys: 'resize, scale, expand, shrink, dimensions, corner, image, transform', parts: [
-    { line: frame, body: frame, solid: frameSolid, cuts: [{ d: aperture }] },
-    { tone: 2, line: arrows, solid: arrowsSolid }
-  ] });
 }
 {
   const bowl = (s,b) => `M4.4 11.3A7.6 7.6 0 0 1 19.6 11.3V15.5Q19.6 18.2 16.9 18.2H7.1Q4.4 18.2 4.4 15.5Z`;
   const bowlSolid = (s,b) => `M4 11.3A8 8 0 0 1 20 11.3V15.5Q20 18.5 17 18.5H7Q4 18.5 4 15.5Z`;
   const wells = (s,b) => C(7.3,12.2,b?1:1.15)+C(12,8.7,b?1:1.15)+C(16.7,12.2,b?1:1.15);
   const wellsSolid = (s,b) => C(7.3,12.2,b?1.05:1.2)+C(12,8.7,b?1.05:1.2)+C(16.7,12.2,b?1.05:1.2);
-  icon({ name: 'palette', src: 'own', keys: 'palette, color, paint, art, swatches, brush, creative, drawing', parts: [
-    { line: bowl, body: bowl, solid: bowlSolid, cuts: [{ d: wells }] },
-    { tone: 2, line: (s,b) => C(8,16.2,b?1.05:1.2), solid: (s,b) => C(8,16.2,b?1.1:1.25) }
-  ] });
 }
 {
   const disc = (s,b) => C(12,12,b?8.5:8.8);
@@ -292,31 +230,18 @@
   const standSolid = (s,b) => box(13.2,19.4,20.2,20.5,0)+box(15.8,20.2,17.6,21.4,0)+box(12.4,21,21,22,0);
   const person = (s,b) => `M7.1 7.2A2.2 2.2 0 1 1 11.5 7.2A2.2 2.2 0 1 1 7.1 7.2ZM6.2 12.1Q9.3 10.1 12.2 12.4L13.1 15.5L11.2 16.2L10.8 14.4V21.2H7.2V15L5.4 18.1L3.8 17.2Z`;
   const personSolid = (s,b) => person(s,b);
-  icon({ name: 'presenter', src: 'own', keys: 'presenter, person, board, explain, teach, speak, meeting, display', parts: [
-    { line: board, body: board, solid: boardSolid, cuts: [{ d: boardHole }] },
-    { tone: 2, line: stand, solid: standSolid },
-    { line: person, body: person, solid: personSolid }
-  ] });
 }
 /* Layout and window controls, drawn from their real parts. */
 {
   const tile = (x,y,w,h,s,b) => box(x,y,x+w,y+h,s?0:1.5);
   const dash = (s,b) => [tile(4,4,7,7,s,b),tile(13,4,7,7,s,b),tile(4,13,7,7,s,b),tile(13,13,7,7,s,b)].join('');
   const dashCut = (s,b) => [box(5.8,5.8,9.2,9.2,s?0:.75),box(14.8,5.8,18.2,9.2,s?0:.75),box(5.8,14.8,9.2,18.2,s?0:.75),box(14.8,14.8,18.2,18.2,s?0:.75)].join('');
-  icon({ name:'dashboard',src:'own',keys:'dashboard, layout, panels, tiles, overview, workspace, grid, organize',parts:[
-    {line:dash,body:dash,solid:(s,b)=>[box(3.5,3.5,11.5,11.5,s?0:1.5),box(12.5,3.5,20.5,11.5,s?0:1.5),box(3.5,12.5,11.5,20.5,s?0:1.5),box(12.5,12.5,20.5,20.5,s?0:1.5)],cuts:[{d:dashCut}]},
-    {tone:2,line:(s,b)=>box(14.4,14.4,18.6,18.6,s?0:.75),solid:(s,b)=>box(14.2,14.2,18.8,18.8,s?0:.75)}
-  ]});
 }
 {
   const card=(x,y,X,Y,s)=>box(x,y,X,Y,s?0:1.5);
   const stack=(s,b)=>card(4,4,15,17,s)+card(7,6,18,19,s)+card(10,8,20,20,s);
   const stackSolid=(s,b)=>card(3.5,3.5,15.5,17.5,s)+card(6.5,5.5,18.5,19.5,s)+card(9.5,7.5,20.5,20.5,s);
   const holes=(s,b)=>card(5.5,5.5,13.5,15.5,s)+card(8.5,7.5,16.5,17.5,s)+card(11.5,9.5,18.5,18.5,s);
-  icon({name:'layers',src:'own',keys:'layers, stack, sheets, depth, organize, pages, cards, overlap',parts:[
-    {line:stack,body:stack,solid:stackSolid,cuts:[{d:holes}]},
-    {tone:2,line:(s,b)=>`M12 12H17V16`,solid:(s,b)=>box(11.5,11.5,17.5,16.5,s?0:.75)}
-  ]});
 }
 {
   const frame=(s,b)=>box(3.5,4,20.5,20,s?0:1.5);
@@ -333,10 +258,6 @@
   const pages=(s,b)=>page(4,3.5,17,17,s)+page(6,5.5,19,19,s)+page(8,7.5,20,20.5,s);
   const solids=(s,b)=>page(3.5,3,17.5,17.5,s)+page(5.5,5,19.5,19.5,s)+page(7.5,7,20.5,21,s);
   const cut=(s,b)=>page(10,9.5,18,18.5,s);
-  icon({name:'gallery-vertical',src:'own',keys:'gallery, vertical, pages, focus, stack, browse, collection, view',parts:[
-    {line:pages,body:pages,solid:solids,cuts:[{d:cut}]},
-    {tone:2,line:(s,b)=>box(10.5,10,17.5,18,s?0:.75),solid:(s,b)=>box(10,9.5,18,18.5,s?0:.75)}
-  ]});
 }
 {
   const outer=(s,b)=>box(b?4:4.5,b?2.8:3.2,b?20:19.5,b?21.2:20.8,s?0:3);
@@ -363,10 +284,6 @@
 {
   const corners=(s,b)=>`M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15`;
   const thickCorners=(s,b)=>box(3.5,3.5,9.5,5.5,s?0:.75)+box(14.5,3.5,20.5,5.5,s?0:.75)+box(3.5,18.5,9.5,20.5,s?0:.75)+box(14.5,18.5,20.5,20.5,s?0:.75);
-  icon({name:'maximize',src:'own',keys:'maximize, expand, enlarge, window, full, screen, corner, scale',parts:[
-    {line:corners,solid:thickCorners},
-    {tone:2,line:(s,b)=>box(10,10,14,14,s?0:.75),solid:(s,b)=>box(9.7,9.7,14.3,14.3,s?0:.75)}
-  ]});
 }
 {
   const tray=(s,b)=>`M4 13V17Q4 20 7 20H17Q20 20 20 17V13`;
@@ -458,10 +375,6 @@
   const pupil=(s,b)=>C(12,12,b?3.1:2.9);
   const pupilSolid=(s,b)=>C(12,12,b?3.3:3.1);
   const pupilHole=(s,b)=>C(12,12,1.2);
-  icon({name:'eye',src:'own',keys:'eye, view, visible, watch, observe, inspect, sight, vision',parts:[
-    {line:eye,body:eyeBody,solid:eyeSolid,cuts:[{d:pupilHole}]},
-    {tone:2,line:pupil,solid:pupilSolid}
-  ]});
 }
 {
   const eye=(s,b)=>`M3.4 12Q6.4 5.4 12 5.4Q17.6 5.4 20.6 12Q17.6 18.6 12 18.6Q6.4 18.6 3.4 12Z`;
@@ -470,11 +383,6 @@
   const pupilSolid=(s,b)=>C(12,12,b?2.9:2.7);
   const slash=(s,b)=>`M4.2 19.8L19.8 4.2`;
   const slashSolid=(s,b)=>P([[3.2,18.8],[4.8,20.4],[20.8,4.4],[19.2,2.8]],s?0:.45);
-  icon({name:'eye-off',src:'own',keys:'eye, hidden, visibility, private, conceal, view, disable, sight',parts:[
-    {line:eye,body:eye,solid:eyeSolid,cuts:[{d:pupil}]},
-    {tone:2,line:pupil,solid:pupilSolid},
-    {tone:2,line:slash,solid:slashSolid}
-  ]});
 }
 /* Weather and time: a dated page with a descending marker. */
 {
