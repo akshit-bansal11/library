@@ -298,8 +298,8 @@
   card('book', 'book, read, library, manual, novel, cover, study, literature', 'M4.5 18.5Q4.5 17 6.5 17H19.5M9.5 7.5H14.5',
     join(bar(7.5, 17.75, 17.5, 17.75, 1.5), bar(9.5, 8, 14.5, 8, 2.5)), R(4.5, 2.75, 19.5, 21.25, 2.5), R(3.5, 1.75, 20.5, 22.25, 3.5));
   const bigA = S('M2.5 19L7 5L11.5 19M4.25 14.25H9.75', 1, 2.75);
-  add('case-sensitive', 'case sensitive, match, capital, small, letters, search', bigA, S(C(17.5, 15.5, 3.5) + 'M21 11.5V19', 2, 2.75));
-  add('case-upper', 'uppercase, capitals, caps, letters, text, transform', bigA,
+  add('case-sensitive', 'case sensitive, match, capital, small, letters, search', soft('M7 5L11.5 19H2.5Z'), bigA, S(C(17.5, 15.5, 3.5) + 'M21 11.5V19', 2, 2.75));
+  add('case-upper', 'uppercase, capitals, caps, letters, text, transform', soft('M7 5L11.5 19H2.5Z'), bigA,
     S('M14.5 5H17.25A3.5 3.5 0 0 1 17.25 12H14.5M14.5 12H18A3.5 3.5 0 0 1 18 19H14.5V5', 2, 2.75));
   const needle = Q([[16.75, 7.25], [13.75, 13.75], [7.25, 16.75], [10.25, 10.25]], .5);
   const north = 'M16.75 7.25L13.75 13.75L10.25 10.25Z';
@@ -355,7 +355,7 @@
     return s ? P([[x, y - r], [x + k, y - k], [x + r, y], [x + k, y + k], [x, y + r], [x - k, y + k], [x - r, y], [x - k, y - k]])
       : `M${x} ${n(y - r)}Q${n(x + k)} ${n(y - k)} ${n(x + r)} ${y}Q${n(x + k)} ${n(y + k)} ${x} ${n(y + r)}Q${n(x - k)} ${n(y + k)} ${n(x - r)} ${y}Q${n(x - k)} ${n(y - k)} ${x} ${n(y - r)}Z`;
   };
-  add('sparkles', 'sparkles, ai, magic, shine, stars, new', shape(spark(10, 10, 6.75)), strong(spark(17.5, 17.5, 3.75)));
+  add('sparkles', 'sparkles, ai, magic, shine, stars, new', shape(spark(10, 10, 6.75)), strong(spark(17, 17, 3.5)));
   card('minimize', 'minimize, window, hide, shrink, collapse, tray', 'M7.5 16.5H16.5', bar(7.5, 16.25, 16.5, 16.25, 2.5));
   add('abacus', 'abacus, count, math, calculate, beads, arithmetic',
     shape(R(3.25, 3.25, 20.75, 20.75), join(full, R(5.25, 5.25, 18.75, 18.75, 1))),
@@ -363,8 +363,8 @@
   card('dice', 'dice, die, random, game, chance, roll', dots3(1.5, [8, 8], [16, 8], [12, 12], [8, 16], [16, 16]),
     join(C(8, 8, 1.75), C(16, 8, 1.75), C(12, 12, 1.75), C(8, 16, 1.75), C(16, 16, 1.75)));
   add('spotlight', 'spotlight, stage, lamp, light, theatre, focus',
-    strong(Q([[2.75, 7.25], [7.25, 2.75], [13.5, 6], [6, 13.5]], 1.5)),
-    shape(Q([[14.75, 8.5], [21.25, 15.5], [15.5, 21.25], [8.5, 14.75]], 1.5)));
+    S('M12 1.75V4', 1, 2.5), strong(Q([[8.75, 3.75], [15.25, 3.75], [17.5, 10.25], [6.5, 10.25]], 1.5), Q([[8, 2.75], [16, 2.75], [18.75, 11], [5.25, 11]], 1.5)),
+    shape(Q([[8, 13.75], [16, 13.75], [20.75, 21.25], [3.25, 21.25]], 1), Q([[7.5, 12.75], [16.5, 12.75], [22, 22], [2, 22]], 1)));
   add('confetti', 'confetti, party, celebrate, popper, congratulations, birthday',
     shape(Q([[2.75, 21.25], [7.75, 9], [15, 16.25]], 1)), S('M12.5 9Q12.5 4.5 17 3M15.5 12.5Q18 10 21 11.5', 2, 2),
     [[8, 3.75], [20.25, 6], [20, 17.5]].map(p => dot(D(p[0], p[1], 1.5))));
@@ -375,14 +375,14 @@
     S('M4 5H20M6.5 2.5L4 5L6.5 7.5M17.5 2.5L20 5L17.5 7.5', 2, 2),
     shape(Q([[10.25, 9.5, 1.75], [13.75, 9.5, 1.75], [13.75, 14.5, 1], [18.5, 15.5, 2], [17.25, 21.25, 2], [10, 21.25, 2], [6.75, 17, 2], [10.25, 16, 1]], 2)));
   add('pull-to-refresh', 'pull, refresh, reload, gesture, mobile, update',
-    S('M4 3.5H20', 1, 2.5), S('M17.5 14.5A5.5 5.5 0 1 1 14 9.4', 2, 2.5), dot('M12.75 6.5L18.5 10.5L12.5 12.75Z'));
-  add('drop-zone', 'drop, zone, upload, drag, file, target',
+    soft(C(12, 14.5, 5.5)), S('M4 3.5H20', 1, 2.5), S('M17.5 14.5A5.5 5.5 0 1 1 14 9.4', 2, 3.4), dot('M12.75 6.5L18.5 10.5L12.5 12.75Z'));
+  add('drop-zone', 'drop, zone, upload, drag, file, target', soft(R(6, 6, 18, 18, 2)),
     S('M3 7V4.5Q3 3 4.5 3H7M17 3H19.5Q21 3 21 4.5V7M21 17V19.5Q21 21 19.5 21H17M7 21H4.5Q3 21 3 19.5V17M10.75 3H13.25M10.75 21H13.25M3 10.75V13.25M21 10.75V13.25', 1, 2.25),
     S('M12 7V16M8 12.5L12 16.5L16 12.5', 2, 2.75));
-  add('spinner', 'spinner, loading, wait, progress, busy, process',
+  add('spinner', 'spinner, loading, wait, progress, busy, process', soft(C(12, 12, 5)),
     S('M12 2.75V7M18.5 5.5L15.5 8.5M21.25 12H17', 2, 2.75), S('M18.5 18.5L15.5 15.5M12 21.25V17M5.5 18.5L8.5 15.5M2.75 12H7M5.5 5.5L8.5 8.5', 1, 2.75));
   add('day-night', 'day, night, sun, moon, theme, cycle',
-    strong(C(7, 7, 3.5), C(7, 7, 4.25)), shape('M17 12.5A5 5 0 1 0 21.25 19.5A4.5 4.5 0 0 1 17 12.5Z'), S('M20.5 3.5L3.5 20.5', 1, 2));
+    strong(C(7, 7, 3.5), C(7, 7, 4.25)), shape('M16 11.5A5 5 0 1 0 20.25 18.5A4.5 4.5 0 0 1 16 11.5Z'), S('M20.5 3.5L3.5 20.5', 1, 2));
   add('drawer', 'drawer, cabinet, chest, storage, furniture, dresser',
     panel(R(3.25, 3.25, 20.75, 19), R(2.25, 2.25, 21.75, 20, 3), 'M3.25 11.25H20.75M10 7.25H14M10 15.25H14',
       join(bar(4.5, 11.25, 19.5, 11.25, 1.25), bar(10, 7, 14, 7), bar(10, 15.25, 14, 15.25))),
@@ -390,9 +390,9 @@
   card('side-drawer', 'side drawer, sidebar, panel, navigation, layout, menu', 'M10 3.25V20.75M6 8H7M6 12H7',
     join(bar(10, 4.5, 10, 19.5, 1.5), bar(5.5, 8, 7, 8), bar(5.5, 12, 7, 12)));
   const waves = y => `M3 ${y}Q5.25 ${y - 2.75} 7.5 ${y}T12 ${y}T16.5 ${y}T21 ${y}`;
-  add('menu-wave', 'menu, wave, navigation, lines, list, hamburger', S(waves(5.5) + waves(18.5), 2, 2.25), S(waves(12), 1, 2.25));
+  add('menu-wave', 'menu, wave, navigation, lines, list, hamburger', soft(R(3, 9, 21, 15, 2)), S(waves(5.5) + waves(18.5), 2, 2.25), S(waves(12), 1, 2.25));
   const zig = y => `M3 ${y + 1.25}L7.5 ${y - 1.25}L12 ${y + 1.25}L16.5 ${y - 1.25}L21 ${y + 1.25}`;
-  add('menu-zigzag', 'menu, zigzag, navigation, lines, list, hamburger', S(zig(5.5) + zig(18.5), 2, 2.25), S(zig(12), 1, 2.25));
+  add('menu-zigzag', 'menu, zigzag, navigation, lines, list, hamburger', soft(R(3, 9, 21, 15, 2)), S(zig(5.5) + zig(18.5), 2, 2.25), S(zig(12), 1, 2.25));
   add('shield', 'shield, protect, security, safety, defense, guard',
     holed('M12 2.75L20 5.75V11.5Q20 18 12 21.25Q4 18 4 11.5V5.75Z', 'M12 1.75L21 5.25V11.5Q21 19 12 22.5Q3 19 3 11.5V5.25Z',
       'M12 6.5L16.5 8.25V11.75Q16.5 15.75 12 17.75Q7.5 15.75 7.5 11.75V8.25Z', 'M12 8L15 9.25V11.75Q15 14.75 12 16Q9 14.75 9 11.75V9.25Z'));
