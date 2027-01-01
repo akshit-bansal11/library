@@ -11,12 +11,6 @@
   const earBars = (s,b) => `M6.4 3.3L8.8 7.2L6.4 7.2Z M17.6 3.3L15.2 7.2L17.6 7.2Z`;
   const eyes = (s,b) => C(9,13.2,b?.72:.8)+C(15,13.2,b?.72:.8);
   const nose = (s,b) => P([[12,15.2],[13.3,16.4],[12,17.1],[10.7,16.4]],s?0:.35);
-  icon({name:'rabbit',src:'own',keys:'rabbit, animal, bunny, ears, nature, face, wildlife, hare',parts:[
-    {line:head,body:head,solid:headSolid,cuts:[{d:eyes}]},
-    {tone:2,line:ears,solid:earBars},
-    {line:eyes,tones:['normal','duotone']},
-    {line:nose,solid:nose}
-  ]});
 }
 {
   const shell=(s,b)=>box(b?3.4:3.8,b?6.2:6.5,b?20.6:20.2,b?18.8:18.5,s?0:2.5);

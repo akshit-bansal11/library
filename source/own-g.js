@@ -8,12 +8,6 @@
   const polar = (a,r) => [12+r*Math.cos(a*Math.PI/180),12+r*Math.sin(a*Math.PI/180)];
   const choices = [205,240,275,310,345].map(a=>{const [x,y]=polar(a,7.1);return disk(+x.toFixed(2),+y.toFixed(2),1.05)}).join('');
   const choicesSolid = [205,240,275,310,345].map(a=>{const [x,y]=polar(a,7.1);return disk(+x.toFixed(2),+y.toFixed(2),1.4)}).join('');
-  icon({name:'burger',src:'own',keys:'burger, hamburger, bun, salad, patty, food',parts:[
-    {line:'M4 10A8 5.5 0 0 1 20 10',body:'M4 10A8 5.5 0 0 1 20 10',solid:'M3.5 10A8.5 6 0 0 1 20.5 10Z'},
-    {line:'M4 11.5L6 10.5L8 12L10 10.5L12 12L14 10.5L16 12L18 10.5L20 11.5',body:'M4 11.5L6 10.5L8 12L10 10.5L12 12L14 10.5L16 12L18 10.5L20 11.5',solid:'M3.5 11.2L6 9.8L8 11.3L10 9.8L12 11.3L14 9.8L16 11.3L18 9.8L20.5 11.2V12.8L18 14L16 12.7L14 14L12 12.7L10 14L8 12.7L6 14L3.5 12.8Z'},
-    {line:'M4 14H20M5 17A7.5 2.5 0 0 0 19 17',body:'M4 14H20M5 17A7.5 2.5 0 0 0 19 17',solid:'M4 14H20V15Q20 19.5 12 19.5Q4 19.5 4 15Z'},
-    {tone:2,tones:['duotone'],line:'M6 14H18',body:'M6 14H18',solid:'M5.5 13.5H18.5V15.5H5.5Z'}
-  ]});
 }
 {
   const dot = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
