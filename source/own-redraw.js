@@ -18,6 +18,7 @@
   const D = (x, y, r) => (s, b) => C(x, y, b ? r + .35 : r);
   /* A closed shape: stroke, soft duo body, filled form. */
   const dots3 = (r, ...pts) => ({ fill: (s, b) => pts.map(([x, y]) => C(x, y, b ? r + .25 : r)).join('') });
+  const lineDot = d => ({ style: 'line', fill: d, tone: 2 });
   const shape = (line, solid = line, tone = 1) => ({ line, body: line, solid, tone });
   const strong = (line, solid = line) => shape(line, solid, 2);
   /* An open stroke; in solid it grows into a bar. */
@@ -292,7 +293,6 @@
     soft('M12 20L2 8.5Q12 .5 22 8.5Z'),
     S('M2.5 9Q12 .5 21.5 9', 1, 2.75), S('M6.5 13.75Q12 8.75 17.5 13.75', 2, 2.75), dot(D(12, 19, 2)));
   /* Things drawn like the real ones. */
-  const lineDot = d => ({ style: 'line', fill: d, tone: 2 });
   const holed = (line, solid, hole, mark = hole) => [shape(line, join(solid, hole)), lineDot(mark), { style: 'solid', tone: 2, tones: ['duotone'], solid: hole }];
   card('book', 'book, read, library, manual, novel, cover, study, literature', 'M4.5 18.5Q4.5 17 6.5 17H19.5M9.5 7.5H14.5',
     join(bar(7.5, 17.75, 17.5, 17.75, 1.5), bar(9.5, 8, 14.5, 8, 2.5)), R(4.5, 2.75, 19.5, 21.25, 2.5), R(3.5, 1.75, 20.5, 22.25, 3.5));
