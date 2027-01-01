@@ -59,6 +59,10 @@
     const lower = (s,b) => b ? 'M18.7 14.9A7.15 7.15 0 0 1 5.3 16.85' : 'M18.5 15A7.1 7.1 0 0 1 5.4 16.9';
     const uh = P([[17.2,3.9],[21.2,4.2],[20.7,8.3],[19.1,6.9],[17.4,7.4]],.3);
     const lh = P([[6.8,20.1],[2.8,19.8],[3.3,15.7],[4.9,17.1],[6.6,16.6]],.3);
+    add('iteration-cw', 'iteration, clockwise, cycle, next, repeat, loop, process, advance', [
+      { line: upper, body: upper }, { style:'solid', solid:upper, width:2.8 }, { style:'solid', solid:uh },
+      { line: lower, body: lower, tone:2 }, { style:'solid', solid:lower, width:2.8, tone:2 }, { style:'solid', solid:lh, tone:2 }
+    ]);
   }
 
   { /* Mirrored lanes send the handoff back around the loop in the opposite direction. */
@@ -66,6 +70,10 @@
     const lower = (s,b) => b ? 'M5.3 14.9A7.15 7.15 0 0 0 18.7 16.85' : 'M5.4 15A7.1 7.1 0 0 0 18.5 16.9';
     const uh = P([[6.8,3.9],[2.8,4.2],[3.3,8.3],[4.9,6.9],[6.6,7.4]],.3);
     const lh = P([[17.2,20.1],[21.2,19.8],[20.7,15.7],[19.1,17.1],[17.4,16.6]],.3);
+    add('iteration-ccw', 'iteration, anticlockwise, counterclockwise, cycle, previous, repeat, loop, return', [
+      { line: upper, body: upper }, { style:'solid', solid:upper, width:2.8 }, { style:'solid', solid:uh },
+      { line: lower, body: lower, tone:2 }, { style:'solid', solid:lower, width:2.8, tone:2 }, { style:'solid', solid:lh, tone:2 }
+    ]);
   }
 
   { /* Three nested signal waves rise from a single grounded point. */

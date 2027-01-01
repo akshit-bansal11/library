@@ -122,30 +122,7 @@
   add('smile', 'smile, happy, face, emoji, mood, feedback',
     panel(C(12, 12, 9.25), C(12, 12, 10.25), 'M9 8.5V10.5M15 8.5V10.5M8 14Q12 18.5 16 14',
       join(C(9, 9.5, 1.6), C(15, 9.5, 1.6), 'M6.75 13.25Q12 15.25 17.25 13.25Q16 18.25 12 18.25T6.75 13.25Z')));
-  const bunny = 'M9.5 11Q5.75 3 8.25 2.25T12 10.5Q13.25 1.5 15.75 2.25T14.5 11Q19.25 12.5 19.25 16.25Q19.25 21.25 12 21.25T4.75 16.25Q4.75 12.5 9.5 11Z';
-  add('rabbit', 'rabbit, animal, bunny, ears, nature, face, wildlife, hare',
-    panel(bunny, 'M9 10.5Q4.5 2.5 8 1.25T12 8.5Q13 .75 16 1.25T15 10.5Q20.25 12 20.25 16.25Q20.25 22.25 12 22.25T3.75 16.25Q3.75 12 9 10.5Z',
-      dots3(1.1, [9, 15.5], [15, 15.5], [12, 18.5]), join(C(9, 15.5, 1.4), C(15, 15.5, 1.4), C(12, 18.75, 1.25))));
 
-  /* Hands and gestures. */
-  add('tap', 'tap, touch, press, finger, gesture, click',
-    S('M7 10.25A5.5 5.5 0 1 1 17 10.25', 1, 2.5),
-    strong(Q([[9.75, 10, 2.25], [14.25, 10, 2.25], [14.25, 14.5, 1], [19, 15.75, 2.5], [17.75, 21.25, 2], [10.5, 21.25, 2.5], [6.75, 16, 2], [8.75, 14.5, 1], [9.75, 16, 0]], 2),
-      Q([[9, 9, 3], [15, 9, 3], [15, 13.75, 1], [20.25, 15, 3], [18.75, 22.25, 2], [10, 22.25, 3], [5.5, 15.75, 2], [8.25, 13.5, 1], [9, 14, 0]], 2.5)));
-  add('double-tap', 'double tap, touch, gesture, finger, click, twice',
-    S('M9 9.75A3.25 3.25 0 1 1 15 9.75', 1, 2), S('M5.75 11.75A6.75 6.75 0 1 1 18.25 11.75', 1, 2),
-    strong(Q([[10, 10, 2], [14, 10, 2], [14, 15, 1], [18, 16, 2], [17, 21.5, 2], [10.5, 21.5, 2], [7.5, 17, 2], [10, 16, 1]], 2),
-      Q([[9.25, 9, 2.75], [14.75, 9, 2.75], [14.75, 14.25, 1], [19.25, 15.25, 2.5], [18, 22.5, 2], [10, 22.5, 2.5], [6.25, 16.75, 2.5], [9.25, 15, 1]], 2.5)));
-  const fist = Q([[9, 3.25, 2], [12.5, 3.25, 2], [12.5, 10, 0], [20, 11.5, 2.5], [18.5, 21, 2.5], [9.5, 21, 3], [4, 13.75, 2], [6.25, 11.75, 1.5], [9, 14, 0]], 2);
-  add('drag', 'drag, hand, move, pull, gesture, pointer', shape(fist,
-    Q([[8, 2.25, 2.75], [13.5, 2.25, 2.75], [13.5, 9.25, 0], [21.25, 10.75, 3], [19.5, 22, 3], [9, 22, 3.5], [2.75, 13.75, 2.5], [6, 10.5, 1.5], [8, 12, 0]], 2.5)),
-    { line: 'M15.5 14.5V17', tone: 2 }, { style: 'solid', tone: 2, tones: ['duotone'], solid: bar(12, 16, 16.5, 16, 3) });
-  add('long-press', 'long press, hold, touch, gesture, finger, context',
-    strong(C(12, 12, 3.5), C(12, 12, 4.25)),
-    shape(C(12, 12, 9.25), C(12, 12, 10.5) + C(12, 12, 7.5)));
-  add('pinch', 'pinch, zoom, gesture, touch, fingers, shrink',
-    S('M3.5 3.5L9 9M9 4.25V9H4.25', 2, 2.75), S('M20.5 20.5L15 15M15 19.75V15H19.75', 2, 2.75),
-    dot(D(17.5, 6.5, 2)), dot(D(6.5, 17.5, 2)));
 
   /* Trends and charts. */
   const trend = (name, keys, zig, head) => add(name, keys, soft(Q([[3, 3], [21, 3], [21, 21], [3, 21]], 3)), S(zig + head, 2, 2.75));
@@ -170,17 +147,6 @@
   dots('halftone', 'halftone, dots, print, pattern, screen, texture', grid([5, 12, 19], [5, 12, 19]).filter((p, i) => i % 2 === 0), 2.75, [2]);
   add('pagination', 'pagination, pages, dots, carousel, steps, slides',
     soft(R(1.5, 8, 22.5, 16, 4)), S('M4.25 12H8.5', 2, 3.25), dot(D(14.25, 12, 1.6), 1), dot(D(19.75, 12, 1.6), 1));
-
-  /* Arrows that go round: both ends carry a head. */
-  const turn = (name, keys, flip) => {
-    const over = flip ? 'M4.5 10.5A7.75 7.75 0 0 1 18.5 7.5' : 'M19.5 10.5A7.75 7.75 0 0 0 5.5 7.5';
-    const under = flip ? 'M19.5 13.5A7.75 7.75 0 0 1 5.5 16.5' : 'M4.5 13.5A7.75 7.75 0 0 0 18.5 16.5';
-    const a = flip ? 'M20.75 4.5L20.75 10L15.5 8.75Z' : 'M3.25 4.5L3.25 10L8.5 8.75Z';
-    const b = flip ? 'M3.25 19.5L3.25 14L8.5 15.25Z' : 'M20.75 19.5L20.75 14L15.5 15.25Z';
-    add(name, keys, soft(C(12, 12, 4.5)), S(over, 1, 2.75), { fill: a, tone: 2 }, { line: a, tone: 2, style: 'line' }, S(under, 2, 2.75), { fill: b, tone: 2 }, { line: b, tone: 2, style: 'line' });
-  };
-  turn('iteration-cw', 'iteration, cycle, clockwise, repeat, loop, again', true);
-  turn('iteration-ccw', 'iteration, cycle, counterclockwise, repeat, loop, back', false);
 
   /* Layers and stacks. */
   const rhomb = Q([[12, 2.75], [20.25, 7.5], [12, 12.25], [3.75, 7.5]], 1);
@@ -293,8 +259,6 @@
   add('pin', 'pin, marker, place, location, map, drop',
     panel('M12 21.25Q4.75 14.5 4.75 9.75A7.25 7 0 0 1 19.25 9.75Q19.25 14.5 12 21.25Z', 'M12 22.75Q3.75 15 3.75 9.75A8.25 8 0 0 1 20.25 9.75Q20.25 15 12 22.75Z', null, C(12, 9.75, 3.5)),
     strong(C(12, 9.75, 2.5), C(12, 9.75, 1.75)));
-  add('planet', 'planet, saturn, space, orbit, ring, astronomy',
-    shape(C(12, 12, 6), C(12, 12, 7)), S('M6 10C3.5 12.5 2 15 3.25 16.25C5 17.75 10 16.5 15 13.5S21.5 8.25 20.25 7C19.5 6 18.5 6 17.25 6.25', 2, 2));
   add('play', 'play, start, media, video, music, resume',
     shape(Q([[6.5, 4], [20, 12], [6.5, 20]], 2), Q([[5.25, 2], [22, 12], [5.25, 22]], 2.5)),
     { line: 'M10.5 10.5V13.5', tone: 2 }, { style: 'solid', tone: 2, tones: ['duotone'], solid: Q([[9, 8.25], [15.5, 12], [9, 15.75]], 1) });
