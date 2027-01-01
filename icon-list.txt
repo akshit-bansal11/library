@@ -514,3 +514,9 @@ hacker-news|Social and media logos|S:screenshot-075942|The arms of the Y open wi
 peerlist|Social and media logos|S:screenshot-075942|The ring pulses inside the badge and the P pops in answer
 uneed|Social and media logos|S:screenshot-075942|The u dips like a cup and springs back, tossing the sparks off its rim
 reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
+ahooks|Code logos|S:ahooks.svg
+algolia|Code logos|S:algolia.svg
+amp|Code logos|S:amp.svg
+ant-design|Code logos|S:ant-design-dark-theme.svg
+ark-ui|Code logos|S:ark-ui.svg
+astro|Code logos|S:astro-icon-light.svg
