@@ -2,11 +2,11 @@
    Counters run against the outline, so that the duo fill leaves them open. */
 {
   const oval = (x, y, a, b) => `M${n(x - a)} ${y}a${a} ${b} 0 1 0 ${n(2 * a)} 0a${a} ${b} 0 1 0 ${n(-2 * a)} 0Z`;
-  /* Line styles: one line of the style's weight, as written with a pen, x 7 to 17, y 3.5 to 20.5; duo fills the field it encloses.
+  /* Line styles: one line of the style's weight, as written with a pen, x 7 to 17, y 3.5 to 20.5; duo has a soft tile behind the figure.
      Solid: the thick figure. */
   const figure = (name, word, digit, pen, field, d, strong) => icon({
     name, src: 'own', keys: `${word}, ${digit}, number, digit, figure, numeral, count, maths`,
-    parts: [{ style: 'line', line: pen, body: field }, { style: 'solid', solid: d }, { tone: 2, style: 'solid', tones: ['duotone'], solid: strong }]
+    parts: [{ style: 'line', line: pen, body: s => box(3, 3, 21, 21, s ? 0 : 3.5) }, { style: 'solid', solid: d }, { tone: 2, style: 'solid', tones: ['duotone'], solid: strong }]
   });
   figure('number-zero', 'zero', 0, 'M7 8.5A5 5 0 0 1 17 8.5V15.5A5 5 0 0 1 7 15.5Z', 'M7 8.5A5 5 0 0 1 17 8.5V15.5A5 5 0 0 1 7 15.5Z',
     'M6.25 9.25A5.75 5.75 0 0 1 17.75 9.25V14.75A5.75 5.75 0 0 1 6.25 14.75ZM9.65 9.25V14.75A2.35 2.35 0 0 0 14.35 14.75V9.25A2.35 2.35 0 0 0 9.65 9.25Z',
