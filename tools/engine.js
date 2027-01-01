@@ -418,7 +418,8 @@ function grooves(d, lines) {
 /* A filled body with inner lines: drawn in line styles, cut out in solid, strong again in solid duo. */
 const carved = (shape, lines, more = {}) => {
   const at = (sharp, bold) => typeof shape === 'function' ? shape(sharp, bold) : shape;
-  const groove = i => (sharp, bold) => slot(grooves(at(sharp, bold), lines)[i], 1.1);
+  /* a string stays a string: source files pass these parts on */
+  const groove = i => typeof shape === 'function' ? (sharp, bold) => slot(grooves(at(sharp, bold), lines)[i], 1.1) : slot(grooves(shape, lines)[i], 1.1);
   return [
     { line: shape, body: shape, solid: shape, cuts: lines.map((l, i) => ({ d: groove(i) })), ...more },
     ...lines.map(l => ({ line: P(l, 0, false), tone: 2 })),
