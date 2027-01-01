@@ -97,7 +97,7 @@
       act: 900,
       parts: [
         shell(scr, [{ extra: true, d: sheen, move: 'sheen' }]),
-        { tone: 3, style: 'line', line: L([12, 17], [12, 20.5]) }, { tone: 3, style: 'solid', solid: stem },
+        { tone: 2, style: 'line', line: L([12, 17], [12, 20.5]) }, { tone: 2, style: 'solid', solid: stem },
         bar(L([7.5, 21], [16.5, 21])),
         { extra: true, style: 'line', move: 'light', fill: rc(4.75, 5.75, 19.25, 14.25, 1) },
         { extra: true, tone: 2, style: 'line', move: 'sheen', line: L([6, 13.5], [11, 6.5]) + L([10, 13.5], [13, 9.3]) }
@@ -780,9 +780,9 @@
     });
   }
   {
-    const open = pl([[10.5, 14.5], [4.5, 14.5], [4.5, 4], [18.5, 4], [18.5, 7.25]], 1.5);
-    const face = pl([[4.5, 4], [18.5, 4], [18.5, 8.5], [12, 8.5], [12, 14.5], [4.5, 14.5]], 1, true);
-    const full = pl([[4, 3.5], [19, 3.5], [19, 8.75], [13, 8.75], [13, 15], [4, 15]], 1.25, true);
+    const open = pl([[4.5, 18.5], [4.5, 4], [20, 4], [20, 7.25]], 1.5);
+    const face = pl([[4.5, 4], [20, 4], [20, 8.5], [12, 8.5], [12, 14], [10.5, 15.5], [10.5, 18.5], [4.5, 18.5]], 1, true);
+    const full = pl([[4, 3.5], [20.5, 3.5], [20.5, 8.75], [13, 8.75], [13, 16.25], [4, 16.25]], 1.25, true);
     const key = S([[18, 17.25], [18, 19.5]], 1.75);
     const sh = 'M15.75 15V13.25a2.25 2.25 0 0 1 4.5 0V15';
     icon({
@@ -791,11 +791,12 @@
       act: 900,
       parts: [
         { move: 'dim', line: open, body: face, solid: full },
-        bar(L([2, 18.5], [10.5, 18.5]), { tone: 3 }),
+        bar(L([2, 18.5], [10.5, 18.5]), { tone: 1 }),
         bar(sh, { move: 'snap' }, 2.25),
         { move: 'jolt', parts: [
           shell(rc(14, 15, 22, 21.5, 1.5), [{ d: key }], { tone: 2 }),
-          { tone: 2, line: (s, b) => b && !s ? L([18, 18], [18, 18.5]) : L([18, 17.5], [18, 19]) },
+          { tone: 2, line: (s, b) => b ? (s ? '' : L([18, 18], [18, 18.5])) : L([18, 17.5], [18, 19]) },
+          { tone: 2, style: 'line', fill: (s, b) => s && b ? box(17.25, 16.5, 18.75, 20) : '' },
           { tone: 1, tones: ['duotone'], solid: key }, { tone: 3, tones: ['tritone'], solid: key }
         ] }
       ],
