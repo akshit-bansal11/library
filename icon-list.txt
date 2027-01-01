@@ -548,13 +548,10 @@ pyramid|Shapes and counting|O
 cuboid|Shapes and counting|O
 crosshair|Shapes and counting|O
 flame|Elements and landscape|O
-apple|Nature|O
-flame|Nature|O
 snail|Nature|O
 turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
-planet|Nature|O
 leaf|Trees and plants|O
 leaves|Trees and plants|O
 leaf-maple|Trees and plants|O
