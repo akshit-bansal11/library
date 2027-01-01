@@ -45,7 +45,7 @@ h1,h2{margin:0;font-weight:600}
 h1{font-size:var(--t-title);line-height:1.2}
 h2{font-size:var(--t-head)}
 input,select,button,textarea{font:inherit;color:var(--ink)}
-button,select,input[type=color],label.switch,.seg label{cursor:pointer}
+button,select,input[type=color],.seg label{cursor:pointer}
 input[type=search],input[type=number],select,.btn{min-height:var(--hit);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-control);padding:0 var(--s3)}
 .btn{transition:transform var(--press) var(--ease-out)}
 button:active{transform:scale(.97)}
@@ -75,10 +75,9 @@ header h1{min-width:200px}
 .seg input:checked+span{background:var(--ink);color:var(--ground)}
 .seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 
-label.switch{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit)}
-.switch input{appearance:none;width:40px;height:24px;margin:0;border:1px solid var(--border);border-radius:var(--r-stage);background:radial-gradient(circle at 12px 50%,var(--muted) 8px,transparent 9px);cursor:pointer}
-.switch input:checked{border-color:var(--ink);background:radial-gradient(circle at 26px 50%,var(--ground) 8px,var(--ink) 9px)}
-
+#tabs{display:flex;flex:none;border:1px solid var(--border);border-radius:var(--r-control);padding:2px;gap:2px}
+#tabs button{flex:1;min-height:calc(var(--hit) - 6px);padding:0 var(--s3);border:0;border-radius:calc(var(--r-control) - 2px);background:none;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
+#tabs button[aria-selected=true]{background:var(--ink);color:var(--ground)}
 #app{flex:1;min-height:0;display:flex;position:relative}
 #side{flex:none;width:232px;overflow-y:auto;padding:var(--s4) var(--s3);border-right:1px solid var(--line)}
 #side h2{font-size:var(--t-small);color:var(--muted);padding:0 var(--s2);margin:0 0 var(--s1)}
@@ -112,9 +111,9 @@ main.table .styleseg{display:none}
 #empty .btn{margin:0 var(--s1)}
 #lic{margin:var(--s5) 0 0}
 
-/* Table view: one icon per row, 24 styles. */
+/* Table view: one icon per row, 16 styles. */
 .wrap{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;--name:216px;scroll-padding:93px 0 0 var(--name)}
-table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 24));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 24 * var(--c) + 176px)}
+table{--name:216px;--kw:clamp(264px,18cqw,424px);--c:max(64px,calc((100cqw - var(--name) - var(--kw) - 176px) / 16));table-layout:fixed;border-collapse:separate;border-spacing:0;width:calc(var(--name) + var(--kw) + 16 * var(--c) + 176px)}
 col.name{width:var(--name)}col.c{width:var(--c)}col.w{width:calc(var(--c) + 32px)}col.k{width:calc(var(--c) + 12px)}col.kw{width:var(--kw)}
 th,td{padding:0;font-weight:400;background:var(--ground);vertical-align:middle;text-align:center}
 tbody th,tbody td{height:81px;border-bottom:1px solid var(--line)}
@@ -133,7 +132,7 @@ thead tr>.kw{padding-bottom:var(--s2)}
 tbody th button{display:block;width:100%;height:80px;padding:0 var(--s2) 0 var(--s5);border:0;background:none;text-align:left;overflow:hidden;cursor:default}
 tbody th b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-tbody th small,td.kw .clamp{font-size:var(--t-small);line-height:1.35;color:var(--muted)}
+td.kw .clamp{font-size:var(--t-small);line-height:1.35;color:var(--muted)}
 td.kw .clamp{-webkit-line-clamp:3}
 tbody tr.cat th{position:static;height:48px;padding:var(--s4) 0 var(--s1);text-align:left;font-size:var(--t-head);font-weight:600}
 tr.cat span{position:sticky;left:var(--s5)}
@@ -157,11 +156,10 @@ td button[aria-expanded=true]{background:var(--raised);outline:2px solid var(--i
 .pbody>*{flex:none}
 .pbody p{margin:0}
 #stage{position:relative;display:grid;place-items:center;width:176px;height:176px;align-self:center;border-radius:var(--r-stage);background:var(--raised)}
-#replay{position:absolute;right:calc(-1 * var(--s7) - var(--s1));bottom:0}
 #bnote,#keys{font-size:var(--t-small);color:var(--muted)}
-#styles{display:grid;grid-template-columns:40px repeat(6,40px);gap:var(--s1);justify-content:center;align-items:center}
+#styles{display:grid;grid-template-columns:40px repeat(4,40px);gap:var(--s1);justify-content:center;align-items:center}
 #styles>span{font-size:var(--t-small);color:var(--muted)}
-#styles>span.h{grid-column:span 3;text-align:center}
+#styles>span.h{grid-column:span 2;text-align:center}
 #styles button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-control);background:var(--ground);cursor:pointer}
 #styles button[aria-pressed=true]{background:var(--marker);color:var(--on-marker);outline:2px solid var(--ink);outline-offset:-2px}
 #styles button[aria-pressed=true]:focus-visible{outline-offset:2px}
@@ -195,8 +193,8 @@ input[type=color]{width:var(--hit);height:var(--hit);padding:var(--s1);backgroun
 #showlab{display:flex}
 #gallery,#tools{padding-left:var(--s4);padding-right:var(--s4)}
 header h1{min-width:0}
-.seg label span{min-height:var(--hit)}
-#styles{grid-template-columns:repeat(6,44px)}
+.seg label span,#tabs button{min-height:var(--hit)}
+#styles{grid-template-columns:repeat(4,44px)}
 #styles>span:not(.h){display:none}
 #styles button{width:44px;height:44px}
 #accents input.swatch{width:44px;height:44px}
@@ -210,6 +208,7 @@ header{flex-wrap:wrap;gap:var(--s2);padding:var(--s2) var(--s4)}
 header h1{flex:1}
 #search{flex:none;width:100%;max-width:none}
 #search kbd{display:none}
+#tabs{width:100%}
 #tools{gap:var(--s2) var(--s4)}
 .seg{flex-wrap:wrap;gap:var(--s1)}
 .seg legend{float:none}
@@ -230,31 +229,30 @@ tr.cat span{left:var(--s4)}
 <a class="skip" href="#main">Skip to icons</a>
 <header>
 <h1>Library</h1>
+<div id="tabs" role="tablist" aria-label="Collection"><button type="button" role="tab" id="tab-icons" data-tab="icons" aria-controls="main">Icons <span></span></button><button type="button" role="tab" id="tab-brands" data-tab="brands" aria-controls="main">Brands <span></span></button></div>
 <div id="search"><span class="ico" data-ico="search" aria-hidden="true"></span><input id="q" type="search" placeholder="arrow, github, battery" aria-label="Search icons by name or keyword" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
 <fieldset class="seg" id="viewseg"><legend class="sr">View</legend><span class="opts"><label><input type="radio" name="view" value="gallery" checked><span>Gallery</span></label><label><input type="radio" name="view" value="table"><span>Table</span></label></span></fieldset>
-<label class="switch" id="animlab"><input type="checkbox" role="switch" id="anim" checked><span>Animation</span></label>
 <button id="theme" class="btn icon" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme"></button>
 </header>
 <div id="app">
 <nav id="side" aria-label="Filter icons"><h2>Show</h2><div id="types"></div><h2>Categories</h2><div id="cats"></div><button class="btn" id="lic" type="button" popovertarget="licence">Licence</button></nav>
-<main id="main" tabindex="-1">
+<main id="main" role="tabpanel" tabindex="-1">
 <div id="scroll">
 <div id="tools">
 <label id="showlab">Show <select id="show"></select></label>
 <fieldset class="seg styleseg"><legend>Weight</legend><span class="opts"><label><input type="radio" name="weight" value="thin"><span>Thin</span></label><label><input type="radio" name="weight" value="line" checked><span>Line</span></label><label><input type="radio" name="weight" value="bold"><span>Bold</span></label><label><input type="radio" name="weight" value="solid"><span>Solid</span></label></span></fieldset>
 <fieldset class="seg styleseg"><legend>Corners</legend><span class="opts"><label><input type="radio" name="corners" value="rounded" checked><span>Rounded</span></label><label><input type="radio" name="corners" value="sharp"><span>Sharp</span></label></span></fieldset>
-<fieldset class="seg styleseg"><legend>Tone</legend><span class="opts"><label><input type="radio" name="tone" value="normal" checked><span>Normal</span></label><label><input type="radio" name="tone" value="duotone"><span>Duo</span></label><label><input type="radio" name="tone" value="tritone"><span>Tri</span></label></span></fieldset>
+<fieldset class="seg styleseg"><legend>Tone</legend><span class="opts"><label><input type="radio" name="tone" value="normal" checked><span>Normal</span></label><label><input type="radio" name="tone" value="duotone"><span>Duo</span></label></span></fieldset>
 </div>
 <div id="gallery"></div>
 <div id="empty" hidden><p></p><button id="clear" class="btn" type="button">Clear search</button><button id="showall" class="btn" type="button"></button></div>
 </div>
-<div class="wrap" tabindex="0" role="region" aria-label="Icon table" hidden><table><caption class="sr">Icons in 24 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<div class="wrap" tabindex="0" role="region" aria-label="Icon table" hidden><table><caption class="sr">Icons in 16 styles. Select a cell to open its copy options.</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
 </main>
 <dialog id="panel" aria-labelledby="pname">
 <div class="phead"><h2 id="pname"></h2><span class="pill" id="pbrand">Brand</span><button id="close" class="btn icon" type="button" aria-label="Close" title="Close"><span class="ico" data-ico="close" aria-hidden="true"></span></button></div>
 <div class="pbody">
-<div id="stage"><div id="preview"></div><button id="replay" class="btn icon" type="button" aria-label="Play" title="Play"><span class="ico" data-ico="play" aria-hidden="true"></span></button></div>
-<p id="does"></p>
+<div id="stage"><div id="preview"></div></div>
 <p id="bnote">Redrawn in this library's style. The name and mark belong to their owner.</p>
 <div id="styles" role="group" aria-label="Style"></div>
 <div class="group">
@@ -275,15 +273,12 @@ tr.cat span{left:var(--s4)}
 </div>
 <div class="group">
 <label class="field">Size <input id="size" type="number" min="8" max="512" value="24"></label>
-<fieldset class="seg"><legend>Speed</legend><span class="opts"><label><input type="radio" name="speed" value="1" checked><span>Normal</span></label><label><input type="radio" name="speed" value="5"><span>Slow</span></label></span></fieldset>
-<fieldset class="seg"><legend>Plays</legend><span class="opts"><label><input type="radio" name="plays" value="hover" checked><span>On hover</span></label><label><input type="radio" name="plays" value="once"><span>Once</span></label><label><input type="radio" name="plays" value="loop"><span>Loop</span></label></span></fieldset>
 </div>
 <div id="refused" hidden><p>The browser refused the clipboard. Copy the text below by hand.</p><textarea readonly aria-label="SVG text"></textarea></div>
 <p id="keys"></p>
 </div>
 <div class="pfoot">
 <button id="still" class="btn primary" type="button">Copy SVG</button>
-<button id="animated" class="btn" type="button">Copy animated SVG</button>
 </div>
 <p class="sr" role="status" id="plive"></p>
 </dialog>
@@ -334,7 +329,7 @@ SOFTWARE.</pre><button class="btn" type="button" popovertarget="licence" popover
 <p class="sr" role="status" id="live"></p>
 <script>
 'use strict';
-/* Builder: icon data -> SVG string, still or animated. Data format and rules: README.md. */
+/* Builder: icon data -> SVG string. Data format and rules: README.md. */
 const n = v => +v.toFixed(3);
 /* Path through points with corner radius r. A point may carry its own radius as a third value. */
 function P(pts, r = 0, closed = true) {
@@ -361,133 +356,53 @@ const icon = def => ICONS.push(def);
 const WEIGHTS = [['thin', 'Thin', 1], ['line', 'Line', 1.5], ['bold', 'Bold', 2.5], ['solid', 'Solid', 0]];
 const ORDER = [WEIGHTS[1], WEIGHTS[0], WEIGHTS[2], WEIGHTS[3]];
 const CORNERS = ['rounded', 'sharp'];
-const TONES = [['normal', 'Normal'], ['duotone', 'Duo'], ['tritone', 'Tri']];
+const TONES = [['normal', 'Normal'], ['duotone', 'Duo']];
 const VARIANTS = ORDER.flatMap(w => CORNERS.flatMap(c => TONES.map(t => [w, c, t[0]])));
-/* Without an accent: opacity by tone. Duo softens the body behind the lines and tone 1 in solid; tri steps all three tones. */
+/* Without an accent, duo softens the body behind the lines and tone 1 in solid. */
 const SOFT = { line: .25, solid: .35 };
-const TRI = { line: [1, .55, .35], solid: [1, .55, .25], body: .2 };
-/* With an accent in tri: tone 2 is the accent, tone 3 and the body the accent at these strengths. */
-const TRI_ACCENT = { third: .45, body: .3 };
 
-const ACT = 500, REST = 1500;
-const EASE = { out: 'cubic-bezier(.2,.8,.2,1)', in: 'cubic-bezier(.6,0,.9,.4)', io: 'cubic-bezier(.65,0,.35,1)', linear: 'linear' };
-
-/* One @keyframes rule. A key is [ms, state, ease]; what a state does not name is at rest. */
-function keyframes(name, keys, act, total, base, geo) {
-  const uses = (...p) => keys.some(k => p.some(q => q in k[1]));
-  const move = uses('x', 'y', 'r', 'k', 's', 'sx', 'sy'), fade = uses('o'), draw = uses('d');
-  const frame = (at, v, ease) => at + '{' + [
-    move && `transform:translate(${v.x ?? 0}px,${v.y ?? 0}px) rotate(${v.r ?? 0}deg) skewY(${v.k ?? 0}deg) scale(${v.sx ?? v.s ?? 1},${v.sy ?? v.s ?? 1})`,
-    fade && `opacity:${v.o ?? 1}`,
-    draw && `stroke-dashoffset:${n(1 - (v.d ?? 1))}`,
-    base !== undefined && `d:path("${'m' in v ? geo(v.m) : base}")`,
-    ease && `animation-timing-function:${EASE[ease]}`
-  ].filter(Boolean).join(';') + '}';
-  let out = keys.map(([t, v, e]) => frame(n(t / total * 100) + '%', v, e || 'linear')).join('');
-  if (keys[keys.length - 1][0] < total) out += frame('100%', keys[keys.length - 1][1]);
-  return `@keyframes ${name}{${out}}`;
-}
-
-/* FNV-1a. It goes into every class, keyframe and mask name, so two different contents never share a name. */
-function hash(s) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
-  return (h >>> 0).toString(36);
-}
-
-/* colours: null, or { main, accent } (each a colour or null). anim: null for a still copy, or { mode: 'once' | 'loop' | 'hover', speed, off } (speed 5 = five times slower).
-   An animated copy has data-animate on its root; "off" shows the still picture. */
-function svg(ic, weight, corner, tone, size = 24, colours = null, anim = null) {
+/* colours: null, or { main, accent } (each a colour or null). */
+function svg(ic, weight, corner, tone, size = 24, colours = null) {
   const sharp = corner === 'sharp', solid = !weight[2], bold = weight[0] === 'bold';
   const geo = g => typeof g === 'function' ? g(sharp, bold) : g;
-  const classes = new Map(), masks = [];
-  const moveClass = (move, pivot = [12, 12], base) => {
-    const key = move + '@' + pivot + (base === undefined ? '' : '|' + base);
-    if (!classes.has(key)) classes.set(key, { id: '§c' + classes.size, frames: '§k' + classes.size, move, pivot, base });
-    return classes.get(key).id;
-  };
-  const wrap = (chain, inner, extra) => chain.reduceRight((body, [move, pivot], i) =>
-    `<g class="${moveClass(move, pivot)}"${extra && i === chain.length - 1 ? ' opacity="0"' : ''}>${body}</g>`, inner);
-  const draws = chain => chain.some(([m]) => ic.moves[m].some(k => 'd' in k[1])) ? ' pathLength="1" stroke-dasharray="1 2"' : '';
-  const duo = tone === 'duotone', tri = tone === 'tritone', { main, accent } = colours || {};
+  const duo = tone === 'duotone', { main, accent } = colours || {};
   const ink = main || 'currentColor';
-  /* In solid duo tone 1 is the soft part: an accent paints it at full strength. In tri an accent paints tones 2 and 3. */
-  const paint = t => accent && (tri ? t > 1 : solid && duo && t === 1) ? accent : ink;
-  const alpha = t => tri ? (accent ? (t === 3 ? TRI_ACCENT.third : 1) : TRI[solid ? 'solid' : 'line'][t - 1])
-    : solid && duo && t === 1 && !accent ? SOFT.solid : 1;
+  /* In solid duo tone 1 is the soft part: an accent paints it at full strength. */
+  const paint = t => accent && solid && duo && t === 1 ? accent : ink;
+  const alpha = t => solid && duo && t === 1 && !accent ? SOFT.solid : 1;
 
-  const layers = { fill: [], 1: [], 2: [], 3: [], extra: [] };
-  const walk = (parts, chain) => {
+  const layers = { fill: [], 1: [], 2: [], 3: [] };
+  const walk = parts => {
     for (const p of parts) {
-      /* A move with `m` (a path) reshapes the leaf itself, so its class goes on the <path>, not on a wrapping group. */
-      const morph = anim && p.move && !p.parts && ic.moves[p.move].some(k => 'm' in k[1]);
-      const own = anim && p.move && !morph ? [...chain, [p.move, p.pivot]] : chain;
-      const shaped = d => morph ? ` class="${moveClass(p.move, p.pivot, d)}"` : '';
-      if (p.parts) { walk(p.parts, own); continue; }
-      if ((p.extra && !anim) || (p.tones && !p.tones.includes(tone)) || (p.style && p.style !== (solid ? 'solid' : 'line'))) continue;
+      if (p.parts) { walk(p.parts); continue; }
+      if (p.extra || (p.tones && !p.tones.includes(tone)) || (p.style && p.style !== (solid ? 'solid' : 'line'))) continue;
       const t = (solid ? p.solidTone : null) ?? p.tone ?? 1;
-      const put = (layer, el) => {
-        if (!p.extra) { layers[layer].push(wrap(own, el)); return; }
-        const opacity = alpha(t), body = wrap(own, el, true);
-        layers.extra.push(opacity < 1 ? `<g opacity="${opacity}">${body}</g>` : body);
-      };
       /* Line styles with an accent: a 'lit' part takes the accent, in place of a 'halo' body that would only ring it. */
-      const colour = p.lit && !solid && (duo || tri) && accent ? accent : paint(t);
-      const filled = d => `<path${shaped(d)} d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
-      const stroked = (d, width) => `<path${shaped(d)} d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}${draws(own)}/>`;
-      if (p.fill) put(t, filled(geo(p.fill)));
+      const colour = p.lit && !solid && duo && accent ? accent : paint(t);
+      const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
+      const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}/>`;
+      if (p.fill) layers[t].push(filled(geo(p.fill)));
       if (solid) {
         if (!p.solid) continue;
-        let d = geo(p.solid), mask = '';
-        const moving = [];
-        for (const c of p.cuts || []) {
-          if (anim && c.move) moving.push(c); else if (!c.extra) d += geo(c.d);
-        }
-        if (moving.length) {
-          const id = '§m' + masks.length;
-          masks.push(`<mask id="${id}" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48"><path d="M-12-12h48v48h-48Z" fill="#fff"/>` +
-            moving.map(c => wrap([[c.move, c.pivot]], `<path d="${geo(c.d)}" fill="#000"/>`, c.extra)).join('') + '</mask>');
-          mask = ` mask="url(#${id})"`;
-        }
-        const el = p.width ? stroked(d, p.width) : filled(d);
-        put(t, mask ? el.replace('<path', '<path' + mask) : el);
+        let d = geo(p.solid);
+        for (const c of p.cuts || []) if (!c.extra) d += geo(c.d);
+        layers[t].push(p.width ? stroked(d, p.width) : filled(d));
       } else {
-        if (p.body && (duo || tri) && !(p.halo && accent)) {
-          layers.fill.push(wrap(own, `<path${shaped(geo(p.body))} d="${geo(p.body)}" fill="${accent || ink}"/>`));
-        }
-        if (p.line) put(t, stroked(geo(p.line)));
+        if (p.body && duo && !(p.halo && accent)) layers.fill.push(`<path d="${geo(p.body)}" fill="${accent || ink}"/>`);
+        if (p.line) layers[t].push(stroked(geo(p.line)));
       }
     }
   };
-  walk(ic.parts, []);
+  walk(ic.parts);
 
   const layer = (items, opacity) => !items.length ? '' : opacity < 1 ? `<g opacity="${opacity}">${items.join('')}</g>` : items.join('');
-  let body = masks.join('') + (solid ? '' : layer(layers.fill, tri ? (accent ? TRI_ACCENT.body : TRI.body) : accent ? 1 : SOFT.line));
+  let body = solid ? '' : layer(layers.fill, accent ? 1 : SOFT.line);
   for (const t of solid ? [1, 2, 3] : [3, 2, 1]) body += layer(layers[t], alpha(t));
-  body += layers.extra.join('');
-
-  if (anim) {
-    const speed = anim.speed || 1, loop = anim.mode === 'loop', act = ic.act || ACT;
-    const total = loop ? act + REST : act;
-    const list = [...classes.values()];
-    const run = c => `animation:${c.frames} ${total * speed}ms ${loop ? 'infinite ' : ''}both`;
-    const css = list.map(c => {
-      const when = anim.mode === 'hover'
-        ? ['svg:hover', 'svg:focus', '.ic-host:hover', '.ic-host:focus', '.ic-host:focus-within'].map(h => `${h} .${c.id}`).join(',')
-        : '.' + c.id;
-      return `.${c.id}{transform-box:view-box;transform-origin:${c.pivot[0]}px ${c.pivot[1]}px}${when}{${run(c)}}` +
-        keyframes(c.frames, ic.moves[c.move], act, total, c.base, geo);
-    }).join('') + `svg[data-animate=off] :is(${list.map(c => '.' + c.id).join(',')}){animation:none!important}` +
-      `@media (prefers-reduced-motion:reduce){${list.map(c => '.' + c.id).join(',').replace(/^/, 'svg :is(') + ')'}{animation:none!important}}`;
-    body = `<style>${css}</style>` + body;
-    body = body.replaceAll('§', `ic-${ic.name}-${hash(body + (solid ? '' : weight[2]) + sharp)}-`);
-  }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none"` +
-    (anim ? ` data-animate="${anim.off ? 'off' : 'on'}"` : '') +
     (solid ? '' : ` stroke-width="${weight[2]}"`) +
     ` stroke-linecap="${sharp ? 'butt' : 'round'}" stroke-linejoin="${sharp ? 'miter' : 'round'}">${body}</svg>`;
 }
-const LIST = [["laptop", "Devices"], ["phone", "Devices"], ["monitor", "Devices"], ["monitor-plain", "Devices"], ["displays", "Devices"], ["webcam", "Devices"], ["tv", "Devices"], ["mouse", "Devices"], ["keyboard", "Devices"], ["fn-key", "Devices"], ["trackpad", "Devices"], ["air-mouse", "Devices"], ["gamepad", "Devices"], ["headphones", "Devices"], ["speaker", "Devices"], ["device", "Devices"], ["device-other", "Devices"], ["cpu", "Devices"], ["hard-drive", "Devices"], ["battery", "Devices"], ["battery-charging", "Devices"], ["bolt", "Devices"], ["usb", "Devices"], ["plug", "Devices"], ["plug-upright", "Devices"], ["power", "Devices"], ["restart", "Devices"], ["power-off", "Devices"], ["vibrate", "Devices"], ["volume-keys", "Devices"], ["rotate-screen", "Devices"], ["device-screen-share", "Devices"], ["phone-receive", "Devices"], ["wifi", "Connection"], ["signal-low", "Connection"], ["signal-medium", "Connection"], ["signal-high", "Connection"], ["broadcast", "Connection"], ["radar", "Connection"], ["network", "Connection"], ["link", "Connection"], ["unlink", "Connection"], ["share", "Connection"], ["reconnect", "Connection"], ["globe", "Connection"], ["qr-code", "Connection"], ["file", "Files"], ["keep-pages", "Files"], ["docs", "Files"], ["files", "Files"], ["file-down", "Files"], ["file-image", "Files"], ["file-video", "Files"], ["file-audio", "Files"], ["file-code", "Files"], ["file-archive", "Files"], ["file-type", "Files"], ["file-spreadsheet", "Files"], ["file-pen", "Files"], ["folder", "Files"], ["folder-open", "Files"], ["archive", "Files"], ["clipboard", "Files"], ["copy", "Files"], ["sticky-note", "Files"], ["scroll-text", "Files"], ["document-preview", "Files"], ["book", "Files"], ["bookmark", "Files"], ["paperclip", "Files"], ["download", "Files"], ["upload", "Files"], ["trash", "Files"], ["text", "Text and code"], ["text-size", "Text and code"], ["case-sensitive", "Text and code"], ["case-upper", "Text and code"], ["case-lower", "Text and code"], ["align-left", "Text and code"], ["indent", "Text and code"], ["list-ordered", "Text and code"], ["list-tree", "Text and code"], ["sort-az", "Text and code"], ["hash", "Text and code"], ["code", "Text and code"], ["code-window", "Text and code"], ["terminal", "Text and code"], ["braces", "Text and code"], ["brackets", "Text and code"], ["binary", "Text and code"], ["git-branch", "Text and code"], ["bug", "Text and code"], ["pen", "Drawing and editing"], ["brush", "Drawing and editing"], ["feather", "Drawing and editing"], ["highlighter", "Drawing and editing"], ["eraser", "Drawing and editing"], ["line", "Drawing and editing"], ["arrow", "Drawing and editing"], ["rectangle", "Drawing and editing"], ["ellipse", "Drawing and editing"], ["annotate", "Drawing and editing"], ["sign", "Drawing and editing"], ["undo", "Drawing and editing"], ["rotate-ccw", "Drawing and editing"], ["rotate-cw", "Drawing and editing"], ["flip-horizontal", "Drawing and editing"], ["flip-vertical", "Drawing and editing"], ["crop", "Drawing and editing"], ["scissors", "Drawing and editing"], ["combine", "Drawing and editing"], ["resize", "Drawing and editing"], ["palette", "Drawing and editing"], ["opacity", "Drawing and editing"], ["greyscale", "Drawing and editing"], ["shapes", "Drawing and editing"], ["laser", "Drawing and editing"], ["laser-pen", "Drawing and editing"], ["laser-size", "Drawing and editing"], ["laser-trail", "Drawing and editing"], ["presenter", "Drawing and editing"], ["apps", "Layout and windows"], ["grid", "Layout and windows"], ["rows", "Layout and windows"], ["columns", "Layout and windows"], ["table", "Layout and windows"], ["dashboard", "Layout and windows"], ["layers", "Layout and windows"], ["app-window", "Layout and windows"], ["app-switch", "Layout and windows"], ["modal", "Layout and windows"], ["float-label", "Layout and windows"], ["carousel", "Layout and windows"], ["grid-list", "Layout and windows"], ["gallery-vertical", "Layout and windows"], ["rectangle-vertical", "Layout and windows"], ["separator-vertical", "Layout and windows"], ["maximize", "Layout and windows"], ["minimize", "Layout and windows"], ["fullscreen", "Layout and windows"], ["fullscreen-exit", "Layout and windows"], ["expand", "Layout and windows"], ["shrink", "Layout and windows"], ["corners", "Layout and windows"], ["corner-split", "Layout and windows"], ["floating", "Layout and windows"], ["icon-size", "Layout and windows"], ["magnet", "Layout and windows"], ["theme", "Layout and windows"], ["add-app", "Layout and windows"], ["auto-profile", "Layout and windows"], ["chevron-left", "Arrows"], ["chevron-right", "Arrows"], ["chevron-down", "Arrows"], ["chevron-first", "Arrows"], ["arrow-right", "Arrows"], ["arrow-down", "Arrows"], ["arrow-right-to-line", "Arrows"], ["sort", "Arrows"], ["swap", "Arrows"], ["direction", "Arrows"], ["move", "Arrows"], ["refresh", "Arrows"], ["iteration-cw", "Arrows"], ["iteration-ccw", "Arrows"], ["scroll", "Arrows"], ["play", "Media and sound"], ["pause", "Media and sound"], ["stop", "Media and sound"], ["next", "Media and sound"], ["previous", "Media and sound"], ["seek-forward", "Media and sound"], ["seek-back", "Media and sound"], ["repeat", "Media and sound"], ["record", "Media and sound"], ["media-controls", "Media and sound"], ["hide-media", "Media and sound"], ["music", "Media and sound"], ["vinyl", "Media and sound"], ["equalizer", "Media and sound"], ["waveform", "Media and sound"], ["sound-wave", "Media and sound"], ["volume-up", "Media and sound"], ["volume-down", "Media and sound"], ["volume-mute", "Media and sound"], ["mono", "Media and sound"], ["microphone", "Media and sound"], ["mic-off", "Media and sound"], ["captions", "Media and sound"], ["camera", "Photo and video"], ["aperture", "Photo and video"], ["image", "Photo and video"], ["gallery", "Photo and video"], ["image-play", "Photo and video"], ["video", "Photo and video"], ["film", "Photo and video"], ["clapperboard", "Photo and video"], ["sun", "Weather and time"], ["sunrise", "Weather and time"], ["moon", "Weather and time"], ["cloud", "Weather and time"], ["rain", "Weather and time"], ["snow", "Weather and time"], ["storm", "Weather and time"], ["wind", "Weather and time"], ["clock", "Weather and time"], ["alarm", "Weather and time"], ["timer", "Weather and time"], ["countdown", "Weather and time"], ["pendulum", "Weather and time"], ["history", "Weather and time"], ["calendar-check", "Weather and time"], ["calendar-arrow-down", "Weather and time"], ["check", "Status and security"], ["close", "Status and security"], ["info", "Status and security"], ["alert", "Status and security"], ["warning", "Status and security"], ["error", "Status and security"], ["bell", "Status and security"], ["notification", "Status and security"], ["phone-notification", "Status and security"], ["phone-ringing", "Status and security"], ["lock", "Status and security"], ["auto-lock", "Status and security"], ["laptop-lock", "Status and security"], ["shield", "Status and security"], ["shield-check", "Status and security"], ["eye", "Status and security"], ["eye-off", "Status and security"], ["mail", "People and messages"], ["message", "People and messages"], ["feedback", "People and messages"], ["send", "People and messages"], ["contact", "People and messages"], ["avatars", "People and messages"], ["smile", "People and messages"], ["home", "Places and travel"], ["location", "Places and travel"], ["location-off", "Places and travel"], ["map", "Places and travel"], ["map-location", "Places and travel"], ["route", "Places and travel"], ["compass", "Places and travel"], ["footprints", "Places and travel"], ["rocket", "Places and travel"], ["cart", "Shopping and delivery"], ["shopping-bag", "Shopping and delivery"], ["card-tap", "Shopping and delivery"], ["discount", "Shopping and delivery"], ["receipt", "Shopping and delivery"], ["tag", "Shopping and delivery"], ["gift", "Shopping and delivery"], ["delivery", "Shopping and delivery"], ["package", "Shopping and delivery"], ["boxes", "Shopping and delivery"], ["container", "Shopping and delivery"], ["settings", "Controls"], ["sliders", "Controls"], ["dial", "Controls"], ["each-dial", "Controls"], ["gauge", "Controls"], ["search", "Controls"], ["filter", "Controls"], ["menu", "Controls"], ["more", "Controls"], ["grip", "Controls"], ["plus", "Controls"], ["minus", "Controls"], ["macro", "Controls"], ["tap", "Controls"], ["pointer", "Controls"], ["gesture", "Controls"], ["pin", "Controls"], ["usage", "Data and AI"], ["chart", "Data and AI"], ["activity", "Data and AI"], ["neural-net", "Data and AI"], ["sparkles", "Data and AI"], ["wrench", "Tools and objects"], ["calculator", "Tools and objects"], ["flask", "Tools and objects"], ["bulb", "Tools and objects"], ["scale", "Tools and objects"], ["gem", "Tools and objects"], ["circle", "Shapes and counting"], ["dot", "Shapes and counting"], ["equal", "Shapes and counting"], ["tally-1", "Shapes and counting"], ["tally-2", "Shapes and counting"], ["pyramid", "Shapes and counting"], ["cuboid", "Shapes and counting"], ["flame", "Nature"], ["apple", "Nature"], ["snail", "Nature"], ["turtle", "Nature"], ["rabbit", "Nature"], ["grid-2x2", "Layout and windows"], ["message-square", "People and messages"], ["collapse", "Layout and windows"], ["compress", "Layout and windows"], ["box", "Shopping and delivery"], ["sparkle", "Data and AI"], ["file-music", "Files"], ["fast-forward", "Media and sound"], ["rewind", "Media and sound"], ["pen-line", "Drawing and editing"], ["door-open", "Places and travel"], ["target", "Tools and objects"], ["robot", "Data and AI"], ["call", "People and messages"], ["support", "People and messages"], ["file-click", "Files"], ["calendar", "Weather and time"], ["strategy", "Tools and objects"], ["trash-full", "Files"], ["heart", "Status and security"], ["file-sketch", "Files"], ["line-chart", "Data and AI"], ["chevrons-right", "Arrows"], ["chevrons-left", "Arrows"], ["user", "People and messages"], ["pie-chart", "Data and AI"], ["save", "Files"], ["gold-bars", "Shopping and delivery"], ["pencil-sparkle", "Drawing and editing"], ["check-sparkle", "Status and security"], ["text-sparkle", "Text and code"], ["shield-quartered", "Status and security"], ["speedometer", "Controls"], ["infinity", "Shapes and counting"], ["file-edit", "Files"], ["yeah", "People and messages"], ["fan", "Tools and objects"], ["headphones-reel", "Media and sound"], ["cloud-plus", "Files"], ["cloud-music", "Media and sound"], ["music-download", "Media and sound"], ["chatgpt", "AI logos"], ["claude", "AI logos"], ["claude-brain", "AI logos"], ["anthropic", "AI logos"], ["eleven-labs", "AI logos"], ["firebase-studio", "AI logos"], ["kilo-code", "AI logos"], ["lovable", "AI logos"], ["manus", "AI logos"], ["midjourney", "AI logos"], ["n8n", "AI logos"], ["ollama", "AI logos"], ["openclaw", "AI logos"], ["opencode", "AI logos"], ["openrouter", "AI logos"], ["qwen", "AI logos"], ["recraft", "AI logos"], ["replit", "AI logos"], ["xai", "AI logos"], ["grok", "AI logos"], ["gemini", "AI logos"], ["perplexity", "AI logos"], ["genspark", "AI logos"], ["antigravity", "AI logos"], ["cursor", "AI logos"], ["model-context-protocol", "AI logos"], ["c", "Code logos"], ["c-plus-plus", "Code logos"], ["c-sharp", "Code logos"], ["dotnet", "Code logos"], ["latex", "Code logos"], ["markdown", "Code logos"], ["mermaid", "Code logos"], ["python", "Code logos"], ["javascript", "Code logos"], ["typescript", "Code logos"], ["json", "Code logos"], ["html5", "Code logos"], ["css", "Code logos"], ["css3", "Code logos"], ["webgl", "Code logos"], ["bash", "Code logos"], ["powershell", "Code logos"], ["yt-dlp", "Code logos"], ["ffmpeg", "Code logos"], ["bootstrap", "Code logos"], ["bun", "Code logos"], ["dotenv", "Code logos"], ["express", "Code logos"], ["jquery", "Code logos"], ["jwt", "Code logos"], ["magic-ui", "Code logos"], ["material-ui", "Code logos"], ["motion", "Code logos"], ["nextjs", "Code logos"], ["nodejs", "Code logos"], ["postcss", "Code logos"], ["radix-ui", "Code logos"], ["react", "Code logos"], ["react-router", "Code logos"], ["redux", "Code logos"], ["remix", "Code logos"], ["rolldown", "Code logos"], ["shadcn-ui", "Code logos"], ["tailwindcss", "Code logos"], ["vite", "Code logos"], ["hero-ui", "Code logos"], ["kibo-ui", "Code logos"], ["mintlify", "Code logos"], ["passport-js", "Code logos"], ["prettier", "Code logos"], ["eslint", "Code logos"], ["jest", "Code logos"], ["vitest", "Code logos"], ["postman", "Code logos"], ["happy-dom", "Code logos"], ["jsdom", "Code logos"], ["npm", "Code logos"], ["pnpm", "Code logos"], ["git", "Code logos"], ["github", "Code logos"], ["azure-blob", "Code logos"], ["aws", "Code logos"], ["firebase", "Code logos"], ["render", "Code logos"], ["vercel", "Code logos"], ["cloudinary", "Code logos"], ["firestore", "Code logos"], ["mongodb", "Code logos"], ["mysql", "Code logos"], ["postgresql", "Code logos"], ["supabase", "Code logos"], ["vercel-blob", "Code logos"], ["cpanel", "Code logos"], ["google-cloud", "Code logos"], ["clion", "Code logos"], ["intellij-idea", "Code logos"], ["pycharm", "Code logos"], ["webstorm", "Code logos"], ["vs-code", "Code logos"], ["figma", "Design logos"], ["framer", "Design logos"], ["canva", "Design logos"], ["illustrator", "Design logos"], ["photoshop", "Design logos"], ["chrome", "Work and system logos"], ["comet", "Work and system logos"], ["zen-browser", "Work and system logos"], ["linux", "Work and system logos"], ["windows", "Work and system logos"], ["bluetooth", "Work and system logos"], ["google", "Work and system logos"], ["google-analytics", "Work and system logos"], ["google-calendar", "Work and system logos"], ["google-chat", "Work and system logos"], ["google-meet", "Work and system logos"], ["google-sheets", "Work and system logos"], ["google-slides", "Work and system logos"], ["google-maps", "Work and system logos"], ["microsoft-office", "Work and system logos"], ["notion", "Work and system logos"], ["stripe", "Work and system logos"], ["buy-me-a-coffee", "Work and system logos"], ["stack-overflow", "Work and system logos"], ["hacker-rank", "Work and system logos"], ["leetcode", "Work and system logos"], ["facebook", "Social and media logos"], ["instagram", "Social and media logos"], ["linkedin", "Social and media logos"], ["twitter", "Social and media logos"], ["discord", "Social and media logos"], ["youtube", "Social and media logos"], ["youtube-music", "Social and media logos"], ["spotify", "Social and media logos"], ["apple-music", "Social and media logos"], ["apple-tv", "Social and media logos"], ["apple-tv-plus", "Social and media logos"], ["crunchyroll", "Social and media logos"], ["disney-plus", "Social and media logos"], ["hbo-max", "Social and media logos"], ["hulu", "Social and media logos"], ["netflix", "Social and media logos"], ["paramount", "Social and media logos"], ["peacock", "Social and media logos"], ["prime-video", "Social and media logos"], ["sky", "Social and media logos"], ["epic-games", "Social and media logos"], ["gog", "Social and media logos"], ["playstation", "Social and media logos"], ["steam", "Social and media logos"], ["xbox", "Social and media logos"], ["curse-forge", "Social and media logos"], ["ab11", "My project logos"], ["medishare", "My project logos"], ["canopy", "My project logos"], ["edgepad", "My project logos"], ["flick", "My project logos"], ["whirl", "My project logos"], ["salted", "My project logos"], ["lorestep", "My project logos"], ["inlay", "My project logos"], ["offkit", "My project logos"], ["tessera", "My project logos"], ["kiteloom", "My project logos"], ["flowchart", "Data and AI"], ["database", "Data and AI"], ["whiteboard", "Drawing and editing"], ["hacker-news", "Social and media logos"], ["peerlist", "Social and media logos"], ["uneed", "Social and media logos"], ["reddit", "Social and media logos"]];
+const LIST = [["laptop", "Devices"], ["monitor", "Devices"], ["monitor-plain", "Devices"], ["displays", "Devices"], ["tv", "Devices"], ["webcam", "Devices"], ["phone", "Devices"], ["phone-receive", "Devices"], ["rotate-screen", "Devices"], ["device-screen-share", "Devices"], ["device", "Devices"], ["device-other", "Devices"], ["mouse", "Devices"], ["trackpad", "Devices"], ["air-mouse", "Devices"], ["keyboard", "Devices"], ["fn-key", "Devices"], ["gamepad", "Devices"], ["headphones", "Devices"], ["speaker", "Devices"], ["vibrate", "Devices"], ["volume-keys", "Devices"], ["cpu", "Devices"], ["hard-drive", "Devices"], ["battery", "Devices"], ["battery-charging", "Devices"], ["bolt", "Devices"], ["usb", "Devices"], ["plug", "Devices"], ["plug-upright", "Devices"], ["power", "Devices"], ["power-off", "Devices"], ["restart", "Devices"], ["wifi", "Connection"], ["signal-low", "Connection"], ["signal-medium", "Connection"], ["signal-high", "Connection"], ["broadcast", "Connection"], ["radar", "Connection"], ["network", "Connection"], ["link", "Connection"], ["unlink", "Connection"], ["share", "Connection"], ["reconnect", "Connection"], ["globe", "Connection"], ["qr-code", "Connection"], ["file", "Files"], ["files", "Files"], ["docs", "Files"], ["file-image", "Files"], ["file-video", "Files"], ["file-audio", "Files"], ["file-music", "Files"], ["file-code", "Files"], ["file-archive", "Files"], ["file-type", "Files"], ["file-spreadsheet", "Files"], ["file-sketch", "Files"], ["document-preview", "Files"], ["file-pen", "Files"], ["file-edit", "Files"], ["file-click", "Files"], ["file-down", "Files"], ["folder", "Files"], ["folder-open", "Files"], ["archive", "Files"], ["save", "Files"], ["download", "Files"], ["upload", "Files"], ["cloud-plus", "Files"], ["clipboard", "Files"], ["copy", "Files"], ["paperclip", "Files"], ["sticky-note", "Files"], ["scroll-text", "Files"], ["keep-pages", "Files"], ["book", "Files"], ["bookmark", "Files"], ["trash", "Files"], ["trash-full", "Files"], ["text", "Text and code"], ["text-size", "Text and code"], ["text-sparkle", "Text and code"], ["case-sensitive", "Text and code"], ["case-upper", "Text and code"], ["case-lower", "Text and code"], ["align-left", "Text and code"], ["indent", "Text and code"], ["list-ordered", "Text and code"], ["list-tree", "Text and code"], ["sort-az", "Text and code"], ["hash", "Text and code"], ["code", "Text and code"], ["code-window", "Text and code"], ["braces", "Text and code"], ["brackets", "Text and code"], ["terminal", "Text and code"], ["binary", "Text and code"], ["git-branch", "Text and code"], ["bug", "Text and code"], ["pen", "Drawing and editing"], ["pen-line", "Drawing and editing"], ["brush", "Drawing and editing"], ["feather", "Drawing and editing"], ["highlighter", "Drawing and editing"], ["eraser", "Drawing and editing"], ["pencil-sparkle", "Drawing and editing"], ["annotate", "Drawing and editing"], ["sign", "Drawing and editing"], ["line", "Drawing and editing"], ["arrow", "Drawing and editing"], ["rectangle", "Drawing and editing"], ["ellipse", "Drawing and editing"], ["shapes", "Drawing and editing"], ["whiteboard", "Drawing and editing"], ["laser", "Drawing and editing"], ["laser-pen", "Drawing and editing"], ["laser-size", "Drawing and editing"], ["laser-trail", "Drawing and editing"], ["presenter", "Drawing and editing"], ["undo", "Drawing and editing"], ["rotate-ccw", "Drawing and editing"], ["rotate-cw", "Drawing and editing"], ["flip-horizontal", "Drawing and editing"], ["flip-vertical", "Drawing and editing"], ["crop", "Drawing and editing"], ["scissors", "Drawing and editing"], ["combine", "Drawing and editing"], ["resize", "Drawing and editing"], ["palette", "Drawing and editing"], ["opacity", "Drawing and editing"], ["greyscale", "Drawing and editing"], ["apps", "Layout and windows"], ["add-app", "Layout and windows"], ["grid", "Layout and windows"], ["grid-2x2", "Layout and windows"], ["grid-list", "Layout and windows"], ["table", "Layout and windows"], ["rows", "Layout and windows"], ["columns", "Layout and windows"], ["dashboard", "Layout and windows"], ["layers", "Layout and windows"], ["app-window", "Layout and windows"], ["app-switch", "Layout and windows"], ["modal", "Layout and windows"], ["floating", "Layout and windows"], ["float-label", "Layout and windows"], ["carousel", "Layout and windows"], ["gallery-vertical", "Layout and windows"], ["rectangle-vertical", "Layout and windows"], ["separator-vertical", "Layout and windows"], ["maximize", "Layout and windows"], ["minimize", "Layout and windows"], ["fullscreen", "Layout and windows"], ["fullscreen-exit", "Layout and windows"], ["expand", "Layout and windows"], ["shrink", "Layout and windows"], ["collapse", "Layout and windows"], ["compress", "Layout and windows"], ["corners", "Layout and windows"], ["corner-split", "Layout and windows"], ["icon-size", "Layout and windows"], ["magnet", "Layout and windows"], ["theme", "Layout and windows"], ["auto-profile", "Layout and windows"], ["chevron-left", "Arrows"], ["chevron-right", "Arrows"], ["chevron-down", "Arrows"], ["chevron-first", "Arrows"], ["chevrons-left", "Arrows"], ["chevrons-right", "Arrows"], ["arrow-right", "Arrows"], ["arrow-down", "Arrows"], ["arrow-right-to-line", "Arrows"], ["sort", "Arrows"], ["swap", "Arrows"], ["direction", "Arrows"], ["move", "Arrows"], ["refresh", "Arrows"], ["iteration-cw", "Arrows"], ["iteration-ccw", "Arrows"], ["scroll", "Arrows"], ["play", "Media and sound"], ["pause", "Media and sound"], ["stop", "Media and sound"], ["record", "Media and sound"], ["previous", "Media and sound"], ["next", "Media and sound"], ["rewind", "Media and sound"], ["fast-forward", "Media and sound"], ["seek-back", "Media and sound"], ["seek-forward", "Media and sound"], ["repeat", "Media and sound"], ["media-controls", "Media and sound"], ["hide-media", "Media and sound"], ["captions", "Media and sound"], ["volume-up", "Media and sound"], ["volume-down", "Media and sound"], ["volume-mute", "Media and sound"], ["mono", "Media and sound"], ["sound-wave", "Media and sound"], ["waveform", "Media and sound"], ["equalizer", "Media and sound"], ["microphone", "Media and sound"], ["mic-off", "Media and sound"], ["music", "Media and sound"], ["cloud-music", "Media and sound"], ["music-download", "Media and sound"], ["vinyl", "Media and sound"], ["headphones-reel", "Media and sound"], ["camera", "Photo and video"], ["aperture", "Photo and video"], ["image", "Photo and video"], ["gallery", "Photo and video"], ["image-play", "Photo and video"], ["video", "Photo and video"], ["film", "Photo and video"], ["clapperboard", "Photo and video"], ["sun", "Weather and time"], ["sunrise", "Weather and time"], ["moon", "Weather and time"], ["cloud", "Weather and time"], ["rain", "Weather and time"], ["snow", "Weather and time"], ["storm", "Weather and time"], ["wind", "Weather and time"], ["clock", "Weather and time"], ["alarm", "Weather and time"], ["timer", "Weather and time"], ["countdown", "Weather and time"], ["pendulum", "Weather and time"], ["history", "Weather and time"], ["calendar", "Weather and time"], ["calendar-check", "Weather and time"], ["calendar-arrow-down", "Weather and time"], ["check", "Status and security"], ["check-sparkle", "Status and security"], ["close", "Status and security"], ["info", "Status and security"], ["alert", "Status and security"], ["warning", "Status and security"], ["error", "Status and security"], ["bell", "Status and security"], ["notification", "Status and security"], ["phone-notification", "Status and security"], ["phone-ringing", "Status and security"], ["lock", "Status and security"], ["auto-lock", "Status and security"], ["laptop-lock", "Status and security"], ["shield", "Status and security"], ["shield-check", "Status and security"], ["shield-quartered", "Status and security"], ["eye", "Status and security"], ["eye-off", "Status and security"], ["heart", "Status and security"], ["mail", "People and messages"], ["message", "People and messages"], ["message-square", "People and messages"], ["send", "People and messages"], ["feedback", "People and messages"], ["call", "People and messages"], ["contact", "People and messages"], ["user", "People and messages"], ["avatars", "People and messages"], ["support", "People and messages"], ["smile", "People and messages"], ["yeah", "People and messages"], ["home", "Places and travel"], ["door-open", "Places and travel"], ["location", "Places and travel"], ["location-off", "Places and travel"], ["map", "Places and travel"], ["map-location", "Places and travel"], ["route", "Places and travel"], ["compass", "Places and travel"], ["footprints", "Places and travel"], ["rocket", "Places and travel"], ["cart", "Shopping and delivery"], ["shopping-bag", "Shopping and delivery"], ["card-tap", "Shopping and delivery"], ["receipt", "Shopping and delivery"], ["discount", "Shopping and delivery"], ["tag", "Shopping and delivery"], ["gift", "Shopping and delivery"], ["delivery", "Shopping and delivery"], ["package", "Shopping and delivery"], ["boxes", "Shopping and delivery"], ["container", "Shopping and delivery"], ["box", "Shopping and delivery"], ["gold-bars", "Shopping and delivery"], ["settings", "Controls"], ["sliders", "Controls"], ["dial", "Controls"], ["each-dial", "Controls"], ["gauge", "Controls"], ["speedometer", "Controls"], ["search", "Controls"], ["filter", "Controls"], ["menu", "Controls"], ["more", "Controls"], ["grip", "Controls"], ["plus", "Controls"], ["minus", "Controls"], ["tap", "Controls"], ["pointer", "Controls"], ["gesture", "Controls"], ["pin", "Controls"], ["macro", "Controls"], ["usage", "Data and AI"], ["chart", "Data and AI"], ["line-chart", "Data and AI"], ["pie-chart", "Data and AI"], ["activity", "Data and AI"], ["flowchart", "Data and AI"], ["database", "Data and AI"], ["neural-net", "Data and AI"], ["robot", "Data and AI"], ["sparkle", "Data and AI"], ["sparkles", "Data and AI"], ["wrench", "Tools and objects"], ["calculator", "Tools and objects"], ["flask", "Tools and objects"], ["bulb", "Tools and objects"], ["scale", "Tools and objects"], ["gem", "Tools and objects"], ["target", "Tools and objects"], ["strategy", "Tools and objects"], ["fan", "Tools and objects"], ["circle", "Shapes and counting"], ["dot", "Shapes and counting"], ["equal", "Shapes and counting"], ["infinity", "Shapes and counting"], ["tally-1", "Shapes and counting"], ["tally-2", "Shapes and counting"], ["pyramid", "Shapes and counting"], ["cuboid", "Shapes and counting"], ["flame", "Nature"], ["apple", "Nature"], ["snail", "Nature"], ["turtle", "Nature"], ["rabbit", "Nature"], ["anthropic", "AI logos"], ["antigravity", "AI logos"], ["chatgpt", "AI logos"], ["claude", "AI logos"], ["claude-brain", "AI logos"], ["cursor", "AI logos"], ["eleven-labs", "AI logos"], ["firebase-studio", "AI logos"], ["gemini", "AI logos"], ["genspark", "AI logos"], ["grok", "AI logos"], ["kilo-code", "AI logos"], ["lovable", "AI logos"], ["manus", "AI logos"], ["midjourney", "AI logos"], ["model-context-protocol", "AI logos"], ["n8n", "AI logos"], ["ollama", "AI logos"], ["openclaw", "AI logos"], ["opencode", "AI logos"], ["openrouter", "AI logos"], ["perplexity", "AI logos"], ["qwen", "AI logos"], ["recraft", "AI logos"], ["replit", "AI logos"], ["xai", "AI logos"], ["aws", "Code logos"], ["azure-blob", "Code logos"], ["bash", "Code logos"], ["bootstrap", "Code logos"], ["bun", "Code logos"], ["c", "Code logos"], ["c-plus-plus", "Code logos"], ["c-sharp", "Code logos"], ["clion", "Code logos"], ["cloudinary", "Code logos"], ["cpanel", "Code logos"], ["css", "Code logos"], ["css3", "Code logos"], ["dotenv", "Code logos"], ["dotnet", "Code logos"], ["eslint", "Code logos"], ["express", "Code logos"], ["ffmpeg", "Code logos"], ["firebase", "Code logos"], ["firestore", "Code logos"], ["git", "Code logos"], ["github", "Code logos"], ["google-cloud", "Code logos"], ["happy-dom", "Code logos"], ["hero-ui", "Code logos"], ["html5", "Code logos"], ["intellij-idea", "Code logos"], ["javascript", "Code logos"], ["jest", "Code logos"], ["jquery", "Code logos"], ["jsdom", "Code logos"], ["json", "Code logos"], ["jwt", "Code logos"], ["kibo-ui", "Code logos"], ["latex", "Code logos"], ["magic-ui", "Code logos"], ["markdown", "Code logos"], ["material-ui", "Code logos"], ["mermaid", "Code logos"], ["mintlify", "Code logos"], ["mongodb", "Code logos"], ["motion", "Code logos"], ["mysql", "Code logos"], ["nextjs", "Code logos"], ["nodejs", "Code logos"], ["npm", "Code logos"], ["passport-js", "Code logos"], ["pnpm", "Code logos"], ["postcss", "Code logos"], ["postgresql", "Code logos"], ["postman", "Code logos"], ["powershell", "Code logos"], ["prettier", "Code logos"], ["pycharm", "Code logos"], ["python", "Code logos"], ["radix-ui", "Code logos"], ["react", "Code logos"], ["react-router", "Code logos"], ["redux", "Code logos"], ["remix", "Code logos"], ["render", "Code logos"], ["rolldown", "Code logos"], ["shadcn-ui", "Code logos"], ["supabase", "Code logos"], ["tailwindcss", "Code logos"], ["typescript", "Code logos"], ["vercel", "Code logos"], ["vercel-blob", "Code logos"], ["vite", "Code logos"], ["vitest", "Code logos"], ["vs-code", "Code logos"], ["webgl", "Code logos"], ["webstorm", "Code logos"], ["yt-dlp", "Code logos"], ["canva", "Design logos"], ["figma", "Design logos"], ["framer", "Design logos"], ["illustrator", "Design logos"], ["photoshop", "Design logos"], ["bluetooth", "Work and system logos"], ["buy-me-a-coffee", "Work and system logos"], ["chrome", "Work and system logos"], ["comet", "Work and system logos"], ["google", "Work and system logos"], ["google-analytics", "Work and system logos"], ["google-calendar", "Work and system logos"], ["google-chat", "Work and system logos"], ["google-maps", "Work and system logos"], ["google-meet", "Work and system logos"], ["google-sheets", "Work and system logos"], ["google-slides", "Work and system logos"], ["hacker-rank", "Work and system logos"], ["leetcode", "Work and system logos"], ["linux", "Work and system logos"], ["microsoft-office", "Work and system logos"], ["notion", "Work and system logos"], ["stack-overflow", "Work and system logos"], ["stripe", "Work and system logos"], ["windows", "Work and system logos"], ["zen-browser", "Work and system logos"], ["apple-music", "Social and media logos"], ["apple-tv", "Social and media logos"], ["apple-tv-plus", "Social and media logos"], ["crunchyroll", "Social and media logos"], ["curse-forge", "Social and media logos"], ["discord", "Social and media logos"], ["disney-plus", "Social and media logos"], ["epic-games", "Social and media logos"], ["facebook", "Social and media logos"], ["gog", "Social and media logos"], ["hacker-news", "Social and media logos"], ["hbo-max", "Social and media logos"], ["hulu", "Social and media logos"], ["instagram", "Social and media logos"], ["linkedin", "Social and media logos"], ["netflix", "Social and media logos"], ["paramount", "Social and media logos"], ["peacock", "Social and media logos"], ["peerlist", "Social and media logos"], ["playstation", "Social and media logos"], ["prime-video", "Social and media logos"], ["reddit", "Social and media logos"], ["sky", "Social and media logos"], ["spotify", "Social and media logos"], ["steam", "Social and media logos"], ["twitter", "Social and media logos"], ["uneed", "Social and media logos"], ["xbox", "Social and media logos"], ["youtube", "Social and media logos"], ["youtube-music", "Social and media logos"], ["ab11", "My project logos"], ["canopy", "My project logos"], ["edgepad", "My project logos"], ["flick", "My project logos"], ["inlay", "My project logos"], ["kiteloom", "My project logos"], ["lorestep", "My project logos"], ["medishare", "My project logos"], ["offkit", "My project logos"], ["salted", "My project logos"], ["tessera", "My project logos"], ["whirl", "My project logos"]]; const COUNTS = {"all": 509, "general": 341, "brand": 156, "mine": 12};
 /* Times are ms of a 500 ms act. A key is [ms, state, ease to the next key]; unnamed values are at rest. */
 {
   const house = s => P([[3, 10], [12, 2.5], [21, 10], [21, 21.5], [3, 21.5]], s ? 0 : 2);
@@ -10704,15 +10619,20 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 const tbody = document.querySelector('tbody'), wrap = document.querySelector('.wrap'), gallery = $('gallery'), panel = $('panel');
 const narrow = matchMedia('(max-width:1099px)'), tiny = matchMedia('(max-width:599px)');
 /* The one state: what is shown, how it is drawn, which icon is chosen. */
-const S = { view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', speed: 1, plays: 'hover', icon: null };
+const S = { tab: 'icons', view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', icon: null };
 const variant = () => VARIANTS.findIndex(([w, c, t]) => w[0] === S.weight && c === S.corners && t === S.tone);
 const colours = () => ({ main: S.color === 'custom' ? $('mainc').value : null, accent: (S.accent === 'custom' ? $('accentc').value : S.accent) || null });
-let animate = true;
 const words = v => `${v[0][0]} ${v[1]} ${TONES.find(t => t[0] === v[2])[1].toLowerCase()}`;
 
 /* Brand marks are worked out from the category, never flagged per icon. */
 const kindOf = category => category === 'My project logos' ? 'mine' : category.endsWith(' logos') ? 'brand' : 'general';
-const TYPES = [['all', 'All'], ['general', 'General'], ['brand', 'Brand'], ['mine', 'My logos']];
+const TYPES = [['all', 'All'], ['mine', 'My logos']];
+/* Two tabs: general icons, and logos (brands and the owner's own). */
+const tabOfKind = kind => kind === 'general' ? 'icons' : 'brands';
+const tabOf = i => tabOfKind(kindOf(CAT[i]));
+const inTab = i => tabOf(i) === S.tab;
+const filterTab = f => f === 'all' ? null : f === 'mine' ? 'brands' : tabOfKind(kindOf(f.slice(2)));
+const shows = f => !filterTab(f) || filterTab(f) === S.tab;
 
 /* Order: categories as they first appear in LIST (icon-list.txt), icons as listed. Icons not drawn yet are left out. */
 const byName = new Map(ICONS.map((ic, i) => [ic.name, i]));
@@ -10723,7 +10643,7 @@ for (const [name, category] of LIST) {
 }
 const ORDERED = [...GROUPS.values()].flat();
 const isBrand = i => kindOf(CAT[i]) === 'brand';
-const inFilter = (i, f) => f === 'all' || (f.startsWith('c:') ? CAT[i] === f.slice(2) : kindOf(CAT[i]) === f);
+const inFilter = (i, f) => inTab(i) && (f === 'all' || (f.startsWith('c:') ? CAT[i] === f.slice(2) : kindOf(CAT[i]) === f));
 const matches = i => (ICONS[i].name + ', ' + ICONS[i].keys).toLowerCase().includes(S.q);
 const filterName = f => f.startsWith('c:') ? f.slice(2) : TYPES.find(t => t[0] === f)[1];
 const pill = i => isBrand(i) ? ' <span class="pill">Brand</span>' : '';
@@ -10745,38 +10665,26 @@ function counts() {
     const n = hits.filter(i => inFilter(i, b.dataset.f)).length;
     b.lastElementChild.textContent = n;
     b.classList.toggle('none', !n);
+    b.hidden = !shows(b.dataset.f);
     b.setAttribute('aria-pressed', b.dataset.f === S.filter);
   }
-  for (const o of $('show').options) o.textContent = `${filterName(o.value)} (${hits.filter(i => inFilter(i, o.value)).length})`;
+  for (const o of $('show').options) {
+    o.textContent = `${filterName(o.value)} (${hits.filter(i => inFilter(i, o.value)).length})`;
+    o.hidden = o.disabled = !shows(o.value);
+  }
+  for (const t of all$('[role=tab]')) {
+    const on = t.dataset.tab === S.tab;
+    t.lastElementChild.textContent = hits.filter(i => tabOf(i) === t.dataset.tab).length;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    if (on) $('main').setAttribute('aria-labelledby', t.id);
+  }
   $('show').value = S.filter;
 }
 
 /* Gallery: one button per icon, one Tab stop for all of them. */
 const tiles = () => [...gallery.querySelectorAll('.tile')];
 const tileOf = i => gallery.querySelector(`.tile[data-i="${i}"]`);
-let playing = null; // { key, list: [[element, icon, variant, size]] }
-function stop() {
-  if (!playing) return;
-  for (const [el, i, v, size] of playing.list) el.innerHTML = svg(ICONS[i], ...v, size, colours());
-  playing = null;
-}
-function play(target) {
-  const tile = target.closest('.tile'), cellB = target.closest('td button'), head = target.closest('tbody th');
-  const key = tile || cellB || (head && head.parentNode);
-  if (!animate || !key) return stop();
-  if (playing && playing.key === key) return;
-  stop();
-  playing = { key, list: tile ? [[tile.firstElementChild, +tile.dataset.i, VARIANTS[variant()], 36]]
-    : (cellB ? [cellB] : [...key.querySelectorAll('td button')]).map(b => [b, +b.closest('tr').dataset.i, VARIANTS[b.dataset.v], 32]) };
-  const anim = { mode: S.plays === 'loop' ? 'loop' : 'once', speed: S.speed };
-  for (const [el, i, v, size] of playing.list) el.innerHTML = svg(ICONS[i], ...v, size, colours(), anim);
-}
-for (const box of [gallery, tbody]) {
-  box.addEventListener('pointerover', e => play(e.target));
-  box.addEventListener('focusin', e => play(e.target));
-  box.addEventListener('pointerleave', stop);
-  box.addEventListener('focusout', stop);
-}
 function rove(tile) {
   for (const t of gallery.querySelectorAll('.tile[tabindex="0"]')) t.tabIndex = -1;
   if (tile) tile.tabIndex = 0;
@@ -10824,7 +10732,7 @@ document.querySelector('thead').innerHTML =
   '<tr>' + ORDER.map(() => CORNERS.map((c, i) => `<th class="${i ? 'k' : 'w'}" colspan="${TONE_N}" scope="colgroup">${cap(c)}</th>`).join('')).join('') + '</tr>' +
   '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
 const iconRows = () => [...tbody.querySelectorAll('tr[data-i]')];
-const rowHead = r => `<button type="button" aria-label="${label(r)}" aria-describedby="d${r}"><b>${ICONS[r].name}${pill(r)}</b><small class="clamp" id="d${r}">${ICONS[r].does}</small></button>`;
+const rowHead = r => `<button type="button" aria-label="${label(r)}"><b>${ICONS[r].name}${pill(r)}</b></button>`;
 const cell = (ic, v) => svg(ic, ...v, 32, colours());
 /* A row without its cells; the name button keeps the row's height. */
 const blank = r => `<th scope="row">${rowHead(+r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
@@ -10839,7 +10747,6 @@ function fill(tr) {
 /* Empties a row that left the view, unless it holds the focus or the panel's cell. */
 function empty(tr) {
   if (!tr.dataset.full || tr.contains(document.activeElement) || tr.contains(opener)) return;
-  if (playing && tr.contains(playing.key)) playing = null;
   delete tr.dataset.full;
   tr.innerHTML = blank(tr.dataset.i);
 }
@@ -10857,7 +10764,6 @@ function renderTable() {
 
 /* Search, filter or view changed. */
 function render() {
-  playing = null;
   if (panel.open && !panel.classList.contains('inline')) closePanel(false);
   opener = null;
   counts(); renderGallery(); renderTable();
@@ -10867,16 +10773,29 @@ function render() {
   wrap.hidden = !table || !found;
   $('empty').hidden = !!found;
   if (!found) {
-    const everywhere = ORDERED.filter(matches).length, elsewhere = S.filter !== 'all' && everywhere > 0;
-    $('empty').firstElementChild.textContent = elsewhere ? `No match in ${filterName(S.filter)}. ${everywhere} in all icons.` : `No icon matches “${$('q').value.trim()}”.`;
+    const everywhere = ORDERED.filter(i => matches(i) && inTab(i)).length, elsewhere = S.filter !== 'all' && everywhere > 0;
+    $('empty').firstElementChild.textContent = elsewhere ? `No match in ${filterName(S.filter)}. ${everywhere} in all ${S.tab}.` : `No icon matches “${$('q').value.trim()}”.`;
     $('showall').textContent = `Show all ${everywhere}`;
     $('showall').hidden = !elsewhere;
     $('clear').hidden = elsewhere;
   }
-  if (S.q) $('live').textContent = found ? `${found} of ${ORDERED.length} icons` : 'No icon matches';
+  if (S.q) $('live').textContent = found ? `${found} of ${ORDERED.filter(inTab).length} ${S.tab}` : 'No icon matches';
   $('scroll').scrollTop = 0; wrap.scrollTop = 0;
 }
 function setFilter(f) { S.filter = f; render(); }
+function setTab(tab) {
+  if (tab === S.tab) return;
+  S.tab = tab;
+  if (!shows(S.filter)) S.filter = 'all';
+  if (S.icon !== null && !inTab(S.icon)) S.icon = null;
+  closePanel(false); render(); layout();
+}
+for (const t of all$('[role=tab]')) t.addEventListener('click', () => setTab(t.dataset.tab));
+$('tabs').addEventListener('keydown', e => {
+  const to = { ArrowLeft: S.tab === 'icons' ? 'brands' : 'icons', ArrowRight: S.tab === 'icons' ? 'brands' : 'icons', Home: 'icons', End: 'brands' }[e.key];
+  if (!to) return;
+  e.preventDefault(); setTab(to); $('tab-' + to).focus();
+});
 for (const b of all$('.nav')) b.addEventListener('click', () => setFilter(b.dataset.f));
 $('show').addEventListener('change', () => setFilter($('show').value));
 function search(value) { $('q').value = value; S.q = value.trim().toLowerCase(); render(); }
@@ -10887,21 +10806,19 @@ $('showall').addEventListener('click', () => { setFilter('all'); $('q').focus();
 /* The panel: inline beside the gallery, over the table, or a bottom sheet on narrow screens. */
 const preview = $('preview');
 let opener = null;
-const show = () => { if (S.icon !== null) preview.innerHTML = svg(ICONS[S.icon], ...VARIANTS[variant()], 128, colours(), { mode: 'once', speed: S.speed, off: !animate }); };
 function draw() {
   const i = S.icon;
   if (i === null) return;
   const ic = ICONS[i], v = variant();
   $('pname').textContent = ic.name;
   $('pbrand').hidden = $('bnote').hidden = !isBrand(i);
-  $('does').textContent = ic.does;
   $('keys').textContent = 'Search words: ' + ic.keys;
   const held = $('styles').contains(document.activeElement) && document.activeElement.dataset.v;
   $('styles').innerHTML = '<span></span><span class="h">Rounded</span><span class="h">Sharp</span>' + WEIGHTS.map(w => `<span>${w[1]}</span>` +
     VARIANTS.map((x, n) => x[0] !== w ? '' : `<button type="button" data-v="${n}" aria-pressed="${n === v}" aria-label="${words(x)}" title="${words(x)}">${svg(ic, ...x, 24, colours())}</button>`).join('')).join('');
   if (held) $('styles').querySelector(`[data-v="${held}"]`).focus();
   $('refused').hidden = true;
-  show();
+  preview.innerHTML = svg(ic, ...VARIANTS[v], 128, colours());
 }
 function select(i) {
   S.icon = i;
@@ -10919,7 +10836,6 @@ function openPanel(from) {
   else panel.setAttribute('open', ''); // show() would move the focus
   if (from && from.matches('td button')) from.setAttribute('aria-expanded', 'true');
   if (kind !== 'inline') $('still').focus({ preventScroll: true });
-  show();
 }
 function closePanel(back = true) {
   if (!panel.open) return;
@@ -10932,8 +10848,6 @@ function closePanel(back = true) {
 $('close').addEventListener('click', () => closePanel());
 panel.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });
 panel.addEventListener('click', e => { if (e.target === panel && panel.classList.contains('sheet')) closePanel(); }); // the backdrop
-preview.addEventListener('pointerenter', show);
-$('replay').addEventListener('click', show);
 function pickStyle(n) {
   const [w, c, t] = VARIANTS[n];
   Object.assign(S, { weight: w[0], corners: c, tone: t });
@@ -10954,11 +10868,10 @@ async function copy(text) {
     const ok = document.execCommand('copy'); a.remove(); return ok;
   }
 }
-const unique = s => { const tail = Math.random().toString(36).slice(2, 6); return s.replace(/\bic-[a-z0-9-]+-[a-z0-9]+-[ckm]\d+\b/g, `$&-${tail}`); };
-for (const id of ['still', 'animated']) $(id).addEventListener('click', async () => {
-  const button = $(id), ic = ICONS[S.icon], v = VARIANTS[variant()];
+$('still').addEventListener('click', async () => {
+  const button = $('still'), ic = ICONS[S.icon], v = VARIANTS[variant()];
   const size = Math.min(512, Math.max(8, +$('size').value || 24));
-  const text = id === 'still' ? svg(ic, ...v, size, colours()) : unique(svg(ic, ...v, size, colours(), { mode: S.plays, off: !animate }));
+  const text = svg(ic, ...v, size, colours());
   const ok = await copy(text);
   $('refused').hidden = ok;
   if (!ok) {
@@ -10968,7 +10881,7 @@ for (const id of ['still', 'animated']) $(id).addEventListener('click', async ()
     return;
   }
   button.focus();
-  $('plive').textContent = `Copied ${id} ${ic.name}, ${words(v)}`;
+  $('plive').textContent = `Copied ${ic.name}, ${words(v)}`;
   button.dataset.label ||= button.textContent;
   button.textContent = 'Copied';
   clearTimeout(button.timer);
@@ -10977,7 +10890,6 @@ for (const id of ['still', 'animated']) $(id).addEventListener('click', async ()
 
 /* The style or a colour changed: redraw in place, so scroll positions stay. */
 function repaint() {
-  playing = null;
   const v = VARIANTS[variant()];
   for (const t of tiles()) t.firstElementChild.innerHTML = svg(ICONS[t.dataset.i], ...v, 36, colours());
   const view = wrap.getBoundingClientRect();
@@ -11001,13 +10913,10 @@ document.addEventListener('change', e => {
   const { name, value } = e.target;
   if (name === 'view') { S.view = value; closePanel(false); render(); layout(); }
   else if (name === 'weight' || name === 'corners' || name === 'tone' || name === 'accent') { S[name] = value; repaint(); }
-  else if (name === 'speed') { S.speed = +value; show(); }
-  else if (name === 'plays') S.plays = value;
 });
 $('color').addEventListener('change', () => { S.color = $('color').value; $('mainc').hidden = S.color !== 'custom'; repaint(); });
 $('mainc').addEventListener('input', repaint);
 $('accentc').addEventListener('input', () => { $('custom').checked = true; S.accent = 'custom'; repaint(); });
-$('anim').addEventListener('change', () => { animate = $('anim').checked; stop(); show(); });
 
 function theme(dark) {
   const root = document.documentElement;
@@ -11035,16 +10944,16 @@ document.addEventListener('keydown', e => {
 function layout() {
   const header = document.querySelector('header'), h1 = header.querySelector('h1');
   if (tiny.matches) {
-    header.append(h1, $('theme'), $('search'));
-    $('tools').prepend($('showlab'), $('viewseg'), $('animlab'));
+    header.append(h1, $('theme'), $('tabs'), $('search'));
+    $('tools').prepend($('showlab'), $('viewseg'));
   } else {
-    header.append(h1, $('search'), $('viewseg'), $('animlab'), $('theme'));
+    header.append(h1, $('tabs'), $('search'), $('viewseg'), $('theme'));
     $('tools').prepend($('showlab'));
   }
   if (narrow.matches) $('scroll').append($('lic')); else $('side').append($('lic'));
   closePanel(false);
   if (!narrow.matches && S.view === 'gallery') {
-    if (S.icon === null) select(ORDERED.find(i => matches(i) && inFilter(i, S.filter)) ?? ORDERED[0]);
+    if (S.icon === null) select(ORDERED.find(i => matches(i) && inFilter(i, S.filter)) ?? ORDERED.find(inTab));
     openPanel(null);
   }
 }
@@ -11054,6 +10963,7 @@ tiny.addEventListener('change', layout);
 const params = new URLSearchParams(location.search);
 theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 if (params.get('view') === 'table') S.view = 'table';
+if (params.get('tab') === 'brands' || byName.has(params.get('icon')) && tabOf(byName.get(params.get('icon'))) === 'brands') S.tab = 'brands';
 sync();
 render();
 layout();
@@ -11064,21 +10974,19 @@ if (byName.has(params.get('icon'))) {
 }
 /* ?export: names, keywords, the files and table rows, read by build.py and check.py from the dumped DOM. */
 if (params.has('export')) {
-  const short = { normal: 'normal', duotone: 'duo', tritone: 'tri' };
+  const short = { normal: 'normal', duotone: 'duo' };
   const out = document.createElement('script');
   out.type = 'application/json'; out.id = 'export';
   out.textContent = JSON.stringify({
     icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) =>
-      [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t, 24, null, { mode: 'loop' })])]),
-    rows: iconRows().map(tr => ICONS[tr.dataset.i].name)
+      [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t)])]),
+    rows: ['icons', 'brands'].flatMap(tab => { setTab(tab); return iconRows().map(tr => ICONS[tr.dataset.i].name); })
   });
   document.body.append(out);
 }
-if (params.has('strip') || params.has('sheet')) document.documentElement.style.overflow = 'auto';
-if (params.has('strip')) strip(params.get('strip'));
+if (params.has('sheet')) document.documentElement.style.overflow = 'auto';
 if (params.has('sheet')) sheet(params.get('sheet'));
 if (params.has('contact')) { document.documentElement.style.overflow = 'auto'; contact(params.get('contact')); }
-if (params.has('motion')) { document.documentElement.style.overflow = 'auto'; motion(params.get('motion')); }
 if (params.has('selftest')) selftest(params.get('selftest'));
 if (params.has('layout')) setTimeout(() => parent.postMessage({ layout: measure() }, '*'), 1000);
 
@@ -11092,7 +11000,7 @@ function measure() {
   if (document.documentElement.scrollWidth > w || document.body.scrollWidth > w) fails.push(`sideways scroll ${document.body.scrollWidth}`);
   for (const e of all$('header, #scroll, #tools, #side, .pbody, .phead, .pfoot'))
     if (seen(e) && e.scrollWidth > e.clientWidth + 1) fails.push(`${name(e)} is wider than its box: ${e.scrollWidth} of ${e.clientWidth}`);
-  for (const e of all$('.nm, .pill, .phead h2, .btn, .seg label span, .nav span, h1'))
+  for (const e of all$('.nm, .pill, .phead h2, .btn, .seg label span, .nav span, #tabs button, h1'))
     if (seen(e) && (e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 2 && e.clientHeight)) fails.push('cut off ' + name(e));
   for (const t of tiles()) {
     if (!seen(t)) continue;
@@ -11123,7 +11031,7 @@ function measure() {
 /* ?contact=<icon,icon>: one row per icon, its name and nine styles at 72 px, for review. */
 function contact(names) {
   near.disconnect();
-  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'tritone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
+  const styles = ['line', 'bold', 'solid'].flatMap(w => [['rounded', 'normal'], ['rounded', 'duotone'], ['sharp', 'duotone']].map(([c, t]) => [WEIGHTS.find(x => x[0] === w), c, t]));
   const cols = '150px repeat(9,80px)';
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
   document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
@@ -11131,40 +11039,6 @@ function contact(names) {
     names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
       `<div style="display:grid;grid-template-columns:${cols};height:80px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
       styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
-}
-
-/* ?motion=<icon,icon>: one row per icon, eight moments of its act in line and solid rounded normal at 64 px. */
-function motion(names) {
-  near.disconnect();
-  const cols = '150px repeat(16,68px)';
-  let k = 0;
-  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
-  document.body.innerHTML = `<div style="display:grid;grid-template-columns:${cols};height:20px;font-size:11px"><span></span>` +
-    ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => `<span>${w} ${i + 1}</span>`)).join('') + '</div>' +
-    names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
-      `<div style="display:grid;grid-template-columns:${cols};height:72px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
-      ['line', 'solid'].flatMap(w => Array.from({ length: 8 }, (_, i) => {
-        const id = 'm' + k++, t = Math.round((ic.act || 500) * (i + .5) / 8);
-        return `<span id="${id}">` + svg(ic, WEIGHTS.find(x => x[0] === w), 'rounded', 'normal', 64, null, { mode: 'once' }).replaceAll(`ic-${ic.name}-`, `ic-${ic.name}-${id}-`) +
-          `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
-      })).join('') + '</div>').join('');
-}
-
-/* ?strip=<icon>: eight moments of the act in six styles. */
-function strip(name) {
-  near.disconnect(); // the table goes: nothing left to fill
-  const ic = ICONS.find(i => i.name === name);
-  const times = Array.from({ length: 8 }, (_, i) => Math.round((ic.act || 500) * i / 7));
-  const styles = ['line', 'bold', 'solid'].flatMap(w => TONES.map(t => t[0]).map(t => [WEIGHTS.find(x => x[0] === w), 'rounded', t]));
-  let k = 0;
-  document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
-  document.body.innerHTML = `<b>${name}</b> <small>${ic.does}</small><div style="display:grid;grid-template-columns:90px repeat(8,104px);gap:4px;align-items:center"><span></span>` +
-    times.map(t => `<small>${t} ms</small>`).join('') + styles.map(v => `<small>${v[0][0]} ${v[2]}</small>` + times.map(t => {
-      const id = 'cell' + k++;
-      return `<span id="${id}" style="outline:1px solid var(--line);height:96px;width:96px">` +
-        svg(ic, ...v, 96, colours(), { mode: 'once' }).replaceAll(`ic-${name}-`, `ic-${name}-${id}-`) +
-        `<style>#${id} *{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></span>`;
-    }).join('')).join('') + '</div>';
 }
 
 /* ?sheet=<icon,icon> or ?sheet=all: still pictures at 96 px. */
@@ -11188,8 +11062,8 @@ async function selftest(only) {
   const fails = [], check = (ok, what) => { if (!ok && !fails.includes(what)) fails.push(what); };
   const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|§|\[object/.test(s);
-  const total = ICONS.length * VARIANTS.length;
+  const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|\[object/.test(s);
+  const total = (COUNTS.general) * VARIANTS.length;
   check(!only || SUBJECT.length === wanted.length, 'unknown icon in ' + only);
   check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
 
@@ -11199,46 +11073,7 @@ async function selftest(only) {
   check(distinct === all.length && !bad.length, 'strings');
   SUBJECT.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
 
-  /* Animated: parse, names, reduced motion, and first and last frame at rest. */
-  const names = new Map(), stage = document.body.appendChild(document.createElement('div'));
-  let animated = 0, frames = 0;
   lap('strings');
-  for (const ic of SUBJECT) for (const v of VARIANTS) for (const mode of ['once', 'loop', 'hover']) {
-    const s = svg(ic, ...v, 24, null, { mode }), where = `${ic.name} ${v[0][0]} ${v[1]} ${v[2]} ${mode}`;
-    animated++;
-    check(parses(s) && !/var\(|<script|<animate/.test(s), 'parse ' + where);
-    const css = s.match(/<style>(.*)<\/style>/)[1];
-    const used = [...s.matchAll(/ (?:class|id)="([^"]*)"/g)].map(m => m[1]).concat([...css.matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]));
-    for (const name of used) {
-      check(name.startsWith(`ic-${ic.name}-`), 'prefix ' + name);
-      const content = s.replace(/ (width|height)="24"/g, '');
-      check(!names.has(name) || names.get(name) === content, 'conflict ' + name);
-      names.set(name, content);
-    }
-    /* a path can only morph into one with the same commands */
-    for (const [, block] of css.matchAll(/@keyframes [\w-]+\{((?:[^{}]+\{[^{}]*\})+)\}/g)) {
-      check(new Set([...block.matchAll(/d:path\("([^"]*)"\)/g)].map(m => m[1].replace(/[^A-Za-z]/g, ''))).size < 2, 'morph commands ' + where);
-    }
-    const reduced = css.split('@media (prefers-reduced-motion:reduce)')[1] || '';
-    check(/animation:none!important/.test(reduced) && [...s.matchAll(/ class="([^"]*)"/g)].every(m => reduced.includes('.' + m[1])), 'reduced motion ' + where);
-    if (mode !== 'once') continue;
-    stage.innerHTML = s;
-    const anims = stage.getAnimations({ subtree: true });
-    check(anims.length === new Set([...s.matchAll(/ class="([^"]*)"/g)].flatMap((m, i, a) => [m[1] + '#' + a.slice(0, i).filter(x => x[1] === m[1]).length])).size, 'animation count ' + where);
-    for (const t of [0, ic.act || 500]) {
-      anims.forEach(a => { a.pause(); a.currentTime = t; });
-      for (const a of anims) {
-        const el = a.effect.target, cs = getComputedStyle(el);
-        const rest = el.getAttribute('opacity') === '0' ? 0 : 1;
-        frames++;
-        check(cs.transform === 'none' || cs.transform === 'matrix(1, 0, 0, 1, 0, 0)', `transform ${t} ${where} ${cs.transform}`);
-        check(+cs.opacity === rest, `opacity ${t} ${where}`);
-        check(parseFloat(cs.strokeDashoffset) === 0, `dash ${t} ${where}`);
-      }
-    }
-  }
-  stage.remove();
-  lap('animated');
 
   /* The page. */
   const click = el => el.click();
@@ -11249,34 +11084,50 @@ async function selftest(only) {
   const art = svgText => { const e = document.createElement('span'); e.innerHTML = svgText; return e.innerHTML; };
   const names_ = list => list.map(e => ICONS[e.dataset.i].name).sort().join();
 
-  check(tiles().length === ICONS.length && ICONS.length === 509, 'tiles ' + tiles().length);
+  const inOpen = () => ORDERED.filter(inTab);
+  const filtersHere = () => FILTERS.filter(shows);
+  check(ICONS.length === COUNTS.all && tiles().length === COUNTS.general && iconRows().length === COUNTS.general, `icons tab ${tiles().length}, listed ${COUNTS.general}`);
+  check(!tiles().some(t => t.querySelector('.pill')), 'brand in the icons tab');
+  check(count('all') === COUNTS.general, 'icons count');
+  for (const f of filtersHere()) {
+    click(nav(f));
+    check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);
+  }
+  click(nav('all'));
+  key($('tab-icons'), 'ArrowRight');
+  check(S.tab === 'brands' && document.activeElement === $('tab-brands') && $('tab-brands').getAttribute('aria-selected') === 'true' && $('tab-icons').tabIndex === -1, 'tab arrow key');
+  check(tiles().length === COUNTS.brand + COUNTS.mine && iconRows().length === tiles().length, `brands tab ${tiles().length}`);
   const brandTiles = tiles().filter(t => t.querySelector('.pill')), brandRows = iconRows().filter(t => t.querySelector('.pill'));
-  check(brandTiles.length === 156 && brandRows.length === 156 && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
+  check(brandTiles.length === COUNTS.brand && brandRows.length === COUNTS.brand && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
   const branded = n => !!tileOf(byName.get(n)).querySelector('.pill');
-  check(branded('github') && !branded('database') && !branded('edgepad'), 'which are brand');
+  check(branded('github') && !branded('edgepad'), 'which are brand');
   check(tileOf(byName.get('github')).getAttribute('aria-label') === 'github, brand', 'brand accessible name');
-  check(count('general') === 341 && count('brand') === 156 && count('mine') === 12 && count('all') === 509, 'type counts');
-  for (const f of FILTERS) {
+  check(count('mine') === COUNTS.mine && count('all') === COUNTS.brand + COUNTS.mine, 'brand counts');
+  for (const f of filtersHere()) {
     click(nav(f));
     check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);
   }
   click(nav('all'));
   select(byName.get('github'));
   check(!$('bnote').hidden && !$('pbrand').hidden, 'panel brand note');
+  search('camera');
+  check(+$('tab-icons').lastElementChild.textContent > 0, 'hits in the other tab are counted');
+  search('');
+  click($('tab-icons'));
   select(byName.get('database'));
   check($('bnote').hidden && $('pbrand').hidden, 'panel general');
 
   const rows = () => iconRows().map(t => ICONS[t.dataset.i].name).join();
   const shown = () => tiles().map(t => ICONS[t.dataset.i].name).join();
-  search('podcast'); check(rows() === 'microphone' && shown() === 'microphone' && count('all') === 1, 'search: ' + shown());
-  search('');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
+  search('podcast'); check(rows() === shown() && shown().split(',').includes('microphone') && count('all') === shown().split(',').length && count('all') < 20, 'search: ' + shown());
+  search('');        check(rows() === inOpen().map(i => ICONS[i].name).join(), 'search reset');
   search('zzzz');
   check(!$('empty').hidden && gallery.hidden && !tiles().length && $('empty').firstElementChild.textContent === 'No icon matches “zzzz”.', 'empty state');
-  click($('clear')); check($('empty').hidden && tiles().length === ORDERED.length, 'clear');
-  click(nav('c:Weather and time')); search('github');
+  click($('clear')); check($('empty').hidden && tiles().length === inOpen().length, 'clear');
+  click(nav('c:Weather and time')); search('camera');
   check(/^No match in Weather and time\. \d+ in all icons\.$/.test($('empty').firstElementChild.textContent) && !$('showall').hidden, 'empty in filter: ' + $('empty').firstElementChild.textContent);
   click($('showall')); check(S.filter === 'all' && tiles().length > 0, 'show all');
-  $('q').focus(); key($('q'), 'Escape'); check($('q').value === '' && tiles().length === ORDERED.length, 'Escape clears search');
+  $('q').focus(); key($('q'), 'Escape'); check($('q').value === '' && tiles().length === inOpen().length, 'Escape clears search');
 
   /* one Tab stop, arrows by the real grid */
   const stops = () => gallery.querySelectorAll('.tile[tabindex="0"]').length;
@@ -11288,13 +11139,6 @@ async function selftest(only) {
   step('End', list[list.length - 1]); step('Home', list[0]);
   document.activeElement.blur();
 
-  const moving = () => document.querySelectorAll('#gallery .tile:has(style), td button:has(style)').length;
-  play(tiles()[0]); check(moving() === 1, 'play tile');
-  play(tiles()[1]); check(moving() === 1, 'play one tile');
-  stop(); check(moving() === 0, 'stop');
-  click($('anim')); play(tiles()[0]); check(!animate && moving() === 0, 'animation off');
-  click($('anim')); check(animate, 'animation on again');
-
   /* a style change reaches the gallery and the panel */
   select(ORDERED[0]);
   pick('weight', 'bold'); pick('corners', 'sharp'); pick('tone', 'duotone');
@@ -11305,11 +11149,11 @@ async function selftest(only) {
   check(S.weight === 'line' && document.querySelector('[name=weight]:checked').value === 'line', 'panel style reaches toolbar');
 
   const BLUE = '#2771e7';
-  /* An accent reaches every duo and tri string, still and animated, at full strength, and changes no normal one. */
-  for (const ic of SUBJECT) for (const v of VARIANTS) for (const anim of [null, { mode: 'hover' }]) {
-    const s = svg(ic, ...v, 24, { accent: BLUE }, anim), where = `${ic.name} ${words(v)}`;
-    if (v[2] === 'normal') check(s === svg(ic, ...v, 24, null, anim), 'accent changed normal ' + where);
-    else check(s.includes(BLUE) && !(v[2] === 'duotone' ? /opacity="0\.(25|35)"/ : /opacity="0\.(2|25|35|55)"/).test(s), 'accent ' + where);
+  /* An accent reaches every duo string, at full strength, and changes no normal one. */
+  for (const ic of SUBJECT) for (const v of VARIANTS) {
+    const s = svg(ic, ...v, 24, { accent: BLUE }), where = `${ic.name} ${words(v)}`;
+    if (v[2] === 'normal') check(s === svg(ic, ...v, 24), 'accent changed normal ' + where);
+    else check(s.includes(BLUE) && !/opacity="0\.(25|35)"/.test(s), 'accent ' + where);
   }
   pick('accent', BLUE);
   check(tiles().every(t => !t.firstElementChild.innerHTML.includes(BLUE)), 'no accent in normal');
@@ -11324,9 +11168,6 @@ async function selftest(only) {
   const labels = new Set([...document.querySelectorAll('td button')].map(b => b.getAttribute('aria-label'))).size;
   check(labels === total, 'labels');
   check([...document.querySelectorAll('td button')].every(b => b.innerHTML.includes(BLUE) === (VARIANTS[b.dataset.v][2] !== 'normal')), 'accent in table');
-  play(iconRows()[0].querySelector('td button')); check(moving() === 1, 'play cell');
-  play(iconRows()[1].querySelector('th button')); check(moving() === VARIANTS.length, 'play row');
-  stop();
   wrap.scrollTop = 500; wrap.scrollLeft = 100;
   const at = [wrap.scrollTop, wrap.scrollLeft], t0 = performance.now();
   pick('accent', ''); pick('accent', BLUE);
@@ -11350,29 +11191,21 @@ async function selftest(only) {
   copy = async t => { got = t; return true; };
   const press = async id => { got = null; $(id).click(); await wait(10); };
   const first_ = ICONS[ORDERED[0]];
-  const plain = s => s.replace(/(-[ckm]\d+)-[a-z0-9]{1,4}\b/g, '$1');
   select(ORDERED[0]);
-  check(preview.innerHTML.includes('<style>') && preview.innerHTML.includes(BLUE), 'preview');
+  check(preview.innerHTML.includes(BLUE), 'preview');
   const paintMain = value => { $('color').value = value; $('color').dispatchEvent(new Event('change')); };
   for (const [accent, main, size] of [['', null, 24], [BLUE, null, 48], [BLUE, '#ff0000', 48]]) {
     paintMain(main ? 'custom' : 'auto'); if (main) fire($('mainc'), main);
     pick('accent', accent); $('size').value = size;
     const c = { main, accent: accent || null }, v = VARIANTS[variant()], tag = `${accent} ${main} ${size}`;
     await press('still'); check(got === svg(first_, ...v, size, c), 'copied still ' + tag);
-    for (const m of ['hover', 'once', 'loop']) {
-      pick('plays', m);
-      await press('animated');
-      const first = got;
-      check(first !== svg(first_, ...v, size, c, { mode: m }) && plain(first) === svg(first_, ...v, size, c, { mode: m }), `copied ${m} ${tag}`);
-      await press('animated'); check(got !== first, 'two copies share names ' + m);
-    }
   }
-  check($('animated').textContent === 'Copied' && $('plive').textContent === `Copied animated ${first_.name}, line rounded duo`, 'announce: ' + $('plive').textContent);
+  check($('still').textContent === 'Copied' && $('plive').textContent === `Copied ${first_.name}, line rounded duo`, 'announce: ' + $('plive').textContent);
   copy = async () => false;
   await press('still');
   check(!$('refused').hidden && $('refused').querySelector('textarea').value === svg(first_, ...VARIANTS[variant()], 48, colours()), 'refused');
   copy = real;
-  paintMain('auto'); pick('accent', ''); pick('tone', 'normal'); pick('plays', 'hover'); $('size').value = 24;
+  paintMain('auto'); pick('accent', ''); pick('tone', 'normal'); $('size').value = 24;
 
   /* contrast of every token pair, both themes */
   const was = document.documentElement.dataset.theme;
@@ -11414,58 +11247,32 @@ async function selftest(only) {
     return context.getImageData(0, 0, side, side).data;
   };
   const diff = (a, z) => { let sum = 0; for (let i = 3; i < a.length; i += 4) sum += Math.abs(a[i] - z[i]); return sum / 1024; };
-  /* The animated picture without its style must look like the still one (masks and hidden actors). */
-  let worst = 0, at_ = '';
-  for (const ic of SUBJECT) await Promise.all(VARIANTS.flatMap(v => (v[2] === 'normal' ? [null] : [null, { accent: BLUE }]).map(async c => {
-    const [still, moving] = await Promise.all([pixels(svg(ic, ...v, 32, c)), pixels(svg(ic, ...v, 32, c, { mode: 'once' }).replace(/<style>.*<\/style>/, ''))]);
-    const d = diff(still, moving);
-    if (d > worst) { worst = d; at_ = `${ic.name} ${words(v)}${c ? ' accent' : ''}`; }
-  })));
-  check(worst < 2, 'rest pixels ' + at_); // a mask edge is anti-aliased a little differently from an evenodd hole
   let min = Infinity, where = '';
-  lap('rest pixels');
-  for (const ic of SUBJECT) for (const w of ORDER) for (const k of CORNERS) {
-    const [a, b, c] = await Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))));
-    for (const [pair, x, y] of [['normal/duo', a, b], ['normal/tri', a, c], ['duo/tri', b, c]]) {
-      const d = diff(x, y), what = `${pair} ${ic.name} ${w[0]} ${k}`;
+  const same = new Set(); /* bold looks like solid: listed, not failed (a drawing of strokes only) */
+  for (const ic of SUBJECT) for (const k of CORNERS) {
+    const px = await Promise.all(ORDER.map(w => Promise.all(TONES.map(t => pixels(svg(ic, w, k, t[0], 32))))));
+    ORDER.forEach((w, i) => {
+      const d = diff(px[i][0], px[i][1]), what = `normal/duo ${ic.name} ${w[0]} ${k}`;
       check(d > 0, 'same picture ' + what);
       if (d < min) { min = d; where = what; }
-    }
+    });
+    const bold = ORDER.indexOf(WEIGHTS[2]), solid = ORDER.indexOf(WEIGHTS[3]);
+    if (!diff(px[bold][0], px[solid][0])) same.add(ic.name);
   }
-  lap('tone pixels');
-  /* Each file: "off" looks like the still picture even mid-act, and "on" differs from rest at some moment. */
-  const at_ms = (s, t) => s.replace(/<\/svg>$/, `<style>*{animation-delay:-${t}ms!important;animation-play-state:paused!important}</style></svg>`);
-  const seen = (a, z) => a.filter((x, i) => i % 4 === 3 && Math.abs(x - z[i]) > 32).length;
-  for (const ic of SUBJECT) await Promise.all(VARIANTS.map(async v => {
-    const file = svg(ic, ...v, 32, null, { mode: 'loop' }), what = `${ic.name} ${words(v)}`, rest = await pixels(svg(ic, ...v, 32));
-    check(file.includes('data-animate="on"'), 'no switch ' + what);
-    const off = await pixels(at_ms(file.replace('data-animate="on"', 'data-animate="off"'), 130));
-    check(diff(off, rest) < 2, 'off is not the still ' + what);
-    for (const t of [60, 130, 200, 270, 340, 420]) if (seen(await pixels(at_ms(file, t * (ic.act || 500) / 500)), rest) > 1) return;
-    check(false, 'on does not move ' + what);
-  }));
-  lap('switch');
-  /* In bold, no moment of the act may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off.
-     LEAVES: icons whose animation is meant to leave the picture; only their still picture is checked. */
-  const LEAVES = ['rocket', 'send'];
+  lap('style pixels');
+  /* In bold nothing may ink the outermost half unit of the grid (2 px at 96 px): there it is cut off. */
   /* The sides (LTRB) with ink in the outermost half unit. */
   const onEdge = px => { const hit = new Set(); for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) if (px[(y * 96 + x) * 4 + 3] > 32) { if (x < 2) hit.add('L'); if (y < 2) hit.add('T'); if (x > 93) hit.add('R'); if (y > 93) hit.add('B'); } return [...hit].join(''); };
   const edges = [];
   for (const ic of SUBJECT) await Promise.all(CORNERS.map(async k => {
-    const found = [], rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
-    if (rest) found.push(`still:${rest}`);
-    for (const t of LEAVES.includes(ic.name) ? [] : [40, 100, 160, 220, 280, 340, 400, 460]) { const hit = onEdge(await pixels(at_ms(svg(ic, WEIGHTS[2], k, 'normal', 96, null, { mode: 'loop' }), t * (ic.act || 500) / 500), 96)); if (hit) found.push(`${t}:${hit}`); }
-    if (found.length) edges.push(`${ic.name}(${k} ${found.join(' ')})`);
+    const rest = onEdge(await pixels(svg(ic, WEIGHTS[2], k, 'normal', 96), 96));
+    if (rest) edges.push(`${ic.name}(${k} ${rest})`);
   }));
   check(!edges.length, 'ink on the edge');
   lap('edges');
-  /* Still-picture parts that are gone within 40 ms of the start: listed for the owner, not failed. */
-  const gone = (ic, parts) => parts.some(p => (!p.extra && p.move && ic.moves[p.move].some(([t, v]) => t <= 40 && v.o === 0)) ||
-    (p.parts && gone(ic, p.parts)) || (p.cuts || []).some(c => !c.extra && c.move && ic.moves[c.move].some(([t, v]) => t <= 40 && v.o === 0)));
-  const vanish = ICONS.filter(ic => gone(ic, ic.parts)).map(ic => ic.name).sort();
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} still (${distinct} distinct, ${bad.length} invalid), ${animated} animated, ${frames} rest-frame checks, ${names.size} names, ${labels} labels, worst rest diff ${worst.toFixed(2)}/255 (${at_}), repaint ${paintMs.toFixed(0)} ms, smallest tone diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''} VANISH ${vanish.join(' ')}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} pictures (${distinct} distinct, ${bad.length} invalid), ${labels} labels, repaint ${paintMs.toFixed(0)} ms, smallest duo diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}${same.size ? ` BOLD=SOLID ${[...same].sort().join(' ')}` : ''}`;
   document.body.prepend(out);
 }
 </script>
