@@ -591,6 +591,78 @@ crocodile|Animals: wild|O
 chameleon|Animals: wild|O
 frog|Animals: wild|O
 dinosaur|Animals: wild|O
+cake|Sweets and drinks|O
+cake-slice|Sweets and drinks|O
+cupcake|Sweets and drinks|O
+muffin|Sweets and drinks|O
+donut|Sweets and drinks|O
+cookie|Sweets and drinks|O
+pie|Sweets and drinks|O
+chocolate|Sweets and drinks|O
+candy|Sweets and drinks|O
+lollipop|Sweets and drinks|O
+ice-cream-cone|Sweets and drinks|O
+ice-cream-cup|Sweets and drinks|O
+popsicle|Sweets and drinks|O
+pudding|Sweets and drinks|O
+macaron|Sweets and drinks|O
+birthday-cake|Sweets and drinks|O
+coffee-cup|Sweets and drinks|O
+coffee-to-go|Sweets and drinks|O
+tea-cup|Sweets and drinks|O
+teapot|Sweets and drinks|O
+glass-water|Sweets and drinks|O
+bottle-water|Sweets and drinks|O
+milk|Sweets and drinks|O
+milk-carton|Sweets and drinks|O
+juice|Sweets and drinks|O
+smoothie|Sweets and drinks|O
+soda-can|Sweets and drinks|O
+soda-cup|Sweets and drinks|O
+lemonade|Sweets and drinks|O
+milkshake|Sweets and drinks|O
+coconut-drink|Sweets and drinks|O
+beer|Sweets and drinks|O
+beer-bottle|Sweets and drinks|O
+wine-glass|Sweets and drinks|O
+wine-bottle|Sweets and drinks|O
+cocktail|Sweets and drinks|O
+martini|Sweets and drinks|O
+champagne|Sweets and drinks|O
+whisky|Sweets and drinks|O
+baby-bottle|Sweets and drinks|O
+fork|Kitchen|O
+knife|Kitchen|O
+spoon|Kitchen|O
+fork-knife|Kitchen|O
+chopsticks|Kitchen|O
+plate|Kitchen|O
+bowl|Kitchen|O
+mug|Kitchen|O
+pot|Kitchen|O
+pan|Kitchen|O
+kettle|Kitchen|O
+whisk|Kitchen|O
+spatula|Kitchen|O
+ladle|Kitchen|O
+rolling-pin|Kitchen|O
+cutting-board|Kitchen|O
+chef-hat|Kitchen|O
+apron|Kitchen|O
+oven|Kitchen|O
+oven-mitt|Kitchen|O
+stove|Kitchen|O
+microwave|Kitchen|O
+toaster|Kitchen|O
+blender-kitchen|Kitchen|O
+fridge|Kitchen|O
+dishwasher|Kitchen|O
+grater|Kitchen|O
+peeler|Kitchen|O
+corkscrew|Kitchen|O
+bottle-opener|Kitchen|O
+jar|Kitchen|O
+grill|Kitchen|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
