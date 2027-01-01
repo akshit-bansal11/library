@@ -65,11 +65,12 @@
 }
 
 {
-  const t = 'M5 5V15Q5 18 8 18M3 9.5H8.5', dot = C(10.8,18,1), ai = C(15,15,3) + 'M18 12V18M21.5 12V18M21.5 8.5V9';
+  const t = 'M5 5V15Q5 18 8 18M3 9.5H8.5', dot = C(10.8,18,1), ai = C(15,15,3) + 'M18 12V18M21.5 12V18', tittle = C(21.5,8.7,.9);
   icon({ name: 'together-ai', src: 'own', keys: 'together, ai, wordmark, text, letters, company, logo, brand', parts: [
     { line: t, body: t, solid: t, width: 3 },
     { tone: 2, line: dot, fill: dot, solid: dot },
-    { line: ai, body: ai, solid: ai, width: 2.4 }
+    { line: ai, body: ai, solid: ai, width: 2.4 },
+    { fill: tittle, solid: tittle }
   ] });
 }
 

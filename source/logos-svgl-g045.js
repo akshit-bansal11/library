@@ -9,15 +9,6 @@
       { line, body: line }, { style: 'solid', solid: top }, { style: 'solid', solid: low, tone: 2 });
   }
 
-  { /* The mascot holding its brush: head, big eyes and the brush below. */
-    const head = 'M6.25 6.4C6.25 6.4 7.5 8.98 10.43 8.91C16.55 8.75 17.63 5.56 17.78 5.1C17.93 4.63 18.17 4.7 18.22 5.13C19.4 12 17 16.3 12 16.3C8 16.3 5 13.9 3.8 12.4C6.9 11.5 6.2 9.7 6.2 9.7Z';
-    const brush = 'M4 17.2C7 19.7 16 20.3 20.2 16.2C19.5 19.3 15.8 21.2 11.8 21.2C8 21.2 4.6 19.6 4 17.2Z';
-    const eyes = C(7.8, 10.5, 1.5) + C(13, 11.3, 2);
-    const nose = C(2.9 + 1.6, 13.4, 1.4);
-    add('gimp', 'gimp, image, editor, photo, wilber, paint, brush, open',
-      { line: head, body: head }, { line: eyes, tone: 2 }, { fill: nose, style: 'line', tone: 2 }, { line: brush },
-      { style: 'solid', solid: head + eyes + C(8.2, 10.6, .7) + C(13.4, 11.4, .9) }, { style: 'solid', solid: brush, tone: 2 }, { style: 'solid', solid: nose, tone: 2 });
-  }
 
   { /* Two leaves of the turning g. */
     const a = 'M8.73 2C11.21 2 13.37 3.38 14.5 5.42C11.21 5.79 8.65 8.59 8.65 11.98V15.13L8.76 22L2.14 15.51V8.57C2.16 4.94 5.1 2 8.73 2Z';

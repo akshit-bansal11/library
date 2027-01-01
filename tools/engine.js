@@ -58,7 +58,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null) {
         layers[t].push(p.width ? stroked(d, p.width) : filled(d));
       } else {
         if (p.body && duo && !(p.halo && accent)) layers.fill.push(`<path d="${geo(p.body)}" fill="${accent || ink}"/>`);
-        if (p.line) layers[t].push(stroked(geo(p.line)));
+        if (p.line) layers[t].push(stroked(geo(p.line), bold && p.boldWidth));
       }
     }
   };
