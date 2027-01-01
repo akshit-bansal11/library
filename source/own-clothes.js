@@ -54,3 +54,156 @@ const kit = (() => {
   const blob = (d, hole = d) => ({ fill: d, hole });
   return { n, at, join, add, R, Q, D, E, qp, arc, path, band, shape, strong, S, dot, marked, stroke, spot, blob };
 })();
+{
+  const { join, add, R, E, qp, path, band, S, dot, stroke, spot, blob } = kit;
+  /* One piece: d is its outline; solid is the same shape grown by its own edge. marks are seams and buttons (holes in solid);
+     the rest are further parts. */
+  const piece = d => [{ line: d, body: d, tone: 1 }, { style: 'solid', solid: d, width: 1.5, tone: 1 }];
+  const more = d => [{ line: d, body: d, solid: d, tone: 2 }, { style: 'solid', solid: d, width: 1.5, tone: 2 }];
+  const item = (name, keys, d, marks = [], ...extra) => {
+    const holes = join(...marks.map(m => m.hole));
+    add(name, keys,
+      { line: d, body: d, tone: 1 }, { style: 'solid', solid: join(d, holes), tone: 1 }, { style: 'solid', solid: d, width: 1.5, tone: 1 },
+      marks.map(m => m.line ? { line: m.line, tone: 2 } : m.fill ? { style: 'line', fill: m.fill, tone: 2 } : null),
+      marks.length ? { style: 'solid', tone: 2, tones: ['duotone'], solid: holes } : null, extra);
+  };
+  const v = (...p) => stroke(p, 1.1);
+  const curve = (a, c, b, w = 1.1) => stroke(qp(a, c, b), w);
+
+  const tee = 'M8.5 3.5Q12 6.5 15.5 3.5L21.5 7L19.5 11.5L17.25 10.5V20.5H6.75V10.5L4.5 11.5L2.5 7Z';
+  item('t-shirt', 'tshirt, tee, shirt, clothes, apparel, top, fashion', tee, [curve([8.25, 4.75], [12, 8.75], [15.75, 4.75])]);
+  const longs = 'M8.5 3.25H15.5L19.5 5L22 17.5L18.75 18.25L17.25 11V20.75H6.75V11L5.25 18.25L2 17.5L4.5 5Z';
+  item('shirt', 'shirt, formal, collar, buttons, clothes, apparel, office', longs,
+    [v([8.5, 3.5], [9.5, 7], [12, 4.5], [14.5, 7], [15.5, 3.5]), spot(12, 10, .8), spot(12, 13.5, .8), spot(12, 17, .8)]);
+  item('polo', 'polo, shirt, collar, golf, clothes, apparel, uniform', tee,
+    [v([8.75, 4], [9, 7.5], [12, 5.75], [15, 7.5], [15.25, 4]), v([12, 6], [12, 12]), spot(12, 14.25, .6)]);
+  item('sweater', 'sweater, jumper, pullover, knitwear, winter, clothes', longs,
+    [curve([8.5, 4], [12, 7.5], [15.5, 4]), v([7, 17.75], [17, 17.75]), v([7, 13], [9.5, 11], [12, 13], [14.5, 11], [17, 13])]);
+  item('hoodie', 'hoodie, hooded, sweatshirt, casual, streetwear, clothes',
+    'M8.5 7C8 4 9.75 2.5 12 2.5S16 4 15.5 7L19 8.25L22 18L18.75 19L17.25 13.5V21H6.75V13.5L5.25 19L2 18L5 8.25Z',
+    [stroke(qp([8.5, 7], [12, 12.5], [15.5, 7]), 1.1), v([10.5, 10], [10.5, 13]), v([13.5, 10], [13.5, 13]), v([8.5, 20.5], [9.5, 16.5], [14.5, 16.5], [15.5, 20.5])]);
+  item('jacket', 'jacket, zip, outerwear, coat, clothes, winter', longs,
+    [v([8.5, 3.5], [10, 6.5], [12, 5], [14, 6.5], [15.5, 3.5]), v([12, 5], [12, 20.5]), v([7.75, 15], [9.75, 12.5]), v([16.25, 15], [14.25, 12.5])]);
+  item('coat', 'coat, overcoat, trench, winter, outerwear, clothes',
+    'M8.5 2.75H15.5L19 4.5L21.5 16L18.5 16.75L17 10.5V14L19 21.25H5L7 14V10.5L5.5 16.75L2.5 16L5 4.5Z',
+    [v([8.75, 3], [12, 9.5], [15.25, 3]), v([12, 9.5], [12, 21]), v([7.25, 14], [16.75, 14])]);
+  item('suit', 'suit, blazer, tuxedo, formal, business, clothes', longs,
+    [v([8.5, 3.5], [8.25, 7], [12, 15.5], [15.75, 7], [15.5, 3.5]), blob('M11 4.5H13L13.5 10L12 12L10.5 10Z'), spot(12, 18, .9)]);
+  item('tie', 'tie, necktie, formal, office, business, clothes', 'M9 2.75H15L13.75 7L16.75 17L12 21.5L7.25 17L10.25 7Z',
+    [v([9.75, 7], [14.25, 7])], more('M9 2.75H15L13.75 7H10.25Z'));
+  item('bow-tie', 'bow tie, bowtie, formal, party, tuxedo, clothes',
+    'M9.5 10L3.25 7Q2.5 6.75 2.5 7.75V16.25Q2.5 17.25 3.25 17L9.5 14H14.5L20.75 17Q21.5 17.25 21.5 16.25V7.75Q21.5 6.75 20.75 7L14.5 10Z',
+    [v([9.75, 10], [9.75, 14]), v([14.25, 10], [14.25, 14])], more(R(9.75, 9.5, 14.25, 14.5, 1)(false)));
+  item('dress', 'dress, gown, frock, woman, clothes, fashion', 'M9 2.75L10.5 5.5H13.5L15 2.75L16.5 7L14.75 10.5L19.5 21.25H4.5L9.25 10.5L7.5 7Z',
+    [v([9, 10.5], [15, 10.5])]);
+  item('skirt', 'skirt, pleated, woman, clothes, fashion, apparel', 'M7.5 3.5H16.5L21 20.5H3Z',
+    [v([7.5, 7], [16.5, 7]), v([10, 9.5], [8, 19]), v([14, 9.5], [16, 19])]);
+  const legs = 'M6.5 2.75H17.5L19.25 21.25H14L12 10L10 21.25H4.75Z';
+  item('trousers', 'trousers, pants, slacks, formal, clothes, legs', legs, [v([6.5, 6], [17.5, 6]), v([12, 6], [12, 9.5])]);
+  item('jeans', 'jeans, denim, pants, pockets, casual, clothes', legs,
+    [v([6.5, 5.75], [17.5, 5.75]), curve([7, 10.5], [10, 10.5], [10, 6]), curve([17, 10.5], [14, 10.5], [14, 6]), v([5.5, 18], [9.75, 18.5]), v([18.5, 18], [14.25, 18.5])]);
+  item('shorts', 'shorts, short pants, summer, sport, swim, clothes', 'M5 5H19L21.25 18.5L14.5 19.5L12 13L9.5 19.5L2.75 18.5Z',
+    [v([5, 8.5], [19, 8.5]), v([10.5, 9], [10, 12]), v([13.5, 9], [14, 12])]);
+  item('underwear', 'underwear, briefs, pants, undergarment, laundry, clothes', 'M3 6H21V10.5Q15.5 12 14 18.5H10Q8.5 12 3 10.5Z',
+    [v([3.5, 9], [20.5, 9])]);
+  item('bra', 'bra, brassiere, lingerie, undergarment, swimwear, clothes',
+    'M2.5 11Q8 9.5 11 13H13Q16 9.5 21.5 11Q21 18.5 16.5 18.5Q13 18.5 12 15Q11 18.5 7.5 18.5Q3 18.5 2.5 11Z', [],
+    S('M5 10.25Q5.5 6 7 4.5M19 10.25Q18.5 6 17 4.5', 2, 1.75));
+  item('socks', 'socks, sock, hosiery, feet, laundry, clothes',
+    'M9.5 2.75H16.5V12.5L10.75 19.25Q8.25 22 5.5 20Q2.75 17.5 5.25 14.75L9.5 10Z', [v([9.5, 6], [16.5, 6]), curve([10.5, 14], [10, 17], [12.75, 17])],
+    more('M9.5 2.75H16.5V6H9.5Z'));
+  /* Shoes, all seen from the side with the toe to the right. */
+  item('sneaker', 'sneaker, trainer, running shoe, sport, footwear, kicks',
+    'M3 7H8Q9.5 10 12.5 9.5L14.5 12Q21.5 13 21.5 16.5V19H3Q2.5 13 3 7Z', [v([3, 16], [21.25, 16]), v([10.25, 12.5], [12, 10.75]), v([12.5, 14], [14.25, 12.25])]);
+  item('shoe', 'shoe, oxford, formal, leather, footwear, men',
+    'M3.5 9Q7.5 11.5 10.5 8.5Q14 12 18 13Q21.5 14 21.5 17V18.5H8.5V16.75H6.5V18.5H3Q2.25 13 3.5 9Z', [v([10, 11], [8.5, 13]), curve([16, 12.75], [14, 14], [14.25, 16.75])]);
+  item('boot', 'boot, boots, hiking, winter, footwear, work',
+    'M5 2.75H12.5V11Q13 13 16 13.5Q21 14.25 21 18V21.25H14.5V19.5H11.5V21.25H5Z', [v([5, 6], [12.5, 6]), v([10, 9.5], [12.5, 9.5]), v([10, 12.5], [12.5, 12.5])]);
+  item('heel', 'heel, high heel, stiletto, woman, footwear, fashion',
+    'M3 6.5Q8 9 13.5 15Q16 17 19 16.75Q22 17 21.5 19.5H14Q11.5 19.5 9.5 15.5Q8.25 13.25 5.75 13.25L5 20.5H3.5L3 12Z');
+  item('sandal', 'sandal, flip flop, thong, beach, summer, footwear', 'M12 2.5C17 2.5 18.5 6 17.5 10.5C16.75 14 17.5 16 17 18.5Q16 21.5 12 21.5T7 18.5C6.5 16 7.25 14 6.5 10.5C5.5 6 7 2.5 12 2.5Z',
+    [v([7.25, 12.5], [12, 6.5], [16.75, 12.5]), spot(12, 6, 1)]);
+  item('slipper', 'slipper, house shoe, home, cosy, footwear, indoor',
+    'M2.75 14.5Q3 12 6 12.5L10 13Q11.5 8 16 8.5Q21.5 9.5 21.5 15.5V18H2.75Z', [curve([10, 13.25], [13.5, 13], [14.75, 18]), v([2.75, 16.25], [14, 16.25])]);
+  /* Hats. */
+  item('hat', 'hat, top hat, magician, formal, headwear, clothes', 'M7 3.5H17L16.25 16H21.5V19.5H2.5V16H7.75Z', [v([7.5, 12.75], [16.5, 12.75]), v([7.75, 16], [16.25, 16])]);
+  item('cap', 'cap, baseball cap, sport, headwear, visor, clothes', 'M3 17C3 10 6.5 6.5 11.5 6.5S19 10 19.5 14Q22 15 22 17Z',
+    [curve([11.5, 7], [15, 10], [15, 16.5]), v([15, 14.5], [19.5, 14.5])], S('M10.25 4.75H12.75', 2, 2));
+  item('beanie', 'beanie, winter hat, wool, knit, warm, headwear', 'M4.5 16C4.5 9 7.5 6.5 12 6.5S19.5 9 19.5 16V21H4.5Z',
+    [v([4.5, 16], [19.5, 16]), v([9, 16], [9, 21]), v([15, 16], [15, 21])], more(E(12, 4.5, 2.25, 2)));
+  item('straw-hat', 'straw hat, sun hat, summer, beach, farmer, headwear',
+    'M2.5 16.5Q4.5 13.5 7 13.5C7 7.5 8.75 5 12 5S17 7.5 17 13.5Q19.5 13.5 21.5 16.5Q18 19.5 12 19.5T2.5 16.5Z',
+    [curve([7, 13], [12, 15.75], [17, 13], 1.4)]);
+  item('crown', 'crown, king, queen, royal, winner, premium', 'M4 18.5L3 6.5L8 11L12 4.5L16 11L21 6.5L20 18.5Z', [v([4, 15], [20, 15])],
+    S('M4.5 21.25H19.5', 2, 2));
+  item('scarf', 'scarf, muffler, winter, warm, neck, clothes',
+    'M5 6Q5 3 12 3T19 6Q19 9.5 14.5 10.5L16.5 21.25H11.5L10 10.75Q5 10 5 6Z',
+    [curve([8, 6], [12, 8.75], [16, 6]), v([10.5, 13], [15, 12.5]), v([11, 17.5], [15.75, 17])]);
+  item('glove', 'glove, gloves, hand, winter, protection, work',
+    'M7 21V16.5L3.5 12.5Q2.75 11 4 10.25T6.5 11L7 11.5V5.5Q7 4 8.5 4T10 5.5V4Q10 2.5 11.5 2.5T13 4V4.75Q13 3.5 14.5 3.5T16 5V7Q16 5.75 17.5 5.75T19 7.25V15L17 18V21Z',
+    [v([10, 5.5], [10, 11]), v([13, 5], [13, 11]), v([16, 7], [16, 11]), v([7, 18], [17, 18])]);
+  item('mitten', 'mitten, mittens, winter, glove, warm, clothes',
+    'M7.5 21V16L4 12.5Q3 10.75 4.5 10T7.5 11V9C7.5 4.5 9.75 2.75 13 2.75S18.5 4.5 18.5 9V15L17 17.5V21Z', [v([7.5, 17.75], [17, 17.75])],
+    more('M7.5 17.5H17V21H7.5Z'));
+  item('belt', 'belt, waist, buckle, strap, leather, clothes', 'M2.5 8.5H21.5V15.5H2.5Z',
+    [blob('M7 10H12.5V14H7ZM8.5 11.25V12.75H11V11.25Z'), spot(15.5, 12, .8), spot(18.5, 12, .8)], more(R(5.25, 7, 13.5, 17, 1.25)(false) + R(7.75, 9.5, 11, 14.5, .5)(false)));
+  {
+    const l = 'M2.5 8.5H10V12Q10 16.5 6.25 16.5T2.5 12Z', r = 'M14 8.5H21.5V12Q21.5 16.5 17.75 16.5T14 12Z';
+    add('sunglasses', 'sunglasses, shades, glasses, summer, sun, eyewear', piece(l), more(r),
+      S('M10 9.75Q12 8.25 14 9.75', 2, 1.75), { style: 'solid', solid: l, tone: 1 });
+  }
+  add('watch', 'watch, wristwatch, time, clock, accessory, strap',
+    piece(C(12, 12, 6.25)), more('M8.5 6.25L9.25 2.5H14.75L15.5 6.25Q12 4.75 8.5 6.25Z'), more('M8.5 17.75L9.25 21.5H14.75L15.5 17.75Q12 19.25 8.5 17.75Z'),
+    { line: 'M12 9V12H14.5', tone: 2 }, { style: 'solid', tone: 2, solid: C(12, 12, 4.5), tones: ['normal'] },
+    { style: 'solid', tone: 2, solid: band([[12, 9], [12, 12], [14.5, 12]], 1.4), tones: ['duotone'] });
+  {
+    const ring = C(12, 15, 6.5) + C(12, 15, 4);
+    add('ring-jewel', 'ring, diamond, engagement, jewel, wedding, jewellery', piece(ring),
+      { style: 'solid', solid: ring, tone: 1 }, more('M9.25 5L10.75 2.75H13.25L14.75 5L12 8Z'));
+  }
+  add('necklace', 'necklace, pendant, chain, jewellery, jewel, accessory', S('M3.5 3Q3.5 14.5 12 14.5T20.5 3', 1, 2),
+    more('M12 14.75L15.25 18L12 21.5L8.75 18Z'));
+  add('earring', 'earring, earrings, jewellery, drop, pearl, accessory',
+    [6.5, 17.5].map((x, i) => [S(`M${x} 9.5V6.5A2 2 0 0 1 ${x + 2} 4.5`, 1, 1.75), i ? more(C(x, 14.5, 4)) : piece(C(x, 14.5, 4))]));
+  {
+    const o = E(12, 12, 9.25, 7), i = E(12, 11, 6.75, 4.25);
+    add('bracelet', 'bracelet, bangle, wrist, jewellery, band, accessory', { line: o + i, body: o + i, solid: o + i, tone: 1 },
+      [[6, 16.5], [12, 17.25], [18, 16.5]].map(([x, y]) => dot(C(x, y, 1.1))));
+  }
+  item('handbag', 'handbag, bag, tote, fashion, shopping, accessory', 'M4 9.5H20L21.5 21H2.5Z', [v([4, 13], [20, 13])],
+    S('M8 9V7A4 4 0 0 1 16 7V9', 2, 2));
+  item('backpack', 'backpack, rucksack, bag, school, travel, hiking',
+    'M5 11C5 6.5 8 4.5 12 4.5S19 6.5 19 11V21H5Z', [v([8, 21], [8, 13.5], [16, 13.5], [16, 21]), v([8, 16.5], [16, 16.5])],
+    S('M9.5 4.5V3.75Q9.5 2.5 12 2.5T14.5 3.75V4.5', 2, 1.75));
+  item('suitcase', 'suitcase, luggage, travel, trolley, baggage, trip', R(5, 7, 19, 19, 2)(false),
+    [v([9, 9.5], [9, 16.5]), v([12, 9.5], [12, 16.5]), v([15, 9.5], [15, 16.5])],
+    S('M9 6.5V2.75H15V6.5M8 20V21.5M16 20V21.5', 2, 2));
+  item('briefcase', 'briefcase, work, business, office, bag, portfolio', R(2.75, 7.5, 21.25, 20, 2)(false),
+    [v([2.75, 12.5], [21.25, 12.5]), blob(R(10, 11, 14, 14.5, .75)())], S('M8 7V5Q8 3.5 9.5 3.5H14.5Q16 3.5 16 5V7', 2, 2));
+  item('wallet', 'wallet, money, billfold, cash, payment, leather',
+    'M3 7.5Q3 5 5.5 5H18V8H21V20H5.5Q3 20 3 17.5Z', [v([3, 8], [18, 8]), blob(R(14.5, 11.5, 21, 16.5, 1.5)()), spot(17, 14, .9)]);
+  item('purse', 'purse, coin purse, money, clasp, pouch, bag',
+    'M6 9H18Q21.5 13 21.5 16.5Q21.5 21 12 21T2.5 16.5Q2.5 13 6 9Z', [v([6, 11.5], [18, 11.5])],
+    S('M6 8.5Q7 6 12 6T18 8.5', 2, 2), dot(C(10.75, 4, 1.4)), dot(C(13.25, 4, 1.4)));
+  item('perfume', 'perfume, fragrance, scent, cologne, bottle, beauty',
+    'M7 9.5H13Q16 9.5 16 12.5V18.5Q16 21.5 13 21.5H7Q4 21.5 4 18.5V12.5Q4 9.5 7 9.5Z', [v([4, 14], [16, 14])],
+    more('M7.5 3.5H12.5V9.5H7.5Z'), dot(C(17, 4.5, 1.1)), dot(C(20.5, 3, 1.1)), dot(C(20.5, 7, 1.1)));
+  item('lipstick', 'lipstick, makeup, cosmetics, beauty, lips, gloss', 'M7.5 14H16.5V21.5H7.5Z', [v([7.5, 17], [16.5, 17])],
+    more('M9.25 13.5V6L14.75 2.5V13.5Z'));
+  item('nail-polish', 'nail polish, varnish, manicure, beauty, cosmetics, bottle',
+    'M8.5 11H15.5Q19 12.5 19 16V19Q19 21.5 16.5 21.5H7.5Q5 21.5 5 19V16Q5 12.5 8.5 11Z', [v([5, 15.5], [19, 15.5])],
+    more('M9.5 2.5H14.5L15.25 11H8.75Z'));
+  add('makeup-brush', 'makeup brush, cosmetics, beauty, blush, powder, bristles',
+    piece('M12.5 7.5Q14 3 20.5 3.5Q21 10 16.5 11.5Z'), more('M10.75 9.25L12.5 7.5L16.5 11.5L14.75 13.25Z'),
+    S('M11.5 12.5L3.75 20.25', 2, 3));
+  item('saree', 'saree, sari, indian, dress, drape, traditional, woman',
+    'M9 7.5H15L16 11L20 21.25H4L8 11Z', [v([8.5, 9.5], [17, 20]), v([7.25, 15], [12.5, 21])],
+    piece(C(12, 4.25, 2.25)), more('M9 7.5L11.5 7.5L18 15L19.5 10.5L15 7.5Z'));
+  item('kurta', 'kurta, tunic, indian, traditional, men, clothes',
+    'M9 2.75H15L19.5 5L21.5 16.5L18.25 17L16.75 10L18 21.25H6L7.25 10L5.75 17L2.5 16.5L4.5 5Z',
+    [v([12, 3], [12, 11]), spot(12, 13.25, .7), v([9.25, 3], [12, 4.75], [14.75, 3])]);
+  item('turban', 'turban, pagri, headwear, sikh, indian, traditional',
+    'M3.5 14C2.5 7.5 7 3.5 12 3.5S21.5 7.5 20.5 14Q17 16.5 12 16.5T3.5 14Z',
+    [curve([4, 12.5], [9, 10], [16.5, 4.75]), curve([7.5, 16], [13, 12], [20, 8.5]), spot(12, 14, 1.2)],
+    { line: 'M8 19.5Q12 22 16 19.5', tone: 2 }, { style: 'solid', solid: band(qp([8, 19.5], [12, 22], [16, 19.5]), 2), tone: 2 });
+}
