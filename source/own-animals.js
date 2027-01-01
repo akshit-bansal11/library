@@ -85,7 +85,7 @@ const ZOOKIT = (() => {
     t   regions of the silhouette that solid duo paints strong
   */
   const draw = (name, keys, spec) => {
-    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(spec, POINTED.includes(name) ? .95 : 1);
+    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(spec, 'bird dinosaur dolphin jam kangaroo llama pigeon shrimp'.split(' ').includes(name) ? .91 : POINTED.includes(name) ? .95 : 1);
     const dots = (bold, extra = 0) => d.map(([cx, cy, r]) => C(cx, cy, n(r + extra + (bold ? .15 : 0)))).join('');
     const cuts = (sharp, bold) => dots(bold) + h.join('') + l.map(p => thick(p, bold ? 1.2 : 1, sharp)).join('');
     const parts = [];
