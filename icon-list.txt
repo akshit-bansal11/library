@@ -497,6 +497,20 @@ pinecone|Trees and plants|O
 mushroom|Trees and plants|O
 mushrooms|Trees and plants|O
 dandelion|Trees and plants|O
+flower|Flowers|O
+tulip|Flowers|O
+rose|Flowers|O
+sunflower|Flowers|O
+daisy|Flowers|O
+lotus|Flowers|O
+lily|Flowers|O
+orchid|Flowers|O
+lavender|Flowers|O
+cherry-blossom|Flowers|O
+hibiscus|Flowers|O
+poppy|Flowers|O
+bouquet|Flowers|O
+petal|Flowers|O
 apple|Fruits|O
 apple-core|Fruits|O
 pear|Fruits|O
