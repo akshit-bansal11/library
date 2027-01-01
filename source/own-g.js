@@ -1,26 +1,5 @@
 /* Independently measured general icons. */
 {
-  const bar = (x, y, X, Y, r = 1.25) => `M${x+r} ${y}H${X-r}Q${X} ${y} ${X} ${y+r}V${Y-r}Q${X} ${Y} ${X-r} ${Y}H${x+r}Q${x} ${Y} ${x} ${Y-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
-  const arrowLeft = `M20 12H4M4 12L9 7M4 12L9 17`;
-  const arrowLeftSolid = bar(7.25,10.75,20,13.25)+`M2.5 12L9 5.5V9.25H10.25V14.75H9V18.5Z`;
-  icon({name:'arrow-left',src:'own',keys:'arrow, left, back, previous, direction, navigate',parts:[
-    {line:arrowLeft,body:arrowLeft,solid:arrowLeftSolid},
-    {tone:2,tones:['duotone'],line:'M4 12L9 7',body:'M4 12L9 7',solid:'M2.5 12L9 5.5V9.25H10.25V12Z'}
-  ]});
-  const arrowUp = `M12 20V4M12 4L7 9M12 4L17 9`;
-  const arrowUpSolid = bar(10.75,4,13.25,16.75)+`M12 2.5L18.5 9H14.75V10.25H9.25V9H5.5Z`;
-  icon({name:'arrow-up',src:'own',keys:'arrow, up, north, raise, previous, direction',parts:[
-    {line:arrowUp,body:arrowUp,solid:arrowUpSolid},
-    {tone:2,tones:['duotone'],line:'M12 4L17 9',body:'M12 4L17 9',solid:'M12 2.5L18.5 9H14.75V10.25H12Z'}
-  ]});
-  const chev = `M5 15.5L12 8.5L19 15.5`;
-  const chevFill = `M3.5 15.2L5.3 17L12 10.3L18.7 17L20.5 15.2L12 6.7Z`;
-  icon({name:'chevron-up',src:'own',keys:'chevron, up, fold, expand, collapse, direction',parts:[
-    {line:chev,body:chev,solid:chevFill},
-    {tone:2,tones:['duotone'],line:'M5 15.5L12 8.5',body:'M5 15.5L12 8.5',solid:'M3.5 15.2L5.3 17L12 10.3V6.7Z'}
-  ]});
-}
-{
   const round = (x, y, X, Y, r) => `M${x+r} ${y}H${X-r}Q${X} ${y} ${X} ${y+r}V${Y-r}Q${X} ${Y} ${X-r} ${Y}H${x+r}Q${x} ${Y} ${x} ${Y-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
   const framed = (x, y, X, Y, r, i=1.5) => sharp => round(x,y,X,Y,sharp?0:r)+round(x+i,y+i,X-i,Y-i,sharp?0:Math.max(0,r-i));
   const disk = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
