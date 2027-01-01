@@ -6,18 +6,18 @@
   const veh = (pts, { xs = [7, 17], y = 17, r = 2, rad = 1.5, holes = [], tone = 1 } = {}) => {
     const out = R => sharp => P(pts, sharp ? 0 : rad, false) +
       [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('') + 'Z';
-    /* In bold the arches would close up the body: it ends flat above the wheels instead. */
-    const flat = sharp => P(pts.map(([x, y], i) => i === 0 || i === pts.length - 1 ? [x, 15] : [x, y]), sharp ? 0 : rad);
-    const line = (sharp, bold) => bold ? flat(sharp) : out(r + 1.75)(sharp);
+    /* In bold the arches are wider, so that a gap stays round each wheel, which stays centred on the lower edge. */
+    const line = (sharp, bold) => out(bold ? 4.6 : r + 1.75)(sharp);
     return [{ line, body: line, solid: join(out(r + 2.25), ...holes), tone }, { solid: out(r + 2.25), width: 1.5, tone },
-      xs.map(x => ({ line: (sharp, bold) => C(x, bold ? 18.75 : y, bold ? 1.75 : r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
+      xs.map(x => [{ line: (sharp, bold) => bold ? '' : C(x, y, r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 },
+        { fill: (sharp, bold) => bold ? C(x, y, 2.6) : '', tone: 2 }])];
   };
   /* The saloon that car, taxi and police car share. */
   const saloon = (...more) => veh([[2.25, 17], [2.25, 11.75], [5.5, 10.5], [8.25, 6], [15, 6], [18.25, 10.5], [21.75, 12.25], [21.75, 17]],
     { holes: [Q([[8.75, 7.75], [11, 7.75], [11, 10], [7.3, 10]], .5), Q([[12.75, 7.75], [14.5, 7.75], [16.2, 10], [12.75, 10]], .5), ...more] });
   /* Inner lines: in bold only the ones that still leave room, so that the body does not fill up. */
   const lines = (all, bold = '') => draw((sharp, heavy) => { const g = heavy ? bold : all; return typeof g === 'function' ? g(sharp, heavy) : g; });
-  const glass = lines('M5.5 10.5H18.25M11.75 6V10.5', 'M5.5 10.5H18.25');
+  const glass = lines('M5.4 10.5H18.4M11.75 6V10.5', 'M5.4 10.5H18.4');
 
   add('car', 'car, automobile, vehicle, sedan, drive, auto, transport', saloon(), glass);
   add('taxi', 'taxi, cab, ride, hire, car, fare, transport',
@@ -43,7 +43,7 @@
   add('truck', 'truck, lorry, cargo, freight, haul, delivery, transport',
     veh([[2.25, 17], [2.25, 4.75], [13.75, 4.75], [13.75, 8.5], [18.5, 8.5], [21.75, 13], [21.75, 17]],
       { rad: 1, holes: [box(13.25, 8.5, 14.5, 15), Q([[16, 10.25], [17.75, 10.25], [19.5, 12.75], [16, 12.75]], .5)] }),
-    lines('M13.75 8.5V15.5M16.5 12.75H21', 'M13.75 8.5V15'));
+    lines('M13.75 8.5V15.13M16.5 12.75H21', 'M13.75 8.5V15'));
   const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 10.5, .5));
   add('bus', 'bus, coach, public transport, transit, commute, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [21.75, 5.5], [21.75, 17]], { rad: 2.5, holes: panes }),
@@ -80,12 +80,24 @@
   /* Open wheels for two wheelers and machines: a ring with a hub dot. */
   const wheel = (x, y, r, tone = 1) => [{ line: C(x, y, r), body: C(x, y, r), solid: C(x, y, r + .9) + C(x, y, r - .9), tone }, dot(x, y, .9, tone)];
 
-  add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
-    [6, 18].map(x => {
-      const r = (sharp, bold) => C(bold ? x + (x < 12 ? -.5 : .5) : x, 16, bold ? 3 : 3.75);
-      return [{ line: r, body: r, solid: C(x, 16, 4.65) + C(x, 16, 2.85) }, { fill: (sharp, bold) => bold ? '' : C(x, 16, .9), tone: 1 }];
-    }),
-    S((sharp, bold) => bold ? 'M6 16L9 10H15.5L11.5 16H6M18 16L14.5 5.5H17M7.5 6.5H10.5M9 6.5V10' : 'M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7));
+  {
+    /* In bold the bicycle is drawn as filled pieces 1.75 wide, so that nothing closes up. */
+    const heavy = d => ({ fill: (s, b) => b ? d : '', tone: 2 });
+    const hub = x => x < 12 ? 6.25 : 17.75;
+    add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
+      [6, 18].map(x => {
+        const r = (s, b) => b ? '' : C(x, 16, 3.75);
+        return [{ line: r, body: (s, b) => C(b ? hub(x) : x, 16, b ? 3.375 : 3.75), solid: C(x, 16, 4.65) + C(x, 16, 2.85) }, { fill: (s, b) => b ? '' : C(x, 16, .9), tone: 1 },
+          heavy(C(hub(x), 16, 5.125) + C(hub(x), 16, 3.375))];
+      }),
+      S((s, b) => b ? '' : 'M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7),
+      [[[6.25, 16], [9, 9.5]], [[6.25, 16], [11.5, 16]], [[9, 9.5], [11.5, 16]], [[9, 9.5], [15.25, 9.5]], [[15.25, 9.5], [11.5, 16]],
+        [[14.25, 6], [17.75, 16]], [[9, 9.5], [8.75, 7.5]], [[7.25, 7.25], [10.75, 7.25]], [[14.25, 6], [17, 6]]].map(([a, c]) => {
+        const len = Math.hypot(c[0] - a[0], c[1] - a[1]), x = (a[1] - c[1]) / len * .875, y = (c[0] - a[0]) / len * .875;
+        return [heavy(P([[a[0] + x, a[1] + y], [c[0] + x, c[1] + y], [c[0] - x, c[1] - y], [a[0] - x, a[1] - y]])),
+          [a, c].map(([u, v]) => ({ fill: (s, b) => b && !s ? C(u, v, .875) : '', tone: 2 }))];
+      }));
+  }
   add('motorcycle', 'motorcycle, motorbike, bike, ride, two wheeler, biker, vehicle',
     wheel(5.5, 16.25, 3.25, 2), wheel(18.5, 16.25, 3.25, 2),
     shape(Q([[3.5, 9.25], [10, 10], [11.5, 7.75], [15, 7.75], [16.25, 11], [13.5, 16.25], [9, 16.25], [7.25, 11.75]], 1)),

@@ -175,7 +175,7 @@ const kit = (() => {
     add('bracelet', 'bracelet, bangle, wrist, jewellery, band, beads, accessory', beads.map(([x, y], i) => {
       const line = (sharp, bold) => C(x, y, bold ? 1.2 : 1.65);
       return { line, body: line, solid: C(x, y, 2.35), tone: 1 + i % 2 };
-    }));
+    }), { tones: ['duotone'], body: C(12, 12, 8.25) });
   }
   item('handbag', 'handbag, bag, tote, fashion, shopping, accessory', 'M4 9.5H20L21.5 21H2.5Z', [v([4, 13], [20, 13])],
     S('M8 9V7A4 4 0 0 1 16 7V9', 2, 2));
@@ -203,9 +203,22 @@ const kit = (() => {
   add('makeup-brush', 'makeup brush, cosmetics, beauty, blush, powder, bristles',
     piece('M12.5 7.5Q14 3 20.5 3.5Q21 10 16.5 11.5Z'), more('M10.75 9.25L12.5 7.5L16.5 11.5L14.75 13.25Z'),
     S('M11.5 12.5L3.75 20.25', 2, 3));
-  item('saree', 'saree, sari, indian, dress, drape, traditional, woman',
-    'M8 8H13.5L15 12.5L17.5 21.5H4.5L8 12.5Z', [v([9.5, 16], [8.5, 21.5]), v([12, 16], [12, 21.5])],
-    piece(C(10.75, 4, 2.5)), more(C(14.25, 3.5, 1.5)), more('M8 12.5L12.5 8H15.5L20.5 19.5L16.75 20L13.75 12L9 15Z'));
+  {
+    /* The sari alone: blouse with two sleeves, flared skirt, and over them the filled pallu, which hides what runs under it. */
+    const blouse = 'M9 3H15L19 5L17.5 8L15.5 7V9.5H8.5V7L6.5 8L5 5Z', skirt = 'M8.5 9.5H15.5L20 21.5H4Z';
+    const sash = 'M8.5 10.5L13.25 3H15.75L19.75 16L17.75 16.75L14.25 7.25L10.25 12.5Z';
+    const quad = pts => P(pts, 0);
+    const pleats = quad([[8.6, 17], [9.6, 17], [9, 22.25], [8, 22.25]]) + quad([[11.5, 17], [12.5, 17], [12.5, 22.25], [11.5, 22.25]]) +
+      quad([[14.4, 17], [15.4, 17], [16, 22.25], [15, 22.25]]);
+    const blouseS = 'M12.1 2.5H8.9L4.5 5L6.4 8.75L8 8V8.75Z', sleeveS = 'M17.75 3.5L19.5 5L18.9 7.25Z';
+    const skirtS = 'M7.9 12L10.9 13.5L14.5 9L17.5 17.75L19 17.5L20.75 22.25H3.25Z';
+    const cloth = (d, solid) => ({ line: d, body: d, solid, tone: 1 });
+    add('saree', 'saree, sari, indian, dress, drape, traditional, woman',
+      cloth(blouse, blouseS + sleeveS), cloth(skirt, skirtS + pleats),
+      { line: (s, b) => (b ? ['M9.5 17L9 21.5', 'M14.5 17L15 21.5'] : ['M9 17L8.5 21.5', 'M12 17V21.5', 'M15 17L15.5 21.5']).join(''), tone: 2 },
+      { line: (s, b) => b ? '' : sash, fill: sash, solid: sash, tone: 2 },
+      { style: 'solid', tones: ['duotone'], tone: 2, solid: pleats });
+  }
   item('kurta', 'kurta, tunic, indian, traditional, men, clothes',
     'M9 2.75H15L19.5 5L21.5 16.5L18.25 17L16.75 10L18 21.25H6L7.25 10L5.75 17L2.5 16.5L4.5 5Z',
     [v([12, 3], [12, 11]), spot(12, 13.25, .7), v([9.25, 3], [12, 4.75], [14.75, 3])]);
@@ -213,5 +226,5 @@ const kit = (() => {
     'M4.5 11C3.5 5 7.5 2 12 2S20.5 5 19.5 11Q12 8 4.5 11Z',
     [curve([5, 8], [9, 7], [14, 2.75]), curve([9, 9.5], [15, 8], [18.75, 5])],
     piece('M6 11.5Q12 9.5 18 11.5V14Q18 21.75 12 21.75T6 14Z'), { fill: C(9.5, 14, 1) + C(14.5, 14, 1), tone: 2, style: 'line' },
-    { line: 'M9.5 17.75Q12 19.25 14.5 17.75', tone: 2 }, { style: 'solid', tone: 2, solid: C(9.5, 14, 1.1) + C(14.5, 14, 1.1) + band(qp([9.5, 17.75], [12, 19.5], [14.5, 17.75]), 1)() });
+    { line: 'M9.5 17.75Q12 19.25 14.5 17.75', tone: 2 }, { style: 'solid', tone: 2, solid: join(C(9.5, 14, 1.1), C(14.5, 14, 1.1), band(qp([9.5, 17.75], [12, 19.5], [14.5, 17.75]), 1)) });
 }

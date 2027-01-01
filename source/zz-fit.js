@@ -26,9 +26,7 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const names = ['glide', 'codex', 'auth0', 'devin',
-    'airplane-mode', 'clarinet', 'crescent-star', 'electric-guitar', 'fire-alarm', 'firewall', 'flammable', 'gavel', 'handcuffs', 'high-voltage',
-    'lab-burner', 'lock-combination', 'nuclear-plant', 'om', 'question', 'saxophone', 'security-camera', 'sitar', 'two-factor',
+  const names = ['glide', 'codex', 'auth0', 'devin', 'axe', 'garden-hose', 'lighter', 'mop', 'plane-landing', 'waterfall', 'whisk', 'windmill',
     ...('clouds crystal drizzle earthquake flood forest humidity iceberg lake mountain mountains rainbow snowman star-badge star-eight star-falling star-filled-half star-four star-neutron star-off star-outline-double star-plus star-rounded star-shine star-six star-twelve stars supernova thermometer thermometer-cold thermometer-hot umbrella umbrella-closed uv-index volcano water-drop water-drops weather-vane').split(' ')];
   for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .92);
 }

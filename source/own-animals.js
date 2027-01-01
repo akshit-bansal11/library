@@ -436,13 +436,21 @@ const ZOOKIT = (() => {
     d: [[9.8, 10.3, .85]],
     fat: { l: ['M1.8 14L4 14.5L6 13.3L8 14.5L10.5 13.8'] }
   });
-  draw('chameleon', 'chameleon, lizard, reptile, camouflage, colour, tropical, wild, animal', {
-    b: 'M1.5 12.5L5.5 9.5L10 2.5Q11.500 4.500 11.500 7Q19 6 19.500 11.500Q20 14.500 16 14.500L9 14.500Q4 15 1.5 12.5Z',
-    d: [[8, 9.8, 1.2]],
-    h: [E(8, 9.8, 2.6)],
-    o: ['M19 12Q23 12.500 22.500 16.500Q22 20.500 18.500 20Q16 19 16.500 17Q17.500 15.500 19.500 16.800', 'M9.500 15L8 19.500', 'M13 15L14 19.500', 'M2 20.500L14.500 20.500'],
-    fat: { h: [], d: [[8, 10, 1.4]], o: ['M19 12Q23 12.500 22.500 16.500Q22 20.500 17 20', 'M9.500 15L8 20', 'M13 15L14 20', 'M2 20.500L14.500 20.500'] }
-  });
+  {
+    /* side view on a branch, facing left; the tail is a true spiral hanging behind */
+    const E2 = E(8, 11.25, 1.8);
+    const spiral = turns => Array.from({ length: turns * 16 + 1 }, (_, i) => {
+      const t = i / (turns * 16), a = (-90 + turns * 360 * t) * Math.PI / 180, r = 4 - (turns > 1 ? 3 : 2.5) * t;
+      return `${i ? 'L' : 'M'}${+(18.25 + r * Math.cos(a)).toFixed(2)} ${+(18.2 + r * Math.sin(a)).toFixed(2)}`;
+    }).join('');
+    const body = 'M2 13L4.750 9.500C5.500 6.500 7.500 5 9.250 5.500C10.750 6 11 7.500 11.250 8.750C15 7 20 8.500 20 12C20 13.500 19 14 17.500 14.500Q16.500 15.500 15 15.500L9 15.500C6 15.500 3 15 2 13Z';
+    const legs = ['M8.500 15.500L7.500 19.500L9 21', 'M13 15.500L12 19.500L13.500 21'];
+    draw('chameleon', 'chameleon, lizard, reptile, camouflage, colour, tropical, wild, animal', {
+      b: body, h: [E2], d: [[8, 11.25, .7]],
+      o: [spiral(1.5), ...legs, 'M2 19.500L13.500 19.500'],
+      fat: { h: [], d: [[8, 11.25, 1.3]], o: [spiral(1), ...legs, 'M2 19.500L13.500 19.500'] }
+    });
+  }
   draw('skunk', 'skunk, stink, smell, spray, stripe, wild, animal, black and white', {
     b: 'M1.5 17.5Q2.5 15 5.5 14L6.5 11.5Q8.5 11.5 9 13.5Q11 13 12 13.5Q9.5 4 16 2Q23 1.5 22.5 9Q22 13 19.5 14.5Q21 17 19 19L19 22L16.5 22L15.5 20L11 20L10.5 22L8 22L7.8 19.5Q4 19.5 1.5 17.5Z',
     h: ['M7 14.8Q10.5 16.2 13 15.8Q16.5 15 14.5 9.5Q13.5 4.5 20 5Q17 7 18 10Q20 16.5 15 18Q10.5 19 7 14.8Z'],
