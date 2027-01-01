@@ -55,7 +55,7 @@
   {
     const outer = (s, bold) => poly(5, 12, 12.800, s ? 9.800 : 11, .55)(s), middle = (s, bold) => bold ? '' : poly(5, 12, 12.800, 4.500, .52, .4)(s);
     add('star-outline-double', `${kinds}, double, outline, frame`, [
-      { line: outer, body: outer, solid: outer, cuts: [{ d: poly(5, 12, 12.800, 8, .55) }] },
+      { line: outer, body: outer, solid: poly(5, 12, 12.800, 11, .55), cuts: [{ d: poly(5, 12, 12.800, 8, .55) }] },
       { line: middle, fill: (s, bold) => bold ? poly(5, 12, 13, 3.400, .55, .4)(s) : '', solid: poly(5, 12, 12.800, 4.800, .52, .4), tone: 2 }
     ]);
   }
@@ -85,8 +85,9 @@
     const pts = [[12, 1.500], [14.200, 9.800], [21, 12], [14.200, 14.200], [12, 22.500], [9.800, 14.200], [3, 12], [9.800, 9.800]];
     add('star-north', 'north, star, pole, polaris, guide, compass', [
       ...[0].flatMap(() => {
-        const at = (sharp) => sharp ? pts.map(p => p.map(v => n(12 + (v - 12) * .8))) : pts;
-        return halved((s) => P(at(s), s ? 0 : .6), (s) => P(at(s).slice(0, 5), s ? 0 : .6));
+        /* sharp: the long tips are blunted, their mitre would leave the frame */
+        const at = (sharp) => sharp ? pts.map(([x, y]) => x === 12 ? [x, y, 2.500] : [x, y]) : pts;
+        return halved((s) => P(at(s), s ? .01 : .6), (s) => P(at(s).slice(0, 5), s ? .01 : .6));
       }),
       S(rays(4, 6.800, 8.800, Math.PI / 4), 1.500)
     ]);

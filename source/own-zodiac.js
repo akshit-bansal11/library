@@ -127,10 +127,11 @@
   {
     /* a jug drawn upright, then tipped so that its mouth points down to the left */
     const tip = (u, v) => [n(14.500 - .574 * u + .819 * v), n(8.500 - .819 * u - .574 * v)];
-    const jug = (sharp) => P([[-3, -8], [3, -8], [2, -6.500], [2, -4.500], [5.500, -1], [5.500, 2.500], [3, 6.500], [-3, 6.500], [-5.500, 2.500], [-5.500, -1], [-2, -4.500], [-2, -6.500]].map(([u, v]) => tip(u, v)), sharp ? 0 : 1.800);
-    const handle = P([[-2.500, -5.500], [-7, -4.500], [-5.800, -.500]].map(([u, v]) => tip(u, v)), 2.500, false);
+    const jug = (sharp) => P([[-2, -8], [2, -8], [1.700, -4], [5, -2.500], [6, 1.500], [2.800, 6.500], [-2.800, 6.500], [-6, 1.500], [-5, -2.500], [-1.700, -4]].map(([u, v]) => tip(u, v)), sharp ? 0 : 1.800);
+    const handle = P([[-1.800, -6.500], [-7.500, -5.500], [-5.500, -1.500]].map(([u, v]) => tip(u, v)), 2.500, false);
+    const rim = (v, w) => L(tip(-w, v), tip(w, v));
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(handle, 1.600),
+      O(jug), S(handle, 1.600), S(rim(-8, 3.600) + rim(7, 3.200), 1.800),
       S('M6.500 14C4 15.500 6.500 17 4.500 18.500S4 20.500 4.500 21.500M10 16C8.500 17.500 11.500 18.500 10 21.500', 1.800)
     ]);
   }
