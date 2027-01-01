@@ -13,7 +13,9 @@
     const stripes = 'M4.2 9.45H21.6V10.35H4.2ZM4.1 11.55H22V12.45H4.1ZM4.2 13.65H21.6V14.55H4.2Z';
     const lower = 'M4.4 14.6H21.6C20.4 18.3 17.3 20.95 13 20.95C8.8 20.95 5.6 18.3 4.4 14.6Z';
     icon({ name: 'eclipse-ide', src: 'own', keys: 'eclipse, ide, development, code, editor, java, software, logo', parts: [
-      ...shape((s,b) => C(13,12,b ? 8.55 : 8.2), disc + 'M4.55 9.2H21.45V10.3H4.55ZM4.2 11.45H21.8V12.55H4.2ZM4.6 13.7H21.4V14.8H4.6Z', { tone: 2 }),
+      { style: 'line', line: (s,b) => C(13,12,b ? 8.55 : 8.2), body: (s,b) => C(13,12,b ? 8.55 : 8.2), tone: 2 },
+      { style: 'solid', tones: ['normal'], solid: disc + 'M4.55 9.2H21.45V10.3H4.55ZM4.2 11.45H21.8V12.55H4.2ZM4.6 13.7H21.4V14.8H4.6Z', tone: 2 },
+      { style: 'solid', tones: ['duotone'], solid: disc + 'M4.55 9.2H21.45V10.3H4.55ZM4.2 11.45H21.8V12.55H4.2ZM4.6 13.7H21.4V14.8H4.6Z', tone: 1 },
       ...shape((s,b) => 'M11.45 3.45C6.45 3.45 2.8 7.15 2.8 12S6.45 20.55 11.45 20.55C7.15 19.85 4.35 16.25 4.35 12S7.15 4.15 11.45 3.45Z', crescent, { tone: 1 }),
       { style: 'line', line: (s,b) => b ? 'M5 9.6H21M5 14.4H21' : 'M4.5 9.35H21M4.3 12H21.2M4.5 14.65H21', body: stripes, tone: 2 },
       { style: 'solid', tones: ['duotone'], solid: lower + stripes, tone: 2 },
@@ -39,7 +41,7 @@
     icon({ name: 'elementor', src: 'own', keys: 'website, page builder, web design, wordpress, elementor, editor, logo', parts: [
       { style: 'line', line: (s,b) => C(12,12,b ? 9.1 : 9.3), body: (s,b) => C(12,12,b ? 9.1 : 9.3), tone: 2 },
       { style: 'line', fill: e, tone: 1 },
-      { style: 'solid', solid: circle + e, tone: 2 },
+      { style: 'solid', solid: circle + e, tone: 1 },
       { style: 'solid', tone: 2, tones: ['duotone'], solid: e }
     ] });
   }

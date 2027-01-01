@@ -69,9 +69,8 @@
     const shine = box(8.3, 11.7, 9.1, 19.65, .4);
     add('homebrew', 'homebrew, brew, package manager, macos, beer, mug', [
       { line: mug, body: mug, solid: mug + shine },
-      { tone: 2, line: (s, b) => b ? '' : fit(hop, .92, 11.2, 6.5), fill: (s, b) => b ? hop : '', body: hop, solid: hop },
-      { line: 'M15.5 12.4L16.5 12.4Q17.5 12.5 17.5 13.5L17.5 17.25Q17.45 18.3 16.4 18.35L15.5 18.35', solid: grip },
-      { tone: 2, style: 'line', line: (s, b) => b ? '' : 'M10 12.75L10 18.5M12.4 12.75L12.4 18.5' }
+      { tone: 2, fill: hop, body: hop, solid: hop },
+      { line: 'M15.5 12.4L16.5 12.4Q17.5 12.5 17.5 13.5L17.5 17.25Q17.45 18.3 16.4 18.35L15.5 18.35', solid: grip }
     ]);
   }
 }

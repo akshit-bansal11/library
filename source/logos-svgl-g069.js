@@ -11,11 +11,11 @@
     const flap = 'M4.1 11.95L14.05 5.6Q15.5 4.4 14.2 3L19.75 6.6L6.2 15.2Z';
     const rim = fit('M3.05 8.9Q3.1 8.05 3.75 7.6L10.75 3.05Q12.55 1.95 14.3 3.05L21.3 7.6Q22 8.1 22 8.9L22 18.2Q21.9 21.4 18.7 21.45L11 21.45Q8.85 21.35 8.8 19.25Q8.8 17.95 9.75 17.45L12.5 15.7L3.8 10.2Q3.1 9.75 3.05 8.9Z', .93);
     add('microsoft-outlook', 'outlook, microsoft, email, calendar, mail, envelope', [
-      { line: rim, body: rim, solid: back },
+      { line: rim, body: rim, solid: back, cuts: [{ d: flap }] },
       { style: 'line', tone: 2, line: fit('M4.1 11.95L17.75 3.3M12.5 15.7L22 9.9', .88) },
       { style: 'line', line: tile },
       { style: 'line', tone: 2, line: C(6.72, 15.9, 1.95) },
-      { style: 'solid', solid: body }, { style: 'solid', tone: 2, solid: flap },
+      { style: 'solid', solid: body }, { style: 'solid', tones: ['duotone'], tone: 2, solid: flap },
       { style: 'solid', tone: 2, solid: s => tile(s) + oh }
     ]);
   }

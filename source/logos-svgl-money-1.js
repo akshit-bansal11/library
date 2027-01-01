@@ -147,9 +147,9 @@
     icon({
       name: 'dingocoin', src: 'own', keys: 'dingocoin, dingo, dog, coin, cryptocurrency, crypto, currency, finance, logo',
       parts: [
-        { tone: 1, line: rim, body: rim, solid: ring },
+        { tone: 1, line: (s, b) => b ? '' : rim(s, b), body: rim, solid: ring },
         { tone: 1, line: head, body: head, solid: head + muzzle + eyes + chest },
-        { style: 'line', tone: 2, line: muzzle },
+        { style: 'line', tone: 2, line: (s, b) => b ? '' : muzzle },
         { style: 'line', tone: 2, line: (s, b) => b ? '' : eyes, fill: (s, b) => b ? eyes : '' },
         { style: 'line', tone: 2, fill: nose },
         { style: 'line', tone: 2, line: chest, fill: chest },
