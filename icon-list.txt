@@ -744,6 +744,7 @@ bagel|Food|O
 pretzel|Food|O
 pancakes|Food|O
 waffle|Food|O
+omelette|Food|O
 cereal|Food|O
 honey|Food|O
 jam|Food|O
@@ -786,6 +787,7 @@ snake|Animals: wild|O
 lizard|Animals: wild|O
 crocodile|Animals: wild|O
 chameleon|Animals: wild|O
+skunk|Animals: wild|O
 frog|Animals: wild|O
 dinosaur|Animals: wild|O
 cake|Sweets and drinks|O

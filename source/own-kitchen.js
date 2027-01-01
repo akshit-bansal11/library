@@ -46,8 +46,8 @@
     l: ['M9 11L8.3 16']
   });
   draw('whisk', 'whisk, beater, baking, mix, egg, cooking, utensil, kitchen', {
-    b: turn('M10.3 16L13.7 16L14 21.3Q14 22.5 12 22.5Q10 22.5 10 21.3Z'),
-    o: [turn('M12 15.5C3.5 13 4 2 12 2C20 2 20.5 13 12 15.5'), turn('M12 15.5C8 11 8.5 5.5 12 5.5C15.5 5.5 16 11 12 15.5')]
+    b: 'M10.3 15.5L13.7 15.5L14 20.5Q14 22.3 12 22.3Q10 22.3 10 20.5Z',
+    o: ['M12 15C8 12.5 5 10.5 5 7C5 .3 19 .3 19 7C19 10.5 16 12.5 12 15', 'M12 15C8 11 8.5 3 12 2C15.5 3 16 11 12 15']
   });
   draw('spatula', 'spatula, turner, flipper, cook, fry, utensil, grill, kitchen', {
     b: turn('M7.5 2L16.5 2L15.5 11L8.5 11Z'),

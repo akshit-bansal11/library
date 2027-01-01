@@ -88,17 +88,23 @@ const ZOOKIT = (() => {
     /* A lone acute tip needs more room than the rest of its drawing: pull in the tip only. */
     const blunt = 'bird dolphin jam kangaroo llama pigeon'.split(' ').includes(name);
     const clamp = v => Math.min(20.6, Math.max(3.4, v));
-    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(blunt ? { ...spec, b: map(spec.b, (x, y) => [clamp(x), clamp(y)]), ...(spec.x && { x: spec.x.map(p => map(p, (x, y) => [clamp(x), clamp(y)])) }) } : spec, 'dinosaur shrimp'.split(' ').includes(name) ? .91 : POINTED.includes(name) ? .95 : 1);
-    const dots = (bold, extra = 0) => d.map(([cx, cy, r]) => C(cx, cy, n(r + extra + (bold ? .15 : 0)))).join('');
-    const cuts = (sharp, bold) => dots(bold) + h.join('') + l.map(p => thick(p, bold ? 1.2 : 1, sharp)).join('');
+    const { fat, ...base } = spec;
+    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(blunt ? { ...spec, b: map(spec.b, (x, y) => [clamp(x), clamp(y)]), ...(spec.x && { x: spec.x.map(p => map(p, (x, y) => [clamp(x), clamp(y)])) }) } : base, 'dinosaur shrimp'.split(' ').includes(name) ? .91 : POINTED.includes(name) ? .95 : 1);
+    /* fat: lines, holes, dots or legs drawn differently in bold, where the fine ones would run together. */
+    const heavy = { l, h, d, o, ...fat };
+    const dots = (bold, extra = 0) => (bold ? heavy.d : d).map(([cx, cy, r]) => C(cx, cy, n(r + extra + (bold ? .15 : 0)))).join('');
+    const cuts = (sharp, bold) => dots(bold) + (bold ? heavy.h : h).join('') + (bold ? heavy.l : l).map(p => thick(p, bold ? 1.2 : 1, sharp)).join('');
     const parts = [];
     if (b) parts.push({ line: b, body: b, solid: (s, w) => b + cuts(s, w) });
-    if (l.length || h.length) parts.push({ line: l.join('') + h.join('') });
+    if (l.length || h.length) parts.push({ line: (sharp, bold) => (bold ? heavy.l : l).join('') + (bold ? heavy.h : h).join('') });
     if (d.length) parts.push({ style: 'line', fill: (s, w) => dots(w) });
     if (b && (l.length || h.length || d.length)) parts.push({ tone: 2, tones: ['duotone'], style: 'solid', solid: cuts });
     if (t) parts.push({ tone: 2, tones: ['duotone'], style: 'solid', solid: t });
     for (const p of x) parts.push({ tone: 2, line: p, body: p, solid: p });
-    for (const [list, tone] of [[o, 2], [s, 1]]) for (const p of list) parts.push({ tone, line: p, solid: (sharp, w) => thick(p, w ? 2.4 : 2, sharp) });
+    for (const [list, tone] of [[o, 2], [s, 1]]) list.forEach((p, i) => {
+      const at = bold => bold && list === o ? heavy.o[i] || '' : p;
+      parts.push({ tone, line: (sharp, bold) => at(bold), solid: (sharp, bold) => at(bold) && thick(at(bold), bold ? 2.4 : 2, sharp) });
+    });
     icon({ name, src: 'own', keys, parts });
   };
   return { draw, mir, rot, E, thick, map };
@@ -133,9 +139,10 @@ const ZOOKIT = (() => {
     o: ['M18.3 20.2Q22 19.5 21.5 15Q21 12.5 19 13']
   });
   draw('hamster', 'hamster, pet, rodent, animal, cheeks, furry, cage, small', {
-    b: 'M6.5 6.2C3.5 5.8 4 2.5 6.6 2.7Q8.6 2.8 9.2 4.4Q12 3.6 14.8 4.4Q15.4 2.8 17.4 2.7C20 2.5 20.5 5.8 17.5 6.2Q21.5 10.5 21.5 15.5Q21.5 21.5 12 21.5Q2.5 21.5 2.5 15.5Q2.5 10.5 6.5 6.2Z',
-    d: [[8.4, 9.5, 1], [15.6, 9.5, 1], [12, 11.8, .9]],
-    l: ['M12 13.6V14.4', 'M7.6 18.8Q7.6 16 10.8 16.6', mir('M7.6 18.8Q7.6 16 10.8 16.6'), 'M5 13Q7.5 12 9.5 13.8', mir('M5 13Q7.5 12 9.5 13.8')]
+    b: 'M6.5 5.5C4 5 4 2 6.8 2Q8.8 2 9.3 3.8Q12 3 14.7 3.8Q15.2 2 17.2 2C20 2 20 5 17.5 5.5Q19.5 8 19.2 11Q22.3 14 21.5 17.5Q20 21.8 12 21.8Q4 21.8 2.5 17.5Q1.7 14 4.8 11Q4.5 8 6.5 5.5Z',
+    d: [[8.8, 8.5, 1.1], [15.2, 8.5, 1.1], [12, 11.2, .9]],
+    h: ['M12 13.8Q15 16.5 12 20Q9 16.5 12 13.8Z'],
+    l: ['M5.5 15Q6.5 18 9.8 17.3', mir('M5.5 15Q6.5 18 9.8 17.3')]
   });
   draw('mouse-animal', 'mouse, rat, rodent, animal, tail, pest, mice, pet', {
     b: 'M2 15.5Q4.5 11.5 8 10.5C6 3.5 16 3.5 14 10.2Q19.5 12 19.5 18L5.5 18Q2.5 17.8 2 15.5Z',
@@ -195,9 +202,9 @@ const ZOOKIT = (() => {
   });
   const longEar = 'M6.6 3.8Q8.3 5.5 9.2 8';
   draw('donkey', 'donkey, mule, ass, animal, farm, long ears, burro, face', {
-    b: 'M8.3 9L5 3Q4.5 1.4 6.5 2Q9.8 3.8 10.5 8Q12 7.5 13.5 8Q14.2 3.8 17.5 2Q19.5 1.4 19 3L15.7 9Q17 11 16.6 15Q18.3 17.3 17.2 19.8Q15.8 22 12 22Q8.2 22 6.8 19.8Q5.7 17.3 7.4 15Q7 11 8.3 9Z',
-    l: [longEar, mir(longEar), 'M8.7 15.6Q12 14 15.3 15.6'],
-    d: [[10, 11.8, .95], [14, 11.8, .95], [10, 18.6, .95], [14, 18.6, .95]]
+    b: 'M1.5 12L5.5 8L4.5 1.5Q7.8 2.5 8.3 7L10.5 2Q13 4.5 10.8 8.5L12.5 11.5L19 11.5Q21.5 12 21 16L20.8 22L18.3 22L17.5 17.5L13 17.5L12.5 22L10 22L9.3 15.5L8.3 12.5L5 14.5Q2.5 15.5 1.5 13.5Z',
+    d: [[6.6, 10, .8]],
+    o: ['M21 12.5Q23 14.5 22.3 18.5']
   });
   draw('chicken', 'chicken, hen, poultry, bird, farm, animal, egg, coop', {
     b: 'M3 9L5.5 7.8Q5.8 4.6 8.5 4.6Q11.2 5 11.2 9Q13 11.5 16 10.2L20.8 5.8Q23 13 18 16.5Q14 19.5 10 17.6Q6 15.5 6 11L5.6 10.4Z',
@@ -306,7 +313,8 @@ const ZOOKIT = (() => {
     b: 'M5.8 9Q6.5 3 12 3Q17.5 3 18.2 9C23 8 23.5 16 18.5 15Q17 21.5 12 21.5Q7 21.5 5.5 15C.5 16 1 8 5.8 9Z',
     h: ['M12 8.5Q13 6.8 15 7.2Q17.2 8 16.5 11Q18 13.5 16.8 16.5Q15.5 19.5 12 19.5Q8.5 19.5 7.2 16.5Q6 13.5 7.5 11Q6.8 8 9 7.2Q11 6.8 12 8.5Z'],
     d: [...eyes(9.8, 10.8, 1), ...eyes(10.9, 14.3, .55)],
-    l: ['M9.8 16.5Q12 18 14.2 16.5', 'M5.8 10.5Q4 11 4.8 13', mir('M5.8 10.5Q4 11 4.8 13')]
+    l: ['M9.8 16.5Q12 18 14.2 16.5', 'M5.8 10.5Q4 11 4.8 13', mir('M5.8 10.5Q4 11 4.8 13')],
+    fat: { h: [], d: eyes(9.5, 12, 1.1), l: ['M7 11Q7.5 7.5 9.8 7.8Q11.3 8 12 9.5Q12.7 8 14.2 7.8Q16.5 7.5 17 11', 'M9.5 16.5Q12 18.3 14.5 16.5'] }
   });
   draw('gorilla', 'gorilla, ape, primate, silverback, jungle, wild, zoo, animal', {
     b: 'M12 2Q17 2.5 18 7.5Q21.5 8 22 13L22 21.8L17.5 21.8L17 16Q15.5 18.5 12 18.5Q8.5 18.5 7 16L6.5 21.8L2 21.8L2 13Q2.5 8 6 7.5Q7 2.5 12 2Z',
@@ -341,9 +349,9 @@ const ZOOKIT = (() => {
     d: [...eyes(8.3, 11.8, 1), [12, 19.2, 1.25]]
   });
   draw('wolf', 'wolf, husky, wild, forest, pack, animal, predator, howl', {
-    b: 'M4 2L9 6.5Q12 5.5 15 6.5L20 2L20.5 10L23 13.5L19.5 14L20.5 17.5L16 17.5L12 22L8 17.5L3.5 17.5L4.5 14L1 13.5L3.5 10Z',
-    l: ['M7 10.5L10.3 12', 'M17 10.5L13.7 12', 'M12 7.5L12 10'],
-    h: ['M9.8 17L14.2 17L12 19.5Z']
+    b: 'M4 22L5.5 16Q6 12.5 8 10.5L4 6L10.5 7.5Q12 6.5 13.5 6L17.5 2L20.5 4L16.5 8.5L21 8L19.5 11Q16.5 11.5 15.5 13Q14.5 15.5 18 17.5L15.5 18.5L17.5 22Z',
+    l: ['M10.8 10.8L13.5 9.5'],
+    d: [[18.6, 4, 1]]
   });
   const antler = 'M9.5 9Q5.5 8 5 2', tine = 'M6 6.3L2.5 5';
   draw('deer', 'deer, stag, antlers, reindeer, forest, wild, buck, animal', {
@@ -423,15 +431,21 @@ const ZOOKIT = (() => {
     o: ['M10 9L6 8.5L5 5.5', 'M14.5 9L18.5 8.5L19.5 5.5', 'M10.3 14.5L6.5 16L5.5 19', 'M14.3 14.5L18 14.5L20 16.5']
   });
   draw('crocodile', 'crocodile, alligator, reptile, swamp, river, jaws, wild, animal', {
-    b: 'M2.3 11Q2.3 8.5 4.5 8.5L7 8.7Q7.5 4.8 10 5.3Q11.5 5.8 11.8 7.5L13.5 5.5L15 8L16.8 5.8L18 8.5Q20 8.5 21.5 4.5Q22.5 14 18.5 16.3L19 20.5L16 20.5L15 17.3L10 17.3L9 20.5L6 20.5L6.5 17L3.5 16.5Q2.3 16 2.3 14Z',
-    l: ['M2.8 12.8L4.5 11.6L6 13.6L7.5 11.6L9 13.6L11.5 12.5'],
-    d: [[9.6, 8.5, .9]]
+    b: 'M1.5 12.5Q1.5 11 3 11L7.5 10.5Q7.5 7.5 10 7.5Q11.8 7.8 12 9.5L13.5 8L14.5 10L16 8.5L17 10.5L18.5 10Q21.5 12 22.5 8.5Q23.5 16 18.5 16.5L19.5 20L16.5 20L15.5 17.5L11 17.5L10.5 20L7.5 20L7.8 17L3 17Q1.5 17 1.5 15.5Z',
+    l: ['M1.8 14L3.5 13L5 15L6.5 13L8 15L10.5 13.5'],
+    d: [[9.8, 10.3, .85]],
+    fat: { l: ['M1.8 14L4 14.5L6 13.3L8 14.5L10.5 13.8'] }
   });
   draw('chameleon', 'chameleon, lizard, reptile, camouflage, colour, tropical, wild, animal', {
-    b: 'M2 11Q4 9 6 6Q9 3.5 10 8Q14 6.5 18 9Q21.5 11.5 21 16Q19.5 20 16 18Q14.5 15.5 17 14.5Q18.5 14.5 18 16Q19.5 14 17 12.8Q14 13.5 10 13.5Q6 14 2 11Z',
-    h: [E(7.3, 9.3, 1.9)],
-    d: [[7.3, 9.3, .75]],
-    o: ['M10.5 14.5L9.5 18', 'M13.5 14.5L14.5 18', 'M2 19.5L22 19.5']
+    b: 'M1.5 11.5Q4 10 5.5 7Q9.5 1.5 11.5 6Q18.5 5 19.5 11Q20.5 14.5 16 14.5L9 14.5Q4 14.5 1.5 11.5Z',
+    d: [[7.8, 9.3, 1.3]],
+    o: ['M19 12.5Q23 14.5 21.5 18Q19.5 21 17.5 19Q16.5 16.5 19 16.5', 'M9.5 15L8.5 19.5', 'M13.5 15L14.5 19.5', 'M2 20.5L14.5 20.5'],
+    fat: { d: [[7.8, 9.5, 1.4]], o: ['M19 12.5Q23 14.5 21.5 18Q19.5 21 17 19', 'M9.5 15L8.5 20', 'M13.5 15L14.5 20', 'M2 20.5L14.5 20.5'] }
+  });
+  draw('skunk', 'skunk, stink, smell, spray, stripe, wild, animal, black and white', {
+    b: 'M1.5 17.5Q2.5 15 5.5 14L6.5 11.5Q8.5 11.5 9 13.5Q11 13 12 13.5Q9.5 4 16 2Q23 1.5 22.5 9Q22 13 19.5 14.5Q21 17 19 19L19 22L16.5 22L15.5 20L11 20L10.5 22L8 22L7.8 19.5Q4 19.5 1.5 17.5Z',
+    h: ['M7 14.8Q10.5 16.2 13 15.8Q16.5 15 14.5 9.5Q13.5 4.5 20 5Q17 7 18 10Q20 16.5 15 18Q10.5 19 7 14.8Z'],
+    d: [[5, 16.3, .75]]
   });
   draw('frog', 'frog, toad, amphibian, pond, jump, green, wild, animal', {
     b: 'M7.5 3Q10.5 3 11 6Q12 5.8 13 6Q13.5 3 16.5 3Q20 3.5 19.5 8Q22.5 11 22 15Q20.5 20.5 12 20.5Q3.5 20.5 2 15Q1.5 11 4.5 8Q4 3.5 7.5 3Z',
