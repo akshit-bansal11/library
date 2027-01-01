@@ -1,7 +1,7 @@
 """Build icons/index.html and each icon's SVG files. Standard library and an installed Chrome; same input, same output.
 
 Usage: python tools/build.py [name ...|all]
-       python tools/build.py --selftest [name ...|all]
+       python tools/build.py --selftest [--lost] [name ...|all]
        python tools/build.py --shard index count
 """
 import html
@@ -99,9 +99,11 @@ def export():
 
 def selftest(names):
     """The page's own checks, per-icon ones for the named icons (all without names); fails unless it says PASS."""
+    lost = "&lost" if "--lost" in names else ""
+    names = [name for name in names if name != "--lost"]
     only = "" if names in ([], ["all"]) else "=" + ",".join(names)
     start = time.monotonic()
-    dom = run_chrome(PAGE.as_uri() + "?selftest" + only, "--dump-dom", "--virtual-time-budget=600000", "--window-size=1600,1000")
+    dom = run_chrome(PAGE.as_uri() + "?selftest" + only + lost, "--dump-dom", "--virtual-time-budget=600000", "--window-size=1600,1000")
     block = re.search(r'<pre id="selftest">(.*?)</pre>', dom, re.S)
     verdict = html.unescape(block[1]) if block else "selftest did not finish"
     print(verdict)
