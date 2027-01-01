@@ -90,14 +90,14 @@
   {
     const scr = rc(2, 3, 22, 17, 2.5);
     const sheen = s => S([[6, 13.5], [11, 6.5]], 2.25)(s) + S([[10, 13.5], [13, 9.3]], 1)(s);
-    const stem = s => L([12, s ? 17 : 18], [12, 20.5]);
+    const stem = s => P([[11, 17, 0], [13, 17, 0], [13, 21], [11, 21]], s ? 0 : .75);
     icon({
       name: 'monitor-plain', does: 'The screen lights and a sheen runs across it, then it rests', src: 'own',
       keys: 'screen, display, second screen, computer, external display, blank screen, desktop, monitor',
       act: 900,
       parts: [
         shell(scr, [{ extra: true, d: sheen, move: 'sheen' }]),
-        { tone: 3, line: L([12, 17], [12, 20.5]), solid: stem, width: 2 },
+        { tone: 3, style: 'line', line: L([12, 17], [12, 20.5]) }, { tone: 3, style: 'solid', solid: stem },
         bar(L([7.5, 21], [16.5, 21])),
         { extra: true, style: 'line', move: 'light', fill: rc(4.75, 5.75, 19.25, 14.25, 1) },
         { extra: true, tone: 2, style: 'line', move: 'sheen', line: L([6, 13.5], [11, 6.5]) + L([10, 13.5], [13, 9.3]) }
@@ -328,9 +328,9 @@
     });
   }
   {
-    const body = s => s ? 'M6 8.5H18V17.5H6Z' : 'M6 8.5H18V13A4.5 4.5 0 0 1 13.5 17.5H10.5A4.5 4.5 0 0 1 6 13Z';
-    const prong = x => s => P([[x - 1.25, 2.25], [x + 1.25, 2.25], [x + 1.25, 8.5, 0], [x - 1.25, 8.5, 0]], s ? 0 : 1.25);
-    const cord = s => P([[10.75, 17.5, 0], [13.25, 17.5, 0], [13.25, 22], [10.75, 22]], s ? 0 : 1.25);
+    const body = s => s ? 'M6 7.75H18V16H6Z' : 'M6 7.75H18V11.5A4.5 4.5 0 0 1 13.5 16H10.5A4.5 4.5 0 0 1 6 11.5Z';
+    const prong = x => s => P([[x - 1.25, 2.25], [x + 1.25, 2.25], [x + 1.25, 7.75, 0], [x - 1.25, 7.75, 0]], s ? 0 : 1.25);
+    const cord = s => P([[10.75, 16, 0], [13.25, 16, 0], [13.25, 22], [10.75, 22]], s ? 0 : 1.25);
     icon({
       name: 'plug-upright', does: 'The prongs push up into the socket and a small pulse runs down the cable', src: 'Lucide plug, redrawn',
       keys: 'plug, connect, integration, driver, add-on, power cord, extension, app link',
@@ -338,15 +338,15 @@
       parts: [
         { move: 'push', parts: [
           shell(body),
-          ...[9, 15].map(x => ({ tone: 2, line: L([x, 3], [x, 8.5]), solid: prong(x) }))
+          ...[9, 15].map(x => ({ tone: 2, line: L([x, 3], [x, 7.75]), solid: prong(x) }))
         ] },
-        { tone: 3, move: 'cord', pivot: [12, 21.5], line: L([12, 17.5], [12, 21.5]), solid: cord },
-        { extra: true, tone: 2, move: 'pulse', fill: dot(12, 18.5, 1.9) }
+        { tone: 3, move: 'cord', pivot: [12, 21.5], line: L([12, 16], [12, 21.5]), solid: cord },
+        { extra: true, tone: 2, move: 'pulse', fill: dot(12, 17.25, 1.9) }
       ],
       moves: {
         push: [[0, {}, 'io'], [140, { y: .75 }, 'in'], [260, { y: -1 }], [430, { y: -1 }, 'io'], [560, {}], [800, {}]],
-        cord: [[0, {}, 'io'], [140, { sy: .8125 }, 'in'], [260, { sy: 1.25 }], [430, { sy: 1.25 }, 'io'], [560, {}], [800, {}]],
-        pulse: [[0, hid], [300, { o: 0, y: .5 }], [340, { o: 1, y: .8 }], [560, { o: 1, y: 3 }], [630, { o: 0, y: 3 }], [800, hid]]
+        cord: [[0, {}, 'io'], [140, { sy: .864 }, 'in'], [260, { sy: 1.182 }], [430, { sy: 1.182 }, 'io'], [560, {}], [800, {}]],
+        pulse: [[0, hid], [300, { o: 0, y: .5 }], [340, { o: 1, y: .8 }], [560, { o: 1, y: 3.25 }], [630, { o: 0, y: 3.25 }], [800, hid]]
       }
     });
   }
@@ -401,7 +401,7 @@
     const ring = C(12, 12, 9.5);
     const dots = [7.25, 12, 16.75].map((x, i) => {
       const m = { move: 'd' + i, pivot: [x, 12] }, cut = dot(x, 12, 1.6);
-      return { cut: { d: cut, ...m }, leaves: [{ tone: 2, style: 'line', fill: dot(x, 12, 1.35), ...m }, { tone: 2, tones: DUO, solid: cut, ...m }] };
+      return { cut: { d: cut, ...m }, leaves: [{ tone: 2, style: 'line', fill: (s, b) => dot(x, 12, b ? 1.6 : 1.35)(s), ...m }, { tone: 2, tones: DUO, solid: cut, ...m }] };
     });
     const seek = t => [[0, {}, 'io'], [100, { o: .2 }], [t, { o: .2 }, 'out'], [t + 90, { s: 1.45 }, 'io'], [t + 220, {}], [900, {}]];
     icon({
@@ -780,9 +780,9 @@
     });
   }
   {
-    const open = pl([[10.5, 14.5], [3, 14.5], [3, 4], [18.5, 4], [18.5, 7.25]], 1.5);
-    const face = pl([[3, 4], [18.5, 4], [18.5, 8.5], [12, 8.5], [12, 14.5], [3, 14.5]], 1, true);
-    const full = pl([[2.5, 3.5], [19, 3.5], [19, 8.75], [13, 8.75], [13, 15], [2.5, 15]], 1.25, true);
+    const open = pl([[10.5, 14.5], [4.5, 14.5], [4.5, 4], [18.5, 4], [18.5, 7.25]], 1.5);
+    const face = pl([[4.5, 4], [18.5, 4], [18.5, 8.5], [12, 8.5], [12, 14.5], [4.5, 14.5]], 1, true);
+    const full = pl([[4, 3.5], [19, 3.5], [19, 8.75], [13, 8.75], [13, 15], [4, 15]], 1.25, true);
     const key = S([[18, 17.25], [18, 19.5]], 1.75);
     const sh = 'M15.75 15V13.25a2.25 2.25 0 0 1 4.5 0V15';
     icon({
