@@ -173,7 +173,7 @@
     body('M12 17C12 13.5 14 11.5 16.75 11.5C19.5 11.5 21.5 13.5 21.5 17Z', { tone: 2, grow: .8 }), body(box(16, 17, 18.5, 21.5, 1), { tone: 2, grow: .8 }),
     stem('M3 21.5H21', 1.5, 1));
   {
-    const rays = ring(7, 10, 9, 7.75, -90);
+    const rays = ring(7, 10, 9, 7.25, -90);
     nat('dandelion', 'dandelion, seed head, blow, wish, wind, weed, flower, spring',
       stem(rays.map(([x, y]) => L([n(10 + (x - 10) * .6), n(9 + (y - 9) * .6)], [x, y])).join(''), 1, 1), body(C(10, 9, 4.25), { tone: 2, grow: .5 }), { tone: 2, fill: rays.map(([x, y]) => C(x, y, 1.15)).join('') },
       stem('M10 11Q10.5 17 12.75 21.5', 2), { fill: C(19.5, 5, 1.15) + C(20.5, 11.5, 1.15), tone: 2 });

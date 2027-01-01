@@ -3,7 +3,7 @@ function nat(name, keys, ...parts) {
   /* Drawings whose stroke reaches past the grid: their paths are scaled down a little about the centre. */
   const tight = ('coconut dragon-fruit durian mango melon pineapple pomegranate strawberry watermelon-slice bouquet hibiscus lavender lily lotus orchid petal poppy rose tulip ' +
     'artichoke asparagus beetroot broccoli carrot celery garlic leek lettuce okra onion radish spinach spring-onion turnip zucchini bush grass').split(' ');
-  const k = 'bouquet cherry-blossom pineapple pomegranate beetroot'.split(' ').includes(name) ? .88 : name === 'dragon-fruit' ? .85 : tight.includes(name) ? .92 : 1;
+  const k = 'bouquet cherry-blossom pineapple pomegranate beetroot'.split(' ').includes(name) ? .88 : name === 'dragon-fruit' ? .85 : name === 'tree-palm' ? .95 : tight.includes(name) ? .92 : 1;
   const flat = parts.flat(Infinity);
   icon({ name, src: 'own', keys, parts: k < 1 ? flat.map(p => shrunk(p, k)) : flat });
 }
