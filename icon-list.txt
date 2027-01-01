@@ -262,26 +262,26 @@ film|Photo and video|O
 clapperboard|Photo and video|O
 before-after|Photo and video|O
 halftone|Photo and video|O
-sun|Weather and time|O
-sunrise|Weather and time|A:sunrise
-moon|Weather and time|O
-cloud|Weather and time|A:cloud
-rain|Weather and time|A:rain
-snow|Weather and time|A:snow
-storm|Weather and time|A:storm
-wind|Weather and time|O
-clock|Weather and time|O
-flip-clock|Weather and time|O
-alarm|Weather and time|A:alarm
-timer|Weather and time|O
-countdown|Weather and time|A:countdown
-pendulum|Weather and time|A:pendulum
-history|Weather and time|O
-calendar|Weather and time|R:date-calender
-calendar-check|Weather and time|O
-calendar-arrow-down|Weather and time|O
-stopwatch|Weather and time|O
-day-night|Weather and time|O
+sun|Weather|O
+sunrise|Weather|A:sunrise
+moon|Weather|O
+cloud|Weather|A:cloud
+rain|Weather|A:rain
+snow|Weather|A:snow
+storm|Weather|A:storm
+wind|Weather|O
+clock|Time and calendar|O
+flip-clock|Time and calendar|O
+alarm|Time and calendar|A:alarm
+timer|Time and calendar|O
+countdown|Time and calendar|A:countdown
+pendulum|Time and calendar|A:pendulum
+history|Time and calendar|O
+calendar|Time and calendar|R:date-calender
+calendar-check|Time and calendar|O
+calendar-arrow-down|Time and calendar|O
+stopwatch|Time and calendar|O
+day-night|Time and calendar|O
 check|Status and security|O
 check-sparkle|Status and security|R:screenshot-check
 close|Status and security|O
@@ -309,7 +309,7 @@ skeleton|Status and security|O
 thinking|Status and security|O
 passcode|Status and security|O
 face-scan|Status and security|O
-star|Status and security|O
+star|Stars|O
 mail|People and messages|O
 message|People and messages|O
 message-square|People and messages|O
@@ -450,7 +450,7 @@ tally-2|Shapes and counting|O
 pyramid|Shapes and counting|O
 cuboid|Shapes and counting|O
 crosshair|Shapes and counting|O
-flame|Nature|O
+flame|Elements and landscape|O
 apple|Nature|O
 snail|Nature|O
 turtle|Nature|O
@@ -1270,3 +1270,75 @@ constellation-delphinus|Constellations|O
 constellation-hydra|Constellations|O
 constellation-corvus|Constellations|O
 constellation-pleiades|Constellations|O
+star-filled-half|Stars|O
+star-rounded|Stars|O
+star-four|Stars|O
+star-six|Stars|O
+star-eight|Stars|O
+star-twelve|Stars|O
+star-outline-double|Stars|O
+stars|Stars|O
+star-small|Stars|O
+star-circle|Stars|O
+star-badge|Stars|O
+star-shine|Stars|O
+star-off|Stars|O
+star-plus|Stars|O
+star-north|Stars|O
+star-falling|Stars|O
+star-dwarf|Stars|O
+star-giant|Stars|O
+star-neutron|Stars|O
+star-binary|Stars|O
+supernova|Stars|O
+sun-flare|Stars|O
+campfire|Elements and landscape|O
+water-drop|Elements and landscape|O
+water-drops|Elements and landscape|O
+wave|Elements and landscape|O
+waves|Elements and landscape|O
+whirlpool|Elements and landscape|O
+mountain|Elements and landscape|O
+mountains|Elements and landscape|O
+volcano|Elements and landscape|O
+hill|Elements and landscape|O
+desert|Elements and landscape|O
+river|Elements and landscape|O
+waterfall|Elements and landscape|O
+lake|Elements and landscape|O
+island|Elements and landscape|O
+beach|Elements and landscape|O
+cave|Elements and landscape|O
+cliff|Elements and landscape|O
+rock|Elements and landscape|O
+rocks|Elements and landscape|O
+crystal|Elements and landscape|O
+iceberg|Elements and landscape|O
+footpath|Elements and landscape|O
+forest|Elements and landscape|O
+sunset|Weather|O
+clouds|Weather|O
+cloud-sun|Weather|O
+cloud-moon|Weather|O
+drizzle|Weather|O
+heavy-rain|Weather|O
+hail|Weather|O
+sleet|Weather|O
+snowflake|Weather|O
+snowman|Weather|O
+lightning|Weather|O
+tornado|Weather|O
+hurricane|Weather|O
+fog|Weather|O
+rainbow|Weather|O
+umbrella|Weather|O
+umbrella-closed|Weather|O
+thermometer|Weather|O
+thermometer-hot|Weather|O
+thermometer-cold|Weather|O
+humidity|Weather|O
+uv-index|Weather|O
+wind-sock|Weather|O
+weather-vane|Weather|O
+earthquake|Weather|O
+flood|Weather|O
