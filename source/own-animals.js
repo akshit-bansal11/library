@@ -60,6 +60,18 @@ const ZOOKIT = (() => {
     const cap = to => sharp ? `L${to}` : `A${h} ${h} 0 0 0 ${to}`;
     return `M${left.join('L')}${cap(right[0])}L${right.slice(1).join('L')}${cap(left[0])}Z`;
   };
+  /* Pull a drawing that reaches too far back inside the grid: miters and bold strokes need the room. */
+  const fit = o => {
+    let far = 0;
+    const paths = ['l', 'h', 'x', 'o', 's'].flatMap(key => o[key] || []).concat(o.b || '');
+    for (const p of paths) map(p, (x, y) => { far = Math.max(far, Math.abs(x - 12), Math.abs(y - 12)); return [x, y]; });
+    const k = Math.max(.88, Math.min(1, 9.7 / far));
+    if (k === 1) return o;
+    const move = p => map(p, (x, y) => [12 + (x - 12) * k, 12 + (y - 12) * k]);
+    const out = {};
+    for (const [key, v] of Object.entries(o)) out[key] = key === 'd' ? v.map(([x, y, r]) => [n(12 + (x - 12) * k), n(12 + (y - 12) * k), r]) : Array.isArray(v) ? v.map(move) : move(v);
+    return out;
+  };
   /*
     b   closed silhouette (may hold several shapes that do not overlap)
     l   open strokes inside it: lines, and gaps in solid
@@ -70,7 +82,8 @@ const ZOOKIT = (() => {
     s   like o, soft in duo
     t   regions of the silhouette that solid duo paints strong
   */
-  const draw = (name, keys, { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' }) => {
+  const draw = (name, keys, spec) => {
+    const { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' } = fit(spec);
     const dots = (bold, extra = 0) => d.map(([cx, cy, r]) => C(cx, cy, n(r + extra + (bold ? .15 : 0)))).join('');
     const cuts = (sharp, bold) => dots(bold) + h.join('') + l.map(p => thick(p, bold ? 1.2 : 1, sharp)).join('');
     const parts = [];
@@ -262,9 +275,10 @@ const ZOOKIT = (() => {
     o: ['M7.8 14.5Q8.5 17.5 10.8 17.8']
   });
   draw('rhino', 'rhino, rhinoceros, horn, safari, wild, africa, zoo, animal', {
-    b: 'M2 13Q2 11.5 4 11L3.5 4.5Q6.5 6.5 7.5 10L8.8 9.2L9.5 6Q11 7 11.3 9Q14 8 17 8Q22 9 22 14L22 20L18.8 20L18.5 17Q15.5 17.8 12.5 17L12 20L9 20L8.8 16Q7 15.5 6 15.8L4 16Q2 15.5 2 13Z',
-    l: ['M11.8 9.5Q10.3 12.5 11.5 15.5'],
-    d: [[6.8, 12.2, .8]]
+    b: 'M2 15.5Q1.8 14 3 13Q1.8 9 3 5.5Q4.5 10 7 11.8L7.8 9.2L9.3 11L10.2 9.5L11 10.5Q13.5 7.5 17 8Q22 8.5 22 13.5L22 20.5L18.5 20.5L18 17.5Q15.5 18.3 13 17.5L12.5 20.5L9 20.5L9 17Q6.5 18.5 4 18Q2 17.5 2 15.5Z',
+    d: [[6.5, 13.8, .8]],
+    l: ['M11.5 11Q10 14 11.3 16.5'],
+    x: ['M6.5 10.2Q5.8 8.8 6 7.5Q7.3 8.8 7.7 10Z']
   });
   draw('hippo', 'hippo, hippopotamus, river, wild, africa, zoo, safari, animal', {
     b: 'M6.5 6C4 5 5 2 7.3 3Q8.3 3.5 8.6 4.5Q12 3.5 15.4 4.5Q15.7 3.5 16.7 3C19 2 20 5 17.5 6Q19 8 18.5 10.5Q22.5 12.5 22 17Q21 21.8 12 21.8Q3 21.8 2 17Q1.5 12.5 5.5 10.5Q5 8 6.5 6Z',
@@ -322,10 +336,10 @@ const ZOOKIT = (() => {
     l: ['M3 14.3Q8.5 13.5 10.5 19', mir('M3 14.3Q8.5 13.5 10.5 19'), 'M5 6L7.5 8', mir('M5 6L7.5 8')],
     d: [...eyes(8.3, 11.8, 1), [12, 19.2, 1.25]]
   });
-  draw('wolf', 'wolf, howl, moon, wild, forest, pack, animal, predator', {
-    b: 'M13.5 2L15.5 3.5Q15 5.5 14 6.5L15.5 8.5L18.5 7L17.5 10.5Q21 15 20 22L7 22Q7.5 18.5 9 17L6.5 18L8.5 14L6 14Q9 11 9.5 8.5L12 4.5Z',
-    l: ['M11 8L13 8.5', 'M13.8 18Q16 19.5 15.5 21.5'],
-    o: ['M12.3 4.8L9.5 5.5']
+  draw('wolf', 'wolf, husky, wild, forest, pack, animal, predator, howl', {
+    b: 'M4 2L9 6.5Q12 5.5 15 6.5L20 2L20.5 10L23 13.5L19.5 14L20.5 17.5L16 17.5L12 22L8 17.5L3.5 17.5L4.5 14L1 13.5L3.5 10Z',
+    l: ['M7 10.5L10.3 12', 'M17 10.5L13.7 12', 'M12 7.5L12 10'],
+    h: ['M9.8 17L14.2 17L12 19.5Z']
   });
   const antler = 'M9.5 9Q5.5 8 5 2', tine = 'M6 6.3L2.5 5';
   draw('deer', 'deer, stag, antlers, reindeer, forest, wild, buck, animal', {
@@ -333,11 +347,9 @@ const ZOOKIT = (() => {
     d: [...eyes(10.3, 13, .9), [12, 19.5, 1.15]],
     o: [...pair(antler), ...pair(tine), ...pair('M7.8 8.3L8.5 3.8')]
   });
-  const palm = 'M9 9Q4 10 2.2 7L1.8 2.5L4 4.8L4.8 2L6.5 4.8L8.3 3Q9.5 6 9 9Z';
   draw('moose', 'moose, elk, antlers, canada, forest, wild, north, animal', {
-    b: 'M9.5 10Q12 9 14.5 10L14.8 13Q14.5 14.5 16 17Q18 21.8 12 21.8Q6 21.8 8 17Q9.5 14.5 9.2 13Z',
-    d: [...eyes(10.8, 12.3, .65), ...eyes(10.3, 19, .85)],
-    x: [palm, mir(palm)]
+    b: 'M9.3 10.5L8.5 9.5Q3.5 10.5 2 7L1.8 3L4 5L5.2 2.5L6.8 5L8.8 3.5Q10.2 6 10.5 9.2Q12 8.6 13.5 9.2Q13.8 6 15.2 3.5L17.2 5L18.8 2.5L20 5L22.2 3L22 7Q20.5 10.5 15.5 9.5L14.7 10.5L15 13Q14.5 14.5 16 17Q18 21.8 12 21.8Q6 21.8 8 17Q9.5 14.5 9 13Z',
+    d: [[10.8, 12.3, .65], [13.2, 12.3, .65], [10.3, 19, .85], [13.7, 19, .85]]
   });
   draw('camel', 'camel, desert, dromedary, hump, sand, caravan, wild, animal', {
     b: 'M2 6.5Q2.5 4.5 5 4.5Q7 4 7.8 6L8.5 11Q10 11 11 9.5Q14 2.5 17.5 9.5Q21.5 10 21.5 14.5L20.5 22L18.8 22L18 16.5Q15 17.5 12 16.5L11.5 22L9.8 22L9.5 15.5Q6 15 5.5 11L5 7.8L3 8Q2 7.8 2 6.5Z',
@@ -649,6 +661,7 @@ const ZOOKIT = (() => {
     o: ['M12 2L12 22', 'M2 12L22 12', 'M4.9 4.9L19.1 19.1', 'M19.1 4.9L4.9 19.1'],
     s: [[4, 0], [8, 0]].map(([r]) => [0, 45, 90, 135, 180, 225, 270, 315].map(a => rot(`M12 ${12 - r}Q${n(12 + r * .3)} ${n(12 - r * .72)} ${n(12 + r * .707)} ${n(12 - r * .707)}`, a))).flat()
   });
+  ICONS[ICONS.length - 1].parts.unshift({ tones: ['duotone'], body: ZOOKIT.E(12, 12, 8) });
   draw('dragonfly', 'dragonfly, insect, wings, pond, fly, summer, nature, bug', {
     b: E(12, 5, 2.6, 2.5),
     x: [...[E(6, 9, 5, 2), E(6.5, 14, 4.5, 1.8)].flatMap((w, i) => [rot(w, i ? -10 : 10, 10.5, i ? 14 : 9), mir(rot(w, i ? -10 : 10, 10.5, i ? 14 : 9))])],
