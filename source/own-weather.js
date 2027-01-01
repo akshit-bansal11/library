@@ -66,9 +66,9 @@
     S(L([2, 15.500], [17, 15.500]) + L([7, 18.800], [22, 18.800]) + L([4, 22], [16, 22]), 1.700)
   ]);
   {
-    const band = (R, r) => `M${12 - R} 18A${R} ${R} 0 0 1 ${12 + R} 18H${12 + r}A${r} ${r} 0 0 0 ${12 - r} 18Z`;
+    const arc = R => `M${n(12 - R)} 18A${R} ${R} 0 0 1 ${n(12 + R)} 18`;
     add('rainbow', 'rainbow, colours, arc, sky, weather, spectrum, pride', [
-      O(band(10.500, 7.800)), O(band(5.500, 2.800), { tone: 2 }), S('M5.400 18A6.600 6.600 0 0 1 18.600 18', 1, { style: 'line' })
+      halo(arc(10) + 'Z'), S(arc(10), 2), S(arc(6.200), 2, { tone: 1 }), S(arc(2.400), 2)
     ]);
   }
   {

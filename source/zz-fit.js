@@ -26,6 +26,7 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const names = ['star', 'sparkles', 'pin', 'send', 'glide', 'codex', 'auth0', 'devin'];
+  const names = ['star', 'sparkles', 'pin', 'send', 'glide', 'codex', 'auth0', 'devin',
+    ...('campfire capricorn-sea-goat cliff cloud-moon cloud-sun clouds crystal drizzle earthquake flood forest humidity iceberg lake leo-lion lightning milky-way mountain mountains rainbow snowman star-badge star-eight star-falling star-filled-half star-four star-neutron star-north star-off star-outline-double star-plus star-rounded star-shine star-six star-twelve stars supernova thermometer thermometer-cold thermometer-hot umbrella umbrella-closed uv-index volcano water-drop water-drops weather-vane').split(' ')];
   for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .92);
 }
