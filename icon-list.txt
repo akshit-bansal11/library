@@ -216,14 +216,37 @@ arrow-down-to-line|Arrows|O
 arrow-down-left-to-line|Arrows|O
 arrow-left-to-line|Arrows|O
 arrow-up-left-to-line|Arrows|O
-sort|Arrows|O
-swap|Arrows|O
-direction|Arrows|E:set_direction
-move|Arrows|O
-refresh|Arrows|O
-iteration-cw|Arrows|O
-iteration-ccw|Arrows|O
-scroll|Arrows|E:set_scroll
+chevron-up-from-line|Arrows|O
+chevron-up-right-from-line|Arrows|O
+chevron-right-from-line|Arrows|O
+chevron-down-right-from-line|Arrows|O
+chevron-down-from-line|Arrows|O
+chevron-down-left-from-line|Arrows|O
+chevron-left-from-line|Arrows|O
+chevron-up-left-from-line|Arrows|O
+arrow-up-from-line|Arrows|O
+arrow-up-right-from-line|Arrows|O
+arrow-right-from-line|Arrows|O
+arrow-down-right-from-line|Arrows|O
+arrow-down-from-line|Arrows|O
+arrow-down-left-from-line|Arrows|O
+arrow-left-from-line|Arrows|O
+arrow-up-left-from-line|Arrows|O
+refresh|Turning and moving|O
+refresh-ccw|Turning and moving|O
+iteration-cw|Turning and moving|O
+iteration-ccw|Turning and moving|O
+sort|Turning and moving|O
+sort-flipped|Turning and moving|O
+swap|Turning and moving|O
+swap-flipped|Turning and moving|O
+direction|Turning and moving|O
+direction-up-left|Turning and moving|O
+direction-down-right|Turning and moving|O
+direction-down-left|Turning and moving|O
+move|Turning and moving|O
+move-diagonal|Turning and moving|O
+scroll|Turning and moving|E:set_scroll
 play|Media and sound|O
 pause|Media and sound|O
 stop|Media and sound|O

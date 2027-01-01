@@ -1,14 +1,5 @@
-/* Arrows and chevrons in eight directions. Each type is one set of points pointing right, turned round (12,12). */
-{
-  const DIRS = ['up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left'];
-  /* Turns the strokes to a direction, then centres their bounding box on the grid. */
-  const turn = (groups, angle) => {
-    const a = angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-    const out = groups.map(g => g.map(line => line.map(([x, y]) => [x * c - y * s, x * s + y * c])));
-    const pts = out.flat(2);
-    const mid = [0, 1].map(i => (Math.min(...pts.map(p => p[i])) + Math.max(...pts.map(p => p[i]))) / 2);
-    return out.map(g => g.map(line => line.map(p => p.map((v, i) => n(v - mid[i] + 12)))));
-  };
+/* Shared by own-arrows.js and own-turns.js. */
+const ARROWKIT = (() => {
   /* Soft duo band behind straight strokes, one path per piece so that no winding cancels. */
   const halo = (lines, w = 4.4) => lines.map(p => [
     p.slice(1).map((b, i) => {
@@ -23,6 +14,21 @@
     const d = lines.map(l => L(...l)).join('');
     return { line: d, solid: d, width: 3.3, tone };
   };
+  return { halo, S };
+})();
+
+/* Arrows and chevrons in eight directions. Each type is one set of points pointing right, turned round (12,12). */
+{
+  const DIRS = ['up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left'];
+  /* Turns the strokes to a direction, then centres their bounding box on the grid. */
+  const turn = (groups, angle) => {
+    const a = angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const out = groups.map(g => g.map(line => line.map(([x, y]) => [x * c - y * s, x * s + y * c])));
+    const pts = out.flat(2);
+    const mid = [0, 1].map(i => (Math.min(...pts.map(p => p[i])) + Math.max(...pts.map(p => p[i]))) / 2);
+    return out.map(g => g.map(line => line.map(p => p.map((v, i) => n(v - mid[i] + 12)))));
+  };
+  const { halo, S } = ARROWKIT;
 
   const chevron = (x, half = 7) => [[x - 7, -half], [x, 0], [x - 7, half]];
   const bar = x => [[x, -7], [x, 7]];
@@ -40,6 +46,11 @@
     arrowToLine: diagonal => {
       const a = arrow(diagonal ? -10.5 : -9, 4);
       return [[a.shaft], [a.head, bar(diagonal ? 9.25 : 8.75)]];
+    },
+    chevronFromLine: () => [[chevron(6.25)], [bar(-6.25)]],
+    arrowFromLine: diagonal => {
+      const a = arrow(-4, diagonal ? 10.5 : 9);
+      return [[a.shaft], [a.head, bar(diagonal ? -9.25 : -8.75)]];
     }
   };
 
@@ -63,7 +74,9 @@
     ['chevrons', d => `chevrons-${d}`, 'chevrons, double, caret, skip, more'],
     ['chevronToLine', d => d === 'left' ? 'chevron-first' : d === 'right' ? 'chevron-last' : `chevron-${d}-to-line`, 'chevron, line, end, skip, jump'],
     ['arrow', d => `arrow-${d}`, 'arrow, direction, pointer'],
-    ['arrowToLine', d => `arrow-${d}-to-line`, 'arrow, line, stop, end, jump']
+    ['arrowToLine', d => `arrow-${d}-to-line`, 'arrow, line, stop, end, jump'],
+    ['chevronFromLine', d => `chevron-${d}-from-line`, 'chevron, from line, leave, start, away'],
+    ['arrowFromLine', d => `arrow-${d}-from-line`, 'arrow, from line, leave, start, away']
   ]) {
     DIRS.forEach((dir, i) => {
       const name = nameOf(dir), diagonal = i % 2 === 1;

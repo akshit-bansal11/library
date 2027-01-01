@@ -25,10 +25,6 @@
   ]);
   const strokes = (soft, strong, w, bar) => [halo([...soft, ...strong], w), soft.length ? S(Z(...soft), 1, bar) : [], S(Z(...strong), 2, bar)];
 
-  add('sort', 'sort, order, ascending, descending, arrange, up, down', strokes(
-    [[[7.5, 20], [7.5, 4.5]], [[3.5, 8.5], [7.5, 4.5], [11.5, 8.5]]],
-    [[[16.5, 4], [16.5, 19.5]], [[12.5, 15.5], [16.5, 19.5], [20.5, 15.5]]], 4, 3));
-
   /* Devices. A screen is a case with a hole, and the picture inside it strong in solid. */
   const screen = (x, y, X, Y, r = 2.5) => [
     shape(B(x, y, X, Y, r), join(B(x - .75, y - .75, X + .75, Y + .75, r + .75), B(x + 1.25, y + 1.25, X - 1.25, Y - 1.25, 1))),
