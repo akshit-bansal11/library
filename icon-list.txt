@@ -663,6 +663,51 @@ corkscrew|Kitchen|O
 bottle-opener|Kitchen|O
 jar|Kitchen|O
 grill|Kitchen|O
+bird|Animals: birds, sea and insects|O
+sparrow|Animals: birds, sea and insects|O
+pigeon|Animals: birds, sea and insects|O
+parrot|Animals: birds, sea and insects|O
+owl|Animals: birds, sea and insects|O
+eagle|Animals: birds, sea and insects|O
+penguin|Animals: birds, sea and insects|O
+flamingo|Animals: birds, sea and insects|O
+peacock-bird|Animals: birds, sea and insects|O
+swan|Animals: birds, sea and insects|O
+toucan|Animals: birds, sea and insects|O
+ostrich|Animals: birds, sea and insects|O
+nest|Animals: birds, sea and insects|O
+egg|Animals: birds, sea and insects|O
+fish|Animals: birds, sea and insects|O
+goldfish|Animals: birds, sea and insects|O
+shark|Animals: birds, sea and insects|O
+whale|Animals: birds, sea and insects|O
+dolphin|Animals: birds, sea and insects|O
+octopus|Animals: birds, sea and insects|O
+squid|Animals: birds, sea and insects|O
+jellyfish|Animals: birds, sea and insects|O
+seahorse|Animals: birds, sea and insects|O
+starfish|Animals: birds, sea and insects|O
+crab|Animals: birds, sea and insects|O
+lobster|Animals: birds, sea and insects|O
+shrimp|Animals: birds, sea and insects|O
+shell|Animals: birds, sea and insects|O
+clam|Animals: birds, sea and insects|O
+coral|Animals: birds, sea and insects|O
+seal|Animals: birds, sea and insects|O
+butterfly|Animals: birds, sea and insects|O
+bee|Animals: birds, sea and insects|O
+ladybug|Animals: birds, sea and insects|O
+ant|Animals: birds, sea and insects|O
+spider|Animals: birds, sea and insects|O
+spider-web|Animals: birds, sea and insects|O
+dragonfly|Animals: birds, sea and insects|O
+mosquito|Animals: birds, sea and insects|O
+housefly|Animals: birds, sea and insects|O
+beetle|Animals: birds, sea and insects|O
+caterpillar|Animals: birds, sea and insects|O
+worm|Animals: birds, sea and insects|O
+scorpion|Animals: birds, sea and insects|O
+grasshopper|Animals: birds, sea and insects|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
