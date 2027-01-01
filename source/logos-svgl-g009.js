@@ -12,8 +12,8 @@
 }
 
 {
-  const upper = 'M2 13L13 2V7.4C13 10.49 10.49 13 7.4 13Z';
-  const lower = 'M11 16.6C11 13.51 13.51 11 16.6 11H22L11 22Z';
+  const upper = 'M3.5 13L13 3.5V7.4C13 10.49 10.49 13 7.4 13Z';
+  const lower = 'M11 16.6C11 13.51 13.51 11 16.6 11H20.5L11 20.5Z';
   icon({
     name: 'glide', src: 'own', keys: 'glide, app, builder, no code, platform, diagonal, logo',
     parts: [

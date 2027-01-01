@@ -42,8 +42,8 @@
   {
     const I = 'M9.32 2H14.68Q15.33 2 15.33 2.69V2.91Q15.33 3.34 14.79 3.68L14 3.97Q13.23 4.2 13.23 5.05V18.94Q13.23 19.54 13.99 20.03L14.78 20.31Q15.33 20.65 15.33 21.08V21.31Q15.33 22 14.67 22H9.31Q8.67 22 8.67 21.31V21.09Q8.67 20.66 9.21 20.32L10 20.03Q10.73 19.8 10.73 18.94V5.06Q10.73 4.2 10 3.97L9.21 3.68Q8.67 3.34 8.67 2.91V2.69Q8.67 2 9.32 2Z';
     icon({ name: 'inflection-ai', src: 'own', keys: 'inflection, letter i, serif, type, pillar, slab, ai, logo', parts: [
-      { line:(s,b)=>I, body:(s,b)=>I, solid:I, tone:1, tones:['normal'] },
-      { line:(s,b)=>I, body:(s,b)=>I, solid:I, tone:2, tones:['duotone'] }
+      { line:I, body:I, solid:I },
+      { tone:2, style:'solid', tones:['duotone'], solid:'M10.77 5H13.23V19H10.77Z' }
     ] });
   }
 
