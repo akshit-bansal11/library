@@ -36,7 +36,7 @@
     const rim = fit(head, .925);
     add('github-copilot', 'github copilot, copilot, ai assistant, code completion, pair programmer, goggles', [
       { line: rim, body: rim, solid: head + lens + visor },
-      { tone: 2, style: 'line', line: fit(lens, .85, 12, 11), fill: eyes },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : fit(lens, .85, 12, 11), fill: (s, b) => b ? fit(lens, .85, 12, 11) + eyes : eyes },
       { tone: 2, style: 'solid', solid: eyes },
       strong(lens)
     ]);
@@ -47,7 +47,7 @@
     const face = 'M8.28 8.53L15.72 8.53L12 19.9Z';
     const rim = fit(out, .93);
     add('gitlab', 'gitlab, git, devops, repository, ci cd, fox', [
-      { line: rim, body: rim, solid: out },
+      { line: rim, body: rim, solid: out, cuts: [{ d: 'M2.36 9.93Q4.5 10.4 6.02 11.57L12 16.09L17.98 11.57Q19.5 10.4 21.66 9.99L21.8 10.9Q20 11.4 18.55 12.35L12 17.3L5.45 12.35Q4 11.4 2.2 10.85Z' }, { d: 'M7.35 8.53L8.28 8.53L10.9 13.85L9.97 13.85ZM16.65 8.53L15.72 8.53L13.1 13.85L14.03 13.85Z' }] },
       { tone: 2, style: 'line', line: fit('M2.6 10.2L12 17.5L21.4 10.2M8.3 8.6L12 17.5L15.7 8.6', .93) },
       strong('M8.28 8.53L15.72 8.53L12 16.09Z M2.36 9.93Q4.5 10.4 6.02 11.57L12 16.09L8.19 18.97L4 15.84C2.21 14.48 1.53 12.1 2.36 9.93ZM21.66 9.99Q19.5 10.4 17.98 11.57L12 16.09L15.81 18.97L19.98 15.84C21.79 14.49 22.48 12.1 21.66 9.99Z')
     ]);

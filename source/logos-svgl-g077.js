@@ -9,7 +9,7 @@
     const braces = 'M9.2 7.5Q7.8 7.5 7.8 8.9L7.65 10.6Q7.5 12 6.4 12Q7.5 12 7.65 13.4L7.8 15.1Q7.8 16.5 9.2 16.5M14.8 7.5Q16.2 7.5 16.2 8.9L16.35 10.6Q16.5 12 17.6 12Q16.5 12 16.35 13.4L16.2 15.1Q16.2 16.5 14.8 16.5';
     const dots = [9.65, 12, 14.35].map(x => C(x, 12, .72)).join('');
     add('swagger', 'swagger, openapi, api, rest, documentation, braces', [
-      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.9) },
+      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.5) },
       { tone: 2, style: 'line', line: braces, fill: dots },
       { tone: 2, style: 'solid', solid: braces, width: 1.35 },
       { tone: 2, style: 'solid', solid: dots }
@@ -19,7 +19,7 @@
   { /* tabby: folded chevron */
     const face = [[6.8, 18], [3.34, 16], [13.73, 10], [3.34, 4], [6.8, 2], [20.66, 10]];
     const small = face.map(([x, y]) => [n(12 + (x - 12) * .93), n(12 + (y - 12) * .93)]);
-    const sides = 'M6.8 22L20.66 14L20.66 10L6.8 18ZM3.34 16L3.34 20L6.8 22L6.8 18ZM3.34 4L3.34 8L10.27 12L13.73 10Z';
+    const sides = 'M6.8 22L20.66 14L20.66 11L6.8 19ZM3.34 17L3.34 20L6.8 22L6.8 19ZM3.34 5L3.34 8L10.27 12L12.8 10.55Z';
     const edges = fit('M20.66 10L20.66 14L6.8 22L3.34 20L3.34 16M6.8 18L6.8 22M3.34 4L3.34 8L10.27 12', .93);
     add('tabby', 'tabby, terminal, shell, ssh, command line, chevron', [
       { tone: 2, line: s => P(small, s ? 0 : .5), body: s => P(small, s ? 0 : .5), solid: s => P(face, s ? 0 : .5) },

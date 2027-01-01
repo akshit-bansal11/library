@@ -5,7 +5,7 @@
     const c = 'M17.3 6.7A7.5 7.5 0 1 0 17.3 17.3';
     add('coursera', 'coursera, courses, learning, education, online, university, mooc, certificate',
       { line: c }, { body: C(12, 12, 7.5) }, { style: 'solid', solid: c, width: 4.2 },
-      { style: 'solid', tones: ['duotone'], solid: 'M5.4 12a6.6 6.6 0 0 1 11.9-3.9', width: 1.5, tone: 2 });
+      { style: 'solid', tones: ['duotone'], solid: 'M12 4.5A7.5 7.5 0 0 0 12 19.5', width: 4.2, tone: 2 });
   }
 
   { /* A tilted page with the dog on it and a chart sheet in front. */
@@ -15,7 +15,7 @@
     const dog = 'M5 9C5.6 7.7 6.6 7 7.8 6.8C9 7 9.6 7.5 10.4 7.3L11.8 5.8L13 6.6C13.8 5.6 15.2 4.3 16.2 4.6C17.4 5.6 18 7 17.9 8C17 8.4 16 7.6 15.3 7L15.8 9.5C16.6 10.5 16.8 11.4 16.3 12.4C14.8 13.6 12 14 10.9 13.5C9.8 13 9.2 12.2 8.4 11.6C8.8 14.5 6.4 16.6 5.7 17.4C5 17 5 15.6 5.8 14.6C6.8 13.4 7.6 13 7.4 11.6C7 10.9 7 10.2 7.6 9.2C6.6 10.3 5.4 10.2 5 9Z';
     const face = C(11.4, 9.6, .8) + C(14, 9.2, .65) + C(14.7, 11.4, .85);
     add('datadog', 'datadog, monitoring, observability, metrics, logs, dog, apm, cloud',
-      { line: page, body: page + 'Z' }, { line: dog, tone: 2 }, { fill: face, style: 'line', tone: 2 }, { line: chart }, { line: graph, tone: 2 },
+      { line: page, body: page + 'Z' }, { style: 'line', line: (s, b) => b ? '' : dog, fill: (s, b) => b ? dog + face : '', tone: 2 }, { fill: (s, b) => b ? '' : face, style: 'line', tone: 2 }, { line: chart }, { line: (s, b) => b ? '' : graph, tone: 2 },
       { style: 'solid', solid: page, width: 1.7 },
       { style: 'solid', solid: dog + face, tone: 2 },
       { style: 'solid', solid: chart, cuts: [{ d: 'M12.5 18.6L14.8 15.6L16.4 16.5L18.1 13.8L19.6 17L19.5 17.9L18 15.2L16.6 17.5L15.1 16.7L13.2 19Z' }] });

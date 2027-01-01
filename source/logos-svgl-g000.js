@@ -5,10 +5,10 @@
   const scanMark = 'M18.08 13.54C17.68 13.11 16.92 12.9 15.82 12.9C15.21 12.9 14.6 12.96 14 13.05C13.61 12.68 13.26 12.27 12.95 11.83C12.71 11.5 12.49 11.16 12.29 10.81C12.68 9.59 12.87 8.59 12.87 7.86C12.87 6.96 12.52 5.99 11.51 5.99C11.34 6 11.18 6.05 11.03 6.13C10.88 6.22 10.76 6.34 10.67 6.49C10.25 7.22 10.42 8.74 11.1 10.27C10.86 10.98 10.6 11.67 10.29 12.43C10.01 13.09 9.71 13.72 9.36 14.34C8.34 14.76 6.17 15.75 5.96 16.86C5.93 17.02 5.94 17.18 5.99 17.34C6.04 17.49 6.14 17.63 6.26 17.74C6.5 17.95 6.82 18.06 7.14 18.05C8.45 18.05 9.76 16.24 10.64 14.68C11.14 14.51 11.65 14.35 12.16 14.22C12.71 14.07 13.25 13.95 13.76 13.86C15.15 15.07 16.38 15.26 17 15.26C17.85 15.26 18.16 14.89 18.28 14.58C18.34 14.4 18.36 14.21 18.32 14.03C18.29 13.85 18.2 13.68 18.08 13.54ZM17.18 14.18C17.13 14.42 16.88 14.57 16.54 14.57C16.45 14.57 16.35 14.56 16.26 14.54C15.63 14.39 15.03 14.09 14.44 13.62C14.88 13.55 15.33 13.51 15.78 13.51C16.08 13.51 16.38 13.53 16.68 13.58C16.95 13.64 17.25 13.79 17.18 14.18ZM11.21 6.8C11.24 6.75 11.28 6.7 11.33 6.67C11.38 6.64 11.44 6.62 11.5 6.61C11.82 6.61 11.89 7 11.89 7.32C11.89 7.83 11.74 8.64 11.47 9.54C10.94 8.13 11.01 7.14 11.21 6.8ZM13.07 13.23C12.71 13.3 12.34 13.39 11.96 13.49C11.69 13.56 11.42 13.64 11.14 13.72C11.29 13.42 11.42 13.13 11.54 12.85C11.69 12.47 11.84 12.1 11.97 11.74C12.09 11.92 12.21 12.1 12.33 12.27C12.57 12.6 12.83 12.92 13.1 13.22L13.07 13.23ZM9.04 15.16C8.2 16.51 7.38 17.36 6.9 17.36C6.82 17.36 6.74 17.34 6.68 17.28C6.64 17.25 6.6 17.2 6.58 17.14C6.56 17.09 6.56 17.03 6.57 16.97C6.66 16.49 7.62 15.79 9.04 15.16Z';
   const readerParts = [
     { line: tile, body: tile, solid: tile + acrobat },
-    { tone: 2, fill: acrobat, solid: acrobat }
+    { tone: 2, style: 'line', fill: acrobat }, { tone: 2, style: 'solid', tones: ['duotone'], solid: acrobat }
   ];
   icon({ name: 'acrobat-reader', src: 'own', keys: 'adobe, acrobat, reader, pdf, document, signature, software, logo', parts: readerParts });
-  const scanParts = [{ line: tile, body: tile, solid: tile + scanMark }, { tone: 2, fill: scanMark, solid: scanMark }];
+  const scanParts = [{ line: tile, body: tile, solid: tile + scanMark }, { tone: 2, style: 'line', fill: scanMark }, { tone: 2, style: 'solid', tones: ['duotone'], solid: scanMark }];
   icon({ name: 'acrobat-scan', src: 'own', keys: 'adobe, acrobat, scan, scanner, pdf, document, mobile, logo', parts: scanParts });
   icon({ name: 'adobe-sign', src: 'own', keys: 'adobe, sign, acrobat, pdf, signature, document, software, logo', parts: scanParts });
 }
@@ -29,7 +29,7 @@
   const word = A + r;
   icon({ name: 'adobe-aero', src: 'own', keys: 'adobe, aero, ar, augmented, reality, letter, software, logo', parts: [
     { line: tile, body: tile, solid: tile + word },
-    { tone: 2, fill: word, solid: word }
+    { tone: 2, style: 'line', fill: word }, { tone: 2, style: 'solid', tones: ['duotone'], solid: word }
   ] });
 }
 {
@@ -37,6 +37,6 @@
   const f = 'M13.02 10.42C12.56 11.98 12.16 13.49 11.7 14.97C11.43 15.8 11.14 16.59 10.78 17.1C10.37 17.67 9.62 18.21 8.71 18.21C8.06 18.21 7.43 17.91 7.43 17.24C7.43 16.82 7.86 16.43 8.2 16.43C8.56 16.43 8.72 17.53 9.31 17.53C9.45 17.53 9.56 17.34 9.79 16.52L11.45 10.42H10.26Q10.18 9.9 10.45 9.77L11.63 9.77C11.86 9.04 12.13 8.29 12.51 7.62C13.07 6.6 13.98 5.79 15.23 5.79C16.18 5.79 16.57 6.24 16.57 6.83C16.56 7.44 16.01 7.76 15.76 7.76C15.56 7.76 15.46 7.61 15.4 7.39C15.18 6.59 14.9 6.35 14.74 6.35C14.58 6.35 14.32 6.65 14.05 7.28C13.68 8.07 13.43 8.94 13.21 9.77H14.65Q14.74 10.2 14.45 10.42Z';
   icon({ name: 'adobe-fonts', src: 'own', keys: 'adobe, fonts, font, type, typography, letter, creative, logo', parts: [
     { line: tile, body: tile, solid: tile + f },
-    { tone: 2, fill: f, solid: f }
+    { tone: 2, style: 'line', fill: f }, { tone: 2, style: 'solid', tones: ['duotone'], solid: f }
   ] });
 }

@@ -8,7 +8,9 @@
     const line = 'M2.75 5.4L10.2 11.25C11.3 12.15 12.7 12.15 13.8 11.25L21.25 5.4V18C21.25 18.75 20.7 19.35 19.9 19.35H4.1C3.35 19.35 2.75 18.75 2.75 18Z';
     add('proton-mail', 'proton, mail, email, encrypted, privacy, inbox, envelope, secure',
       { line, body: line }, { line: 'M2.75 8.4L8.8 13.5C9.4 13.9 10 13.85 10.5 13.4L17.75 7.4V19.3', tone: 2 },
-      { style: 'solid', solid: body + slit }, { style: 'solid', tones: ['duotone'], solid: 'M17.75 6.94L22 3.9V18.02C22 19.17 21.07 20.11 19.93 20.11H17.75Z', tone: 2 });
+      { style: 'solid', tones: ['duotone'], solid: body + slit },
+      { style: 'solid', tones: ['normal'], solid: body + slit + 'M2 7.4L8.6 12.95Q9.5 13.65 10.4 12.95L17.4 7.1V8.4L11.2 13.7Q9.5 15 7.9 13.7L2 8.75Z' },
+      { style: 'solid', tones: ['duotone'], solid: 'M17.75 6.94L22 3.9V18.02C22 19.17 21.07 20.11 19.93 20.11H17.75Z', tone: 2 });
   }
 
   { /* The two-lobed cloud with its s cut out. */

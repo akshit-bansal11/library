@@ -10,7 +10,7 @@
     add(name, keys, [
       { line: rim, body: rim, solid: s => out + hole(s) },
       strong(face),
-      { tone: 2, style: 'line', line: letters, fill: bar },
+      { tone: 2, style: 'line', line: (s, b) => b ? fit(letters, 1.35, 12, 9.9) : letters, fill: bar },
       { tone: 2, style: 'solid', solid: letters, width: 1.05 },
       { tone: 2, style: 'solid', solid: bar }
     ]);
@@ -58,8 +58,8 @@
 
   { /* space: rounded square split by two swooshes */
     const top = 'M3.9 2.05Q4.75 2 5.65 2C12.15 2 18.25 5.2 22 10.55L14.4 10.55C11.8 6.75 8.15 3.8 3.9 2.05Z';
-    const low = 'M14.4 10.55L22 10.55C19.05 17.05 12.8 21.3 5.6 22C5.6 22 13.5 16.6 14.4 10.55Z';
-    const left = 'M3.9 2.05C8.15 3.8 11.8 6.75 14.4 10.55C13.5 16.6 5.6 22 5.6 22C1.5 16.15 .85 8.55 3.9 2.05Z';
+    const low = 'M15 11.4L21.6 11.4C18.6 17.4 12.8 21.3 6.8 21.9C8 21 14.1 16.5 15 11.4Z';
+    const left = 'M3.9 2.05C7.6 3.75 10.95 6.75 13.45 10.55C12.55 15.9 5.6 22 5.6 22C1.5 16.15 .85 8.55 3.9 2.05Z';
     add('jetbrains-space', 'space, jetbrains, team collaboration, git hosting, ci, workspace', [
       { line: fit(left, .91), body: fit(left, .91), solid: left },
       { tone: 2, line: fit(top, .91), body: fit(top, .91), solid: top },

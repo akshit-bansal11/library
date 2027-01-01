@@ -100,9 +100,9 @@ main.table .styleseg{display:none}
 #gallery h2 span{font-size:var(--t-small);font-weight:400;color:var(--muted);margin-left:var(--s2);font-variant-numeric:tabular-nums}
 /* padding and negative margin: content-visibility clips at the section edge, the outlines must stay inside */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:var(--s2);padding:var(--s1);margin:0 calc(-1 * var(--s1))}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);height:124px;min-width:0;padding:var(--s2) var(--s1);border:0;border-radius:var(--r-tile);background:var(--surface);cursor:pointer}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);min-height:124px;min-width:0;padding:var(--s2) var(--s1);border:0;border-radius:var(--r-tile);background:var(--surface);cursor:pointer}
 .art{display:grid;place-items:center;height:36px;flex:none}
-.nm{font-size:var(--t-small);line-height:1.3;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:center}
+.nm{font-size:var(--t-small);line-height:1.3;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;text-align:center}
 .tile[aria-pressed=true]{background:var(--marker);color:var(--on-marker);outline:2px solid var(--ink);outline-offset:-2px}
 .tile[aria-pressed=true]:focus-visible{outline-offset:2px}
 .tile[aria-pressed=true] .pill{border-color:var(--on-marker)}
@@ -947,9 +947,45 @@ async function selftest(only) {
   }));
   check(!edges.length, 'ink on the edge');
   lap('edges');
+  /* Detail drawn strong on a soft part in solid duo gets the same colour as it in solid normal:
+     it needs an edge there (a hole or a gap round it), or it is LOST. SPLIT: a shape half soft, half strong. */
+  const lost = new Set(), split = new Set();
+  const detail = (duo, plain) => {
+    const a = (px, x, y) => x < 0 || y < 0 || x > 95 || y > 95 ? 0 : px[(y * 96 + x) * 4 + 3];
+    const seen = new Uint8Array(96 * 96), found = [];
+    for (let start = 0; start < 96 * 96; start++) {
+      if (seen[start] || duo[start * 4 + 3] <= 200) continue;
+      const stack = [start];
+      let edge = 0, onSoft = 0, shown = 0;
+      seen[start] = 1;
+      while (stack.length) {
+        const at = stack.pop(), x = at % 96, y = (at - x) / 96;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          if (a(duo, x + dx, y + dy) > 200) {
+            const next = at + dx + dy * 96;
+            if (!seen[next]) { seen[next] = 1; stack.push(next); }
+            continue;
+          }
+          edge++;
+          const out = a(duo, x + 2 * dx, y + 2 * dy);
+          if (out < 60 || out > 130) continue;
+          onSoft++;
+          if ([-2, -1, 0, 1, 2, 3, 4, 5].some(s => a(plain, x + s * dx, y + s * dy) < 128)) shown++;
+        }
+      }
+      if (edge >= 12 && onSoft && shown < onSoft / 2) found.push(onSoft > edge / 2 ? lost : onSoft > edge / 10 ? split : null);
+    }
+    return found;
+  };
+  for (const ic of SUBJECT) await Promise.all(CORNERS.map(async k => {
+    const [duo, plain] = await Promise.all(['duotone', 'normal'].map(t => pixels(svg(ic, WEIGHTS[3], k, t, 96), 96)));
+    for (const list of detail(duo, plain)) if (list) list.add(ic.name);
+  }));
+  if (new URLSearchParams(location.search).has('lost')) check(!lost.size, 'lost detail');
+  lap('detail');
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} pictures (${distinct} distinct, ${bad.length} invalid), ${labels} labels, repaint ${paintMs.toFixed(0)} ms, smallest duo diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}${same.size ? ` BOLD=SOLID ${[...same].sort().join(' ')}` : ''}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} pictures (${distinct} distinct, ${bad.length} invalid), ${labels} labels, repaint ${paintMs.toFixed(0)} ms, smallest duo diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}${same.size ? ` BOLD=SOLID ${[...same].sort().join(' ')}` : ''}${lost.size ? ` LOST ${[...lost].sort().join(' ')}` : ''}${split.size ? ` SPLIT ${[...split].sort().join(' ')}` : ''}`;
   document.body.prepend(out);
 }
 </script>

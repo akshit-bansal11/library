@@ -13,7 +13,7 @@
     const rim = fit(hept, .93);
     add('kubernetes', 'kubernetes, k8s, containers, orchestration, devops, helm wheel', [
       { style: 'line', line: rim, body: rim },
-      { tone: 2, style: 'line', line: C(12, 12, 4.75) + spokes, fill: C(12, 12, 1.5) },
+      { tone: 2, style: 'line', line: (s, b) => b ? spokes : C(12, 12, 4.75) + spokes, fill: (s, b) => C(12, 12, b ? 2.6 : 1.5) },
       { style: 'solid', solid: hept, cuts: [{ d: C(12, 12, 5.8) }] },
       { style: 'solid', tone: 2, solid: spokes, width: 1.2 },
       { style: 'solid', tone: 2, solid: wheel }
@@ -25,9 +25,9 @@
     const mid = 'M5.9 6.6C5.9 6.6 7.6 8.8 12.3 10.15C12.3 10.15 15.8 11.15 17.4 13.05C17.4 13.05 19.05 14.3 19.65 18.7C19.65 18.7 18.3 16.1 14.4 15.1C14.4 15.1 10.3 14.05 9.25 13.45C8.15 12.85 6.95 11.8 6.5 10.3C6.05 8.8 5.8 7.1 5.9 6.6Z';
     const top = 'M10.45 2C10.45 2 11.65 3.85 13.8 4.95C13.8 4.95 15.8 6.1 16.9 7.3C16.9 7.3 17.9 8.2 18.6 10.15C18.6 10.15 19.05 11.25 19.15 13.55C19.15 13.55 18.25 11.9 17.4 11.35C17.4 11.35 16.5 10.6 15.3 10C14.15 9.4 13.15 8.9 12.25 8.1C11.35 7.25 10.7 6.25 10.55 5.2C10.35 4.15 10.35 2.75 10.45 2Z';
     add('learnthis', 'learnthis, academy, courses, education, learning, feathers', [
-      { tone: 2, line: fit(mid, .93), body: mid, solid: mid },
-      { line: fit(low, .93), body: low, solid: low },
-      { line: fit(top, .93), body: top, solid: top }
+      { tone: 2, line: (s, b) => fit(mid, s ? (b ? .76 : .84) : .93), body: mid, solid: mid },
+      { line: (s, b) => fit(low, s ? (b ? .76 : .84) : .93), body: low, solid: low },
+      { line: (s, b) => fit(top, s ? (b ? .76 : .84) : .93), body: top, solid: top }
     ]);
   }
 
@@ -35,10 +35,10 @@
     const low = 'M9.63 14.28L15 16.76C15.66 17.06 16.13 17.58 16.39 18.17C17.03 19.67 16.15 21.21 14.78 21.76C13.4 22.31 11.93 21.95 11.27 20.39L8.93 14.92C8.75 14.5 9.2 14.08 9.63 14.28Z';
     const ray = 'M9.95 12.67L15.49 10.58C17.33 9.88 19.34 11.2 19.32 13.15C19.28 15.05 17.32 16.3 15.52 15.64L9.96 13.61C9.52 13.44 9.51 12.84 9.95 12.67Z';
     const top = 'M9.64 11.94L15.09 9.63C16.9 8.86 17.36 6.55 15.94 5.22Q15.9 5.2 15.88 5.17C14.49 3.88 12.2 4.33 11.41 6.03L8.96 11.28C8.77 11.7 9.21 12.13 9.64 11.94Z';
-    const all = low + ray + top, rim = fit(all, .94, 12, 13);
+    const all = fit(low + ray + top, 1, 14, 13), rim = fit(all, .94);
     add('lemon-squeezy', 'lemon squeezy, payments, checkout, saas, store, lemon', [
       { line: rim, body: rim, solid: all },
-      strong(ray)
+      strong(fit(ray, 1, 14, 13))
     ]);
   }
 

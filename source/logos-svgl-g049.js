@@ -30,7 +30,8 @@
     const a = 'M6.85 2.75H12.9C15.5 2.75 17.1 4.5 17.1 6.6C17.1 8.8 15.2 11.25 12.1 11.25H8.15L7.2 17.25H4.6Z';
     const b = 'M17.95 7.5C19.2 8.3 19.75 9.6 19.5 11.1C19.1 13.5 17 15.25 14.6 15.25H11.6L10.65 21.25H8.05L9.4 12.75H12.1C15 12.75 17.3 10.7 17.95 7.5Z';
     add('paypal', 'paypal, payments, money, checkout, online, wallet, transfer, pay',
-      { line: a, body: a, tone: 2 }, { line: b, body: b }, { style: 'solid', solid: back, tone: 2 }, { style: 'solid', solid: front });
+      { line: a, body: a, tone: 2 }, { line: b, body: b }, { style: 'solid', solid: back, tone: 2 }, { style: 'solid', tones: ['duotone'], solid: front },
+      { style: 'solid', tones: ['normal'], solid: 'M18.7 7C20 8 20.6 9.5 20.25 11.2C19.79 13.97 17.39 16.01 14.58 16H12.26L11.3 22H7.18L7.7 18.9H8.6L9.55 13H12.1C15.6 13 18.4 10.5 18.7 7Z' });
   }
 
   { /* The disc with its turning slivers. */

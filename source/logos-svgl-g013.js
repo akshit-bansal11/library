@@ -3,15 +3,15 @@
   const muse = (sharp, bold) => `M${bold ? 3.25 : 2.75} 11.1 C${bold ? 4.1 : 3.5} 9.75 5.25 7.25 6.15 7.25 C7.25 7.25 7.55 8.15 7.25 10.3 L6.7 14.35 C7.95 12 9.65 8.3 10.9 8.3 C12.05 8.3 11.35 11.35 11.05 13.9 C12.15 12 14.1 8.5 15.35 8.5 C16.55 8.5 15.45 13.8 15.45 15.05 C16.5 13.55 18.25 10.9 19.45 10.9 C20.95 10.9 20.55 12.4 19.55 14.15 C18.3 16.35 16.95 18.45 15.85 18.45 C14.25 18.45 15.05 14.25 15.35 12 C14.2 14.1 12.7 17.9 11.45 17.9 C10.05 17.9 10.7 13.15 11.05 10.1 C9.8 12.45 7.95 17.9 6.35 17.9 C4.65 17.9 5.55 13.45 6.1 10.3 C5.25 11.65 4.1 13.5 3.15 13.5 C2.2 13.5 2.05 12.65 2.75 11.55Z`;
   const accent = 'M15.35 12C16.5 10.65 18.15 8.4 19.45 8.4C21.25 8.4 22.3 9.7 22 11.4C21.6 13.65 18.3 18.45 15.85 18.45C14.25 18.45 15.05 14.25 15.35 12Z';
   icon({ name: 'muse', src: 'own', keys: 'muse, meta, ai, artificial intelligence, model, logo', parts: [
-    { line: (s, b) => muse(s, b), body: muse, solid: muse },
+    { line: 'M3 12.5C4 10.5 5.5 7.5 6.8 8C8 8.5 5 17.5 6.8 17.5C8.5 17.5 10.5 8.3 12 8.5C13.5 8.7 10 17.5 11.8 17.5C13.5 17.5 15 8.6 16.7 8.8C18.4 9 14.5 18 16.5 18C18 18 19.8 15 21 13', body: muse, solid: muse },
     { tone: 2, tones: ['duotone'], style: 'solid', solid: accent },
-    { tone: 2, style: 'line', fill: accent }
+    { tone: 2, style: 'line', line: 'M16.7 8.8C18.4 9 14.5 18 16.5 18C18 18 19.8 15 21 13' }
   ] });
 }
 {
   const tile = s => s ? 'M3 4.5H17.6V14H3Z' : 'M3.75 5.25H16.85V13.25H3.75Z';
   const eye = 'M4.1 8.55C5.4 6.95 7.15 6.25 8.95 6.2C11.35 6.15 13.05 7.35 14.15 8.55C12.6 10.15 10.8 11.1 8.95 11.05C6.95 11 5.25 9.9 4.1 8.55Z M6.15 8.55C6.8 7.8 7.75 7.4 8.65 7.55C9.55 7.7 10.1 8.3 10.55 8.85C9.85 9.45 9.15 9.75 8.4 9.65C7.45 9.55 6.75 9.1 6.15 8.55Z';
-  const word = 'M3 16H3.9V19H3V17.3H2.5V19H1.6V16H2.5V16.7H3ZM4.2 16H5.1L5.55 18L6 16H6.9L6.1 19H5ZM7.15 16H8.05V19H7.15ZM8.3 16H9.4C10.4 16 10.9 16.5 10.9 17.5C10.9 18.5 10.4 19 9.4 19H8.3ZM11.1 16H12V19H11.1ZM12.2 19L13.2 16H14.1L15.1 19H14.15L14 18.5H13.25L13.1 19Z';
+  const word = 'M1.4 16H2.4L3.2 17.6V16H4V19H3.1L2.3 17.4V19H1.4ZM4.2 16H5.1L5.55 18L6 16H6.9L6.1 19H5ZM7.15 16H8.05V19H7.15ZM8.3 16H9.4C10.4 16 10.9 16.5 10.9 17.5C10.9 18.5 10.4 19 9.4 19H8.3ZM11.1 16H12V19H11.1ZM12.2 19L13.2 16H14.1L15.1 19H14.15L14 18.5H13.25L13.1 19Z';
   icon({ name: 'nvidia', src: 'own', keys: 'nvidia, graphics, gpu, ai, eye, computing, logo', parts: [
     { line: (s, b) => tile(s), body: tile, solid: (s, b) => tile(s, b) + ' ' + eye },
     { tone: 2, tones: ['duotone'], style: 'solid', solid: eye },
@@ -43,9 +43,7 @@
   const top = 'M2 2H17V7H12V12H7V17H2Z';
   const left = 'M2 7H7V12H12V17H7V22H2Z';
   const low = 'M17 12H22V22H17Z';
-  icon({ name: 'pi', src: 'own', keys: 'pi, developer, ai, platform, blocks, geometry, logo', parts: [
-    { line: top, body: top, solid: top }, { tone: 2, line: left, body: left, solid: left }, { tone: 2, line: low, body: low, solid: low }
-  ] });
+  
 }
 {
   const balloon = s => s ? 'M12 2C16.1 2 19.4 5.55 19.4 9.95C19.4 15.2 15.2 20.4 12 20.4C8.85 20.4 4.6 15.2 4.6 9.95C4.6 5.55 7.9 2 12 2Z' : 'M12 2.75C15.7 2.75 18.65 6 18.65 10C18.65 14.9 14.75 19.65 12 19.65C9.25 19.65 5.35 14.9 5.35 10C5.35 6 8.3 2.75 12 2.75Z';
@@ -55,5 +53,13 @@
     { line: balloon, body: balloon, solid: (s, b) => balloon(s, b) + ' ' + p + ' ' + tail },
     { tone: 2, tones: ['duotone'], style: 'solid', solid: p + ' ' + tail },
     { tone: 2, style: 'line', fill: p + ' ' + tail }
+  ] });
+}
+
+{
+  const p = 'M2 2H17V12H12V17H7V22H2ZM7 7V12H12V7Z', low = 'M17 12H22V22H17Z';
+  icon({ name: 'pi', src: 'own', keys: 'pi, developer, ai, platform, blocks, geometry, logo', parts: [
+    { line: p, body: p, solid: p },
+    { tone: 2, line: low, body: low, solid: low }
   ] });
 }

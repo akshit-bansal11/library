@@ -43,7 +43,7 @@
     add('android', 'android, robot, mobile, google, phone, app, system, bugdroid',
       { line: head, body: head }, { line: feelers }, { fill: eyes, style: 'line', tone: 2 },
       { style: 'solid', solid: 'M2 17.82C2.5 13.5 5 10.9 8.7 9.41C10.8 8.65 13.4 8.65 15.6 9.5C19 10.9 21.5 13.8 22 17.82Z' + eyes },
-      { style: 'solid', solid: feelers, width: 1.5 }, { style: 'solid', solid: eyes, tone: 2 });
+      { style: 'solid', solid: feelers, width: 1.5 }, { style: 'solid', tones: ['duotone'], solid: eyes, tone: 2 });
   }
 
   { /* The three lower-case letters, as centre lines of their thick strokes. */

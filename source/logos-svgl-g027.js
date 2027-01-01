@@ -4,8 +4,9 @@
   const belly = 'M20.91 5.9C20.98 6.15 21.09 6.27 21.59 6.32C21.52 6.95 21.09 7.3 20.62 7.63C20.2 7.93 19.74 8.21 19.45 8.67C19.15 9.14 18.95 10.74 18.48 12.33C18.09 13.69 17.47 15.05 16.41 15.65C16.3 15.37 16.42 14.85 16.2 14.68C16.05 15.08 15.89 15.47 15.7 15.84C15.13 17.09 13.97 17.98 12.61 18.2C13.34 17.21 14.04 16.19 14.05 14.47C13.54 14.58 13.55 15.8 13.02 16.13C12.68 16.17 12.34 16.17 11.99 16.15C10.56 16.06 9.1 15.63 7.77 16.06C6.86 16.35 6.12 17.04 5.35 17.37C4.45 17.76 3.77 17.92 2.64 17.76C2.49 17.57 3.46 17.33 3.41 16.9C2.96 16.86 2.7 16.96 2.33 16.79C2.37 16.71 2.43 16.65 2.51 16.59C3.21 16.11 5.2 16.47 5.73 15.95C6.06 15.63 6.28 15.3 6.5 14.97C6.81 14.48 7.22 14.06 7.7 13.75C8.28 13.36 9 12.99 9.71 12.74C10.68 12.4 11.66 12.37 12.68 11.98C13.32 11.74 14.01 11.44 14.57 11.02C14.7 10.92 14.84 10.81 14.95 10.7C16.56 9.14 16.88 6.37 19.38 6.11C19.7 6.08 19.94 6.09 20.16 6.08C20.42 6.08 20.66 6.05 20.91 5.9ZM17.84 14.76C17.87 15.23 18.15 16.19 18.39 16.41C17.91 16.53 17.09 16.33 16.88 16C16.98 15.51 17.55 15.06 17.84 14.75Z';
   const detail = 'M21.08 6.44C20.98 6.64 20.8 6.9 20.8 7.42C20.8 7.51 20.73 7.57 20.73 7.44C20.73 6.93 20.87 6.71 21.01 6.42ZM20.98 6.36C20.87 6.55 20.59 6.9 20.55 7.42C20.55 7.51 20.47 7.57 20.48 7.43C20.53 6.93 20.75 6.62 20.91 6.33ZM20.89 6.26C20.77 6.44 20.34 6.87 20.25 7.37C20.23 7.47 20.16 7.51 20.18 7.37C20.27 6.88 20.64 6.49 20.83 6.23ZM20.81 6.15L20.77 6.19C20.59 6.4 20.15 6.9 19.99 7.34C19.97 7.42 19.88 7.47 19.93 7.33C20.09 6.86 20.53 6.34 20.75 6.11ZM18.55 7.17C18.64 6.75 18.97 6.56 19.53 6.61C19.67 7.23 18.91 7.49 18.55 7.17Z';
   icon({ name: 'mariadb', src: 'own', keys: 'database, sql, mariadb, seal, server, open source', parts: [
-    { line: seal, body: seal, solid: seal },
-    { line: belly, body: belly, solid: belly, tone: 2 },
+    { line: seal, body: seal, solid: seal + C(18.9, 7, .65) },
+    { line: belly, body: belly, solid: belly, tone: 2, tones: ['duotone'] },
+    { line: belly, body: belly, tones: ['normal'] },
     { line: detail, fill: detail, solid: detail, tone: 2, style: 'line' }
   ] });
 }
@@ -19,15 +20,15 @@
 }
 {
   const petal = i => {
-    const a = -90 + i * 15, r = a * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), vx = -uy, vy = ux;
+    const a = -90 + i * 30, r = a * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), vx = -uy, vy = ux;
     const point = (t, w) => `${(12 + t * ux + w * vx).toFixed(3)} ${(12 + t * uy + w * vy).toFixed(3)}`;
     return `M${point(4.4,0)}C${point(5.6,1.35)} ${point(7.5,1.35)} ${point(8.7,0)}C${point(7.5,-1.35)} ${point(5.6,-1.35)} ${point(4.4,0)}Z`;
   };
-  const petalsA = Array.from({length:24}, (_,i) => i % 2 ? '' : petal(i)).join('');
-  const petalsB = Array.from({length:24}, (_,i) => i % 2 ? petal(i) : '').join('');
+  const half = n => Array.from({ length: 12 }, (_, i) => i % 2 === n ? petal(i) : '').join('');
+  const a = half(0), b = half(1);
   icon({ name: 'mediawiki', src: 'own', keys: 'wiki, media, petals, flower, knowledge, community', parts: [
-    { line: petalsA + petalsB, body: petalsA + petalsB, solid: petalsA, tone: 1 },
-    { tone: 2, style: 'solid', tones: ['duotone'], solid: petalsB }
+    { line: a, body: a, solid: a },
+    { line: b, body: b, solid: b, tone: 2 }
   ] });
 }
 {
@@ -46,15 +47,19 @@
   const sweep = 'M7.52 7.73C4.47 7.73 2.18 10.05 2.01 12.63C2.11 13.18 2.46 14.28 3.01 14.22C3.7 14.15 5.42 14.22 6.9 11.76C7.97 9.96 10.18 7.73 7.52 7.73Z';
   const topcloud = 'M7.54 18.14C7.54 18.14 15.99 18.15 17.42 18.15C20.02 18.15 22 16.19 22 13.9C22 11.61 19.98 9.65 17.42 9.65C14.86 9.65 13.39 11.43 12.28 13.36C10.98 15.63 9.33 18.11 7.54 18.14Z';
   icon({ name: 'microsoft-onedrive', src: 'own', keys: 'cloud, storage, microsoft, drive, files, sync', parts: [
-    { line: cloud, body: cloud, solid: cloud }, { line: sweep, body: sweep, solid: sweep, tone: 2 }, { line: topcloud, body: topcloud, solid: topcloud, tone: 2 }
+    { line: cloud, body: cloud, solid: cloud },
+    { style: 'solid', tones: ['normal'], tone: 2, solid: cloud + 'M7.54 18.14C9.33 18.11 10.98 15.63 12.28 13.36C13.39 11.43 14.86 9.65 17.42 9.65L17.3 10.7C15.5 10.8 14.3 12.1 13.3 13.9C11.9 16.4 10.3 18.1 8.9 18.14ZM7.4 8C9.6 8.2 7.9 10 6.9 11.76C5.6 13.9 4 14.3 2.6 14L2.5 13C3.8 13.2 5 12.6 6 11.1C7 9.6 8.2 8.9 7.4 8Z' },
+    { line: sweep, body: sweep, tone: 2 }, { line: topcloud, body: topcloud, tone: 2 },
+    { style: 'solid', tones: ['duotone'], tone: 2, solid: sweep }, { style: 'solid', tones: ['duotone'], tone: 2, solid: topcloud }
   ] });
 }
 {
-  const c1 = C(10.51, 8, 6), c2 = C(15.99, 13, 5.01), c3 = C(11.26, 17.75, 4.25);
-  const tile = 'M4.63 11.5H9.39C10.28 11.5 11.01 12.23 11.01 13.13V17.87C11.01 18.77 10.28 19.5 9.39 19.5H4.63C3.73 19.5 3 18.77 3 17.87V13.13C3 12.23 3.73 11.5 4.63 11.5Z';
+  const c1 = C(10.5, 6.75, 4.75), c2 = C(17.3, 13.3, 4.4), c3 = C(13.5, 19.6, 2.4);
+  const tile = box(3, 12, 11, 19.8, 1.6);
   const letter = 'M5.28 16.89L6.15 16.43C6.25 16.63 6.37 16.78 6.53 16.87C6.69 16.96 6.87 17.01 7.06 17.01C7.27 17.01 7.43 16.97 7.54 16.88C7.65 16.8 7.7 16.66 7.7 16.49C7.7 16.35 7.65 16.24 7.54 16.15C7.44 16.05 7.25 15.98 6.98 15.93C6.46 15.84 6.09 15.67 5.85 15.44C5.62 15.2 5.51 14.91 5.51 14.56C5.51 14.13 5.66 13.78 5.97 13.53C6.27 13.27 6.68 13.14 7.18 13.14C7.52 13.14 7.82 13.21 8.07 13.34C8.33 13.48 8.54 13.68 8.69 13.94L7.84 14.37C7.74 14.23 7.64 14.12 7.54 14.06C7.43 14 7.29 13.96 7.13 13.96C6.93 13.96 6.78 14 6.68 14.09C6.58 14.18 6.53 14.29 6.53 14.42C6.53 14.54 6.58 14.64 6.67 14.73C6.77 14.82 6.97 14.89 7.26 14.94C7.75 15.04 8.12 15.21 8.37 15.45C8.61 15.7 8.73 16.01 8.73 16.38C8.73 16.84 8.59 17.2 8.29 17.46C8 17.73 7.59 17.86 7.05 17.86C6.65 17.86 6.3 17.78 5.99 17.61C5.67 17.43 5.44 17.19 5.28 16.89Z';
   icon({ name: 'microsoft-sharepoint', src: 'own', keys: 'microsoft, sharepoint, collaboration, team, site, files', parts: [
     { line: c1, body: c1, solid: c1 }, { line: c2, body: c2, solid: c2, tone: 2 }, { line: c3, body: c3, solid: c3 },
-    { line: tile, body: tile, solid: tile, tone: 2 }, { fill: letter, solid: letter, tone: 2, style: 'line' }
-  ] });
+    { line: tile, body: tile, solid: tile + letter, tone: 2 }, { fill: letter, tone: 2, style: 'line' },
+      { solid: letter, tone: 1, style: 'solid', tones: ['duotone'] }
+    ] });
 }

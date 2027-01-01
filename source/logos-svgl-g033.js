@@ -33,17 +33,16 @@
   ] });
 }
 {
-  const tray = y => `M21.22 ${y+1.25}C20.15 ${y+1.79} 14.62 ${y+4.08} 13.45 ${y+4.69}C12.27 ${y+5.3} 11.61 ${y+5.29} 10.68 ${y+4.85}C9.75 ${y+4.41} 3.88 ${y+2.03} 2.8 ${y+1.52}Q2 ${y+1.28} 2 ${y+1.1}V${y-.93}L10.9 ${y-3.04}Q12.3 ${y-3.5} 13.62 ${y-3.1}L22 ${y-.9}V${y+1.05}Q22 ${y+1.35} 21.22 ${y+1.25}Z`;
-  const top = 'M21.22 7.95C20.15 8.49 14.62 10.77 13.45 11.38C12.27 12 11.61 11.99 10.68 11.54C9.75 11.11 3.88 8.73 2.8 8.23C1.75 7.72 1.73 7.37 2.77 6.96C3.81 6.55 9.66 4.25 10.89 3.81C12.14 3.37 12.56 3.35 13.62 3.74C14.66 4.13 20.16 6.31 21.2 6.69C22.24 7.07 22.28 7.39 21.22 7.95Z';
-  const emblem = 'M12 4.51L12.85 6.15L14.45 5.98L13.11 6.8L13.46 8.1L12.16 7.36L10.77 7.7L11.22 6.55L9.73 5.87L11.71 6.05L12 4.51ZM12.23 10.47L9.03 9.14L13.63 8.43Z M7.78 6.49C9.15 6.49 10.24 6.91 10.24 7.44C10.24 7.97 9.15 8.39 7.79 8.39C6.43 8.39 5.33 7.97 5.33 7.44C5.33 6.91 6.43 6.49 7.79 6.49Z';
-  const side = 'M16.48 6.23L19.19 7.31L16.47 8.38Z M13.47 7.41L16.48 6.23V8.38L16.18 8.49Z';
+  /* Three stacked slabs with a gap between them; the marks on the top are holes. */
+  const top = P([[2, 7.25], [12, 3], [22, 7.25], [12, 11.5]]);
+  const marks = C(8, 7.25, 1.4) + P([[12.25, 5], [13.9, 7], [10.9, 6.9]]) + P([[14, 7.75], [17.5, 7], [16.25, 9]]);
+  const slab = y => P([[2, y], [12, y + 4.25], [22, y], [22, y + 2], [12, y + 6.25], [2, y + 2]]);
   icon({ name: 'redis', src: 'own', keys: 'redis, database, cache, stack, server, storage, logo', parts: [
-    { line: top, body: top, solid: top },
-    { line: tray(5.08), body: tray(5.08), solid: tray(5.08) },
-    { line: tray(8.47), body: tray(8.47), solid: tray(8.47) },
-    { line: tray(11.74), body: tray(11.74), solid: tray(11.74) },
-    { line: emblem, body: emblem, tone: 2, solid: emblem },
-    { line: side, body: side, tone: 2, solid: side }
+    { line: top, body: top, solid: top + marks },
+    { line: marks, tone: 2, style: 'line' },
+    { solid: marks, tone: 2, style: 'solid', tones: ['duotone'] },
+    { line: slab(10.25), body: slab(10.25), solid: slab(10.25), tone: 2 },
+    { line: slab(14.75), body: slab(14.75), solid: slab(14.75) }
   ] });
 }
 {

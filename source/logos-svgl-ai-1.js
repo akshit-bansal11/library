@@ -163,7 +163,7 @@
         ...boldRings.map(([a1, a2, r]) => ({ style: 'line', fill: ob(s => band(14.36, 12, n(r - .81), n(r + .81), a1, a2, !s)) })),
         { style: 'line', tone: 2, line: nb(cArc) },
         { style: 'line', tone: 2, fill: ob(s => cBand(1.24, 2.86, !s)) },
-        { style: 'solid', solid: rings.map(([a1, a2, , rIn, rOut]) => band(14.36, 12, rIn, rOut, a1, a2)).join('') },
+        { style: 'solid', solid: rings.map(([a1, a2, , rIn, rOut]) => band(14.36, 12, n(rIn - .12), n(rOut + .12), a1, a2)).join('') },
         { style: 'solid', tone: 2, solid: cBand(1.53, 2.75) }
       ]
     });
@@ -209,14 +209,14 @@
 
   { /* codex: six-lobe cloud with terminal prompt >_ cut out */
     const cloud = r => {
-      const d = 5.01, rc = d * .866025 + Math.sqrt(r * r - (d / 2) ** 2);
+      const d = 4.6, rc = d * .866025 + Math.sqrt(r * r - (d / 2) ** 2);
       const pts = [...Array(6)].map((_, k) => {
         const a = (-135 + k * 60) * Math.PI / 180;
         return [n(12 + rc * Math.cos(a)), n(12 + rc * Math.sin(a))];
       });
       return 'M' + pts[0].join(' ') + pts.map((_, k) => `A${n(r)} ${n(r)} 0 1 1 ${pts[(k + 1) % 6].join(' ')}`).join('') + 'Z';
     };
-    const cloudLine = (s, b) => cloud(b ? 3.9 : 4.4);
+    const cloudLine = (s, b) => cloud(b ? 3.55 : 4.05);
     const prompt = L([7.45, 9.25], [9.05, 12.1], [7.45, 14.95]) + L([12.65, 14.83], [16.61, 14.83]);
     const chev = s => s
       ? P([[8.07, 8.9], [9.86, 12.1], [8.07, 15.3], [6.83, 14.6], [8.24, 12.1], [6.83, 9.6]])
@@ -229,7 +229,7 @@
       parts: [
         { style: 'line', line: cloudLine, body: cloudLine },
         { style: 'line', tone: 2, line: prompt },
-        { style: 'solid', solid: s => cloud(5.15) + cut(s) },
+        { style: 'solid', solid: s => cloud(4.75) + cut(s) },
         { style: 'solid', tone: 2, tones: ['duotone'], solid: cut }
       ]
     });

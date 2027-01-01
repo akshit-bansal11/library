@@ -12,7 +12,7 @@
     const outer = ring(2.6, [[[13, 2.6], [13.8, 3.3], [15, 4.6]], [[17.3, 4.65], [18.2, 4.75], [18.73, 5.27]], [[19.25, 5.8], [19.35, 6.7], [19.4, 9]], [[20.7, 10.2], [21.4, 11], [21.4, 12]]]);
     const inner = ring(6.15, [[[12.5, 6.15], [13, 6.65], [13.85, 7.45]], [[15.2, 7.5], [15.9, 7.6], [16.15, 7.85]], [[16.4, 8.1], [16.5, 8.8], [16.55, 10.15]], [[17.35, 11], [17.85, 11.5], [17.85, 12]]]);
     add('documenso', 'documenso, documents, signing, signature, contracts, esign, open, source',
-      S(outer, 1.15), S(inner, 1.15, 2), [{ body: inner }]);
+      S(outer, 1.7), S(inner, 1.7, 2), [{ body: inner }]);
   }
 
   { /* The dinosaur: spiked back, snout with its mouth, closed eye, two nostrils, keyboard. */

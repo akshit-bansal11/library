@@ -4,14 +4,15 @@
   const inner = 'M6.57 2H10.41V12.73A1.59 1.59 0 0 0 12 14.32A1.59 1.59 0 0 0 13.59 12.73V2H17.43V12.73A5.43 5.43 0 0 1 12 18.16A5.43 5.43 0 0 1 6.57 12.73Z';
   icon({ name: 'vueuse', src: 'own', keys: 'vueuse, vue, composables, utilities, javascript, framework', parts: [
     { line: outer, body: outer, solid: 'M2.73 2H6.57V12.73A5.43 5.43 0 0 0 12 18.16A5.43 5.43 0 0 0 17.43 12.73V2H21.27V12.73A9.27 9.27 0 0 1 12 22A9.27 9.27 0 0 1 2.73 12.73Z', tone: 1 },
-    { line: inner, body: inner, solid: inner, tone: 2 }
+    { line: inner, body: inner, solid: 'M7.6 2H10.41V12.73A1.59 1.59 0 0 0 13.59 12.73V2H16.4V12.73A4.4 4.4 0 0 1 7.6 12.73Z', tone: 2 }
   ] });
 }
 {
   const circle = 'M12 3.18A8.82 8.82 0 1 0 12 20.82A8.82 8.82 0 1 0 12 3.18Z';
   const w = 'M8.67 10.33Q8.9 10.33 9.06 10.57L10.97 13.41L11.51 12.53Q11.92 11.8 12.3 12.49L12.85 13.4L15.86 9.09Q16.25 8.5 16.6 9.69L13.19 14.56Q12.83 15.1 12.44 14.5L11.92 13.66L11.4 14.5Q11 15.2 10.6 14.49L8.33 11.18Q7.92 10.55 8.67 10.33Z';
   icon({ name: 'wakatime', src: 'own', keys: 'wakatime, time, tracking, coding, clock, developer', parts: [
-    { line: circle, body: circle, solid: 'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2ZM12 3.18A8.82 8.82 0 1 1 12 20.82A8.82 8.82 0 1 1 12 3.18Z' },
+    { line: circle, body: circle, solid: 'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2ZM12 4A8 8 0 1 1 12 20A8 8 0 1 1 12 4Z' },
+    { style: 'solid', solid: w, width: .9, tone: 2 },
     { line: (s,b) => b ? '' : w, fill: (s,b) => b ? w : '', solid: w, tone: 2 }
   ] });
 }
