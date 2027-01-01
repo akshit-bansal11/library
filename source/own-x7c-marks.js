@@ -31,20 +31,26 @@
   }
   {
     /* Three equal arrows round a triangle: each comes from one side, turns the corner and points along the next. */
-    const V = [[12, 4.3], [19.53, 17.35], [4.47, 17.35]], len = 15.07;
+    const cx = 12, len = 16.8, H = len * Math.sqrt(3) / 2, topY = 3.8;
+    const V = [[cx, topY], [cx + len / 2, topY + H], [cx - len / 2, topY + H]];
     const toward = (a, b, d) => [a[0] + (b[0] - a[0]) * d / len, a[1] + (b[1] - a[1]) * d / len];
     const at = p => n(p[0]) + ' ' + n(p[1]);
     const arrow = k => {
       const a = V[k], b = V[(k + 1) % 3], c = V[(k + 2) % 3];
-      const base = toward(b, c, 3.1), tip = toward(b, c, 6.4), px = -(c[1] - b[1]) / len * 2.8, py = (c[0] - b[0]) / len * 2.8;
-      return [`M${at(toward(b, a, 6.4))}L${at(toward(b, a, 2))}Q${at(b)} ${at(toward(b, c, 2))}L${at(base)}`,
-        `M${at(tip)}L${n(base[0] + px)} ${n(base[1] + py)}L${n(base[0] - px)} ${n(base[1] - py)}Z`];
+      const base = toward(b, c, 5), tip = toward(b, c, 8.6), px = -(c[1] - b[1]) / len * 2.4, py = (c[0] - b[0]) / len * 2.4;
+      const shaft = s => `M${at(toward(b, a, 5))}` + (s ? `L${at(b)}` : `L${at(toward(b, a, 1.6))}Q${at(b)} ${at(toward(b, c, 1.6))}`) + `L${at(base)}`;
+      const head = `M${at(tip)}L${n(base[0] + px)} ${n(base[1] + py)}L${n(base[0] - px)} ${n(base[1] - py)}Z`;
+      return [shaft, head];
     };
     I('recycle', 'recycle, recycling, reuse, eco, environment, green, sustainable, arrows', [
-      { style: 'line', body: `M${at(V[0])}L${at(V[1])}L${at(V[2])}Z` },
+      { style: 'line', body: s => s ? `M${at(V[0])}L${at(V[1])}L${at(V[2])}Z` : P(V, 1.6) },
       ...[0, 1, 2].flatMap(k => {
         const [shaft, head] = arrow(k), tone = k ? 1 : 2;
-        return [{ tone, line: shaft, solid: shaft, width: 2.6 }, { tone, line: head, solid: head }];
+        return [
+          { tone, line: shaft, solid: shaft, width: 2.5 },
+          { tone, style: 'line', line: (s, b) => b ? '' : head, fill: (s, b) => b ? head : '' },
+          { tone, style: 'solid', solid: head }
+        ];
       })
     ]);
   }

@@ -275,17 +275,20 @@ function nearestLine(subs, s) {
   }
   return best;
 }
-/* An end that meets nothing keeps 2.5 from every other line: it is drawn back by 1.2 at most (ICON-RULES.md 8). */
+/* An end that meets nothing keeps 2.5 from every other line (ICON-RULES.md 8): it is drawn back by 2 at most, and where 2.5 cannot be had, to the clearest point on the way. */
 function spaceEnd(subs, s) {
   const near = nearestLine(subs, s).d;
   if (near <= .02 || near >= 2.5) return;
   const others = subs.filter(o => o !== s && o.len >= .1);
-  let back = 0;
+  let back = 0, best = null, most = near + .4;
   for (let i = s.pts.length - 2; i > 0; i--) {
     back += hypot(s.pts[i + 1], s.pts[i]);
-    if (back > 1.2 || s.len - back < Math.max(2, s.len * .6)) return;
-    if (others.every(o => nearestOn(o.pts, s.pts[i]).d >= 2.5)) { cutAt(s, s.at[i][0], s.at[i][1], s.pts[i]); return; }
+    if (back > 2 || s.len - back < Math.max(2, s.len * .5)) break;
+    const clear = Math.min(...others.map(o => nearestOn(o.pts, s.pts[i]).d));
+    if (clear > most) { most = clear; best = i; }
+    if (clear >= 2.5) break;
   }
+  if (best !== null) cutAt(s, s.at[best][0], s.at[best][1], s.pts[best]);
 }
 function mendEnd(subs, s, max) {
   const E = endOf(s), near = nearestLine(subs, s);
@@ -353,14 +356,15 @@ function mend(paths, max = 1.6, free = []) {
   if (max > 1) loose.forEach(s => { spaceEnd(subs, s); reverse(s); spaceEnd(subs, s); reverse(s); });
   return paths.map((d, i) => { const out = toPath(groups[i]); return out === before[i] ? d : out; });
 }
-/* The ends that are still wrong: 0.02 to 2.5 away from the nearest line. Returns { d, p }. */
+/* The ends that are still wrong: 0.02 to 2.5 away from the nearest line. Returns { d, p }. A line may reach past a line it touches, as the top of an hourglass does. */
 function looseEnds(paths, free = []) {
   const groups = paths.map(d => flatten(d)), subs = groups.flat(), out = [];
   for (const s of openSubs(subs)) {
     if (free[groups.findIndex(g => g.includes(s))]) continue;
     for (let turn = 0; turn < 2; turn++, reverse(s)) {
-      const { d } = nearestLine(subs, s);
-      if (d > .02 && d < 2.5) out.push({ d, p: endOf(s).map(n) });
+      if (nearestLine(subs, s).d <= .02) continue;
+      const { d } = nearestLine(subs.filter(o => o === s || !s.pts.some(p => nearestOn(o.pts, p).d <= .15)), s);
+      if (d < 2.5) out.push({ d, p: endOf(s).map(n) });
     }
   }
   return out;

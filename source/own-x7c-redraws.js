@@ -99,7 +99,7 @@
     const head = poly([[8.5, -1.25], [12.75, -2], [13.5, -.25], [11.5, 2.25], [8.5, 1.25]], .75);
     I('electric-guitar', 'electric guitar, rock, strings, music, instrument, solo, band, amp', [
       B(body, pickups),
-      ...H(pickups, line(-8.25, -2, -8.25, 2) + line(-5.75, -2, -5.75, 2)),
+      ...H(pickups, (s, b) => b ? '' : line(-8.25, -2, -8.25, 2) + line(-5.75, -2, -5.75, 2), (s, b) => b ? across(-7.25, 2, .75) : ''),
       T(line(-3.25, 0, 8.5, 0), 2.2),
       F(head)
     ]);

@@ -69,10 +69,19 @@
     draw(B(8.25, 10.25, 15.75, 13.75, 1.75)), ring(12, 12, 1.1), pip(4.75, 12), pip(19.25, 12));
   add('nail', 'nail, pin, hardware, hammer, carpentry, fix, metal',
     T([[-9, -4.5], [-6, -4.5], [-6, 4.5], [-9, 4.5]], .75, [], 2), T([[-6, -1.9], [7, -1.9], [11.5, 0], [7, 1.9], [-6, 1.9]], .25));
-  add('screw', 'screw, hardware, thread, fastener, fix, metal, diy',
-    poly([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75, [box(9.5, 3.9, 14.5, 5.1)], 2), draw('M10 4.5H14'),
-    poly([[9.75, 7], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17]], .25),
-    S('M7.75 11L16.25 9M7.75 14.5L16.25 12.5M7.75 18L16.25 16', 2, 1.5));
+  {
+    const shaft = Q([[9.75, 7], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17]], .25);
+    const threads = [[[9.75, 11.1], [14.25, 10.1]], [[9.75, 14.7], [14.25, 13.7]], [[10.4, 18.16], [14.25, 17.3]]];
+    const threadCuts = threads.map(([a, b]) => {
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / len * 1.4, dy = (b[1] - a[1]) / len * 1.4;
+      return slot([[a[0] - dx, a[1] - dy], [b[0] + dx, b[1] + dy]], 1.1);
+    });
+    add('screw', 'screw, hardware, thread, fastener, fix, metal, diy',
+      poly([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75, [box(9.5, 3.9, 14.5, 5.1)], 2), draw('M10 4.5H14'),
+      shape(shaft, threadCuts),
+      draw(threads.map(([a, b]) => L(a, b)).join('')),
+      { solid: threadCuts.join(''), body: shaft, rim: 1.5, style: 'solid', tone: 2, tones: ['duotone'] });
+  }
   const hex = (x, y, r) => sharp => P([0, 1, 2, 3, 4, 5].map(i => [n(x + r * Math.cos(i * Math.PI / 3)), n(y + r * Math.sin(i * Math.PI / 3))]), sharp ? 0 : 1);
   add('bolt-nut', 'bolt, nut, hardware, fastener, mechanic, assembly, hex',
     shape(hex(7, 7, 5), [C(7, 7, 2)], 2), draw(C(7, 7, 1.75)),

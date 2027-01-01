@@ -4,10 +4,11 @@
 
   /* A body whose bottom edge arches over its wheels. pts run from the rear bottom over the top to the front bottom. */
   const veh = (pts, { xs = [7, 17], y = 17, r = 2, rad = 1.5, holes = [], tone = 1 } = {}) => {
-    const out = R => sharp => P(pts, sharp ? 0 : rad, false) +
-      [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('') + 'Z';
-    /* In bold the arches are wider, so that a gap stays round each wheel, which stays centred on the lower edge. */
-    const line = (sharp, bold) => out(bold ? 4.6 : r + 1.75)(sharp);
+    const out = (R, flat) => sharp => P(pts, sharp ? 0 : rad, false) +
+      (flat ? `L${n(xs[xs.length - 1] + R)} ${y}A${R} ${R} 0 0 0 ${n(xs[xs.length - 1])} ${n(y - R)}L${n(xs[0])} ${n(y - R)}A${R} ${R} 0 0 0 ${n(xs[0] - R)} ${y}`
+        : [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('')) + 'Z';
+    /* In bold the arches are wider, so that a gap stays round each wheel, and the lower edge runs straight between them. */
+    const line = (sharp, bold) => out(bold ? 4.6 : r + 1.75, bold)(sharp);
     return [{ line, body: line, solid: join(out(r + 2.25), ...holes), tone }, { solid: out(r + 2.25), width: 1.5, tone },
       xs.map(x => [{ line: (sharp, bold) => bold ? '' : C(x, y, r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 },
         { fill: (sharp, bold) => bold ? C(x, y, 2.6) : '', tone: 2 }])];
@@ -31,11 +32,11 @@
   add('ambulance', 'ambulance, emergency, medical, hospital, rescue, paramedic, vehicle',
     veh([[2.25, 17], [2.25, 6], [14.5, 6], [14.5, 9], [18, 9], [21.75, 13], [21.75, 17]],
       { holes: [plus(8, 10.25, .9, 2.4), Q([[15.75, 10.75], [17.25, 10.75], [19.25, 13], [15.75, 13]], .5)] }),
-    { fill: plus(8, 10.25, .75, 2.5), tone: 2, style: 'line' }, lines('M14.5 9V13H21'), shape(B(5.75, 3, 10.25, 6, 1), [], 2));
+    { fill: plus(8, 10.25, .75, 2.5), tone: 2, style: 'line' }, lines('M14.5 9V13H21', 'M14.5 9V12.4H21.19'), shape(B(5.75, 3, 10.25, 6, 1), [], 2));
   add('fire-truck', 'fire truck, fire engine, ladder, emergency, rescue, firefighter, vehicle',
     veh([[2.25, 17], [2.25, 10.5], [13.5, 10.5], [13.5, 7], [19.5, 7], [21.75, 12], [21.75, 17]],
       { holes: [Q([[15.25, 8.75], [18.25, 8.75], [19.5, 11.5], [15.25, 11.5]], .5)] }),
-    lines('M15 11.5H20M13.5 10.5V13'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
+    lines('M15 11.5H20M13.5 10.5V13', 'M15 11.5H20M13.5 10.5V12.4'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
   add('van', 'van, delivery, minivan, vehicle, courier, transport, cargo',
     veh([[2.25, 17], [2.25, 6.5], [15.5, 6.5], [21.75, 13], [21.75, 17]],
       { rad: 2.5, holes: [Q([[13.25, 8.5], [15.25, 8.5], [18.5, 12], [13.25, 12]], .75), B(9.75, 8.5, 11.25, 14.5, .5)] }),
@@ -43,7 +44,7 @@
   add('truck', 'truck, lorry, cargo, freight, haul, delivery, transport',
     veh([[2.25, 17], [2.25, 4.75], [13.75, 4.75], [13.75, 8.5], [18.5, 8.5], [21.75, 13], [21.75, 17]],
       { rad: 1, holes: [box(13.25, 8.5, 14.5, 15), Q([[16, 10.25], [17.75, 10.25], [19.5, 12.75], [16, 12.75]], .5)] }),
-    lines('M13.75 8.5V15.13M16.5 12.75H21', 'M13.75 8.5V15'));
+    lines('M13.75 8.5V15.13M16.5 12.75H21', 'M13.75 8.5V12.4'));
   const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 10.5, .5));
   add('bus', 'bus, coach, public transport, transit, commute, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [21.75, 5.5], [21.75, 17]], { rad: 2.5, holes: panes }),

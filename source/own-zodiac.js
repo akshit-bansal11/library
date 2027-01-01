@@ -27,11 +27,12 @@
   const hole = (x, y, r = 1) => ({ d: C(x, y, r) });
 
   {
-    const face = 'M8 8.500Q12 5.500 16 8.500C17 11 15.500 16 14.500 19.500Q12 22 9.500 19.500C8.500 16 7 11 8 8.500Z';
-    const horns = 'M8.500 7.500C6 2.500 1.500 4 2 9C2.300 12.500 6 13 6.500 10.500M15.500 7.500C18 2.500 22.500 4 22 9C21.700 12.500 18 13 17.500 10.500';
+    const face = 'M7.25 8.500Q12 5.500 16.75 8.500C17.75 11.250 16.25 16.500 15 19.750Q12 22.250 9 19.750C7.75 16.500 6.25 11.250 7.25 8.500Z';
+    const horns = 'M7.25 8.500C5.25 2.750 2.300 4.250 2.300 8.750C2.300 12.750 5.200 13.500 6.951 11.529M16.75 8.500C18.75 2.750 21.700 4.250 21.700 8.750C21.700 12.750 18.800 13.500 17.049 11.529';
     fig('aries-ram', 'ram, aries, sheep, horns, zodiac, animal, figure, astrology', [
-      O(face, { cuts: [hole(10, 11.500), hole(14, 11.500), { d: 'M10.500 17.500H13.500L12 19.500Z' }] }), eye(10, 11.500), eye(14, 11.500),
-      S(L([10.800, 18], [12, 19]) + L([13.200, 18], [12, 19]), 1, { style: 'line' }), S(horns, 2.400)
+      O(face, { cuts: [hole(10, 11.500, .95), hole(14, 11.500, .95), { d: 'M10.600 16.500H13.400L12 18.500Z' }] }),
+      { fill: C(10, 11.500, .75), tone: 2, style: 'line' }, { fill: C(14, 11.500, .75), tone: 2, style: 'line' },
+      S((s, b) => b ? '' : 'M10.800 16.650L12 17.850L13.200 16.650', 1, { style: 'line' }), S(horns, 2.400)
     ]);
   }
   {
@@ -104,7 +105,8 @@
       .map(d => d + flip(d)).join('');
     const ribs = [[[9.15, 11.75], [14.85, 11.75]], [[9.22, 14.5], [14.78, 14.5]]];
     const grooves = [[[9.6, 11.75], [14.4, 11.75]], [[9.67, 14.5], [14.33, 14.5]]].map(l => slot(l, .9)).join('');
-    const tail = 'M12 17C12 21 16 22.5 18.5 21S21 18 20.5 15.5';
+    const tail = 'M12 17C12 21 16 22.5 18.5 21S20.5 18 20.5 15.5';
+    const tailSolid = 'M12 17C12 21 16 22.5 18.5 21S20.5 18 20.5 14.5';
     const sting = 'M20.5 15.5C18.75 15.5 19 13 20.75 10.75C22.25 13 22.25 15.5 20.5 15.5Z';
     fig('scorpio-scorpion', 'scorpion, scorpio, sting, tail, zodiac, animal, figure, astrology', [
       O(body, { solid: (s, b) => body + (b ? '' : grooves) }),
@@ -113,7 +115,7 @@
       ...[claw, flip(claw)].flatMap(d => [O(d, { tone: 2 }), { fill: (s, b) => b ? d : '', tone: 2 }]),
       S(arm + flip(arm), 1.800),
       S(legs, 1.300),
-      S(tail, 2.200), F(sting)
+      S(tail, 2.200, { solid: tailSolid }), F(sting)
     ]);
   }
   {
@@ -138,13 +140,15 @@
   {
     /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
     const tip = d => ZOOKIT.rot(d, -135, 0, 0);
-    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 14.600, y + 8.800]);
-    const jug = move('M-3 -10L3 -10L1.800 -8.500L1.800 -4.500C5 -3.500 6 -1 5.500 1.500C5 4.500 2.500 7 0 7C-2.500 7 -5 4.500 -5.500 1.500C-6 -1 -5 -3.500 -1.800 -4.500L-1.800 -8.500Z');
-    const handle = 'M1.800 -7.500C5 -8 6 -5 4.100 -3.240';
+    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 15.300, y + 8.700]);
+    const jug = move('M-2.400 -8L2.400 -8L2.400 -4.800C4.600 -4 5.200 -1.600 4.900 0.800C4.500 3.600 2.500 6.800 0 6.800C-2.500 6.800 -4.500 3.600 -4.900 0.800C-5.200 -1.600 -4.600 -4 -2.400 -4.800Z');
+    const lip = move('M-3.800 -8L3.800 -8');
+    const handle = 'M2.400 -6.400C6.600 -6.400 7.200 -3.600 4.588 -2.600';
     const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
+    const stream = 'M2.400 -8Q3.800 -9.800 2.400 -11.600Q1 -13.400 2.400 -15.200';
+    const streams = move(stream) + move(ZOOKIT.map(stream, (x, y) => [x - 4.800, y]));
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(grips, 1.600),
-      S('M6.460 14.800C4 15.500 5 18 3 19S3 21 3 22M8.580 16.950C7 18.500 9.500 20 7.500 22', 1.800)
+      O(jug), S(grips, 1.600), S(lip, 2, { free: true }), S(streams, 1.800)
     ]);
   }
   {
