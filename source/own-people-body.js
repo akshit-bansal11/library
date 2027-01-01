@@ -167,7 +167,7 @@
       [6.5, 17.5].map(x => strong(C(x, 18.25, 2), C(x, 18.25, 2.5))));
   }
   item('weight-scale', 'weight, scale, bathroom, diet, body, kilograms', R(3.25, 3.25, 20.75, 20.75, 4)(false),
-    [blob('M7 11C7 4.5 17 4.5 17 11Z')]);
+    [{ line: 'M7 11.5C7 5 17 5 17 11.5ZM12 11.5L14 8', hole: join('M7 11.5C7 5 17 5 17 11.5Z', band([[12, 11.5], [14, 8]], 1.3)) }]);
   add('sleep', 'sleep, rest, night, bed, zzz, nap',
     S('M2.75 8V20.5M21.25 20.5V16.5M2.75 16.5H21.25', 2, 2.25), shape(C(7, 12.25, 2.25), C(7, 12.25, 2.75)),
     shape('M11 11H18Q21.25 11 21.25 14.25H11Z'), S('M13 3H16.5L13 7H16.5M17.75 2.75H20L17.75 5.75H20', 2, 1.25));

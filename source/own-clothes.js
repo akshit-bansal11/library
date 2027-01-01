@@ -168,7 +168,7 @@ const kit = (() => {
   {
     const o = E(12, 12, 9.25, 7), i = E(12, 11, 6.75, 4.25);
     add('bracelet', 'bracelet, bangle, wrist, jewellery, band, accessory', { line: o + i, body: o + i, solid: o + i + C(6, 16.5, .9) + C(12, 17.25, .9) + C(18, 16.5, .9), tone: 1 },
-      [[6, 16.5], [12, 17.25], [18, 16.5]].map(([x, y]) => dot(C(x, y, .9))), { style: 'solid', tone: 2, tones: ['duotone'], solid: C(12, 3.5, 1.5) });
+      [[6, 16.5], [12, 17.25], [18, 16.5]].map(([x, y]) => dot(C(x, y, .9))));
   }
   item('handbag', 'handbag, bag, tote, fashion, shopping, accessory', 'M4 9.5H20L21.5 21H2.5Z', [v([4, 13], [20, 13])],
     S('M8 9V7A4 4 0 0 1 16 7V9', 2, 2));
