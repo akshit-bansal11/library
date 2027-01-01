@@ -93,7 +93,8 @@ def export():
     dom = run_chrome(PAGE.as_uri() + "?export", "--dump-dom")
     block = re.search(r'<script type="application/json" id="export">(.*?)</script>', dom, re.S)
     if not block:
-        raise SystemExit("export failed: an icon file has an error; open icons/index.html?export and read the console")
+        error = re.search(r'data-error="([^"]*)"', dom)
+        raise SystemExit(f"export failed: {error[1] if error else 'no error caught'}; open icons/index.html?export")
     return json.loads(block[1])
 
 

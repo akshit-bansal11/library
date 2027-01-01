@@ -284,6 +284,7 @@ tr.cat span{left:var(--s4)}
 </div>
 <div id="licence" popover><p>The library is under the MIT License, © 2026 akshit-bansal11. Logos and names belong to their owners.</p><button class="btn" type="button" popovertarget="licence" popovertargetaction="hide">Close</button></div>
 <p class="sr" role="status" id="live"></p>
+<script>addEventListener('error', e => document.documentElement.dataset.error = e.message + ' @ line ' + e.lineno + ':' + e.colno);</script>
 <script>
 'use strict';
 /*ENGINE*/
