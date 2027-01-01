@@ -518,3 +518,6 @@ abacatepay|Money and shop logos|S:abacatepay.svg
 algorand|Money and shop logos|S:algorand.svg
 app-store|Money and shop logos|S:appstore.svg
 binance|Money and shop logos|S:binance.svg
+bitcoin|Money and shop logos|S:btc.svg
+chainlink|Money and shop logos|S:link.svg
+coinbase|Money and shop logos|S:coinbase.svg

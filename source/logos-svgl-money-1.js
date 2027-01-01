@@ -79,4 +79,70 @@
       ]
     });
   }
+
+  /* skipped: bnb = binance; the same mark and circle as the existing icon. */
+
+  { /* bitcoin: a circular coin and the slanted B with two counters and four stem ends */
+    const ring = (s, b) => C(12, 12, b ? 8.75 : 9.25);
+    const B = k => {
+      const X = x => n(12 + (x - 12) * (1 - k / 6)), Y = y => n(12 + (y - 12) * (1 - k / 6));
+      return `M${X(16.6)} ${Y(10.6)}C${X(16.9)} ${Y(9.2)} ${X(15.8)} ${Y(8.4)} ${X(14.4)} ${Y(8)}` +
+        `L${X(14.9)} ${Y(6.1)} ${X(13.8)} ${Y(5.8)} ${X(13.3)} ${Y(7.7)}` +
+        `L${X(12.4)} ${Y(7.5)} ${X(12.9)} ${Y(5.6)} ${X(11.8)} ${Y(5.3)} ${X(11.3)} ${Y(7.3)}` +
+        `L${X(8.9)} ${Y(6.7)} ${X(8.6)} ${Y(7.9)}C${X(9.5)} ${Y(8.1)} ${X(10)} ${Y(8.4)} ${X(10)} ${Y(8.8)}` +
+        `L${X(9.5)} ${Y(10.9)} ${X(8.7)} ${Y(14)}C${X(8.6)} ${Y(14.3)} ${X(8.5)} ${Y(14.3)} ${X(8.2)} ${Y(14.2)}` +
+        `L${X(7.3)} ${Y(14)} ${X(6.8)} ${Y(15.3)} ${X(8.3)} ${Y(15.7)} ${X(9.1)} ${Y(15.9)}` +
+        `L${X(8.6)} ${Y(17.8)} ${X(9.8)} ${Y(18.1)} ${X(10.2)} ${Y(16.2)}` +
+        `L${X(11.2)} ${Y(16.5)} ${X(10.7)} ${Y(18.4)} ${X(11.8)} ${Y(18.6)} ${X(12.3)} ${Y(16.7)}` +
+        `C${X(14.3)} ${Y(17.1)} ${X(15.8)} ${Y(16.9)} ${X(16.4)} ${Y(15.2)}` +
+        `C${X(16.9)} ${Y(13.7)} ${X(16.4)} ${Y(12.9)} ${X(15.3)} ${Y(12.4)}` +
+        `C${X(16.1)} ${Y(12.2)} ${X(16.6)} ${Y(11.7)} ${X(16.6)} ${Y(10.6)}Z` +
+        `M${X(14.2)} ${Y(14.4)}C${X(13.8)} ${Y(15.8)} ${X(11.4)} ${Y(15)} ${X(10.6)} ${Y(14.8)}` +
+        `L${X(11.3)} ${Y(12.3)}C${X(12)} ${Y(12.5)} ${X(14.5)} ${Y(12.9)} ${X(14.2)} ${Y(14.4)}Z` +
+        `M${X(14.5)} ${Y(10.7)}C${X(14.2)} ${Y(12)} ${X(12.2)} ${Y(11.3)} ${X(11.5)} ${Y(11.1)}` +
+        `L${X(12.1)} ${Y(8.8)}C${X(12.8)} ${Y(9)} ${X(14.8)} ${Y(9.3)} ${X(14.5)} ${Y(10.7)}Z`;
+    };
+    icon({
+      name: 'bitcoin', src: 'own', keys: 'bitcoin, btc, cryptocurrency, crypto, coin, currency, payment, letter b, finance, logo',
+      parts: [
+        { tone: 1, line: ring, body: ring, solid: C(12, 12, 10) + B(0) },
+        { style: 'line', tone: 2, line: (s, b) => b ? '' : B(.75), fill: (s, b) => b ? B(0) : '' },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: B(0) }
+      ]
+    });
+  }
+
+  { /* chainlink: a circular tile and a sharp hexagonal ring */
+    const ring = (s, b) => C(12, 12, b ? 8.75 : 9.25);
+    const outer = [[12, 4.5], [18.5, 8.25], [18.5, 15.75], [12, 19.5], [5.5, 15.75], [5.5, 8.25]];
+    const inner = [[12, 7.68], [15.74, 9.84], [15.74, 14.16], [12, 16.32], [8.26, 14.16], [8.26, 9.84]];
+    const hex = poly(outer) + poly(inner);
+    const middle = poly([[12, 6.09], [17.12, 9.05], [17.12, 14.95], [12, 17.91], [6.88, 14.95], [6.88, 9.05]]);
+    icon({
+      name: 'chainlink', src: 'own', keys: 'chainlink, link, cryptocurrency, crypto, oracle, blockchain, hexagon, coin, payment, logo',
+      parts: [
+        { tone: 1, line: ring, body: ring, solid: C(12, 12, 10) + hex },
+        { style: 'line', tone: 2, line: middle },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: hex }
+      ]
+    });
+  }
+
+  { /* coinbase: a rounded coin tile and the open C with flat ends */
+    const tile = (s, b) => box(b ? 3.25 : 2.75, b ? 3.25 : 2.75, b ? 20.75 : 21.25, b ? 20.75 : 21.25, b ? 3.37 : 3.87);
+    const Cmark = k => {
+      const X = n(19.08 - k), x = n(15.53 + k), y = n(11.29 - k), Y = n(12.71 + k);
+      const R = n(7.12 - k), r = n(3.6 + k);
+      return `M${X} ${y}A${R} ${R} 0 1 0 ${X} ${Y}L${x} ${Y}A${r} ${r} 0 1 1 ${x} ${y}Z`;
+    };
+    const mark = Cmark(0);
+    icon({
+      name: 'coinbase', src: 'own', keys: 'coinbase, cryptocurrency, crypto, exchange, coin, currency, letter c, wallet, payment, logo',
+      parts: [
+        { tone: 1, line: tile, body: tile, solid: box(2, 2, 22, 22, 4.62) + mark },
+        { style: 'line', tone: 2, line: (s, b) => b ? '' : Cmark(.75), fill: (s, b) => b ? mark : '' },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: mark }
+      ]
+    });
+  }
 }
