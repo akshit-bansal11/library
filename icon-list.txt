@@ -335,7 +335,6 @@ contour-map|Places and travel|O
 route|Places and travel|O
 compass|Places and travel|O
 footprints|Places and travel|O
-rocket|Places and travel|O
 cart|Shopping and delivery|A:cart
 shopping-bag|Shopping and delivery|A:bag
 card-tap|Shopping and delivery|A:cardtap
@@ -457,7 +456,6 @@ snail|Nature|O
 turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
-planet|Nature|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
@@ -1172,3 +1170,43 @@ yarn|Work and system logos|S:yarn.svg
 ygeeker|Work and system logos|S:ygeeker.svg
 zed|Work and system logos|S:zed-logo.svg
 zoom|Work and system logos|S:zoom.svg
+mercury|Space|O
+venus|Space|O
+earth|Space|O
+mars|Space|O
+jupiter|Space|O
+saturn|Space|O
+uranus|Space|O
+neptune|Space|O
+pluto|Space|O
+planet|Space|O
+moon-full|Space|O
+moon-new|Space|O
+moon-crescent-waxing|Space|O
+moon-crescent-waning|Space|O
+moon-half-first|Space|O
+moon-half-last|Space|O
+moon-gibbous-waxing|Space|O
+moon-gibbous-waning|Space|O
+galaxy|Space|O
+milky-way|Space|O
+solar-system|Space|O
+star-cluster|Space|O
+shooting-star|Space|O
+comet-tail|Space|O
+asteroid|Space|O
+meteor|Space|O
+black-hole|Space|O
+nebula|Space|O
+solar-eclipse|Space|O
+lunar-eclipse|Space|O
+orbit|Space|O
+rocket|Space|O
+satellite|Space|O
+space-station|Space|O
+telescope|Space|O
+observatory|Space|O
+astronaut|Space|O
+ufo|Space|O
+moon-rover|Space|O
+radio-telescope|Space|O
