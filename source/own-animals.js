@@ -1,7 +1,18 @@
 /* Animals. The kit below also serves own-drinks, own-food and own-kitchen. */
 const ZOOKIT = (() => {
-  /* Move every point of an M L Q C Z path. */
-  const map = (d, f) => d.replace(/([MLQC])([^MLQCZ]*)/g, (all, c, nums) => {
+  /* H and V as L: the two helpers below read points only. */
+  const flat = d => {
+    let x = 0, y = 0;
+    return d.replace(/([MLHVQC])([^MLHVQCZ]*)/g, (all, c, nums) => {
+      const v = nums.trim().split(/[ ,]+/).map(Number);
+      if (c === 'H') { x = v[0]; return `L${x} ${y}`; }
+      if (c === 'V') { y = v[0]; return `L${x} ${y}`; }
+      [x, y] = v.slice(-2);
+      return all;
+    });
+  };
+  /* Move every point of a path of M L H V Q C Z. */
+  const map = (d, f) => flat(d).replace(/([MLQC])([^MLQCZ]*)/g, (all, c, nums) => {
     const v = nums.trim().split(/[ ,]+/).map(Number);
     const out = [];
     for (let i = 0; i < v.length; i += 2) out.push(...f(v[i], v[i + 1]).map(n));
@@ -22,7 +33,7 @@ const ZOOKIT = (() => {
   const thick = (d, w, sharp) => {
     const pts = [];
     let at;
-    for (const [, c, nums] of d.matchAll(/([MLQC])([^MLQCZ]*)/g)) {
+    for (const [, c, nums] of flat(d).matchAll(/([MLQC])([^MLQCZ]*)/g)) {
       const v = nums.trim().split(/[ ,]+/).map(Number);
       const p = [];
       for (let i = 0; i < v.length; i += 2) p.push([v[i], v[i + 1]]);
