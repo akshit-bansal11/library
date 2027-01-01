@@ -163,13 +163,18 @@
 
   /* ---------- scrolling: the mouse of `scroll`, with its arrow turned ---------- */
   const mouse = box(6.5, 2.5, 17.5, 21.5, 5.5), shell = box(5.5, 1.5, 18.5, 22.5, 6.5);
-  for (const [name, angle, shape, lines, words] of [
-    ['scroll-up', -90, one(-4, 4, 3.25, .7), [[[-3.5, 0], [3.5, 0]], [[.75, -2.75], [3.5, 0], [.75, 2.75]]], 'up, page up'],
-    ['scroll-left', 180, one(-3.75, 3.75, 3.25, .7), [[[-3.25, 0], [3.25, 0]], [[.5, -2.75], [3.25, 0], [.5, 2.75]]], 'left, horizontal'],
-    ['scroll-right', 0, one(-3.75, 3.75, 3.25, .7), [[[-3.25, 0], [3.25, 0]], [[.5, -2.75], [3.25, 0], [.5, 2.75]]], 'right, horizontal'],
-    ['scroll-vertical', 90, both(5.5, 3.25, .7), [[[-5, 0], [5, 0]], [[2.25, -2.75], [5, 0], [2.25, 2.75]], [[-2.25, -2.75], [-5, 0], [-2.25, 2.75]]], 'up, down, vertical']
+  for (const [name, angle, shape, length, two, words] of [
+    ['scroll-up', -90, one(-4, 4, 3.25, .7), 3.5, false, 'up, page up'],
+    ['scroll-left', 180, one(-3.75, 3.75, 3.25, .7), 3.25, false, 'left, horizontal'],
+    ['scroll-right', 0, one(-3.75, 3.75, 3.25, .7), 3.25, false, 'right, horizontal'],
+    ['scroll-vertical', 90, both(5.5, 3.25, .7), 5, true, 'up, down, vertical']
   ]) {
-    const hole = outline(shape, angle), mark = place(lines, angle).map(l => L(...l)).join('');
+    const hole = outline(shape, angle);
+    /* Bold gets the wider head, so that its inside stays open. */
+    const mark = (sharp, bold) => {
+      const a = bold ? 3.25 : 2.75, tip = t => [[t - Math.sign(t) * a, -a], [t, 0], [t - Math.sign(t) * a, a]];
+      return place([[[-length, 0], [length, 0]], tip(length), ...(two ? [tip(-length)] : [])], angle).map(l => L(...l)).join('');
+    };
     add(name, `scroll, mouse, wheel, swipe, navigate, ${words}`,
       { line: mouse, body: mouse, solid: shell, cuts: [{ d: hole }] },
       { line: mark, tone: 2, style: 'line' },
