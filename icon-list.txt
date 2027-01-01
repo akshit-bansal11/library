@@ -770,6 +770,42 @@ inbox|Office and school|O
 outbox|Office and school|O
 mailbox|Office and school|O
 stamp-postage|Office and school|O
+globe-stand|Office and school|O
+backpack-school|Office and school|O
+ruler-triangle|Office and school|O
+protractor|Office and school|O
+stapler|Office and school|O
+push-pin|Office and school|O
+tape-dispenser|Office and school|O
+hole-punch|Office and school|O
+calendar-clock|Office and school|O
+dollar|Money and business|O
+euro|Money and business|O
+pound|Money and business|O
+rupee|Money and business|O
+yen|Money and business|O
+won|Money and business|O
+bitcoin-sign|Money and business|O
+coin|Money and business|O
+coins|Money and business|O
+coin-stack|Money and business|O
+banknote|Money and business|O
+banknotes|Money and business|O
+money-bag|Money and business|O
+piggy-bank|Money and business|O
+safe|Money and business|O
+credit-card|Money and business|O
+credit-cards|Money and business|O
+atm|Money and business|O
+cash-register|Money and business|O
+invoice|Money and business|O
+bill|Money and business|O
+tax|Money and business|O
+percent|Money and business|O
+bank-transfer|Money and business|O
+hand-coins|Money and business|O
+stock-up|Money and business|O
+stock-down|Money and business|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt

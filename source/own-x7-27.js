@@ -71,12 +71,12 @@
     ]);
   }
   {
-    const top = s => P([[12, 3], [21.5, 8.5], [12, 14], [2.5, 8.5]], s ? 0 : 1);
+    const top = s => P([[12, 3], [20.75, 8.5], [12, 13.75], [3.25, 8.5]], s ? 0 : 1);
     const cap = 'M6 12.25V17C7.5 19 9.75 20 12 20C14.25 20 16.5 19 18 17V12.25L12 15.5Z';
     I('graduation-cap', 'graduation cap, mortarboard, degree, university, student, education, academic, school', [
       B(top),
       { tone: 2, line: cap, body: cap, solid: 'M6 13L12 16.25L18 13V17.25C16.5 19.5 14.25 20.75 12 20.75C9.75 20.75 7.5 19.5 6 17.25Z' },
-      T('M20.25 9.5V16.5', 1.8)
+      T('M19.75 9.5V16.5', 1.8)
     ]);
   }
   {

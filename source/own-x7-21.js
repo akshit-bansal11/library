@@ -73,7 +73,7 @@ const own21 = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
   ]);
 }
 {
-  const head = s => P([[17, 4.25], [19.75, 1.75], [22.25, 4.25], [19.75, 7]], s ? 0 : 1);
+  const head = s => P([[16.75, 5], [19.25, 2.5], [21.5, 4.75], [19, 7.25]], s ? 0 : 1);
   own21('banjo', 'banjo, strings, bluegrass, country, folk, instrument, music, pluck', [
     { line: C(8.5, 15.5, 6.25), body: C(8.5, 15.5, 6.25), solid: C(8.5, 15.5, 7.25) + C(8.5, 15.5, 5) + C(8.5, 15.5, 4) },
     { tone: 2, line: 'M13 11L18.75 5.25', solid: 'M12 12L19 5', width: 2.4 },

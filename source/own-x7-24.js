@@ -17,7 +17,7 @@
     ]);
   }
   {
-    const body = s => P([[12, 2.5], [15, 7], [17, 7], [17, 22], [7, 22], [7, 7], [9, 7]], s ? 0 : .75);
+    const body = s => P([[12, 3], [15, 7], [17, 7], [17, 22], [7, 22], [7, 7], [9, 7]], s ? 0 : .75);
     const bands = box(7, 10, 17, 11.5) + box(7, 17.5, 17, 19);
     const label = 'M9 14.5a3 1.75 0 1 0 6 0a3 1.75 0 1 0 -6 0Z';
     I('crayon', 'crayon, wax, colour, draw, children, art, school, stationery', [
