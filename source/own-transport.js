@@ -6,44 +6,48 @@
   const veh = (pts, { xs = [7, 17], y = 17, r = 2, rad = 1.5, holes = [], tone = 1 } = {}) => {
     const out = R => sharp => P(pts, sharp ? 0 : rad, false) +
       [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('') + 'Z';
-    const line = (sharp, bold) => out(bold ? r + 2.5 : r + 1.75)(sharp);
+    /* In bold the arches would close up the body: it ends flat above the wheels instead. */
+    const flat = sharp => P(pts.map(([x, y], i) => i === 0 || i === pts.length - 1 ? [x, 15] : [x, y]), sharp ? 0 : rad);
+    const line = (sharp, bold) => bold ? flat(sharp) : out(r + 1.75)(sharp);
     return [{ line, body: line, solid: join(out(r + 2.25), ...holes), tone }, { solid: out(r + 2.25), width: 1.5, tone },
-      xs.map(x => ({ line: (sharp, bold) => C(x, y, bold ? r - .5 : r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
+      xs.map(x => ({ line: (sharp, bold) => C(x, bold ? 18.75 : y, bold ? 1.75 : r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
   };
   /* The saloon that car, taxi and police car share. */
   const saloon = (...more) => veh([[2.25, 17], [2.25, 11.75], [5.5, 10.5], [8.25, 6], [15, 6], [18.25, 10.5], [21.75, 12.25], [21.75, 17]],
     { holes: [Q([[8.75, 7.75], [11, 7.75], [11, 10], [7.3, 10]], .5), Q([[12.75, 7.75], [14.5, 7.75], [16.2, 10], [12.75, 10]], .5), ...more] });
-  const glass = draw('M5.5 10.5H18.25M11.75 6V10.5');
+  /* Inner lines: in bold only the ones that still leave room, so that the body does not fill up. */
+  const lines = (all, bold = '') => draw((sharp, heavy) => { const g = heavy ? bold : all; return typeof g === 'function' ? g(sharp, heavy) : g; });
+  const glass = lines('M5.5 10.5H18.25M11.75 6V10.5', 'M5.5 10.5H18.25');
 
   add('car', 'car, automobile, vehicle, sedan, drive, auto, transport', saloon(), glass);
   add('taxi', 'taxi, cab, ride, hire, car, fare, transport',
     saloon(), glass, shape(B(9, 2.75, 14.25, 6, 1), [], 2));
   add('police-car', 'police, car, cop, patrol, siren, law, emergency, vehicle',
     saloon(), glass, shape('M9.25 6V5.5a2.5 2.5 0 0 1 5 0V6Z', [], 2),
-    S('M11.75 1.75V1.9M6.75 2.75L7.75 3.75M16.75 2.75L15.75 3.75', 2, 1.6));
+    S((sharp, bold) => bold ? 'M11.75 1.75V1.9' : 'M11.75 1.75V1.9M6.75 2.75L7.75 3.75M16.75 2.75L15.75 3.75', 2, 1.6));
 
   const plus = (x, y, a, b) => P([[x - a, y - b], [x - a, y - a], [x - b, y - a], [x - b, y + a], [x - a, y + a], [x - a, y + b],
     [x + a, y + b], [x + a, y + a], [x + b, y + a], [x + b, y - a], [x + a, y - a], [x + a, y - b]]);
   add('ambulance', 'ambulance, emergency, medical, hospital, rescue, paramedic, vehicle',
     veh([[2.25, 17], [2.25, 6], [14.5, 6], [14.5, 9], [18, 9], [21.75, 13], [21.75, 17]],
       { holes: [plus(8, 10.25, .9, 2.4), Q([[15.75, 10.75], [17.25, 10.75], [19.25, 13], [15.75, 13]], .5)] }),
-    { fill: plus(8, 10.25, .75, 2.5), tone: 2, style: 'line' }, draw('M14.5 9V13H21'), shape(B(5.75, 3, 10.25, 6, 1), [], 2));
+    { fill: plus(8, 10.25, .75, 2.5), tone: 2, style: 'line' }, lines('M14.5 9V13H21'), shape(B(5.75, 3, 10.25, 6, 1), [], 2));
   add('fire-truck', 'fire truck, fire engine, ladder, emergency, rescue, firefighter, vehicle',
     veh([[2.25, 17], [2.25, 10.5], [13.5, 10.5], [13.5, 7], [19.5, 7], [21.75, 12], [21.75, 17]],
       { holes: [Q([[15.25, 8.75], [18.25, 8.75], [19.5, 11.5], [15.25, 11.5]], .5)] }),
-    draw('M15 11.5H20M13.5 10.5V13'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
+    lines('M15 11.5H20M13.5 10.5V13'), S('M2.25 3.5H12.5M2.25 7H12.5M5.5 3.5V7M9.25 3.5V7', 2, 1.4));
   add('van', 'van, delivery, minivan, vehicle, courier, transport, cargo',
     veh([[2.25, 17], [2.25, 6.5], [15.5, 6.5], [21.75, 13], [21.75, 17]],
       { rad: 2.5, holes: [Q([[13.25, 8.5], [15.25, 8.5], [18.5, 12], [13.25, 12]], .75), B(9.75, 8.5, 11.25, 14.5, .5)] }),
-    draw(Q([[13.25, 6.5], [13.25, 12], [20.75, 12]], 0, false)), draw('M9.5 6.5V12'));
+    lines(Q([[13.25, 6.5], [13.25, 12], [20.75, 12]], 0, false), 'M13.25 6.5V12H20.75'));
   add('truck', 'truck, lorry, cargo, freight, haul, delivery, transport',
     veh([[2.25, 17], [2.25, 4.75], [13.75, 4.75], [13.75, 8.5], [18.5, 8.5], [21.75, 13], [21.75, 17]],
       { rad: 1, holes: [box(13.25, 8.5, 14.5, 15), Q([[16, 10.25], [17.75, 10.25], [19.5, 12.75], [16, 12.75]], .5)] }),
-    draw('M13.75 8.5V15.5M16.5 12.75H21'));
+    lines('M13.75 8.5V15.5M16.5 12.75H21', 'M13.75 8.5V15'));
   const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 10.5, .5));
   add('bus', 'bus, coach, public transport, transit, commute, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [21.75, 5.5], [21.75, 17]], { rad: 2.5, holes: panes }),
-    draw('M2.25 11H21.75M8.25 5.5V11M13 5.5V11M17.75 5.5V11'));
+    lines('M2.25 11H21.75M8.25 5.5V11M13 5.5V11M17.75 5.5V11', 'M2.25 11H21.75M12 5.5V11'));
   add('school-bus', 'school bus, students, pupils, school, transport, ride, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [16, 5.5], [17.5, 11.5], [21.75, 12], [21.75, 17]],
       { rad: 1.25, holes: [B(4, 7.75, 7, 11, .5), B(8.75, 7.75, 11.25, 11, .5), Q([[13, 7.75], [14.75, 7.75], [15.5, 11], [13, 11]], .5)] }),
@@ -77,8 +81,11 @@
   const wheel = (x, y, r, tone = 1) => [{ line: C(x, y, r), body: C(x, y, r), solid: C(x, y, r + .9) + C(x, y, r - .9), tone }, dot(x, y, .9, tone)];
 
   add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
-    wheel(6, 16, 3.75), wheel(18, 16, 3.75),
-    S('M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7));
+    [6, 18].map(x => {
+      const r = (sharp, bold) => C(bold ? x + (x < 12 ? -.5 : .5) : x, 16, bold ? 3 : 3.75);
+      return [{ line: r, body: r, solid: C(x, 16, 4.65) + C(x, 16, 2.85) }, { fill: (sharp, bold) => bold ? '' : C(x, 16, .9), tone: 1 }];
+    }),
+    S((sharp, bold) => bold ? 'M6 16L9 10H15.5L11.5 16H6M18 16L14.5 5.5H17M7.5 6.5H10.5M9 6.5V10' : 'M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7));
   add('motorcycle', 'motorcycle, motorbike, bike, ride, two wheeler, biker, vehicle',
     wheel(5.5, 16.25, 3.25, 2), wheel(18.5, 16.25, 3.25, 2),
     shape(Q([[3.5, 9.25], [10, 10], [11.5, 7.75], [15, 7.75], [16.25, 11], [13.5, 16.25], [9, 16.25], [7.25, 11.75]], 1)),
@@ -122,16 +129,15 @@
   add('plane', 'plane, airplane, aeroplane, flight, travel, airport, aircraft',
     shape('M12 2C13 2 13.75 3.25 13.75 4.5V8.75L22 13.75V16.25L13.75 13.75V17.5L16.25 19.5V21.75L12 20.5L7.75 21.75V19.5L10.25 17.5V13.75L2 16.25V13.75L10.25 8.75V4.5C10.25 3.25 11 2 12 2Z'),
     fill(B(10.25, 2, 13.75, 19.5, 1.75)), draw('M12 5V8'));
-  const turn = (pts, deg) => {
+  /* The plane seen from above, nose up to the right, over the ground. */
+  const flight = deg => {
     const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-    return pts.map(([x, y]) => [n(12 + (x - 12) * c - (y - 11) * s), n(11 + (x - 12) * s + (y - 11) * c)]);
+    const path = ZOOKIT.map('M12 2C13 2 13.75 3.25 13.75 4.5L13.75 8.75L22 13.75L22 16.25L13.75 13.75L13.75 17.5L16.25 19.5L16.25 21.75L12 20.5L7.75 21.75L7.75 19.5L10.25 17.5L10.25 13.75L2 16.25L2 13.75L10.25 8.75L10.25 4.5C10.25 3.25 11 2 12 2Z',
+      (x, y) => { const u = (x - 12) * .8, v = (y - 12) * .8; return [12 + u * c - v * s, 10.5 + u * s + v * c]; });
+    return [shape(path, [], 2), S('M2.75 21.5H21.25', 1, 2)];
   };
-  const flight = deg => [
-    shape(Q(turn([[3.5, 6.75], [6.25, 6.75], [8.75, 9.75], [18, 9.75], [21.5, 11.5], [21, 13.5], [4.75, 13.5]], deg), 1.25)),
-    shape(Q(turn([[9.25, 11.5], [14.5, 11.5], [10.5, 17.25], [8.5, 17.25]], deg), .75), [], 2),
-    S('M2.75 21.5H21.25', 2, 2)];
-  add('plane-takeoff', 'plane takeoff, departure, flight, airport, take off, leaving, airplane', flight(-17));
-  add('plane-landing', 'plane landing, arrival, flight, airport, land, arriving, airplane', flight(17));
+  add('plane-takeoff', 'plane takeoff, departure, flight, airport, take off, leaving, airplane', flight(60));
+  add('plane-landing', 'plane landing, arrival, flight, airport, land, arriving, airplane', flight(120));
   add('helicopter', 'helicopter, chopper, copter, aircraft, rescue, flight, rotor',
     shape('M8 11.75C8 9.75 10 8.5 13 8.5C18 8.5 21.75 11 21.75 14C21.75 16 19.75 17 17 17H12.5C10 17 8 14.5 8 11.75Z',
       ['M14.5 10.25C17 10.5 19 11.75 19.75 13.5H14.5Z']),

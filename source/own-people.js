@@ -74,8 +74,8 @@
   const chin = (y = 9) => `M8 ${y}H16V10.5C16 13 14.25 14.75 12 14.75S8 13 8 10.5Z`;
   const chinS = (y = 9) => `M7.25 ${y - .5}H16.75V10.5C16.75 13.5 14.75 15.5 12 15.5S7.25 13.5 7.25 10.5Z`;
   const shoulders = dome(12, 16.25, 8.75, 21.5), shouldersS = dome(12, 15.75, 9.5, 22);
-  const trade = (name, keys, hat, hatS, marks = [], extra = [], y = 9) => add(name, keys,
-    shape(chin(y), chinS(y)), marked(shoulders, shouldersS, ...marks), hat && strong(hat, hatS), extra);
+  const trade = (name, keys, hat, hatS, marks = [], extra = [], y = 9, face = '') => add(name, keys,
+    shape(chin(y), join(chinS(y), face)), marked(shoulders, shouldersS, ...marks), hat && strong(hat, hatS), extra);
   const cross = (x, y, a, w) => `M${x - w} ${y - a}H${x + w}V${y - w}H${x + a}V${y + w}H${x + w}V${y + a}H${x - w}V${y + w}H${x - a}V${y - w}H${x - w}Z`;
   trade('doctor', 'doctor, physician, medical, health, stethoscope, hospital', null, null,
     [stroke([[8, 16.5], [8, 18.75], [9.75, 20.25], [11.5, 18.75], [11.5, 16.5]], 1.3), spot(16, 19, 1.6)],
@@ -108,7 +108,8 @@
     [stroke([[10, 16.5], [11, 21.5]], 1.2), stroke([[14, 16.5], [13, 21.5]], 1.2)], [], 7);
   trade('soldier', 'soldier, army, military, helmet, troop, defence',
     'M3.75 9.5C3.75 4.5 7.25 2 12 2S20.25 4.5 20.25 9.5Z', undefined,
-    [spot(16, 19.25, 1.25)], [S('M8.25 10L12 14.5L15.75 10', 2, 1.25)], 9.5);
+    [spot(16, 19.25, 1.25)], [S((sharp, bold) => bold ? '' : 'M8.25 10L12 14.5L15.75 10', 2, 1.25), dot(C(10.25, 11.25, .8)), dot(C(13.75, 11.25, .8))], 9.5,
+    band([[8.25, 10], [12, 14.5], [15.75, 10]], .9) + C(10.25, 11.25, .9) + C(13.75, 11.25, .9));
   {
     const beard = 'M8 9.5Q12 12 16 9.5V11C16 14 14 15.5 12 15.5S8 14 8 11Z';
     add('king', 'king, monarch, royal, crown, ruler, chess',
@@ -125,7 +126,8 @@
     S('M18.5 6.75L21.25 4.75M19 9L21.5 9.75', 2, 1.75), body(11.5, 19, 7.75, 22));
   trade('pirate', 'pirate, corsair, eyepatch, sailor, captain, sea',
     'M3 6.75Q6 7 7.25 5C8 3 10 2.25 12 2.25S16 3 16.75 5Q18 7 21 6.75Q19.5 9.5 17 9H7Q4.5 9.5 3 6.75Z', undefined,
-    [stroke([[8, 16.75], [16, 21.5]], 1.2)], [dot(C(14, 11.25, 1.5)), S('M8 9.25L14 11.25', 2, 1)]);
+    [stroke([[8, 16.75], [16, 21.5]], 1.2)], [dot(C(13.75, 11.75, 1.4)), dot(C(9.75, 11.5, .8)), S('M8 9.25L13.75 11.75', 2, 1)], 9,
+    band([[8, 9.5], [12, 11.25]], .8) + C(13.75, 11.75, 2.2) + C(13.75, 11.75, 1.4) + C(9.75, 11.5, .9));
   add('wizard', 'wizard, magic, sorcerer, witch, mage, fantasy',
     strong('M13.5 3Q11.25 6.5 8 10.25H16Q15 7 16.75 5.25Q15.5 3.25 13.5 3Z'),
     S('M4.25 10.5H19.75', 2, 2.25),
