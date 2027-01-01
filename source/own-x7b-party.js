@@ -59,9 +59,13 @@
   add('party-hat', 'party hat, birthday, cone hat, celebration, fun, event, cap, anniversary',
     B(pg([[12, 5], [19.5, 21.5], [4.5, 21.5]], 1), ln([[9.4, 12.5], [15.8, 15.2]], 1.3), ln([[7.5, 17], [13.5, 20]], 1.3)),
     B(C(12, 3.8, 2.3)));
-  const burst = (x, y, a, b, k) => Array.from({ length: k }, (_, i) => S(P([arc(x, y, a, a, i * 360 / k, 0, 1)[0], arc(x, y, b, b, i * 360 / k, 0, 1)[0]].map(p => p.map(n)), 0, false), 1.6));
+  const rays = (x, y, a, b, k, start) => Array.from({ length: k }, (_, i) => {
+    const t = (start + i * 360 / k) * Math.PI / 180;
+    return L([n(x + a * Math.cos(t)), n(y + a * Math.sin(t))], [n(x + b * Math.cos(t)), n(y + b * Math.sin(t))]);
+  }).join('');
   add('fireworks', 'fireworks, celebration, new year, festival, sparks, diwali, show, explosion',
-    ...burst(9, 9, 3.4, 7, 8), ...burst(17.5, 17.5, 2.6, 4.5, 8), B(C(9, 9, 1.6)), B(C(17.5, 17.5, 1)));
+    { ...S((s, b) => rays(9.5, 9.5, 3, 7, b ? 6 : 8, b ? 15 : 22.5), 1.2), free: true },
+    { ...S((s, b) => rays(18, 18, 2, 4, b ? 6 : 8, b ? 15 : 22.5), 1.2), tone: 1, free: true });
   add('firework-rocket', 'firework rocket, cracker, launch, new year, diwali, festival, sparkler, celebration',
     B(pg([[15, 2], [21.5, 2.5], [22, 9]], .6)),
     B(pg([[13.8, 4.2], [19.8, 10.2], [13.5, 16.5], [7.5, 10.5]], .8), ln([[11.5, 8.5], [15.5, 12.5]], 1.2)),

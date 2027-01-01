@@ -170,13 +170,10 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       body('M10 7.5C11.25 4.5 13.5 2.75 16.5 2.75C19 2.75 20 3 21 2.75C21 4 21.5 5.25 21.5 7.75C21.5 11.5 19 15 16.25 15.75C16.25 11.25 13.75 8.25 10 7.5Z', { tone: 2, grow: .6 }));
   }
   {
-    const cut = [0, 1, 2, 3, 4, 5].map(i => {
-      const a = i * 60, p = polar(0, 0, 1, a + 8), q = polar(0, 0, 1, a + 52), m = polar(0, 0, 1, a + 30);
-      return `M${n(12 + m[0] * 1.6)} ${n(9.25 + m[1] * .9)}L${n(12 + p[0] * 7.25)} ${n(9.25 + p[1] * 3.5)}A7.25 3.5 0 0 1 ${n(12 + q[0] * 7.25)} ${n(9.25 + q[1] * 3.5)}Z`;
-    }).join('');
+    const cut = [0, 1, 2, 3, 4, 5].map(i => wedge(12, 12, 7, i * 60, i * 60 + 60, 1.2)).join('');
     nat('grapefruit', 'grapefruit, citrus, half, breakfast, pink, fruit, diet, juice',
-      body('M2.5 9.25C2.5 6.25 6.75 4 12 4C17.25 4 21.5 6.25 21.5 9.25C21.5 16 17.25 20.5 12 20.5C6.75 20.5 2.5 16 2.5 9.25Z', { holes: cut }),
-      ln(E(12, 9.25, 9.5, 5.25)), ln((s, b) => b ? 'M8 8L16 10.5M16 8L8 10.5' : ring(6, 0, 0, 1).map(([x, y]) => L([12, 9.25], [n(12 + x * 7), n(9.25 + y * 3.25)])).join('')));
+      body(C(12, 12, 9.5), { holes: cut }),
+      ln((s, b) => (b ? '' : C(12, 12, 7)) + ring(6, 12, 12, b ? 9.5 : 7).map(p => L([12, 12], p)).join('')));
   }
   nat('banana', 'banana, fruit, yellow, potassium, snack, food, tropical, peel',
     body('M16.5 2.5H19.25L19 5.75C21.75 10 21.25 15.75 16.75 19.25C12.75 22.25 7 22 2.75 19.75C2.25 18.5 2.75 18 4 18C9 18 12.25 16.5 14.25 13.75C16 11.25 17 8.75 16.75 6Z', { holes: 'M18.25 8C19 12.5 14 19 6 19.5C12 17.5 16.5 13.5 18.25 8Z', grow: 1 }),
