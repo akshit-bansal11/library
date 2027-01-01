@@ -18,7 +18,7 @@
   };
   /* small dot: outlined in thin and line, filled in bold so that it does not melt */
   const dot = (x, y, k, more = {}) => [
-    { line: (s, b) => b ? '' : C(x, y, k), fill: (s, b) => b ? C(x, y, k + 1) : '', body: C(x, y, k), ...more, style: 'line' },
+    { line: (s, b) => b ? '' : C(x, y, k), fill: (s, b) => b ? C(x, y, k + 1) : '', body: C(x, y, more.tone === 2 ? k + 1.75 : k), ...more, style: 'line' },
     { solid: C(x, y, k + .75), ...more, style: 'solid' }
   ];
   const at = (a, k, x = 12, y = 12) => [n(x + k * Math.cos(a * Math.PI / 180)), n(y + k * Math.sin(a * Math.PI / 180))];
@@ -172,7 +172,7 @@
 
   /* nature */
   {
-    const out = 'M12 2.5C13.25 6.75 19.25 9 19.25 14.5C19.25 18.5 16 21.5 12 21.5C8 21.5 4.75 18.5 4.75 14.5C4.75 11.75 6 9.75 7.75 8.5C7.75 10.5 8.75 11.75 10 12C9.25 8.25 10.25 5 12 2.5Z';
+    const out = 'M12 3.5C13.25 7.25 19.25 9 19.25 14.5C19.25 18.5 16 21.5 12 21.5C8 21.5 4.75 18.5 4.75 14.5C4.75 11.75 6 9.75 7.75 8.5C7.75 10.5 8.75 11.75 10 12C9.25 8.25 10.25 5.5 12 3.5Z';
     const core = 'M12 12.75C13 14.25 14.75 15 14.75 16.5C14.75 18 13.5 19 12 19C10.5 19 9.25 18 9.25 16.5C9.25 15 11 14.25 12 12.75Z';
     add('flame', 'flame, fire, burn, hot, heat, trending, streak',
       shape(out, out + core), { line: core, tone: 2 }, duo(core));
@@ -248,9 +248,9 @@
 
   /* tools and objects */
   add('gem', 'gem, diamond, jewel, crystal, precious, premium, value',
-    shape(poly([[7, 3.5], [17, 3.5], [21.5, 9], [2.5, 9]], .75), poly([[6.75, 2.75], [17.25, 2.75], [22.5, 9], [1.5, 9]], .75), { tone: 2 }),
-    shape(poly([[2.5, 9], [21.5, 9], [12, 21]], .75), poly([[2.5, 10.5], [21.5, 10.5], [12, 22.25]], .75)),
-    { line: 'M8.5 9L12 21L15.5 9' });
+    shape(poly([[7.25, 4], [16.75, 4], [20.5, 9], [3.5, 9]], .75), poly([[6.75, 3.25], [17.25, 3.25], [21.5, 9], [2.5, 9]], .75), { tone: 2 }),
+    shape(poly([[3.5, 9], [20.5, 9], [12, 19.75]], .75), poly([[2.75, 10.5], [21.25, 10.5], [12, 21.25]], .75)),
+    { line: 'M8.5 9L12 19.75L15.5 9' });
 
   /* weather and time */
   {
@@ -260,15 +260,15 @@
       st([0, 1, 2, 3, 4, 5, 6, 7].map(ray).join(''), { width: 2.25, body: C(12, 12, 8) + C(12, 12, 6) }));
   }
   {
-    const moon = 'M11 3.5A8.75 8.75 0 1 0 20.5 14A7.25 7.25 0 0 1 11 3.5Z';
-    const star = poly([[18, 2.5], [19.25, 5.25], [22, 6.5], [19.25, 7.75], [18, 10.5], [16.75, 7.75], [14, 6.5], [16.75, 5.25]], .4);
+    const moon = 'M11 4.5A8.25 8.25 0 1 0 20 14.5A7 7 0 0 1 11 4.5Z';
+    const star = poly([[17.5, 3.5], [18.75, 6], [21.25, 7], [18.75, 8.25], [17.5, 10.75], [16.25, 8.25], [13.75, 7], [16.25, 6]], .4);
     add('moon', 'moon, night, crescent, dark, sleep, theme, star',
       shape(moon, moon), { line: star, fill: star, solid: star, tone: 2 });
   }
   add('wind', 'wind, air, breeze, gust, weather, blow, windy',
-    st('M3 10.25H13A3 3 0 1 0 10 7.25', { tone: 2, width: 2.5, body: C(13, 7.25, 3) }),
-    st('M3 13.75H18A3 3 0 1 1 15 16.75', { width: 2.5, body: C(18, 16.75, 3) }),
-    st('M3 17.5H9', { width: 2.5 }));
+    st('M3 10.25H13A3 3 0 1 0 10 7.25', { tone: 2, width: 3, body: C(13, 7.25, 3) }),
+    st('M3 13.75H18A3 3 0 1 1 15 16.75', { width: 3, body: C(18, 16.75, 3) }),
+    st('M3 17.5H9', { width: 3 }));
   {
     const hands = poly([[10.75, 6], [13.25, 6], [13.25, 11.25], [17, 13.25], [15.75, 15.5], [10.75, 12.75]], .5);
     add('clock', 'clock, time, hour, watch, schedule, minutes, dial',
