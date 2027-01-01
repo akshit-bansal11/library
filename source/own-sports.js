@@ -87,18 +87,20 @@
     marked('M7.5 2.75C10 2.75 10.75 4.5 10.5 6.5Q10 8.5 10.5 10C13 13.5 13 18 11 21.25H4C2 18 2 13.5 4.5 10Q5 8.5 4.5 6.5C4.25 4.5 5 2.75 7.5 2.75Z',
       'M7.5 2.75C10 2.75 10.75 4.5 10.5 6.5Q10 8.5 10.5 10C13 13.5 13 18 11 21.25H4C2 18 2 13.5 4.5 10Q5 8.5 4.5 6.5C4.25 4.5 5 2.75 7.5 2.75Z', v([5, 9], [10, 9])),
     strong(disc(17.25, 17, 4.25), disc(17.25, 17, 4.75)));
-  add('billiards', 'billiards, pool, snooker, eight ball, cue, game',
-    marked(disc(12, 12, 9.25), disc(12, 12, 10), { line: disc(12, 12, 4.75), hole: disc(12, 12, 5) }),
-    { line: disc(12, 10.75, 1.25) + disc(12, 13.5, 1.5), tone: 2 },
-    { style: 'solid', tone: 2, solid: disc(12, 10.5, 1.6) + disc(12, 13.75, 1.9), tones: ['normal'] },
-    { style: 'solid', tone: 2, solid: disc(12, 10.5, 1.6) + disc(12, 13.75, 1.9), tones: ['duotone'] });
+  {
+    const eight = disc(12, 10.25, 1.75) + disc(12, 14, 2.1);
+    add('billiards', 'billiards, pool, snooker, eight ball, cue, game',
+      { line: disc(12, 12, 9.25), body: disc(12, 12, 9.25), solid: disc(12, 12, 10) + disc(12, 12, 6), tone: 1 },
+      { line: disc(12, 12, 5.25), tone: 1 }, { line: (s, b) => b ? disc(12, 10.5, 1) + disc(12, 13.75, 1.25) : disc(12, 10.75, 1.25) + disc(12, 13.5, 1.5), tone: 2 },
+      { style: 'solid', tone: 2, solid: eight });
+  }
   add('darts-board', 'darts, dartboard, target, aim, bullseye, game',
     marked(disc(12, 12, 9.25), disc(12, 12, 10), { line: disc(12, 12, 5), hole: disc(12, 12, 5.75) + disc(12, 12, 4.25) },
       v([12, 2.75], [12, 6]), v([12, 18], [12, 21.25]), v([2.75, 12], [6, 12]), v([18, 12], [21.25, 12])),
     dot(disc(12, 12, 1.75)));
   add('archery', 'archery, bow, arrow, target, aim, sport',
-    S('M6 2.75Q19.5 5 19.5 12T6 21.25', 1, 2.25), S('M6 2.75V21.25', 1, 1.25), S('M2.75 12H19', 2, 2), strong('M17.5 8.75L22.25 12L17.5 15.25Z'),
-    S('M2.75 9.5L5 12L2.75 14.5', 2, 1.5));
+    S('M6 2.75Q19.5 5 19.5 12T6 21.25', 1, 2.25), S('M6 2.75V21.25', 1, 1.25), S('M2.75 12H19', 2, 2), strong('M17 8.75L21.25 12L17 15.25Z'),
+    S('M2.75 9.5L5 12L2.75 14.5', 2, 1.5), { tones: ['duotone'], body: 'M6 2.75Q19.5 5 19.5 12T6 21.25Z', solid: 'M6 3.5Q17.5 6 17.5 12T6 20.5Z' });
   item('boxing-glove', 'boxing, glove, fight, punch, sport, boxer',
     'M7 16.5C4 14.5 3 11 3.5 8C4 4.5 7 2.75 11 2.75H14C18 2.75 20.5 5.5 20.5 9.5C20.5 12.5 19 15 17 16.5V21.25H7Z',
     [v([7, 17], [17, 17]), cv([8, 7], [8, 12.5], [13, 12.25]), cv([13, 12.25], [16, 11.5], [15, 8.5])]);
@@ -116,7 +118,7 @@
     [v([5.5, 9], [15.5, 9])], S('M21.25 2.75V15.5Q21.25 20.5 16.5 20.5H12', 2, 2.25));
   add('surfing', 'surfing, surfboard, surf, wave, beach, sport',
     marked('M19.5 2.75C21 8 17 15 7.5 18.5C6 10 11 4 19.5 2.75Z', 'M20.25 2C22 8.5 18 16 6.75 19.5C5 10 10.5 3 20.25 2Z', v([18, 4.5], [9, 16])),
-    S(water(21.25), 2, 1.75));
+    S(water(20.75), 2, 1.75));
   add('ski', 'ski, skis, skiing, winter, snow, poles',
     S('M3.5 6Q3.5 3 6 4.5L18.5 20.5M20.5 6Q20.5 3 18 4.5L5.5 20.5', 2, 2.25), S('M8.5 12.5L12 17M15.5 12.5L12 17', 1, 1.25),
     { tones: ['duotone'], body: disc(12, 12.5, 6) });
@@ -147,7 +149,8 @@
     shape(disc(10, 4.25, 2), disc(10, 4.25, 2.5)), S('M10 8.5L9.5 12.5L12.5 14L12 17M9.5 12.5L7.5 15.5L4.5 15M10 9L13 11', 1, 2),
     S('M2.75 19.5H18.5', 2, 3), S('M19 19.5L17.5 7.5L14.5 6.5', 2, 2));
   add('jump-rope', 'jump rope, skipping, cardio, fitness, exercise, boxing',
-    S('M5 10C1 24 23 24 19 10', 1, 1.75), S('M5 3.5V9.5M19 3.5V9.5', 2, 3.25), { tones: ['duotone'], body: 'M5 10C1 24 23 24 19 10Z' });
+    S('M7 9.5C1 13 2 21.25 12 21.25S23 13 17 9.5', 1, 1.75), S('M4 3.5L7 9.5M20 3.5L17 9.5', 2, 3), S('M7 9.5Q12 13.5 17 9.5', 1, 1.25),
+    { tones: ['duotone'], body: 'M7 9.5C1 13 2 21.25 12 21.25S23 13 17 9.5Z' });
   item('whistle', 'whistle, referee, coach, sport, signal, foul',
     'M2.75 8H14Q21.25 8 21.25 14.25T14.75 20.5Q9 20.5 8.25 13H2.75Z', [blob(disc(14.75, 14.25, 2.5)), v([8, 8], [8, 11])],
     S('M14.5 5V2.75M18 5.75L19.5 3.75M11 5.75L9.5 3.75', 2, 1.75));
@@ -160,8 +163,9 @@
     'M2.75 13H8.75V8H15.25V15H21.25V21.25H2.75Z', [v([8.75, 13], [8.75, 21.5]), v([15.25, 15], [15.25, 21.5])],
     dot('M12 1.5L12.9 3.4L15 3.7L13.5 5.1L13.9 7.1L12 6.1L10.1 7.1L10.5 5.1L9 3.7L11.1 3.4Z'));
   add('racing-flag', 'racing, flag, chequered, finish, race, motorsport',
-    S('M4 2.75V21.25', 2, 2), shape('M5.5 4H20.5V15H5.5Z'),
-    [[5.5, 4], [15.5, 4], [10.5, 9.5]].map(([x, y]) => dot(`M${x} ${y}h5v5.5h-5Z`)));
+    S('M4 2.75V21.25', 2, 2), shape('M5.5 4H20.5V15H5.5Z', 'M5 3H21.5V16H5ZM5.5 4h5v5.5h-5ZM15.5 4h5v5.5h-5ZM10.5 9.5h5v5.5h-5Z'),
+    { style: 'line', fill: 'M5.5 4h5v5.5h-5ZM15.5 4h5v5.5h-5ZM10.5 9.5h5v5.5h-5Z', tone: 2 },
+    { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M5.5 4h5v5.5h-5ZM15.5 4h5v5.5h-5ZM10.5 9.5h5v5.5h-5Z' });
   /* Chess pieces stand on one base. */
   const base = 'M5.5 18H18.5L19.5 21.25H4.5Z';
   const piece = (what, keys, d, marks, ...extra) => item('chess-' + what, 'chess, ' + what + ', piece, ' + keys, d, marks, more(base), extra);
@@ -177,7 +181,7 @@
   suit('spade', 'poker, deck, playing cards', 'M12 2.75C15 7 20.5 9 20.5 13.5C20.5 18 14.5 18.5 12 15C9.5 18.5 3.5 18 3.5 13.5C3.5 9 9 7 12 2.75Z', more(stem));
   suit('heart', 'poker, love, playing cards', 'M12 21C8 17.5 3 14 3 8.75C3 5.5 5.25 3.5 8 3.5Q10.75 3.5 12 6Q13.25 3.5 16 3.5C18.75 3.5 21 5.5 21 8.75C21 14 16 17.5 12 21Z',
     { line: 'M6.5 8.5Q6.75 6.75 8.5 6.5', tone: 2 }, { style: 'solid', tone: 2, tones: ['duotone'], solid: band(qp([6.5, 9], [6.5, 6.5], [9, 6.5]), 1.4) });
-  suit('diamond', 'poker, rhombus, playing cards', 'M12 2.5Q15.5 8 20 12Q15.5 16 12 21.5Q8.5 16 4 12Q8.5 8 12 2.5Z',
+  suit('diamond', 'poker, rhombus, playing cards', 'M12 3.25Q15.5 8.5 19.5 12Q15.5 15.5 12 20.75Q8.5 15.5 4.5 12Q8.5 8.5 12 3.25Z',
     { line: 'M12 7L15 12', tone: 2 }, { style: 'solid', tone: 2, tones: ['duotone'], solid: band([[12, 7], [15, 12]], 1.4) });
   {
     const club = 'M12 2.75C17 2.75 17.5 8 15.25 9.5C19 8 21.5 10.5 21.5 13.5C21.5 18 15 19 13 14.5H11C9 19 2.5 18 2.5 13.5C2.5 10.5 5 8 8.75 9.5C6.5 8 7 2.75 12 2.75Z';
@@ -217,7 +221,7 @@
   add('toy-blocks', 'toy blocks, building blocks, cubes, children, play, kids',
     marked(R(2.75, 13, 11, 21.25, 1), R(2, 12.25, 11.5, 22, 1.5), spot(6.9, 17.1, 1.75)),
     marked(R(13, 13, 21.25, 21.25, 1), R(12.5, 12.25, 22, 22, 1.5), blob('M17.1 14.75L19.5 19H14.75Z')),
-    strong('M12 2.25L17 10.5H7Z'));
+    strong('M12 3.25L16.5 10.5H7.5Z'));
   item('joystick', 'joystick, controller, arcade, game, gaming, retro', R(3.25, 15, 20.75, 21.25, 2)(false),
     [spot(16.5, 18.25, 1.4)], S('M10 15V8', 1, 2.25), more(disc(10, 6, 3.25)));
   item('arcade', 'arcade, machine, cabinet, video game, retro, play', 'M5.5 2.75H18.5V9L16.5 12L18.5 15V21.25H5.5V15L7.5 12L5.5 9Z',
