@@ -1,9 +1,5 @@
 /* Independently measured general icons. */
 {
-  const bar = (x, y, X, Y, r = 1.25) => `M${x+r} ${y}H${X-r}Q${X} ${y} ${X} ${y+r}V${Y-r}Q${X} ${Y} ${X-r} ${Y}H${x+r}Q${x} ${Y} ${x} ${Y-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
-
-}
-{
   const round = (x, y, X, Y, r) => `M${x+r} ${y}H${X-r}Q${X} ${y} ${X} ${y+r}V${Y-r}Q${X} ${Y} ${X-r} ${Y}H${x+r}Q${x} ${Y} ${x} ${Y-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
   const framed = (x, y, X, Y, r, i=1.5) => sharp => round(x,y,X,Y,sharp?0:r)+round(x+i,y+i,X-i,Y-i,sharp?0:Math.max(0,r-i));
   const disk = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;

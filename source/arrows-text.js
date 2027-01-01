@@ -6,7 +6,6 @@
   const path = (pts, r = 1) => s => P(pts, R(s, r), false);
   /* A bare stroke: line in thin/line/bold, a heavy stroke in solid. */
   const stroke = (d, o = {}) => ({ line: d, solid: d, width: 4, ...o });
-  const run = (pts, o) => stroke(path(pts), o);
   /* a filled arrowhead in solid, an open one in the line styles */
   const head = (pts, o = {}) => [
     { style: 'line', line: path(pts, 1.5), ...o },
