@@ -62,22 +62,24 @@ function sample(sub, step = .25) {
   return sub;
 }
 const ARG_COUNT = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
+const BAD = {};
 /* Every command, absolute and relative. Returns subpaths: { segs, closed, pts, at, len }. */
 function flatten(d, step) {
   const subs = [];
   let i = 0, cmd = '', cur = [0, 0], start = [0, 0], sub = null, cubic = null, quad = null;
   const skip = () => { while (i < d.length && ' ,\n\t'.includes(d[i])) i++; };
-  const number = () => { skip(); const m = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(d.slice(i, i + 32)); if (!m) throw new Error('bad path ' + d); i += m[0].length; return +m[0]; };
+  const number = () => { skip(); const m = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(d.slice(i, i + 32)); if (!m) throw BAD; i += m[0].length; return +m[0]; };
   const flag = () => { skip(); return +d[i++]; };
   const open = () => { if (!sub) { sub = { segs: [], closed: false, start: cur }; subs.push(sub); } };
   const add = (k, ...p) => { open(); sub.segs.push({ k, p: [cur, ...p] }); cur = p[p.length - 1]; };
-  while (skip(), i < d.length) {
+  /* Bad path data ends the path where it goes wrong, as in a browser; check.py names such icons. */
+  try { while (skip(), i < d.length) {
     if (/[a-z]/i.test(d[i])) cmd = d[i++];
     const up = cmd.toUpperCase(), rel = cmd !== up, ox = rel ? cur[0] : 0, oy = rel ? cur[1] : 0;
     const point = () => { const x = number() + ox, y = number() + oy; return [x, y]; };
     const mirror = c => c ? [2 * cur[0] - c[0], 2 * cur[1] - c[1]] : cur;
     let nextCubic = null, nextQuad = null;
-    if (!(up in ARG_COUNT)) throw new Error('bad path ' + d);
+    if (!(up in ARG_COUNT)) throw BAD;
     if (up === 'M') { cur = start = point(); sub = null; open(); cmd = rel ? 'l' : 'L'; }
     else if (up === 'Z') {
       open(); sub.closed = true;
@@ -97,7 +99,7 @@ function flatten(d, step) {
       if (c) Object.assign(sub.segs[sub.segs.length - 1], { r, c });
     }
     cubic = nextCubic; quad = nextQuad;
-  }
+  } } catch (e) { if (e !== BAD) throw e; }
   for (const s of subs) {
     sample(s, step);
     s.closed ||= s.segs.length > 0 && hypot(s.pts[0], s.pts[s.pts.length - 1]) < .02;
