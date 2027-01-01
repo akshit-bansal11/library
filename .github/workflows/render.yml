@@ -45,6 +45,33 @@ jobs:
       - id: plan
         run: |
           if [ "$ICONS" = all ]; then echo 'shards=[0,1,2,3,4,5,6,7]'; else echo 'shards=[0]'; fi >> "$GITHUB_OUTPUT"
+  # Temporary: new normal and duo files must be byte-identical to the old engine's still pictures.
+  proof:
+    if: ${{ inputs.originals == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Compare with the old still pictures
+        run: |
+          git worktree add ../old 09c41c38
+          sed -i "s/svg(ic, w, c, t, 24, null, { mode: 'loop' })/svg(ic, w, c, t, 24, null)/" ../old/tools/page.html
+          python ../old/tools/build.py $ICONS
+          python tools/build.py $ICONS
+          names=$ICONS
+          if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d /); fi
+          compared=0; different=0
+          for name in $names; do
+            for file in icons/$name/*.svg; do
+              compared=$((compared+1))
+              cmp -s "$file" "../old/$file" || { different=$((different+1)); echo "DIFFERENT $file"; }
+            done
+          done
+          echo "proof: $compared files compared, $different different"
+          test "$different" = 0
   render:
     needs: plan
     runs-on: ubuntu-24.04
