@@ -123,9 +123,6 @@ laser-pen|Drawing and editing|E:tool_laser_pen
 laser-size|Drawing and editing|E:set_laser_size
 laser-trail|Drawing and editing|
 presenter|Drawing and editing|O
-undo|Drawing and editing|O
-rotate-ccw|Drawing and editing|O
-rotate-cw|Drawing and editing|O
 flip-horizontal|Drawing and editing|O
 flip-vertical|Drawing and editing|O
 crop|Drawing and editing|O
@@ -232,6 +229,33 @@ arrow-down-from-line|Arrows|O
 arrow-down-left-from-line|Arrows|O
 arrow-left-from-line|Arrows|O
 arrow-up-left-from-line|Arrows|O
+arrow-circle-up|Arrows|O
+arrow-circle-up-right|Arrows|O
+arrow-circle-right|Arrows|O
+arrow-circle-down-right|Arrows|O
+arrow-circle-down|Arrows|O
+arrow-circle-down-left|Arrows|O
+arrow-circle-left|Arrows|O
+arrow-circle-up-left|Arrows|O
+arrow-left-right|Arrows|O
+arrow-up-down|Arrows|O
+arrow-diagonal-up|Arrows|O
+arrow-diagonal-down|Arrows|O
+corner-up-left|Arrows|O
+corner-up-right|Arrows|O
+corner-down-left|Arrows|O
+corner-down-right|Arrows|O
+corner-left-up|Arrows|O
+corner-left-down|Arrows|O
+corner-right-up|Arrows|O
+corner-right-down|Arrows|O
+u-turn-left|Arrows|O
+u-turn-right|Arrows|O
+u-turn-up|Arrows|O
+u-turn-down|Arrows|O
+arrow-split|Arrows|O
+arrow-merge|Arrows|O
+arrow-bounce|Arrows|O
 refresh|Turning and moving|O
 refresh-ccw|Turning and moving|O
 iteration-cw|Turning and moving|O
@@ -247,6 +271,14 @@ direction-down-left|Turning and moving|O
 move|Turning and moving|O
 move-diagonal|Turning and moving|O
 scroll|Turning and moving|E:set_scroll
+scroll-up|Turning and moving|O
+scroll-left|Turning and moving|O
+scroll-right|Turning and moving|O
+scroll-vertical|Turning and moving|O
+undo|Turning and moving|O
+redo|Turning and moving|O
+rotate-cw|Turning and moving|O
+rotate-ccw|Turning and moving|O
 play|Media and sound|O
 pause|Media and sound|O
 stop|Media and sound|O

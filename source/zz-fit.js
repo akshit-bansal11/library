@@ -26,6 +26,6 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const names = ['star', 'sparkles', 'pin', 'send', 'glide', 'codex', 'auth0', 'devin'];
+  const names = ['glide', 'codex', 'auth0', 'devin'];
   for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .92);
 }
