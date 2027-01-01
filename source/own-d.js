@@ -77,20 +77,6 @@
     { solid: poly([[8.25, 5], [21, 5], [21, 13.75], [15.75, 13.75], [15.75, 19], [3, 19], [3, 10.25], [8.25, 10.25]], .75) },
     shape(rect(2.25, 4.25, 6.75, 8.75, .75), rect(2, 4, 7, 9, .75), { tone: 2 }),
     shape(rect(17.25, 15.25, 21.75, 19.75, .75), rect(17, 15, 22, 20, .75), { tone: 2 }));
-  add('undo', 'undo, back, revert, reverse, return, previous, step',
-    st('M4 8.25H14.5A5.5 5.5 0 0 1 14.5 19.25H9', { body: 'M4 8.25H14.5A5.5 5.5 0 0 1 14.5 19.25H9Z' }),
-    st('M7.5 4.75L4 8.25L7.5 11.75', { tone: 2 }));
-  {
-    const turn = (name, keys, fx) => {
-      const X = x => fx ? n(24 - x) : x, f = fx ? 0 : 1;
-      add(name, keys,
-        st(`M${X(4.25)} 13A7.75 7.75 0 0 1 ${X(19.75)} 13`.replace('0 0 1', `0 0 ${f}`), { width: 2.75, body: `M${X(4.25)} 13A7.75 7.75 0 0 ${f} ${X(19.75)} 13Z` }),
-        st(`M${X(17.25)} 10.5L${X(19.75)} 13L${X(22.25)} 10.5`, { width: 2.75 }),
-        shape(poly([[12, 11.5], [16.5, 16], [12, 20.5], [7.5, 16]], 1), poly([[12, 10.5], [17.5, 16], [12, 21.5], [6.5, 16]], 1), { tone: 2 }));
-    };
-    turn('rotate-ccw', 'rotate, counterclockwise, turn, left, spin, angle, transform', true);
-    turn('rotate-cw', 'rotate, clockwise, turn, right, spin, angle, transform', false);
-  }
   {
     const flip = (name, keys, v) => {
       const pt = ([x, y]) => v ? [y, x] : [x, y];
