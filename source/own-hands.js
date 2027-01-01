@@ -6,7 +6,7 @@
   const line = (m, ...p) => path(p.map(q => m(...q)));
 
   /* A finger rises from its base point, leaning `a` degrees from upright; `len` runs to the centre of its round tip. */
-  const finger = (x, len, a = 0, y = 12, w = 3.1) => {
+  const finger = (x, len, a = 0, y = 12, w = 3.35) => {
     const r = a * Math.PI / 180, u = [Math.sin(r), -Math.cos(r)], s = [Math.cos(r), Math.sin(r)], h = w / 2;
     const at = (along, across) => [x + u[0] * along + s[0] * across, y + u[1] * along + s[1] * across];
     return {
@@ -19,11 +19,14 @@
   const hand = (fingers, out, m = id) => {
     const t = finger(7.5, 4, -52, 16.25, 3.5), lead = fingers[0], last = fingers[fingers.length - 1];
     let d = 'M' + pt(m, 7.6, 19.25);
-    if (out) d += `L${pt(m, ...t.base[0])}${t.edge(m)}L${pt(m, ...t.base[1])}L${pt(m, ...lead.base[0])}`;
+    if (out) d += `L${pt(m, ...t.base[0])}${t.edge(m)}L${pt(m, lead.base[0][0], 14.25)}L${pt(m, ...lead.base[0])}`;
     else d += `C${pt(m, lead.base[0][0], 17)} ${pt(m, ...lead.base[0])} ${pt(m, ...lead.base[0])}`;
     const seams = [];
+    let hull = d;
     fingers.forEach((f, i) => {
       const next = fingers[i + 1];
+      const prev = fingers[i - 1];
+      hull += f.edge(m) + (next && Math.hypot(next.base[0][0] - f.base[1][0], next.base[0][1] - f.base[1][1]) < .2 ? '' : 'L' + pt(m, ...f.base[1]) + (next ? 'L' + pt(m, ...next.base[0]) : ''));
       d += f.edge(m) + 'L' + pt(m, ...f.base[1]);
       if (!next) return;
       const gap = Math.hypot(next.base[0][0] - f.base[1][0], next.base[0][1] - f.base[1][1]);
@@ -31,25 +34,26 @@
       d += 'L' + pt(m, ...next.base[0]);
     });
     const x = last.base[1][0];
-    d += `L${pt(m, x, 15.5)}C${pt(m, x, 19.5)} ${pt(m, 17, 22)} ${pt(m, 13, 22)}C${pt(m, 10, 22)} ${pt(m, 8.9, 21)} ${pt(m, 7.6, 19.25)}Z`;
+    const end = `L${pt(m, x, 15.5)}C${pt(m, x, 19.5)} ${pt(m, 17, 22)} ${pt(m, 13, 22)}C${pt(m, 10, 22)} ${pt(m, 8.9, 21)} ${pt(m, 7.6, 19.25)}Z`;
+    d += end;
+    hull += end;
     const crease = out ? [] : qp([lead.base[0][0], 12.75], [15.5, 13], [13.5, 15.5], 8).concat(qp([13.5, 15.5], [11.5, 17], [8.75, 16.5], 6).slice(1)).map(p => m(...p));
     const thumb = out ? band([[7.75, 17], [4.75, 14.5]].map(p => m(...p)), 3.2)
       : band([[lead.base[0][0] + 1, 14.5], [12.5, 14.5]].map(p => m(...p)), 2.6);
-    return { d, seams: seams.map(([a, b]) => [m(...a), m(...b)]), crease, thumb };
+    return { d, hull, seams: seams.map(([a, b]) => [m(...a), m(...b)]), crease, thumb };
   };
   /* The parts of a hand: outline and seams in line styles; in solid the same, grown a little, with the seams cut; in duo the thumb is strong. */
-  const draw = ({ d, seams, crease, thumb }) => {
+  const draw = ({ d, hull, seams, crease, thumb }) => {
     const slots = join(...seams.map(([a, b]) => band([a, b], .8)), crease.length ? band(crease, 1) : '');
     return [
       { line: d, body: d, tone: 1 },
-      seams.map(s => ({ line: path(s), tone: 2 })),
       crease.length ? { line: path(crease), tone: 2 } : null,
-      { style: 'solid', solid: join(d, slots), tone: 1 },
-      { style: 'solid', solid: d, width: 1.25, tone: 1 },
+      { style: 'solid', solid: join(hull, slots), tone: 1 },
+      { style: 'solid', solid: hull, width: 1.25, tone: 1 },
       { style: 'solid', solid: thumb, tone: 2, tones: ['duotone'] }
     ];
   };
-  const X = [8.95, 12.05, 15.15, 18.25];
+  const X = [8.5, 11.85, 15.2, 18.55];
   const four = (lens, dx = 0, angles = [0, 0, 0, 0]) => lens.map((l, i) => finger(X[i] + dx, l, angles[i]));
   const gesture = (name, keys, ...args) => add(name, 'hand, ' + keys, draw(hand(...args)));
   const OPEN = [7, 8.25, 7.25, 5];
@@ -80,19 +84,20 @@
     let d = 'M11.05 12';
     f.forEach(g => { d += g.edge(id) + 'L' + pt(id, ...g.base[1]); });
     d += 'L20.35 15.5C20.35 19.5 17.5 22 14 22C11 22 8.5 20 7.25 17';
-    const ring = C(7, 12.5, 4.5), hole = C(7, 12.5, 1.75), palm = d + 'L11.05 12Z';
+    const ring = C(7, 12.5, 4.5), hole = C(7, 12.5, 2.25), palm = d + 'L11.05 12Z';
     const seams = [[f[0].base[1], f[0].seam(7)], [f[1].base[1], f[1].seam(5)]];
     add('hand-ok', 'hand, ok, okay, perfect, agree, good, gesture',
       { line: d, body: palm, tone: 1 }, seams.map(s => ({ line: path(s), tone: 2 })),
       { line: ring + hole, body: ring + hole, tone: 2 },
-      { style: 'solid', tone: 1, solid: join(palm, ...seams.map(s => band(s, .8)), C(7, 12.5, 5.5)) },
+      { style: 'solid', tone: 1, solid: join(palm, ...seams.map(s => band(s, .8))) },
       { style: 'solid', tone: 1, solid: palm, width: 1.25, tones: ['normal'] },
       { style: 'solid', tone: 2, solid: ring + hole });
   }
   {
-    const d = 'M3.25 10.25C5.5 5.25 10 3 14.5 3.75C19 4.5 21.25 8 21.25 12.5C21.25 18 17.5 21.25 13 21C9.5 20.75 6.25 18.75 4.75 15.5C4 13.5 6.25 12.25 7.5 14C9 16 11 17.25 13 17.25C15.75 17.25 17.5 15.25 17.5 12.25C17.5 9.5 15.75 7.75 13.5 7.5C10.75 7.25 8.25 8.75 6.75 11.25C5.25 13.25 2.25 12.25 3.25 10.25Z';
+    const d = 'M22 3.25L13.5 5.75C10.25 6.75 7.75 8 7.75 10C7.75 11.75 9.75 11.75 11.25 11.25L14.5 10.25Q17 12 14.5 13.75L11.25 12.75C9.75 12.25 7.75 12.25 7.75 14C7.75 16 10.25 17.25 13.5 18.25L22 20.75Z';
+    const thing = C(3.75, 12, 1.75);
     add('hand-pinch', 'hand, pinch, small, tiny, little, zoom, gesture', shape(d), { style: 'solid', solid: d, width: .75 },
-      { style: 'solid', tones: ['duotone'], tone: 2, solid: 'M3.25 10.25C4.75 7 7.5 4.75 10.5 4L11 7.75C9.25 8.25 7.75 9.5 6.75 11.25C5.25 13.25 2.25 12.25 3.25 10.25Z' });
+      strong(thing, C(3.75, 12, 2.5)));
   }
   /* The thumb already in the library, turned over. */
   add('thumbs-down', 'hand, thumbs down, dislike, reject, bad, disagree, vote',
@@ -106,9 +111,11 @@
       return [dx + k * (px * Math.cos(a) - py * Math.sin(a)), dy + k * (px * Math.sin(a) + py * Math.cos(a))];
     };
     const front = hand(four(OPEN), true, place(13.5, 15));
+    const parts = draw(front);
+    parts[0] = { line: (s, b) => b ? front.hull : front.d, body: front.hull, tone: 1 };
     const back = place(10.25, 12.25);
     const edge = line(back, [7.6, 19.25], [4, 15.5], [3.5, 13.5], [5.5, 12.75], [7.4, 13.75], [7.4, 4.25], [9, 3], [10.5, 4.25], [11, 3], [13, 2.25], [13.75, 3.5], [16.2, 3.5], [16.7, 5]);
-    add('clap', 'hands, clap, applause, praise, bravo, congratulations', draw(front), S(edge, 2, 1.5),
+    add('clap', 'hands, clap, applause, praise, bravo, congratulations', parts, S(edge, 2, 1.5),
       S('M15.5 2V4.25M19.75 3.25L18.25 5.25M22 7.25L19.75 8', 2, 1.5));
   }
   /* Praying: two hands seen from the side, palm against palm. */
