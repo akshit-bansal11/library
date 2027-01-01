@@ -14,9 +14,9 @@
     b: 'M2.3 2.3L3.8 2.3L3.8 7.5L5.9 7.5L5.9 2.3L7.5 2.3L7.5 7.5L9.6 7.5L9.6 2.3L11.1 2.3L11.1 8.8Q11.1 11.5 8.5 12.5L9 21.7L4.4 21.7L4.9 12.5Q2.3 11.5 2.3 8.8ZM14.5 2.3Q23 6 21.5 15.5L19.3 16L19.6 21.7L14.5 21.7Z'
   });
   draw('chopsticks', 'chopsticks, asian, sushi, utensil, eat, japanese, chinese, noodles', {
-    b: turn('M6.5 2.3L10 2.3L9.2 21.7L8 21.7Z') + turn('M14 2.3L17.5 2.3L16 21.7L14.8 21.7Z'),
-    l: [turn('M6.5 7L10 7'), turn('M14 7L17.5 7')],
-    t: turn('M6.5 2.3L10 2.3L9.8 6.5L6.9 6.5Z') + turn('M14 2.3L17.5 2.3L17.1 6.5L14.4 6.5Z')
+    b: turn('M5.5 2.3L10.5 2.3L9.8 21.7L7.4 21.7Z') + turn('M13.5 2.3L18.5 2.3L16.6 21.7L14.2 21.7Z'),
+    l: [turn('M5.5 7L10.5 7'), turn('M13.5 7L18.5 7')],
+    t: turn('M5.5 2.3L10.5 2.3L10.4 6.5L5.9 6.5Z') + turn('M13.5 2.3L18.5 2.3L18.1 6.5L13.9 6.5Z')
   });
   draw('plate', 'plate, dish, dinner, tableware, serving, crockery, empty, meal', { b: E(12, 12, 10), h: [E(12, 12, 6)] });
   draw('bowl', 'bowl, dish, crockery, soup, serving, tableware, empty, cereal', {
@@ -47,7 +47,7 @@
   });
   draw('whisk', 'whisk, beater, baking, mix, egg, cooking, utensil, kitchen', {
     b: turn('M10.3 16L13.7 16L14 21.3Q14 22.5 12 22.5Q10 22.5 10 21.3Z'),
-    o: [turn('M12 15.5C5.5 13 5 2 12 2C19 2 18.5 13 12 15.5'), turn('M12 15.5C9 11 9 5 12 2.5'), turn('M12 15.5C15 11 15 5 12 2.5')]
+    o: [turn('M12 15.5C3.5 13 4 2 12 2C20 2 20.5 13 12 15.5'), turn('M12 15.5C8 11 8.5 5.5 12 5.5C15.5 5.5 16 11 12 15.5')]
   });
   draw('spatula', 'spatula, turner, flipper, cook, fry, utensil, grill, kitchen', {
     b: turn('M7.5 2L16.5 2L15.5 11L8.5 11Z'),

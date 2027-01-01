@@ -534,7 +534,6 @@ sausage|Food|O
 fish-plate|Food|O
 egg-fried|Food|O
 egg-boiled|Food|O
-omelette|Food|O
 cheese|Food|O
 butter|Food|O
 bread|Food|O
@@ -584,7 +583,6 @@ raccoon|Animals: wild|O
 squirrel|Animals: wild|O
 hedgehog|Animals: wild|O
 bat|Animals: wild|O
-skunk|Animals: wild|O
 snake|Animals: wild|O
 lizard|Animals: wild|O
 crocodile|Animals: wild|O
