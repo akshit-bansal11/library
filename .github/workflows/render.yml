@@ -7,12 +7,35 @@ on:
         description: Icon names separated by spaces, or all
         required: true
         default: all
+      originals:
+        description: Path of a logo list file; only fetches those originals
+        required: false
+        default: ''
 permissions:
   contents: read
 env:
   ICONS: ${{ inputs.icons }}
 jobs:
+  originals:
+    if: ${{ inputs.originals != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LIST_FILE: ${{ inputs.originals }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch and measure the originals
+        run: python tools/compare.py --originals "$LIST_FILE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: originals
+          retention-days: 1
+          path: review/
   plan:
+    if: ${{ inputs.originals == '' }}
     runs-on: ubuntu-24.04
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
@@ -53,7 +76,7 @@ jobs:
           path: review/
   check:
     needs: render
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.originals == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -72,6 +95,7 @@ jobs:
           if [ "$ICONS" = all ]; then names=$(cd icons && ls -d */ | tr -d /); else names=$ICONS; fi
           python tools/check.py $names
           python tools/render.py --contact $names
+          python tools/compare.py $names
       - name: Show that the check can fail
         if: ${{ !cancelled() }}
         run: |
