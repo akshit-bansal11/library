@@ -19,20 +19,6 @@
   ] });
 }
 {
-  const leafL = 'M11.43 11.7C12.78 10.4 12.37 8.81 11.14 6.87C9.91 4.94 7.44 4.25 6.98 4.69C6.52 5.13 6.42 8.27 7.64 10.2C8.87 12.14 10.07 12.99 11.43 11.7Z';
-  const leafR = 'M12.6 11.87C13.6 13.46 14.94 12.88 16.6 11.3C18.26 9.71 18.95 6.69 18.61 6.15C18.27 5.61 15.67 5.64 14.01 7.22C12.35 8.8 11.59 10.29 12.6 11.87Z';
-  const leafT = 'M12.05 11C13.71 11.21 14.37 9.67 14.67 7.18C14.98 4.7 13.72 2.07 13.15 2C12.59 1.93 10.69 4.17 10.38 6.66C10.08 9.14 10.38 10.8 12.05 11Z';
-  const fruit = 'M11.63 22C15.12 22 17.95 20.99 17.95 16.39C17.95 11.79 15.12 8.01 11.63 8.01C8.14 8.01 5.31 11.79 5.31 16.39C5.31 20.99 8.14 22 11.63 22Z';
-  const eyes = 'M8.71 12.69A.91.91 0 1 0 8.71 14.51A.91.91 0 1 0 8.71 12.69ZM14.18 12.92A.91.91 0 1 0 14.18 14.74A.91.91 0 1 0 14.18 12.92Z';
-  const smile = 'M10.45 14.6Q11.3 15.6 12.3 14.7';
-  const crosses = 'M7 16.65L9.4 19.1M9.4 16.65L7 19.1M14.8 16.65L17.2 19.1M17.2 16.65L14.8 19.1M10.25 9.5L13.1 12M13.1 9.5L10.25 12';
-  icon({ name: 'pinia', src: 'own', keys: 'pinia, pineapple, vue, fruit, mascot, leaves, framework, logo', parts: [
-    { line: leafL, body: leafL, solid: leafL, tone: 1 }, { line: leafR, body: leafR, solid: leafR, tone: 1 }, { line: leafT, body: leafT, solid: leafT, tone: 2 },
-    { line: fruit, body: fruit, solid: fruit, tone: 1 }, { line: (s,b)=> b ? '' : eyes, fill: (s,b)=> b ? eyes : '', body: eyes, solid: eyes, tone: 2 },
-    { line: smile, body: smile, solid: smile, tone: 2 }, { line: crosses, body: crosses, solid: crosses, tone: 2 }
-  ] });
-}
-{
   const disc = 'M12 2A10 10 0 1 1 12 22A10 10 0 0 1 12 2Z';
   const slash1 = 'M14.5 12L12 12L4.93 19.07L6.28 20.21Z';
   const slash2 = 'M21.12 7.9L7.9 21.13Q9.8 22 12 22Q17.52 22 22 12Z';

@@ -56,18 +56,6 @@
   }
 
   // jcode: measured concentric halftone ring, with dots thinning into a clear centre.
-  {
-    const parts = [];
-    const cx=12, cy=12;
-    for (let row=0; row<8; row++) for (let col=0; col<8; col++) {
-      const x=2.9+col*2.6, y=2.9+row*2.6;
-      const dx=x-cx, dy=y-cy, r=Math.hypot(dx,dy);
-      if (r<4.2 || r>9.55) continue;
-      const d=C(x,y,.9);
-      parts.push({ line:(s,b)=>b?'':C(x,y,.25), body:d, fill:(s,b)=>b?C(x,y,1.15):'', solid:d, tone:(row+col)%5===0?2:1 });
-    }
-    icon({ name: 'jcode', src: 'own', keys: 'jcode, halftone, dots, ring, code, texture, circle, logo', parts });
-  }
 }
 
 

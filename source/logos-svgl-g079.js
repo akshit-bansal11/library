@@ -37,21 +37,6 @@
     ]);
   }
 
-  { /* vim: V and im across a diamond */
-    const vee = 'M3.4 3.45L3.9 2.87L10.55 2.87L11.13 3.46L11.13 4.93L10.65 5.53L10.13 5.53L10.13 10.19L14.85 5.53L14.58 5.53L14.04 4.93L14.04 3.4L14.58 2.89L21.28 2.89L21.81 3.42L21.81 4.89L7.1 20L5.21 20L4.47 19.27L4.47 5.47L3.88 5.47L3.4 4.97Z';
-    const rim = 'M12.75 3.5L12 2.75L11.25 3.5M4.4 9.6L2.75 12L4.4 14.4M18 8L21.25 12L12 21.25L8.2 18.2';
-    const im = 'M11.95 15.7L10.7 19.4M13.9 19.4L15.1 15.7M14.8 16.6Q15.8 15.5 16.7 15.8Q17.4 16.1 17.1 17.1L16.35 19.4M17.1 16.8Q18.1 15.6 19 15.8Q19.9 16.1 19.6 17.1L18.85 19.4';
-    const dot = C(12.75, 13.75, .85);
-    add('vim', 'vim, text editor, terminal, code, diamond, keyboard', [
-      { style: 'line', body: 'M12 2.75L21.25 12L12 21.25L2.75 12Z', line: rim },
-      { style: 'line', tone: 2, fill: vee },
-      { style: 'line', tone: 2, line: im, fill: dot },
-      { style: 'solid', solid: rim, width: 1.6 },
-      { style: 'solid', tone: 2, solid: vee + dot },
-      { style: 'solid', tone: 2, solid: im, width: 1.5 }
-    ]);
-  }
-
   { /* visual studio: folded ribbon */
     const outer = 'M22 6.17L22 17.83Q22 18.3 21.63 18.53L16.63 21.86Q16 22.15 15.53 21.71L10.2 15.53L6.8 18.79Q6.25 19.25 5.67 18.92L2.33 16.42Q2 16.2 2 15.75L2 8.25Q2 7.8 2.33 7.58L5.67 5.08Q6.25 4.75 6.74 5.15L10.2 8.47L15.52 2.29Q16 1.85 16.62 2.14L21.63 5.47Q22 5.7 22 6.17Z';
     const holes = 'M5.33 9.87L7.17 12L5.33 14.13ZM17 9.02L17 14.98L13.88 12Z';

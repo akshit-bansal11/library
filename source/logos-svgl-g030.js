@@ -9,20 +9,6 @@
     { line: (s, b) => b ? '' : line(s, b), fill: (s, b) => b ? solid : '', body: (s, b) => line(s, b), ...more, style: 'line' },
     { solid, ...more, style: 'solid' }
   ];
-  { // NuxtHub: two interlocking triangular outlines with the shared centre joints
-    const frameA = 'M2.35 17.1L8.95 6.05L15.65 17.25H8.25L4.6 14.75';
-    const frameB = 'M8.25 18.25L14.55 8.05L21.65 17.2H15.75';
-    const web = 'M4.6 14.75L6.95 10.8L9.15 14.55L11.35 10.45L13.3 13.75L15.35 10.2L18.8 15.95';
-    add('nuxthub', 'nuxt, hub, triangles, wireframe, cloud, deployment, platform, logo', [
-      { line: frameA, body: frameA, width: 1.4, tone: 1 },
-      { style: 'solid', solid: frameA, width: 1.4, tone: 1 },
-      { line: frameB, body: frameB, width: 1.4, tone: 2 },
-      { style: 'solid', solid: frameB, width: 1.4, tone: 2 },
-      { line: web, body: web, width: 1, tone: 2 },
-      { style: 'solid', solid: web, width: 1, tone: 2 }
-    ]);
-  }
-
   { // Nx: continuous N and X wordmark, including the counters and diagonal joins
     const nMark = 'M2.55 17.5L4.2 8.2Q4.5 6.5 6.15 6.5Q7.35 6.5 7.9 7.75L10.55 13.55L11.95 6.5H15.15L13.05 16.45Q12.75 17.5 11.35 17.5Q10.2 17.5 9.65 16.35L6.95 10.55L5.55 17.5Z';
     const xMark = 'M15.8 6.5H18.95L20.15 8.1L21.5 6.5H22L19.9 9.95L22 13.5H18.85L17.65 11.9L16.3 13.5H15.8L17.9 9.95Z';

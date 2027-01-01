@@ -1,15 +1,5 @@
 ﻿/* Logos measured from review/ref/geometry and originals-07.png. */
 {
-  const petalA = 'M14.6 17.8C17.5 17.4 20.2 15.9 21.7 13.3C21 19.7 14 23.8 8.3 21.3C6.2 20.3 5.3 16.1 5.9 13.3C7.7 16.3 11.2 18.1 14.6 17.8Z';
-  const petalB = 'M5.8 11.4C4.6 14.1 4.6 17.3 6 19.9C1 16.1 1 7.9 6 4.1C8 2.6 12.2 4.3 14 6C10.6 6.1 7.3 8.2 5.8 11.4Z';
-  const petalC = 'M15.6 6.9C13.9 4.5 11.2 2.8 8.3 2.8C14 .2 21 4.4 21.7 10.6C22.1 13.2 18.4 16.1 16.1 16.7C17.8 13.6 17.6 9.8 15.6 6.9Z';
-  icon({ name: 'convex', src: 'own', keys: 'convex, database, backend, functions, serverless, platform, logo', parts: [
-    { line: petalA, body: petalA, solid: petalA },
-    { line: petalB, body: petalB, solid: petalB, tone: 2 },
-    { line: petalC, body: petalC, solid: petalC, tone: 2 }
-  ]});
-}
-{
   const stick = 'M11.3 10.3H13.4V21C13.4 22.3 11.3 22.3 11.3 21Z';
   const capsule = 'M12.4 4.7C10.2 4.7 8.3 6.5 8.3 8.7V15.9C8.3 17.2 9.3 18.2 10.6 18.2H14.1C15.4 18.2 16.5 17.2 16.5 15.9V8.7C16.5 6.5 14.6 4.7 12.4 4.7Z';
   const stripe1 = 'M12.2 6.3L14.8 8.8L9.1 14.5L6.5 12Z';
@@ -61,13 +51,6 @@
     { line: c, body: c, solid: c, tone: 2 },
     { style: 'line', line: 'M12 19V21.5' },
     { style: 'solid', solid: stick }
-  ] });
-}
-
-{
-  icon({ name: 'cypress', src: 'own', keys: 'cypress, testing, browser, end to end, javascript, automation, logo', parts: [
-    { line: 'M10 8.6A4.8 4.8 0 1 0 10 15.4', body: 'M10 8.6A4.8 4.8 0 1 0 10 15.4', solid: 'M10 8.6A4.8 4.8 0 1 0 10 15.4', width: 3.2 },
-    { tone: 2, line: 'M13 8L16.8 16M20.5 8L15 19.5', body: 'M13 8L16.8 16M20.5 8L15 19.5', solid: 'M13 8L16.8 16M20.5 8L15 19.5', width: 3.2 }
   ] });
 }
 

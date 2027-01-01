@@ -21,32 +21,6 @@
   ] });
 }
 {
-  const p1='M8 14L9.62 11.2L12.01 10.01L16.01 14.01L16.69 17.87L16 22L12 18L9.62 16.4Z';
-  const p2='M12 18V10L16 6V14Z M4 18L8 22L8.58 18.21L8 14L5.65 15.48Z';
-  const p3='M8 14V6L12 2V10Z M16 22V14L20 10V18Z M4 18V10L8 14Z';
-  const p4='M8 22V14L12 18Z';
-  const all=p1+' '+p2+' '+p3+' '+p4;
-  icon({ name:'lit', src:'own', keys: 'lit, web, components, javascript, lightning, angular', parts:[
-    { line:'M8 14L9.6 11.2L12 10L16 14L16.7 17.9L16 22L12 18L9.6 16.4Z', body:p1, solid:p1 },
-    { tone:2, line:'M12 18V10L16 6V14Z M4 18L8 22L8.6 18.2L8 14L5.7 15.5Z', body:p2, solid:p2 },
-    { tone:2, line:p3, body:p3, solid:p3 },
-    { line:p4, body:p4, solid:p4 },
-    { tone:2, solid:all, tones:['duotone'], style:'solid' }
-  ] });
-}
-{
-  const mug='M5.8 12.5H18.2V20.8H5.8Z M17.25 8.7H20.1V16.3H17.25Z';
-  const handle='M18.2 10.6H19.1V11.5H18.2ZM19.1 11.5H20.1V16.3H19.1ZM18.2 16.3H19.1V17.2H18.2Z';
-  const foam='M8.7 2H12.5V3H8.7ZM6.8 3H8.7V3.9H6.8ZM12.5 3H15.3V3.9H12.5ZM4.9 3.9H6.8V4.9H4.9ZM15.3 3.9H17.2V4.9H15.3ZM3.9 4.9H4.9V7.7H3.9ZM17.2 4.9H18.2V7.7H17.2ZM3 5.8H3.9V7.7H3ZM3.9 7.7H4.9V12.5H3.9Z M5.8 8.7H7.7V12.5H5.8Z M8.7 10.6H12.5V11.5H8.7Z';
-  const bodyline='M8.7 2H12.5V3H8.7ZM6.8 3H8.7V3.9H6.8ZM12.5 3H15.3V3.9H12.5ZM4.9 3.9H6.8V4.9H4.9ZM15.3 3.9H17.2V4.9H15.3ZM3.9 4.9H4.9V7.7H3.9ZM17.2 4.9H18.2V7.7H17.2ZM3 5.8H3.9V7.7H3ZM3.9 7.7H4.9V12.5H3.9ZM5.8 8.7H7.7V12.5H5.8ZM8.7 10.6H12.5V11.5H8.7ZM5.8 12.5H18.2V21H5.8Z';
-  icon({ name:'logbrew', src:'own', keys: 'logbrew, pixel, beer, mug, logs, brew', parts:[
-    { line:bodyline, body:bodyline, solid:bodyline },
-    { tone:2, line:mug, body:mug, solid:mug },
-    { tone:2, line:handle, body:handle, solid:handle },
-    { tone:2, solid:foam, tones:['duotone'], style:'solid' }
-  ] });
-}
-{
   const disc='M19.64 12A7.64 7.64 0 1 1 4.36 12A7.64 7.64 0 1 1 19.64 12Z';
   const letters='M6.81 10.81H7.45V15.26H9.93V15.82H6.81Z M10.53 12.22H11.1V14.77Q11.1 15.48 11.85 15.48Q12.83 15.48 12.83 14.26V12.22H13.4V15.82H12.89V15.32Q12.4 15.98 11.68 15.98Q10.53 15.98 10.53 15Z M17.59 15.92Q16.65 16.2 16.61 15.45Q15.8 16.4 14.2 14.91Q14.2 13.84 15.99 13.73Q16.59 13.68 16.59 13.33Q16.59 12.64 15.78 12.64Q14.99 12.64 14.94 13.28H14.36Q14.37 12.11 15.8 12.11Q17.16 12.11 17.16 13.1V15.22Q17.16 15.5 17.59 15.49Z';
   const hole='M17.41 8.83A2.24 2.24 0 1 1 12.93 8.83A2.24 2.24 0 1 1 17.41 8.83Z';
@@ -98,8 +72,8 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const tight = ['elysiajs', 'flask-logo', 'kotlin', 'lit'];
+  const tight = [];
   for (const ic of ICONS) if (tight.includes(ic.name)) ic.parts = walk(ic.parts, .88);
-  const names = ['fastify', 'kokonut-ui', 'typesafe-ai', 'biomejs', 'langchain', 'microsoft-editor', 'qdrant', 'xata'];
+  const names = ['kokonut-ui', 'typesafe-ai', 'langchain', 'xata'];
   for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .92);
 }

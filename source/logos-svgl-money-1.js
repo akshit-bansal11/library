@@ -45,29 +45,6 @@
   }
 
 
-  { /* binance: five diamonds and chevrons of the mark inside a fine circle */
-    const ring = (s, b) => C(12, 12, b ? 8.75 : 9.25);
-    const top = 'M12 5.33L16.1 9.43L14.59 10.94L12 8.35L9.41 10.94L7.91 9.43Z';
-    const bottom = 'M14.59 13.06L16.1 14.57L12 18.66L7.91 14.57L9.41 13.06L12 15.65Z';
-    const diamond = (x, y, r) => `M${x} ${n(y - r)}L${n(x + r)} ${y}L${x} ${n(y + r)}L${n(x - r)} ${y}Z`;
-    const mid = diamond(12, 12, 1.53), left = diamond(6.84, 12, 1.51), right = diamond(17.16, 12, 1.51);
-    const mark = top + bottom + mid + left + right;
-    const topLine = L([7.91, 9.43], [12, 5.33], [16.1, 9.43]);
-    const bottomLine = L([7.91, 14.57], [12, 18.66], [16.1, 14.57]);
-    const dots = [[6.84, 1.51], [12, 1.53], [17.16, 1.51]];
-    const sm = (d, k) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * k) + ' ' + n(12 + (y - 12) * k));
-    icon({
-      name: 'binance', src: 'own', keys: 'binance, bnb, cryptocurrency, crypto, exchange, diamond, coin, payment, logo',
-      parts: [
-        { tone: 1, line: ring, body: ring, solid: C(12, 12, 10) + mark },
-        { style: 'line', tone: 2, line: (s, b) => sm(topLine, b ? .8 : .9) },
-        { style: 'line', tone: 2, line: (s, b) => sm(bottomLine, b ? .8 : .9) },
-        ...dots.map(([x, r]) => ({ style: 'line', tone: 2, fill: (s, b) => sm(diamond(x, 12, n(r - (b ? .5 : .25))), b ? .8 : .9) })),
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: mark }
-      ]
-    });
-  }
-
   /* skipped: bnb = binance; the same mark and circle as the existing icon. */
 
   { /* bitcoin: a circular coin and the slanted B with two counters and four stem ends */

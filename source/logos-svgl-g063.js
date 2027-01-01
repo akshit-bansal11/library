@@ -36,17 +36,6 @@
     ]);
   }
 
-  { /* idx: a pixel robot arch of pills */
-    const pill = (x, y, X) => box(x, y, X, n(y + 2.86), 1.43);
-    const base = [[3.43, 19.14, 13.9], [12.48, 14.86, 16.76], [6.76, 14.86, 11.05]];
-    const top = [[6.76, 2, 17.24], [3.43, 6.29, 9.62], [14.38, 6.29, 20.57], [3.43, 10.57, 8.19], [15.81, 10.57, 20.57]];
-    const set = rows => rows.map(r => pill(...r)).join('');
-    add('google-idx', 'google idx, project idx, cloud ide, development, workspace, firebase studio', [
-      { line: set(base), body: set(base), solid: set(base) },
-      { tone: 2, line: set(top), body: set(top), solid: set(top) }
-    ]);
-  }
-
   { /* gradio: two stacked diamonds */
     const out = dy => `M11.36 ${n(3.45 + dy)}Q12 ${n(3.1 + dy)} 12.64 ${n(3.45 + dy)}L21.36 ${n(8.45 + dy)}Q22.4 ${n(9.55 + dy)} 21.36 ${n(10.66 + dy)}L12.64 ${n(15.66 + dy)}Q12 ${n(16 + dy)} 11.36 ${n(15.66 + dy)}L2.64 ${n(10.66 + dy)}Q1.6 ${n(9.55 + dy)} 2.64 ${n(8.45 + dy)}Z`;
     const hole = dy => `M12 ${n(6.03 + dy)}L5.84 ${n(9.55 + dy)}L12 ${n(13.08 + dy)}L18.15 ${n(9.55 + dy)}Z`;

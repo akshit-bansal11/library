@@ -149,9 +149,12 @@
     shape(C(12, 12, 9.25), C(12, 12, 10.5) + C(12, 12, 7.5)));
 
   /* Trends and charts. */
-  const trend = (name, keys, zig, head) => add(name, keys, soft(Q([[3, 3], [21, 3], [21, 21], [3, 21]], 3)), S(zig + head, 2, 2.75));
-  trend('trend-up', 'trend, up, growth, increase, chart, rise', 'M3 17L9 11L13 15L20.5 7.5', 'M15 6.5H21V12.5');
-  trend('trend-down', 'trend, down, decline, decrease, chart, fall', 'M3 7L9 13L13 9L20.5 16.5', 'M15 17.5H21V11.5');
+  /* Two halves, so that solid duo differs: the start soft, the arrow end strong. */
+  /* Two halves, so that solid duo differs: the start soft, the arrow end strong. */
+  /* Two halves, so that solid duo differs: the start soft, the arrow end strong. */
+  const trend = (name, keys, start, end) => add(name, keys, soft(Q([[3, 3], [21, 3], [21, 21], [3, 21]], 3)), S(start, 1, 2.75), S(end, 2, 2.75));
+  trend('trend-up', 'trend, up, growth, increase, chart, rise', 'M3 17L9 11L12 14', 'M12 14L13 15L20.5 7.5M15 6.5H21V12.5');
+  trend('trend-down', 'trend, down, decline, decrease, chart, fall', 'M3 7L9 13L12 10', 'M12 10L13 9L20.5 16.5M15 17.5H21V11.5');
   add('sparkline', 'sparkline, chart, data, line graph, metrics, trend',
     S('M3 16L7.5 10L11.5 14L16 6.5L19.5 12', 2, 2.75), S('M3 20.5H21', 2, 2.5));
   add('usage', 'usage, meter, quota, limit, gauge, consumption',

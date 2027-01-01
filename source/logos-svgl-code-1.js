@@ -181,39 +181,6 @@
     });
   }
 
-  { /* auth0: symmetric shield formed around a five-pointed star cutout */
-    const pt = (x, y, k) => `${sc(x, k)} ${sc(y, k)}`;
-    const shield = k => `M${pt(18.36, 2, k)}L${pt(20.32, 8.2, k)}C${pt(21.44, 11.8, k)} ${pt(20.28, 15.88, k)} ${pt(17.14, 18.21, k)}L${pt(12, 22, k)}L${pt(6.86, 18.21, k)}C${pt(3.72, 15.88, k)} ${pt(2.56, 11.8, k)} ${pt(3.68, 8.2, k)}L${pt(5.64, 2, k)}Z`;
-    const star = k => `M${pt(12, 2, k)}L${pt(13.96, 8.19, k)}L${pt(20.32, 8.2, k)}L${pt(15.17, 12.01, k)}L${pt(17.14, 18.21, k)}L${pt(12, 14.39, k)}L${pt(6.86, 18.21, k)}L${pt(8.83, 12.01, k)}L${pt(3.68, 8.2, k)}L${pt(10.04, 8.19, k)}Z`;
-    const left = k =>
-      `M${pt(5.64, 2, k)}H12L${pt(10.04, 8.19, k)}H${pt(3.68, 8.2, k)}Z` +
-      `M${pt(3.68, 8.2, k)}L${pt(8.83, 12.01, k)}L${pt(6.86, 18.21, k)}C${pt(3.72, 15.88, k)} ${pt(2.56, 11.8, k)} ${pt(3.68, 8.2, k)}Z` +
-      `M${pt(6.86, 18.21, k)}L${pt(12, 14.39, k)}V${sc(22, k)}Z`;
-    const right = k =>
-      `M12 ${sc(2, k)}H${pt(18.36, 2, k)}L${pt(20.32, 8.2, k)}H${pt(13.96, 8.19, k)}Z` +
-      `M${pt(20.32, 8.2, k)}C${pt(21.44, 11.8, k)} ${pt(20.28, 15.88, k)} ${pt(17.14, 18.21, k)}L${pt(15.17, 12.01, k)}Z` +
-      `M${pt(12, 14.39, k)}L${pt(17.14, 18.21, k)}L${pt(12, 22, k)}Z`;
-    const lk = b => b ? 0.875 : 0.925;
-    const wingsBody = k =>
-      `M${pt(5.64, 2, k)}H12L${pt(10.04, 8.19, k)}H${pt(3.68, 8.2, k)}Z` +
-      `M12 ${sc(2, k)}H${pt(18.36, 2, k)}L${pt(20.32, 8.2, k)}H${pt(13.96, 8.19, k)}Z` +
-      `M${pt(3.68, 8.2, k)}L${pt(8.83, 12.01, k)}L${pt(6.86, 18.21, k)}C${pt(3.72, 15.88, k)} ${pt(2.56, 11.8, k)} ${pt(3.68, 8.2, k)}Z` +
-      `M${pt(20.32, 8.2, k)}C${pt(21.44, 11.8, k)} ${pt(20.28, 15.88, k)} ${pt(17.14, 18.21, k)}L${pt(15.17, 12.01, k)}Z` +
-      `M${pt(6.86, 18.21, k)}L${pt(12, 14.39, k)}L${pt(17.14, 18.21, k)}L${pt(12, 22, k)}Z`;
-    icon({
-      name: 'auth0', src: 'own',
-      keys: 'auth0, okta, authentication, shield, star, security, login, identity, code, logo',
-      parts: [
-        { style: 'line', body: (s, b) => wingsBody(lk(b)) },
-        { style: 'line', line: (s, b) => shield(lk(b)) },
-        { style: 'line', tone: 2, line: (s, b) => star(n(lk(b) * (s ? .82 : 1))) },
-        { style: 'solid', tones: ['normal'], solid: shield(1) + star(1) },
-        { style: 'solid', tones: ['duotone'], solid: left(1) },
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: right(1) }
-      ]
-    });
-  }
-
   { /* authy: circle badge with two interlocking tilted U-links */
     const ringLine = (s, b) => C(12, 12, b ? 8.75 : 9.25);
     const linkLine = (sign, k) => {

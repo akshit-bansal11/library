@@ -38,36 +38,9 @@
   ] });
 }
 {
-  const k = 'M22 22L2 22L2 2L22 2L12 12Z';
-  const low = 'M2 12L2 22H12L12 12Z';
-  const high = 'M2 2H22L12 12H2Z';
-  icon({ name: 'kotlin', src: 'own', keys: 'kotlin, programming, language, code, letter k, compiler, android, logo', parts: [
-    { line: k, body: k, solid: k, tones: ['normal'] },
-    { line: k, body: k, solid: k, tones: ['duotone'], style: 'line' },
-    { solid: 'M2 12H12L22 22H2Z', tone: 1, style: 'solid', tones: ['duotone'] },
-    { solid: 'M2 2H22L12 12H2Z', tone: 2, style: 'solid', tones: ['duotone'] }
-  ] });
-}
-
-{
-  icon({ name: 'java', src: 'own', keys: 'java, coffee, steam, cup, saucer, programming, code, language', parts: [
-    { line: 'M6 14.5H16M7.5 17.8H14.5M4.5 21Q12 22.5 19.5 21', body: 'M6 14.5H16M7.5 17.8H14.5M4.5 21Q12 22.5 19.5 21', solid: 'M6 14.5H16M7.5 17.8H14.5M4.5 21Q12 22.5 19.5 21', width: 2.2 },
-    { tone: 2, line: 'M13.5 2.5C16 5.5 8.5 7.5 11.5 11.5', body: 'M13.5 2.5C16 5.5 8.5 7.5 11.5 11.5', solid: 'M13.5 2.5C16 5.5 8.5 7.5 11.5 11.5', width: 2.2 }
-  ] });
-}
-
-{
   icon({ name: 'json-schema', src: 'own', keys: 'json, schema, validation, brackets, check, x, data, code', parts: [
     { line: 'M7 3Q4.8 3 4.8 5.5V9.5Q4.8 12 2.5 12Q4.8 12 4.8 14.5V18.5Q4.8 21 7 21M17 3Q19.2 3 19.2 5.5V9.5Q19.2 12 21.5 12Q19.2 12 19.2 14.5V18.5Q19.2 21 17 21', body: 'M7 3Q4.8 3 4.8 5.5V9.5Q4.8 12 2.5 12Q4.8 12 4.8 14.5V18.5Q4.8 21 7 21M17 3Q19.2 3 19.2 5.5V9.5Q19.2 12 21.5 12Q19.2 12 19.2 14.5V18.5Q19.2 21 17 21', solid: 'M7 3Q4.8 3 4.8 5.5V9.5Q4.8 12 2.5 12Q4.8 12 4.8 14.5V18.5Q4.8 21 7 21M17 3Q19.2 3 19.2 5.5V9.5Q19.2 12 21.5 12Q19.2 12 19.2 14.5V18.5Q19.2 21 17 21', width: 1.9 },
     { tone: 2, line: 'M8.8 8L10.8 10L15.2 5.6M9.8 14L14.2 18.4M14.2 14L9.8 18.4', body: 'M8.8 8L10.8 10L15.2 5.6M9.8 14L14.2 18.4M14.2 14L9.8 18.4', solid: 'M8.8 8L10.8 10L15.2 5.6M9.8 14L14.2 18.4M14.2 14L9.8 18.4', width: 1.9 }
-  ] });
-}
-
-{
-  const a = C(7,16.3,3.6) + C(17,16.3,3.6), t = C(12,7.3,3.6);
-  icon({ name: 'julia', src: 'own', keys: 'julia, programming, language, letters, dots, code, science, computing', parts: [
-    { line: a, body: a, solid: C(7,16.3,4.4) + C(17,16.3,4.4) },
-    { tone: 2, line: t, body: t, solid: C(12,7.3,4.4) }
   ] });
 }
 

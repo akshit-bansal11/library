@@ -69,14 +69,6 @@
 }
 
 {
-  const a = 'M12 19C7.5 17 3.5 13 3.5 8.8C3.5 6 5.3 4.5 7.5 4.5C10.5 4.5 12 7.5 12 11', b = 'M12 11C12 7.5 13.5 4.5 16.5 4.5C18.7 4.5 20.5 6 20.5 8.8C20.5 13 16.5 17 12 19';
-  icon({ name: 'godaddy', src: 'own', keys: 'godaddy, hosting, domain, web, company, logo', parts: [
-    { line: a, body: a, solid: a, width: 3 },
-    { tone: 2, line: b, body: b, solid: b, width: 3 }
-  ] });
-}
-
-{
   const hex = 'M12 3.8L19.1 7.9V16.1L12 20.2L4.9 16.1V7.9Z', tri = 'M12 3.8L19.1 16.1H4.9Z';
   const dots = [[12,3.8],[19.1,7.9],[19.1,16.1],[12,20.2],[4.9,16.1],[4.9,7.9]].map(([x,y]) => C(x,y,1.9)).join('');
   icon({ name: 'graphql', src: 'own', keys: 'graphql, query, api, graph, nodes, logo', parts: [

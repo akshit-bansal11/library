@@ -13,14 +13,6 @@
   
 }
 {
-  const mountain = 'M12 3.34L22 20.66H2Z';
-  const arch = 'M5.23 16.2C7.25 14.45 9.9 13.82 12.46 14.42L13.12 11.62C10.85 11.1 8.62 11.3 6.58 12.12L8.65 8.54C10.3 8.2 12 8.2 13.76 8.62L16.2 9.2L14.55 16.23L12.96 15.86C10.65 15.32 8.35 16.2 7.25 18.2Z';
-  icon({ name: 'biomejs', src: 'own', keys: 'biome, biomejs, formatter, lint, code, triangle, arch, logo', parts: [
-    { line: mountain, body: mountain, solid: mountain + arch, tone: 1 },
-    { style: 'line', line: arch, body: arch, tone: 2 }, { style: 'solid', tones: ['duotone'], solid: arch, tone: 2 }
-  ] });
-}
-{
   const shield = 'M4.49 2H19.52Q20.35 2 20.35 2.83V12.83C20.35 17.55 15.18 20.96 12 22C8.82 20.96 3.65 17.55 3.65 12.83V2.83Q3.65 2 4.49 2Z';
   const cutout = 'M12 4.14H18.16V12.93C18.16 16.55 12 19.66 12 19.66Z';
   const shell = shield + cutout;

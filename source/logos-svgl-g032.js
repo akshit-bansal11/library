@@ -28,15 +28,6 @@
   ]});
 }
 {
-  /* PowerSync: two interlocking hexagonal loops with inward notches. */
-  const left = 'M8.49 16.42H6.03Q5.44 16.42 5.14 15.91L2.76 11.59Q2.47 11.09 2.76 10.59L5.14 6.27Q5.44 5.76 6.03 5.76H10.8Q11.39 5.76 11.68 6.27L15.82 13.26H14.72L10.8 7.33H6.03L3.92 11.09L6.03 14.85H7.72Z';
-  const right = 'M15.51 7.58H17.97Q18.56 7.58 18.86 8.09L21.24 12.41Q21.53 12.91 21.24 13.41L18.86 17.73Q18.56 18.24 17.97 18.24H13.2Q12.61 18.24 12.32 17.73L8.18 10.74H9.27L13.2 16.67H17.97L20.08 12.91L17.97 9.15H16.28Z';
-  const chain = left+right;
-  icon({name:'powersync',src:'own',keys: 'database, sync, power, data, pipeline, integration, cloud, logo',parts:[
-    {style:'line',line:chain,body:chain},{style:'solid',tones:['normal'],solid:chain},{style:'solid',tone:1,tones:['duotone'],solid:left},{style:'solid',tone:2,tones:['duotone'],solid:right}
-  ]});
-}
-{
   /* Preact atom: outlined hex tile with two crossing elliptical orbits and centre. */
   const hex = 'M12 2L20.66 7V17L12 22L3.34 17V7Z';
   const atom = 'M12 12C8.5 8.1 5.1 7.2 4.1 9C3.1 10.8 5.9 14.1 10 16.7C14.1 19.3 18.1 19.7 19 18C20 16.2 16.8 12.8 12 12ZM12 12C15.5 8.1 18.9 7.2 19.9 9C20.9 10.8 18.1 14.1 14 16.7C9.9 19.3 5.9 19.7 5 18C4 16.2 7.2 12.8 12 12Z';
@@ -46,14 +37,3 @@
     {style:'solid',solid:hex+atom+dot},{style:'solid',tone:2,tones:['duotone'],solid:atom+dot}
   ]});
 }
-{
-  /* Qwik faceted Q mark, built from its measured angular pieces. */
-  const facets = 'M13.75 2.09L15.58 2.08Q17.48 2.63 17.95 3.5L20.35 7.87L21.04 9.21Q21.56 10.2 20.68 12.25L15.29 18.38L14.64 12.09L16.39 10.38Z M3.16 9.43L6.37 3.3Q6.88 2.48 8.74 2L14.19 2.1L17.34 7.28Q17.73 8.01 17.32 9.44L15.99 10.8L8.84 2.61L5.68 7Z M2.65 9.07L8.83 2.64L9.79 8.96L7.87 10.73L11.63 19.25L8.49 19.22Q6.63 19.21 6.15 17.85L3.01 12.39Q2.4 11.31 3.48 9.07Z M6.9 11.61L7.87 10.69L15.3 18.35L15.22 19.29L10.06 19.23L6.85 14.38Z M10.07 19.23L15.35 18.38L18.83 21.99Z M15.29 18.39L17.28 18.14L19.04 21.79Z M7.85 10.67L9.75 8.91L8.84 2.63L16 10.77L14.73 12.1L15.28 18.37Z';
-  const cool = 'M2.65 9.07L8.83 2.64L9.79 8.96L7.87 10.73L11.63 19.25L8.49 19.22Q6.63 19.21 6.15 17.85L3.01 12.39Q2.4 11.31 3.48 9.07Z M6.9 11.61L7.87 10.69L15.3 18.35L15.22 19.29L10.06 19.23L6.85 14.38Z';
-  const silhouette = (s,b) => facets;
-  icon({name:'qwik',src:'own',keys: 'javascript, framework, speed, web, frontend, q, components, logo',parts:[
-    {style:'line',line:silhouette,body:silhouette},{style:'solid',tones:['normal'],solid:silhouette},{style:'solid',tones:['duotone'],solid: (s, b) => silhouette(s, b) +cool},{style:'solid',tone:2,tones:['duotone'],solid:cool}
-  ]});
-}
-
-

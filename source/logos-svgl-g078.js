@@ -18,18 +18,6 @@
     ]);
   }
 
-  { /* typesense: t, s and a text cursor */
-    const t = s => P([[4.4, 5.8], [4.4, 18.2], [7, 18.2]], s ? 0 : 1.6, false) + L([2.75, 9], [7.2, 9]);
-    const ess = 'M16 9.7Q14.5 9 13 9Q10.4 9.1 10.4 11.2Q10.4 12.6 12.5 13.4Q15.5 14.4 15.5 16Q15.4 18.1 12.6 18.1Q11 18.1 9.2 17.2';
-    const bar = 'M21.25 2.75L21.25 21.25';
-    add('typesense', 'typesense, search engine, database, instant search, ts, api', [
-      { line: t, solid: t, width: 1.6 },
-      { line: ess, solid: ess, width: 2.05 },
-      { tone: 2, line: bar, solid: bar, width: 1.55 },
-      { style: 'line', tones: ['duotone'], body: box(1.5, 4.5, 18.5, 20, 3) }
-    ]);
-  }
-
   { /* uber: the U of the wordmark */
     const d = 'M7.4 8.53L7.4 15.35L6.39 15.35L6.39 14.72Q5.7 15.47 4.58 15.47C3 15.47 2 14.4 2 12.8L2 8.53L3.02 8.53L3.02 12.74C3.02 13.9 3.7 14.55 4.7 14.55C5.7 14.55 6.38 13.8 6.38 12.74L6.38 8.53Z';
     const u = fit(d, 2.88, 4.7, 12), rim = fit(d, 2.76, 4.7, 12);

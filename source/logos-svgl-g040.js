@@ -3,32 +3,6 @@
   const rounded = (s, b, x, y, X, Y, r) => box(x, y, X, Y, s ? 0 : (b ? r * .42 : r));
 
   /* Three.js: four equal divisions on each edge of the triangular wire mesh. */
-  {
-    const A = [2.32, 2], B = [21.84, 7.74], D = [7.3, 21.94];
-    const pt = (u, v) => [A[0] + (B[0] - A[0]) * u / 4 + (D[0] - A[0]) * v / 4,
-      A[1] + (B[1] - A[1]) * u / 4 + (D[1] - A[1]) * v / 4];
-    const mesh = (s, b) => {
-      const segs = [];
-      for (let v = 0; v <= 4; v++) for (let u = 0; u + v < 4; u++) segs.push(L(pt(u, v), pt(u + 1, v)));
-      for (let u = 0; u <= 4; u++) for (let v = 0; u + v < 4; v++) segs.push(L(pt(u, v), pt(u, v + 1)));
-      for (let u = 0; u < 4; u++) for (let v = 0; u + v < 4; v++) segs.push(L(pt(u + 1, v), pt(u, v + 1)));
-      return segs.join('');
-    };
-    const cell = (...p) => P(p.map(q => q.map((c, i) => (p[0][i] + p[1][i] + p[2][i]) / 3 * .45 + c * .55)));
-    const voids = () => {
-      const cells = [];
-      for (let v = 0; v <= 3; v++) for (let u = 0; u + v < 4; u++) cells.push(cell(pt(u, v), pt(u, v + 1), pt(u + 1, v)));
-      for (let v = 0; v <= 2; v++) for (let u = 0; u + v < 3; u++) cells.push(cell(pt(u + 1, v), pt(u + 1, v + 1), pt(u, v + 1)));
-      return cells.join('');
-    };
-    const wire = (s, b) => b ? mesh(s, b) : mesh(s, b);
-    const tri = P([A, B, D]);
-    icon({ name: 'three-js', src: 'own', keys: 'three js, webgl, 3d, graphics, javascript, triangle, mesh, logo', parts: [
-      { style: 'line', line: wire, body: tri },
-      { style: 'solid', solid: tri + voids() }
-    ] });
-  }
-
   /* Tina: the standing deer silhouette and its small rear leg detail. */
   {
     const deer = 'M14.05 10.88C15.02 10.08 15.45 5.33 15.87 3.62C16.29 1.91 18.03 2 18.03 2L17.77 3.37Q17.95 3.96 19.21 4.48L18.94 5.2Q18.37 5.13 18.03 5.81C17.7 6.48 18.46 13.11 18.46 13.11C18.46 13.11 16.22 17.19 16.22 18.89C16.22 20.58 17.02 22 17.02 22H15.89C15.89 22 14.24 20.04 13.91 19.06C13.57 18.07 13.7 17.09 13.7 17.09C13.7 17.09 11.91 16.99 10.32 17.09C8.73 17.19 7.67 18.56 7.48 19.33C7.29 20.09 7.21 22 7.21 22H6.32C5.78 20.33 5.35 19.73 5.58 18.89C6.23 16.55 6.1 15.23 5.95 14.64C5.8 14.05 4.79 13.53 4.79 13.53C5.28 12.52 5.79 12.03 7.97 11.98C10.15 11.93 13.08 11.69 14.05 10.88Z';

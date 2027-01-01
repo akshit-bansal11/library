@@ -53,7 +53,7 @@
     'dreamweaver': ps => normal(ps).split('M13.33')[0] + 'M11.6 9.4H13.1L14.3 14L15.6 9.4H16.9L18.2 14L19.4 9.4H20.8L19 16H17.5L16.2 11.5L14.9 16H13.4Z',
     'fontfolio': normal, 'indesign-server': solids, 'lightroom': solids, 'lightroom-classic': solids, 'media-encoder': solids, 'photoshop-camera': solids,
     'captivate': last, 'captivate-prime': last, 'capture': last, 'character-animator': last, 'coldfusion': last, 'coldfusion-builder': last,
-    'framemaker': ps => ps[1].solid + ps[2].solid, 'robohelp': second, 'substance-3d-designer': second, 'substance-3d-painter': second, 'substance-3d-sampler': second,
+    'framemaker': ps => ps[1].solid + ps[2].solid, 'substance-3d-designer': second, 'substance-3d-painter': second, 'substance-3d-sampler': second,
     'presenter-video-express': () => box(4.8,6,14,13,1.5) + 'M8 7.8L11.8 9.5L8 11.2ZM14.8 8.8H18.8V16.4H10.2V14H11.4V15.2H17.6V10H14.8ZM13.8 17H15.2V18H17V19.2H12V18H13.8Z'
   };
   const plated = ['dreamweaver', 'fontfolio', 'indesign-server', 'lightroom', 'lightroom-classic', 'framemaker'];
