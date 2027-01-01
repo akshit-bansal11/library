@@ -518,3 +518,9 @@ acrobat-reader|Adobe logos|S:acrobat-reader.svg
 adobe|Adobe logos|S:adobe.svg
 adobe-aero|Adobe logos|S:aero.svg
 adobe-fonts|Adobe logos|S:fonts.svg
+adobe-stock|Adobe logos|S:stock.svg
+after-effects|Adobe logos|S:after-effects.svg
+animate|Adobe logos|S:animate.svg
+audition|Adobe logos|S:audition.svg
+behance|Adobe logos|S:behance.svg
+bridge|Adobe logos|S:bridge.svg
