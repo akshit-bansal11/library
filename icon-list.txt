@@ -478,7 +478,49 @@ sparkline|Data and AI|O
 trend-up|Data and AI|O
 trend-down|Data and AI|O
 odometer|Data and AI|O
-wrench|Tools and objects|O
+hammer|Tools and building|O
+screwdriver|Tools and building|O
+pliers|Tools and building|O
+saw|Tools and building|O
+hand-drill|Tools and building|O
+axe|Tools and building|O
+pickaxe|Tools and building|O
+shovel|Tools and building|O
+rake|Tools and building|O
+hoe|Tools and building|O
+trowel|Tools and building|O
+paint-roller|Tools and building|O
+paint-bucket|Tools and building|O
+tape-measure|Tools and building|O
+spirit-level|Tools and building|O
+nail|Tools and building|O
+screw|Tools and building|O
+bolt-nut|Tools and building|O
+gears|Tools and building|O
+chain|Tools and building|O
+rope|Tools and building|O
+hook|Tools and building|O
+ladder|Tools and building|O
+toolbox|Tools and building|O
+hard-hat|Tools and building|O
+brick|Tools and building|O
+brick-wall|Tools and building|O
+cement-mixer|Tools and building|O
+wheelbarrow|Tools and building|O
+watering-can|Tools and building|O
+garden-hose|Tools and building|O
+sprinkler|Tools and building|O
+flashlight|Tools and building|O
+lantern|Tools and building|O
+match|Tools and building|O
+lighter|Tools and building|O
+tape|Tools and building|O
+glue|Tools and building|O
+anvil|Tools and building|O
+clamp|Tools and building|O
+swiss-knife|Tools and building|O
+compass-drawing|Tools and building|O
+wrench|Tools and building|O
 calculator|Tools and objects|O
 flask|Tools and objects|O
 bulb|Tools and objects|O
@@ -866,6 +908,181 @@ caterpillar|Animals: birds, sea and insects|O
 worm|Animals: birds, sea and insects|O
 scorpion|Animals: birds, sea and insects|O
 grasshopper|Animals: birds, sea and insects|O
+car|Transport|O
+car-front|Transport|O
+taxi|Transport|O
+police-car|Transport|O
+ambulance|Transport|O
+fire-truck|Transport|O
+van|Transport|O
+truck|Transport|O
+bus|Transport|O
+school-bus|Transport|O
+tram|Transport|O
+train|Transport|O
+metro|Transport|O
+high-speed-train|Transport|O
+bicycle|Transport|O
+motorcycle|Transport|O
+scooter|Transport|O
+kick-scooter|Transport|O
+skateboard|Transport|O
+rickshaw|Transport|O
+tractor|Transport|O
+excavator|Transport|O
+crane|Transport|O
+forklift|Transport|O
+plane|Transport|O
+plane-takeoff|Transport|O
+plane-landing|Transport|O
+helicopter|Transport|O
+drone|Transport|O
+hot-air-balloon|Transport|O
+parachute|Transport|O
+ship|Transport|O
+cruise-ship|Transport|O
+sailboat|Transport|O
+speedboat|Transport|O
+ferry|Transport|O
+canoe|Transport|O
+submarine|Transport|O
+anchor|Transport|O
+cable-car|Transport|O
+wheel|Transport|O
+tyre|Transport|O
+steering-wheel|Transport|O
+engine|Transport|O
+fuel-pump|Transport|O
+ev-charger|Transport|O
+car-key|Transport|O
+traffic-light|Transport|O
+traffic-cone|Transport|O
+road|Transport|O
+stop-sign|Transport|O
+parking|Transport|O
+crosswalk|Transport|O
+no-entry|Transport|O
+toll|Transport|O
+house|Buildings and places|O
+apartment|Buildings and places|O
+skyscraper|Buildings and places|O
+city|Buildings and places|O
+office|Buildings and places|O
+factory|Buildings and places|O
+warehouse|Buildings and places|O
+shop|Buildings and places|O
+mall|Buildings and places|O
+supermarket|Buildings and places|O
+restaurant|Buildings and places|O
+cafe|Buildings and places|O
+hotel|Buildings and places|O
+hospital|Buildings and places|O
+pharmacy|Buildings and places|O
+post-office|Buildings and places|O
+police-station|Buildings and places|O
+fire-station|Buildings and places|O
+school|Buildings and places|O
+university|Buildings and places|O
+bank|Buildings and places|O
+museum|Buildings and places|O
+library-building|Buildings and places|O
+theatre|Buildings and places|O
+cinema|Buildings and places|O
+stadium|Buildings and places|O
+church|Buildings and places|O
+mosque|Buildings and places|O
+temple|Buildings and places|O
+synagogue|Buildings and places|O
+castle|Buildings and places|O
+tower|Buildings and places|O
+lighthouse|Buildings and places|O
+windmill|Buildings and places|O
+barn|Buildings and places|O
+silo|Buildings and places|O
+greenhouse|Buildings and places|O
+tent|Buildings and places|O
+igloo|Buildings and places|O
+cabin|Buildings and places|O
+bridge-road|Buildings and places|O
+dam|Buildings and places|O
+fountain|Buildings and places|O
+statue|Buildings and places|O
+arch|Buildings and places|O
+pagoda|Buildings and places|O
+taj-mahal|Buildings and places|O
+eiffel-tower|Buildings and places|O
+pyramids|Buildings and places|O
+gate|Buildings and places|O
+fence|Buildings and places|O
+well|Buildings and places|O
+playground|Buildings and places|O
+ferris-wheel|Buildings and places|O
+roller-coaster|Buildings and places|O
+carousel-ride|Buildings and places|O
+bed|Home and furniture|O
+double-bed|Home and furniture|O
+crib|Home and furniture|O
+sofa|Home and furniture|O
+armchair|Home and furniture|O
+chair|Home and furniture|O
+stool|Home and furniture|O
+desk|Home and furniture|O
+table-furniture|Home and furniture|O
+dining-table|Home and furniture|O
+bookshelf|Home and furniture|O
+wardrobe|Home and furniture|O
+dresser|Home and furniture|O
+nightstand|Home and furniture|O
+mirror|Home and furniture|O
+lamp-desk|Home and furniture|O
+lamp-floor|Home and furniture|O
+lamp-ceiling|Home and furniture|O
+candle|Home and furniture|O
+curtains|Home and furniture|O
+carpet|Home and furniture|O
+pillow|Home and furniture|O
+blanket|Home and furniture|O
+door|Home and furniture|O
+door-closed|Home and furniture|O
+window|Home and furniture|O
+stairs|Home and furniture|O
+elevator|Home and furniture|O
+key|Home and furniture|O
+keys|Home and furniture|O
+doorbell|Home and furniture|O
+fireplace|Home and furniture|O
+radiator|Home and furniture|O
+air-conditioner|Home and furniture|O
+heater|Home and furniture|O
+washing-machine|Home and furniture|O
+dryer|Home and furniture|O
+iron|Home and furniture|O
+ironing-board|Home and furniture|O
+vacuum|Home and furniture|O
+robot-vacuum|Home and furniture|O
+broom|Home and furniture|O
+mop|Home and furniture|O
+bucket|Home and furniture|O
+spray-bottle|Home and furniture|O
+sponge|Home and furniture|O
+soap|Home and furniture|O
+towel|Home and furniture|O
+toilet|Home and furniture|O
+toilet-paper|Home and furniture|O
+sink|Home and furniture|O
+shower|Home and furniture|O
+bathtub|Home and furniture|O
+tap-water|Home and furniture|O
+toothbrush|Home and furniture|O
+toothpaste|Home and furniture|O
+razor|Home and furniture|O
+comb|Home and furniture|O
+hair-dryer|Home and furniture|O
+clothes-hanger|Home and furniture|O
+laundry-basket|Home and furniture|O
+sewing-machine|Home and furniture|O
+needle-thread|Home and furniture|O
+button-clothes|Home and furniture|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
