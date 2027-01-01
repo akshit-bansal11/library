@@ -81,8 +81,8 @@
       join(C(7.5, 12, 1.6), C(12, 12, 1.6), C(16.5, 12, 1.6))));
   card('toast', 'toast, notification, snackbar, message, alert, popup', 'M7 10.75V13.25M11.5 12H17.5',
     join(bar(7, 10.75, 7, 13.25, 2.5), bar(11.5, 12, 17.5, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
-  card('search-field', 'search, field, input, find, box, query', C(9, 11.5, 2.5) + 'M11 13.5L13 15.5',
-    join(C(9, 11.5, 2.5), bar(11.5, 14, 13, 15.5), bar(15.75, 12, 18, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
+  card('search-field', 'search, field, input, find, box, query', C(9.5, 11.25, 2.5) + 'M11.25 13L13.75 15.5',
+    join(C(9.5, 11.25, 3.25), C(9.5, 11.25, 1.25), bar(12.35, 14.1, 13.85, 15.6, 1.75), bar(15.75, 12, 18, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
   card('passcode', 'passcode, password, pin, security, code, dots', dots3(1.4, [7, 12], [12, 12], [17, 12]),
     join(C(7, 12, 1.75), C(12, 12, 1.75), C(17, 12, 1.75)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
   card('slide-to-unlock', 'slide, unlock, swipe, gesture, lock, handle', C(8.5, 12, 1.75) + 'M13.5 9L16.5 12L13.5 15',
@@ -153,7 +153,7 @@
   trend('trend-up', 'trend, up, growth, increase, chart, rise', 'M3 17L9 11L13 15L20.5 7.5', 'M15 6.5H21V12.5');
   trend('trend-down', 'trend, down, decline, decrease, chart, fall', 'M3 7L9 13L13 9L20.5 16.5', 'M15 17.5H21V11.5');
   add('sparkline', 'sparkline, chart, data, line graph, metrics, trend',
-    S('M3 16L7.5 10L11.5 14L16 6.5L19.5 12', 2, 2.75), S('M3 20.5H21', 1, 2.5));
+    S('M3 16L7.5 10L11.5 14L16 6.5L19.5 12', 2, 2.75), S('M3 20.5H21', 2, 2.5));
   add('usage', 'usage, meter, quota, limit, gauge, consumption',
     shape('M3 17.5A9 9 0 0 1 21 17.5Z', 'M2 18.5A10 10 0 0 1 22 18.5Z' + 'M4.75 16H19.25A7.25 7.25 0 0 0 4.75 16Z'),
     S('M12 16L16 11', 2, 2.5), dot(D(12, 16, 1.75)));
@@ -197,7 +197,7 @@
     panel(R(3.25, 3.25, 20.75, 11), R(2.25, 2.25, 21.75, 12, 3), 'M7 7.1H14', bar(7, 7.1, 14, 7.1, 2.25)),
     S('M3.5 16H20.5', 1, 2.5), S('M3.5 20.75H20.5', 1, 2.5));
   add('skeleton', 'skeleton, loading, placeholder, content, shimmer, wait',
-    dot(D(6, 6.5, 3)), S('M12.5 4.75H20.5M12.5 9H17', 2, 2.5), S('M3.5 14.5H20.5M3.5 19.5H15', 1, 2.75));
+    dot(D(6, 6.5, 3)), S('M12.5 4.75H20.5M12.5 9H17', 2, 2.5), S('M3.5 14.5H20.5M3.5 19.5H15', 2, 2.75));
   add('keypad', 'keypad, numbers, dial, phone, buttons, pin',
     grid([5, 12, 19], [4, 9.5, 15]).map(([x, y]) => dot(D(x, y, 1.9), 1)), dot(D(12, 20.5, 1.9)),
     soft(C(12, 20.5, 3.4)));
@@ -360,7 +360,7 @@
   add('drop-zone', 'drop, zone, upload, drag, file, target', soft(R(6, 6, 18, 18, 2)),
     S('M3 7V4.5Q3 3 4.5 3H7M17 3H19.5Q21 3 21 4.5V7M21 17V19.5Q21 21 19.5 21H17M7 21H4.5Q3 21 3 19.5V17M10.75 3H13.25M10.75 21H13.25M3 10.75V13.25M21 10.75V13.25', 1, 2.25),
     S('M12 7V16M8 12.5L12 16.5L16 12.5', 2, 2.75));
-  add('spinner', 'spinner, loading, wait, progress, busy, process', soft(C(12, 12, 5)),
+  add('spinner', 'spinner, loading, wait, progress, busy, process', soft(join(bar(12, 2.75, 12, 7, 5), bar(18.5, 5.5, 15.5, 8.5, 5), bar(21.25, 12, 17, 12, 5))),
     S('M12 2.75V7M18.5 5.5L15.5 8.5M21.25 12H17', 2, 2.75), S('M18.5 18.5L15.5 15.5M12 21.25V17M5.5 18.5L8.5 15.5M2.75 12H7M5.5 5.5L8.5 8.5', 1, 2.75));
   add('day-night', 'day, night, sun, moon, theme, cycle',
     strong(C(7, 7, 3.5), C(7, 7, 4.25)), shape('M16 11.5A5 5 0 1 0 20.25 18.5A4.5 4.5 0 0 1 16 11.5Z'), S('M20.5 3.5L3.5 20.5', 1, 2));
@@ -371,9 +371,9 @@
   card('side-drawer', 'side drawer, sidebar, panel, navigation, layout, menu', 'M10 3.25V20.75M6 8H7M6 12H7',
     join(bar(10, 4.5, 10, 19.5, 1.5), bar(5.5, 8, 7, 8), bar(5.5, 12, 7, 12)));
   const waves = y => `M3 ${y}Q5.25 ${y - 2.75} 7.5 ${y}T12 ${y}T16.5 ${y}T21 ${y}`;
-  add('menu-wave', 'menu, wave, navigation, lines, list, hamburger', soft(R(3, 9, 21, 15, 2)), S(waves(5.5) + waves(18.5), 2, 2.25), S(waves(12), 1, 2.25));
+  add('menu-wave', 'menu, wave, navigation, lines, list, hamburger', soft('M3 10Q5.25 7.25 7.5 10T12 10T16.5 10T21 10V14Q18.75 16.75 16.5 14T12 14T7.5 14T3 14Z'), S(waves(5.5) + waves(18.5), 2, 2.25), S(waves(12), 1, 2.25));
   const zig = y => `M3 ${y + 1.25}L7.5 ${y - 1.25}L12 ${y + 1.25}L16.5 ${y - 1.25}L21 ${y + 1.25}`;
-  add('menu-zigzag', 'menu, zigzag, navigation, lines, list, hamburger', soft(R(3, 9, 21, 15, 2)), S(zig(5.5) + zig(18.5), 2, 2.25), S(zig(12), 1, 2.25));
+  add('menu-zigzag', 'menu, zigzag, navigation, lines, list, hamburger', soft('M3 11L7.5 8.5L12 11L16.5 8.5L21 11V15.5L16.5 13L12 15.5L7.5 13L3 15.5Z'), S(zig(5.5) + zig(18.5), 2, 2.25), S(zig(12), 1, 2.25));
   add('bug', 'bug, insect, beetle, debug, error, issue',
     holed('M12 8C15.75 8 17.5 10.5 17.5 14.5C17.5 18.75 15.25 21.5 12 21.5S6.5 18.75 6.5 14.5C6.5 10.5 8.25 8 12 8Z',
       'M12 7C16.25 7 18.75 10 18.75 14.5C18.75 19.25 16 22.75 12 22.75S5.25 19.25 5.25 14.5C5.25 10 7.75 7 12 7Z',
@@ -401,16 +401,16 @@
     halves('M12 2.75L20 5.75V11.5Q20 18 12 21.25Q4 18 4 11.5V5.75Z', 'M12 1.75L21 5.25V11.5Q21 19 12 22.5Q3 19 3 11.5V5.25Z',
       'M12 1.75V22.5Q3 19 3 11.5V5.25Z', 'M12 1.75L21 5.25V11.5Q21 19 12 22.5Z'));
   add('maximize', 'maximize, enlarge, window, full, expand, size',
-    S('M14 4H20V10M20 4L13.5 10.5', 2, 2.75), S('M10 20H4V14M4 20L10.5 13.5', 1, 2.75));
+    S('M14 4H20V10M20 4L13.5 10.5', 2, 2.75), S('M10 20H4V14M4 20L10.5 13.5', 2, 2.75));
   add('pinch', 'pinch, zoom, gesture, touch, fingers, shrink',
-    S('M3.5 3.5L9.5 9.5M9.5 4.5V9.5H4.5', 2, 2.75), S('M20.5 20.5L14.5 14.5M14.5 19.5V14.5H19.5', 1, 2.75));
+    S('M3.5 3.5L9.5 9.5M9.5 4.5V9.5H4.5', 2, 2.75), S('M20.5 20.5L14.5 14.5M14.5 19.5V14.5H19.5', 2, 2.75));
   const upper = 'M7.73 4.83Q9.75 3.75 12 3.75Q18.25 3.75 22.75 12Q21.23 14.78 19.52 16.62Z';
   const lower = 'M16.27 19.17Q14.25 20.25 12 20.25Q5.75 20.25 1.25 12Q2.77 9.22 4.48 7.38Z';
   add('eye-off', 'eye, off, hide, hidden, invisible, private',
     shape('M2.5 12Q6.75 5 12 5T21.5 12Q17.25 19 12 19T2.5 12Z', upper + lower), S('M4.25 4.25L19.75 19.75', 2, 2.25));
   add('flip-clock', 'flip clock, time, digits, counter, retro, countdown',
     [[2.75, 'M7 7.5V16.5'], [13, 'M15 8H18.5L16 16.5']].map(([x, d]) => [
-      { line: R(x, 4.75, x + 8.25, 19.25, 2), body: R(x, 4.75, x + 8.25, 19.25, 2) }, { line: d + `M${x} 12H${n(x + 2)}M${x + 6.25} 12H${x + 8.25}`, tone: 2 }]),
+      { line: R(x, 4.75, x + 8.25, 19.25, 2), body: R(x, 4.75, x + 8.25, 19.25, 2) }, { line: (s, b) => b ? d : d + `M${x} 12H${n(x + 2)}M${x + 6.25} 12H${x + 8.25}`, tone: 2 }]),
     { style: 'solid', tone: 2, solid: join(R(1.75, 3.75, 11.5, 11.5, 2), 'M6.25 7H8V11.5H6.25Z', R(12.5, 3.75, 22.25, 11.5, 2), 'M14.75 7H19.5V8.5L18.75 11.5H16.9L17.6 8.75H14.75Z') },
     { style: 'solid', solid: join(R(1.75, 12.5, 11.5, 20.25, 2), 'M6.25 12.5H8V17H6.25Z', R(12.5, 12.5, 22.25, 20.25, 2), 'M16.7 12.5H18.5L17.2 17H15.4Z') });
   add('flip-card', 'flip, card, turn, reverse, back, rotate',
