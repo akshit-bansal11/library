@@ -27,7 +27,7 @@
     add('learnthis', 'learnthis, academy, courses, education, learning, feathers', [
       { tone: 2, line: fit(mid, .93), body: mid, solid: mid },
       { line: fit(low, .93), body: low, solid: low },
-      { line: fit(top, .93), body: top, solid: top }
+      { line: s => fit(top, s ? .87 : .93), body: top, solid: top }
     ]);
   }
 

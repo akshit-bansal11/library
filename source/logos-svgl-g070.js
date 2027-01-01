@@ -8,7 +8,7 @@
   { /* neovim: two blades and a diagonal */
     const a = 'M3.77 6.3L8.02 2L8.02 21.97L3.77 17.73Z', b = 'M20.2 6.33L15.9 2L15.98 21.97L20.23 17.73Z';
     const d = 'M4.92 5.16L8.02 2.03L19.08 18.91L15.98 22Z';
-    const rim = fit('M3.77 6.3L8.02 2L15.93 14.1L15.9 2L20.2 6.33L20.23 17.73L15.98 21.97L8.02 9.9L8.02 21.97L3.77 17.73Z', .925);
+    const rim = s => fit('M3.77 6.3L8.02 2L15.93 14.1L15.9 2L20.2 6.33L20.23 17.73L15.98 21.97L8.02 9.9L8.02 21.97L3.77 17.73Z', s ? .86 : .925);
     add('neovim', 'neovim, vim, text editor, terminal, code, n', [
       { line: rim, body: rim, solid: a },
       { style: 'solid', solid: b }, { style: 'solid', tone: 2, solid: d }

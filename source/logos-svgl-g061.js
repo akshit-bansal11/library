@@ -64,7 +64,8 @@
     const v = 'M11.45 3.35C11.75 2.85 12.25 2.85 12.55 3.35L21.7 19.1C22.55 20.55 21.45 22 20.1 22C19.35 22 18.8 21.6 18.35 20.85L12 10.15L5.65 20.85C5.2 21.6 4.65 22 3.9 22C2.55 22 1.45 20.55 2.3 19.1Z';
     const outline = 'M11.65 4.1L3.05 19.1C2.15 20.7 4.55 22.1 5.45 20.5L12 9.15L18.55 20.5C19.45 22.1 21.85 20.7 20.95 19.1L12.35 4.1C12.15 3.75 11.85 3.75 11.65 4.1Z';
     icon({ name: 'expo', src: 'own', keys: 'mobile, apps, react native, expo, development, framework, logo', parts: [
-      ...shape((s,b) => outline, v, { tone: 2 })
+      ...shape((s,b) => outline, v, { tone: 1 }),
+      { style: 'solid', tone: 2, tones: ['duotone'], solid: 'M12 2.97C12.25 2.97 12.45 3.1 12.55 3.35L21.7 19.1C22.55 20.55 21.45 22 20.1 22C19.35 22 18.8 21.6 18.35 20.85L12 10.15Z' }
     ] });
   }
 
@@ -75,7 +76,7 @@
     const inner = 'M13.9 9.3C17.4 11 16.5 17 11.65 16.8C9.2 16.65 7.3 14.7 7.65 12.6C8.1 10.65 10.2 10.7 11.1 10.2C12.1 9.65 12.1 8.2 12 7.4C13.8 7.3 15.4 8.3 16.3 9.85C15.6 9.4 14.7 9.2 13.9 9.3Z';
     const tail = 'M2.4 12.1C2 15.5 4.4 18.8 7.8 20.4C11.2 22.05 15.3 21.65 18 19.35C15.6 20.55 12.9 20.5 10.7 19.5C7.7 18.15 6 15.4 6.5 12.5C5.2 11.2 3.5 10.7 2.4 12.1Z';
     icon({ name: 'firefox', src: 'own', keys: 'browser, web, firefox, internet, privacy, mozilla, software, logo', parts: [
-      ...shape((s,b) => outer, outer, { tone: 2 }),
+      ...shape((s,b) => s ? outer.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * .93) + ' ' + n(12 + (y - 12) * .93)) : outer, outer, { tone: 2 }),
       ...shape((s,b) => inner, inner, { tone: 1 }),
       ...shape((s,b) => tail, tail, { tone: 2 }),
       { style: 'solid', tone: 2, tones: ['duotone'], solid: flame }
