@@ -133,51 +133,17 @@
     });
   }
 
-  { /* nuxthub: two overlapping triangulated wireframe Nuxt mountains */
-    const leftOuter = (s, b) => P([[9.62, b ? 6.7 : 6.1], [b ? 3.35 : 2.8, b ? 17.4 : 17.9], [b ? 9.8 : 10.2, b ? 17.4 : 17.9], [b ? 12.1 : 12.4, b ? 13.8 : 14.2]], s ? .001 : 1);
-    const leftInner = 'M9.62 9.4L5.7 16H9.7L11.1 13.2Z';
-    const rightOuter = (s, b) => {
-      const yB = b ? 17.4 : 17.9, xR = b ? 20.65 : 21.2, r = s ? .001 : 1;
-      return P([[12.2, 12.8], [15.57, b ? 8.3 : 8.1], [xR, yB], [12.9, yB], [14.1, 15.8]], r, false);
-    };
-    const rightInner = 'M15.57 11.3L13.6 15.9H18.2Z';
-    const meshFill = (s, b) => {
-      const w = b ? .4 : .32;
-      const seg = (x1, y1, x2, y2) => {
-        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len * w, ny = dx / len * w;
-        return `M${n(x1 + nx)} ${n(y1 + ny)}L${n(x2 + nx)} ${n(y2 + ny)}L${n(x2 - nx)} ${n(y2 - ny)}L${n(x1 - nx)} ${n(y1 - ny)}Z`;
-      };
-      return seg(7.4, 9.6, 11.3, 9.3) + seg(4.6, 14.4, 5.9, 16) + seg(5.9, 16, 4.9, 17.6) +
-        seg(11.3, 12.6, 13.7, 10.7) + seg(13.7, 10.7, 15.1, 10.9) + seg(10.3, 15.6, 12.4, 15.6) +
-        seg(14.3, 16, 16.8, 17.5) + seg(16.8, 17.5, 18.7, 16) + seg(13.9, 10.8, 17.1, 10.8);
-    };
-
-    const leftSolid = s => {
-      const r = s ? 0 : 1.1, q = s ? 0 : .001;
-      const outer = P([[9.62, 5.33, r], [2, 18.67, r], [10.3, 18.67, 0], [12.8, 14.3, 0], [11.5, 12, 0], [13.2, 9.8, 0]], q);
-      const holes = 'M9.62 9.2L6.2 14.7H10.2L11.2 12.6Z' +
-        'M5.4 15.7L4.3 17.7H7Z' +
-        'M8.1 15.7H10.3L9.2 17.7Z';
-      return outer + holes;
-    };
-    const rightSolid = s => {
-      const r = s ? 0 : 1.1, q = s ? 0 : .001;
-      const outer = P([[15.57, 7.35, r], [13.2, 9.8, 0], [11.5, 12, 0], [12.8, 14.3, 0], [11.1, 17.3, 0], [12.7, 18.67, 0], [22, 18.67, r]], q);
-      const holes = 'M15.57 10.6L13.6 14.7H17.9Z' +
-        'M13.6 15.7H16.4L14.9 17.7Z' +
-        'M17.5 15.7L18.8 17.7H16.2Z';
-      return outer + holes;
-    };
-
+  { /* nuxthub: two Nuxt mountains, one outline each; the right one comes out from behind the left */
+    const left = s => P([[9.5, 5.5], [16, 18.5], [3, 18.5]], s ? 0 : .8);
+    const right = s => P([[13.5, 13.5], [16, 8.5, s ? 0 : .8], [21, 18.5, s ? 0 : .8], [16, 18.5]], s ? 0 : .001, false);
+    const leftSolid = s => left(s) + 'M9.5 10L12.3 16H6.7Z';
+    const rightSolid = s => P([[16, 8.5, s ? 0 : .8], [21, 18.5, s ? 0 : .8], [17.34, 18.5], [14.17, 12.16]], s ? 0 : .001);
     icon({
       name: 'nuxthub', src: 'own', keys: 'nuxt, hub, mountains, wireframe, mesh, triangles, vue, logo',
       parts: [
-        { style: 'line', tone: 1, line: leftOuter, body: leftOuter },
-        { style: 'line', tone: 1, line: (s, b) => b ? '' : leftInner },
-        { style: 'line', tone: 2, line: rightOuter },
-        { style: 'line', tone: 2, line: (s, b) => b ? '' : rightInner },
-        { style: 'line', tone: 2, fill: meshFill },
-        { style: 'solid', tone: 1, solid: leftSolid },
+        { style: 'line', line: left, body: left },
+        { style: 'line', tone: 2, line: right },
+        { style: 'solid', solid: leftSolid },
         { style: 'solid', tone: 2, solid: rightSolid }
       ]
     });

@@ -25,14 +25,14 @@
   ]});
 }
 {
-  const docs = 'M8.4 5.7Q8.4 5.45 8.7 5.45H12.8Q13.1 5.45 13.1 5.75V11.1Q13.1 11.4 12.8 11.4H8.7Q8.4 11.4 8.4 11.1Z M8.4 12.7Q8.4 12.45 8.7 12.45H12.8Q13.1 12.45 13.1 12.75V18.1Q13.1 18.4 12.8 18.4H8.7Q8.4 18.4 8.4 18.1Z';
-  const rules='M9 7H12.6 M9 8.1H12.6 M9 9.35H12.6 M9 10.35H11.8 M9 13.55H12.6 M9 14.65H12.6 M9 15.8H12.6 M9 17H11.8';
-  const braces='M6.35 3Q3.6 2.9 3.55 5.35V9.4Q3.55 11.5 2.4 11.6V12.4Q3.55 12.5 3.55 14.6V18.65Q3.6 21.1 6.35 21 M17.65 3Q20.4 2.9 20.45 5.35V9.4Q20.45 11.5 21.6 11.6V12.4Q20.45 12.5 20.45 14.6V18.65Q20.4 21.1 17.65 21';
-  const connector='M14.1 8.5H15.7V15.5H14.1 M15.7 12H16.5';
+  const docs = box(8.4, 4.75, 13, 10.75, .6) + box(8.4, 13.25, 13, 19.25, .6);
+  const braces='M6 3Q3.6 2.9 3.55 5.35V9.4Q3.55 11.5 2.4 11.6V12.4Q3.55 12.5 3.55 14.6V18.65Q3.6 21.1 6 21 M18 3Q20.4 2.9 20.45 5.35V9.4Q20.45 11.5 21.6 11.6V12.4Q20.45 12.5 20.45 14.6V18.65Q20.4 21.1 18 21';
+  /* Ends on the outline of each square. */
+  const connector='M13 7.75H15.6V16.25H13';
   icon({name:'typeorm',src:'own',keys:'typeorm, database, entity, braces, code, orm, diagram, logo',parts:[
-    {line:(s,b)=>b?'':docs,fill:(s,b)=>b?docs:'',body:docs,solid:docs},{line:(s,b)=>b?'':rules,body:rules,solid:rules,width:.65},
-    {tone:2,line:braces,body:braces,solid:braces},
-    {tone:2,boldWidth:.9,line:connector,body:connector,solid:connector,width:.65},
-    {tone:2,tones:['duotone'],style:'solid',solid:'M3 3.8H4.55V10.4H3Z M19.45 3.8H21V10.4H19.45Z'}
+    {line:(s,b)=>b?'':docs,fill:(s,b)=>b?docs:'',body:docs,solid:docs},
+    {tone:2,line:braces,body:braces},
+    {tone:2,style:'solid',solid:braces,width:2},
+    {tone:2,line:connector,solid:connector,width:1.2}
   ]});
 }

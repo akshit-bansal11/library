@@ -98,24 +98,25 @@
   }
 
   { /* hugo: four hexagon tiles with the letters cut out */
-    const hex = (x, w, s) => P([[x, 12 - w * 1.15], [x + w, 12 - w * .575], [x + w, 12 + w * .575], [x, 12 + w * 1.15], [x - w, 12 + w * .575], [x - w, 12 - w * .575]], s ? 0 : .5);
-    const xs = [4.45, 9.48, 14.52, 19.55];
+    /* Tiles a little taller than a regular hexagon, so that the letters can be as large as they are. */
+    const hex = (x, w, s) => P([[x, 12 - w * 1.42], [x + w, 12 - w * .77], [x + w, 12 + w * .77], [x, 12 + w * 1.42], [x - w, 12 + w * .77], [x - w, 12 - w * .77]], s ? 0 : .5);
+    const xs = [4.4, 9.47, 14.53, 19.6];
     const letter = (i, x) => [
-      `M${n(x - 1.4)} 10.2h.9v1.35h1v-1.35h.9v3.6h-.9v-1.35h-1v1.35h-.9Z`,
-      `M${n(x - 1.4)} 10.2h.9v2.2a.5 .5 0 0 0 1 0v-2.2h.9v2.2a1.4 1.4 0 0 1 -2.8 0Z`,
-      `M${n(x + 1.25)} 10.75A1.75 1.85 0 1 0 ${n(x + 1.4)} 11.8H${x}v.75h.55A.75 .9 0 1 1 ${n(x + .6)} 11.3Z`,
-      `M${n(x - 1.5)} 12a1.5 1.8 0 1 0 3 0a1.5 1.8 0 1 0 -3 0ZM${n(x - .55)} 12a.55 .85 0 1 0 1.1 0a.55 .85 0 1 0 -1.1 0Z`
+      `M${n(x - 1.55)} 9.9h1v1.6h1.1v-1.6h1v4.2h-1v-1.6h-1.1v1.6h-1Z`,
+      `M${n(x - 1.55)} 9.9h1v2.65a.55 .55 0 0 0 1.1 0v-2.65h1v2.65a1.55 1.55 0 0 1 -3.1 0Z`,
+      `M${n(x + 1.3)} 10.5A1.6 2.1 0 1 0 ${n(x + 1.55)} 11.7H${x}v.95h.6A.65 1.1 0 1 1 ${n(x + .55)} 11.1Z`,
+      `M${n(x - 1.65)} 12a1.65 2.1 0 1 0 3.3 0a1.65 2.1 0 1 0 -3.3 0ZM${n(x - .65)} 12a.65 1.1 0 1 0 1.3 0a.65 1.1 0 1 0 -1.3 0Z`
     ][i];
     const tiles = (which, w) => s => which.map(i => hex(xs[i], w, s) + letter(i, xs[i])).join('');
-    const line = which => (s, b) => tiles(which, b ? 2.45 : 2.25)(s);
+    const line = which => (s, b) => tiles(which, b ? 2.45 : 2.38)(s);
     const marks = (s, b) => [0, 2].map(i => letter(i, xs[i])).join('');
     add('hugo', 'hugo, static, site, generator, go, hexagons, letters, web', [
       { style: 'line', tones: ['normal'], fill: line([0, 1, 2, 3]) },
       { style: 'line', tones: ['duotone'], body: line([0, 2]), fill: line([1, 3]), tone: 2 },
       { style: 'line', tones: ['duotone'], fill: marks },
-      { style: 'solid', tones: ['normal'], solid: tiles([0, 1, 2, 3], 2.36) },
-      { style: 'solid', tones: ['duotone'], solid: tiles([0, 2], 2.36) },
-      { style: 'solid', tones: ['duotone'], solid: tiles([1, 3], 2.36), tone: 2 }
+      { style: 'solid', tones: ['normal'], solid: tiles([0, 1, 2, 3], 2.4) },
+      { style: 'solid', tones: ['duotone'], solid: tiles([0, 2], 2.4) },
+      { style: 'solid', tones: ['duotone'], solid: tiles([1, 3], 2.4), tone: 2 }
     ]);
   }
 
