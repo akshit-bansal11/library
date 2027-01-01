@@ -20,7 +20,7 @@
     const b = 'M7.9 14.6C11.85 14.75 14.85 12.25 15.6 11.25C16.3 10.2 15.2 5.6 15.2 5.6C14.1 8.8 11.05 13.45 7.9 14.6Z';
     const big = d => fit(d, 1.35, 11.75, 9.4), small = d => fit(d, 1.25, 11.75, 9.4);
     add('spinnaker', 'spinnaker, continuous delivery, deploy, sail, devops, cloud', [
-      { line: s => fit(a, s ? 1.05 : 1.25, 11.75, 9.4), body: small(a), solid: big(a) + big(b) },
+      { line: (s, b) => fit(a, s ? (b ? .9 : 1.05) : 1.25, 11.75, 9.4), body: small(a), solid: big(a) + big(b) },
       strong(big(b)),
       { tone: 2, style: 'line', fill: fit(b, 1.15, 11.75, 9.4) }
     ]);
