@@ -205,7 +205,7 @@ const X5 = (() => {
     S('M7 6L2.5 4.25M7 8.5L2.5 10.25M17 6L21.5 4.25M17 8.5L21.5 10.25', 2, 1.5), ground);
   const sail = a => {
     const c = Math.cos(a), s = Math.sin(a), at = (u, v) => [n(12 + u * c - v * s), n(8.75 + u * s + v * c)];
-    return Q([at(1.5, 0), at(7.75, 0), at(7.75, 3), at(2.75, 3)], .25);
+    return Q([at(1.5, 0), at(7.25, 0), at(7.25, 3), at(2.75, 3)], .25);
   };
   add('windmill', 'windmill, mill, wind, farm, dutch, grain, sails',
     body([[7.25, 21.25], [9, 11], [12, 8.75], [15, 11], [16.75, 21.25]], [door(10.5, 13.5, 18)], 1), doorLine(10.5, 13.5, 18),
@@ -272,7 +272,7 @@ const X5 = (() => {
   add('fence', 'fence, picket fence, garden, boundary, barrier, yard, paling',
     [2.25, 9.75, 17.25].map(picket), [9.5, 16].map(y => S(`M6.75 ${y}H9.75M14.25 ${y}H17.25`, 2, 2)));
   add('well', 'well, water well, wishing well, village, bucket, water, rural',
-    body([[4, 8.5], [12, 3], [20, 8.5]], [], .75, 2), S('M6 9V14.5M18 9V14.5M12 8.5V11.5', 2, 1.6),
+    body([[5, 8.5], [12, 3], [19, 8.5]], [], .75, 2), S('M6 9V14.5M18 9V14.5M12 8.5V11.5', 2, 1.6),
     shape(Q([[10, 11.5], [14, 11.5], [13.25, 13.75], [10.75, 13.75]], .25), [], 2),
     body([[3.75, 15.5], [20.25, 15.5], [19.25, 21.5], [4.75, 21.5]], [box(5, 17.9, 19, 19.1)], .75), draw('M4.25 18.5H19.75'));
   add('playground', 'playground, slide, play, children, park, kids, fun',
@@ -289,6 +289,6 @@ const X5 = (() => {
   const horse = x => [shape(Q([[x - 3, 13.5], [x - .25, 13.5], [x + .75, 11], [x + 2.25, 10.75], [x + 3.25, 13], [x + 1.75, 13.25], [x + 1.5, 16], [x - 3, 16]], .5), [], 2),
     S(`M${x - 2.5} 16V18M${x + 1} 16V18`, 2, 1.4)];
   add('carousel-ride', 'carousel, merry go round, fair, amusement park, ride, funfair, horse',
-    body([[4, 8.5], [12, 3], [20, 8.5]], [], .75, 2), S('M12 3V1.75', 2, 1.5), S('M6.75 9V20M17.25 9V20', 1, 1.5),
+    body([[5, 8.5], [12, 3], [19, 8.5]], [], .75, 2), S('M12 3V1.75', 2, 1.5), S('M6.75 9V20M17.25 9V20', 1, 1.5),
     horse(6.75), horse(17.25), body([[2.75, 19.75], [21.25, 19.75], [21.25, 22], [2.75, 22]], [], .5));
 }
