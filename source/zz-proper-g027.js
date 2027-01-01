@@ -78,6 +78,6 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const names = ['matlab', 'million', 'nestjs', 'nx', 'parcel', 'pm2', 'r', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform', 'vue', 'redis'];
+  const names = ['mariadb', 'three-js', 'tensorflow', 'typeorm', 'matlab', 'million', 'nestjs', 'nx', 'parcel', 'pm2', 'r', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform', 'vue', 'redis'];
   for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, ['matlab', 'parcel', 'solidity', 't3-stack', 'vue', 'redis'].includes(ic.name) ? .85 : .93);
 }

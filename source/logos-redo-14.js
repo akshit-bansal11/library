@@ -17,7 +17,7 @@
     const lower='M17.33 16.89C16.38 19.96 13.53 22.03 10.32 22C7.11 21.97 4.3 19.84 3.41 16.76C2.52 13.67 3.75 10.37 6.44 8.63C7.21 8.13 8.07 7.78 8.97 7.6C8.7 8.34 8.6 9.13 8.69 9.91C6.61 10.65 5.25 12.63 5.29 14.82C5.34 17.02 6.78 18.94 8.88 19.59C10.98 20.25 13.26 19.48 14.54 17.7C15.51 17.59 16.45 17.32 17.33 16.89Z';
     const node1=C(13.6,9.28,1.9), node2=C(10.4,14.73,1.9);
     icon({name:'tauri',src:'own',keys:'tauri, code, desktop, framework, orbit, nodes',parts:[
-      outline(upper,1),outline(lower,2),{fill:node1,solid:node1,tone:2},{fill:node2,solid:node2,tone:1}
+      outline(upper,1),outline(lower,2),{fill:node1,solid:node1,tone:2},{fill:node2,solid:node2,tone:1},{style:'line',body:C(13.6,9.28,3.1)},{style:'line',body:C(10.4,14.73,3.1)}
     ]});
   }
   {
@@ -25,7 +25,7 @@
     const top='M21.78 12.41L19.4 8.39Q18.82 7.58 17.97 7.58H15.51L16.28 9.15H17.36Q17.96 9.15 18.31 9.69L20.08 12.68Q20.38 13.21 20.08 13.74L18.31 16.73Q17.96 17.27 17.36 17.27H13.81Q13.22 17.27 12.87 16.73L9.27 10.55L7.64 11.05L11.78 18.04Q12.37 18.84 13.2 18.84H17.97Q18.82 18.84 19.4 18.04L21.78 14.01Q22.36 13.21 21.78 12.41Z';
     const bottom='M8.19 15.11L7.72 14.85H6.64Q6.04 14.85 5.69 14.31L3.92 11.32Q3.62 10.79 3.92 10.26L5.69 7.26Q6.04 6.73 6.64 6.73H10.19Q10.78 6.73 11.13 7.26L14.73 13.45L16.36 12.95L12.22 5.96Q11.63 5.16 10.8 5.16H6.03Q5.18 5.16 4.6 5.96L2.22 9.99Q1.64 10.79 2.22 11.59L4.6 15.61Q5.18 16.42 6.03 16.42H8.49L7.72 14.85Z';
     icon({name:'powersync',src:'own',keys:'powersync, sync, database, link, data, connector',parts:[
-      {line:top,body:top,solid:top,tone:2},{line:bottom,body:bottom,solid:bottom,tone:1}
+      {line:top,body:top,solid:top,tone:2},{line:bottom,body:bottom,solid:bottom,tone:1},{style:'line',body:'M6.3 7.5H10.5L13.5 12.5L11 15H6.3L4.3 11Z'},{style:'line',body:'M13.5 9H17.8L19.8 13L17.8 16.5H13.5L10.8 11.5Z'}
     ]});
   }
 }

@@ -10,9 +10,9 @@
 {
   const low='M10.38 15.08V17.39Q10.38 19.22 12.54 19.19Q14.06 19.16 14.06 17.62V15.07 M15.1 15.1V18.75 M15.86 15.13Q16.35 14.56 17.33 14.56Q18.87 14.56 18.87 16.51V18.79';
   const letters='M10.38 15.08V17.39Q10.38 19.22 12.54 19.19Q14.06 19.16 14.06 17.62V15.07 M15.1 15.1V18.75 M15.86 15.13Q15.9 14.75 16.25 14.63Q17.4 14.25 18.2 15Q18.87 15.45 18.87 16.51V18.79';
-  const u = 'M3 6.5V13.5Q3 17.5 7 17.5Q11 17.5 11 13.5V6.5', en = 'M13.5 17.5V6.5M13.5 10.5Q13.5 6.5 17.25 6.5Q21 6.5 21 10.5V17.5';
+  const u = 'M3 6.5V13.5Q3 17.5 6.25 17.5Q9.5 17.5 9.5 13.5V6.5', en = 'M14.5 17.5V6.5M14.5 10.5Q14.5 6.5 17.75 6.5Q21 6.5 21 10.5V17.5';
   icon({name:'unjs',src:'own',keys:'unjs, javascript, framework, letters, open source, code, logo, web',parts: [
-    { line: u, body: u, solid: u, width: 3.4 }, { tone: 2, line: en, body: en, solid: en, width: 3.4 }
+    { line: u, body: u, solid: u, width: 3.4 }, { tone: 2, line: en, solid: en, width: 3.4 }
   ]});
 }
 {
