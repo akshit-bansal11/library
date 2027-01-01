@@ -847,7 +847,7 @@
     const at = (p, t) => [0, 1].map(k => { const u = 1 - t; return u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]; });
     const path = seg.flatMap(p => [.25, .5, .75, 1].map(t => at(p, t)));
     const run = path.map(([x, y], i) => [150 + (i + 1) * 40, { x: n(x - 3.5), y: n(y - 19) }]);
-    const tip = C(3.5, 19, 2);
+    const tip = (s, bold) => C(3.5, 19, bold ? 2.4 : 2);
     icon({
       name: 'gesture', does: 'A fingertip runs along the loop to the arrowhead, which nudges forward', src: 'own',
       keys: 'swipe, finger, touch, stroke, draw, motion, trackpad gesture, multi-touch',
@@ -858,10 +858,10 @@
           { tone: 2, style: 'line', line: s => P(head, R(s, 1), false) },
           { tone: 2, style: 'solid', solid: s => P([[16.25, 4.5], [21.75, 9], [16.25, 13.5]], R(s, .75)) }
         ] },
-        { extra: true, tone: 2, move: 'finger', fill: tip, solid: tip }
+        { extra: true, tone: 1, solidTone: 2, move: 'finger', fill: tip, solid: tip }
       ],
       moves: {
-        finger: [[0, { o: 0 }], [60, { o: 0, s: 1.3 }, 'out'], [150, {}], ...run, [720, { x: 16.75, y: -10 }, 'out'], [820, { x: 16.75, y: -10, o: 0 }], [830, { o: 0 }], [1000, { o: 0 }]],
+        finger: [[0, { o: 0 }], [60, { o: 0, s: 1.1 }, 'out'], [150, {}], ...run, [720, { x: 16.75, y: -10 }, 'out'], [820, { x: 16.75, y: -10, o: 0 }], [830, { o: 0 }], [1000, { o: 0 }]],
         nudge: [[0, {}], [590, {}, 'out'], [700, { x: 1 }, 'io'], [800, { x: -.3 }, 'io'], [900, {}], [1000, {}]]
       }
     });
