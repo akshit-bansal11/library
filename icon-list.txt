@@ -317,26 +317,26 @@ film|Photo and video|O
 clapperboard|Photo and video|O
 before-after|Photo and video|O
 halftone|Photo and video|O
-sun|Weather and time|O
-sunrise|Weather and time|A:sunrise
-moon|Weather and time|O
-cloud|Weather and time|A:cloud
-rain|Weather and time|A:rain
-snow|Weather and time|A:snow
-storm|Weather and time|A:storm
-wind|Weather and time|O
-clock|Weather and time|O
-flip-clock|Weather and time|O
-alarm|Weather and time|A:alarm
-timer|Weather and time|O
-countdown|Weather and time|A:countdown
-pendulum|Weather and time|A:pendulum
-history|Weather and time|O
-calendar|Weather and time|R:date-calender
-calendar-check|Weather and time|O
-calendar-arrow-down|Weather and time|O
-stopwatch|Weather and time|O
-day-night|Weather and time|O
+sun|Weather|O
+sunrise|Weather|A:sunrise
+moon|Weather|O
+cloud|Weather|A:cloud
+rain|Weather|A:rain
+snow|Weather|A:snow
+storm|Weather|A:storm
+wind|Weather|O
+clock|Time and calendar|O
+flip-clock|Time and calendar|O
+alarm|Time and calendar|A:alarm
+timer|Time and calendar|O
+countdown|Time and calendar|A:countdown
+pendulum|Time and calendar|A:pendulum
+history|Time and calendar|O
+calendar|Time and calendar|R:date-calender
+calendar-check|Time and calendar|O
+calendar-arrow-down|Time and calendar|O
+stopwatch|Time and calendar|O
+day-night|Time and calendar|O
 check|Status and security|O
 check-sparkle|Status and security|R:screenshot-check
 close|Status and security|O
@@ -364,7 +364,7 @@ skeleton|Status and security|O
 thinking|Status and security|O
 passcode|Status and security|O
 face-scan|Status and security|O
-star|Status and security|O
+star|Stars|O
 mail|People and messages|O
 message|People and messages|O
 message-square|People and messages|O
@@ -390,7 +390,6 @@ contour-map|Places and travel|O
 route|Places and travel|O
 compass|Places and travel|O
 footprints|Places and travel|O
-rocket|Places and travel|O
 cart|Shopping and delivery|A:cart
 shopping-bag|Shopping and delivery|A:bag
 card-tap|Shopping and delivery|A:cardtap
@@ -506,13 +505,12 @@ tally-2|Shapes and counting|O
 pyramid|Shapes and counting|O
 cuboid|Shapes and counting|O
 crosshair|Shapes and counting|O
-flame|Nature|O
+flame|Elements and landscape|O
 apple|Nature|O
 snail|Nature|O
 turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
-planet|Nature|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
@@ -1227,3 +1225,175 @@ yarn|Work and system logos|S:yarn.svg
 ygeeker|Work and system logos|S:ygeeker.svg
 zed|Work and system logos|S:zed-logo.svg
 zoom|Work and system logos|S:zoom.svg
+mercury|Space|O
+venus|Space|O
+earth|Space|O
+mars|Space|O
+jupiter|Space|O
+saturn|Space|O
+uranus|Space|O
+neptune|Space|O
+pluto|Space|O
+planet|Space|O
+moon-full|Space|O
+moon-new|Space|O
+moon-crescent-waxing|Space|O
+moon-crescent-waning|Space|O
+moon-half-first|Space|O
+moon-half-last|Space|O
+moon-gibbous-waxing|Space|O
+moon-gibbous-waning|Space|O
+galaxy|Space|O
+milky-way|Space|O
+solar-system|Space|O
+star-cluster|Space|O
+shooting-star|Space|O
+comet-tail|Space|O
+asteroid|Space|O
+meteor|Space|O
+black-hole|Space|O
+nebula|Space|O
+solar-eclipse|Space|O
+lunar-eclipse|Space|O
+orbit|Space|O
+rocket|Space|O
+satellite|Space|O
+space-station|Space|O
+telescope|Space|O
+observatory|Space|O
+astronaut|Space|O
+ufo|Space|O
+moon-rover|Space|O
+radio-telescope|Space|O
+zodiac-aries|Zodiac signs|O
+zodiac-taurus|Zodiac signs|O
+zodiac-gemini|Zodiac signs|O
+zodiac-cancer|Zodiac signs|O
+zodiac-leo|Zodiac signs|O
+zodiac-virgo|Zodiac signs|O
+zodiac-libra|Zodiac signs|O
+zodiac-scorpio|Zodiac signs|O
+zodiac-sagittarius|Zodiac signs|O
+zodiac-capricorn|Zodiac signs|O
+zodiac-aquarius|Zodiac signs|O
+zodiac-pisces|Zodiac signs|O
+aries-ram|Zodiac signs|O
+taurus-bull|Zodiac signs|O
+gemini-twins|Zodiac signs|O
+cancer-crab|Zodiac signs|O
+leo-lion|Zodiac signs|O
+virgo-maiden|Zodiac signs|O
+libra-scales|Zodiac signs|O
+scorpio-scorpion|Zodiac signs|O
+sagittarius-archer|Zodiac signs|O
+capricorn-sea-goat|Zodiac signs|O
+aquarius-water-bearer|Zodiac signs|O
+pisces-fish|Zodiac signs|O
+constellation-aries|Constellations|O
+constellation-taurus|Constellations|O
+constellation-gemini|Constellations|O
+constellation-cancer|Constellations|O
+constellation-leo|Constellations|O
+constellation-virgo|Constellations|O
+constellation-libra|Constellations|O
+constellation-scorpius|Constellations|O
+constellation-sagittarius|Constellations|O
+constellation-capricornus|Constellations|O
+constellation-aquarius|Constellations|O
+constellation-pisces|Constellations|O
+constellation-ursa-major|Constellations|O
+constellation-ursa-minor|Constellations|O
+constellation-orion|Constellations|O
+constellation-cassiopeia|Constellations|O
+constellation-cygnus|Constellations|O
+constellation-lyra|Constellations|O
+constellation-aquila|Constellations|O
+constellation-pegasus|Constellations|O
+constellation-andromeda|Constellations|O
+constellation-perseus|Constellations|O
+constellation-draco|Constellations|O
+constellation-hercules|Constellations|O
+constellation-bootes|Constellations|O
+constellation-corona-borealis|Constellations|O
+constellation-canis-major|Constellations|O
+constellation-canis-minor|Constellations|O
+constellation-centaurus|Constellations|O
+constellation-crux|Constellations|O
+constellation-auriga|Constellations|O
+constellation-cepheus|Constellations|O
+constellation-delphinus|Constellations|O
+constellation-hydra|Constellations|O
+constellation-corvus|Constellations|O
+constellation-pleiades|Constellations|O
+star-filled-half|Stars|O
+star-rounded|Stars|O
+star-four|Stars|O
+star-six|Stars|O
+star-eight|Stars|O
+star-twelve|Stars|O
+star-outline-double|Stars|O
+stars|Stars|O
+star-small|Stars|O
+star-circle|Stars|O
+star-badge|Stars|O
+star-shine|Stars|O
+star-off|Stars|O
+star-plus|Stars|O
+star-north|Stars|O
+star-falling|Stars|O
+star-dwarf|Stars|O
+star-giant|Stars|O
+star-neutron|Stars|O
+star-binary|Stars|O
+supernova|Stars|O
+sun-flare|Stars|O
+campfire|Elements and landscape|O
+water-drop|Elements and landscape|O
+water-drops|Elements and landscape|O
+wave|Elements and landscape|O
+waves|Elements and landscape|O
+whirlpool|Elements and landscape|O
+mountain|Elements and landscape|O
+mountains|Elements and landscape|O
+volcano|Elements and landscape|O
+hill|Elements and landscape|O
+desert|Elements and landscape|O
+river|Elements and landscape|O
+waterfall|Elements and landscape|O
+lake|Elements and landscape|O
+island|Elements and landscape|O
+beach|Elements and landscape|O
+cave|Elements and landscape|O
+cliff|Elements and landscape|O
+rock|Elements and landscape|O
+rocks|Elements and landscape|O
+crystal|Elements and landscape|O
+iceberg|Elements and landscape|O
+footpath|Elements and landscape|O
+forest|Elements and landscape|O
+sunset|Weather|O
+clouds|Weather|O
+cloud-sun|Weather|O
+cloud-moon|Weather|O
+drizzle|Weather|O
+heavy-rain|Weather|O
+hail|Weather|O
+sleet|Weather|O
+snowflake|Weather|O
+snowman|Weather|O
+lightning|Weather|O
+tornado|Weather|O
+hurricane|Weather|O
+fog|Weather|O
+rainbow|Weather|O
+umbrella|Weather|O
+umbrella-closed|Weather|O
+thermometer|Weather|O
+thermometer-hot|Weather|O
+thermometer-cold|Weather|O
+humidity|Weather|O
+uv-index|Weather|O
+wind-sock|Weather|O
+weather-vane|Weather|O
+earthquake|Weather|O
+flood|Weather|O

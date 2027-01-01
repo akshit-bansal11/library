@@ -19,6 +19,30 @@ const C = (x, y, r) => `M${n(x - r)} ${y}a${r} ${r} 0 1 0 ${n(2 * r)} 0a${r} ${r
 const box = (x, y, X, Y, r = 0) => P([[x, y], [X, y], [X, Y], [x, Y]], r);
 const L = (...p) => P(p, 0, false);
 
+/* A bar w wide along a polyline, as a closed outline: a groove that can be cut out of a solid shape, or a line of its own width. */
+function slot(pts, w = 1) {
+  const h = w / 2, dir = i => { const [a, b] = [pts[i], pts[i + 1]], len = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / len, (b[1] - a[1]) / len]; };
+  const side = s => pts.map((p, i) => {
+    const a = dir(Math.max(i - 1, 0)), b = dir(Math.min(i, pts.length - 2));
+    const k = s * h / Math.max(1 + a[0] * b[0] + a[1] * b[1], .5);
+    const end = i === 0 ? -h : i === pts.length - 1 ? h : 0;
+    return [p[0] - (a[1] + b[1]) * k + a[0] * end, p[1] + (a[0] + b[0]) * k + a[1] * end];
+  });
+  return P([...side(1), ...side(-1).reverse()]);
+}
+/* Points along a quadratic or cubic curve, for slot. */
+const bend = (...c) => Array.from({ length: 11 }, (_, i) => {
+  let p = c;
+  while (p.length > 1) p = p.slice(1).map((q, j) => [p[j][0] + (q[0] - p[j][0]) * i / 10, p[j][1] + (q[1] - p[j][1]) * i / 10]);
+  return p[0];
+});
+/* A filled body with inner lines: drawn in line styles, cut out in solid, strong again in solid duo. */
+const carved = (shape, lines, more = {}) => [
+  { line: shape, body: shape, solid: shape, cuts: lines.map(l => ({ d: slot(l, 1.1) })), ...more },
+  ...lines.map(l => ({ line: P(l, 0, false), tone: 2 })),
+  ...lines.map(l => ({ solid: slot(l, 1.1), style: 'solid', tone: 2, tones: ['duotone'] }))
+];
+
 const ICONS = [];
 const icon = def => ICONS.push(def);
 

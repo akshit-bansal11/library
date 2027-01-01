@@ -97,18 +97,6 @@
     const dots = C(10, 5, .85) + C(13, 8, .85) + C(6, 18, .85) + C(18, 19, .85);
   }
 
-  { /* A round world is crossed by a broad, tilted orbital band. */
-    const globe = C(12, 12, 6.3);
-    const orbit = (sharp, bold) => P([[2.75, 11.4], [5, 8.5], [19.25, 12.6], [17, 15.5]], sharp ? 0 : bold ? .6 : 1);
-    const meridian = (sharp, bold) => `M12 ${bold ? 5.6 : 5.7}C${bold ? 7.5 : 7.2} 8.2 ${bold ? 7.5 : 7.2} 15.8 12 ${bold ? 18.4 : 18.3}`;
-    const equator = L([6, 12], [18, 12]);
-    icon({ name: 'planet', src: 'own', keys: 'planet, space, orbit, ring, world, astronomy, sphere, nature', parts: [
-      { line: globe, body: globe, solid: globe, tone: 1 },
-      { line: meridian, solid: meridian, width: 1.5, tone: 2 },
-      { line: equator, solid: equator, width: 1.2, tone: 2 },
-      { line: orbit, body: orbit, solid: orbit, tone: 2 }
-    ] });
-  }
 
   { /* Two picture windows flank a measured central comparison rule. */
     const left = (sharp, bold) => box(bold ? 2.8 : 3.2, 5, bold ? 7.8 : 7.6, 19, sharp ? 0 : bold ? 1.5 : 1.8);
