@@ -452,12 +452,55 @@ pyramid|Shapes and counting|O
 cuboid|Shapes and counting|O
 crosshair|Shapes and counting|O
 flame|Nature|O
-apple|Nature|O
 snail|Nature|O
 turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
 planet|Nature|O
+apple|Fruits|O
+apple-core|Fruits|O
+pear|Fruits|O
+peach|Fruits|O
+apricot|Fruits|O
+plum|Fruits|O
+cherry|Fruits|O
+cherries|Fruits|O
+strawberry|Fruits|O
+raspberry|Fruits|O
+blackberry|Fruits|O
+blueberry|Fruits|O
+cranberry|Fruits|O
+grapes|Fruits|O
+orange|Fruits|O
+orange-slice|Fruits|O
+mandarin|Fruits|O
+lemon|Fruits|O
+lemon-slice|Fruits|O
+lime|Fruits|O
+grapefruit|Fruits|O
+banana|Fruits|O
+bananas|Fruits|O
+pineapple|Fruits|O
+mango|Fruits|O
+papaya|Fruits|O
+kiwi|Fruits|O
+coconut|Fruits|O
+watermelon|Fruits|O
+watermelon-slice|Fruits|O
+melon|Fruits|O
+pomegranate|Fruits|O
+fig|Fruits|O
+date|Fruits|O
+dragon-fruit|Fruits|O
+passion-fruit|Fruits|O
+guava|Fruits|O
+lychee|Fruits|O
+star-fruit|Fruits|O
+persimmon|Fruits|O
+avocado|Fruits|O
+olive|Fruits|O
+jackfruit|Fruits|O
+durian|Fruits|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
