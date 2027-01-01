@@ -24,29 +24,6 @@
     });
   }
 
-  { /* carrd: circular badge with folded two-page card */
-    const ring = C(12, 12, 9.25);
-    const card = s => P([[7.1, 6.2], [13.75, 9.2], [17.1, 7.8], [17.1, 15.65], [10.5, 18.7], [10.5, 15.6], [7.1, 14.1]], R(s, .25)) +
-      (s
-        ? 'M7.65 6.95L13.1 9.55L11.75 10.2L8.6 8.9V9.4L10.5 10.15V11.25L8.6 10.6V11.1L10.5 11.85V13L8.6 12.35V12.85L10.5 13.6V15L7.65 13.8Z'
-        : 'M7.65 6.95L13.1 9.55L11.75 10.2L8.95 8.9Q8.6 8.9 8.6 9.2Q8.6 9.4 8.9 9.5L10.5 10.15V11.25L8.95 10.6Q8.6 10.6 8.6 10.9Q8.6 11.1 8.9 11.2L10.5 11.85V13L8.95 12.35Q8.6 12.35 8.6 12.65Q8.6 12.85 8.9 12.95L10.5 13.6V15L7.65 13.8Z') +
-      'M11.05 11.1L16.55 8.5V15.4L11.05 18Z' +
-      [12.1, 13.85, 15.6].map(y => bar(12.2, y, 15.4, n(y - 1.5), .55, s)).join('');
-    const leftLines = (s, b) => b ? '' : L([8.8, 9.7], [10.3, 10.35]) + L([8.8, 12.1], [10.3, 12.75]);
-    const rightLines = (s, b) => b ? L([12.8, 14.0], [15.2, 12.9])
-      : L([12.6, 12.55], [15.4, 11.2]) + L([12.6, 15.25], [15.4, 13.9]);
-    icon({
-      name: 'carrd', src: 'own', keys: 'carrd, website, builder, landing page, profile, portfolio, one page, card',
-      parts: [
-        { line: ring, body: ring, solid: s => C(12, 12, 10) + card(s) },
-        { style: 'line', tone: 2, line: s => P([[10.8, 10.6], [17.2, 7.8], [17.2, 15.5], [10.8, 18.4]], R(s, .3)) + P([[13.2, 9.4], [6.8, 6.4], [6.8, 13.8], [10.8, 15.5]], R(s, .3), false) },
-        { style: 'line', tone: 2, line: leftLines },
-        { style: 'line', tone: 2, line: rightLines },
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: card }
-      ]
-    });
-  }
-
   { /* daily-dev: interlocking chevrons and diagonal ribbon */
     const diamonds = s => P([[3.17, 12], [7.59, 7.59], [12, 12], [7.59, 16.41]], R(s, .7)) +
       P([[12, 12], [16.41, 7.59], [20.83, 12], [16.41, 16.41]], R(s, .7));

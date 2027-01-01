@@ -9,20 +9,6 @@
     { line: (s, b) => b ? '' : line(s, b), fill: (s, b) => b ? solid : '', body: (s, b) => line(s, b), ...more, style: 'line' },
     { solid, ...more, style: 'solid' }
   ];
-  { // NuxtHub: two interlocking triangular outlines with the shared centre joints
-    const frameA = 'M2.35 17.1L8.95 6.05L15.65 17.25H8.25L4.6 14.75';
-    const frameB = 'M8.25 18.25L14.55 8.05L21.65 17.2H15.75';
-    const web = 'M4.6 14.75L6.95 10.8L9.15 14.55L11.35 10.45L13.3 13.75L15.35 10.2L18.8 15.95';
-    add('nuxthub', 'nuxt, hub, triangles, wireframe, cloud, deployment, platform, logo', [
-      { line: frameA, body: frameA, width: 1.4, tone: 1 },
-      { style: 'solid', solid: frameA, width: 1.4, tone: 1 },
-      { line: frameB, body: frameB, width: 1.4, tone: 2 },
-      { style: 'solid', solid: frameB, width: 1.4, tone: 2 },
-      { line: web, body: web, width: 1, tone: 2 },
-      { style: 'solid', solid: web, width: 1, tone: 2 }
-    ]);
-  }
-
   { // Nx: continuous N and X wordmark, including the counters and diagonal joins
     const nMark = 'M2.55 17.5L4.2 8.2Q4.5 6.5 6.15 6.5Q7.35 6.5 7.9 7.75L10.55 13.55L11.95 6.5H15.15L13.05 16.45Q12.75 17.5 11.35 17.5Q10.2 17.5 9.65 16.35L6.95 10.55L5.55 17.5Z';
     const xMark = 'M15.8 6.5H18.95L20.15 8.1L21.5 6.5H22L19.9 9.95L22 13.5H18.85L17.65 11.9L16.3 13.5H15.8L17.9 9.95Z';
@@ -50,24 +36,6 @@
       { line: (s, b) => b ? '' : p, fill: (s, b) => b ? p : '', body: p, tone: 2, style: 'line' },
       { solid: tile + p, style: 'solid', tone: 1 },
       { solid: p, style: 'solid', tone: 2, tones: ['duotone'] }
-    ]);
-  }
-
-  { // Parcel: open carton, four raised flaps and two visible box faces
-    const leftFlap = 'M2.4 8.1L8.7 9.85L11.4 12.25L5.1 10.45Z';
-    const rightFlap = 'M21.6 8.1L15.3 9.85L12.6 12.25L18.9 10.45Z';
-    const backL = 'M2.4 8.1L9.45 5.15L11.45 7.75L8.7 9.85Z';
-    const backR = 'M21.6 8.1L14.55 5.15L12.55 7.75L15.3 9.85Z';
-    const boxBody = 'M5.1 10.45L12 12.25L18.9 10.45V17.55L12 21.15L5.1 17.55Z';
-    const seam = 'M12 12.25V21.15M5.1 10.45L12 14.15L18.9 10.45';
-    add('parcel', 'parcel, package, box, shipping, bundler, javascript, build, logo', [
-      ...pair(boxBody, boxBody, { tone: 1 }),
-      ...pair(leftFlap, leftFlap, { tone: 2 }),
-      ...pair(rightFlap, rightFlap, { tone: 2 }),
-      ...pair(backL, backL, { tone: 1 }),
-      ...pair(backR, backR, { tone: 1 }),
-      { line: seam, body: seam, tone: 2 },
-      { style: 'solid', solid: seam, width: .42, tone: 2 }
     ]);
   }
 

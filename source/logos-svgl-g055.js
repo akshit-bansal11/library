@@ -11,16 +11,6 @@
       { style: 'solid', solid: out + in_ }, { style: 'solid', solid: phone, tone: 2 });
   }
 
-  { /* One broad stroke crossing one hairline stroke, drawn as in the mark. */
-    const out = 'M2.22 2H8.04L13.09 9.35L19.42 2H21.15L13.86 10.47L21.78 22H15.96L10.62 14.23L3.94 22H2.22L9.86 13.12Z';
-    const hole = 'M4.56 3.3H7.22L12.19 10.41L12.96 11.52L19.42 20.76H16.77L11.5 13.22L10.72 12.11Z';
-    const thick = 'M3.4 2.65H7.65L20.6 21.35H16.35Z';
-    const thin = 'M20 2.75L13.5 10.3M10.5 13.75L3.5 21.75';
-    add('x-twitter', 'x, twitter, social, posts, tweet, network, elon, microblog',
-      { line: thick, body: thick, tone: 2 }, { line: thin },
-      { style: 'solid', solid: out + hole, tone: 1 }, { style: 'solid', tones: ['duotone'], solid: hole, tone: 2 });
-  }
-
   { /* A disc with the folded z cut out of it. */
     const top = 'M16.66 8.36C16.66 8.88 16.42 9.35 16.07 9.63L12.59 12.73C12.53 12.79 12.44 12.7 12.49 12.63L13.76 10.07C13.8 10 13.75 9.91 13.68 9.91H8.73C7.97 9.91 7.34 9.21 7.34 8.36C7.34 7.51 7.97 6.81 8.73 6.81H15.27C16.03 6.81 16.66 7.51 16.66 8.36Z';
     const low = 'M16.66 15.64C16.66 16.49 16.03 17.19 15.27 17.19H8.73C7.97 17.19 7.34 16.49 7.34 15.64C7.34 15.12 7.58 14.65 7.93 14.37L11.41 11.27C11.47 11.21 11.56 11.3 11.51 11.37L10.24 13.93C10.2 14 10.25 14.09 10.32 14.09H15.27C16.03 14.09 16.66 14.79 16.66 15.64Z';

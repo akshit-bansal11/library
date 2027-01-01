@@ -235,67 +235,6 @@
     });
   }
 
-  { /* codium: four overlapping perspective-narrowing ellipses */
-    const E = [[8.63, 6.63], [13.38, 5.16], [16.75, 3.68], [19.79, 2.21]];
-    const ell = (cx, rx, ry = 6.63) => `M${n(cx - rx)} 12a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0Z`;
-    const ix = (c1, r1, c2, r2, ry = 6.63) => {
-      const x = (c1 * r2 + c2 * r1) / (r1 + r2), dy = ry * Math.sqrt(Math.max(0, 1 - ((x - c1) / r1) ** 2));
-      return [n(x), n(12 - dy), n(12 + dy)];
-    };
-    const arc = (rx, ry, lg, sw, x, y) => `A${n(rx)} ${n(ry)} 0 ${lg} ${sw} ${x} ${y}`;
-    const setA = (() => {
-      const [x12, y12t, y12b] = ix(8.63, 6.63, 13.38, 5.16);
-      const [x13, y13t, y13b] = ix(8.63, 6.63, 16.75, 3.68);
-      const [x23, y23t, y23b] = ix(13.38, 5.16, 16.75, 3.68);
-      const [x24, y24t, y24b] = ix(13.38, 5.16, 19.79, 2.21);
-      const [x34, y34t, y34b] = ix(16.75, 3.68, 19.79, 2.21);
-      return [
-        `M${x12} ${y12t}${arc(6.63, 6.63, 1, 0, x12, y12b)}${arc(5.16, 6.63, 0, 1, x12, y12t)}Z`,
-        `M${x12} ${y12t}${arc(5.16, 6.63, 0, 1, x23, y23t)}${arc(3.68, 6.63, 0, 0, x13, y13t)}${arc(6.63, 6.63, 0, 0, x12, y12t)}Z`,
-        `M${x12} ${y12b}${arc(6.63, 6.63, 0, 0, x13, y13b)}${arc(3.68, 6.63, 0, 0, x23, y23b)}${arc(5.16, 6.63, 0, 1, x12, y12b)}Z`,
-        `M${x13} ${y13t}${arc(6.63, 6.63, 0, 1, x13, y13b)}${arc(3.68, 6.63, 0, 1, x13, y13t)}Z`,
-        `M${x23} ${y23t}${arc(3.68, 6.63, 0, 1, x34, y34t)}${arc(2.21, 6.63, 0, 0, x24, y24t)}${arc(5.16, 6.63, 0, 0, x23, y23t)}Z`,
-        `M${x23} ${y23b}${arc(5.16, 6.63, 0, 0, x24, y24b)}${arc(2.21, 6.63, 0, 0, x34, y34b)}${arc(3.68, 6.63, 0, 1, x23, y23b)}Z`,
-        `M${x24} ${y24t}${arc(5.16, 6.63, 0, 1, x24, y24b)}${arc(2.21, 6.63, 0, 1, x24, y24t)}Z`,
-        `M${x34} ${y34t}${arc(2.21, 6.63, 1, 1, x34, y34b)}${arc(3.68, 6.63, 0, 0, x34, y34t)}Z`
-      ].join('');
-    })();
-    const setB = (g = 0) => {
-      const ry = 6.63 - g;
-      const [r1, r2, r3] = [6.63 - g, 5.16 - g, 3.68 + g];
-      const [x12, y12t, y12b] = ix(8.63, r1, 13.38, r2, ry);
-      const [x13, y13t, y13b] = ix(8.63, r1, 16.75, r3, ry);
-      const p4 = `M${x12} ${y12t}${arc(r1, ry, 0, 1, x13, y13t)}${arc(r3, ry, 0, 0, x13, y13b)}${arc(r1, ry, 0, 1, x12, y12b)}${arc(r2, ry, 0, 1, x12, y12t)}Z`;
-      const [s1, s2, s3, s4] = [6.63 + g, 5.16 - g, 3.68 - g, 2.21 + g];
-      const [a23, b23t, b23b] = ix(13.38, s2, 16.75, s3, ry);
-      const [a24, b24t, b24b] = ix(13.38, s2, 19.79, s4, ry);
-      const [a13, b13t, b13b] = ix(8.63, s1, 16.75, s3, ry);
-      const p7 = `M${a13} ${b13t}${arc(s3, ry, 0, 1, a23, b23t)}${arc(s2, ry, 0, 1, a24, b24t)}${arc(s4, ry, 0, 0, a24, b24b)}${arc(s2, ry, 0, 1, a23, b23b)}${arc(s3, ry, 0, 1, a13, b13b)}${arc(s1, ry, 0, 0, a13, b13t)}Z`;
-      const [t2, t3, t4] = [5.16 + g, 3.68 - g, 2.21 - g];
-      const [c24, d24t, d24b] = ix(13.38, t2, 19.79, t4, ry);
-      const [c34, d34t, d34b] = ix(16.75, t3, 19.79, t4, ry);
-      const p11 = `M${c24} ${d24t}${arc(t4, ry, 0, 1, c34, d34t)}${arc(t3, ry, 0, 1, c34, d34b)}${arc(t4, ry, 0, 1, c24, d24b)}${arc(t2, ry, 0, 0, c24, d24t)}Z`;
-      return p4 + p7 + p11;
-    };
-    const bodies = (s, b) => b
-      ? E.slice(0, 3).map(([cx, rx]) => ell(cx, n(rx - 1.25), 5.38)).join('') + ell(19.79, 1.38, 5.38)
-      : E.map(([cx, rx]) => ell(cx, n(rx - .75), 5.88)).join('');
-    icon({
-      name: 'codium',
-      src: 'own',
-      keys: 'codium, qodo, ai, code review, testing, ellipses, discs, logo',
-      parts: [
-        { style: 'line', body: bodies },
-        ...[0, 1, 2].map(i => ({ style: 'line', tone: i % 2 + 1, line: (s, b) => ell(E[i][0], n(E[i][1] - (b ? 1.25 : .75)), b ? 5.38 : 5.88) })),
-        { style: 'line', tone: 2, line: nb(ell(19.79, 1.46, 5.88)) },
-        { style: 'line', tone: 2, fill: ob(ell(19.79, 2.21, 6.63) + ell(19.79, .55, 4.13)) },
-        { style: 'solid', tones: ['normal'], solid: setA + setB(.3) },
-        { style: 'solid', tones: ['duotone'], solid: setA },
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: setB(0) }
-      ]
-    });
-  }
-
   { /* cody: horizontal purple pill, vertical red pill, wide cyan smile */
     const pillH = (r, s) => box(n(5.02 - r), n(7.72 - r), n(9.24 + r), n(7.72 + r), R(s, r));
     const pillV = (r, s) => box(n(16.87 - r), n(4.82 - r), n(16.87 + r), n(9.04 + r), R(s, r));

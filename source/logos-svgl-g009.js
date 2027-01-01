@@ -71,10 +71,3 @@
   });
 }
 
-{
-  const a = 'M12 14.5V20.5M8.5 11H3.5M9.5 8.5L6 5M15.5 13.5L18.5 16.5', b = 'M15.5 11H20.5M14.5 8.5L18 5M8.5 13.5L5.5 16.5';
-  icon({ name: 'google-palm', src: 'own', keys: 'google, palm, ai, flower, petals, artificial intelligence, logo', parts: [
-    { line: a, body: C(12,11.5,3.4), solid: a, width: 2.8 },
-    { tone: 2, line: b, body: b, solid: b, width: 2.8 }
-  ] });
-}

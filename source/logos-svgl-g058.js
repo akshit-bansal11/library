@@ -10,19 +10,6 @@
       { style: 'solid', solid: C(12, 12, 4.06), tone: 2 });
   }
 
-  { /* The nine bars of the bridge. */
-    const bar = (x, y, Y) => ({ d: `M${x} ${y + .43}V${Y - .43}`, s: `M${x - .6} ${y + .43}a.6.6 0 0 1 1.2 0V${Y - .43}a.6.6 0 0 1-1.2 0Z` });
-    const edge = [bar(2.45, 10.9, 13.3), bar(21.55, 10.9, 13.3), bar(9.2, 10.9, 13.3), bar(14.8, 10.9, 13.3)];
-    const tall = [bar(7, 8.9, 15.1), bar(17, 8.9, 15.1), bar(4.7, 8.9, 15.1), bar(19.3, 8.9, 15.1)];
-    const high = [bar(12, 6.6, 17.4)];
-    const line = list => list.map(b => b.d).join(''), solid = list => list.map(b => b.s).join('');
-    add('cisco', 'cisco, networking, network, bridge, router, switch, infrastructure, security',
-      { line: line(edge) }, { line: line([tall[0], tall[1]]) }, { line: line([tall[2], tall[3], ...high]), tone: 2 },
-      { body: 'M2.45 12L7 8.9L12 6.6L17 8.9L21.55 12L17 15.1L12 17.4L7 15.1Z' },
-      { style: 'solid', solid: solid([...edge, tall[0], tall[1]]) },
-      { style: 'solid', solid: solid([tall[2], tall[3], ...high]), tone: 2 });
-  }
-
   { /* A peaked chevron over a smile. */
     const top = s => P([[4.1, 8.9], [12, 2], [19.9, 8.9], [17.5, 11.8], [12, 7.15], [6.5, 11.8]], s ? 0 : .35);
     const low = 'M3.8 17.2L6.6 14.95C8.2 17 10 17.95 12.05 17.95C14 17.95 15.75 17 17.35 15L20.2 17.2C18.05 20.3 15.3 22 12.05 22C8.8 22 6 20.3 3.8 17.2Z';

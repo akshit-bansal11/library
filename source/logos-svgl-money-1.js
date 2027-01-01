@@ -45,29 +45,6 @@
   }
 
 
-  { /* binance: five diamonds and chevrons of the mark inside a fine circle */
-    const ring = (s, b) => C(12, 12, b ? 8.75 : 9.25);
-    const top = 'M12 5.33L16.1 9.43L14.59 10.94L12 8.35L9.41 10.94L7.91 9.43Z';
-    const bottom = 'M14.59 13.06L16.1 14.57L12 18.66L7.91 14.57L9.41 13.06L12 15.65Z';
-    const diamond = (x, y, r) => `M${x} ${n(y - r)}L${n(x + r)} ${y}L${x} ${n(y + r)}L${n(x - r)} ${y}Z`;
-    const mid = diamond(12, 12, 1.53), left = diamond(6.84, 12, 1.51), right = diamond(17.16, 12, 1.51);
-    const mark = top + bottom + mid + left + right;
-    const topLine = L([7.91, 9.43], [12, 5.33], [16.1, 9.43]);
-    const bottomLine = L([7.91, 14.57], [12, 18.66], [16.1, 14.57]);
-    const dots = [[6.84, 1.51], [12, 1.53], [17.16, 1.51]];
-    const sm = (d, k) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * k) + ' ' + n(12 + (y - 12) * k));
-    icon({
-      name: 'binance', src: 'own', keys: 'binance, bnb, cryptocurrency, crypto, exchange, diamond, coin, payment, logo',
-      parts: [
-        { tone: 1, line: ring, body: ring, solid: C(12, 12, 10) + mark },
-        { style: 'line', tone: 2, line: (s, b) => sm(topLine, b ? .8 : .9) },
-        { style: 'line', tone: 2, line: (s, b) => sm(bottomLine, b ? .8 : .9) },
-        ...dots.map(([x, r]) => ({ style: 'line', tone: 2, fill: (s, b) => sm(diamond(x, 12, n(r - (b ? .5 : .25))), b ? .8 : .9) })),
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: mark }
-      ]
-    });
-  }
-
   /* skipped: bnb = binance; the same mark and circle as the existing icon. */
 
   { /* bitcoin: a circular coin and the slanted B with two counters and four stem ends */
@@ -130,32 +107,6 @@
         { tone: 1, line: ring, body: ring, solid: C(12, 12, 10) + mark },
         { style: 'line', tone: 2, fill: Cmark(1) },
         { style: 'solid', tone: 2, tones: ['duotone'], solid: mark }
-      ]
-    });
-  }
-
-  { /* dingocoin: a coin rim around the upright-eared Dingo head */
-    const rim = (s, b) => C(12, 12, b ? 9 : 9.35);
-    const ring = C(12, 12, 10) + hole(12, 12, 8.7);
-    const sm = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * .8) + ' ' + n(12 + (y - 12) * .8));
-    const head0 = 'M5.55 9.35L4.77 3.26Q4.67 2.54 5.28 2.93L9.15 5.52Q12 4.63 14.78 5.6L18.64 2.82Q19.13 2.46 19.04 3.18L18.18 9.28Q19.1 10.7 18.59 12.62C18.13 14.54 16.61 16.37 14.64 17.34L12.36 20.18Q12.02 20.61 11.61 20.22L9.52 18.45C7.12 17.45 5.56 15.29 5.22 12.67Z';
-    const muzzle0 = 'M9.11 12.12C9.65 11.56 10.48 11.25 11.36 11.32L12.16 11.42L13.09 11.19C14.16 11.02 15.15 11.46 15.67 12.19L15.17 14.42C14.48 15.51 13.36 16.2 12.2 16.25C10.86 16.14 9.8 15.33 9.28 14.18Z';
-    const eyes = C(9.47, 9.84, .7) + C(14.44, 9.84, .7);
-    const nose = C(12.2, 12.5, .8);
-    const chest0 = 'M8.7 16.96Q10.4 17.9 12.07 17.92Q13.74 17.82 15.42 16.91L14.18 19.14L12.23 20.38L10.14 19.05Z';
-    const head = sm(head0), muzzle = sm(muzzle0), chest = sm(chest0);
-    icon({
-      name: 'dingocoin', src: 'own', keys: 'dingocoin, dingo, dog, coin, cryptocurrency, crypto, currency, finance, logo',
-      parts: [
-        { tone: 1, line: (s, b) => b ? '' : rim(s, b), body: rim, solid: ring },
-        { tone: 1, line: head, body: head, solid: head + muzzle + eyes + chest },
-        { style: 'line', tone: 2, line: (s, b) => b ? '' : muzzle },
-        { style: 'line', tone: 2, line: (s, b) => b ? '' : eyes, fill: (s, b) => b ? eyes : '' },
-        { style: 'line', tone: 2, fill: nose },
-        { style: 'line', tone: 2, line: chest, fill: chest },
-        { style: 'solid', tone: 2, solid: nose },
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: muzzle + nose },
-        { style: 'solid', tone: 2, tones: ['duotone'], solid: eyes + chest }
       ]
     });
   }

@@ -46,17 +46,6 @@
   }
 
   /* Django: the lowercase d and descending j from its monogram. */
-  {
-    const d = 'M11.28 2H14.58V17.14C13.17 17.43 11.74 17.58 10.3 17.59C6.26 17.58 4.16 15.78 4.16 12.32C4.16 8.99 6.39 6.82 9.84 6.82C10.33 6.81 10.81 6.86 11.28 6.99Z';
-    const holeD = 'M11.28 9.62C10.92 9.5 10.54 9.44 10.17 9.45C8.5 9.45 7.53 10.47 7.53 12.26C7.53 14 8.45 14.96 10.14 14.96C10.52 14.96 10.9 14.93 11.28 14.87Z';
-    const j = 'M16.53 2.02H19.84V5.37H16.53Z M16.54 7.05H19.83V14.63C19.83 17.24 19.64 18.5 19.06 19.58C18.48 20.68 17.52 21.54 16.36 22L13.3 20.56C14.41 20.17 15.35 19.39 15.92 18.37C16.39 17.43 16.54 16.35 16.54 13.5Z';
-    const dSolid = d + holeD;
-    icon({ name: 'django', src: 'own', keys: 'django, python, web, framework, development, d, j, logo', parts: [
-      { line: d, body: d, solid: dSolid, tone: 1 },
-      { line: j, body: j, solid: j, tone: 2 }
-    ] });
-  }
-
   /* Docus: rounded D silhouette with two circular counters. */
   {
     const shell = 'M12.02 2.03C6.49 2.03 2 6.51 2 12.03V20.96C2 21.52 2.45 21.97 3.01 21.97H12.03C17.54 21.97 22 17.51 22 12C22 6.49 17.52 2.03 12.02 2.03Z';

@@ -1,22 +1,5 @@
 /* Six project marks redrawn on the library's 24 unit grid. */
 {
-  const sqlGrey = 'M3.2 16.1C5.4 13.8 8.9 12.2 12.8 11.3C16.1 10.5 18.8 10.2 20.6 10.1C19.7 8.9 17.8 7.6 15.7 7C13.4 6.3 10.2 6 8.4 5.6';
-  const sqlRed = 'M3.2 16.1C5.4 13.8 8.9 12.2 12.8 11.3C16.1 10.5 18.8 10.2 20.6 10.1C19.7 11 18.6 12 17.1 13C14.2 15 10.2 17 6.3 18.3';
-  const sqlBars = [
-    'M6.2 15.1L9.2 17.2L10.6 19.3', 'M8.8 13.8L12 15.7L13.2 18.7',
-    'M12 12.9L14.5 14.2L16 17.1', 'M15.5 12L17 12.8L18.5 15.5',
-    'M6.3 18.3L9.6 16.8L12.8 15.6L17.1 13', 'M5.1 15.1L8.7 16.2L11.7 17.8'
-  ];
-  icon({
-    name: 'microsoft-sql-server', src: 'own', keys: 'database, sql, server, microsoft, web, network, code, logo',
-    parts: [
-      { line: sqlGrey, solid: sqlGrey, width: 1.3, tone: 1 },
-      { line: sqlRed, solid: sqlRed, width: 1.3, tone: 2 },
-      ...sqlBars.map(d => ({ line: d, body: d, solid: d, width: .9, tone: 1 }))
-    ]
-  });
-}
-{
   const left = 'M12.09 12.03C10.75 13.32 8.94 14.04 7.04 14.04C5.15 14.04 3.34 13.32 2 12.03L7.04 7.1Z';
   const right = 'M22 12.03C20.66 13.32 18.85 14.05 16.96 14.05C15.06 14.05 13.25 13.32 11.91 12.03L16.96 7.1Z';
   const top = 'M7.04 7.1C7.96 5.79 9.84 4.9 11.99 4.9C14.15 4.9 16.02 5.79 16.94 7.1C16.02 8.4 14.15 9.29 11.99 9.29C9.84 9.29 7.96 8.4 7.04 7.1Z';

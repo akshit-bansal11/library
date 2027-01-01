@@ -10,14 +10,6 @@
   ]});
 }
 {
-  /* Polars: narrow histogram bars following the measured stepped envelope. */
-  const bars = [[2,14.5,16.45],[3.02,12.25,16.88],[4.04,9.98,15.2],[5.05,8.36,14.77],[6.07,7.87,15.15],[7.09,7.46,15.83],[8.11,7.06,16.59],[9.12,7.01,16.83],[10.14,7.06,14.07],[11.16,7.26,14.07],[12.18,7.36,14.88],[13.19,7.51,15.88],[14.2,7.36,16.84],[15.22,7.31,16.99],[16.25,7.56,16.83],[17.25,7.87,11.61],[18.28,8.12,11.71],[19.3,8.42,11.86],[20.31,9.32,11.76],[21.31,10.48,11.41]];
-  const stripe = (s,b) => bars.map(([x,y,Y])=>box(x,y,x+.46,Y,s?0:.08)).join('');
-  icon({name:'polars',src:'own',keys: 'data, dataframe, analytics, chart, bars, database, rust, logo',parts:[
-    {style:'line',line:stripe,body:stripe},{style:'solid',tones:['normal'],solid:stripe},{style:'solid',tone:1,tones:['duotone'],solid:(s,b)=>bars.slice(0,10).map(([x,y,Y])=>box(x,y,x+.46,Y,s?0:.08)).join('')},{style:'solid',tone:2,tones:['duotone'],solid:(s,b)=>bars.slice(10).map(([x,y,Y])=>box(x,y,x+.46,Y,s?0:.08)).join('')}
-  ]});
-}
-{
   /* PostHog: three rising diagonal colour bands and a detached tail. */
   const blue = 'M2 15.21L2.71 14.92L8.79 16.83L8.49 17.54H2.42Q2 17.54 2 17.12Z M2 11.04L2.71 10.75L10.51 17.54H6.34L2.12 13.49Q2 13.38 2 13.2Z M2 6.88L2.71 6.58L14.5 16.53V17.54H10.51L2.12 9.33Q2 9.22 2 9.03Z';
   const orange = 'M6.17 6.88L6.88 6.58L14.38 14.08Q14.5 14.2 14.5 14.38V16.53Q14.5 17.1 13.79 16.83L6.17 9.03Z M10.33 6.88L11.04 6.58L14.38 9.92Q14.5 10.03 14.5 10.21V12.37Q14.5 12.92 13.79 12.66L10.33 9.03Z';
@@ -25,15 +17,6 @@
   const stripe = (s,b) => blue+orange+tail;
   icon({name:'posthog',src:'own',keys: 'analytics, product, data, growth, event, chart, hog, logo',parts:[
     {style:'line',line:stripe,body:stripe},{style:'solid',tones:['normal'],solid:stripe},{style:'solid',tones:['duotone'],solid:blue+orange+tail},{style:'solid',tone:2,tones:['duotone'],solid:orange+tail}
-  ]});
-}
-{
-  /* PowerSync: two interlocking hexagonal loops with inward notches. */
-  const left = 'M8.49 16.42H6.03Q5.44 16.42 5.14 15.91L2.76 11.59Q2.47 11.09 2.76 10.59L5.14 6.27Q5.44 5.76 6.03 5.76H10.8Q11.39 5.76 11.68 6.27L15.82 13.26H14.72L10.8 7.33H6.03L3.92 11.09L6.03 14.85H7.72Z';
-  const right = 'M15.51 7.58H17.97Q18.56 7.58 18.86 8.09L21.24 12.41Q21.53 12.91 21.24 13.41L18.86 17.73Q18.56 18.24 17.97 18.24H13.2Q12.61 18.24 12.32 17.73L8.18 10.74H9.27L13.2 16.67H17.97L20.08 12.91L17.97 9.15H16.28Z';
-  const chain = left+right;
-  icon({name:'powersync',src:'own',keys: 'database, sync, power, data, pipeline, integration, cloud, logo',parts:[
-    {style:'line',line:chain,body:chain},{style:'solid',tones:['normal'],solid:chain},{style:'solid',tone:1,tones:['duotone'],solid:left},{style:'solid',tone:2,tones:['duotone'],solid:right}
   ]});
 }
 {
@@ -46,14 +29,3 @@
     {style:'solid',solid:hex+atom+dot},{style:'solid',tone:2,tones:['duotone'],solid:atom+dot}
   ]});
 }
-{
-  /* Qwik faceted Q mark, built from its measured angular pieces. */
-  const facets = 'M13.75 2.09L15.58 2.08Q17.48 2.63 17.95 3.5L20.35 7.87L21.04 9.21Q21.56 10.2 20.68 12.25L15.29 18.38L14.64 12.09L16.39 10.38Z M3.16 9.43L6.37 3.3Q6.88 2.48 8.74 2L14.19 2.1L17.34 7.28Q17.73 8.01 17.32 9.44L15.99 10.8L8.84 2.61L5.68 7Z M2.65 9.07L8.83 2.64L9.79 8.96L7.87 10.73L11.63 19.25L8.49 19.22Q6.63 19.21 6.15 17.85L3.01 12.39Q2.4 11.31 3.48 9.07Z M6.9 11.61L7.87 10.69L15.3 18.35L15.22 19.29L10.06 19.23L6.85 14.38Z M10.07 19.23L15.35 18.38L18.83 21.99Z M15.29 18.39L17.28 18.14L19.04 21.79Z M7.85 10.67L9.75 8.91L8.84 2.63L16 10.77L14.73 12.1L15.28 18.37Z';
-  const cool = 'M2.65 9.07L8.83 2.64L9.79 8.96L7.87 10.73L11.63 19.25L8.49 19.22Q6.63 19.21 6.15 17.85L3.01 12.39Q2.4 11.31 3.48 9.07Z M6.9 11.61L7.87 10.69L15.3 18.35L15.22 19.29L10.06 19.23L6.85 14.38Z';
-  const silhouette = (s,b) => facets;
-  icon({name:'qwik',src:'own',keys: 'javascript, framework, speed, web, frontend, q, components, logo',parts:[
-    {style:'line',line:silhouette,body:silhouette},{style:'solid',tones:['normal'],solid:silhouette},{style:'solid',tones:['duotone'],solid: (s, b) => silhouette(s, b) +cool},{style:'solid',tone:2,tones:['duotone'],solid:cool}
-  ]});
-}
-
-
