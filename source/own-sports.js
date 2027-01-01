@@ -1,15 +1,15 @@
 /* Sports and games: the ball, racket or piece itself, seams and patterns simplified. */
 {
-  const { n, join, add, R, E, qp, arc, path, band, shape, strong, S, dot, marked, stroke, spot, blob } = kit;
+  const { n, join, add, R, E, qp, arc, path, band, shape, strong, S, dot, holesOf, marked, stroke, spot, blob } = kit;
   const v = (...p) => stroke(p, 1.2);
   const cv = (a, c, b, w = 1.2) => stroke(qp(a, c, b), w);
   const arcs = (x, y, r, a, b, w = 1.2) => stroke(arc(x, y, r, a, b), w);
   const item = (name, keys, d, marks = [], ...extra) => {
-    const holes = join(...marks.map(m => m.hole));
+    const holes = holesOf(d, marks);
     add(name, keys,
       { line: d, body: d, tone: 1 }, { style: 'solid', solid: join(d, holes), tone: 1 }, { style: 'solid', solid: d, width: 1.5, tone: 1 },
       marks.map(m => m.line ? { line: m.line, tone: 2 } : m.fill ? { style: 'line', fill: m.fill, tone: 2 } : null),
-      marks.length ? { style: 'solid', tone: 2, tones: ['duotone'], solid: holes } : null, extra);
+      marks.length ? { style: 'solid', tone: 2, tones: ['duotone'], solid: holes, body: d, rim: 1.5 } : null, extra);
   };
   const more = d => [{ line: d, body: d, solid: d, tone: 2 }, { style: 'solid', solid: d, width: 1.5, tone: 2 }];
   const disc = (x, y, r) => C(x, y, r);
@@ -22,9 +22,10 @@
     [v([9, 15], [15, 9]), v([9.25, 12.25], [11.75, 14.75]), v([11.25, 10.25], [13.75, 12.75]), cv([4.25, 13.5], [7, 17], [10.5, 19.75]), cv([13.5, 4.25], [17, 7], [19.75, 10.5])]);
   ball('basketball', 'basketball, ball, sport, hoop, court, nba', v([12, 3], [12, 21]), v([3, 12], [21, 12]),
     cv([5.5, 5.5], [11.5, 12], [5.5, 18.5]), cv([18.5, 5.5], [12.5, 12], [18.5, 18.5]));
+  /* Three seams turn about the centre; in each field one more runs beside a seam, from seam to edge. */
   ball('volleyball', 'volleyball, ball, sport, beach, net, team',
-    cv([12, 12], [10.5, 7], [13.5, 3.25]), cv([12, 12], [17, 11], [20.5, 14.5]), cv([12, 12], [9, 16], [4.5, 16.5]),
-    cv([8, 4], [5.5, 8.5], [6.75, 13.5]), cv([20.5, 9], [16, 6], [11.5, 7]), cv([17.25, 19.25], [12.5, 18], [9.5, 15]));
+    cv([12, 12], [9.5, 16.5], [12, 21]), cv([12, 12], [9.353, 7.585], [4.206, 7.5]), cv([12, 12], [17.147, 11.915], [19.794, 7.5]),
+    cv([7.924, 8.261], [4.76, 12.8], [5.636, 18.364]), cv([17.276, 10.34], [14.927, 5.33], [9.671, 3.307]), cv([10.8, 17.399], [16.313, 17.87], [20.693, 14.329]));
   ball('tennis-ball', 'tennis, ball, sport, racquet, court, game',
     cv([5.25, 6], [11.5, 12], [5.25, 18]), cv([18.75, 6], [12.5, 12], [18.75, 18]));
   {

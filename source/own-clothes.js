@@ -40,32 +40,37 @@ const kit = (() => {
   const dot = (d, tone = 2) => ({ fill: d, tone });
   /* A body with marks on it. A mark is { line | fill: what line styles draw, hole: what is cut out of the solid body };
      in solid duo the holes are painted strong. */
+  /* The holes of the marks on the outline d: a stroke that ends on it is cut through the edge. */
+  const holesOf = (d, marks) => (s, b) => {
+    const drawn = marks.filter(m => m.pts), cut = grooves(at(d, s, b), drawn.map(m => m.pts));
+    return marks.map(m => m.pts ? band(cut[drawn.indexOf(m)], m.w)(s, b) : at(m.hole, s, b)).join('');
+  };
   const marked = (line, solid, ...marks) => {
-    const holes = join(...marks.map(m => m.hole));
+    const holes = holesOf(line, marks);
     return [
       shape(line, join(solid, holes)),
       marks.map(m => m.line ? { line: m.line, tone: 2 } : m.fill ? { style: 'line', fill: m.fill, tone: 2 } : null),
-      { style: 'solid', tone: 2, tones: ['duotone'], solid: holes }
+      { style: 'solid', tone: 2, tones: ['duotone'], solid: holes, body: solid, rim: 0 }
     ];
   };
   /* A drawn stroke as a mark, and a dot as a mark. */
-  const stroke = (pts, w = 1.7) => ({ line: path(pts), hole: band(pts, w) });
+  const stroke = (pts, w = 1.7) => ({ line: path(pts), hole: band(pts, w), pts, w });
   const spot = (x, y, r = 1.25) => ({ fill: D(x, y, r), hole: C(x, y, r + .15) });
   const blob = (d, hole = d) => ({ fill: d, hole });
-  return { n, at, join, add, R, Q, D, E, qp, arc, path, band, shape, strong, S, dot, marked, stroke, spot, blob };
+  return { n, at, join, add, R, Q, D, E, qp, arc, path, band, shape, strong, S, dot, holesOf, marked, stroke, spot, blob };
 })();
 {
-  const { join, add, R, E, qp, path, band, S, dot, stroke, spot, blob } = kit;
+  const { join, add, R, E, qp, path, band, S, dot, holesOf, stroke, spot, blob } = kit;
   /* One piece: d is its outline; solid is the same shape grown by its own edge. marks are seams and buttons (holes in solid);
      the rest are further parts. */
   const piece = d => [{ line: d, body: d, tone: 1 }, { style: 'solid', solid: d, width: 1.5, tone: 1 }];
   const more = d => [{ line: d, body: d, solid: d, tone: 2 }, { style: 'solid', solid: d, width: 1.5, tone: 2 }];
   const item = (name, keys, d, marks = [], ...extra) => {
-    const holes = join(...marks.map(m => m.hole));
+    const holes = holesOf(d, marks);
     add(name, keys,
       { line: d, body: d, tone: 1 }, { style: 'solid', solid: join(d, holes), tone: 1 }, { style: 'solid', solid: d, width: 1.5, tone: 1 },
       marks.map(m => m.line ? { line: m.line, tone: 2 } : m.fill ? { style: 'line', fill: m.fill, tone: 2 } : null),
-      marks.length ? { style: 'solid', tone: 2, tones: ['duotone'], solid: holes } : null, extra);
+      marks.length ? { style: 'solid', tone: 2, tones: ['duotone'], solid: holes, body: d, rim: 1.5 } : null, extra);
   };
   const v = (...p) => stroke(p, 1.1);
   const curve = (a, c, b, w = 1.1) => stroke(qp(a, c, b), w);
