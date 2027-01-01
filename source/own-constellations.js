@@ -63,13 +63,13 @@
         if (to - from > .3) lines += L(...[from, to].map(t => [n(at[a][0] + dx * t / len), n(at[a][1] + dy * t / len)]));
       }
     }
-    const dots = at.map(([x, y], i) => C(n(x), n(y), size[i])).join('');
+    const dots = at.map(([x, y], i) => C(n(x), n(y), size[i]));
     const plate = s => box(1, 1, 23, 23, s ? 0 : 5);
     const plain = id.replace('-', ', ');
     icon({ name: `constellation-${id}`, src: 'own', keys: `${plain}, constellation, stars, sky, astronomy, night${id.includes('-') ? '' : ', space'}`, parts: [
       { body: plate, solid: plate, tones: ['duotone'] },
-      { line: lines, solid: lines, width: 1 },
-      { fill: dots, solid: dots, tone: 2 }
+      { line: lines, solid: lines, width: 1, solidTone: 2 },
+      ...dots.map(d => ({ fill: d, solid: d, tone: 2 }))
     ] });
   }
 }
