@@ -91,6 +91,10 @@ def run_chrome(url, *flags, sandbox=False):
 def export():
     """{"icons": [[name, keywords, [[style, still svg], ...]]], "rows": [names with a table row]}."""
     dom = run_chrome(PAGE.as_uri() + "?export", "--dump-dom")
+    if os.environ.get("CI") and "id=\"export\">" not in dom:
+        with tempfile.TemporaryDirectory() as p:
+            d = subprocess.run([chrome(), "--headless=new", "--no-sandbox", f"--user-data-dir={p}", "--enable-logging=stderr", "--v=0", "--dump-dom", PAGE.as_uri() + "?export"], capture_output=True, timeout=900)
+        print("\n".join(l[:600] for l in d.stderr.decode(errors="replace").splitlines() if "CONSOLE" in l))
     block = re.search(r'<script type="application/json" id="export">(.*?)</script>', dom, re.S)
     if not block:
         raise SystemExit("export failed: an icon file has an error; open icons/index.html?export and read the console")
