@@ -723,6 +723,15 @@ turntable|Music and instruments|O
 amplifier|Music and instruments|O
 headset|Music and instruments|O
 music-sheet|Music and instruments|O
+tambourine|Music and instruments|O
+trumpet|Music and instruments|O
+saxophone|Music and instruments|O
+flute|Music and instruments|O
+clarinet|Music and instruments|O
+harmonica|Music and instruments|O
+accordion-instrument|Music and instruments|O
+banjo|Music and instruments|O
+tabla|Music and instruments|O
 pencil|Office and school|O
 pen-fountain|Office and school|O
 marker|Office and school|O
@@ -752,6 +761,15 @@ presentation|Office and school|O
 org-chart|Office and school|O
 calendar-plus|Office and school|O
 calendar-x|Office and school|O
+folder-binder|Office and school|O
+clipboard-check|Office and school|O
+clipboard-list|Office and school|O
+envelope|Office and school|O
+envelope-open|Office and school|O
+inbox|Office and school|O
+outbox|Office and school|O
+mailbox|Office and school|O
+stamp-postage|Office and school|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt

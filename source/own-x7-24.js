@@ -8,16 +8,16 @@
   const R = (x, y, X, Y, r = 2) => s => box(x, y, X, Y, s ? 0 : r);
   {
     const barrel = R(7.5, 8, 16.5, 21.75, 1.5);
-    const tip = 'M9.25 8V5L14.75 2V8Z';
+    const tip = 'M9.25 8V5L14.75 2.5V8Z';
     const band = box(7.5, 11, 16.5, 12.25) + box(7.5, 17.5, 16.5, 18.75);
     I('marker', 'marker, highlighter, felt tip, pen, draw, highlight, school, stationery', [
       B(barrel, band),
-      { tone: 2, line: tip, body: tip, solid: 'M9 6.75V4.75L15 1.5V6.75Z' },
+      { tone: 2, line: tip, body: tip, solid: 'M9 6.75V4.75L15 2.25V6.75Z' },
       ...H(band, 'M7.5 11.5H16.5M7.5 18H16.5')
     ]);
   }
   {
-    const body = s => P([[12, 1.75], [15, 7], [17, 7], [17, 22], [7, 22], [7, 7], [9, 7]], s ? 0 : .75);
+    const body = s => P([[12, 2.5], [15, 7], [17, 7], [17, 22], [7, 22], [7, 7], [9, 7]], s ? 0 : .75);
     const bands = box(7, 10, 17, 11.5) + box(7, 17.5, 17, 19);
     const label = 'M9 14.5a3 1.75 0 1 0 6 0a3 1.75 0 1 0 -6 0Z';
     I('crayon', 'crayon, wax, colour, draw, children, art, school, stationery', [
@@ -80,7 +80,7 @@
   }
   {
     const a = R(2.75, 4, 7.75, 21, 1), b = R(8.75, 2.5, 13.5, 21, 1);
-    const c = s => P([[14.75, 6.5], [19, 5.25], [22.5, 19.75], [18.25, 21]], s ? 0 : 1);
+    const c = s => P([[14.5, 6.75], [18.5, 5.5], [21.75, 19.75], [17.75, 21]], s ? 0 : 1);
     I('books', 'books, library, bookshelf, reading, study, literature, collection, school', [
       B(a, box(2.75, 7, 7.75, 8.5) + box(2.75, 16.5, 7.75, 18)),
       { tone: 2, line: b, body: b, solid: join(b, box(8.75, 6, 13.5, 7.5)) },

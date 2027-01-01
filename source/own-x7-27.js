@@ -61,8 +61,8 @@
     ]);
   }
   {
-    const shade = 'M12.5 4.5L18.5 2.5C21.5 5 22.5 8.5 21.5 11.5L12.5 4.5Z';
-    const head = 'M11.5 5.75L16 2.25L22 10L17.5 13.5Z';
+    const shade = 'M12.5 4.5Z';
+    const head = 'M11.5 5.75L16 2.25L21.25 10L17 13.25Z';
     I('desk-lamp', 'desk lamp, lamp, light, study, table lamp, reading, work, office', [
       B(head),
       T('M12.5 5.5L5 10.5L9.5 19.5', 2.2),
@@ -71,12 +71,12 @@
     ]);
   }
   {
-    const top = s => P([[12, 3], [22.25, 8.5], [12, 14], [1.75, 8.5]], s ? 0 : 1);
+    const top = s => P([[12, 3], [21.5, 8.5], [12, 14], [2.5, 8.5]], s ? 0 : 1);
     const cap = 'M6 12.25V17C7.5 19 9.75 20 12 20C14.25 20 16.5 19 18 17V12.25L12 15.5Z';
     I('graduation-cap', 'graduation cap, mortarboard, degree, university, student, education, academic, school', [
       B(top),
       { tone: 2, line: cap, body: cap, solid: 'M6 13L12 16.25L18 13V17.25C16.5 19.5 14.25 20.75 12 20.75C9.75 20.75 7.5 19.5 6 17.25Z' },
-      T('M21 9.5V16.5', 1.8)
+      T('M20.25 9.5V16.5', 1.8)
     ]);
   }
   {

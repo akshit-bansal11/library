@@ -79,7 +79,7 @@
     ]);
   }
   {
-    const nib = s => P([[12, 22], [5.75, 13], [8.25, 7.5], [15.75, 7.5], [18.25, 13]], s ? 0 : 1);
+    const nib = s => P([[12, 21.25], [5.75, 13], [8.25, 7.5], [15.75, 7.5], [18.25, 13]], s ? 0 : 1);
     const slit = C(12, 13.25, 1.75) + 'M11.4 14.5H12.6V20H11.4Z';
     const grip = R(8, 2, 16, 5.5, 1);
     I('pen-fountain', 'fountain pen, nib, ink, write, calligraphy, signature, author, stationery', [
