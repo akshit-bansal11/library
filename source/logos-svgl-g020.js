@@ -10,7 +10,7 @@
   const n = 'M9.3 12.55H10.25L12.2 15.55V12.55H13.1V17H12.15L10.2 14V17H9.3Z';
   const v = 'M13.65 12.55H14.65L15.75 15.85L16.85 12.55H17.85L16.15 17H15.2Z';
   const letters = [dot, e, n, v].join('');
-  icon({ name: 'dotenvx', src: 'own', keys: 'dotenv, environment, config, variables, env, developer, code, logo, logo, brand, company, icon, symbol', parts: [
+  icon({ name: 'dotenvx', src: 'own', keys: 'dotenv, environment, config, variables, env, developer, code, logo', parts: [
     item(letters, letters, 2)
   ] });
 }
@@ -21,7 +21,7 @@
     return `M${(x + ox).toFixed(3)} ${(y + oy).toFixed(3)}L${(X + ox).toFixed(3)} ${(Y + oy).toFixed(3)}L${(X - ox).toFixed(3)} ${(Y - oy).toFixed(3)}L${(x - ox).toFixed(3)} ${(y - oy).toFixed(3)}Z`;
   };
   const bars = [[5.25,15.45,7.35,11.8],[8.25,11.25,10.25,7.7],[11.25,15.45,13.35,11.8],[14.25,11.25,16.25,7.7],[17.25,11.25,19.25,7.7]];
-  icon({ name: 'drizzle-orm', src: 'own', keys: 'drizzle, database, orm, data, rain, diagonal, bars, code, logo, brand, company, icon, symbol', parts: bars.map((p,i) => {
+  icon({ name: 'drizzle-orm', src: 'own', keys: 'drizzle, database, orm, data, rain, diagonal, bars, code', parts: bars.map((p,i) => {
     const l = `M${p[0]} ${p[1]}L${p[2]} ${p[3]}`;
     return { line: l, body: l, solid: capsule(...p, 1.82), tone: i === 2 ? 2 : 1 };
   }) });
@@ -31,7 +31,7 @@
   const diamond = (cx, cy, rx, ry) => `M${cx} ${cy-ry}L${cx+rx} ${cy}L${cx} ${cy+ry}L${cx-rx} ${cy}Z`;
   const cells = [diamond(8.83,8.99,3.17,1.99), diamond(15.17,8.99,3.17,1.99),
     diamond(8.83,12.98,3.17,1.99), diamond(15.17,12.98,3.17,1.99), diamond(12,15.63,3.17,1.99)];
-  icon({ name: 'dropbox', src: 'own', keys: 'cloud, storage, files, sync, sharing, diamonds, box, data, logo, brand, company, icon, symbol', parts: cells.map((d,i) => ({ line:d, body:d, solid:d, tone:i===4?2:1 })) });
+  icon({ name: 'dropbox', src: 'own', keys: 'cloud, storage, files, sync, sharing, diamonds, box, data', parts: cells.map((d,i) => ({ line:d, body:d, solid:d, tone:i===4?2:1 })) });
 }
 
 {
@@ -40,7 +40,7 @@
   const top = face(3.1,8.1);
   const shelf = face(7.1,12.4) + `M12 8.55L19.6 12.4L12 16.6L4.4 12.4Z`;
   const lower = `M3.1 16.55L12 21.55L20.9 16.55L20.9 18.25L12 22L3.1 18.25Z`;
-  icon({ name: 'effect-ts', src: 'own', keys: 'effect, typescript, layers, stack, functional, programming, code, framework, logo, brand, company, icon, symbol', parts: [
+  icon({ name: 'effect-ts', src: 'own', keys: 'effect, typescript, layers, stack, functional, programming, code, framework', parts: [
     { line: top, body: top, solid: top, tone: 2 },
     { line: `M3.1 12.35L12 17.35L20.9 12.35`, body: `M3.1 12.35L12 17.35L20.9 12.35`, solid: shelf, tone: 1 },
     { line: `M3.1 8L12 13L20.9 8`, body: `M3.1 8L12 13L20.9 8`, solid: lower, tone: 1 }
@@ -59,7 +59,7 @@
   };
   const orbs = [[7.6,3.4,0],[7.6,3.4,60],[7.6,3.4,-60]];
   const endpoints = [[6.5,15.25],[17.5,15.25],[12,5.63]];
-  icon({ name: 'electron', src: 'own', keys: 'atom, electron, orbit, science, physics, molecule, nucleus, technology, logo, brand, company, icon, symbol', parts: [
+  icon({ name: 'electron', src: 'own', keys: 'atom, electron, orbit, science, physics, molecule, nucleus, technology', parts: [
     ...orbs.map((a,i)=>({ line:ellipse(...a), body:ellipse(...a), solid:tube(...a,0.9), tone:i===0?2:1 })),
     ...endpoints.map((p,i)=>({ line:`M${p[0]} ${p[1]}m-.7 0a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0Z`, body:`M${p[0]} ${p[1]}m-.7 0a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0Z`, solid:`M${p[0]} ${p[1]}m-.7 0a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0Z`, tone:i===0?2:1 })),
     { line:'M12 11.4a.6 .6 0 1 0 0 1.2a.6 .6 0 1 0 0-1.2Z', body:'M12 11.4a.6 .6 0 1 0 0 1.2a.6 .6 0 1 0 0-1.2Z', solid:'M12 11.4a.6 .6 0 1 0 0 1.2a.6 .6 0 1 0 0-1.2Z', tone:2 }
@@ -71,7 +71,7 @@
   const ear = 'M6.2 9L6.4 6.5L8.1 7.5L9.3 9.2Z';
   const muzzle = 'M15.2 7.2L18 8.2L20.8 10.8L18.5 11.3L16.6 10.7Z';
   const tail = 'M4.1 16.5L2.7 15.6L3.2 13.3L5.5 12.2L7.1 13.4L6.5 15.4Z';
-  icon({ name: 'elysiajs', src: 'own', keys: 'elysia, fox, javascript, server, framework, web, mascot, code, logo, brand, company, icon, symbol', parts: [
+  icon({ name: 'elysiajs', src: 'own', keys: 'elysia, fox, javascript, server, framework, web, mascot, code', parts: [
     { line:fox, body:fox, solid:fox, tone:1 },
     { line:ear, body:ear, solid:ear, tone:2 },
     { line:muzzle, body:muzzle, solid:muzzle, tone:2 },
