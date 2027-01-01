@@ -49,12 +49,18 @@
   nat('spinach', 'spinach, leaves, greens, vegetable, iron, salad, healthy, food',
     body(leaf(10.5, 16, 3.5, 3.5, 5), { grow: .8 }), body('M13 17C11.5 11 14 5.5 20.5 4.5C23 10.5 20 16 13 17Z', { tone: 2, grow: .8 }),
     stem('M12 22.5Q12 18.5 10.5 16M12 20Q12.25 18 13.25 16.5', 2), ln('M10.5 16L5.5 7', 2));
-  nat('cucumber', 'cucumber, vegetable, salad, green, pickle, gherkin, fresh, food',
-    body(rot('M6 8.5H18C23 8.5 23 15.5 18 15.5H6C1 15.5 1 8.5 6 8.5Z', -45), { holes: [[9.25, 14.75], [12, 12], [14.75, 9.25]].map(([x, y]) => C(x, y, 1)).join('') }),
-    dots([[9.25, 14.75], [12, 12], [14.75, 9.25]], .9), stem('M18.5 5.5L21 3', 2));
+  {
+    const pores = [[6, 13], [9, 10], [12, 7]];
+    const seeds = ring(3, 16.75, 16.75, 2, -90);
+    nat('cucumber', 'cucumber, vegetable, salad, green, pickle, gherkin, slice, food',
+      body(rot('M2.5 7C6 6 13 6 16.5 7C18.5 7.75 18.5 11.25 16.5 12C13 13 6 13 2.5 12C.5 11.25 .5 7.75 2.5 7Z', -45, 9.5, 9.5), { holes: holes(pores, .95), grow: .8 }),
+      dots(pores, .9), body(C(16.75, 16.75, 4.75), { holes: holes(seeds, .95), tone: 2, grow: .6 }), dots(seeds, .85));
+  }
   nat('zucchini', 'zucchini, courgette, vegetable, squash, green, marrow, cooking, food',
-    body(rot('M4.5 9C8.5 8.75 12 10 18 9.75C20 9.75 20 14.25 18 14.25C12 14.25 8.5 16 4.5 15.75C.75 15.5 .75 9.25 4.5 9Z', -40), { holes: rot('M4 11.75C9 11.25 12 12.75 17.5 11.5V12.5C12 13.75 9 12.25 4 12.75Z', -40) }),
-    ln(rot('M4 12.25C9 11.75 12 13.25 17.5 12', -40)), body(rot('M19 10.25H22.5V13.75H19Z', -40), { tone: 2, grow: .6 }));
+    body(rot('M3.5 10.25C7 9.75 9 9.75 13 8.75C17.5 7.5 22 8.5 22 12C22 15.5 17.5 16.5 13 15.25C9 14.25 7 14.25 3.5 13.75C2.25 13.25 2.25 10.75 3.5 10.25Z', -40),
+      { holes: rot('M6 11.5C11 11.5 14 9.75 19 10.5C14 10.75 11 12.5 6 12.5Z', -40) + rot('M7 13C11 13.25 14 14 18.5 13.5C14 15 11 14 7 13Z', -40) }),
+    ln(rot('M5.5 12C11 12 14 10 19.5 10.75M6.5 13C11 13 14 14.25 19 13.5', -40)),
+    body(rot('M3 10.25L.75 10.5L.75 13.5L3 13.75Z', -40), { tone: 2, grow: .8 }));
   nat('eggplant', 'eggplant, aubergine, brinjal, vegetable, purple, cooking, food, emoji',
     body('M14.5 7.5C17.5 9 20 12.5 18.5 16.5C16.5 21.5 10 23 5.75 20.25C2 17.5 2.75 13 6.5 12.25C9.5 11.75 10.5 10.5 11.5 8.75C12.25 7.5 13.25 7 14.5 7.5Z', { holes: 'M5.25 16C5.25 18 6.75 19.5 9 20C7.5 19 6.75 17.75 6.75 16Z' }),
     body('M10.5 8.5C11 5.5 13.5 4 16 5C18.75 5.5 20 8 19.5 11.5L17 9.5L15.5 12L14.5 8.5L12.5 10.5Z', { tone: 2, grow: .8 }), stem('M16.5 5.5Q18 3 21 2.5', 2.5));
@@ -86,11 +92,12 @@
     body('M7 22C5.5 17.5 5.5 12.5 4.5 9.5H8C9.5 13 10 17.5 10 22ZM10.75 22V9.5H13.25V22ZM14 22C14 17.5 14.5 13 16 9.5H19.5C18.5 12.5 18.5 17.5 17 22Z', { grow: .6 }),
     body(bumps([[3, 9], [2.5, 5], [6, 3], [8.5, 6], [7, 9]], .65), { tone: 2, grow: .4 }), body(bumps([[9.5, 7], [9, 3.5], [12, 1.75], [15, 3.5], [14.5, 7]], .65), { tone: 2, grow: .4 }), body(bumps([[17, 9], [15.5, 6], [18, 3], [21.5, 5], [21, 9]], .65), { tone: 2, grow: .4 }));
   {
-    const spear = (x, top) => `M${x - 1.75} 22V${top + 4}C${x - 1.75} ${top + 2} ${x - .75} ${top + .75} ${x} ${top}C${x + .75} ${top + .75} ${x + 1.75} ${top + 2} ${x + 1.75} ${top + 4}V22Z`;
-    const scale = (x, y) => `M${x - 1.75} ${y}L${x} ${y + 1.75}L${x + 1.75} ${y}`;
+    const spear = (x, top) => `M${x - 2} 22L${x - 2} ${top + 7}C${x - 3.5} ${top + 5} ${x - 1.75} ${top + 1.5} ${x} ${top}C${x + 1.75} ${top + 1.5} ${x + 3.5} ${top + 5} ${x + 2} ${top + 7}L${x + 2} 22Z`;
+    const scales = (x, top) => [[x, top + 5], [x, top + 9.5]].map(([a, b]) => L([a - 1.75, b - 1.75], [a, b], [a + 1.75, b - 1.75])).join('');
+    const cut = (x, top) => [[x, top + 5], [x, top + 9.5]].map(([a, b]) => P([[a - 2, b - 2], [a, b - .75], [a + 2, b - 2], [a, b + .5]])).join('');
     nat('asparagus', 'asparagus, spears, vegetable, green, spring, healthy, cooking, food',
-      body(spear(5.5, 4.5) + spear(18.5, 4.5), { grow: .6 }), body(spear(12, 1.75), { tone: 2, grow: .6 }),
-      ln(scale(5.5, 9) + scale(5.5, 13) + scale(12, 6.5) + scale(12, 10.5) + scale(18.5, 9) + scale(18.5, 13), 2), stem('M3 18H21', 2, 1));
+      body(spear(7, 6), { holes: cut(7, 6), grow: .6 }), ln(scales(7, 6)),
+      body(spear(16.75, 2), { holes: cut(16.75, 2), tone: 2, grow: .6 }), ln(scales(16.75, 2)));
   }
   {
     const peas = [[8.25, 14.5], [12, 12.25], [15.5, 9.25]];
@@ -109,10 +116,8 @@
     body(rot(box(9.75, 10, 14.25, 21, 2), 30), { grow: .6 }),
     body(rot('M9.75 10C9 7 6.5 5.5 3.5 5C8 3.5 11 4.5 12 7C13 4.5 16 3.5 20.5 5C17.5 5.5 15 7 14.25 10Z', 30), { tone: 2, grow: .8 }),
     body(rot(leaf(12, 8, 12, 1, 1.75), 30), { tone: 2, grow: .6 }), stem(rot('M10.5 21L9.5 23M12 21.5V23M13.5 21L14.5 23', 30), 1));
-  {
-    const seeds = [[12, 8], [16, 11], [14.5, 15.75], [9.5, 15.75], [8, 11]];
-    nat('okra', 'okra, lady finger, bhindi, gumbo, vegetable, pod, cooking, food',
-      body(rot('M12 2.5C14.5 7 17 12 16 17H8C7 12 9.5 7 12 2.5Z', 40), { holes: rot('M11.5 7C10.5 10 10 13 10.25 16H11.25C11 13 11.25 10 11.5 7ZM12.5 7C13.5 10 14 13 13.75 16H12.75C13 13 12.75 10 12.5 7Z', 40) }),
-      ln(rot('M12 3V17M12 3Q9 10 10 17M12 3Q15 10 14 17', 40)), body(rot('M8 17H16L14 19.5H10Z', 40), { tone: 2, grow: .8 }), stem(rot('M12 19V22.5', 40), 2.5));
-  }
+  nat('okra', 'okra, lady finger, bhindi, gumbo, vegetable, pod, cooking, food',
+    body(rot('M7.5 7L16.5 7C17 12.5 15 18 12 22.5C9 18 7 12.5 7.5 7Z', 40), { holes: rot('M10.25 8.5C10 12 10.5 15.5 11.75 19C11.25 15 11.25 11.5 11.25 8.5ZM13.75 8.5C14 12 13.5 15.5 12.25 19C12.75 15 12.75 11.5 12.75 8.5Z', 40) }),
+    ln(rot('M10.5 7.5Q10 13.5 11.75 20M13.5 7.5Q14 13.5 12.25 20', 40)),
+    body(rot('M7 7L8.75 4L15.25 4L17 7Z', 40), { tone: 2, grow: .8 }), stem(rot('M12 4L12 1.5', 40), 2.5));
 }

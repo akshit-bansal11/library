@@ -26,19 +26,18 @@
       body(C(12, 12, 4.75), { holes: holes(seeds, .8), tone: 2, grow: 0 }), dots(seeds, .7));
   }
   nat('daisy', 'daisy, flower, chamomile, meadow, spring, bloom, camomile, white',
-    body(round(8, 12, 12, 10.25, 2.5).join(''), { grow: .5 }),
-    { solid: C(12, 12, 4.25), tone: 1 }, body(C(12, 12, 3), { tone: 2, grow: 0 }));
+    body(Array.from({ length: 8 }, (_, i) => rot('M12 7.5C10 6.25 10 2 12 2C14 2 14 6.25 12 7.5Z', i * 45)).join(''), { grow: .6 }),
+    body(C(12, 12, 3), { tone: 2, grow: 0 }));
   nat('lotus', 'lotus, water lily, yoga, meditation, zen, flower, spa, calm',
     body('M12 3C15.5 6.5 16.5 11.5 12 17.5C7.5 11.5 8.5 6.5 12 3Z', { tone: 2, grow: .8 }),
     body('M11 18C6 17.5 3.5 13 3.75 7.5C8.5 8.5 11 12.5 11 18Z', { grow: .8 }), body('M13 18C18 17.5 20.5 13 20.25 7.5C15.5 8.5 13 12.5 13 18Z', { grow: .8 }),
     body('M10.5 19.5C6.5 21 3 19.5 1.5 15.5C5.5 14.5 9 16 10.5 19.5ZM13.5 19.5C17.5 21 21 19.5 22.5 15.5C18.5 14.5 15 16 13.5 19.5Z', { grow: .8 }), stem('M7 22H17', 1.5, 1));
   {
-    const six = round(6, 12, 11, 10, 3.25, 0);
-    const freckles = [[9, 13.5], [15, 13.5], [12, 15.5]];
-    nat('lily', 'lily, flower, easter, bloom, lilium, elegant, funeral, garden',
-      body(six[0] + six[2] + six[4], { grow: .5 }), body(six[1] + six[3] + six[5], { tone: 2, grow: .5 }),
-      { style: 'line', line: ring(3, 12, 11, 5.5, -90).map(p => L([12, 11], p)).join(''), tone: 2 }, { tone: 2, fill: ring(3, 12, 11, 5.5, -90).map(([x, y]) => C(x, y, 1.1)).join('') },
-      { tone: 2, fill: C(12, 11, 1.75) });
+    const ends = [[8, 3.25], [16, 3.25]];
+    nat('lily', 'lily, flower, easter, bloom, lilium, elegant, trumpet, garden',
+      body('M12 16C8.5 14.5 7.5 10.5 2.5 9C5.5 6.5 8.5 7.5 10 9.5C9.5 6.5 10 4.5 12 2C14 4.5 14.5 6.5 14 9.5C15.5 7.5 18.5 6.5 21.5 9C16.5 10.5 15.5 14.5 12 16Z', { holes: 'M11.5 13.5C9.5 12 8.5 10.5 7 9.5C9.5 10 11 11.5 11.5 13.5ZM12.5 13.5C14.5 12 15.5 10.5 17 9.5C14.5 10 13 11.5 12.5 13.5Z', grow: .8 }),
+      ln('M10 9.5Q10.5 13 12 16Q13.5 13 14 9.5'), stem('M10 9L8 3.75M14 9L16 3.75', 1.25), { tone: 2, fill: holes(ends, 1.25) },
+      stem('M12 16.5V22.5', 2), body('M12 22C16 21.5 18.5 19.5 19.5 16C15.5 16.5 13 18.5 12 22Z', { tone: 2, grow: .6 }));
   }
   nat('orchid', 'orchid, flower, exotic, tropical, elegant, bloom, houseplant, spa',
     body(petal(12, 11, 9.5, 4.25, 0), { grow: .6 }), body(petal(12, 11, 9.75, 5.5, 78) + petal(12, 11, 9.75, 5.5, -78), { grow: .6 }),
@@ -51,11 +50,15 @@
       stem('M12 15V22.5', 1.75), body(leaf(11.5, 21, 5, 15.5), { tone: 2, grow: .5 }), body(leaf(12.5, 21, 19, 15.5), { tone: 2, grow: .5 }));
   }
   {
-    const five = [0, 1, 2, 3, 4].map(i => rot('M12 12C8.5 10 6.5 6.5 8 3.75C9 2 10.75 2.25 12 4C13.25 2.25 15 2 16 3.75C17.5 6.5 15.5 10 12 12Z', i * 72, 12, 12));
-    const tips = ring(5, 12, 12, 4, -54);
+    const at = (a, r) => polar(12, 12.5, r, a).join(' ');
+    const out = `M${at(-126, 3.5)}` + [0, 1, 2, 3, 4].map(i => {
+      const a = i * 72 - 90;
+      return `C${at(a - 40, 9)} ${at(a - 24, 11.75)} ${at(a - 10, 10.25)}L${at(a, 7.75)}L${at(a + 10, 10.25)}C${at(a + 24, 11.75)} ${at(a + 40, 9)} ${at(a + 36, 3.5)}`;
+    }).join('') + 'Z';
+    const tips = ring(5, 12, 12.5, 4.5, -90);
     nat('cherry-blossom', 'cherry blossom, sakura, japan, spring, flower, bloom, pink, hanami',
-      five.map(d => body(d, { grow: .4 })), { tone: 2, fill: C(12, 12, 1.75) + tips.map(([x, y]) => C(x, y, .9)).join('') },
-      { style: 'line', line: tips.map(p => L([12, 12], p)).join(''), tone: 2 });
+      body(out, { holes: C(12, 12.5, 2.25) + holes(tips, .9), grow: .8 }),
+      { style: 'line', line: tips.map(p => L([12, 12.5], p)).join(''), tone: 2 }, dots(tips, 1), { tone: 2, fill: C(12, 12.5, 1.5) });
   }
   {
     const ends = [[16.5, 5], [19.25, 6.25], [19, 3.25]];
