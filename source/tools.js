@@ -466,7 +466,7 @@
     const foot = L([16.75, 19.5], [19.75, 19.5]);
     const little = (s, bold) => bar(s, bold) + L([18.25, 12], [18.25, 19.5]) + foot;
     /* tri: the stem ends where the foot begins */
-    const standing = (s, bold) => bar(s, bold) + L([18.25, 12], [18.25, 19.5 - (bold ? 1.25 : .7) * (s ? 1 : 2)]);
+    const standing = (s, bold) => bar(s, bold) + L([18.25, 12], [18.25, 19.5 - (bold ? 1.25 : .6) * (s ? 1 : 2)]);
     /* duo: the small T as one soft shape, as wide as its stroke; one winding, so no seams */
     const soft = (s, bold) => {
       const h = bold ? 1.25 : .65;
@@ -884,7 +884,7 @@
       const part = cut(lo);
       return { d: stroke.slice(0, stroke.lastIndexOf('C')) + 'C' + part.map(p => p.join(' ')).join(' '), end: part[2] };
     };
-    const short = (s, bold) => upTo(s ? (bold ? 18.2 : 19.3) : (bold ? 17.25 : 18.8)).d;
+    const short = (s, bold) => upTo(s ? (bold ? 18.7 : 19.5) : (bold ? 17.25 : 18.8)).d;
     const stem = upTo(14.75), [sx, sy] = stem.end;
     const bridge = `M${sx} ${n(sy - 1.25)}L16.25 7.9V10.4L${sx} ${n(sy + 1.25)}Z`;
     icon({
