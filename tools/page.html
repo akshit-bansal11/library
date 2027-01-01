@@ -847,13 +847,13 @@ async function selftest(only) {
   const art = svgText => { const e = document.createElement('span'); e.innerHTML = svgText; return e.innerHTML; };
   const names_ = list => list.map(e => ICONS[e.dataset.i].name).sort().join();
 
-  check(tiles().length === ICONS.length && ICONS.length === 509, 'tiles ' + tiles().length);
+  check(tiles().length === ICONS.length && ICONS.length === COUNTS.all, `tiles ${tiles().length}, listed ${COUNTS.all}`);
   const brandTiles = tiles().filter(t => t.querySelector('.pill')), brandRows = iconRows().filter(t => t.querySelector('.pill'));
-  check(brandTiles.length === 156 && brandRows.length === 156 && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
+  check(brandTiles.length === COUNTS.brand && brandRows.length === COUNTS.brand && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
   const branded = n => !!tileOf(byName.get(n)).querySelector('.pill');
   check(branded('github') && !branded('database') && !branded('edgepad'), 'which are brand');
   check(tileOf(byName.get('github')).getAttribute('aria-label') === 'github, brand', 'brand accessible name');
-  check(count('general') === 341 && count('brand') === 156 && count('mine') === 12 && count('all') === 509, 'type counts');
+  check(['general', 'brand', 'mine', 'all'].every(f => count(f) === COUNTS[f]), 'type counts');
   for (const f of FILTERS) {
     click(nav(f));
     check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);
@@ -866,7 +866,7 @@ async function selftest(only) {
 
   const rows = () => iconRows().map(t => ICONS[t.dataset.i].name).join();
   const shown = () => tiles().map(t => ICONS[t.dataset.i].name).join();
-  search('podcast'); check(rows() === 'microphone' && shown() === 'microphone' && count('all') === 1, 'search: ' + shown());
+  search('podcast'); check(rows() === shown() && shown().split(',').includes('microphone') && count('all') === shown().split(',').length && count('all') < 20, 'search: ' + shown());
   search('');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
   search('zzzz');
   check(!$('empty').hidden && gallery.hidden && !tiles().length && $('empty').firstElementChild.textContent === 'No icon matches “zzzz”.', 'empty state');

@@ -41,6 +41,14 @@ def icon_list():
     return [(r[0].strip(), r[1].strip()) for r in rows]
 
 
+def counts():
+    """What the page's self-test expects, counted from icon-list.txt on its own, not by the page's code."""
+    categories = [category for _, category in icon_list()]
+    mine = categories.count("My project logos")
+    brand = sum(c.endswith(" logos") for c in categories) - mine
+    return {"all": len(categories), "general": len(categories) - brand - mine, "brand": brand, "mine": mine}
+
+
 def page():
     sources = sorted(
         (ROOT / "source").glob("*.js"),
@@ -50,7 +58,7 @@ def page():
     for marker, part in (
         ("<!--LICENSE-->", html.escape(read(ROOT / "LICENSE-Lucide.txt").strip(), quote=False)),
         ("/*ENGINE*/", read(TOOLS / "engine.js").strip()),
-        ("/*LIST*/", "const LIST = " + json.dumps(icon_list()) + ";"),
+        ("/*LIST*/", "const LIST = " + json.dumps(icon_list()) + "; const COUNTS = " + json.dumps(counts()) + ";"),
         ("/*ICONS*/", "\n".join(read(p).strip() for p in sources)),
     ):
         assert text.count(marker) == 1, marker

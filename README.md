@@ -48,9 +48,11 @@ Copy the file, or paste its code into your page.
 icons/index.html   the page (built)
 icons/<name>/      25 SVG files per icon (built)
 source/            drawings
-tools/             build and check: engine.js, page.html, build.py, render.py, check.py
+tools/             build and check: engine.js, page.html, build.py, render.py, check.py, compare.py
 icon-list.txt      the list: name | category | sources | animation
 ```
+
+`tools/compare.py` runs in the `render` workflow and puts each logo with an `S:` source beside its original from svgl.app, with a score; with the `originals` input it draws the originals and their geometry.
 
 ## Add or change an icon
 
