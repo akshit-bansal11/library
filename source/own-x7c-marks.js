@@ -51,12 +51,12 @@
     ]);
   }
   {
-    const roll = s => s ? 'M16.5 7H2.25V19H16.5' : 'M16.5 7H4.75Q2.25 7 2.25 9.5V16.5Q2.25 19 4.75 19H16.5', end = C(16.5, 13, 6);
-    const straps = (s, b) => b ? 'M8 7H9.5V19H8Z' : 'M5.75 7H7V19H5.75ZM10 7H11.25V19H10Z';
+    const roll = s => s ? 'M16 7.25H2.25V18.75H16' : 'M16 7.25H4.75Q2.25 7.25 2.25 9.75V16.25Q2.25 18.75 4.75 18.75H16', end = C(16, 13, 5.75);
+    const straps = (s, b) => b ? 'M8 7.25H9.5V18.75H8Z' : 'M5.75 7.25H7V18.75H5.75ZM10 7.25H11.25V18.75H10Z';
     I('sleeping-bag', 'sleeping bag, camping, bedroll, rolled, sleep, outdoor, hiking, mat', [
       { line: roll, body: roll, solid: (s, b) => roll(s, b) + straps(s, b) },
-      { tone: 2, line: end, body: end, solid: end + C(16.5, 13, 2.25) },
-      { tone: 2, style: 'line', line: (s, b) => b ? 'M8.5 7V19' : 'M6.5 7V19M10.75 7V19' + C(16.5, 13, 2.25) },
+      { tone: 2, line: end, body: end, solid: end + C(16, 13, 2.25) },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M8.5 7.25V18.75' : 'M6.5 7.25V18.75M10.75 7.25V18.75' + C(16, 13, 2.25) },
       strong(straps)
     ]);
   }
