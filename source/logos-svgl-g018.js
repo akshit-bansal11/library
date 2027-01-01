@@ -42,11 +42,12 @@
   const foot = 'M10.2 22H18.4V18.4H12.3L6.6 18.4Z';
   icon({ name: 'dart', src: 'own', keys: 'dart, programming, language, google, flutter, development, logo', parts: [
     { style: 'line', line: 'M2.5 11.8L5.4 5.4L11.7 2.5Q13.5 2 14.4 2.9L21.5 10V18H18V21.5H10.2L2.8 14.2Q2.2 13 2.5 11.8ZM5.4 5.4L18 18', body: f3 },
-    { solid: f1, tone: 2, style: 'solid' },
-    { solid: f2, style: 'solid' },
-    { solid: f3, tone: 2, style: 'solid' },
-    { solid: f4, style: 'solid' },
-    { solid: foot, tone: 2, style: 'solid' }
+    { style: 'solid', tones: ['normal'], solid: 'M2.3 12L5.4 5.4L11.7 2.3Q13.5 1.8 14.4 2.7L22 10.3V18.4H18.4V22H10.2L2.7 14.5Q2 13.5 2.3 12ZM5.1 5.7L5.7 5.1L18.7 18.1L18.1 18.7ZM6.4 18H17V18.8H7.2ZM6.8 5.4H16.4L17.2 6.2H7.6Z' },
+    { solid: f1, tone: 2, style: 'solid', tones: ['duotone'] },
+    { solid: f2, style: 'solid', tones: ['duotone'] },
+    { solid: f3, tone: 2, style: 'solid', tones: ['duotone'] },
+    { solid: f4, style: 'solid', tones: ['duotone'] },
+    { solid: foot, tone: 2, style: 'solid', tones: ['duotone'] }
   ]});
 }
 
@@ -73,10 +74,7 @@
 {
   const d = 'M2 4H5C10 4 12.5 7.5 12.5 12S10 20 5 20H2V16H5C7.5 16 8.5 14.5 8.5 12S7.5 8 5 8H2Z';
   const three = 'M13 4H18Q22 4 22 8Q22 10.5 20.5 12Q22 13.5 22 16Q22 20 18 20H13Q15 18.5 16 16.5H17.5Q18.5 16.5 18.5 15.3Q18.5 14 17 14H15V10H17Q18.5 10 18.5 9Q18.5 7.5 17 7.5H16Q15 5.5 13 4Z';
-  icon({ name: 'd3', src: 'own', keys: 'd3, data, visualization, charts, javascript, web, logo', parts: [
-    { line: d, body: d, solid: d },
-    { tone: 2, line: three, body: three, solid: three }
-  ] });
+  
 }
 
 {
@@ -85,5 +83,14 @@
     { line: C(12,8.4,5.6), body: C(12,8.4,5.6), solid: C(12,8.4,6.4) + C(12,8.4,4.4) },
     { tone: 2, line: C(12,8.4,2), fill: C(12,8.4,2), solid: C(12,8.4,2.8) },
     { tone: 2, line: base, body: base, solid: base }
+  ] });
+}
+
+{
+  const d = 'M2 2.5H3.62A9.5 9.5 0 0 1 3.62 21.5H2V17.32H3.62A5.32 5.32 0 0 0 3.62 6.68H2Z';
+  const three = 'M9.57 2.5H16.25A5.79 5.79 0 0 1 20.7 12A5.79 5.79 0 0 1 16.25 21.5H9.57A11.2 11.2 0 0 0 13.48 17.33H16.25A1.62 1.62 0 0 0 16.25 14.1H14.63A11.2 11.2 0 0 0 14.63 9.93H16.25A1.62 1.62 0 0 0 16.25 6.7H13.48A11.2 11.2 0 0 0 9.57 2.53Z';
+  icon({ name: 'd3', src: 'own', keys: 'd3, data, visualization, charts, javascript, web, logo', parts: [
+    { line: d, body: d, solid: d },
+    { tone: 2, line: three, body: three, solid: three }
   ] });
 }

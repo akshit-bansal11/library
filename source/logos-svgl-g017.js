@@ -64,7 +64,7 @@
   icon({ name: 'chart-js', src: 'own', keys: 'chart, js, graph, waves, data, hexagon, plot, code', parts: [
     { line: hex, body: hex, solid: hex + inner, tone: 2 },
     { style: 'line', line: 'M4.5 14C5.5 11 6 9 7.5 9C10 9 10 15.5 12.5 15.5C15 15.5 15 11 17.5 11Q18.8 11 19.5 12' },
-    { style: 'solid', solid: w }
+    { style: 'solid', solid: w + 'M6.2 16.4C8.5 13 9.8 13.2 12 15.8C14 17.6 16 15.8 18.2 14V15.2C16 17.4 13.8 18.8 11.4 16.8C9.6 14.8 8.8 14.6 7 17Z' }
   ] });
 }
 

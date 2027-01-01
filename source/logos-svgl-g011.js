@@ -32,7 +32,7 @@
   const crown=[C(6.1,5.1,1.05),C(12,3.5,1.1),C(17.9,5.1,1.05),C(8.2,7.2,.76),C(10,6.6,.76),C(12,6.3,.76),C(14,6.6,.76),C(15.8,7.2,.76)].join('');
   const stalk='M6.1 6.1L5.4 8.2M12 4.6V6M17.9 6.1L18.6 8.2';
   icon({ name:'manifest', src:'own', keys: 'manifest, peacock, bird, ai, agent, head, feathers, logo', parts:[
-    { line:head, body:head, solid:head + beak + C(9,12.6,1.2) + C(15,12.6,1.2) },
+    { line:head, body:head, solid:head + beak + C(9,12.6,1.3) + C(15,12.6,1.3) + C(9,12.6,.55) + C(15,12.6,.55) },
     { line:eyes, body:eyes, solid:eyes, width:.65 },
     { line:stalk, solid:stalk, width:.65 },
     { tone:2, line:crown, body:crown, solid:crown },

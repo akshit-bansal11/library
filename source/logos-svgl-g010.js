@@ -16,7 +16,7 @@
     const handR = 'M18.7 13.25Q19.25 12.85 19.6 13.2Q20.05 13.65 19.55 14.25L17.2 17.2Q16.15 18.35 14.45 18.1Q13.25 17.9 12.75 17.05L14.4 14.9Q15.25 14.45 16 15.15L17.75 13.6Q18.25 13.15 18.7 13.25Z';
     icon({ name: 'hugging-face', src: 'own', keys: 'hugging face, smile, mascot, emoji, hands, expression, ai, logo', parts: [
       { body: C(11.9,11.56,8.21) },
-      { style: 'solid', tones: ['normal'], solid: C(11.9,11.56,8.21) + eyeL + eyeR + smile + handL + handR },
+      { style: 'solid', tones: ['normal'], solid: C(11.9,11.56,8.21) + eyeL + eyeR + smile + handL + handR + 'M4.37 12.62A7.6 7.6 0 1 1 19.43 12.62L18.83 12.54A7 7 0 1 0 4.97 12.54ZM10.6 13.9Q11.85 12.9 13.1 13.9Q11.85 14.4 10.6 13.9Z' },
       { style: 'solid', tones: ['duotone'], solid: face },
       { tone: 2, line: (s,b) => C(11.9,11.56,b ? 8.21 : 8.46), body: C(11.9,11.56,8.21) },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: rim },
