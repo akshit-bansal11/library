@@ -99,16 +99,17 @@
     const flip = d => ZOOKIT.mir(d);
     const body = ZOOKIT.E(12, 13, 3, 4);
     const claw = 'M6 7.25C3 7.5 2 5 2.5 2L4.75 4.5L6.25 1.75C8.5 3.5 8.5 6.25 6 7.25Z';
-    const arm = 'M10 9.75C9.5 8 8.5 7.25 6.5 7';
-    const legs = (s, b) => (b ? ['M9 11.75L6 10.75', 'M9.25 15.25L6.25 17.25'] : ['M9 11.25L6.5 10', 'M9 13.25L6 13.75', 'M9.25 15.25L6.75 17.5'])
+    const arm = 'M10 10.02C9.5 8 8.5 7.25 6 7.25';
+    const legs = (s, b) => (b ? ['M9.15 11.75L6.5 10.75', 'M9.52 15.25L7 17.25'] : ['M9.3 11.25L7 10', 'M9.01 13.25L7 13.75', 'M9.52 15.25L7 17.5'])
       .map(d => d + flip(d)).join('');
-    const ribs = [[[9.25, 11.75], [14.75, 11.75]], [[9.25, 14.5], [14.75, 14.5]]];
-    const tail = 'M12 17C12 21 16 22.5 18.5 21S21 18 20.5 15';
+    const ribs = [[[9.15, 11.75], [14.85, 11.75]], [[9.22, 14.5], [14.78, 14.5]]];
+    const grooves = [[[9.6, 11.75], [14.4, 11.75]], [[9.67, 14.5], [14.33, 14.5]]].map(l => slot(l, .9)).join('');
+    const tail = 'M12 17C12 21 16 22.5 18.5 21S21 18 20.5 15.5';
     const sting = 'M20.5 15.5C18.75 15.5 19 13 20.75 10.75C22.25 13 22.25 15.5 20.5 15.5Z';
     fig('scorpio-scorpion', 'scorpion, scorpio, sting, tail, zodiac, animal, figure, astrology', [
-      O(body, { solid: (s, b) => body + (b ? '' : ribs.map(l => slot(l, .9)).join('')) }),
+      O(body, { solid: (s, b) => body + (b ? '' : grooves) }),
       { line: (s, b) => b ? '' : ribs.map(([a, c]) => L(a, c)).join(''), tone: 2 },
-      { style: 'solid', solid: (s, b) => b ? '' : ribs.map(l => slot(l, .9)).join(''), tone: 2, tones: ['duotone'] },
+      { style: 'solid', solid: (s, b) => b ? '' : grooves, tone: 2, tones: ['duotone'] },
       ...[claw, flip(claw)].flatMap(d => [O(d, { tone: 2 }), { fill: (s, b) => b ? d : '', tone: 2 }]),
       S(arm + flip(arm), 1.800),
       S(legs, 1.300),
@@ -126,12 +127,12 @@
   }
   {
     const goat = 'M2 10.500L6.500 5.500Q8 4.500 9.500 5.500Q10.500 9 13 10.500C17 11 16.500 17 18.250 18C19.750 19 20 15 19.250 11.500L16.500 8.500Q18.750 8 19.750 9.500Q20.250 7 22 6.500Q22.750 9 21 11.250C22.500 16.500 22 21.500 18 21.500C14.500 21.500 14.500 18.500 12 17.750C10 17.250 8.500 17 8 15.500Q7 13 7.500 10.500L4.500 12.500Q2.500 13 2 10.500Z';
-    const horn = 'M7.500 5C8 1.500 13.500 1.500 15 6';
+    const horn = 'M7.500 5.060C8 1.500 13.500 1.500 15 6';
     fig('capricorn-sea-goat', 'sea, goat, capricorn, tail, zodiac, animal, figure, astrology', [
       O(goat, { cuts: [hole(6.5, 8.500, 1)] }), eye(6.500, 8.500),
-      S(horn, 1.800), S((s, b) => b ? '' : 'M9.250 5.500C10 4 12 4.250 12.750 7.500', 1.600),
+      S(horn, 1.800), S((s, b) => b ? '' : 'M9.250 5.350C10 4 12 4.250 12.750 7.500', 1.600),
       S('M4.500 12.500L4.250 14.500', 1.600),
-      S('M11 17.500L10.500 22', 1.800), S('M8.500 16L4.750 17L5.500 20.500', 1.800)
+      S('M11 17.500L10.500 22', 1.800), S('M8.500 16.350L4.750 17L5.500 20.500', 1.800)
     ]);
   }
   {
@@ -139,11 +140,11 @@
     const tip = d => ZOOKIT.rot(d, -135, 0, 0);
     const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 14, y + 9]);
     const jug = move('M-3 -10L3 -10L1.800 -8.500L1.800 -6C5 -5 6 -2 5.500 0.500C5 4 2.500 7 0 7C-2.500 7 -5 4 -5.500 0.500C-6 -2 -5 -5 -1.800 -6L-1.800 -8.500Z');
-    const handle = 'M1.800 -8C5 -8.500 6 -6 4.250 -4.500';
+    const handle = 'M1.800 -8C5 -8.500 6 -6 4.110 -4.630';
     const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
       O(jug), S(grips, 1.600),
-      S('M4.750 18.500C2.500 19.500 5 20.500 3 22M8.500 17.500C7 19 10 20 8 22', 1.800)
+      S('M5.860 15C3.500 15.500 5 18 3 19S3 21 3 22M7.980 17.150C6.500 18.500 9 20 7 22', 1.800)
     ]);
   }
   {

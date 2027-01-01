@@ -17,7 +17,7 @@
     { holes: [Q([[8.75, 7.75], [11, 7.75], [11, 10], [7.3, 10]], .5), Q([[12.75, 7.75], [14.5, 7.75], [16.2, 10], [12.75, 10]], .5), ...more] });
   /* Inner lines: in bold only the ones that still leave room, so that the body does not fill up. */
   const lines = (all, bold = '') => draw((sharp, heavy) => { const g = heavy ? bold : all; return typeof g === 'function' ? g(sharp, heavy) : g; });
-  const glass = lines('M5.5 10.5H18.25M11.75 6V10.5', 'M5.5 10.5H18.25');
+  const glass = lines('M5.4 10.5H18.4M11.75 6V10.5', 'M5.4 10.5H18.4');
 
   add('car', 'car, automobile, vehicle, sedan, drive, auto, transport', saloon(), glass);
   add('taxi', 'taxi, cab, ride, hire, car, fare, transport',
@@ -43,7 +43,7 @@
   add('truck', 'truck, lorry, cargo, freight, haul, delivery, transport',
     veh([[2.25, 17], [2.25, 4.75], [13.75, 4.75], [13.75, 8.5], [18.5, 8.5], [21.75, 13], [21.75, 17]],
       { rad: 1, holes: [box(13.25, 8.5, 14.5, 15), Q([[16, 10.25], [17.75, 10.25], [19.5, 12.75], [16, 12.75]], .5)] }),
-    lines('M13.75 8.5V15.5M16.5 12.75H21', 'M13.75 8.5V15'));
+    lines('M13.75 8.5V15.13M16.5 12.75H21', 'M13.75 8.5V15'));
   const panes = [[4, 7.5], [9, 12.25], [13.75, 17], [18.5, 20.25]].map(([a, b]) => B(a, 7.75, b, 10.5, .5));
   add('bus', 'bus, coach, public transport, transit, commute, vehicle',
     veh([[2.25, 17], [2.25, 5.5], [21.75, 5.5], [21.75, 17]], { rad: 2.5, holes: panes }),
@@ -92,7 +92,11 @@
       }),
       S((s, b) => b ? '' : 'M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7),
       [[[6.25, 16], [9, 9.5]], [[6.25, 16], [11.5, 16]], [[9, 9.5], [11.5, 16]], [[9, 9.5], [15.25, 9.5]], [[15.25, 9.5], [11.5, 16]],
-        [[14.25, 6], [17.75, 16]], [[9, 9.5], [8.75, 7.5]], [[7.25, 7.25], [10.75, 7.25]], [[14.25, 6], [17, 6]]].map(l => heavy(slot(l, 1.75))));
+        [[14.25, 6], [17.75, 16]], [[9, 9.5], [8.75, 7.5]], [[7.25, 7.25], [10.75, 7.25]], [[14.25, 6], [17, 6]]].map(([a, c]) => {
+        const len = Math.hypot(c[0] - a[0], c[1] - a[1]), x = (a[1] - c[1]) / len * .875, y = (c[0] - a[0]) / len * .875;
+        return [heavy(P([[a[0] + x, a[1] + y], [c[0] + x, c[1] + y], [c[0] - x, c[1] - y], [a[0] - x, a[1] - y]])),
+          [a, c].map(([u, v]) => ({ fill: (s, b) => b && !s ? C(u, v, .875) : '', tone: 2 }))];
+      }));
   }
   add('motorcycle', 'motorcycle, motorbike, bike, ride, two wheeler, biker, vehicle',
     wheel(5.5, 16.25, 3.25, 2), wheel(18.5, 16.25, 3.25, 2),

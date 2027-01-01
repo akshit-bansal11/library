@@ -104,15 +104,23 @@
     /* A coil seen from a little above: three stacked rings, twist marks in front and one loose end. */
     const coil = 'M2.5 8C2.5 5.8 6.3 4 11 4S19.5 5.8 19.5 8V16C19.5 18.2 15.7 20 11 20S2.5 18.2 2.5 16Z';
     const front = y => `M2.5 ${y}C2.5 ${y + 2.2} 6.3 ${y + 4} 11 ${y + 4}S19.5 ${y + 2.2} 19.5 ${y}`;
-    const groove = y => slot([...bend([2.5, y], [2.5, y + 2.2], [6.3, y + 4], [11, y + 4]),
-      ...bend([11, y + 4], [15.7, y + 4], [19.5, y + 2.2], [19.5, y]).slice(1)], .9);
     const hole = ZOOKIT.E(11, 8, 4.25, 1.5);
-    const marks = [[[6.5, 14.5], [8, 12.5]], [[13.5, 15], [15, 13]], [[6.5, 18.5], [8, 16.5]], [[13.5, 19], [15, 17]]];
-    const twist = (s, b) => (b ? [] : marks).map(([a, c]) => slot([a, c], .9)).join('');
+    /* Height of a ring's front edge at x. Each twist mark runs from one front edge to the next. */
+    const edge = (x, y) => {
+      const half = x <= 11 ? [[2.5, y], [2.5, y + 2.2], [6.3, y + 4], [11, y + 4]] : [[11, y + 4], [15.7, y + 4], [19.5, y + 2.2], [19.5, y]];
+      const pts = bend(...half), i = pts.findIndex((p, k) => k && p[0] >= x), [a, c] = [pts[i - 1], pts[i]];
+      return n(a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0]));
+    };
+    const marks = [[6, 8], [13.5, 8], [6, 12], [13.5, 12]].map(([x, y]) => [x, n(x + 1.8), y]);
+    /* In solid the mark's ends lie on the edges of the grooves, so that they join as one cut. */
+    const twist = (s, b) => (b ? [] : marks).map(([x, X, y]) => P([[x - .4, edge(x - .4, y + 4) - .45], [X - .4, edge(X - .4, y) + .45],
+      [X + .4, edge(X + .4, y) + .45], [x + .4, edge(x + .4, y + 4) - .45]])).join('');
+    const out = 'M1.75 8C1.75 5.4 5.9 3.25 11 3.25S20.25 5.4 20.25 8V16C20.25 18.6 16.1 20.75 11 20.75S1.75 18.6 1.75 16Z';
+    const ring = y => slot([...bend([1.75, y], [1.75, y + 2.2], [6, y + 4.1], [11, y + 4.1]), ...bend([11, y + 4.1], [16, y + 4.1], [20.25, y + 2.2], [20.25, y]).slice(1)], .9);
     add('rope', 'rope, coil, cord, cable, knot, climbing, tie, twine',
-      shape(coil, [hole, groove(8), groove(12), twist]), draw(hole), draw(front(8) + front(12)),
-      draw((s, b) => b ? '' : marks.map(([a, c]) => L(a, c)).join('')),
-      S('M18.5 17.5C19 20 20.5 21.25 22 21', 2, 2.5));
+      { line: coil, body: coil, solid: join(out, hole, ring(8), ring(12), twist) }, draw(hole), draw(front(8) + front(12)),
+      draw((s, b) => b ? '' : marks.map(([x, X, y]) => L([x, edge(x, y + 4)], [X, edge(X, y)])).join('')),
+      S('M18.55 17.83C19 20 20.5 21.25 22 21', 2, 2.5));
   }
   }
   add('hook', 'hook, crane hook, hang, lift, catch, grab, rigging',

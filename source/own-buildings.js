@@ -298,13 +298,11 @@ const X5 = (() => {
     /* One carousel horse in a jump, facing right, on its pole. */
     const horse = 'M14.5 10.5C15 8 16.5 6 18.5 6L19 4.25L20 6.25L22 9.5Q21.75 11.25 20.25 10.75L18.25 9.75C17.75 11.5 18.5 13 17.5 14.5' +
       'L21.25 15L21.75 19H19.75L19.25 17L15.5 16.5C13 17.25 11 17.25 9 16.25L7.25 17.75L6.75 21.25H4.75L5 16.75L6 14.5C5 12.5 5.5 11 7.5 10.5C9.5 10 12 11.5 14.5 10.5Z';
-    const saddle = 'M9.5 11Q9.75 14 12 14T14.25 10.75';
-    const groove = slot([[9.5, 11], [10, 13], [11, 13.75], [12.75, 13.75], [13.75, 12.75], [14.25, 10.75]], 1);
+    const saddle = 'M9.5 10.47Q9.75 14 12 14T14.25 10.55';
+    const groove = slot([[9.55, 10.97], [10, 13], [11, 13.75], [12.75, 13.75], [13.75, 12.75], [14.2, 11.05]], 1);
     add('carousel-ride', 'carousel, merry go round, fair, amusement park, ride, funfair, horse',
-      { line: horse, body: horse, solid: join(horse, (s, b) => b ? '' : groove), tone: 2 }, { style: 'solid', solid: horse, width: 1, tone: 2, tones: ['normal'] },
-      { style: 'solid', solid: horse, tone: 2, tones: ['duotone'] },
-      draw((s, b) => b ? '' : saddle),
-      S('M7.25 10.75C4.5 10 2.5 12 2.5 16', 2, 2), S('M12 4V10.5M12 17.25V22', 1, 2), dot(12, 3, 1.5, 1));
+      { line: horse, body: horse, solid: join(horse, (s, b) => b ? '' : groove), tone: 2 },       draw((s, b) => b ? '' : saddle),
+      S('M7.5 10.5C4.5 10 2.5 12 2.5 16', 2, 2), S('M12 4.5V10.82M12 17.05V22', 1, 2), dot(12, 3, 1.5, 1));
   }
 
 }

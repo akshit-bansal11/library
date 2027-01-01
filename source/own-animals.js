@@ -438,17 +438,17 @@ const ZOOKIT = (() => {
   });
   {
     /* side view on a branch, facing left; the tail is a true spiral hanging behind */
-    const E2 = E(7, 11, 2.2);
+    const E2 = E(8, 11.25, 1.8);
     const spiral = turns => Array.from({ length: turns * 16 + 1 }, (_, i) => {
       const t = i / (turns * 16), a = (-90 + turns * 360 * t) * Math.PI / 180, r = 4 - (turns > 1 ? 3 : 2.5) * t;
-      return `${i ? 'L' : 'M'}${+(18.25 + r * Math.cos(a)).toFixed(2)} ${+(17.5 + r * Math.sin(a)).toFixed(2)}`;
+      return `${i ? 'L' : 'M'}${+(18.25 + r * Math.cos(a)).toFixed(2)} ${+(18.2 + r * Math.sin(a)).toFixed(2)}`;
     }).join('');
     const body = 'M2 13L4.750 9.500C5.500 6.500 7.500 5 9.250 5.500C10.750 6 11 7.500 11.250 8.750C15 7 20 8.500 20 12C20 13.500 19 14 17.500 14.500Q16.500 15.500 15 15.500L9 15.500C6 15.500 3 15 2 13Z';
-    const legs = ['M8.500 15.500L7 19.500L8.750 21', 'M13.500 15.500L14.500 19.500L12.750 21'];
+    const legs = ['M8.500 15.500L7.500 19.500L9 21', 'M13 15.500L12 19.500L13.500 21'];
     draw('chameleon', 'chameleon, lizard, reptile, camouflage, colour, tropical, wild, animal', {
-      b: body, h: [E2], d: [[7, 11, .9]],
-      o: [spiral(1.5), ...legs, 'M2 19.500L13 19.500'],
-      fat: { h: [], d: [[7, 11, 1.4]], o: [spiral(1), ...legs, 'M2 19.500L13 19.500'] }
+      b: body, h: [E2], d: [[8, 11.25, .7]],
+      o: [spiral(1.5), ...legs, 'M2 19.500L13.500 19.500'],
+      fat: { h: [], d: [[8, 11.25, 1.3]], o: [spiral(1), ...legs, 'M2 19.500L13.500 19.500'] }
     });
   }
   draw('skunk', 'skunk, stink, smell, spray, stripe, wild, animal, black and white', {
