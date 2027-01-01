@@ -1210,3 +1210,27 @@ astronaut|Space|O
 ufo|Space|O
 moon-rover|Space|O
 radio-telescope|Space|O
+zodiac-aries|Zodiac signs|O
+zodiac-taurus|Zodiac signs|O
+zodiac-gemini|Zodiac signs|O
+zodiac-cancer|Zodiac signs|O
+zodiac-leo|Zodiac signs|O
+zodiac-virgo|Zodiac signs|O
+zodiac-libra|Zodiac signs|O
+zodiac-scorpio|Zodiac signs|O
+zodiac-sagittarius|Zodiac signs|O
+zodiac-capricorn|Zodiac signs|O
+zodiac-aquarius|Zodiac signs|O
+zodiac-pisces|Zodiac signs|O
+aries-ram|Zodiac signs|O
+taurus-bull|Zodiac signs|O
+gemini-twins|Zodiac signs|O
+cancer-crab|Zodiac signs|O
+leo-lion|Zodiac signs|O
+virgo-maiden|Zodiac signs|O
+libra-scales|Zodiac signs|O
+scorpio-scorpion|Zodiac signs|O
+sagittarius-archer|Zodiac signs|O
+capricorn-sea-goat|Zodiac signs|O
+aquarius-water-bearer|Zodiac signs|O
+pisces-fish|Zodiac signs|O
