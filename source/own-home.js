@@ -139,7 +139,7 @@
     poly([[8, 11.25], [12.75, 16], [9.25, 21], [2.75, 14.75]], .75), draw('M9.5 14L5.75 18'), S('M8.5 15.5L7 17', 2, 1.3));
   add('mop', 'mop, floor cleaning, clean, wet, wipe, housework, janitor',
     S('M12 2V13'), R(8.5, 12.5, 15.5, 15.5, .75, [], 2),
-    shape('M8 15.5H16C19 16.5 19.5 19 19.75 20.5L17.5 19.25L15.75 21L14 19.25L12 21L10 19.25L8.25 21L6.5 19.25L3.5 20.5C4.5 19 5 16.5 8 15.5Z'));
+    shape('M8 15.5H16C19 16.5 19.5 19 19.75 20.5L17.5 19.25L15.75 21L14 19.25L12 21L10 19.25L8.25 21L6.5 19.25L4 20.5C4.75 19 5 16.5 8 15.5Z'));
   add('bucket', 'bucket, pail, water, cleaning, container, mop, wash',
     shape('M4 9H20L18 21.25H6Z'), R(3, 8, 21, 10.5, 1, [], 2), S('M5 8C5 1 19 1 19 8', 2, 1.75));
   add('spray-bottle', 'spray bottle, spray, cleaner, disinfectant, mist, cleaning, sanitiser',
