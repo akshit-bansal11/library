@@ -514,3 +514,40 @@ hacker-news|Social and media logos|S:screenshot-075942
 peerlist|Social and media logos|S:screenshot-075942
 uneed|Social and media logos|S:screenshot-075942
 reddit|Social and media logos|S:screenshot-075942
+ahooks|Code logos|S:ahooks.svg
+algolia|Code logos|S:algolia.svg
+amp|Code logos|S:amp.svg
+ant-design|Code logos|S:ant-design-dark-theme.svg
+ark-ui|Code logos|S:ark-ui.svg
+astro|Code logos|S:astro-icon-light.svg
+reddit|Social and media logos|S:screenshot-075942
+affinity-photo|Work and system logos|S:affinity_photo.svg
+affinity-publisher|Work and system logos|S:affinity_publisher.svg
+ahrefs|Work and system logos|S:ahrefs.svg
+airbnb|Work and system logos|S:airbnb.svg
+alacritty|Work and system logos|S:alacritty.svg
+aliexpress|Work and system logos|S:aliexpress-icon.svg
+makehuman|Design logos|S:screenshot-210101
+poly-haven|Design logos|S:screenshot-210101
+amazon-q|AI logos|S:amazon-q.svg
+amux-ai|AI logos|S:amux-ai-light.svg
+basewell|AI logos|S:basewell.svg
+buildship|AI logos|S:buildship.svg
+cerebras|AI logos|S:cerebras-dark.svg
+claude-code|AI logos|S:claude-code.svg
+arc-dev|Social and media logos|S:arc.svg
+carrd|Social and media logos|S:carrd.svg
+daily-dev|Social and media logos|S:daily-dev-ligth.svg
+developer-student-club|Social and media logos|S:gdsc.svg
+devto|Social and media logos|S:devto-light.svg
+dribbble|Social and media logos|S:dribbble.svg
+acrobat-reader|Adobe logos|S:acrobat-reader.svg
+adobe|Adobe logos|S:adobe.svg
+adobe-aero|Adobe logos|S:aero.svg
+adobe-fonts|Adobe logos|S:fonts.svg
+adobe-stock|Adobe logos|S:stock.svg
+after-effects|Adobe logos|S:after-effects.svg
+animate|Adobe logos|S:animate.svg
+audition|Adobe logos|S:audition.svg
+behance|Adobe logos|S:behance.svg
+bridge|Adobe logos|S:bridge.svg
