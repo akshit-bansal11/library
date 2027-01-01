@@ -14,10 +14,11 @@
       for (let u = 0; u < 4; u++) for (let v = 0; u + v < 4; v++) segs.push(L(pt(u + 1, v), pt(u, v + 1)));
       return segs.join('');
     };
+    const cell = (...p) => P(p.map(q => q.map((c, i) => (p[0][i] + p[1][i] + p[2][i]) / 3 * .45 + c * .55)));
     const voids = () => {
       const cells = [];
-      for (let v = 0; v <= 3; v++) for (let u = 0; u + v < 4; u++) cells.push(P([pt(u, v), pt(u, v + 1), pt(u + 1, v)]));
-      for (let v = 0; v <= 2; v++) for (let u = 0; u + v < 3; u++) cells.push(P([pt(u + 1, v), pt(u + 1, v + 1), pt(u, v + 1)]));
+      for (let v = 0; v <= 3; v++) for (let u = 0; u + v < 4; u++) cells.push(cell(pt(u, v), pt(u, v + 1), pt(u + 1, v)));
+      for (let v = 0; v <= 2; v++) for (let u = 0; u + v < 3; u++) cells.push(cell(pt(u + 1, v), pt(u + 1, v + 1), pt(u, v + 1)));
       return cells.join('');
     };
     const wire = (s, b) => b ? mesh(s, b) : mesh(s, b);

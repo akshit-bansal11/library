@@ -50,6 +50,8 @@
     const out = 'M3.65 4.2C3.75 3.35 4.35 2.75 5.15 2.75C5.45 2.75 5.7 2.85 5.95 3L19.5 10.65C20.1 11 20.35 11.45 20.35 11.95C20.35 12.5 20.05 13 19.5 13.3L5.9 21.05C5.65 21.2 5.4 21.25 5.15 21.25C4.35 21.25 3.65 20.6 3.65 19.75Z';
     add('google-play', 'google, play, store, android, apps, download, games, triangle',
       { line: out, body: out }, { line: 'M3.9 3.4L15.8 15.6M3.9 20.6L15.8 8.4', tone: 2 },
-      { style: 'solid', solid: left }, { style: 'solid', solid: tip }, { style: 'solid', solid: top, tone: 2 }, { style: 'solid', solid: low, tone: 2 });
+      ...[[left], [tip], [top, 2], [low, 2]].map(([solid, tone]) => ({ style: 'solid', tones: ['duotone'], solid, tone })),
+      /* One strength: the four facets stand apart. */
+      { style: 'solid', tones: ['normal'], solid: 'M3 3.4L10.2 12L3 20.6ZM4.4 2.4Q5.3 1.8 6.3 2.4L15 7.3L11.5 10.9ZM4.4 21.6L11.5 13.1L15 16.7L6.3 21.6Q5.3 22.2 4.4 21.6ZM16.4 8.1L20 10.1Q22 12 20 13.9L16.4 15.9L12.7 12Z' });
   }
 }

@@ -49,9 +49,11 @@
     const inner = 'M2 3.38H5.95L12 13.72L18 3.38H22L12 20.63Z';
     const core = 'M5.95 3.38H9.65L12 7.38L14.3 3.38H18L12 13.78Z';
     icon({ name: 'vue', src: 'own', keys: 'vue, javascript, framework, frontend, v, web, code, interface', parts: [
-      ...shape((s, b) => outer, outer),
+      { line: outer, body: outer, tone: 1 },
+      { solid: outer, tones: ['duotone'] },
       ...shape((s, b) => inner, inner, 2),
-      ...shape((s, b) => core, core, 2)
+      { line: core, body: core },
+      { solid: 'M7.2 3.38H9.65L12 7.38L14.3 3.38H16.8L12 11.65Z' }
     ] });
   }
 

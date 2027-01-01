@@ -41,8 +41,9 @@
   const eye = 'M5.1 9.1C6 8.5 7.1 8.8 7.4 9.7C7.7 10.6 7 11.5 6.1 11.5C5 11.5 4.5 9.9 5.1 9.1Z M8.4 13.4L9.4 12.7L10 14.8L8.8 15.4Z M15.3 10.2C15.4 9.3 16.1 8.7 16.9 9C17.8 9.3 17.7 10.6 16.8 10.9C16 11.2 15.3 10.8 15.3 10.2Z M18 12.5C18.7 12 19.6 12.7 19.4 13.4C19.1 14.2 18.2 14.1 18 13.5Z';
   const bolt = 'M15.3 4.9L20.3 3.6L18 6.4L20.1 6.5L16.2 9.1L17.1 6.8L14.4 6.9Z';
   icon({ name: 'rsbuild', src: 'own', keys: 'rsbuild, mascot, animal, crab, builder, bolt, logo', parts: [
-    { line: body, body, solid: body, tone: 1 },
-    { tone: 2, line: eye, fill: eye, solid: eye },
+    { line: body, body, solid: body + eye, tone: 1 },
+    { tone: 2, line: eye, fill: eye, solid: eye, tones: ['duotone'] },
+    { tone: 2, line: eye, fill: eye, tones: ['normal'] },
     { tone: 2, line: bolt, fill: bolt, solid: bolt },
     { line: 'M8.1 16.2L6 18.2M9.8 17.1L8.4 19.4M15.2 16.8L16.7 19M17 15.9L19 17.5', fill: 'M8.1 16.2L6 18.2L7.1 18.9L9 17ZM9.8 17.1L8.4 19.4L9.5 19.7L11 17.5ZM15.2 16.8L16.7 19L17.6 18.3L16.1 16.2ZM17 15.9L19 17.5L19.6 16.5L17.8 15Z', solid: 'M8.1 16.2L6 18.2L7.1 18.9L9 17ZM9.8 17.1L8.4 19.4L9.5 19.7L11 17.5ZM15.2 16.8L16.7 19L17.6 18.3L16.1 16.2ZM17 15.9L19 17.5L19.6 16.5L17.8 15Z', tone: 2 }
   ] });
@@ -52,8 +53,9 @@
   const eyes = 'M4.7 9.4C5.7 8.3 7 8.7 7.4 9.8C7.7 10.7 7 11.5 6 11.5C4.9 11.5 4.3 10.3 4.7 9.4Z M8 12.9C8.7 11.8 9.9 12 10.2 12.9C10.4 13.7 9.5 14.3 8.7 14.1C8 14 7.7 13.4 8 12.9Z M15 9.9C15.3 8.9 16.5 8.7 17 9.5C17.5 10.4 16.8 11.2 15.9 11.1C15.2 11.1 14.8 10.5 15 9.9Z M18 12.1C18.6 11.6 19.5 12.1 19.4 12.8C19.3 13.5 18.5 13.7 18.1 13.2Z';
   const bolt = 'M15.3 4.9L20.3 3.6L18 6.4L20.1 6.5L16.2 9.1L17.1 6.8L14.4 6.9Z';
   icon({ name: 'rspack', src: 'own', keys: 'rspack, mascot, animal, crab, pack, bolt, logo', parts: [
-    { line: body, body, solid: body, tone: 1 },
-    { tone: 2, line: eyes, fill: eyes, solid: eyes },
+    { line: body, body, solid: body + eyes, tone: 1 },
+    { tone: 2, line: eyes, fill: eyes, solid: eyes, tones: ['duotone'] },
+    { tone: 2, line: eyes, fill: eyes, tones: ['normal'] },
     { tone: 2, line: bolt, fill: bolt, solid: bolt },
     { line: 'M8.1 16.2L6 18.2M9.8 17.1L8.4 19.4M15.2 16.8L16.7 19M17 15.9L19 17.5', fill: 'M8.1 16.2L6 18.2L7.1 18.9L9 17ZM9.8 17.1L8.4 19.4L9.5 19.7L11 17.5ZM15.2 16.8L16.7 19L17.6 18.3L16.1 16.2ZM17 15.9L19 17.5L19.6 16.5L17.8 15Z', solid: 'M8.1 16.2L6 18.2L7.1 18.9L9 17ZM9.8 17.1L8.4 19.4L9.5 19.7L11 17.5ZM15.2 16.8L16.7 19L17.6 18.3L16.1 16.2ZM17 15.9L19 17.5L19.6 16.5L17.8 15Z', tone: 2 }
   ] });
