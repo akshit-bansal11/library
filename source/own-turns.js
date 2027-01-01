@@ -170,9 +170,9 @@
     ['scroll-vertical', 90, both(5.5, 3.25, .7), 5, true, 'up, down, vertical']
   ]) {
     const hole = outline(shape, angle);
-    /* Bold gets the wider head, so that its inside stays open. */
+    /* Bold gets the smaller head, so that it stays clear of the mouse. */
     const mark = (sharp, bold) => {
-      const a = bold ? 3.25 : 2.75, tip = t => [[t - Math.sign(t) * a, -a], [t, 0], [t - Math.sign(t) * a, a]];
+      const a = bold ? 2.25 : 2.75, tip = t => [[t - Math.sign(t) * a, -a], [t, 0], [t - Math.sign(t) * a, a]];
       return place([[[-length, 0], [length, 0]], tip(length), ...(two ? [tip(-length)] : [])], angle).map(l => L(...l)).join('');
     };
     add(name, `scroll, mouse, wheel, swipe, navigate, ${words}`,
