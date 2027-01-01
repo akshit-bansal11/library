@@ -641,6 +641,231 @@ beans|Vegetables|O
 artichoke|Vegetables|O
 leek|Vegetables|O
 okra|Vegetables|O
+dog-face|Animals: pets and farm|O
+cat-face|Animals: pets and farm|O
+dog|Animals: pets and farm|O
+cat|Animals: pets and farm|O
+hamster|Animals: pets and farm|O
+mouse-animal|Animals: pets and farm|O
+guinea-pig|Animals: pets and farm|O
+horse|Animals: pets and farm|O
+pony-head|Animals: pets and farm|O
+cow|Animals: pets and farm|O
+bull|Animals: pets and farm|O
+pig|Animals: pets and farm|O
+sheep|Animals: pets and farm|O
+goat|Animals: pets and farm|O
+donkey|Animals: pets and farm|O
+chicken|Animals: pets and farm|O
+rooster|Animals: pets and farm|O
+chick|Animals: pets and farm|O
+duck|Animals: pets and farm|O
+goose|Animals: pets and farm|O
+turkey|Animals: pets and farm|O
+paw|Animals: pets and farm|O
+bone|Animals: pets and farm|O
+cheeseburger|Food|O
+hot-dog|Food|O
+pizza|Food|O
+pizza-slice|Food|O
+fries|Food|O
+sandwich|Food|O
+taco|Food|O
+burrito|Food|O
+wrap|Food|O
+sushi|Food|O
+sushi-roll|Food|O
+ramen|Food|O
+noodles|Food|O
+rice-bowl|Food|O
+dumpling|Food|O
+curry|Food|O
+samosa|Food|O
+dosa|Food|O
+soup|Food|O
+salad|Food|O
+pasta|Food|O
+lasagna|Food|O
+steak|Food|O
+meat-bone|Food|O
+chicken-leg|Food|O
+bacon|Food|O
+sausage|Food|O
+fish-plate|Food|O
+egg-fried|Food|O
+egg-boiled|Food|O
+cheese|Food|O
+butter|Food|O
+bread|Food|O
+bread-slice|Food|O
+toast-bread|Food|O
+baguette|Food|O
+croissant|Food|O
+bagel|Food|O
+pretzel|Food|O
+pancakes|Food|O
+waffle|Food|O
+cereal|Food|O
+honey|Food|O
+jam|Food|O
+ketchup|Food|O
+salt|Food|O
+pepper-mill|Food|O
+popcorn|Food|O
+chips|Food|O
+nuts|Food|O
+peanut|Food|O
+lion|Animals: wild|O
+tiger|Animals: wild|O
+leopard|Animals: wild|O
+elephant|Animals: wild|O
+rhino|Animals: wild|O
+hippo|Animals: wild|O
+giraffe|Animals: wild|O
+zebra|Animals: wild|O
+monkey|Animals: wild|O
+gorilla|Animals: wild|O
+bear|Animals: wild|O
+panda|Animals: wild|O
+polar-bear|Animals: wild|O
+koala|Animals: wild|O
+fox|Animals: wild|O
+wolf|Animals: wild|O
+deer|Animals: wild|O
+moose|Animals: wild|O
+camel|Animals: wild|O
+llama|Animals: wild|O
+kangaroo|Animals: wild|O
+sloth|Animals: wild|O
+otter|Animals: wild|O
+beaver|Animals: wild|O
+raccoon|Animals: wild|O
+squirrel|Animals: wild|O
+hedgehog|Animals: wild|O
+bat|Animals: wild|O
+snake|Animals: wild|O
+lizard|Animals: wild|O
+crocodile|Animals: wild|O
+chameleon|Animals: wild|O
+frog|Animals: wild|O
+dinosaur|Animals: wild|O
+cake|Sweets and drinks|O
+cake-slice|Sweets and drinks|O
+cupcake|Sweets and drinks|O
+muffin|Sweets and drinks|O
+donut|Sweets and drinks|O
+cookie|Sweets and drinks|O
+pie|Sweets and drinks|O
+chocolate|Sweets and drinks|O
+candy|Sweets and drinks|O
+lollipop|Sweets and drinks|O
+ice-cream-cone|Sweets and drinks|O
+ice-cream-cup|Sweets and drinks|O
+popsicle|Sweets and drinks|O
+pudding|Sweets and drinks|O
+macaron|Sweets and drinks|O
+birthday-cake|Sweets and drinks|O
+coffee-cup|Sweets and drinks|O
+coffee-to-go|Sweets and drinks|O
+tea-cup|Sweets and drinks|O
+teapot|Sweets and drinks|O
+glass-water|Sweets and drinks|O
+bottle-water|Sweets and drinks|O
+milk|Sweets and drinks|O
+milk-carton|Sweets and drinks|O
+juice|Sweets and drinks|O
+smoothie|Sweets and drinks|O
+soda-can|Sweets and drinks|O
+soda-cup|Sweets and drinks|O
+lemonade|Sweets and drinks|O
+milkshake|Sweets and drinks|O
+coconut-drink|Sweets and drinks|O
+beer|Sweets and drinks|O
+beer-bottle|Sweets and drinks|O
+wine-glass|Sweets and drinks|O
+wine-bottle|Sweets and drinks|O
+cocktail|Sweets and drinks|O
+martini|Sweets and drinks|O
+champagne|Sweets and drinks|O
+whisky|Sweets and drinks|O
+baby-bottle|Sweets and drinks|O
+fork|Kitchen|O
+knife|Kitchen|O
+spoon|Kitchen|O
+fork-knife|Kitchen|O
+chopsticks|Kitchen|O
+plate|Kitchen|O
+bowl|Kitchen|O
+mug|Kitchen|O
+pot|Kitchen|O
+pan|Kitchen|O
+kettle|Kitchen|O
+whisk|Kitchen|O
+spatula|Kitchen|O
+ladle|Kitchen|O
+rolling-pin|Kitchen|O
+cutting-board|Kitchen|O
+chef-hat|Kitchen|O
+apron|Kitchen|O
+oven|Kitchen|O
+oven-mitt|Kitchen|O
+stove|Kitchen|O
+microwave|Kitchen|O
+toaster|Kitchen|O
+blender-kitchen|Kitchen|O
+fridge|Kitchen|O
+dishwasher|Kitchen|O
+grater|Kitchen|O
+peeler|Kitchen|O
+corkscrew|Kitchen|O
+bottle-opener|Kitchen|O
+jar|Kitchen|O
+grill|Kitchen|O
+bird|Animals: birds, sea and insects|O
+sparrow|Animals: birds, sea and insects|O
+pigeon|Animals: birds, sea and insects|O
+parrot|Animals: birds, sea and insects|O
+owl|Animals: birds, sea and insects|O
+eagle|Animals: birds, sea and insects|O
+penguin|Animals: birds, sea and insects|O
+flamingo|Animals: birds, sea and insects|O
+peacock-bird|Animals: birds, sea and insects|O
+swan|Animals: birds, sea and insects|O
+toucan|Animals: birds, sea and insects|O
+ostrich|Animals: birds, sea and insects|O
+nest|Animals: birds, sea and insects|O
+egg|Animals: birds, sea and insects|O
+fish|Animals: birds, sea and insects|O
+goldfish|Animals: birds, sea and insects|O
+shark|Animals: birds, sea and insects|O
+whale|Animals: birds, sea and insects|O
+dolphin|Animals: birds, sea and insects|O
+octopus|Animals: birds, sea and insects|O
+squid|Animals: birds, sea and insects|O
+jellyfish|Animals: birds, sea and insects|O
+seahorse|Animals: birds, sea and insects|O
+starfish|Animals: birds, sea and insects|O
+crab|Animals: birds, sea and insects|O
+lobster|Animals: birds, sea and insects|O
+shrimp|Animals: birds, sea and insects|O
+shell|Animals: birds, sea and insects|O
+clam|Animals: birds, sea and insects|O
+coral|Animals: birds, sea and insects|O
+seal|Animals: birds, sea and insects|O
+butterfly|Animals: birds, sea and insects|O
+bee|Animals: birds, sea and insects|O
+ladybug|Animals: birds, sea and insects|O
+ant|Animals: birds, sea and insects|O
+spider|Animals: birds, sea and insects|O
+spider-web|Animals: birds, sea and insects|O
+dragonfly|Animals: birds, sea and insects|O
+mosquito|Animals: birds, sea and insects|O
+housefly|Animals: birds, sea and insects|O
+beetle|Animals: birds, sea and insects|O
+caterpillar|Animals: birds, sea and insects|O
+worm|Animals: birds, sea and insects|O
+scorpion|Animals: birds, sea and insects|O
+grasshopper|Animals: birds, sea and insects|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
