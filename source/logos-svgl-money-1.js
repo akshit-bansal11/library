@@ -145,4 +145,69 @@
       ]
     });
   }
+
+  { /* dingocoin: a coin rim around the upright-eared Dingo head */
+    const rim = (s, b) => C(12, 12, b ? 9 : 9.35);
+    const ring = C(12, 12, 10) + hole(12, 12, 8.7);
+    const head = 'M5.55 9.35L4.77 3.26Q4.67 2.54 5.28 2.93L9.15 5.52Q12 4.63 14.78 5.6L18.64 2.82Q19.13 2.46 19.04 3.18L18.18 9.28Q19.1 10.7 18.59 12.62C18.13 14.54 16.61 16.37 14.64 17.34L12.36 20.18Q12.02 20.61 11.61 20.22L9.52 18.45C7.12 17.45 5.56 15.29 5.22 12.67Z';
+    const muzzle = 'M9.11 12.12C9.65 11.56 10.48 11.25 11.36 11.32L12.16 11.42L13.09 11.19C14.16 11.02 15.15 11.46 15.67 12.19L15.17 14.42C14.48 15.51 13.36 16.2 12.2 16.25C10.86 16.14 9.8 15.33 9.28 14.18Z';
+    const eyes = C(8.84, 9.3, .48) + C(15.05, 9.3, .48);
+    const nose = C(12.27, 12.18, .62);
+    const chest = 'M8.7 16.96Q10.4 17.9 12.07 17.92Q13.74 17.82 15.42 16.91L14.18 19.14L12.23 20.38L10.14 19.05Z';
+    icon({
+      name: 'dingocoin', src: 'own', keys: 'dingocoin, dingo, dog, coin, cryptocurrency, crypto, currency, finance, logo',
+      parts: [
+        { tone: 1, line: rim, body: rim, solid: ring },
+        { tone: 1, line: head, body: head, solid: head },
+        { tone: 2, line: muzzle, fill: muzzle, solid: muzzle },
+        { tone: 2, line: (s, b) => b ? '' : eyes, fill: (s, b) => b ? eyes : '', solid: eyes },
+        { tone: 1, line: (s, b) => b ? '' : nose, fill: (s, b) => b ? nose : '', solid: nose },
+        { tone: 2, line: chest, fill: chest, solid: chest }
+      ]
+    });
+  }
+
+  { /* dodo-payments: the side-facing dodo silhouette and its eye */
+    const bird = 'M19.72 11.53C18.69 9.16 15.92 9.25 14.15 9.45C13.75 9.49 13.55 9.36 13.37 9.04C12.14 7.12 9.95 6.15 7.91 6.67C7.11 6.47 6.01 6.55 5.13 7.04L6.07 7.37C5.57 7.56 5.22 7.87 5 8.2L5.82 8.42C4.35 10.56 5.7 13.61 7.12 15.74L8.94 18.72L13.58 18.72C12.8 17.38 12.02 15.65 12.29 14.57C12.38 14.23 12.62 14.08 13.02 14.08C14.39 14.04 16.54 13.75 17.99 14.62C18.47 14.9 18.8 15.3 19.02 15.83C19.14 16.11 19.34 16.05 19.45 15.78C19.91 14.61 20.19 12.8 19.72 11.53Z';
+    const eye = C(10.39, 10.13, .72);
+    icon({
+      name: 'dodo-payments', src: 'own', keys: 'dodo payments, dodo, bird, payment, checkout, commerce, finance, logo',
+      parts: [
+        { tone: 1, line: bird, body: bird, solid: bird },
+        { tone: 2, line: (s, b) => b ? '' : eye, fill: (s, b) => b ? eye : '', solid: eye }
+      ]
+    });
+  }
+
+  { /* dogecoin: the letter D and its short crossbar on a coin */
+    const coin = (s, b) => C(12, 12, b ? 9 : 9.35);
+    const D = 'M8.62 5.19H13.1C17.07 5.19 19.12 7.61 19.12 12C19.12 16.39 17.07 18.81 13.1 18.81H8.62V13.11H6.12V10.89H8.62ZM10.84 8.12V15.88H12.88C15.44 15.88 16.47 14.82 16.47 12C16.47 9.18 15.44 8.12 12.88 8.12Z';
+    icon({
+      name: 'dogecoin', src: 'own', keys: 'dogecoin, doge, letter d, coin, cryptocurrency, crypto, currency, finance, logo',
+      parts: [
+        { tone: 1, line: coin, body: coin, solid: C(12, 12, 10) },
+        { tone: 2, line: (s, b) => b ? 'M8.62 5.19H13.1C17.07 5.19 19.12 7.61 19.12 12C19.12 16.39 17.07 18.81 13.1 18.81H8.62V13.11H6.12V10.89H8.62Z' : D, fill: (s, b) => b ? D : '', solid: D }
+      ]
+    });
+  }
+
+  { /* ethereum: the split upper and lower facets of the ether diamond on a coin */
+    const coin = (s, b) => C(12, 12, b ? 9 : 9.35);
+    const facets = [
+      [[12.33, 4], [7.33, 12.15], [12.33, 9.91]],
+      [[12.33, 4], [12.33, 9.91], [17.33, 12.15]],
+      [[7.33, 12.15], [12.33, 9.91], [12.33, 15.05]],
+      [[12.33, 9.91], [17.33, 12.15], [12.33, 15.05]],
+      [[7.33, 13.08], [12.33, 15.98], [12.33, 20]],
+      [[12.33, 15.98], [17.33, 13.08], [12.33, 20]]
+    ];
+    const facet = pts => poly(pts);
+    icon({
+      name: 'ethereum', src: 'own', keys: 'ethereum, ether, eth, diamond, blockchain, cryptocurrency, crypto, coin, logo',
+      parts: [
+        { tone: 1, line: coin, body: coin, solid: C(12, 12, 10) },
+        ...facets.map((pts, i) => ({ tone: i % 2 ? 2 : 1, line: facet(pts), body: facet(pts), solid: facet(pts) }))
+      ]
+    });
+  }
 }

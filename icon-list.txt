@@ -521,3 +521,7 @@ binance|Money and shop logos|S:binance.svg
 bitcoin|Money and shop logos|S:btc.svg
 chainlink|Money and shop logos|S:link.svg
 coinbase|Money and shop logos|S:coinbase.svg
+dingocoin|Money and shop logos|S:dingocoin.svg
+dodo-payments|Money and shop logos|S:dodo-payments.svg
+dogecoin|Money and shop logos|S:doge.svg
+ethereum|Money and shop logos|S:eth.svg
