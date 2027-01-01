@@ -2387,3 +2387,162 @@ swing|Sports and games|O
 toy-blocks|Sports and games|O
 joystick|Sports and games|O
 arcade|Sports and games|O
+heart-shape|Maths, shapes and signs|O
+cross|Maths, shapes and signs|O
+asterisk|Maths, shapes and signs|O
+at-sign|Maths, shapes and signs|O
+ampersand|Maths, shapes and signs|O
+question|Maths, shapes and signs|O
+question-circle|Maths, shapes and signs|O
+exclamation|Maths, shapes and signs|O
+copyright|Maths, shapes and signs|O
+registered|Maths, shapes and signs|O
+trademark|Maths, shapes and signs|O
+paragraph|Maths, shapes and signs|O
+section|Maths, shapes and signs|O
+quote|Maths, shapes and signs|O
+quote-close|Maths, shapes and signs|O
+number-one|Maths, shapes and signs|O
+number-two|Maths, shapes and signs|O
+number-three|Maths, shapes and signs|O
+number-four|Maths, shapes and signs|O
+number-five|Maths, shapes and signs|O
+number-six|Maths, shapes and signs|O
+number-seven|Maths, shapes and signs|O
+number-eight|Maths, shapes and signs|O
+number-nine|Maths, shapes and signs|O
+number-zero|Maths, shapes and signs|O
+male|Maths, shapes and signs|O
+female|Maths, shapes and signs|O
+peace|Maths, shapes and signs|O
+yin-yang|Maths, shapes and signs|O
+recycle|Maths, shapes and signs|O
+biohazard|Maths, shapes and signs|O
+radioactive|Maths, shapes and signs|O
+poison|Maths, shapes and signs|O
+high-voltage|Maths, shapes and signs|O
+flammable|Maths, shapes and signs|O
+no-smoking|Maths, shapes and signs|O
+smoking|Maths, shapes and signs|O
+wifi-off|Maths, shapes and signs|O
+airplane-mode|Maths, shapes and signs|O
+accessibility|Maths, shapes and signs|O
+om|Maths, shapes and signs|O
+cross-christian|Maths, shapes and signs|O
+crescent-star|Maths, shapes and signs|O
+star-of-david|Maths, shapes and signs|O
+dharma-wheel|Maths, shapes and signs|O
+lock-open|Security, weapons-free safety|O
+lock-combination|Security, weapons-free safety|O
+padlock-key|Security, weapons-free safety|O
+key-card|Security, weapons-free safety|O
+shield-x|Security, weapons-free safety|O
+shield-alert|Security, weapons-free safety|O
+shield-user|Security, weapons-free safety|O
+fingerprint-scan|Security, weapons-free safety|O
+iris-scan|Security, weapons-free safety|O
+security-camera|Security, weapons-free safety|O
+alarm-siren|Security, weapons-free safety|O
+fire-extinguisher|Security, weapons-free safety|O
+fire-alarm|Security, weapons-free safety|O
+smoke-detector|Security, weapons-free safety|O
+emergency-exit|Security, weapons-free safety|O
+life-buoy|Security, weapons-free safety|O
+life-jacket|Security, weapons-free safety|O
+safety-vest|Security, weapons-free safety|O
+handcuffs|Security, weapons-free safety|O
+gavel|Security, weapons-free safety|O
+firewall|Security, weapons-free safety|O
+two-factor|Security, weapons-free safety|O
+bug-shield|Security, weapons-free safety|O
+incognito|Security, weapons-free safety|O
+spy|Security, weapons-free safety|O
+atom-science|Science and technology|O
+molecule|Science and technology|O
+beaker|Science and technology|O
+lab-burner|Science and technology|O
+gyroscope|Science and technology|O
+solar-panel|Science and technology|O
+wind-turbine|Science and technology|O
+nuclear-plant|Science and technology|O
+battery-half|Science and technology|O
+battery-low|Science and technology|O
+battery-full|Science and technology|O
+battery-warning|Science and technology|O
+circuit|Science and technology|O
+chip|Science and technology|O
+memory-card|Science and technology|O
+sd-card|Science and technology|O
+usb-stick|Science and technology|O
+floppy-disk|Science and technology|O
+cd|Science and technology|O
+server|Science and technology|O
+server-rack|Science and technology|O
+router|Science and technology|O
+modem|Science and technology|O
+antenna|Science and technology|O
+ethernet|Science and technology|O
+hdmi|Science and technology|O
+sim-card|Science and technology|O
+smartwatch|Science and technology|O
+tablet|Science and technology|O
+e-reader|Science and technology|O
+vr-headset|Science and technology|O
+smart-home|Science and technology|O
+smart-speaker|Science and technology|O
+smart-plug|Science and technology|O
+light-switch|Science and technology|O
+remote-control|Science and technology|O
+printer-3d|Science and technology|O
+robot-arm|Science and technology|O
+nfc|Science and technology|O
+airdrop-waves|Science and technology|O
+gps|Science and technology|O
+cloud-check|Science and technology|O
+cloud-off|Science and technology|O
+cloud-download|Science and technology|O
+cloud-upload|Science and technology|O
+api|Science and technology|O
+webhook|Science and technology|O
+git-commit|Science and technology|O
+git-merge|Science and technology|O
+git-pull-request|Science and technology|O
+git-fork|Science and technology|O
+party-popper|Events and travel|O
+party-hat|Events and travel|O
+fireworks|Events and travel|O
+firework-rocket|Events and travel|O
+diya|Events and travel|O
+rangoli|Events and travel|O
+christmas-tree|Events and travel|O
+santa-hat|Events and travel|O
+ornament|Events and travel|O
+candy-cane|Events and travel|O
+stocking|Events and travel|O
+wreath|Events and travel|O
+easter-egg|Events and travel|O
+pumpkin-face|Events and travel|O
+menorah|Events and travel|O
+kaaba|Events and travel|O
+lantern-sky|Events and travel|O
+balloon-heart|Events and travel|O
+wedding-rings|Events and travel|O
+invitation|Events and travel|O
+passport|Events and travel|O
+visa|Events and travel|O
+boarding-pass|Events and travel|O
+luggage-cart|Events and travel|O
+luggage-tag|Events and travel|O
+globe-route|Events and travel|O
+signpost|Events and travel|O
+map-pin|Events and travel|O
+map-pins|Events and travel|O
+binoculars|Events and travel|O
+sleeping-bag|Events and travel|O
+tent-camping|Events and travel|O
+hammock|Events and travel|O
+sun-lounger|Events and travel|O
+beach-umbrella|Events and travel|O
+sunscreen|Events and travel|O
+snorkel|Events and travel|O
+camera-travel|Events and travel|O

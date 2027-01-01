@@ -15,17 +15,6 @@
       T('M17.75 3.75L20.25 6.25M19 5L21 3', 2)
     ]);
   }
-  {
-    const body = s => P([[10.5, 10.25], [9.5, 6.5, 1], [7, 10.25, 1.5], [4, 12.5, 2.5], [2.25, 17, 2], [7, 21.75, 2], [11.5, 20, 2.5], [13.75, 17, 1.5], [17.5, 14.5, 1], [13.75, 13.5]], s ? 0 : 2);
-    const pickups = 'M6 14.25L9.75 18M8.25 12L12 15.75';
-    I('electric-guitar', 'electric guitar, rock, strings, music, instrument, solo, band, amp', [
-      B(body, 'M5.25 14.9L6.65 13.5L10.5 17.35L9.1 18.75Z'),
-      { tone: 2, style: 'line', line: 'M6.25 14.5L9.5 17.75' },
-      { tone: 2, style: 'solid', tones: ['duotone'], solid: 'M5.25 14.9L6.65 13.5L10.5 17.35L9.1 18.75Z' },
-      T('M12.25 11.75L19 5', 2.4),
-      T('M18 2.75L21.25 6M19 5L19.75 4.25', 2.4)
-    ]);
-  }
   const fiddle = (dx, top, bot) => {
     const y = t => n(top + (bot - top) * t), x = v => n(12 + v * dx);
     return `M12 ${y(0)}C${x(3.5)} ${y(0)} ${x(4.5)} ${y(.17)} ${x(3.5)} ${y(.3)}Q${x(2)} ${y(.43)} ${x(3.75)} ${y(.54)}C${x(7)} ${y(.7)} ${x(5.5)} ${y(1)} 12 ${y(1)}C${x(-5.5)} ${y(1)} ${x(-7)} ${y(.7)} ${x(-3.75)} ${y(.54)}Q${x(-2)} ${y(.43)} ${x(-3.5)} ${y(.3)}C${x(-4.5)} ${y(.17)} ${x(-3.5)} ${y(0)} 12 ${y(0)}Z`;
@@ -38,26 +27,6 @@
       T(C(12, 2.75, .75), 1.5),
       { tone: 2, style: 'line', line: 'M12 10V19M10 16.25H14' },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: box(11.25, 10, 12.75, 14.5) + bridge }
-    ]);
-  }
-  {
-    const body = fiddle(1.3, 6, 19.5);
-    const fholes = 'M8.25 14V16.75H9.6V14ZM14.4 14V16.75H15.75V14Z';
-    I('cello', 'cello, violoncello, strings, orchestra, classical, bass, instrument, music', [
-      B(body, fholes),
-      T('M12 6V3M10 3H14', 2),
-      T('M12 19.5V22.25', 1.8),
-      { tone: 2, style: 'line', line: 'M12 9V17M8.75 14.25V16.25M15.25 14.25V16.25' },
-      { tone: 2, style: 'solid', tones: ['duotone'], solid: fholes + box(11.4, 9, 12.6, 17) }
-    ]);
-  }
-  {
-    const frame = 'M4 2.75C7 2.75 8.5 5.5 12 7C15 8.25 17.5 7 20 4.75L20.75 7L13 21.25H4Z';
-    const inside = 'M6.75 7.5C9.5 10 13.5 11.25 16.75 10L11.5 18.5H6.75Z';
-    I('harp', 'harp, strings, orchestra, classical, angel, celtic, instrument, music', [
-      { line: frame, body: frame, solid: frame + inside },
-      { tone: 2, style: 'line', line: 'M8.25 9V18M11.5 10.5V17.5' },
-      { tone: 2, style: 'solid', solid: 'M8 8.5H9.25V19H8ZM11 10H12.25V19H11Z' }
     ]);
   }
   {

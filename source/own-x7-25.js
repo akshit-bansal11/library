@@ -66,13 +66,4 @@
       T('M13 5L20.5 12.5', 1.8)
     ]);
   }
-  {
-    const lever = s => P([[3, 6], [20, 2.75], [20.75, 6.25], [3.75, 9.5]], s ? 0 : 1.25);
-    const body = R(4.5, 11.5, 19.5, 17.5, 1.5), dots = C(9, 14.5, 1.4) + C(15, 14.5, 1.4);
-    I('hole-punch', 'hole punch, puncher, perforator, paper, binder, desk, office, stationery', [
-      B(body, dots), ...H(dots, '', dots),
-      F(lever),
-      T('M3 21H21M18 7V11.5', 2.4)
-    ]);
-  }
 }

@@ -41,10 +41,15 @@
     ln('M8.5 8.5Q10.5 6.5 12 8.5M12 8.5Q14 6.5 15.5 9M9.5 11Q12 9.5 14 11.25'),
     body('M4 9C2 14 4.5 20 11 21.5C10.75 17 8.5 13.5 4 9Z', { tone: 2, grow: .8 }), body('M20 9C22 14 19.5 20 13 21.5C13.25 17 15.5 13.5 20 9Z', { tone: 2, grow: .8 }), stem('M12 15V21.5', 2.5));
   {
-    const left = bend([4.5, 6], [12.5, 6], [16.5, 12.5], [14.5, 21.25]), right = bend([19.5, 6], [15, 6.5], [11.5, 8.5], [10, 11]);
-    const veins = 'M14.5 20.5Q10 15.5 3.5 15M9.75 16.25Q9.25 13 7 11';
+    /* A round head with one big outer leaf folded back on each side. */
+    const head = 'M6.5 10.5C7 6 9 3.5 12 3.5C15 3.5 17 6 17.5 10.5C17.5 15.5 15.5 19.5 12 21.5C8.5 19.5 6.5 15.5 6.5 10.5Z';
+    const leaves = 'M12 21.5C6 21.5 2 17 2.5 10Q1.75 7.5 3.75 8Q5.75 8.5 6.5 10.5C6.5 15.5 8.5 19.5 12 21.5ZM12 21.5C18 21.5 22 17 21.5 10Q22.25 7.5 20.25 8Q18.25 8.5 17.5 10.5C17.5 15.5 15.5 19.5 12 21.5Z';
+    const apart = 'M11 22C5.5 21.5 2 17 2.5 10Q1.75 7.5 3.75 8Q5 8.5 5.4 10C5.4 15.5 7.5 20 11 22ZM13 22C18.5 21.5 22 17 21.5 10Q22.25 7.5 20.25 8Q19 8.5 18.6 10C18.6 15.5 16.5 20 13 22Z';
+    const veins = 'M11.45 22V15.9L9 12.7L9.9 12L11.45 14V8H12.55V11.3L14.1 9.1L15 9.8L12.55 13.3V22Z';
     nat('cabbage', 'cabbage, vegetable, green, coleslaw, kimchi, leafy, brassica, food',
-      carved(C(12, 12, 9.5), [left, right]), ln((s, b) => b ? '' : veins));
+      { line: head, body: head, solid: head, cuts: [{ d: veins }] },
+      { style: 'line', line: leaves, body: leaves, tone: 2 }, { style: 'solid', solid: apart, tone: 2 },
+      ln((s, b) => 'M12 21.5V8' + (b ? 'M12 14.5L9.5 11.25' : 'M12 14.5L9.5 11.25M12 12.75L14.5 9.5')));
   }
   nat('lettuce', 'lettuce, salad, greens, vegetable, leaf, romaine, healthy, food',
     body(bumps([[10, 21.5], [5, 17], [3.5, 11.5], [5.5, 6.5], [9, 3], [15, 3], [18.5, 6.5], [20.5, 11.5], [19, 17], [14, 21.5]], .62), { holes: 'M11.25 20L11.5 7H12.5L12.75 20Z', grow: .8 }),

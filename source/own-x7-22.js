@@ -6,38 +6,11 @@
   const T = (d, w = 2.2) => ({ tone: 2, line: d, solid: d, width: w });
   const D = d => [{ tone: 2, style: 'line', fill: d }, { tone: 2, style: 'solid', tones: ['duotone'], solid: d }];
   {
-    const gourd = C(7.5, 16.5, 5.25), rose = C(7.5, 16.5, 1.5), top = C(17.5, 11, 2.75);
-    I('sitar', 'sitar, indian, strings, raga, gourd, classical, instrument, music', [
-      B(gourd, rose), ...D(rose), B(top),
-      T('M11.25 12.75L20.5 3.5', 3.25),
-      T('M13 7.5L15 9.5M15.75 4.75L17.75 6.75M19.25 2.25L21.75 4.75', 1.8)
-    ]);
-  }
-  {
     const bell = 'M4.25 17.5C6 16 6.25 14.25 6.25 11C6.25 7.25 8.75 4.75 12 4.75C15.25 4.75 17.75 7.25 17.75 11C17.75 14.25 18 16 19.75 17.5Z';
     I('bell-instrument', 'bell, handbell, chime, ring, clapper, brass, instrument, music', [
       B(bell),
       T('M9.5 4.75C9.5 1.5 14.5 1.5 14.5 4.75', 2),
       T('M10 20.25C10.5 22 13.5 22 14 20.25', 2.2)
-    ]);
-  }
-  {
-    const bar = (x, h) => s => box(x, n(12 - h), x + 3.5, n(12 + h), s ? 0 : 1.25);
-    const t = (x, h) => ({ tone: 2, line: bar(x, h), body: bar(x, h), solid: bar(x, h) });
-    I('xylophone', 'xylophone, glockenspiel, marimba, bars, mallet, percussion, instrument, music', [
-      B(bar(2.25, 9.75)), t(7.6, 8.25), B(bar(12.9, 6.75)), t(18.25, 5.25),
-      T('M5.75 5.5L7.6 5.8M11.1 6.4L12.9 6.7M16.4 7.3L18.25 7.6M5.75 18.5L7.6 18.2M11.1 17.6L12.9 17.3M16.4 16.7L18.25 16.4', 1.8)
-    ]);
-  }
-  {
-    const a = 'M3.4 3.9C5.6 1.7 9.1 2.1 10.4 4.3C11.7 6.6 11.2 10.4 9.2 11.6C7.2 12.8 3.9 11 2.8 8.5C2.1 6.8 2.2 5.1 3.4 3.9Z';
-    const b = 'M20.6 3.9C18.4 1.7 14.9 2.1 13.6 4.3C12.3 6.6 12.8 10.4 14.8 11.6C16.8 12.8 20.1 11 21.2 8.5C21.9 6.8 21.8 5.1 20.6 3.9Z';
-    const dots = C(5.5, 6, 1) + C(8, 8.5, 1), dots2 = C(18.5, 6, 1) + C(16, 8.5, 1);
-    I('maracas', 'maracas, shakers, rumba, percussion, latin, rattle, instrument, music', [
-      B(a, dots),
-      { tone: 2, line: b, body: b, solid: b + dots2 },
-      { tone: 2, style: 'line', fill: dots + dots2 },
-      T('M9 11.5L14.25 21M15 11.5L9.75 21', 2.4)
     ]);
   }
   const head = (x, y) => `M${n(x - 3.4)} ${n(y + 1)}a3.5 2.75 -22 1 0 6.8 -2a3.5 2.75 -22 1 0 -6.8 2Z`;

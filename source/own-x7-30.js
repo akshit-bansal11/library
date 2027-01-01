@@ -9,14 +9,6 @@
   const R = (x, y, X, Y, r = 2) => s => box(x, y, X, Y, s ? 0 : r);
   const oval = (x, y, a, b) => `M${n(x - a)} ${y}a${a} ${b} 0 1 0 ${n(2 * a)} 0a${a} ${b} 0 1 0 ${n(-2 * a)} 0Z`;
   {
-    const a = C(9, 9, 6.25), b = C(15, 15, 6.25), one = 'M8 6.5H10V12H8.75V8H8Z';
-    I('coins', 'coins, money, cash, change, savings, currency, payment, tokens', [
-      { line: b, body: b, solid: 'M16.86 8.25A7 7 0 1 1 8.25 16.86A7.9 7.9 0 0 0 16.86 8.25Z' }, { tone: 2, line: a, body: a, solid: C(9, 9, 7) + 'M8 5.75H10V12.25H8.75V7.25H8Z' },
-      { tone: 2, style: 'line', line: 'M9 6.5V11.5' },
-      T('M14.5 13L16 12.5V18', 1.6)
-    ]);
-  }
-  {
     const stack = (x, X, y) => {
       const rx = (X - x) / 2, cx = x + rx;
       let d = `M${x} ${y}V20A${rx} 1.75 0 0 0 ${X} 20V${y}`;
