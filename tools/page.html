@@ -288,7 +288,7 @@ tr.cat span{left:var(--s4)}
 <p class="sr" role="status" id="plive"></p>
 </dialog>
 </div>
-<div id="licence" popover><p>Some icons are redrawn from Lucide (ISC License; parts from Feather, MIT License).</p><pre><!--LICENSE--></pre><button class="btn" type="button" popovertarget="licence" popovertargetaction="hide">Close</button></div>
+<div id="licence" popover><p>The library is under the MIT License, © 2026 akshit-bansal11. Some icons are redrawn from Lucide (ISC License; parts from Feather, MIT License). Logos and names belong to their owners.</p><pre><!--LICENSE--></pre><button class="btn" type="button" popovertarget="licence" popovertargetaction="hide">Close</button></div>
 <p class="sr" role="status" id="live"></p>
 <script>
 'use strict';
@@ -847,13 +847,13 @@ async function selftest(only) {
   const art = svgText => { const e = document.createElement('span'); e.innerHTML = svgText; return e.innerHTML; };
   const names_ = list => list.map(e => ICONS[e.dataset.i].name).sort().join();
 
-  check(tiles().length === ICONS.length && ICONS.length === 497, 'tiles ' + tiles().length);
+  check(tiles().length === ICONS.length && ICONS.length === 503, 'tiles ' + tiles().length);
   const brandTiles = tiles().filter(t => t.querySelector('.pill')), brandRows = iconRows().filter(t => t.querySelector('.pill'));
   check(brandTiles.length === 156 && brandRows.length === 156 && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
   const branded = n => !!tileOf(byName.get(n)).querySelector('.pill');
   check(branded('github') && !branded('database') && !branded('edgepad'), 'which are brand');
   check(tileOf(byName.get('github')).getAttribute('aria-label') === 'github, brand', 'brand accessible name');
-  check(count('general') === 329 && count('brand') === 156 && count('mine') === 12 && count('all') === 497, 'type counts');
+  check(count('general') === 335 && count('brand') === 156 && count('mine') === 12 && count('all') === 503, 'type counts');
   for (const f of FILTERS) {
     click(nav(f));
     check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);

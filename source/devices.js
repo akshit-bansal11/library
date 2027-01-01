@@ -88,6 +88,27 @@
     });
   }
   {
+    const scr = rc(2, 3, 22, 17, 2.5);
+    const sheen = s => S([[6, 13.5], [11, 6.5]], 2.25)(s) + S([[10, 13.5], [13, 9.3]], 1)(s);
+    const stem = s => L([12, s ? 17 : 18], [12, 20.5]);
+    icon({
+      name: 'monitor-plain', does: 'The screen lights and a sheen runs across it, then it rests', src: 'own',
+      keys: 'screen, display, second screen, computer, external display, blank screen, desktop, monitor',
+      act: 900,
+      parts: [
+        shell(scr, [{ extra: true, d: sheen, move: 'sheen' }]),
+        { tone: 3, line: L([12, 17], [12, 20.5]), solid: stem, width: 2 },
+        bar(L([7.5, 21], [16.5, 21])),
+        { extra: true, style: 'line', move: 'light', fill: rc(4.75, 5.75, 19.25, 14.25, 1) },
+        { extra: true, tone: 2, style: 'line', move: 'sheen', line: L([6, 13.5], [11, 6.5]) + L([10, 13.5], [13, 9.3]) }
+      ],
+      moves: {
+        sheen: [[0, hid], [60, { o: 0, x: -1.5 }], [140, { o: 1 }, 'io'], [560, { o: 1, x: 6 }], [640, { o: 0, x: 6.5 }], [900, hid]],
+        light: [[0, hid], [200, hid, 'out'], [420, { o: .22 }], [640, { o: .22 }, 'io'], [860, hid], [900, hid]]
+      }
+    });
+  }
+  {
     const front = rc(8.5, 9.5, 22, 19.5, 2);
     const back = pl([[5.5, 14.5], [2, 14.5], [2, 4.5], [16, 4.5], [16, 7]], 2);
     icon({
@@ -307,6 +328,29 @@
     });
   }
   {
+    const body = s => s ? 'M6 8.5H18V17.5H6Z' : 'M6 8.5H18V13A4.5 4.5 0 0 1 13.5 17.5H10.5A4.5 4.5 0 0 1 6 13Z';
+    const prong = x => s => P([[x - 1.25, 2.25], [x + 1.25, 2.25], [x + 1.25, 8.5, 0], [x - 1.25, 8.5, 0]], s ? 0 : 1.25);
+    const cord = s => P([[10.75, 17.5, 0], [13.25, 17.5, 0], [13.25, 22], [10.75, 22]], s ? 0 : 1.25);
+    icon({
+      name: 'plug-upright', does: 'The prongs push up into the socket and a small pulse runs down the cable', src: 'Lucide plug, redrawn',
+      keys: 'plug, connect, integration, driver, add-on, power cord, extension, app link',
+      act: 800,
+      parts: [
+        { move: 'push', parts: [
+          shell(body),
+          ...[9, 15].map(x => ({ tone: 2, line: L([x, 3], [x, 8.5]), solid: prong(x) }))
+        ] },
+        { tone: 3, move: 'cord', pivot: [12, 21.5], line: L([12, 17.5], [12, 21.5]), solid: cord },
+        { extra: true, tone: 2, move: 'pulse', fill: dot(12, 18.5, 1.9) }
+      ],
+      moves: {
+        push: [[0, {}, 'io'], [140, { y: .75 }, 'in'], [260, { y: -1 }], [430, { y: -1 }, 'io'], [560, {}], [800, {}]],
+        cord: [[0, {}, 'io'], [140, { sy: .8125 }, 'in'], [260, { sy: 1.25 }], [430, { sy: 1.25 }, 'io'], [560, {}], [800, {}]],
+        pulse: [[0, hid], [300, { o: 0, y: .5 }], [340, { o: 1, y: .8 }], [560, { o: 1, y: 3 }], [630, { o: 0, y: 3 }], [800, hid]]
+      }
+    });
+  }
+  {
     const a = 'M10 13.5A4.5 4.5 0 0 0 16.8 14L19.8 11A4.5 4.5 0 0 0 13.4 4.6L11.7 6.3', b = 'M14 10.5A4.5 4.5 0 0 0 7.2 10L4.2 13A4.5 4.5 0 0 0 10.6 19.4L12.3 17.7';
     icon({
       name: 'link', does: 'The two links slide together and lock', src: 'Lucide link, redrawn',
@@ -351,6 +395,21 @@
       ],
       moves: Object.fromEntries(['d', 'a1', 'a2', 'a3'].map((m, i) => [m,
         [[0, {}], [40, { o: .15 }], [70 + i * 90, { o: .15 }, 'out'], [130 + i * 90, {}], [500, {}]]]))
+    });
+  }
+  {
+    const ring = C(12, 12, 9.5);
+    const dots = [7.25, 12, 16.75].map((x, i) => {
+      const m = { move: 'd' + i, pivot: [x, 12] }, cut = dot(x, 12, 1.6);
+      return { cut: { d: cut, ...m }, leaves: [{ tone: 2, style: 'line', fill: dot(x, 12, 1.35), ...m }, { tone: 2, tones: DUO, solid: cut, ...m }] };
+    });
+    const seek = t => [[0, {}, 'io'], [100, { o: .2 }], [t, { o: .2 }, 'out'], [t + 90, { s: 1.45 }, 'io'], [t + 220, {}], [900, {}]];
+    icon({
+      name: 'device-other', does: 'The three dots light up one after another, as if searching', src: 'own',
+      keys: 'other device, unknown device, gadget, accessory, peripheral, connected, searching, misc',
+      act: 900,
+      parts: framed(ring, dots),
+      moves: { d0: seek(200), d1: seek(380), d2: seek(560) }
     });
   }
   {
@@ -540,6 +599,27 @@
     });
   }
 
+  {
+    const body = rc(5, 2, 19, 22, 3);
+    const acut = pl([[10.75, 5.75], [13.25, 5.75], [13.25, 10], [16, 10], [12, 15], [8, 10], [10.75, 10]], .5, true);
+    const hcut = S([[9.5, 18.5], [14.5, 18.5]], 1.75);
+    const drop = { move: 'drop' }, give = { move: 'give', pivot: [12, 18.5] };
+    icon({
+      name: 'phone-receive', does: 'The arrow drops into the phone and the home bar gives under it', src: 'own',
+      keys: 'save to phone, send to phone, receive, incoming, transfer, import, smartphone, download',
+      act: 800,
+      parts: [
+        shell(body, [{ d: acut, ...drop }, { d: hcut, ...give }]),
+        { tone: 2, line: L([12, 6.5], [12, 14]), ...drop }, { tone: 2, line: pl([[8.75, 11], [12, 14.25], [15.25, 11]], .75), ...drop },
+        { tone: 2, tones: DUO, solid: acut, ...drop },
+        { tone: 3, line: L([10, 18.5], [14, 18.5]), ...give }, { tone: 3, tones: DUO, solid: hcut, ...give }
+      ],
+      moves: {
+        drop: [[0, {}, 'in'], [140, { y: 2.5, o: 0 }], [141, { y: -1.5, o: 0 }, 'out'], [260, { y: -1.5 }, 'in'], [400, { y: 1.25 }, 'io'], [520, { y: -.4 }, 'io'], [620, {}], [800, {}]],
+        give: [[0, {}], [370, {}, 'out'], [440, { y: 1, sx: .8 }, 'io'], [560, { y: -.3, sx: 1.1 }, 'io'], [660, {}], [800, {}]]
+      }
+    });
+  }
   /* D. Controls */
   {
     const pan = (x, move) => {
@@ -696,6 +776,33 @@
         away: [[0, {}], [40, {}, 'io'], [220, { x: -1, s: .75, o: .25 }], [380, { x: -1, s: .75, o: .25 }, 'io'], [490, {}], [500, {}]],
         shut: [[0, {}, 'out'], [90, { y: -2.5, r: 20 }], [210, { y: -2.5, r: 20 }, 'in'], [290, { y: .5 }, 'io'], [370, {}], [500, {}]],
         jolt: [[0, {}], [280, {}, 'out'], [320, { y: .5 }, 'io'], [410, {}], [500, {}]]
+      }
+    });
+  }
+  {
+    const open = pl([[10.5, 14.5], [3, 14.5], [3, 4], [18.5, 4], [18.5, 7.25]], 1.5);
+    const face = pl([[3, 4], [18.5, 4], [18.5, 8.5], [12, 8.5], [12, 14.5], [3, 14.5]], 1, true);
+    const full = pl([[2.5, 3.5], [19, 3.5], [19, 8.75], [13, 8.75], [13, 15], [2.5, 15]], 1.25, true);
+    const key = S([[18, 17.25], [18, 19.5]], 1.75);
+    const sh = 'M15.75 15V13.25a2.25 2.25 0 0 1 4.5 0V15';
+    icon({
+      name: 'laptop-lock', does: 'The shackle snaps shut, and the laptop screen dims and comes back', src: 'own',
+      keys: 'lock computer, lock pc, laptop, secure, screen lock, privacy, auto lock, padlock',
+      act: 900,
+      parts: [
+        { move: 'dim', line: open, body: face, solid: full },
+        bar(L([2, 18.5], [10.5, 18.5]), { tone: 3 }),
+        bar(sh, { move: 'snap' }, 2.25),
+        { move: 'jolt', parts: [
+          shell(rc(14, 15, 22, 21.5, 1.5), [{ d: key }], { tone: 2 }),
+          { tone: 2, line: (s, b) => b && !s ? L([18, 18], [18, 18.5]) : L([18, 17.5], [18, 19]) },
+          { tone: 1, tones: ['duotone'], solid: key }, { tone: 3, tones: ['tritone'], solid: key }
+        ] }
+      ],
+      moves: {
+        snap: [[0, {}, 'out'], [130, { y: -1.25 }], [260, { y: -1.25 }, 'in'], [320, { y: .25 }, 'io'], [400, {}], [900, {}]],
+        jolt: [[0, {}], [310, {}, 'out'], [360, { y: .5 }, 'io'], [440, {}], [900, {}]],
+        dim: [[0, {}], [340, {}, 'io'], [480, { o: .25 }], [640, { o: .25 }, 'io'], [820, {}], [900, {}]]
       }
     });
   }

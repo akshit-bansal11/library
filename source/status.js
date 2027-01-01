@@ -379,6 +379,23 @@
   }
 
   {
+    const phone = s => box(2.5, 2.5, 13, 21.5, s ? 0 : 2.5);
+    const home = s => box(5.75, 17.75, 9.75, 19.25, s ? 0 : .75);
+    const near = 'M16.75 8.5Q19.25 12 16.75 15.5', far = 'M19.75 5.5Q24 12 19.75 18.5';
+    const leave = (t, x) => [[0, {}], [t, {}, 'out'], [t + 130, { x, o: 0 }], [t + 131, { s: .75, o: 0 }, 'out'], [t + 300, {}], [900, {}]];
+    const shake = [[0, {}, 'io'], ...[-4.5, 4.5, -4.5, 4.5, -3, 2].map((r, i) => [50 + i * 60, { r }, 'io']), [440, {}], [900, {}]];
+    add('phone-ringing', 'The phone shakes in place and the sound arcs leave it one after the other', 'own', 'incoming notification, ringtone, phone sound, mobile alert, buzzing, smartphone, ring, call', [
+      { move: 'shake', pivot: [7.75, 12], parts: [
+        { line: phone, body: phone, solid: phone, cuts: [{ d: home }] },
+        { tone: 2, style: 'line', line: L([6.5, 18.5], [9, 18.5]) },
+        { tone: 3, tones: ['duotone', 'tritone'], solid: home }
+      ] },
+      { tone: 2, line: near, solid: near, width: 2.5, move: 'near', pivot: [13, 12] },
+      { tone: 3, line: far, solid: far, width: 2.5, move: 'far', pivot: [13, 12] }
+    ], { shake, near: leave(300, .6), far: leave(450, .3) }, 900);
+  }
+
+  {
     const ringed = (name, does, src, keys, face, marks, moves, act) => add(name, does, src, keys, [
       { line: face, body: face, style: 'line', move: 'ring' },
       { style: 'solid', move: 'ring', solid: face, width: 1.5 },
