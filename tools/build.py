@@ -21,7 +21,7 @@ ICONS = ROOT / "icons"
 PAGE = ICONS / "index.html"
 PLAIN = "line-rounded-normal"  # the default style, also written as <name>.svg
 STYLES = [f"{w}-{c}-{t}" for w in ("line", "thin", "bold", "solid") for c in ("rounded", "sharp") for t in ("normal", "duo")]  # the page's VARIANTS order
-ORDER = ["sample", "devices", "media", "tools", "status"]
+ORDER = ["sample", "devices", "media", "tools", "status", "own-clothes"]  # own-clothes holds `kit`, used by files before it in the alphabet
 
 
 def read(path):
