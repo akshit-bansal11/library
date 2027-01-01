@@ -462,7 +462,7 @@ google-slides|Work and system logos|L:google-slides|The slide in the middle of t
 google-maps|Work and system logos|L:googlemaps|The pin hops and its eye blinks
 microsoft-office|Work and system logos|L:microsoft-office|The folded door swings open and shut
 notion|Work and system logos|L:notion|The N lifts off the cover of the block and is stamped back
-stripe|Work and system logos|L:stripe S:|The slant tips the other way like a swiped card and springs back
+stripe|Work and system logos|L:stripe S:stripe.svg|The slant tips the other way like a swiped card and springs back
 buy-me-a-coffee|Work and system logos|L:bu-me-a-coffee|The coffee fills the cup and the lid lifts and taps back
 stack-overflow|Work and system logos|L:stack-overflow|The sheets drop onto the stack one by one
 hacker-rank|Work and system logos|L:hacker-rank|The H is typed and the block cursor bounces after it
@@ -474,7 +474,7 @@ twitter|Social and media logos|L:twitter|The bird beats its wing
 discord|Social and media logos|E:discord|The controller face blinks and its lower edges flick like ears
 youtube|Social and media logos|L:youtube|The play mark is pressed and a progress line runs under it
 youtube-music|Social and media logos|L:youtube-music|The thin ring draws in and the play mark beats
-spotify|Social and media logos|L:spotify S:|The three waves sound one after another, longest first
+spotify|Social and media logos|L:spotify S:spotify.svg|The three waves sound one after another, longest first
 apple-music|Social and media logos|L:apple-music|The beamed note rocks from foot to foot on the beat
 apple-tv|Social and media logos|L:apple-tv|The leaf lifts off the apple and the letters t and v hop in turn
 apple-tv-plus|Social and media logos|L:apple-tv-plus|The plus beside the apple turns a quarter and lands
@@ -514,4 +514,3 @@ hacker-news|Social and media logos|S:screenshot-075942|The arms of the Y open wi
 peerlist|Social and media logos|S:screenshot-075942|The ring pulses inside the badge and the P pops in answer
 uneed|Social and media logos|S:screenshot-075942|The u dips like a cup and springs back, tossing the sparks off its rim
 reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
-ghost-proof|Work and system logos|own|
