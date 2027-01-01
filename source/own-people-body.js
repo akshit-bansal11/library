@@ -87,7 +87,7 @@
   {
     const a = 'M4 14.5L9.25 9.25L14.75 14.75L9.5 20Q6.75 22.5 4 20T4 14.5Z', b = 'M9.25 9.25L14.5 4Q17.25 1.5 20 4T20 9.5L14.75 14.75Z';
     add('pill', 'pill, capsule, medicine, drug, medication, pharmacy', shape(a), strong(b), { style: 'solid', solid: a, width: 1, tone: 1 },
-      { style: 'solid', solid: b, width: 1, tone: 2 }, { style: 'solid', tones: ['normal'], tone: 3, solid: '' });
+      { style: 'solid', solid: b, width: 1, tone: 2 });
   }
   add('pills', 'pills, tablets, medicine, medication, drugs, pharmacy',
     marked(C(8.25, 8.25, 5.5), C(8.25, 8.25, 6.25), stroke([[4.5, 12], [12, 4.5]], 1.2)),
