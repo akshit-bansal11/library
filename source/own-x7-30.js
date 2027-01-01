@@ -11,8 +11,7 @@
   {
     const a = C(9, 9, 6.25), b = C(15, 15, 6.25), one = 'M8 6.5H10V12H8.75V8H8Z';
     I('coins', 'coins, money, cash, change, savings, currency, payment, tokens', [
-      B(b, ''), { tone: 2, line: a, body: a, solid: C(9, 9, 7.6) },
-      { style: 'solid', tones: ['normal'], solid: '' },
+      { line: b, body: b, solid: 'M16.86 8.25A7 7 0 1 1 8.25 16.86A7.9 7.9 0 0 0 16.86 8.25Z' }, { tone: 2, line: a, body: a, solid: C(9, 9, 7) + 'M8 5.75H10V12.25H8.75V7.25H8Z' },
       { tone: 2, style: 'line', line: 'M9 6.5V11.5' },
       T('M14.5 13L16 12.5V18', 1.6)
     ]);
@@ -50,7 +49,7 @@
     const s = 'M14 12.75C13.5 12 12.75 11.75 12 11.75C11 11.75 10.25 12.25 10.25 13.25C10.25 14.25 11 14.5 12 14.75C13.25 15 14 15.5 14 16.5C14 17.5 13 18 12 18C11.25 18 10.5 17.75 10 17';
     const neck = s2 => P([[9, 7.25], [7.5, 2.5], [10.5, 3.5], [12, 2.25], [13.5, 3.5], [16.5, 2.5], [15, 7.25]], s2 ? 0 : .75);
     I('money-bag', 'money bag, sack, cash, wealth, loot, savings, fortune, bank', [
-      B(sack),
+      B(sack, C(12, 14.75, 5)),
       F(neck),
       T(s + 'M12 10.5V11.75M12 18V19.25', 1.6)
     ]);

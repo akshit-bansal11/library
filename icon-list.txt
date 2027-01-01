@@ -806,6 +806,59 @@ bank-transfer|Money and business|O
 hand-coins|Money and business|O
 stock-up|Money and business|O
 stock-down|Money and business|O
+candlestick-chart|Money and business|O
+bar-chart|Money and business|O
+area-chart|Money and business|O
+scatter-chart|Money and business|O
+donut-chart|Money and business|O
+funnel|Money and business|O
+kanban|Money and business|O
+gantt|Money and business|O
+briefcase-money|Money and business|O
+contract|Money and business|O
+auction|Money and business|O
+store-front|Money and business|O
+basket|Money and business|O
+barcode|Money and business|O
+price-tag|Money and business|O
+wallet-open|Money and business|O
+crown-premium|Money and business|O
+deal|Money and business|O
+plus-minus|Maths, shapes and signs|O
+multiply|Maths, shapes and signs|O
+divide|Maths, shapes and signs|O
+not-equal|Maths, shapes and signs|O
+approx|Maths, shapes and signs|O
+greater|Maths, shapes and signs|O
+less|Maths, shapes and signs|O
+greater-equal|Maths, shapes and signs|O
+less-equal|Maths, shapes and signs|O
+root-sign|Maths, shapes and signs|O
+pi-sign|Maths, shapes and signs|O
+sigma|Maths, shapes and signs|O
+integral|Maths, shapes and signs|O
+percent-sign|Maths, shapes and signs|O
+function-fx|Maths, shapes and signs|O
+angle|Maths, shapes and signs|O
+triangle|Maths, shapes and signs|O
+triangle-right|Maths, shapes and signs|O
+square|Maths, shapes and signs|O
+rectangle-shape|Maths, shapes and signs|O
+pentagon|Maths, shapes and signs|O
+hexagon|Maths, shapes and signs|O
+octagon|Maths, shapes and signs|O
+rhombus|Maths, shapes and signs|O
+parallelogram|Maths, shapes and signs|O
+trapezoid|Maths, shapes and signs|O
+oval|Maths, shapes and signs|O
+semicircle|Maths, shapes and signs|O
+cone|Maths, shapes and signs|O
+cylinder|Maths, shapes and signs|O
+sphere|Maths, shapes and signs|O
+cube|Maths, shapes and signs|O
+prism|Maths, shapes and signs|O
+torus|Maths, shapes and signs|O
+spiral|Maths, shapes and signs|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt

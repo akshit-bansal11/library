@@ -25,7 +25,7 @@
     ]);
   }
   {
-    const tri = s => P([[3.25, 2.5], [21.25, 20.75], [3.25, 20.75]], s ? 0 : 1.25);
+    const tri = s => P([[3.25, 3.5], [21, 20.75], [3.25, 20.75]], s ? 0 : 1.25);
     const hole = 'M7 11.5L12.75 17.25H7Z';
     I('ruler-triangle', 'set square, triangle ruler, geometry, drafting, measure, angle, school, drawing', [
       B(tri, hole),
