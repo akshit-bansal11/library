@@ -25,7 +25,7 @@
     add('powertoys', 'powertoys, microsoft, windows, utilities, tools, productivity', [
       { line: rim, body: rim, solid: s => box(2, 2, 22, 22, s ? 0 : .95) + panel(s) + keys(s) },
       { tone: 2, style: 'line', line: 'M8.7 6L8.7 13.25M12 6L12 13.25M15.3 6L15.3 13.25', fill: keys(false) },
-      { tone: 2, style: 'solid', solid: 'M8.7 6.3L12 6.3L12 12.9L8.7 12.9ZM15.3 6.3L17.6 6.3L17.6 12.9L15.3 12.9Z' },
+      { tone: 2, style: 'solid', solid: 'M8 6.3L10.8 6.3L10.8 12.9L8 12.9ZM13.2 6.3L16 6.3L16 12.9L13.2 12.9Z' },
       strong(keys)
     ]);
   }

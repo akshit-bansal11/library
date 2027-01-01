@@ -26,7 +26,7 @@
       { line: t, solid: t, width: 1.6 },
       { line: ess, solid: ess, width: 2.05 },
       { tone: 2, line: bar, solid: bar, width: 1.55 },
-      { style: 'line', tones: ['duotone'], body: C(4.8, 12, 2.4) + C(13, 13.6, 3.5) }
+      { style: 'line', tones: ['duotone'], body: box(1.5, 4.5, 18.5, 20, 3) }
     ]);
   }
 

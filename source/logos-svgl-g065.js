@@ -48,9 +48,9 @@
     const tail = 'M3.91 21.81C3.02 21.14 3.88 18.9 5 17.39L5.35 17.88C4.93 18.86 4.21 20.85 7.18 18.55C10.15 16.25 15.13 9.85 17.27 5.98C18.98 2.89 17.13 3.62 16.02 4.34L15.54 4.07C16.67 2.98 18.63 1.66 19.57 2.08C21.61 2.98 20.09 8.81 15.5 14.47C10.92 20.13 5.18 22.76 3.91 21.81Z';
     const back = 'M20.38 11.55C20.73 14.82 19.06 17.98 16.16 19.52Q14.7 20.3 12.99 20.45C14.03 18.51 15.43 16.52 17.15 14.63Q18.8 12.9 20.38 11.55Z';
     add('instatus', 'instatus, status page, uptime, incidents, monitoring, swoosh', [
-      { line: fit(egg, .92), body: fit(egg, .92), solid: egg },
+      { line: fit(egg, .92), body: fit(egg, .92), solid: egg, cuts: [{ d: 'M12.99 20.45C14.03 18.51 15.43 16.52 17.15 14.63Q18.8 12.9 20.38 11.55L19.75 10.85Q18.1 12.3 16.45 14C14.7 15.9 13.2 18 12 20.15Z' }] },
       { tone: 2, style: 'line', line: fit(back, .92) },
-      { style: 'solid', solid: back },
+      { style: 'solid', tones: ['duotone'], solid: back },
       strong(tail)
     ]);
   }
