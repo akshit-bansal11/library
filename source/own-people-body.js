@@ -53,9 +53,9 @@
       { style: 'solid', solid: bone, width: 1, tone: 1 }, { style: 'solid', solid: low, width: 1, tone: 2 });
   }
   add('spine', 'spine, backbone, vertebrae, chiropractor, posture, anatomy',
-    [[13, 3.25], [11.5, 7.5], [10.5, 11.75], [11.5, 16], [13, 20.25]].map(([x, y], i) => [
+    [[12.5, 3.75], [10.5, 9.25], [10.5, 14.75], [12.5, 20.25]].map(([x, y], i) => [
       { line: R(x - 3.25, y - 1.25, x + 2.25, y + 1.25, 1), body: R(x - 3.25, y - 1.25, x + 2.25, y + 1.25, 1), solid: R(x - 4, y - 1.6, x + 3, y + 1.6, 1.25), tone: i % 2 ? 2 : 1 },
-      { line: `M${x + 3.75} ${y}H${x + 5.5}`, solid: `M${x + 3.5} ${y}H${x + 6}`, width: 1.75, tone: 2 }]));
+      { line: `M${x + 3.75} ${y}H${x + 5.5}`, solid: `M${x + 3.5} ${y}H${x + 6}`, width: 1.75, tone: 2 }]), { tones: ['duotone'], body: R(7.5, 3, 15, 21, 2), solid: R(7.5, 3, 12, 21, 1) });
   add('skeleton-body', 'skeleton, bones, body, anatomy, x-ray, halloween',
     shape(C(12, 5, 2.75), C(12, 5, 3.5) + C(10.9, 4.75, .8) + C(13.1, 4.75, .8)),
     S('M12 9.5V16M8 11H16M8.5 14H15.5', 2, 1.75), S('M7.5 11L5.25 17M16.5 11L18.75 17M10 21.5L10.75 17.5H13.25L14 21.5', 1, 1.75));
@@ -100,8 +100,8 @@
   item('vaccine', 'vaccine, vial, vaccination, immunisation, dose, medicine', 'M6.5 8Q6.5 6.5 9 6.5H15Q17.5 6.5 17.5 8V19.5Q17.5 21.5 15.5 21.5H8.5Q6.5 21.5 6.5 19.5Z',
     [blob(cross(12, 14, 3, 1.1))], more(R(8.5, 2.5, 15.5, 5, .75)(false)));
   add('stethoscope', 'stethoscope, doctor, medical, heart, checkup, health',
-    S('M4.5 3H6.5V8.5A4.25 4.25 0 0 0 15 8.5V3H13M10.75 12.75V16A5 5 0 0 0 20.75 16V13.5', 1, 2),
-    strong(C(20.75, 11.25, 2), C(20.75, 11.25, 2.5)));
+    S('M4.5 3H6.5V8.5A4.25 4.25 0 0 0 15 8.5V3H13M10.75 12.75V16A4.75 4.75 0 0 0 20 16V13.5', 1, 2),
+    strong(C(20, 11.25, 2), C(20, 11.25, 2.5)));
   item('thermometer-medical', 'thermometer, fever, temperature, sick, digital, medical',
     'M15.5 3.25Q17 2 18.75 3.25T20.75 5.5Q22 7 20.75 8.5L11 18.25Q8.5 20.75 5.75 18.25T5.75 13Z', [blob('M13 8.25L15.75 11L12.75 14L10 11.25Z')],
     S('M6 18L2.75 21.25', 2, 2));
@@ -125,8 +125,7 @@
   item('test-tube', 'test tube, lab, experiment, science, sample, chemistry',
     'M8 3H16V17.5Q16 21.5 12 21.5T8 17.5Z', [v([8, 12], [16, 12]), spot(11, 15.5, .9), spot(13, 18, .7)], S('M6.5 3H17.5', 2, 2));
   add('petri-dish', 'petri dish, culture, lab, bacteria, biology, sample',
-    marked(E(12, 12, 9.5, 9.5), C(12, 12, 10.25), { line: C(12, 12, 6.75), hole: C(12, 12, 7.25) + C(12, 12, 6) }),
-    dot(C(10, 10, 1.75)), dot(C(14.5, 13.5, 1.25)), dot(C(9.75, 14.5, .9)));
+    marked(E(12, 12, 9.5, 9.5), C(12, 12, 10.25), { line: C(12, 12, 6.75), hole: C(12, 12, 7.25) + C(12, 12, 6) }, spot(10, 10, 1.75), spot(14.5, 13.5, 1.25), spot(9.75, 14.5, .9)));
   add('crutch', 'crutch, crutches, injury, walking aid, disability, recovery',
     S('M7.5 3H16.5', 2, 2.75), S('M8.75 3.5L10.5 14V17H13.5V14L15.25 3.5M9.75 9.5H14.25', 1, 1.75), S('M12 17V21.25', 2, 2.25),
     { tones: ['duotone'], body: 'M8.75 3.5H15.25L13.5 14H10.5Z' });
@@ -168,10 +167,10 @@
       [6.5, 17.5].map(x => strong(C(x, 18.25, 2), C(x, 18.25, 2.5))));
   }
   item('weight-scale', 'weight, scale, bathroom, diet, body, kilograms', R(3.25, 3.25, 20.75, 20.75, 4)(false),
-    [stroke(qp([7.5, 10], [12, 4], [16.5, 10]), 1.2), v([7.5, 10], [16.5, 10]), v([12, 10], [13.75, 7.75])]);
+    [blob('M7 11C7 4.5 17 4.5 17 11Z')]);
   add('sleep', 'sleep, rest, night, bed, zzz, nap',
     S('M2.75 8V20.5M21.25 20.5V16.5M2.75 16.5H21.25', 2, 2.25), shape(C(7, 12.25, 2.25), C(7, 12.25, 2.75)),
-    shape('M11 11H18Q21.25 11 21.25 14.25H11Z'), S('M13 3H16.5L13 7H16.5M19 2.75H21.5L19 5.75H21.5', 2, 1.25));
+    shape('M11 11H18Q21.25 11 21.25 14.25H11Z'), S('M13 3H16.5L13 7H16.5M18.5 2.75H21L18.5 5.75H21', 2, 1.25));
   add('yoga', 'yoga, lotus, pose, stretch, wellness, exercise',
     shape(C(12, 4.75, 2.25), C(12, 4.75, 2.75)), S('M12 9V15', 2, 3), S('M12 10L8 12L4.5 16M12 10L16 12L19.5 16', 1, 2),
     S('M3.5 20.5Q8 16.5 15 19.5M20.5 20.5Q16 16.5 9 19.5', 2, 2.25));
