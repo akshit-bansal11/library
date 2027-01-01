@@ -33,7 +33,7 @@
       const a = k * 2 * Math.PI / 3, dx = x - 12, dy = y - 13;
       return n(12 + dx * Math.cos(a) - dy * Math.sin(a)) + ' ' + n(13 + dx * Math.sin(a) + dy * Math.cos(a));
     };
-    const shaft = k => `M${turn(k, 18.24, 13.8)}L${turn(k, 19.5, 16)}Q${turn(k, 20.66, 18)} ${turn(k, 18.4, 18)}L${turn(k, 13.5, 18)}`;
+    const shaft = k => `M${turn(k, 18.24, 13.8)}L${turn(k, 19.5, 16)}Q${turn(k, 20.66, 18)} ${turn(k, 18.4, 18)}L${turn(k, 13.75, 18)}`;
     const head = k => `M${turn(k, 10.5, 18)}L${turn(k, 13.75, 15)}L${turn(k, 13.75, 21)}Z`;
     I('recycle', 'recycle, recycling, reuse, eco, environment, green, sustainable, arrows', [
       { style: 'line', body: 'M12 3L20.66 18H3.34Z' },
@@ -51,7 +51,7 @@
     ]);
   }
   {
-    const roll = R(2.25, 7, 16.5, 19, 2.5), end = C(16.5, 13, 6);
+    const roll = s => s ? 'M16.5 7H2.25V19H16.5' : 'M16.5 7H4.75Q2.25 7 2.25 9.5V16.5Q2.25 19 4.75 19H16.5', end = C(16.5, 13, 6);
     const straps = (s, b) => b ? 'M8 7H9.5V19H8Z' : 'M5.75 7H7V19H5.75ZM10 7H11.25V19H10Z';
     I('sleeping-bag', 'sleeping bag, camping, bedroll, rolled, sleep, outdoor, hiking, mat', [
       { line: roll, body: roll, solid: (s, b) => roll(s, b) + straps(s, b) },
@@ -64,7 +64,7 @@
     const bed = 'M4.5 9.5Q12 13.5 19.5 9.5Q18.5 18 12 18Q5.5 18 4.5 9.5Z';
     I('hammock', 'hammock, rest, relax, nap, garden, holiday, swing, beach', [
       B(bed), strong('M12 11.5Q16 11.5 19.5 9.5Q18.5 18 12 18Z'),
-      T('M2.5 3.5V21M21.5 3.5V21M2.5 6.5L5 10M21.5 6.5L19 10', 2)
+      T('M2.5 3.5V21M21.5 3.5V21M2.5 6.5L4.5 9.5M21.5 6.5L19.5 9.5', 2)
     ]);
   }
   {
@@ -72,7 +72,7 @@
     const glass = box(4.5, 8.75, 13.5, 12.25, 1);
     I('snorkel', 'snorkel, diving mask, swim, scuba, goggles, sea, underwater, holiday', [
       { line: (s, b) => b ? mask : mask + glass, body: mask, solid: mask + glass },
-      T('M20.25 2.5V16.5Q20.25 20.5 16 20.5H12.5', 2.6),
+      T('M20.25 2.5V16.5Q20.25 20.5 16 20.5H12', 2.6),
       F(R(9, 18.75, 12, 22, 1))
     ]);
   }

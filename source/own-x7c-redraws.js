@@ -22,7 +22,7 @@
     const heads = C(5.25, 4, 2.25) + C(18.75, 4, 2.25);
     I('xylophone', 'xylophone, glockenspiel, marimba, bars, mallet, percussion, instrument, music', [
       ...bars.map(([x, y, Y], i) => i % 2 ? F(bar(x, y, Y)) : B(bar(x, y, Y))),
-      T('M6.5 4.5L14.5 8.75M17.5 4.5L9.5 8.75', 1.6),
+      T('M7.24 5.06L14.5 8.9M16.76 5.06L9.5 8.9', 1.6),
       F(heads)
     ]);
   }
@@ -35,7 +35,7 @@
         head: `M${p(0, -5.25)}C${p(2.8, -5.25)} ${p(4.5, -3.5)} ${p(4.5, -1)}C${p(4.5, 2.25)} ${p(2, 5)} ${p(0, 5)}C${p(-2, 5)} ${p(-4.5, 2.25)} ${p(-4.5, -1)}C${p(-4.5, -3.5)} ${p(-2.8, -5.25)} ${p(0, -5.25)}Z`,
         grip: `M${p(0, 5)}L${p(0, 15)}`,
         band: `M${p(-4.6, -1.55)}L${p(4.6, -1.55)}L${p(4.6, -.35)}L${p(-4.6, -.35)}Z`,
-        ring: `M${p(-4.4, -.95)}L${p(4.4, -.95)}`
+        ring: `M${p(-4.5, -.95)}L${p(4.5, -.95)}`
       };
     };
     const a = shaker(6.75, 7.5, -32), b = shaker(17.25, 7.5, 32);
@@ -47,7 +47,7 @@
     ]);
   }
   {
-    const gourd = dot(-7, 0, 5), top = dot(7.5, 3.9, 2.5), neck = poly([[-2.5, -2], [12, -2], [12, 2], [-2.5, 2]], 1);
+    const gourd = dot(-7, 0, 5), top = dot(7.5, 4.5, 2.5), neck = poly([[-2.42, -2, 0], [12, -2], [12, 2], [-2.42, 2, 0]], 1);
     const frets = [1, 4.5, 8], rose = dot(-7, 0, 1.4);
     I('sitar', 'sitar, indian, strings, raga, gourd, classical, instrument, music', [
       B(gourd, rose), B(top),
@@ -58,14 +58,14 @@
   }
   {
     const c = at(-6, 0), drum = C(...c, 5.75);
-    const neck = poly([[-1, -1.25], [8, -1.25], [8, -1.75], [12, -1.75], [12, 1.75], [8, 1.75], [8, 1.25], [-1, 1.25]], .5);
-    const pegs = dot(8.5, -2.75, .7) + dot(10.5, -2.75, .7) + dot(8.5, 2.75, .7);
+    const neck = poly([[-.39, -1.25, 0], [8, -1.25], [8, -1.75], [12, -1.75], [12, 1.75], [8, 1.75], [8, 1.25], [-.39, 1.25, 0]], .5);
+    const pegs = line(9, -1.75, 9, -3.25) + line(11, -1.75, 11, -3.25) + line(9, 1.75, 9, 3.25);
     const bridge = across(-7.5, 2, .55);
     I('banjo', 'banjo, strings, bluegrass, country, folk, instrument, music, pluck', [
       { line: drum, body: drum, solid: C(...c, 6.5) + C(...c, 4.5) + C(...c, 3.5) + bridge },
-      { tone: 2, style: 'line', line: line(-7.5, -2, -7.5, 2) + line(-7.5, 0, -1, 0) },
+      { tone: 2, style: 'line', line: line(-7.5, -2, -7.5, 2) + line(-7.5, 0, -.39, 0) },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: C(...c, 4.5) + C(...c, 3.5) + bridge },
-      F(neck), F(pegs)
+      F(neck), T(pegs, 1.6)
     ]);
   }
   {
@@ -83,13 +83,13 @@
     ]);
   }
   {
-    const board = 'M3.75 5.5L7.25 5L18.75 18V21.25H16Z';
-    const neck = 'M4 5C7 2.5 9 6.5 12 6.75C15 7 16.5 3.25 19.25 2.75';
-    const strings = (s, b) => b ? 'M9 5.5V12M14 6.5V17' : 'M8.25 5V11M11.5 6.5V14.5M14.75 5.5V18';
+    const board = 'M3.75 5.5L7.25 5L19.25 18V21.25H16.5Z';
+    const neck = 'M3.75 5.5C7 2.5 9 6.5 12 6.75C15 7 16.5 3.25 19.25 2.75';
+    const strings = (s, b) => b ? 'M12 6.75V10.15M16.17 4.05V14.66' : 'M10.71 6.42V8.75M13.41 6.57V11.67M16.17 4.05V14.66';
     I('harp', 'harp, strings, orchestra, classical, angel, celtic, instrument, music', [
       B(board),
       T(neck, 2.8),
-      T('M19.25 3V21', 2.8),
+      T('M19.25 2.75V21.25', 2.8),
       { tone: 2, line: strings, solid: strings, width: 1.2 }
     ]);
   }
@@ -100,7 +100,7 @@
     I('electric-guitar', 'electric guitar, rock, strings, music, instrument, solo, band, amp', [
       B(body, pickups),
       ...H(pickups, line(-8.25, -2, -8.25, 2) + line(-5.75, -2, -5.75, 2)),
-      T(line(-3.25, 0, 9, 0), 2.2),
+      T(line(-3.25, 0, 8.5, 0), 2.2),
       F(head)
     ]);
   }
@@ -142,17 +142,17 @@
     I('chalk', 'chalk, chalk stick, blackboard, write, teacher, classroom, school, draw', [
       B(stick),
       { tone: 2, style: 'solid', tones: ['duotone'], solid: poly([[3, -2.75], [11, -2.75], [11, 2.75], [3, 2.75]], 0) },
-      T('M8 17C5.5 19 6.5 21.5 9.5 21C12.5 20.5 13 18.5 15.5 18.75C17.5 19 17.5 21 21.5 20', 1.8)
+      T('M8.82 15.18C5.5 18 6.5 21.5 9.5 21C12.5 20.5 13 18.5 15.5 18.75C17.5 19 17.5 21 21.5 20', 1.8)
     ]);
   }
   {
     const base = s => box(2.25, 18.25, 21.75, 21.5, s ? 0 : 1.25);
     const lever = s => P([[2.5, 6.25], [3.5, 2.75], [21.5, 7], [20.5, 10.5]], s ? 0 : 1.5);
-    const post = s => P([[14.5, 10], [20.25, 11.25], [20.75, 18.25], [13, 18.25]], s ? 0 : .75);
+    const post = s => P([[14.5, 9.08], [20.25, 10.44], [20.75, 18.25], [13, 18.25]], s ? 0 : .75);
     const die = s => box(3.5, 14.5, 10, 18.25, s ? 0 : .75);
     I('hole-punch', 'hole punch, puncher, perforator, paper, binder, desk, office, stationery', [
       B(base), B(post), B(die), F(lever),
-      T('M6.75 7V11.75', 2.4)
+      T('M6.75 7.25V11.75', 2.4)
     ]);
   }
   {
