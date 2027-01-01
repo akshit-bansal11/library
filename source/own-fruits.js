@@ -257,7 +257,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     };
     nat('date', 'date, dates, dried fruit, palm, ramadan, sweet, iftar, food',
       stem('M12 2V12M12 4.5Q7.5 4.5 7 9M12 4.5Q16.5 4.5 17 9', 1.5, 1),
-      one(6, 13.5, 16, 1), one(18, 13.5, -16, 1), one(12, 16.75, 0, 2));
+      one(7.5, 13.5, -18, 1), one(16.5, 12, 22, 2));
   }
   nat('dragon-fruit', 'dragon fruit, pitaya, pitahaya, tropical, exotic, cactus fruit, pink, food',
     body('M12 2.5C12.75 4.5 13.5 5.75 14.75 6.25L19 3.75C18.5 6.5 17.75 8.25 18 9.75L22 9.5C20.5 11.25 19.25 12.25 19 13.75L21.25 16.5C19.5 16.5 18.25 17 17.5 18C16 20.5 14.25 21.75 12 21.75C9.75 21.75 8 20.5 6.5 18C5.75 17 4.5 16.5 2.75 16.5L5 13.75C4.75 12.25 3.5 11.25 2 9.5L6 9.75C6.25 8.25 5.5 6.5 5 3.75L9.25 6.25C10.5 5.75 11.25 4.5 12 2.5Z', { holes: 'M8 10.5C9.5 11 10.5 12 10.75 13.75C9.25 13 8.25 12 8 10.5ZM16 10.5C14.5 11 13.5 12 13.25 13.75C14.75 13 15.75 12 16 10.5ZM12 14.5C13 15.75 13 17.25 12 19C11 17.25 11 15.75 12 14.5Z', grow: .8 }),
@@ -276,9 +276,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       dots(seeds, .8), ln(C(12, 15, 1.25)), stem('M12 5V2.5'), body('M12.5 3.75C14.25 1.75 17 1.75 19.5 3C17.75 5.5 14.75 5.75 12.5 3.75Z', { tone: 2, grow: .6 }));
   }
   {
-    const marks = [[6.75, 12.75], [4.75, 15.5], [8.75, 15.25], [6.75, 17.25]];
-    const cup = 'M12.5 16.25L14.25 17.75L15.75 16.25L17 17.75L18.5 16.25L20 17.75L21.75 16.25C21.75 19.5 19.75 22 17.25 22C14.5 22 12.5 19.5 12.5 16.25Z';
-    const flesh = 'M13.5 15C13.5 12.25 15 10.25 17.25 10.25C19.25 10.25 20.75 12.25 20.75 15L18.75 14.5L17 16L15.75 14.5L14.25 16Z';
+    const pts = ring(13, 12, 14, 6.75, -90), marks = [[12, 11], [9, 13.75], [15, 13.75], [10.25, 17.5], [13.75, 17.5], [12, 14.5]];
     nat('lychee', 'lychee, litchi, fruit, tropical, asian, sweet, bumpy, food',
       body(bumps(pts, .7), { holes: holes(marks, .95), grow: 1 }), { style: 'line', fill: (s, b) => holes(b ? [marks[0], marks[3], marks[4]] : marks, .85), tone: 2 },
       stem('M12 6Q11.75 3.5 13.5 2', 2), body('M12 5C10.5 2.25 7.5 2 5 3C6.5 5.75 9.5 6.5 12 5Z', { tone: 2, grow: .6 }));
@@ -302,9 +300,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     body(E(8, 16, 4.25, 5.75, 20), { holes: C(9, 12.75, 1.25) }), dots([[9, 12.75]], 1.1), body(E(17.25, 14.25, 3.75, 5.25, -20), { grow: 1 }),
     stem('M2.5 3Q10 3 12.5 7M12.5 7L9.5 10.75M12.5 7Q15 7.5 15.75 9.5', 1.5), body('M11 5C13.5 1.75 18 1.5 21.5 3C19 6 14.5 7 11 5Z', { tone: 2, grow: .6 }));
   {
-    const pts = ring(24, 0, 0, 1, -90).map(([x, y], i) => { const k = i % 2 ? .91 : 1; return [n(12 + x * 8.25 * k), n(13 + y * 9.5 * k)]; });
-    const cut = E(13.25, 14, 3.75, 5.5), pods = [11.25, 14, 16.75];
-    const marks = [[7.25, 10.5], [7.25, 14], [7.75, 17.5], [10, 6.75], [14, 6.75]];
+    const marks = [[10, 9.5], [14, 9.5], [8.5, 13], [12, 13], [15.5, 13], [10, 16.5], [14, 16.5]];
     nat('jackfruit', 'jackfruit, kathal, fruit, tropical, large, bumpy, vegan, food',
       body(bumps([[10, 5.5], [14, 5.5], [17, 7.5], [18.5, 11], [18.5, 15], [17, 18.5], [14, 21], [10, 21], [7, 18.5], [5.5, 15], [5.5, 11], [7, 7.5]], .65), { holes: holes(marks, 1), grow: 1 }),
       { style: 'line', fill: (s, b) => holes(b ? [marks[3], marks[0], marks[1]] : marks, .9), tone: 2 }, stem('M12 5V2', 3));
