@@ -87,7 +87,7 @@
     add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
       [6, 18].map(x => {
         const r = (s, b) => b ? '' : C(x, 16, 3.75);
-        return [{ line: r, body: r, solid: C(x, 16, 4.65) + C(x, 16, 2.85) }, { fill: (s, b) => b ? '' : C(x, 16, .9), tone: 1 },
+        return [{ line: r, body: (s, b) => C(b ? hub(x) : x, 16, b ? 3.375 : 3.75), solid: C(x, 16, 4.65) + C(x, 16, 2.85) }, { fill: (s, b) => b ? '' : C(x, 16, .9), tone: 1 },
           heavy(C(hub(x), 16, 5.125) + C(hub(x), 16, 3.375))];
       }),
       S((s, b) => b ? '' : 'M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7),

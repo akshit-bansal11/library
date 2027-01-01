@@ -98,7 +98,7 @@
   {
     const flip = d => ZOOKIT.mir(d);
     const body = ZOOKIT.E(12, 13, 3, 4);
-    const claw = 'M6 7.25C3 7.5 2 5 2.5 2L4.75 4.5L6.25 1.75C8.5 3.5 8.5 6.25 6 7.25Z';
+    const claw = 'M6 7.25C3 7.5 2 5.5 2.5 3L4.5 5L6 2.75C8.5 4.25 8.5 6.25 6 7.25Z';
     const arm = 'M10 10.02C9.5 8 8.5 7.25 6 7.25';
     const legs = (s, b) => (b ? ['M9.15 11.75L6.5 10.75', 'M9.52 15.25L7 17.25'] : ['M9.3 11.25L7 10', 'M9.01 13.25L7 13.75', 'M9.52 15.25L7 17.5'])
       .map(d => d + flip(d)).join('');
@@ -138,13 +138,13 @@
   {
     /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
     const tip = d => ZOOKIT.rot(d, -135, 0, 0);
-    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 14, y + 9]);
-    const jug = move('M-3 -10L3 -10L1.800 -8.500L1.800 -6C5 -5 6 -2 5.500 0.500C5 4 2.500 7 0 7C-2.500 7 -5 4 -5.500 0.500C-6 -2 -5 -5 -1.800 -6L-1.800 -8.500Z');
-    const handle = 'M1.800 -8C5 -8.500 6 -6 4.110 -4.630';
+    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 14.600, y + 8.800]);
+    const jug = move('M-3 -10L3 -10L1.800 -8.500L1.800 -4.500C5 -3.500 6 -1 5.500 1.500C5 4.500 2.500 7 0 7C-2.500 7 -5 4.500 -5.500 1.500C-6 -1 -5 -3.500 -1.800 -4.500L-1.800 -8.500Z');
+    const handle = 'M1.800 -7.500C5 -8 6 -5 4.100 -3.240';
     const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
       O(jug), S(grips, 1.600),
-      S('M5.860 15C3.500 15.500 5 18 3 19S3 21 3 22M7.980 17.150C6.500 18.500 9 20 7 22', 1.800)
+      S('M6.460 14.800C4 15.500 5 18 3 19S3 21 3 22M8.580 16.950C7 18.500 9.500 20 7.500 22', 1.800)
     ]);
   }
   {

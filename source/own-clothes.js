@@ -201,17 +201,17 @@ const kit = (() => {
   {
     /* The sari alone: blouse with two sleeves, flared skirt, and over them the filled pallu, which hides what runs under it. */
     const blouse = 'M9 3H15L19 5L17.5 8L15.5 7V9.5H8.5V7L6.5 8L5 5Z', skirt = 'M8.5 9.5H15.5L20 21.5H4Z';
-    const sash = 'M8 10.5L13 3H16.5L20.5 16L18 17L14.5 7.5L10 13Z';
+    const sash = 'M8.5 10.5L13.25 3H15.75L19.75 16L17.75 16.75L14.25 7.25L10.25 12.5Z';
     const quad = pts => P(pts, 0);
     const pleats = quad([[8.6, 17], [9.6, 17], [9, 22.25], [8, 22.25]]) + quad([[11.5, 17], [12.5, 17], [12.5, 22.25], [11.5, 22.25]]) +
       quad([[14.4, 17], [15.4, 17], [16, 22.25], [15, 22.25]]);
     const blouseS = 'M12.1 2.5H8.9L4.5 5L6.4 8.75L8 8V8.75Z', sleeveS = 'M17.75 3.5L19.5 5L18.9 7.25Z';
-    const skirtS = 'M7.9 12.2L10.8 13.75L14.6 9.1L17.8 18L19.1 17.75L20.75 22.25H3.25Z';
+    const skirtS = 'M7.9 12L10.9 13.5L14.5 9L17.5 17.75L19 17.5L20.75 22.25H3.25Z';
     const cloth = (d, solid) => ({ line: d, body: d, solid, tone: 1 });
     add('saree', 'saree, sari, indian, dress, drape, traditional, woman',
       cloth(blouse, blouseS + sleeveS), cloth(skirt, skirtS + pleats),
       { line: (s, b) => (b ? ['M9.5 17L9 21.5', 'M14.5 17L15 21.5'] : ['M9 17L8.5 21.5', 'M12 17V21.5', 'M15 17L15.5 21.5']).join(''), tone: 2 },
-      { line: sash, fill: sash, solid: sash, tone: 2 },
+      { line: (s, b) => b ? '' : sash, fill: sash, solid: sash, tone: 2 },
       { style: 'solid', tones: ['duotone'], tone: 2, solid: pleats });
   }
   item('kurta', 'kurta, tunic, indian, traditional, men, clothes',

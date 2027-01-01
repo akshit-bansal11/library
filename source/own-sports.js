@@ -150,9 +150,10 @@
     S('M2.75 19.5H18.5', 2, 3), S('M19 19.5L17.5 7.5L14.5 6.5', 2, 2));
   {
     /* Two slanted handles; the rope crosses itself once, like a ribbon. */
-    const rope = 'M6.25 9.5C7 14.5 16.5 15.5 16 19C15.5 23 8.5 23 8 19C7.5 15.5 17 14.5 17.75 9.5';
+    /* the rope leaves each handle on its rounded or flat end */
+    const rope = s => { const [x, y] = s ? [6.34, 9.14] : [6.67, 9.88]; return `M${x} ${y}C7.25 14.5 16.5 15.5 16 19C15.5 22.75 8.5 22.75 8 19C7.5 15.5 16.75 14.5 ${24 - x} ${y}`; };
     add('jump-rope', 'jump rope, skipping, cardio, fitness, exercise, boxing', S(rope, 1, 1.75),
-      [[[3.25, 3], [6.25, 9.5]], [[20.75, 3], [17.75, 9.5]]].map(l => more(band(l, 3.25)(false))));
+      [[[4.25, 4], [6, 8.4]], [[19.75, 4], [18, 8.4]]].map(l => more(band(l, 3.25))));
   }
   item('whistle', 'whistle, referee, coach, sport, signal, foul',
     'M2.75 8H14Q21.25 8 21.25 14.25T14.75 20.5Q9 20.5 8.25 13H2.75Z', [blob(disc(14.75, 14.25, 2.5)), v([8, 8], [8, 11])],
