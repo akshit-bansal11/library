@@ -108,8 +108,11 @@
     const band = 'M2 16.500C5 15 7 12 10 10S16 5 19 2.500C21 3 22 4.500 22 6.500C19.500 8 17.500 11.500 14.500 14S8.500 18 6.500 22C4 21.500 2.500 19.500 2 16.500Z';
     const star = (x, y, r) => `M${x} ${n(y - r)}Q${x} ${y} ${n(x + r)} ${y}Q${x} ${y} ${x} ${n(y + r)}Q${x} ${y} ${n(x - r)} ${y}Q${x} ${y} ${x} ${n(y - r)}Z`;
     const dots = [star(6, 6, 4), star(18.500, 18, 3.500), C(11.500, 3.500, 1), C(21, 12.500, 1)];
+    const lane = [[5, 18], [8.500, 15.200], [11.500, 13], [13.500, 10.500], [16.500, 8], [19.500, 5]];
     add('milky-way', 'milky, way, galaxy, band, stars, night, universe, space', [
-      ...carved(band, [[[5, 18], [8.500, 15.200], [11.500, 13], [13.500, 10.500], [16.500, 8], [19.500, 5]]]),
+      { line: band, body: band, solid: band, cuts: [{ d: slot(lane, 1.100) }] },
+      { line: (s, bold) => bold ? '' : P(lane, 0, false), tone: 2 },
+      { solid: slot(lane, 1.100), style: 'solid', tone: 2, tones: ['duotone'] },
       ...dots.map(d => ({ fill: d, solid: d, tone: 2 }))
     ]);
   }

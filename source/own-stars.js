@@ -28,12 +28,17 @@
     { line: shape, body: shape, solid: shape },
     { fill: half, solid: half, tone: 2, tones: ['duotone'] }
   ];
-  const starred = (points, x, y, R, k, r) => {
-    const pts = Array.from({ length: points * 2 }, (_, i) => {
+  /* tight is the radius of the sharp outline, whose mitred tips would else leave the frame */
+  const starred = (points, x, y, R, k, r, tight = R) => {
+    const pts = R => Array.from({ length: points * 2 }, (_, i) => {
       const a = i * Math.PI / points - Math.PI / 2, q = i % 2 ? R * k : R;
       return [n(x + q * Math.cos(a)), n(y + q * Math.sin(a))];
     });
-    return halved((sharp) => P(pts, sharp ? 0 : r), (sharp) => P(pts.slice(0, points + 1), sharp ? 0 : Math.min(r, .7)));
+    const line = (sharp) => P(pts(sharp ? tight : R), sharp ? 0 : r);
+    return [
+      { line, body: line, solid: (sharp) => P(pts(R), sharp ? 0 : r) },
+      { fill: (sharp) => P(pts(sharp ? tight : R).slice(0, points + 1), sharp ? 0 : Math.min(r, .7)), solid: (sharp) => P(pts(R).slice(0, points + 1), sharp ? 0 : Math.min(r, .7)), tone: 2, tones: ['duotone'] }
+    ];
   };
   const kinds = 'star, shape, sparkle';
 
@@ -44,18 +49,18 @@
   ]);
   add('star-rounded', `${kinds}, rounded, soft, favourite`, starred(5, 12, 12.800, 10.200, .58, 2.600));
   add('star-four', `${kinds}, four, twinkle, shine, glint`, halved(twinkle(12, 12, 10.500), 'M12 1.500Q12 12 22.500 12Q12 12 12 22.500Z'));
-  add('star-six', `${kinds}, six, points, hexagram`, starred(6, 12, 12, 10.200, .56, .7));
-  add('star-eight', `${kinds}, eight, points, octagram`, starred(8, 12, 12, 10.200, .58, .7));
-  add('star-twelve', `${kinds}, twelve, burst, badge, sale`, starred(12, 12, 12, 10.200, .72, .4));
+  add('star-six', `${kinds}, six, points, hexagram`, starred(6, 12, 12, 10.200, .56, .7, 9));
+  add('star-eight', `${kinds}, eight, points, octagram`, starred(8, 12, 12, 10.200, .58, .7, 8.800));
+  add('star-twelve', `${kinds}, twelve, burst, badge, sale`, starred(12, 12, 12, 10.200, .72, .4, 9.200));
   {
-    const outer = poly(5, 12, 12.800, 11, .55), middle = (s, bold) => bold ? '' : poly(5, 12, 12.800, 4.500, .52, .4)(s);
+    const outer = (s, bold) => poly(5, 12, 12.800, s ? 9.800 : 11, .55)(s), middle = (s, bold) => bold ? '' : poly(5, 12, 12.800, 4.500, .52, .4)(s);
     add('star-outline-double', `${kinds}, double, outline, frame`, [
       { line: outer, body: outer, solid: outer, cuts: [{ d: poly(5, 12, 12.800, 8, .55) }] },
       { line: middle, fill: (s, bold) => bold ? poly(5, 12, 13, 3.400, .55, .4)(s) : '', solid: poly(5, 12, 12.800, 4.800, .52, .4), tone: 2 }
     ]);
   }
   add('stars', 'stars, three, sparkle, night, rating, magic', [
-    O(five(9, 9.500, 8)), ...[[18, 15, 4.500], [8.500, 19.500, 3.200]].map(([x, y, r]) => ({ line: (s, bold) => bold ? '' : five(x, y, r)(s), fill: (s, bold) => bold ? five(x, y, r)(s) : '', solid: five(x, y, r), tone: 2 }))
+    O(five(9.500, 10.500, 7.300)), ...[[18, 15, 4.500], [8.500, 19.500, 3.200]].map(([x, y, r]) => ({ line: (s, bold) => bold ? '' : five(x, y, r)(s), fill: (s, bold) => bold ? five(x, y, r)(s) : '', solid: five(x, y, r), tone: 2 }))
   ]);
   add('star-small', `${kinds}, small, little, tiny, dot`, starred(5, 12, 12.400, 6.500, .52, .6));
   add('star-circle', `${kinds}, circle, featured, favourite, badge`, [
@@ -79,7 +84,10 @@
   {
     const pts = [[12, 1.500], [14.200, 9.800], [21, 12], [14.200, 14.200], [12, 22.500], [9.800, 14.200], [3, 12], [9.800, 9.800]];
     add('star-north', 'north, star, pole, polaris, guide, compass', [
-      ...halved(poly0(pts), poly0(pts.slice(0, 5))),
+      ...[0].flatMap(() => {
+        const at = (sharp) => sharp ? pts.map(p => p.map(v => n(12 + (v - 12) * .8))) : pts;
+        return halved((s) => P(at(s), s ? 0 : .6), (s) => P(at(s).slice(0, 5), s ? 0 : .6));
+      }),
       S(rays(4, 6.800, 8.800, Math.PI / 4), 1.500)
     ]);
   }

@@ -36,7 +36,7 @@
   add('hail', 'hail, hailstones, ice, storm, weather, cloud, pellets', [
     up, ...[[7, 18.200], [16.500, 18.200], [12, 20.500]].map(([x, y]) => O(C(x, y, 1.700), { tone: 2, solid: C(x, y, 1.900) }))
   ]);
-  add('sleet', 'sleet, rain, snow, mixed, weather, winter, cloud, pellets', [up, S(drops([[8, 17], [18, 17]], -1.800, 5), 2), F(C(12, 17.800, 1.500)), F(C(12, 21.500, 1.500))]);
+  add('sleet', 'sleet, rain, snow, mixed, weather, winter, cloud, pellets', [up, S(drops([[8, 17], [18, 17]], -1.800, 5), 2), ...[17.500, 21.600].map(y => ({ fill: C(12, y, 1.400), solid: C(12, y, 1.400), tone: 2 }))]);
   {
     const arms = [0, 1, 2, 3, 4, 5].map(i => {
       const a = i * Math.PI / 3 - Math.PI / 2, at = (r, off = 0) => [n(12 + r * Math.cos(a + off)), n(12 + r * Math.sin(a + off))];
@@ -48,7 +48,7 @@
     const head = [[10.600, 7.500], [13.400, 7.500]], belly = [[12, 14.500], [12, 18.500]];
     const ball = (cy, r, holes, hr) => [
       { line: C(12, cy, r), body: C(12, cy, r), solid: C(12, cy, r + .3), cuts: holes.map(([x, y]) => ({ d: C(x, y, hr) })) },
-      ...holes.map(([x, y]) => F(C(x, y, .8), { style: 'line' })),
+      ...holes.map(([x, y]) => ({ fill: C(x, y, .8), tone: 2, style: 'line' })),
       ...holes.map(([x, y]) => ({ solid: C(x, y, hr), style: 'solid', tone: 2, tones: ['duotone'] }))
     ];
     add('snowman', 'snowman, winter, snow, christmas, cold, holiday, frosty', [
