@@ -2,20 +2,21 @@
 {
   const { draw, mir, rot, E } = ZOOKIT;
   const turn = d => rot(d, 45);
-  const forkHead = 'M8 2L9.3 2L9.3 7.5L11.3 7.5L11.3 2L12.7 2L12.7 7.5L14.7 7.5L14.7 2L16 2L16 8.5Q16 11 13.5 11.5L13.8 21Q13.8 22.3 12 22.3Q10.2 22.3 10.2 21L10.5 11.5Q8 11 8 8.5Z';
-  const knife = 'M10 2Q15.5 5 15 13L13.2 13.5L13.5 21Q13.5 22.3 12 22.3Q10.2 22.3 10.2 21L10 2Z';
-  const spoon = 'M12 2C15 2 16.5 4.5 16.5 7Q16.5 10.5 13.2 11.5L13.8 21Q13.8 22.3 12 22.3Q10.2 22.3 10.2 21L10.8 11.5Q7.5 10.5 7.5 7C7.5 4.5 9 2 12 2Z';
+  const forkHead = 'M6.5 2.3L8 2.3L8 7.5L11.3 7.5L11.3 2.3L12.7 2.3L12.7 7.5L16 7.5L16 2.3L17.5 2.3L17.5 9Q17.5 12 14 12.8L14.5 20Q14.5 21.7 12 21.7Q9.5 21.7 9.5 20L10 12.8Q6.5 12 6.5 9Z';
+  const knife = 'M8.5 2.3Q17 5.5 16 14L13.8 14.5L14 20Q14 21.7 11.5 21.7Q9 21.7 9 20L8.5 2.3Z';
+  const spoon = 'M12 2.3C15.5 2.3 17.3 4.8 17.3 7.8Q17.3 11.8 13.6 13L14.3 20Q14.3 21.7 12 21.7Q9.7 21.7 9.7 20L10.4 13Q6.7 11.8 6.7 7.8C6.7 4.8 8.5 2.3 12 2.3Z';
   const grip = y => `M10 ${y}L14 ${y}L14 22L10 22Z`;
 
-  draw('fork', 'fork, cutlery, utensil, eat, dining, tableware, silverware, food', { b: forkHead, t: 'M8 7.5L16 7.5L16 8.5Q16 11 13.5 11.5L10.5 11.5Q8 11 8 8.5Z' });
-  draw('knife', 'knife, cutlery, blade, cut, utensil, dining, chef, silverware', { b: knife, l: ['M10.3 13.3L13.3 13.3'], t: 'M10.1 13.5L13.2 13.5L13.5 21Q13.5 22.3 12 22.3Q10.2 22.3 10.2 21Z' });
-  draw('spoon', 'spoon, cutlery, utensil, soup, eat, dining, tableware, silverware', { b: spoon, t: E(12, 6.8, 3, 3.5) });
+  draw('fork', 'fork, cutlery, utensil, eat, dining, tableware, silverware, food', { b: forkHead, t: 'M6.5 7.5L17.5 7.5L17.5 9Q17.5 12 14 12.8L10 12.8Q6.5 12 6.5 9Z' });
+  draw('knife', 'knife, cutlery, blade, cut, utensil, dining, chef, silverware', { b: knife, l: ['M9.3 14.3L13.8 14.3'], t: 'M8.9 14.5L13.8 14.5L14 20Q14 21.7 11.5 21.7Q9 21.7 9 20Z' });
+  draw('spoon', 'spoon, cutlery, utensil, soup, eat, dining, tableware, silverware', { b: spoon, l: ['M9.4 8.5Q9.3 5 12 4.7'], t: E(12, 7.6, 3.2, 3.6) });
   draw('fork-knife', 'fork and knife, cutlery, restaurant, dining, food, meal, eat, menu', {
-    b: 'M3 2L4.5 2L4.5 7L5.8 7L5.8 2L7.2 2L7.2 7L8.5 7L8.5 2L10 2L10 8Q10 10.5 7.8 11.3L8.2 22L4.8 22L5.2 11.3Q3 10.5 3 8Z' + 'M15 2Q21.5 5 20.5 14L18.3 14.5L18.5 22L15 22Z'
+    b: 'M2.3 2.3L3.8 2.3L3.8 7.5L5.9 7.5L5.9 2.3L7.5 2.3L7.5 7.5L9.6 7.5L9.6 2.3L11.1 2.3L11.1 8.8Q11.1 11.5 8.5 12.5L9 21.7L4.4 21.7L4.9 12.5Q2.3 11.5 2.3 8.8ZM14.5 2.3Q23 6 21.5 15.5L19.3 16L19.6 21.7L14.5 21.7Z'
   });
   draw('chopsticks', 'chopsticks, asian, sushi, utensil, eat, japanese, chinese, noodles', {
-    b: 'M2 4.2L3.3 2L21.8 19.5L20.5 21.3ZM2 12L2.8 9.6L21 21.8L20 23Z',
-    t: 'M13 12.5L21.8 19.5L20.5 21.3Z'
+    b: 'M12.5 2.3L17 3.8L8 21.7L6.5 21.2ZM18 5L21.7 7.5L11.5 21.7L10 20.8Z',
+    l: ['M10.8 6.3L15.2 7.8', 'M15.2 9L19 11.5'],
+    t: 'M12.5 2.3L17 3.8L15.2 7.4L10.9 6Z' + 'M18 5L21.7 7.5L19.3 10.9L15.7 8.4Z'
   });
   draw('plate', 'plate, dish, dinner, tableware, serving, crockery, empty, meal', { b: E(12, 12, 10), h: [E(12, 12, 6)] });
   draw('bowl', 'bowl, dish, crockery, soup, serving, tableware, empty, cereal', {
@@ -32,10 +33,11 @@
     x: ['M3.5 8.5Q5 5 12 5Q19 5 20.5 8.5Z', 'M10 3.5L10 2L14 2L14 3.5Z'],
     o: ['M2 12.5L3.5 12.5', 'M20.5 12.5L22 12.5']
   });
-  draw('pan', 'pan, frying pan, skillet, cook, fry, cookware, griddle, stove', {
-    b: E(9, 14.5, 7.5),
-    h: [E(9, 14.5, 4.5)],
-    x: [rot('M15 13.3L23 13.3Q24 14.5 23 15.7L15 15.7Z', -45, 9, 14.5)]
+  draw('pan', 'pan, frying pan, skillet, cook, fry, cookware, egg, stove', {
+    b: E(9.5, 14.5, 7.4),
+    l: ['M7 10.8Q11 9.5 12.3 12Q15.3 14 13.3 17Q11.3 19.8 8.3 18.3Q4.6 17.8 5 14.5Q5 12 7 10.8'],
+    d: [[9.3, 14.5, 1.7]],
+    x: [rot('M17 13L22.5 13Q23.8 14.5 22.5 16L17 16Z', -45, 9.5, 14.5)]
   });
   draw('kettle', 'kettle, tea kettle, boil, water, electric, hot, appliance, kitchen', {
     b: 'M7 7L16 7L18.5 19L4.5 19Z',
@@ -44,8 +46,8 @@
     l: ['M9 11L8.3 16']
   });
   draw('whisk', 'whisk, beater, baking, mix, egg, cooking, utensil, kitchen', {
-    o: [turn('M12 14C5 12 5 2 12 2C19 2 19 12 12 14'), turn('M12 14C9 10 9 4 12 2.5C15 4 15 10 12 14')],
-    x: [turn(grip(15))]
+    b: turn('M10 14L14 14L14.2 21Q14.2 22.3 12 22.3Q9.8 22.3 9.8 21Z'),
+    o: [turn('M12 13.5C5 11.5 5.5 2 12 2C18.5 2 19 11.5 12 13.5'), turn('M12 13L12 2.5')]
   });
   draw('spatula', 'spatula, turner, flipper, cook, fry, utensil, grill, kitchen', {
     b: turn('M7.5 2L16.5 2L15.5 11L8.5 11Z'),
@@ -133,16 +135,17 @@
     o: ['M9 6Q8.5 2 12 2Q15.5 2 15 6']
   });
   draw('peeler', 'peeler, vegetable peeler, peel, potato, utensil, prep, cooking, kitchen', {
-    o: [turn('M10 10L8 8L8 3Q8 1.5 9.5 1.5L14.5 1.5Q16 1.5 16 3L16 8L14 10'), turn('M8.5 5L15.5 5')],
-    x: [turn('M10 11L14 11L14.5 21Q14.5 23 12 23Q9.5 23 9.5 21Z')]
+    b: turn('M10.2 12L13.8 12L14 21Q14 22.5 12 22.5Q10 22.5 10 21Z'),
+    x: [turn('M6 3L18 3L18 6L6 6Z')],
+    o: [turn('M11 12Q5 10.5 6 6'), turn('M13 12Q19 10.5 18 6')]
   });
   draw('corkscrew', 'corkscrew, wine opener, cork, bottle, wine, screw, bar, kitchen', {
-    b: 'M3 3Q3 2 4.5 2L19.5 2Q21 2 21 3.5L21 5.5Q21 7 19.5 7L4.5 7Q3 7 3 5.5Z',
-    o: ['M12 7.5L12 10L15 11.5L9 14L15 16.5L9 19L12.5 22']
+    b: 'M3 3.5Q3 2.3 4.5 2.3L19.5 2.3Q21 2.3 21 3.5L21 5.8Q21 7 19.5 7L4.5 7Q3 7 3 5.8Z',
+    o: ['M12 7.5L12 9.5Q17.5 11 12 12.5Q6.5 14 12 15.5Q17.5 17 12 18.5Q8.5 20 11.5 21.7']
   });
   draw('bottle-opener', 'bottle opener, opener, cap, beer, bar, soda, tool, kitchen', {
-    b: turn('M12 1.5Q17.5 1.5 17.5 7Q17.5 10 14 11.5L14 21Q14 23 12 23Q10 23 10 21L10 11.5Q6.5 10 6.5 7Q6.5 1.5 12 1.5Z'),
-    h: [turn('M9.5 5L14.5 5L14.5 8Q12 10 9.5 8Z')]
+    b: turn('M12 1.5Q18.8 1.5 18.8 7.5Q18.8 11 14 13L14 21Q14 23 12 23Q10 23 10 21L10 13Q5.2 11 5.2 7.5Q5.2 1.5 12 1.5Z'),
+    h: [turn('M8.3 5Q8.5 4 10 4L14 4Q15.5 4 15.7 5L15.7 9.5L13.8 9.5L12 7L10.2 9.5L8.3 9.5Z')]
   });
   draw('jar', 'jar, container, glass, storage, pickle, preserve, mason, kitchen', {
     b: 'M7 6.5L17 6.5Q19.5 8 19.5 11L19.5 19.5Q19.5 22 17 22L7 22Q4.5 22 4.5 19.5L4.5 11Q4.5 8 7 6.5Z',

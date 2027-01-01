@@ -40,9 +40,9 @@
     o: ['M8 4.8Q7 3.5 8 2', 'M12 4.8Q11 3.5 12 2', 'M16 4.8Q15 3.5 16 2']
   });
   draw('chocolate', 'chocolate, bar, cocoa, candy bar, sweet, dessert, dark, treat', {
-    b: 'M5 2.5L19 2.5L19 21.5L5 21.5Z',
-    h: [[7, 4.5], [13, 4.5], [7, 9], [13, 9]].map(([x, y]) => `M${x} ${y}L${x + 4} ${y}L${x + 4} ${y + 3}L${x} ${y + 3}Z`),
-    l: ['M5.5 14.5L10 13.5L13 15.5L18.5 14']
+    b: 'M5 2.3L19 2.3L19 21.7L5 21.7Z',
+    l: ['M12 3L12 13.5', 'M5.5 8L18.5 8', 'M5.5 14.5L10 13.5L13 15.5L18.5 14'],
+    t: 'M5 14.5L10 13.5L13 15.5L19 14L19 21.7L5 21.7Z'
   });
   draw('candy', 'candy, sweet, wrapper, toffee, confectionery, treat, bonbon, halloween', {
     b: E(12, 12, 5.5),
@@ -173,9 +173,11 @@
     o: ['M15.5 5L19 1.8']
   });
   draw('coconut-drink', 'coconut drink, coconut water, tropical, beach, straw, summer, fresh, drink', {
-    b: 'M3 10L21 10C21 17 17 21.8 12 21.8C7 21.8 3 17 3 10Z',
-    l: ['M5.5 10.8C6 16 9 19 12 19C15 19 18 16 18.5 10.8'],
-    o: ['M13 8.5L17.5 1.8L21 3', 'M8 8.5L6 4', 'M3.5 3Q6 2.5 6 4Q6 2 8.8 2.2']
+    b: 'M4 11.5Q4 10.5 5 10.5L19 10.5Q20 10.5 20 11.5Q20.5 17 17 20Q14.5 21.8 12 21.8Q9.5 21.8 7 20Q3.5 17 4 11.5Z',
+    l: ['M5 12.8Q12 14.8 19 12.8'],
+    d: [[9.8, 16.8, 1], [14.2, 16.8, 1], [12, 19.3, 1]],
+    x: ['M2.5 7Q3.3 2.3 7.3 2.3Q10.5 3 11 7Z'],
+    o: ['M7 7L8.5 10', 'M13.5 9.5L17 2.5L20.5 3']
   });
   draw('beer', 'beer, mug, pint, lager, ale, foam, pub, drink', {
     b: 'M4.5 10L16 10L16 20Q16 22 14 22L6.5 22Q4.5 22 4.5 20Z',
@@ -199,11 +201,11 @@
     h: ['M7.5 13.5L16.5 13.5L16.5 18.5L7.5 18.5Z'],
     x: ['M10 1.8L14 1.8L14 2.6L10 2.6Z']
   });
-  draw('cocktail', 'cocktail, mocktail, tropical, drink, bar, party, straw, umbrella', {
-    b: 'M6 9L18 9Q18 14 15 15.5Q18 22 12 22Q6 22 9 15.5Q6 14 6 9Z',
-    l: ['M6.8 12L17.2 12'],
-    x: ['M2 7Q3 2.5 7.5 2Q10.5 3 10 7Z'],
-    o: ['M6 4.5L10 11', 'M14 8L17 1.8']
+  draw('cocktail', 'cocktail, mocktail, tropical, drink, bar, party, straw, fruit', {
+    b: 'M6 7L18 7Q18 12 15.5 14Q14 16 16 18.5Q16.5 20 14 20L10 20Q7.5 20 8 18.5Q10 16 8.5 14Q6 12 6 7Z',
+    l: ['M6.8 10.5L17.2 10.5'],
+    x: ['M3 5.5Q3 2.3 6.5 2.3Q10 2.3 10 5.5Z'],
+    o: ['M12.5 10L15.5 2.5L19 2.5', 'M7.5 21.8L16.5 21.8']
   });
   draw('martini', 'martini, cocktail, olive, glass, bar, alcohol, drink, party', {
     b: 'M2.5 4.5L21.5 4.5L12 14Z',
