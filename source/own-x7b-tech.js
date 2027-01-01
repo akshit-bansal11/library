@@ -1,12 +1,12 @@
 /* Wireless, cloud, home devices and hardware. */
 {
-  const { join, pg, bx, arc, bez, seg, D, ln, dot, ring, win, B, S, SL, O, add } = X7B;
+  const { join, pg, bx, arc, bez, seg, D, ln, dot, ring, win, flat, B, S, SL, O, add } = X7B;
   const A = (cx, cy, r, a, b, w = 2.2) => S(P(arc(cx, cy, r, r, a, b).map(p => p.map(n)), 0, false), w);
   const cloud = 'M7 19.5C4 19.5 1.8 17.6 1.8 14.8C1.8 12.3 3.8 10.3 6.3 10.2C6.8 7 9.3 4.8 12.4 4.8C15.6 4.8 18 7.2 18.2 10.3C20.6 10.5 22.2 12.4 22.2 14.8C22.2 17.5 20.2 19.5 17.5 19.5Z';
 
   add('nfc', 'nfc, contactless, tap to pay, near field, wireless payment, tag, card reader, connect',
     B(bx(2, 2, 22, 22, 4),
-      ln([[7, 17], [7, 7], [12.5, 17], [12.5, 7]], 1.6), ln(arc(13, 12, 3, 4, -55, 55), 1.4), ln(arc(13, 12, 5.8, 7, -50, 50), 1.4)));
+      win(pg([[6, 17], [6, 7], [8.3, 7], [11, 12.2], [11, 7], [13, 7], [13, 17], [10.7, 17], [8, 11.8], [8, 17]], .2)), ln(arc(13, 12, 3, 4, -55, 55), 1.4), ln(arc(13, 12, 5.8, 7, -48, 48), 1.4)));
   add('airdrop-waves', 'airdrop, wireless share, send nearby, transfer, beam, broadcast, waves, file share',
     A(12, 11.5, 9.5, 130, 410), A(12, 11.5, 5.5, 130, 410), O(12, 11.5, 2), B(pg([[12, 14.5], [17, 22], [7, 22]], 1)));
   add('gps', 'gps, satellite navigation, location, position, target, crosshair, tracking, coordinates',
@@ -14,21 +14,22 @@
   add('cloud-check', 'cloud check, synced, saved, backup done, online, uploaded, cloud, success',
     B(cloud, ln([[8.3, 13.5], [11, 16.2], [16, 11.2]], 1.9)));
   add('cloud-off', 'cloud off, offline, disconnected, no sync, unavailable, cloud, network, slash',
-    B(cloud, ln([[5.5, 7], [19, 20.5]], 2)), SL([3, 3], [21, 21]));
+    B(cloud, ln([[8, 8], [18, 18]], 4)), SL([3, 3], [21, 21]));
   add('cloud-download', 'cloud download, fetch, save from cloud, restore, backup, arrow down, cloud, get',
-    B(cloud, ln([[12, 9], [12, 16.5]], 1.9), ln([[8.8, 13.6], [12, 16.8], [15.2, 13.6]], 1.9)));
+    B(cloud, win(pg([[10.9, 8.5], [13.1, 8.5], [13.1, 13.5], [14.9, 11.7], [16.5, 13.3], [12, 17.8], [7.5, 13.3], [9.1, 11.7], [10.9, 13.5]], .3))));
   add('cloud-upload', 'cloud upload, send to cloud, publish, backup, sync, arrow up, cloud, put',
-    B(cloud, ln([[12, 17], [12, 9.5]], 1.9), ln([[8.8, 12.4], [12, 9.2], [15.2, 12.4]], 1.9)));
+    B(cloud, win(pg([[10.9, 8.5], [13.1, 8.5], [13.1, 13.5], [14.9, 11.7], [16.5, 13.3], [12, 17.8], [7.5, 13.3], [9.1, 11.7], [10.9, 13.5]].map(([x, y]) => [x, 26.300 - y]), .3))));
   add('api', 'api, application interface, programming, integration, developer, endpoint, backend, code',
-    SL([2, 18], [5, 6], [8, 18]), SL([3.2, 14], [6.8, 14]), S('M11 18V6H14Q17 6 17 9.25T14 12.5H11'), SL([20.5, 6], [20.5, 18]));
+    B(bx(1.5, 4, 22.5, 20, 3), ln([[4.5, 16.5], [7, 7.5], [9.5, 16.5]], 1.4), ln([[5.6, 13.5], [8.4, 13.5]], 1.2),
+      flat('M12 16.5V7.5H14Q16.5 7.5 16.5 10T14 12.5H12', seg([[12, 16.5], [12, 7.5], [14.5, 7.8], [16, 9], [16, 11], [14.5, 12.2], [12.6, 12.4]], 1.4)), ln([[19.3, 7.5], [19.3, 16.5]], 1.5)));
   add('webhook', 'webhook, callback, event hook, integration, api trigger, developer, automation, connect',
-    O(12, 7, 2), O(6, 17, 2), O(18, 17, 2),
+    B(C(12, 7, 2.2)), B(C(6, 17, 2.2)), B(C(18, 17, 2.2)),
     S('M12 7L9 12.4', 1.8), S('M8.4 4.9C10 2 14 2 15.6 4.9C16.6 6.7 16.4 8.8 15.3 10.3', 1.8),
     S('M6 17H13.5', 1.8), S('M3.6 13.6C1 15.6 1.5 20 5 21.5C7.5 22.3 9.8 21.2 10.8 19.5', 1.8),
     S('M18 17L14.5 11', 1.8), S('M19.8 13.1C23 14.3 23.2 19.4 20 21.2C17.9 22.3 15.6 21.7 14.4 20.4', 1.8));
 
   add('e-reader', 'e reader, ebook, kindle, reading device, digital book, tablet, library, novel',
-    B(bx(4, 2, 20, 22, 2.5), win(bx(6.5, 4.5, 17.5, 17.5, .5)), ln([[10, 19.8], [14, 19.8]], 1.1)),
+    B(bx(4, 2, 20, 22, 2.5), flat(bx(6.5, 4.5, 17.5, 17.5, .5)), ln([[10, 19.8], [14, 19.8]], 1.1)),
     ...[7.5, 10.5, 13.5].map(y => S(P([[9, y], [15, y]], 0, false), 1.3)));
   add('vr-headset', 'vr headset, virtual reality, goggles, metaverse, gaming, immersive, 3d, visor',
     B('M4 6.5H20Q22 6.5 22 8.5V16Q22 18 20 18H16C14.5 18 14 15 12 15S9.5 18 8 18H4Q2 18 2 16V8.5Q2 6.5 4 6.5Z', win(bx(4.5, 9, 19.5, 12.8, 1.9))),
@@ -43,7 +44,7 @@
     B(bx(4, 5, 17, 19, 3.5), ring(10.5, 12, 3.8), dot(9, 12, .9), dot(12, 12, .9)),
     B(bx(17, 8, 19.5, 16, .4)), SL([19.5, 10], [22.5, 10]), SL([19.5, 14], [22.5, 14]));
   add('light-switch', 'light switch, wall switch, toggle, on off, power, lamp, electric, room',
-    B(bx(4, 2, 20, 22, 2.5), win(bx(8.5, 6, 15.5, 18, 1)), dot(12, 3.9, .7), dot(12, 20.1, .7)),
+    B(bx(4, 2, 20, 22, 2.5), flat(bx(8.5, 6, 15.5, 18, 1)), dot(12, 3.9, .7), dot(12, 20.1, .7)),
     B(pg([[10, 7.5], [14, 7.5], [14.3, 13], [9.7, 13]], .5)));
   add('remote-control', 'remote control, tv remote, channel, infrared, buttons, television, zapper, controller',
     B(bx(6.5, 1.5, 17.5, 22.5, 3), dot(12, 4.8, 1.2), ring(12, 10, 2.6),
@@ -59,8 +60,8 @@
     S('M16.5 6.5L18 10', 2), S('M15 13.5V11.5Q15 10 16.500 10H19.5Q21 10 21 11.5V13.5', 1.8));
 
   add('server-rack', 'server rack, data center, cabinet, hosting, servers, infrastructure, network, datacenter',
-    B(bx(4, 1.5, 20, 21, 1.5), ...[4.2, 9.6, 15].flatMap(y => [win(bx(6.5, y, 17.5, y + 3.6, .6))])),
-    ...[6, 11.4, 16.8].flatMap(y => [O(9, y, .9), S(P([[12.5, y], [15.5, y]], 0, false), 1.2)]),
+    B(bx(4, 1.5, 20, 21, 1.5), ...[4.5, 12.5].map(y => flat(bx(6.5, y, 17.5, y + 5.5, .8)))),
+    ...[7.25, 15.25].flatMap(y => [O(9.5, y, 1), S(P([[12.8, y], [15, y]], 0, false), 1.3)]),
     SL([6.5, 21], [6.5, 22.8]), SL([17.5, 21], [17.5, 22.8]));
   add('router', 'router, wifi, network, internet, wireless, gateway, broadband, home network',
     SL([5.5, 13], [3.5, 4]), SL([18.5, 13], [20.5, 4]), A(12, 9.5, 2.8, 225, 315, 1.6), A(12, 9.5, 5.8, 228, 312, 1.6), O(12, 9.5, 1.1),
@@ -70,7 +71,7 @@
     B(bx(6, 2, 18, 20, 2), ...[6, 9.5, 13].flatMap(y => [dot(9.5, y, 1), ln([[12.5, y], [15, y]], 1.1)]), ln([[9.5, 17], [14.5, 17]], 1.1)),
     B(pg([[4, 22.5], [5.5, 20], [18.5, 20], [20, 22.5]], .5)));
   add('antenna', 'antenna, signal, broadcast, radio tower, transmitter, reception, mast, frequency',
-    SL([12, 10], [6.5, 22]), SL([12, 10], [17.5, 22]), SL([9.6, 15.2], [14.4, 15.2]), SL([8, 18.8], [16, 18.8]), O(12, 8, 2.2),
+    SL([12, 10], [6.5, 22]), SL([12, 10], [17.5, 22]), SL([9.6, 15.2], [14.4, 15.2]), SL([8, 18.8], [16, 18.8]), B(C(12, 8, 2.4)),
     A(12, 8, 5.2, 140, 220, 1.8), A(12, 8, 8.8, 140, 220, 1.8), A(12, 8, 5.2, -40, 40, 1.8), A(12, 8, 8.8, -40, 40, 1.8));
   add('ethernet', 'ethernet, lan cable, network port, rj45, wired internet, connector, socket, jack',
     B(bx(2.5, 3, 21.5, 21, 2.5), win(pg([[6, 7], [18, 7], [18, 14.5], [15.5, 14.5], [15.5, 17.5], [8.5, 17.5], [8.5, 14.5], [6, 14.5]], .4))),
@@ -80,8 +81,7 @@
       win(pg([[4.5, 9.5], [19.5, 9.5], [19.5, 11.5], [17, 14.5], [7, 14.5], [4.5, 11.5]], .4))),
     S('M7.5 11.5H16.5', 1.4));
   add('sim-card', 'sim card, mobile, phone card, cellular, chip, subscriber, network, esim',
-    B(pg([[4.5, 2], [14, 2], [19.5, 7.5], [19.5, 22], [4.5, 22]], 2), win(bx(7.5, 11, 16.5, 19, 2))),
-    SL([12, 11.5], [12, 18.5]), SL([8, 15], [16, 15]));
+    B(pg([[4.5, 2], [14, 2], [19.5, 7.5], [19.5, 22], [4.5, 22]], 2), D(join(bx(7.5, 11, 16.5, 19, 2), L([12, 11], [12, 19]), L([7.5, 15], [16.5, 15])), [[8, 11.5], [12.8, 11.5]].flatMap(([x]) => [11.5, 15.7].map(y => box(x, y, x + 3.2, y + 2.8, .5))).join(''))));
   add('smartwatch', 'smartwatch, smart watch, wearable, fitness tracker, apple watch, wrist, time, health',
     B(pg([[8, 6], [9, 1.5], [15, 1.5], [16, 6]], .6)), B(pg([[8, 18], [9, 22.5], [15, 22.5], [16, 18]], .6)),
     B(bx(5.5, 5.5, 18.5, 18.5, 4), ln([[12, 8.8], [12, 12], [14.8, 13.8]], 1.4)),
@@ -130,7 +130,7 @@
     B(bx(10, 11.5, 14, 19, .3), dot(12, 16.5, .9)), B(pg([[5, 22], [7, 19], [17, 19], [19, 22]], .8)),
     S('M10 17H6Q4 17 4 15V14', 1.8));
   add('gyroscope', 'gyroscope, gyro, rotation, balance, orientation, sensor, physics, spin',
-    S(C(12, 11, 9), 1.8), S('M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z', 1.4), SL([12, 2], [12, 20]), B(C(12, 11, 3.2)),
+    S(C(12, 11, 9), 1.8), S('M3 11A9 3.5 0 0 0 21 11A9 3.5 0 0 0 3 11Z', 1.4), SL([12, 2], [12, 7]), SL([12, 15], [12, 20]), B(C(12, 11, 3)),
     SL([12, 20], [12, 22.3]), SL([8, 22.3], [16, 22.3]));
   add('solar-panel', 'solar panel, solar energy, photovoltaic, renewable, sun power, green energy, electricity, roof',
     B(pg([[5, 9.5], [19, 9.5], [22.5, 19], [1.5, 19]], .6),

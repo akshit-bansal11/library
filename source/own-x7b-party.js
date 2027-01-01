@@ -9,7 +9,7 @@
   add('rangoli', 'rangoli, kolam, diwali, floor art, pattern, mandala, festival, decoration',
     ...[0, 60, 120, 180, 240, 300].map(a => B(petal(a - 90))),
     ...[0, 60, 120, 180, 240, 300].map(a => O(...arc(12, 12, 9, 9, a - 60, a - 60, 1)[0], 1.2)),
-    O(12, 12, 2));
+    B(C(12, 12, 2.4)));
   add('christmas-tree', 'christmas tree, xmas, pine, fir, holiday, star, decoration, december',
     B(pg([[12, 5], [16.5, 10], [14.5, 10], [19, 14.5], [16.5, 14.5], [21, 19.5], [3, 19.5], [7.5, 14.5], [5, 14.5], [9.5, 10], [7.5, 10]], .6),
       dot(12, 9.3, 1), dot(10, 13.5, 1), dot(14.5, 16, 1), dot(8.5, 17, 1)),
@@ -44,7 +44,7 @@
 
   const node = (x, y) => [B(C(x, y, 2.7))];
   add('git-commit', 'git commit, version control, node, history, code, save point, branch, developer',
-    B(C(12, 12, 4.5), dot(12, 12, 1.4)), SL([1.5, 12], [7.5, 12]), SL([16.5, 12], [22.5, 12]));
+    B(C(12, 12, 4.5), dot(12, 12, 1.4)), SL([2.5, 12], [7.5, 12]), SL([16.5, 12], [21.5, 12]));
   add('git-merge', 'git merge, combine branches, version control, join, code, pull, developer, branch',
     ...node(6, 5), ...node(6, 19), ...node(18, 15), SL([6, 7.7], [6, 16.3]), S('M6 7.7C6 12 10 15 15.3 15'));
   add('git-pull-request', 'git pull request, review, version control, code, merge request, branch, developer, github',
@@ -61,7 +61,7 @@
     B(C(12, 3.8, 2.3)));
   const burst = (x, y, a, b, k) => Array.from({ length: k }, (_, i) => S(P([arc(x, y, a, a, i * 360 / k, 0, 1)[0], arc(x, y, b, b, i * 360 / k, 0, 1)[0]].map(p => p.map(n)), 0, false), 1.6));
   add('fireworks', 'fireworks, celebration, new year, festival, sparks, diwali, show, explosion',
-    ...burst(9, 9, 2.6, 7, 8), ...burst(17.5, 17.5, 1.8, 4.5, 8));
+    ...burst(9, 9, 3.4, 7, 8), ...burst(17.5, 17.5, 2.6, 4.5, 8), B(C(9, 9, 1.6)), B(C(17.5, 17.5, 1)));
   add('firework-rocket', 'firework rocket, cracker, launch, new year, diwali, festival, sparkler, celebration',
     B(pg([[15, 2], [21.5, 2.5], [22, 9]], .6)),
     B(pg([[13.8, 4.2], [19.8, 10.2], [13.5, 16.5], [7.5, 10.5]], .8), ln([[11.5, 8.5], [15.5, 12.5]], 1.2)),
