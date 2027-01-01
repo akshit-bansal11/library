@@ -438,18 +438,24 @@
       const line = s => P((out_ ? [[3.5, 9], [3.5, 3.5], [9, 3.5]] : [[3.5, 8.75], [8.75, 8.75], [8.75, 3.5]]).map(p), R(s, 1.5), false);
       const solid = s => P((out_ ? [[2.25, 2.25], [9.5, 2.25], [9.5, 5.25], [5.25, 5.25], [5.25, 9.5], [2.25, 9.5]]
         : [[10.25, 2.25], [10.25, 10.25], [2.25, 10.25], [2.25, 7.25], [7.25, 7.25], [7.25, 2.25]]).map(p), R(s, .75));
-      /* the soft patch in the hollow of the mark */
-      const body = (s, bold) => {
-        const h = bold ? 1.25 : .75, a = out_ ? 3.5 + h : 8.75 - h, b = out_ ? 9.5 : 3;
-        return `M${xy([a, a])}L${xy([b, a])}Q${xy([b, b])} ${xy([a, b])}Z`;
+      /* duo, line styles: a soft mark is the stroke's own outline as a fill (`dir` runs along the arms) */
+      const v = out_ ? 3.5 : 8.75, dir = out_ ? 1 : -1, len = out_ ? 5.5 : 5.25, sweep = qx * qy > 0 ? 1 : 0;
+      const at = (a, b) => xy([v + dir * a, v + dir * b]);
+      const soft = (s, bold) => {
+        const h = bold ? 1.25 : .65;
+        return s ? `M${at(-h, len)}L${at(-h, -h)}L${at(len, -h)}L${at(len, h)}L${at(h, h)}L${at(h, len)}Z`
+          : `M${at(-h, len)}L${at(-h, 1.5)}Q${at(-h, -h)} ${at(1.5, -h)}L${at(len, -h)}A${h} ${h} 0 0 ${sweep} ${at(len, h)}` +
+            `L${at(1.5, h)}Q${at(h, h)} ${at(h, 1.5)}L${at(h, len)}A${h} ${h} 0 0 ${sweep} ${at(-h, len)}Z`;
       };
-      const patch = out_ ? `M${xy([5.25, 5.25])}L${xy([9.5, 5.25])}Q${xy([9.5, 9.5])} ${xy([5.25, 9.5])}Z`
-        : `M${xy([7.25, 7.25])}L${xy([2.25, 7.25])}Q${xy([2.25, 2.25])} ${xy([7.25, 2.25])}Z`;
+      /* top left and bottom right are the strong pair; tri steps them, top left first */
+      const strong = i % 2 === 0, step = [1, 3, 2, 3][i];
       return [
-        { tone: 2, line, body, ...m, style: 'line' },
-        { tone: 2, solid, ...m, style: 'solid' },
-        { tone: 1, tones: ['duotone'], style: 'solid', solid: patch, ...m },
-        { tone: 3, tones: ['tritone'], style: 'solid', solid: patch, ...m }
+        { tones: ['normal'], style: 'line', line, ...m },
+        { tones: ['duotone'], style: 'line', ...(strong ? { line } : { body: soft }), ...m },
+        { tones: ['tritone'], style: 'line', tone: step, line, ...m },
+        { tones: ['normal'], style: 'solid', tone: 2, solid, ...m },
+        { tones: ['duotone'], style: 'solid', tone: strong ? 2 : 1, solid, ...m },
+        { tones: ['tritone'], style: 'solid', tone: step, solid, ...m }
       ];
     };
     const moves = keys => Object.fromEntries(Q.map(([x, y], i) => ['c' + i, keys.map(([t, v, s, e]) => [t, v ? { x: -x * v, y: -y * v, ...(s ? { s } : {}) } : {}, e])]));

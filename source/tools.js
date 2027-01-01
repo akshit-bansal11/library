@@ -457,16 +457,40 @@
 
   {
     const big = [[2, 3.5], [12, 3.5], [12, 8], [10, 8], [10, 6.5], [8.5, 6.5], [8.5, 18], [9.5, 18], [9.5, 20.5], [4.5, 20.5], [4.5, 18], [5.5, 18], [5.5, 6.5], [4, 6.5], [4, 8], [2, 8]];
-    const small = [[14.5, 11], [22, 11], [22, 14], [19.5, 14], [19.5, 20.5], [17, 20.5], [17, 14], [14.5, 14]];
+    const small = [[14.5, 11], [22, 11], [22, 14], [19.5, 14], [19.5, 18], [20.5, 18], [20.5, 20.5], [16, 20.5], [16, 18], [17, 18], [17, 14], [14.5, 14]];
+    /* tri: the foot is its own piece, square where it meets the stem */
+    const upper = [[14.5, 11], [22, 11], [22, 14], [19.5, 14], [19.5, 18, 0], [17, 18, 0], [17, 14], [14.5, 14]];
+    const base = [[16, 18, 0], [20.5, 18, 0], [20.5, 20.5], [16, 20.5]];
     const large = s => P([[2.5, 7], [2.5, 4.5], [11.5, 4.5], [11.5, 7]], R(s, 1), false) + L([7, 4.5], [7, 19.5]) + L([4.75, 19.5], [9.25, 19.5]);
-    const little = (s, bold) => (bold ? L([15, 12], [21.5, 12]) : P([[15, 13.75], [15, 12], [21.5, 12], [21.5, 13.75]], R(s, .75), false)) + L([18.25, 12], [18.25, 19.5]) + L([16.75, 19.5], [19.75, 19.5]);
+    const bar = (s, bold) => bold ? L([15, 12], [21.5, 12]) : P([[15, 13.75], [15, 12], [21.5, 12], [21.5, 13.75]], R(s, .75), false);
+    const foot = L([16.75, 19.5], [19.75, 19.5]);
+    const little = (s, bold) => bar(s, bold) + L([18.25, 12], [18.25, 19.5]) + foot;
+    /* tri: the stem ends where the foot begins */
+    const standing = (s, bold) => bar(s, bold) + L([18.25, 12], [18.25, 19.5 - (bold ? 1.25 : .7) * (s ? 1 : 2)]);
+    /* duo: the small T as one soft shape, as wide as its stroke; one winding, so no seams */
+    const soft = (s, bold) => {
+      const h = bold ? 1.25 : .65;
+      const piece = (x, y, X, Y) => box(x, y, X, Y, R(s, h));
+      return piece(15 - h, 12 - h, 21.5 + h, 12 + h) +
+        (bold ? '' : piece(15 - h, 12 - h, 15 + h, 13.75 + (s ? 0 : h)) + piece(21.5 - h, 12 - h, 21.5 + h, 13.75 + (s ? 0 : h))) +
+        piece(18.25 - h, 12 - h, 18.25 + h, 19.5) + (s ? box(16.75, 19.5 - h, 19.75, 19.5 + h) : piece(16.75 - h, 19.5 - h, 19.75 + h, 19.5 + h));
+    };
+    const one = { move: 'big', pivot: [7, 19.5] }, two = { move: 'small', pivot: [19.5, 19.5] };
     icon({
       name: 'text-size', does: 'The small T grows while the large one shrinks a little, then both go back', src: 'Lucide type, redrawn',
       keys: 'font size, type size, bigger text, smaller text, typography, scale, zoom text, macro',
       act: 900,
       parts: [
-        { tone: 1, solidTone: 2, move: 'big', pivot: [7, 19.5], line: large, body: poly(big, .6), solid: poly(big, .6) },
-        { tone: 2, solidTone: 1, move: 'small', pivot: [19.5, 19.5], line: little, body: poly(small, .5), solid: poly(small, .5) }
+        { tone: 1, style: 'line', line: large, ...one },
+        { tones: ['normal'], style: 'line', line: little, ...two },
+        { tones: ['duotone'], style: 'line', body: soft, ...two },
+        { tones: ['tritone'], style: 'line', tone: 2, line: standing, ...two },
+        { tones: ['tritone'], style: 'line', tone: 3, line: foot, ...two },
+        { tones: ['normal', 'duotone'], style: 'solid', tone: 2, solid: poly(big, .6), ...one },
+        { tones: ['tritone'], style: 'solid', tone: 1, solid: poly(big, .6), ...one },
+        { tones: ['normal', 'duotone'], style: 'solid', tone: 1, solid: poly(small, .5), ...two },
+        { tones: ['tritone'], style: 'solid', tone: 2, solid: poly(upper, .5), ...two },
+        { tones: ['tritone'], style: 'solid', tone: 3, solid: poly(base, .5), ...two }
       ],
       moves: {
         big: [[0, {}, 'io'], [300, { s: .8 }], [500, { s: .8 }, 'io'], [760, { s: 1.03 }, 'io'], [850, {}], [900, {}]],
@@ -848,12 +872,31 @@
     const path = seg.flatMap(p => [.25, .5, .75, 1].map(t => at(p, t)));
     const run = path.map(([x, y], i) => [150 + (i + 1) * 40, { x: n(x - 3.5), y: n(y - 19) }]);
     const tip = (s, bold) => C(3.5, 19, bold ? 2.4 : 2);
+    /* the same stroke, cut where its last curve reaches x */
+    const upTo = x => {
+      const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      const cut = t => {
+        const [p0, p1, p2, p3] = seg[2], a = mix(p0, p1, t), b = mix(p1, p2, t), c = mix(p2, p3, t), d = mix(a, b, t), e = mix(b, c, t);
+        return [a, d, mix(d, e, t)].map(p => p.map(n));
+      };
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 30; i++) { const t = (lo + hi) / 2; if (cut(t)[2][0] < x) lo = t; else hi = t; }
+      const part = cut(lo);
+      return { d: stroke.slice(0, stroke.lastIndexOf('C')) + 'C' + part.map(p => p.join(' ')).join(' '), end: part[2] };
+    };
+    const short = (s, bold) => upTo(s ? (bold ? 18.2 : 19.3) : (bold ? 17.25 : 18.8)).d;
+    const stem = upTo(14.75), [sx, sy] = stem.end;
+    const bridge = `M${sx} ${n(sy - 1.25)}L16.25 7.9V10.4L${sx} ${n(sy + 1.25)}Z`;
     icon({
       name: 'gesture', does: 'A fingertip runs along the loop to the arrowhead, which nudges forward', src: 'own',
       keys: 'swipe, finger, touch, stroke, draw, motion, trackpad gesture, multi-touch',
       act: 1000,
       parts: [
-        { tone: 1, line: stroke, body: loop, solid: stroke, width: 2.5 },
+        { tone: 1, tones: ['normal', 'duotone'], style: 'line', line: stroke, body: loop },
+        { tone: 1, tones: ['tritone'], style: 'line', line: short, body: loop },
+        { tone: 1, tones: ['normal', 'duotone'], style: 'solid', solid: upTo(18).d, width: 2.5 },
+        { tone: 1, tones: ['tritone'], style: 'solid', solid: stem.d, width: 2.5 },
+        { tone: 1, tones: ['tritone'], style: 'solid', solid: bridge },
         { move: 'nudge', parts: [
           { tone: 2, style: 'line', line: s => P(head, R(s, 1), false) },
           { tone: 2, style: 'solid', solid: s => P([[16.25, 4.5], [21.75, 9], [16.25, 13.5]], R(s, .75)) }
