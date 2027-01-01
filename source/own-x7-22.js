@@ -1,76 +1,85 @@
-/* Original instrument drawings for TASK-x7. */
+/* Folk instruments and music notation, drawn on the project 24-grid. */
 {
-  const sitarBody = s => `M7.1 13.4L14.2 4.1Q15 3.1 16 3.8L18.2 5.4Q19.2 6.1 18.4 7.1L11.3 16.4C14.7 17.5 16.4 20 15.2 21.1C14 22.2 11.7 20.5 10.2 18.5C8.1 20.2 5.4 20.7 4.1 19.5C2.7 18.2 4.1 15.4 7.1 13.4Z`;
-  const gourd = s => `M7.2 13.1C4.2 13.6 2.4 15.8 3 18.1C3.7 20.8 7.2 21.8 10.1 19.6C11.6 18.5 12.2 16.4 11.1 14.8C10.2 13.5 8.8 13 7.2 13.1Z`;
-  const neck = s => `M7.8 12.5L14.9 3.4L18.8 6.2L11.7 15.3Z`;
-  icon({ name:'sitar', src:'own', keys:'sitar, string, instrument, gourd, fret, neck, music, plucked', parts:[
-    {line:sitarBody,body:sitarBody,solid:gourd},
-    {line:neck,body:neck,solid:neck,tone:2},
-    {line:'M8.6 12.1L12.4 15.1M10.1 10.2L13.9 13.2M11.6 8.3L15.4 11.3M13.1 6.4L16.9 9.4',solid:'M8.5 12L12.5 15.2M10 10L14 13.2M11.5 8L15.5 11.2M13 6L17 9.2',width:2.5,tone:2},
-    {line:'M7.2 13.6L10.5 16.1',solid:'M7.4 13.7L10.3 16',tone:2}
-  ]});
-}
-{
-  const bell = s => `M4.1 17.8C5.8 16.3 6.1 14.5 6.1 11.1C6.1 7.2 8.7 4.5 12 4.5C15.3 4.5 17.9 7.2 17.9 11.1C17.9 14.5 18.2 16.3 19.9 17.8Z`;
-  icon({ name:'bell-instrument',src:'own',keys:'bell, handbell, chime, instrument, ringing, clapper, music, brass',parts:[
-    {line:bell,body:bell,solid:bell},
-    {line:'M9.1 4.8C9.1 2.9 10.3 2 12 2C13.7 2 14.9 2.9 14.9 4.8',solid:'M9 4.7C9 2.7 10.2 1.8 12 1.8C13.8 1.8 15 2.7 15 4.7',tone:2},
-    {line:'M3.4 18.2H20.6M10.4 18.2C10.4 20.3 11 21.3 12 21.3C13 21.3 13.6 20.3 13.6 18.2',solid:'M3.4 17.8H20.6V19H3.4ZM10.5 18.7C10.5 20.8 11.1 21.8 12 21.8C12.9 21.8 13.5 20.8 13.5 18.7Z',tone:2}
-  ]});
-}
-{
-  const frame = s => `M3.1 7.1L20.9 7.1L19 18.9L5 18.9Z`;
-  icon({name:'xylophone',src:'own',keys:'xylophone, mallet, bars, percussion, instrument, wooden, music, struck',parts:[
-    {line:frame,body:frame,solid:frame},
-    {line:'M5 9H19.3M4.7 11.7H18.8M4.4 14.4H18.3M4.1 17.1H17.9',solid:'M5 8.5H19.4V9.8H5ZM4.7 11.2H19V12.5H4.7ZM4.4 13.9H18.5V15.2H4.4ZM4.1 16.6H18V17.9H4.1Z',tone:2},
-    {line:'M7.1 4L12.1 8.3M16.8 3.4L12.8 8.1',solid:'M6.3 3.5L7.4 2.6L13 7.5L12 8.7ZM17.2 2.5L18.5 3.3L13.4 9.1L12.2 8.2Z',width:2.5,tone:2}
-  ]});
-}
-{
-  const left = `M5.4 2.8C2.3 3.1 1.5 6.9 3.2 9.7C4.5 11.8 6.8 12.2 9.1 11.1L12.1 16.2L10 20.1L12 21.2L14.6 16.5L10.2 10.1C11.5 7.5 10.5 4.4 8.1 3.2C7.3 2.8 6.3 2.7 5.4 2.8Z`;
-  const right = `M17.1 2.4C20 2.8 21 6.2 19.5 8.9C18.4 10.8 16.3 11.5 14.2 10.8L11.2 15.9L13.1 19.8L11 20.9L8.7 16.2L13.1 9.7C12 7.2 12.9 4.1 15.2 2.8C15.8 2.5 16.5 2.3 17.1 2.4Z`;
-  icon({name:'maracas',src:'own',keys:'maracas, shaker, percussion, instrument, rattle, handle, music, pair',parts:[
-    {line:left,body:left,solid:left},
-    {line:right,body:right,solid:right,tone:2}
-  ]});
-}
-{
-  const note = (x,y,r) => `M${x-r} ${y}A${r} 3.1 -22 1 0 ${x+r} ${y}A${r} 3.1 -22 1 0 ${x-r} ${y}Z`;
-  icon({name:'music-note',src:'own',keys:'music, note, quaver, eighth, sound, melody, stem, rhythm',parts:[
-    {line:(s,b)=>`M8.4 16.9V4.2L19 3.2V15.3`,solid:'M7.2 16.5V3L20.2 3V15.5',width:2.5,tone:2},
-    {line:note(6.3,18.1,3.4),body:note(6.3,18.1,3.4),solid:note(6.3,18.1,3.7)},
-    {line:note(16.9,16.2,3.4),body:note(16.9,16.2,3.4),solid:note(16.9,16.2,3.7),tone:2}
-  ]});
-}
-{
-  const oval = (x,y) => `M${x-2.8} ${y}A2.8 3 0 1 0 ${x+2.8} ${y}A2.8 3 0 1 0 ${x-2.8} ${y}Z`;
-  icon({name:'music-notes',src:'own',keys:'music, notes, beamed, melody, rhythm, sound, eighth, pair',parts:[
-    {line:'M4 16V8.5L19.4 6V13.5',solid:'M2.8 16V7.5L20.6 4.5V13.8',width:2.5,tone:2},
-    {line:'M4 8.5C7.2 10.1 11.2 10.6 19.4 8',solid:'M4 7.4C8.7 9 13.9 8.1 20 6.2L20.2 9.8C14 11.5 8.5 12.1 4 10.9Z',tone:2},
-    {line:oval(4,18),body:oval(4,18),solid:oval(4,18)},
-    {line:oval(19.4,15.5),body:oval(19.4,15.5),solid:oval(19.4,15.5),tone:2}
-  ]});
-}
-{
-  const clef = 'M12.7 20.5C9 20.5 7.3 18.5 8 16.3C8.7 14.1 12.1 13.4 14 15.2C16 17 14.3 19.8 11.5 19.5C8.5 19.2 6.5 16.6 7.2 13.1C8.1 8.7 12.8 6.1 13 4.1C13.1 2.9 11 2.5 9.9 3.8C8.3 5.8 11 7.8 13.2 9C16 11.1 18.4 13.9 18.4 17.4C18.4 20.7 16.4 22 14.4 22';
-  icon({name:'treble-clef',src:'own',keys:'treble, clef, music, staff, g-clef, notation, melody, symbol',parts:[
-    {line:clef,solid:clef,width:2.4},
-    {line:'M3 13.2H21',body:'M3 12.6H21V13.8H3Z',solid:'M3 12.6H21V13.8H3Z',tone:2}
-  ]});
-}
-{
-  const clef = 'M6.3 5.2C6.3 3.8 8 3 10.1 3.2C13.4 3.7 14.8 6.2 13.4 8.5C12 10.8 8.8 11.4 6.2 13.1C3.7 14.8 3.2 18.3 5.2 20.2C7 22 10.7 21.7 13.1 19.9C15.8 17.9 17.3 14.4 16.6 11.1C16 8.4 14.4 6.9 12.9 6.4';
-  icon({name:'bass-clef',src:'own',keys:'bass, clef, music, staff, f-clef, notation, low, symbol',parts:[
-    {line:clef,solid:clef,width:2.5},
-    {line:'M17.4 7.4C18.3 6.5 19.1 6.5 19.8 7.3M17.4 10.6C18.3 9.7 19.1 9.7 19.8 10.5',body:C(18.6,7.4,1.1)+C(18.6,10.6,1.1),solid:C(18.6,7.4,1.25)+C(18.6,10.6,1.25),tone:2}
-  ]});
-}
-{
-  const body = s => `M4 21L8.4 4.2Q8.7 3 10 3H14Q15.3 3 15.6 4.2L20 21Z`;
-  icon({name:'metronome',src:'own',keys:'metronome, tempo, beat, music, pendulum, rhythm, instrument, timing',parts:[
-    {line:body,body,solid:body},
-    {line:'M12 17L15.2 7.2M11.7 17.2L7.8 17.2',solid:'M11.1 17.2L14.8 6.8L16.2 7.3L12.4 17.8Z',tone:2},
-    {line:'M7.1 17.7H16.9',solid:'M7.1 17.1H16.9V18.5H7.1Z'},
-    {line:'M3.2 21H20.8',solid:'M3 20.2H21V21.8H3Z',tone:2}
-  ]});
+  const I = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
+  const join = (d, h) => typeof d === 'function' ? (s, b) => d(s, b) + h : d + h;
+  const B = (d, holes = '') => ({ line: d, body: d, solid: join(d, holes) });
+  const T = (d, w = 2.2) => ({ tone: 2, line: d, solid: d, width: w });
+  const D = d => [{ tone: 2, style: 'line', fill: d }, { tone: 2, style: 'solid', tones: ['duotone'], solid: d }];
+  {
+    const gourd = C(7.5, 16.5, 5.25), rose = C(7.5, 16.5, 1.5);
+    I('sitar', 'sitar, indian, strings, raga, gourd, classical, instrument, music', [
+      B(gourd, rose), ...D(rose),
+      T('M11.5 12.5L20.25 3.75', 3),
+      T('M13 7.5L15 9.5M16 4.5L18 6.5M17.5 9L19 10.5', 1.8),
+      T(C(19.75, 11.25, 1), 1.5)
+    ]);
+  }
+  {
+    const bell = 'M4.25 17.5C6 16 6.25 14.25 6.25 11C6.25 7.25 8.75 4.75 12 4.75C15.25 4.75 17.75 7.25 17.75 11C17.75 14.25 18 16 19.75 17.5Z';
+    I('bell-instrument', 'bell, handbell, chime, ring, clapper, brass, instrument, music', [
+      B(bell),
+      T('M9.5 4.75C9.5 1.5 14.5 1.5 14.5 4.75', 2),
+      T('M10 20.25C10.5 22 13.5 22 14 20.25', 2.2)
+    ]);
+  }
+  {
+    const bar = (x, h) => s => box(x, n(12 - h), x + 3.5, n(12 + h), s ? 0 : 1.25);
+    I('xylophone', 'xylophone, glockenspiel, marimba, bars, mallet, percussion, instrument, music', [
+      B(bar(2.25, 9)), { tone: 2, line: bar(7.6, 7.5), body: bar(7.6, 7.5), solid: bar(7.6, 7.5) },
+      B(bar(12.9, 6)), { tone: 2, line: bar(18.25, 4.5), body: bar(18.25, 4.5), solid: bar(18.25, 4.5) }
+    ]);
+  }
+  {
+    const a = C(7, 7, 4.75), b = C(17, 7, 4.75);
+    I('maracas', 'maracas, shakers, rumba, percussion, latin, rattle, instrument, music', [
+      B(a, box(3.5, 6.4, 10.5, 7.6)),
+      { tone: 2, line: b, body: b, solid: b + box(13.5, 6.4, 20.5, 7.6) },
+      { style: 'line', line: 'M3 7H11M13 7H21' },
+      T('M9 11.75L14 21M15 11.75L10 21', 2.4)
+    ]);
+  }
+  const head = (x, y) => `M${n(x - 3.4)} ${n(y + 1)}a3.5 2.75 -22 1 0 6.8 -2a3.5 2.75 -22 1 0 -6.8 2Z`;
+  {
+    const h = head(9, 18);
+    I('music-note', 'music note, note, quaver, eighth, song, melody, sound, tune', [
+      B(h),
+      T('M12.4 17V3', 2.2),
+      T('M12.4 3C13 7 19 7 18.75 13', 2.4)
+    ]);
+  }
+  {
+    I('music-notes', 'music notes, notes, beamed, song, melody, playlist, sound, tune', [
+      B(head(5.75, 18.25)), B(head(17, 16.25)),
+      T('M9 17.5V6M20.25 15.5V4', 2),
+      { tone: 2, line: 'M9 5.75L20.25 3.75V6.5L9 8.5Z', body: 'M9 5.75L20.25 3.75V6.5L9 8.5Z', solid: 'M8 4.9L21.25 2.6V7.3L8 9.6Z' }
+    ]);
+  }
+  {
+    const clef = 'M12.75 19.5C13.75 22.5 9 23 8.5 20.5M12.75 19.5L11.25 6C10.75 2 14 .75 14.75 3.5C15.5 7 6.5 9 6.5 14C6.5 17.5 10 18.75 13 18C16 17.25 17.25 14.5 15.75 12.75C14 11 10.5 11.75 10.5 14.25C10.5 15.25 11 16 12 16.25';
+    I('treble-clef', 'treble clef, g clef, music, notation, staff, score, melody, symbol', [
+      { line: clef, solid: clef, width: 2.2 },
+      { style: 'line', tones: ['duotone'], body: 'M12.75 12C17 11.5 17.5 17.5 13 18L11 17C8 14 9 12 12.75 12Z' },
+      { tone: 2, style: 'solid', solid: C(8.75, 20.5, 1.6) }
+    ]);
+  }
+  {
+    const curl = 'M4.5 9C4.5 5.5 7 3.75 10 3.75C13.5 3.75 15.5 6.25 15.5 9.5C15.5 14.5 11 18.5 4.5 20.75';
+    const dot = C(6.75, 9, 2.25), colon = C(19.5, 7, 1.4) + C(19.5, 12, 1.4);
+    I('bass-clef', 'bass clef, f clef, music, notation, staff, score, low, symbol', [
+      { line: curl, solid: curl, width: 2.6 },
+      { style: 'line', tones: ['duotone'], body: curl + 'Z' },
+      { tone: 2, fill: dot, solid: dot },
+      { tone: 2, fill: colon, solid: colon }
+    ]);
+  }
+  {
+    const body = s => P([[9, 2.75], [15, 2.75], [19.5, 21.25], [4.5, 21.25]], s ? 0 : 1.75);
+    const base = box(7, 16.25, 17, 17.75), rod = 'M10.9 16.25L16.4 4.6L18 5.4L12.5 17Z';
+    I('metronome', 'metronome, tempo, beat, timing, pendulum, rhythm, practice, music', [
+      B(body, base + 'M10.6 14.5L15.5 4.25L17.3 5.1L12.4 15.4Z'),
+      T('M12 15L18 3.5', 1.8),
+      { tone: 2, style: 'line', line: 'M6.5 17H17.5' },
+      { tone: 2, style: 'solid', tones: ['duotone'], solid: base }
+    ]);
+  }
 }

@@ -1,92 +1,92 @@
+/* Office machines and a lamp, drawn on the project 24-grid. */
 {
-  const shell = s => s ? box(3, 7, 21, 18, 0) : box(3, 7, 21, 18, 3);
-  const paper = s => s ? box(7, 2.5, 17, 10, 0) : box(7, 2.5, 17, 10, 1.2);
-  const slot = s => s ? box(6, 14, 18, 15.4, 0) : box(6, 14, 18, 15.4, .65);
-  const hole = (x, y, r) => `M${x-r} ${y}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0Z`;
-  icon({ name: 'printer', src: 'own', keys: 'printer, print, paper, office, document, output, machine, school', parts: [
-    { line: (s,b) => b ? box(3.7,7,20.3,18,0) : shell(s), body: shell, solid: box(2.5,6.5,21.5,18.5,2.5) + box(5,10,19,15,1.2), cuts: [{ d: hole(17.5,10,1) }] },
-    { line: paper, body: paper, solid: box(6.5,2,17.5,11,1) + box(8,3.5,16,8.5,.6), tone: 2 },
-    { line: slot, solid: box(5.5,13.5,18.5,16,1) },
-    { line: C(17.5,10,0.65), fill: C(17.5,10,0.75), solid: C(17.5,10,0.85), tone: 2 }
-  ] });
-}
-{
-  const lid = s => s ? box(3,3,21,8,0) : box(3,3,21,8,3);
-  const bed = s => s ? box(4,7,20,20,0) : box(4,7,20,20,2);
-  const glass = s => s ? box(6.5,8.5,17.5,17.5,0) : box(6.5,8.5,17.5,17.5,1);
-  icon({ name: 'scanner', src: 'own', keys: 'scanner, scan, glass, lid, document, office, copier, school', parts: [
-    { line: lid, body: lid, solid: box(2.5,2.5,21.5,8.5,2.5) + box(5,5,19,7,1) },
-    { line: bed, body: bed, solid: box(3.5,6.5,20.5,20.5,2) + box(5.5,8,18.5,18,1) },
-    { line: glass, solid: box(6.5,8.5,17.5,17.5,1), tone: 2 }
-  ] });
-}
-{
-  const body = s => s ? box(3,4,21,20,0) : box(3,4,21,20,2.5);
-  const sheet = s => s ? box(7,2,17,8,0) : box(7,2,17,8,1);
-  const keys = s => s ? box(7,12,17,18,0) : box(7,12,17,18,.8);
-  const handset = `M6 9L8 7.8L10.5 9.7L9.6 11C11.4 12.3 13.5 12.5 15.2 11L14.5 9.6L16.6 8.3L18.5 10.2L17.4 12.2C14.5 15 9.4 13.8 6.5 10.8Z`;
-  icon({ name: 'fax', src: 'own', keys: 'fax, telephone, paper, keypad, office, document, send, machine', parts: [
-    { line: body, body, solid: box(2.5,3.5,21.5,20.5,2.5) + box(5,8.5,19,11,1) },
-    { line: sheet, body: sheet, solid: box(6.5,1.5,17.5,8.5,.8) + box(8,3,16,6.5,.5), tone: 2 },
-    { line: keys, solid: box(6.5,11.5,17.5,18.5,.8) },
-    { line: handset, solid: handset, tone: 2 }
-  ] });
-}
-{
-  const caseLine = s => s ? box(3,7,21,18,0) : box(3,7,21,18,2.5);
-  icon({ name: 'shredder', src: 'own', keys: 'shredder, paper, strips, waste, office, machine, bin, document', parts: [
-    { line: caseLine, body: caseLine, solid: box(2.5,6.5,21.5,18.5,2.5) + box(5,8,19,9,0) },
-    { line: L([7,11],[7,17]), solid: box(6,11,8,17,0), tone: 2 },
-    { line: L([10,11],[10,16]), solid: box(9,11,11,16,0) },
-    { line: L([13,11],[13,17]), solid: box(12,11,14,17,0) },
-    { line: L([16,11],[16,15]), solid: box(15,11,17,15,0) }
-  ] });
-}
-{
-  const casing = s => s ? box(3.5,7,17,17,0) : box(3.5,7,17,17,3);
-  const barrel = s => s ? `M17 9H20A2 2 0 0 1 20 15H17Z` : `M17 9H20A3 3 0 0 1 20 15H17Z`;
-  icon({ name: 'projector', src: 'own', keys: 'projector, lens, cinema, film, presentation, office, beam, equipment', parts: [
-    { line: casing, body: casing, solid: box(3,6.5,17.5,17.5,2.5) + box(6,10,14,14,1) },
-    { line: barrel, solid: `M16.5 8.5H20A3.5 3.5 0 0 1 20 15.5H16.5Z`, tone: 2 },
-    { line: C(7,18,1.4), fill: C(7,18,1.4), solid: C(7,18,1.5) },
-    { line: C(14,18,1.4), fill: C(14,18,1.4), solid: C(14,18,1.5) }
-  ] });
-}
-{
-  const screen = s => s ? box(3,2.5,21,16,0) : box(3,2.5,21,16,1.5);
-  const surface = s => s ? box(5,4.5,19,14,0) : box(5,4.5,19,14,.6);
-  icon({ name: 'projector-screen', src: 'own', keys: 'projector screen, presentation, projection, display, office, pull down, meeting', parts: [
-    { line: screen, body: screen, solid: box(2.5,2,21.5,16.5,1.5) + box(4.5,4,19.5,14.5,.5) },
-    { line: surface, solid: box(5,4.5,19,14,0), tone: 2 },
-    { line: L([12,16],[12,20]), solid: box(11.25,16,12.75,20,0) },
-    { line: L([8,20],[16,20]), solid: box(7,19.25,17,20.75,0) }
-  ] });
-}
-{
-  const shade = s => s ? `M5 5Q12 2 19 5L17 11H7Z` : `M5 5Q12 2 19 5L17 11H7Z`;
-  const stem = s => s ? `M8 11C8 15 16 14 16 18` : `M8 11C8 15 16 14 16 18`;
-  const base = s => s ? `M6 19Q12 17 18 19L20 21H4Z` : `M6 19Q12 17 18 19L20 21H4Z`;
-  icon({ name: 'desk-lamp', src: 'own', keys: 'desk lamp, lighting, shade, work, office, study, light, table', parts: [
-    { line: shade, body: shade, solid: `M4 5Q12 1.5 20 5L17.5 11.5H6.5Z`, tone: 1 },
-    { line: stem, solid: `M7.2 10.5H9.1C9.1 14 16.8 13.5 17 17.8H15C14.8 15 7 15 7.2 10.5Z`, tone: 2 },
-    { line: base, solid: `M6 18.5Q12 17 18 18.5L21 21.5H3Z` }
-  ] });
-}
-{
-  const cap = s => s ? `M2.5 10L12 4L21.5 10L12 16Z` : `M2.5 10Q2.5 9.5 3 9.2L12 3.5L21 9.2Q21.5 9.5 21.5 10L12 16.5Z`;
-  icon({ name: 'graduation-cap', src: 'own', keys: 'graduation, cap, mortarboard, school, college, tassel, degree, student', parts: [
-    { line: cap, body: cap, solid: `M2 10L12 3L22 10L12 17Z`, tone: 1 },
-    { line: L([6,13],[6,17]), solid: `M5.25 12.5H6.75V17H5.25Z` },
-    { line: L([6,17],[12,20],[18,17]), solid: `M5 16.5L12 20L19 16.5V18L12 21L5 18Z`, tone: 2 },
-    { line: L([21,10],[21,16]), solid: `M20.5 10H21.5V16H20.5Z` }
-  ] });
-}
-{
-  const scroll = s => s ? `M5 4H19V20H5A3 3 0 0 1 5 14Z` : `M5 4H19V20H5A3 3 0 0 1 5 14Z`;
-  icon({ name: 'diploma', src: 'own', keys: 'diploma, certificate, scroll, graduation, award, document, ribbon, school', parts: [
-    { line: scroll, body: scroll, solid: `M5 3H20V21H5A4 4 0 0 1 5 13Z` + `M5 14a3 3 0 1 0 0 6a3 3 0 1 0 0-6Z` },
-    { line: L([9,8],[16,8]), solid: box(9,7.5,16,8.5,0), tone: 2 },
-    { line: L([9,11],[15,11]), solid: box(9,10.5,15,11.5,0) },
-    { line: `M11 15H16L13.5 17L16 20H11Z`, solid: `M10.5 14.5H16.5V17L14 17.5L16.5 21H13.5L12 19L10.5 21Z`, tone: 2 }
-  ] });
+  const I = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
+  const join = (d, h) => typeof d === 'function' ? (s, b) => d(s, b) + h : d + h;
+  const B = (d, holes = '') => ({ line: d, body: d, solid: join(d, holes) });
+  const T = (d, w = 2.2) => ({ tone: 2, line: d, solid: d, width: w });
+  const H = (holes, line) => [{ tone: 2, style: 'line', line }, { tone: 2, style: 'solid', tones: ['duotone'], solid: holes }];
+  const R = (x, y, X, Y, r = 2) => s => box(x, y, X, Y, s ? 0 : r);
+  const Q = (x, y, X, Y, r = 1) => ({ tone: 2, line: R(x, y, X, Y, r), body: R(x, y, X, Y, r), solid: R(x, y, X, Y, r) });
+  {
+    const body = s => s ? 'M2.5 8.5H21.5V18H18V13.5H6V18H2.5Z' : 'M4.5 8.5H19.5Q21.5 8.5 21.5 10.5V16Q21.5 18 19.5 18H18V13.5H6V18H4.5Q2.5 18 2.5 16V10.5Q2.5 8.5 4.5 8.5Z';
+    I('printer', 'printer, print, paper, document, office, output, copy, machine', [
+      B(body, C(18, 11.25, 1)),
+      T('M7 8.5V2.75H17V8.5', 2),
+      Q(7, 14.75, 17, 21.5, .75)
+    ]);
+  }
+  {
+    const base = R(2.25, 13, 21.75, 21, 2), lid = 'M3.5 11.25L19.5 3.5';
+    I('scanner', 'scanner, scan, flatbed, document, copy, digitise, office, machine', [
+      B(base, box(5, 16.25, 13, 17.75) + C(17.5, 17, 1.25)),
+      ...H(box(5, 16.25, 13, 17.75) + C(17.5, 17, 1.25), 'M5.5 17H12.5M17 17H18'),
+      T(lid, 2.6)
+    ]);
+  }
+  {
+    const body = R(7.5, 7, 21.75, 21, 2), set = R(2.25, 5, 7.5, 21, 2);
+    const keys = [12.25, 15.25, 18.25].flatMap(x => [15, 18].map(y => box(x - .9, y - .9, x + .9, y + .9))).join('');
+    const screen = box(11, 9.5, 18.5, 12);
+    I('fax', 'fax, fax machine, telephone, send, document, office, transmit, retro', [
+      B(body, screen + keys), Q(2.25, 5, 7.5, 21, 2),
+      { tone: 2, style: 'line', fill: keys, line: screen },
+      { tone: 2, style: 'solid', tones: ['duotone'], solid: screen + keys },
+      T('M11 7V2.75H18V7', 1.8)
+    ]);
+  }
+  {
+    const head = R(3, 7, 21, 12.5, 1.5);
+    I('shredder', 'shredder, paper shredder, destroy, document, confidential, privacy, office, machine', [
+      B(head, box(7, 9, 17, 10.4)),
+      T('M7 7V2.75H17V7', 2),
+      T('M5.5 14.5V21.5M9.75 14.5V18.5M14.25 14.5V21.5M18.5 14.5V18.5', 2)
+    ]);
+  }
+  {
+    const body = R(2.25, 7.5, 21.75, 17.5, 2.5), lens = C(15.5, 12.5, 3), vents = box(5, 10.5, 9.5, 12) + box(5, 13.5, 9.5, 15);
+    I('projector', 'projector, beamer, video, cinema, presentation, slides, screen, office', [
+      B(body, lens + C(15.5, 12.5, 1.2) + vents),
+      { tone: 2, style: 'line', line: lens + 'M5.5 11.25H9M5.5 14.25H9' },
+      { tone: 2, style: 'solid', tones: ['duotone'], solid: lens + C(15.5, 12.5, 1.2) + vents },
+      T('M6 17.5V20M18 17.5V20', 2.4)
+    ]);
+  }
+  {
+    const sheet = R(4, 5, 20, 16, .5);
+    I('projector-screen', 'projector screen, projection, cinema, presentation, roll down, slides, meeting, display', [
+      B(sheet),
+      T('M2.25 3.5H21.75', 2.8),
+      T('M12 16V19.5', 1.8),
+      T(C(12, 20.75, 1.25), 1.5)
+    ]);
+  }
+  {
+    const shade = 'M12.5 4.5L18.5 2.5C21.5 5 22.5 8.5 21.5 11.5L12.5 4.5Z';
+    const head = 'M11.5 5.75L16 2.25L22 10L17.5 13.5Z';
+    I('desk-lamp', 'desk lamp, lamp, light, study, table lamp, reading, work, office', [
+      B(head),
+      T('M12.5 5.5L5 10.5L9.5 19.5', 2.2),
+      Q(3, 19.5, 16, 22, 1),
+      { tone: 2, line: 'M14.5 13.5L13.5 16M17.5 15.5L18 18', solid: 'M14.5 13.5L13.5 16M17.5 15.5L18 18', width: 1.8 }
+    ]);
+  }
+  {
+    const top = s => P([[12, 3], [22.25, 8.5], [12, 14], [1.75, 8.5]], s ? 0 : 1);
+    const cap = 'M6 12.25V17C7.5 19 9.75 20 12 20C14.25 20 16.5 19 18 17V12.25L12 15.5Z';
+    I('graduation-cap', 'graduation cap, mortarboard, degree, university, student, education, academic, school', [
+      B(top),
+      { tone: 2, line: cap, body: cap, solid: 'M6 13L12 16.25L18 13V17.25C16.5 19.5 14.25 20.75 12 20.75C9.75 20.75 7.5 19.5 6 17.25Z' },
+      T('M21 9.5V16.5', 1.8)
+    ]);
+  }
+  {
+    const roll = s => P([[2.5, 7.5], [21.5, 7.5], [21.5, 16], [2.5, 16]], s ? 0 : 3.5);
+    const ribbon = box(10.5, 7.5, 13.5, 16);
+    I('diploma', 'diploma, scroll, degree, certificate, graduation, award, qualification, school', [
+      B(roll, box(9.75, 7.5, 14.25, 16) + 'M5.5 10H6.75V13.5H5.5Z'),
+      Q(10.75, 7.5, 13.25, 16, 0),
+      T('M11.25 16L9.5 20.5M12.75 16L14.5 20.5', 2.2),
+      { style: 'line', line: 'M6 10V13.5' }
+    ]);
+  }
 }
