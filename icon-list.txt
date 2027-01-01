@@ -70,6 +70,7 @@ download|Files|E:set_download W:Download A:download|The arrow drops into the tra
 upload|Files|A:upload|The arrow rises out of the tray and the tray springs back
 trash|Files|E:clear W:Trash2 A:trash R:empty|The lid opens, something drops in and the lid closes
 text|Text and code|E:set_type W:Type|The caret steps back over the letter to wipe it, then types it in again
+text-size|Text and code|E:text-size|The small T grows while the large one shrinks a little, then both go back
 case-sensitive|Text and code|W:CaseSensitive|The small a grows to a capital and shrinks back beside the big A
 case-upper|Text and code|W:CaseUpper|The two capitals are struck onto the line one after the other, like typebars
 case-lower|Text and code|W:CaseLower|Each letter drops from capital height to lower case, one after the other
@@ -80,6 +81,7 @@ list-tree|Text and code|W:ListTree|The child lines fold up under the parent and 
 sort-az|Text and code|W:ArrowDownAZ|A and Z change places while the arrow runs down beside them
 hash|Text and code|E:set_version W:Hash|The two pairs of bars slide opposite ways along themselves and lock back
 code|Text and code|E:set_code W:Code|The brackets push apart and close while the slash leans and comes back
+code-window|Text and code|E:code-window|The brackets push apart and close while the slash leans
 terminal|Text and code|E:set_terminal W:Terminal|The prompt stays, the line types again, and the cursor blinks twice
 braces|Text and code|W:Braces|The middle points of the two braces pinch inward together and spring out
 brackets|Text and code|W:Brackets|The brackets slide apart, a cursor blinks between them and they close
@@ -123,6 +125,7 @@ table|Layout and windows|W:Table|The header row drops down and the rows below sp
 dashboard|Layout and windows|E:set_widgets|The panels trade height as the dividers slide opposite ways and back
 layers|Layout and windows|E:set_profiles W:Layers|The top sheet lifts and the others follow
 app-window|Layout and windows|W:AppWindow|The title bar buttons press one by one and the page below loads in
+app-switch|Layout and windows|E:app-switch|The arrow slides out to the right and comes in again from the left while the title bar blinks
 modal|Layout and windows|A:modalpop|A dialog opens over the page while the page dims behind it
 float-label|Layout and windows|A:floatlabel|The label climbs to the top of the field as a cursor types below it
 carousel|Layout and windows|A:carousel|The slides move on one place and the dot below follows
@@ -132,6 +135,8 @@ rectangle-vertical|Layout and windows|W:RectangleVertical|A wide frame narrows a
 separator-vertical|Layout and windows|W:SeparatorVertical|The divider is dragged left, then right, and the side arrows press outward
 maximize|Layout and windows|W:Maximize|The small window inside grows until it fills the corner marks
 minimize|Layout and windows|W:Minimize|The four corner marks fold inward and press the window down to small
+fullscreen|Layout and windows|E:fullscreen|The four corners travel outward to their place from a smaller frame
+fullscreen-exit|Layout and windows|E:fullscreen-exit|The four corners travel inward and spring back
 expand|Layout and windows|W:Expand|Four arrows push out from the centre together, overshoot and settle
 shrink|Layout and windows|W:Shrink|Arrows drive in from the corners and squeeze a dot at the centre
 corners|Layout and windows|E:set_corners W:Scan|Four corners close in, then open
@@ -261,6 +266,7 @@ minus|Controls|W:Minus|The bar shortens to half, stretches just past its length 
 macro|Controls|E:macro|The three lines press in turn like steps being played, then the play mark is pressed
 tap|Controls|E:set_tap|The finger comes down, presses, and two rings leave the tip
 pointer|Controls|E:set_pointer|The arrow dips towards its tip and the click marks flash outward and settle
+gesture|Controls|E:gesture|A fingertip runs along the loop to the arrowhead, which nudges forward
 pin|Controls|E:set_pin|The pin is pushed in
 usage|Data and AI|E:set_ai_usage|The slice slides out, swells a little and slides home
 chart|Data and AI|A:chart|The bars grow from the floor one after another

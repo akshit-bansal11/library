@@ -456,6 +456,26 @@
   }
 
   {
+    const big = [[2, 3.5], [12, 3.5], [12, 7.5], [8.5, 7.5], [8.5, 17.5], [10.5, 17.5], [10.5, 20.5], [3.5, 20.5], [3.5, 17.5], [5.5, 17.5], [5.5, 7.5], [2, 7.5]];
+    const small = [[14.5, 11], [22, 11], [22, 14], [19.5, 14], [19.5, 18], [21, 18], [21, 20.5], [15.5, 20.5], [15.5, 18], [17, 18], [17, 14], [14.5, 14]];
+    const large = s => P([[2.5, 7], [2.5, 4.5], [11.5, 4.5], [11.5, 7]], R(s, 1), false) + L([7, 4.5], [7, 19.5]) + L([4.75, 19.5], [9.25, 19.5]);
+    const little = s => P([[15, 13.75], [15, 12], [21.5, 12], [21.5, 13.75]], R(s, .75), false) + L([18.25, 12], [18.25, 19.5]) + L([16.5, 19.5], [20, 19.5]);
+    icon({
+      name: 'text-size', does: 'The small T grows while the large one shrinks a little, then both go back', src: 'Lucide type, redrawn',
+      keys: 'font size, type size, bigger text, smaller text, typography, scale, zoom text, macro',
+      act: 900,
+      parts: [
+        { tone: 1, solidTone: 2, move: 'big', pivot: [7, 19.5], line: large, body: poly(big, .6), solid: poly(big, .6) },
+        { tone: 2, solidTone: 1, move: 'small', pivot: [19, 19.5], line: little, body: poly(small, .5), solid: poly(small, .5) }
+      ],
+      moves: {
+        big: [[0, {}, 'io'], [300, { s: .8 }], [500, { s: .8 }, 'io'], [760, { s: 1.03 }, 'io'], [850, {}], [900, {}]],
+        small: [[0, {}, 'io'], [300, { s: 1.25 }], [500, { s: 1.25 }, 'io'], [760, { s: .95 }, 'io'], [850, {}], [900, {}]]
+      }
+    });
+  }
+
+  {
     const t = poly([[2.5, 4], [15.5, 4], [15.5, 8.5], [11, 8.5], [11, 20], [7, 20], [7, 8.5], [2.5, 8.5]], .8);
     const wipeT = cx => {
       const x1 = Math.max(2.58, cx), x2 = Math.max(2.56, Math.min(11, cx - .02)), x3 = Math.max(2.54, Math.min(7, cx - .04));
@@ -814,6 +834,35 @@
         push: [[0, {}, 'io'], [120, { y: -1.5, r: -4 }, 'in'], [220, { y: .65, sy: .95 }, 'out'], [310, { y: .65, sy: .95 }, 'io'], [450, { y: -.3 }, 'io'], [580, {}], [750, {}]],
         ring1: [[0, {}, 'io'], [130, { s: .55, o: .3 }, 'in'], [220, { s: .55, o: .3 }, 'out'], [420, { s: 1.16, o: 1 }, 'io'], [680, {}], [750, {}]],
         ring2: [[0, { o: 0 }], [300, { o: 0 }], [301, { o: 0, s: .45 }, 'out'], [360, { o: 1, s: .65 }, 'out'], [620, { o: 0, s: 1.2 }], [630, { o: 0 }], [750, { o: 0 }]]
+      }
+    });
+  }
+
+  /* gesture: a looping stroke; the fingertip samples the same three curves */
+  {
+    const seg = [[[3.5, 19], [2.75, 11.5], [8, 4.75], [12.25, 7]], [[12.25, 7], [16, 9.25], [14.5, 16], [10.5, 15.25]], [[10.5, 15.25], [6.5, 14.25], [10.5, 9], [20.25, 9]]];
+    const stroke = 'M3.5 19' + seg.map(([, a, b, c]) => 'C' + [a, b, c].map(p => p.join(' ')).join(' ')).join('');
+    const loop = 'M10.5 15.25C7.5 14.5 9 11.35 13.95 9.85C14.96 12.45 13.4 15.8 10.5 15.25Z';
+    const head = [[17, 5.5], [20.5, 9], [17, 12.5]];
+    const at = (p, t) => [0, 1].map(k => { const u = 1 - t; return u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]; });
+    const path = seg.flatMap(p => [.25, .5, .75, 1].map(t => at(p, t)));
+    const run = path.map(([x, y], i) => [150 + (i + 1) * 40, { x: n(x - 3.5), y: n(y - 19) }]);
+    const tip = C(3.5, 19, 2.25);
+    icon({
+      name: 'gesture', does: 'A fingertip runs along the loop to the arrowhead, which nudges forward', src: 'own',
+      keys: 'swipe, finger, touch, stroke, draw, motion, trackpad gesture, multi-touch',
+      act: 1000,
+      parts: [
+        { tone: 1, line: stroke, body: loop, solid: stroke, width: 2.5 },
+        { move: 'nudge', parts: [
+          { tone: 2, style: 'line', line: s => P(head, R(s, 1), false) },
+          { tone: 2, style: 'solid', solid: s => P([[16.25, 4.5], [21.75, 9], [16.25, 13.5]], R(s, .75)) }
+        ] },
+        { extra: true, tone: 2, move: 'finger', fill: tip, solid: tip }
+      ],
+      moves: {
+        finger: [[0, { o: 0 }], [60, { o: 0, s: 1.4 }, 'out'], [150, {}], ...run, [720, { x: 16.75, y: -10 }, 'out'], [820, { x: 16.75, y: -10, o: 0 }], [830, { o: 0 }], [1000, { o: 0 }]],
+        nudge: [[0, {}], [590, {}, 'out'], [700, { x: 1 }, 'io'], [800, { x: -.3 }, 'io'], [900, {}], [1000, {}]]
       }
     });
   }

@@ -2,7 +2,7 @@
 
 A library of assets. It holds icons; buttons, cards and others will get their own folders beside `icons/`.
 
-There are 497 icons, drawn in one hand. Each has 24 styles, and every one is an animated SVG:
+There are 503 icons, drawn in one hand. Each has 24 styles, and every one is an animated SVG:
 
 - 4 weights: `thin`, `line`, `bold`, `solid`
 - 2 corners: `rounded`, `sharp`

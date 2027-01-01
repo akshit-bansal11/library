@@ -399,6 +399,23 @@
       sl: [[0, {}, 'io'], [200, { r: 14 }, 'io'], [270, { r: 14 }, 'io'], [490, { r: -14 }, 'io'], [660, { r: 3 }, 'io'], [800, {}]]
     }
   });
+  {
+    const lt = [[8.25, 8.75], [5.5, 12], [8.25, 15.25]], gt = lt.map(([x, y]) => [24 - x, y]);
+    const slash = [[13, 8], [11, 16]];
+    const mark = (pts, move, t) => ins(s => P(pts, s ? 0 : .75, false), S(pts, 2), { move }, t);
+    const l = mark(lt, 'l'), r = mark(gt, 'r'), sl = mark(slash, 'sl', 3);
+    icon({
+      name: 'code-window', does: 'The brackets push apart and close while the slash leans', src: 'Lucide code, redrawn',
+      keys: 'developer, developer tools, programming, source code, html, brackets, advanced, devtools',
+      act: 800,
+      parts: framed(rc(2, 3.5, 22, 20.5, 3), [l, r, sl]),
+      moves: {
+        l: [[0, {}, 'io'], [220, { x: -.8 }, 'io'], [450, { x: .75 }, 'io'], [620, { x: -.2 }, 'io'], [760, {}], [800, {}]],
+        r: [[0, {}, 'io'], [220, { x: .8 }, 'io'], [450, { x: -.75 }, 'io'], [620, { x: .2 }, 'io'], [760, {}], [800, {}]],
+        sl: [[0, {}, 'io'], [220, { r: 14 }, 'io'], [450, { r: -14 }, 'io'], [620, { r: 3 }, 'io'], [760, {}], [800, {}]]
+      }
+    });
+  }
   /* the same commands as the open ring, its gap almost shut */
   const shut = 'M13 4.31A8.5 8.5 0 1 1 11 4.31';
   icon({
