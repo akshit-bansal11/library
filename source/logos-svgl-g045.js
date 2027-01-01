@@ -54,7 +54,7 @@
     const holes = 'M12.5 5.5C14.6 5.9 14.4 9.5 12.9 12.2C12.3 13.4 11.4 14.7 10.3 15.9C9.2 13 9.6 5.2 12.5 5.5ZM12.2 7.3C11 7.4 10.4 10.8 10.7 13.6C12.4 11.2 13.4 7.6 12.2 7.3Z';
     add('lottielab', 'lottielab, lottie, animation, motion, editor, loop, design, curve',
       { line, body: line }, { line: loop, tone: 2 },
-      { style: 'solid', solid: (s, b) => tile(s) + holes }, { style: 'solid', solid: 'M10.68 15.88C11.95 18.22 14.31 18.22 15.39 15.52', width: 1.7, tone: 2 },
+      { style: 'solid', solid: (s, b) => tile(s) + holes + 'M10.9 16.6C12.5 19 15 18.5 16.2 15.8L14.6 15.2C13.8 17 12.4 17.4 11.5 16.1Z' }, { style: 'solid', tones: ['duotone'], solid: 'M10.68 15.88C11.95 18.22 14.31 18.22 15.39 15.52', width: 1.7, tone: 2 },
       { style: 'solid', tones: ['duotone'], solid: holes, tone: 2 });
   }
 }
