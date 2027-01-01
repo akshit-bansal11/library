@@ -504,6 +504,58 @@ goose|Animals: pets and farm|O
 turkey|Animals: pets and farm|O
 paw|Animals: pets and farm|O
 bone|Animals: pets and farm|O
+cheeseburger|Food|O
+hot-dog|Food|O
+pizza|Food|O
+pizza-slice|Food|O
+fries|Food|O
+sandwich|Food|O
+taco|Food|O
+burrito|Food|O
+wrap|Food|O
+sushi|Food|O
+sushi-roll|Food|O
+ramen|Food|O
+noodles|Food|O
+rice-bowl|Food|O
+dumpling|Food|O
+curry|Food|O
+samosa|Food|O
+dosa|Food|O
+soup|Food|O
+salad|Food|O
+pasta|Food|O
+lasagna|Food|O
+steak|Food|O
+meat-bone|Food|O
+chicken-leg|Food|O
+bacon|Food|O
+sausage|Food|O
+fish-plate|Food|O
+egg-fried|Food|O
+egg-boiled|Food|O
+omelette|Food|O
+cheese|Food|O
+butter|Food|O
+bread|Food|O
+bread-slice|Food|O
+toast-bread|Food|O
+baguette|Food|O
+croissant|Food|O
+bagel|Food|O
+pretzel|Food|O
+pancakes|Food|O
+waffle|Food|O
+cereal|Food|O
+honey|Food|O
+jam|Food|O
+ketchup|Food|O
+salt|Food|O
+pepper-mill|Food|O
+popcorn|Food|O
+chips|Food|O
+nuts|Food|O
+peanut|Food|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt

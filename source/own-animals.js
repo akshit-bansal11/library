@@ -67,9 +67,10 @@ const ZOOKIT = (() => {
     h   closed shapes inside it: outlines, and holes in solid
     x   separate closed pieces, strong in duo
     o   open strokes outside the silhouette (legs, tails), strong in duo
+    s   like o, soft in duo
     t   regions of the silhouette that solid duo paints strong
   */
-  const draw = (name, keys, { b = '', l = [], d = [], h = [], x = [], o = [], t = '' }) => {
+  const draw = (name, keys, { b = '', l = [], d = [], h = [], x = [], o = [], s = [], t = '' }) => {
     const dots = (bold, extra = 0) => d.map(([cx, cy, r]) => C(cx, cy, n(r + extra + (bold ? .15 : 0)))).join('');
     const cuts = (sharp, bold) => dots(bold) + h.join('') + l.map(p => thick(p, bold ? 1.2 : 1, sharp)).join('');
     const parts = [];
@@ -79,7 +80,7 @@ const ZOOKIT = (() => {
     if (b && (l.length || h.length || d.length)) parts.push({ tone: 2, tones: ['duotone'], style: 'solid', solid: cuts });
     if (t) parts.push({ tone: 2, tones: ['duotone'], style: 'solid', solid: t });
     for (const p of x) parts.push({ tone: 2, line: p, body: p, solid: p });
-    for (const p of o) parts.push({ tone: 2, line: p, solid: (s, w) => thick(p, w ? 2.4 : 2, s) });
+    for (const [list, tone] of [[o, 2], [s, 1]]) for (const p of list) parts.push({ tone, line: p, solid: (sharp, w) => thick(p, w ? 2.4 : 2, sharp) });
     icon({ name, src: 'own', keys, parts });
   };
   return { draw, mir, rot, E, thick, map };
