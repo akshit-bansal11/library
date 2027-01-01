@@ -520,3 +520,9 @@ ahrefs|Work and system logos|S:ahrefs.svg
 airbnb|Work and system logos|S:airbnb.svg
 alacritty|Work and system logos|S:alacritty.svg
 aliexpress|Work and system logos|S:aliexpress-icon.svg|The antenna wags, the eyes blink and the ears perk up
+apache-kafka|Work and system logos|S:apache-kafka-light.svg
+apidog|Work and system logos|S:apidog.svg
+apollo-io|Work and system logos|S:apollo-io.svg
+apple-logo|Work and system logos|S:apple.svg
+appwrite|Work and system logos|S:appwrite.svg
+arc-browser|Work and system logos|S:arc_browser.svg
