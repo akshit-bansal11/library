@@ -520,3 +520,9 @@ amp|Code logos|S:amp.svg
 ant-design|Code logos|S:ant-design-dark-theme.svg
 ark-ui|Code logos|S:ark-ui.svg
 astro|Code logos|S:astro-icon-light.svg
+auth-js|Code logos|S:authjs.svg
+auth0|Code logos|S:auth0.svg
+authy|Code logos|S:authy.svg
+babel|Code logos|S:babel.svg
+base-ui|Code logos|S:base-ui.svg
+better-auth|Code logos|S:better-auth_light.svg
