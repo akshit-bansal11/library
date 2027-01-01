@@ -536,6 +536,32 @@ parking|Transport|O
 crosswalk|Transport|O
 no-entry|Transport|O
 toll|Transport|O
+house|Buildings and places|O
+apartment|Buildings and places|O
+skyscraper|Buildings and places|O
+city|Buildings and places|O
+office|Buildings and places|O
+factory|Buildings and places|O
+warehouse|Buildings and places|O
+shop|Buildings and places|O
+mall|Buildings and places|O
+supermarket|Buildings and places|O
+restaurant|Buildings and places|O
+cafe|Buildings and places|O
+hotel|Buildings and places|O
+hospital|Buildings and places|O
+pharmacy|Buildings and places|O
+post-office|Buildings and places|O
+police-station|Buildings and places|O
+fire-station|Buildings and places|O
+school|Buildings and places|O
+university|Buildings and places|O
+bank|Buildings and places|O
+museum|Buildings and places|O
+library-building|Buildings and places|O
+theatre|Buildings and places|O
+cinema|Buildings and places|O
+stadium|Buildings and places|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
