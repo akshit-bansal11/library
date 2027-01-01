@@ -92,7 +92,6 @@ def export():
     """{"icons": [[name, keywords, [[style, still svg], ...]]], "rows": [names with a table row]}."""
     dom = run_chrome(PAGE.as_uri() + "?export", "--dump-dom")
     block = re.search(r'<script type="application/json" id="export">(.*?)</script>', dom, re.S)
-    print(re.findall(r'<pre id="jserr">(.*?)</pre>', dom, re.S))
     if not block:
         raise SystemExit("export failed: an icon file has an error; open icons/index.html?export and read the console")
     return json.loads(block[1])
