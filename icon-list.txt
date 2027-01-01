@@ -2224,6 +2224,78 @@ swing|Sports and games|O
 toy-blocks|Sports and games|O
 joystick|Sports and games|O
 arcade|Sports and games|O
+heart-shape|Maths, shapes and signs|O
+cross|Maths, shapes and signs|O
+asterisk|Maths, shapes and signs|O
+at-sign|Maths, shapes and signs|O
+ampersand|Maths, shapes and signs|O
+question|Maths, shapes and signs|O
+question-circle|Maths, shapes and signs|O
+exclamation|Maths, shapes and signs|O
+copyright|Maths, shapes and signs|O
+registered|Maths, shapes and signs|O
+trademark|Maths, shapes and signs|O
+paragraph|Maths, shapes and signs|O
+section|Maths, shapes and signs|O
+quote|Maths, shapes and signs|O
+quote-close|Maths, shapes and signs|O
+number-one|Maths, shapes and signs|O
+number-two|Maths, shapes and signs|O
+number-three|Maths, shapes and signs|O
+number-four|Maths, shapes and signs|O
+number-five|Maths, shapes and signs|O
+number-six|Maths, shapes and signs|O
+number-seven|Maths, shapes and signs|O
+number-eight|Maths, shapes and signs|O
+number-nine|Maths, shapes and signs|O
+number-zero|Maths, shapes and signs|O
+male|Maths, shapes and signs|O
+female|Maths, shapes and signs|O
+peace|Maths, shapes and signs|O
+yin-yang|Maths, shapes and signs|O
+recycle|Maths, shapes and signs|O
+biohazard|Maths, shapes and signs|O
+radioactive|Maths, shapes and signs|O
+poison|Maths, shapes and signs|O
+high-voltage|Maths, shapes and signs|O
+flammable|Maths, shapes and signs|O
+no-smoking|Maths, shapes and signs|O
+smoking|Maths, shapes and signs|O
+wifi-off|Maths, shapes and signs|O
+airplane-mode|Maths, shapes and signs|O
+accessibility|Maths, shapes and signs|O
+om|Maths, shapes and signs|O
+cross-christian|Maths, shapes and signs|O
+crescent-star|Maths, shapes and signs|O
+star-of-david|Maths, shapes and signs|O
+dharma-wheel|Maths, shapes and signs|O
+lock-open|Security, weapons-free safety|O
+lock-combination|Security, weapons-free safety|O
+padlock-key|Security, weapons-free safety|O
+key-card|Security, weapons-free safety|O
+shield-x|Security, weapons-free safety|O
+shield-alert|Security, weapons-free safety|O
+shield-user|Security, weapons-free safety|O
+fingerprint-scan|Security, weapons-free safety|O
+iris-scan|Security, weapons-free safety|O
+security-camera|Security, weapons-free safety|O
+alarm-siren|Security, weapons-free safety|O
+fire-extinguisher|Security, weapons-free safety|O
+fire-alarm|Security, weapons-free safety|O
+smoke-detector|Security, weapons-free safety|O
+emergency-exit|Security, weapons-free safety|O
+life-buoy|Security, weapons-free safety|O
+life-jacket|Security, weapons-free safety|O
+safety-vest|Security, weapons-free safety|O
+handcuffs|Security, weapons-free safety|O
+gavel|Security, weapons-free safety|O
+firewall|Security, weapons-free safety|O
+two-factor|Security, weapons-free safety|O
+bug-shield|Security, weapons-free safety|O
+incognito|Security, weapons-free safety|O
+spy|Security, weapons-free safety|O
+atom-science|Science and technology|O
+molecule|Science and technology|O
 beaker|Science and technology|O
 lab-burner|Science and technology|O
 gyroscope|Science and technology|O
