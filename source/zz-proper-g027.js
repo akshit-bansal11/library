@@ -21,13 +21,13 @@
   }
   /* One strength only: a soft plate sets duo apart, as in zz-duo.js. */
   const plate = s => box(2, 2, 22, 22, s ? 0 : 4);
-  for (const ic of ICONS) if (['neon', 'nestjs', 'php', 'rowy', 'mediawiki', 'microsoft-sql-server', 'swc', 't3-stack'].includes(ic.name)) ic.parts = [{ tones: ['duotone'], body: plate, solid: plate }, ...ic.parts];
+  for (const ic of ICONS) if (['neon', 'nestjs', 'php', 'rowy', 'mediawiki', 'microsoft-sql-server', 'swc', 't3-stack'].includes(ic.name)) ic.parts = [{ tones: ['duotone'], body: plate, solid: plate }, ...ic.parts.map(p => ({ ...p, tone: 2 }))];
 }
 /* Solid normal drawn on its own: the other solid parts stay for duo, and the detail is a gap or a hole here. */
 {
   const own = (name, solid) => {
     const ic = ICONS.find(i => i.name === name);
-    ic.parts = ic.parts.flatMap(p => !p.solid || (p.tones && !p.tones.includes('normal')) ? [p] : [
+    ic.parts = ic.parts.filter(p => !(p.solid && p.style === 'solid' && String(p.tones) === 'normal')).flatMap(p => !p.solid || (p.tones && !p.tones.includes('normal')) ? [p] : [
       ...(p.style === 'solid' ? [] : [{ ...p, solid: undefined, style: 'line' }]),
       { ...p, line: undefined, body: undefined, style: 'solid', tones: ['duotone'] }
     ]);
@@ -93,5 +93,5 @@
   });
   const names = ['mariadb', 'matlab', 'microsoft-sql-server', 'million', 'nestjs', 'nuxthub', 'nx', 'parcel', 'pm2', 'r', 'rsbuild',
     'rspack', 'rust', 'sass', 'sequelize', 'solidity', 'solidjs', 'spring', 't3-stack', 'terraform', 'vue', 'qwik', 'redis'];
-  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, ['matlab', 'parcel', 'solidity', 't3-stack', 'vue', 'qwik', 'redis'].includes(ic.name) ? .87 : .93);
+  for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, ['matlab', 'parcel', 'solidity', 't3-stack', 'vue', 'qwik', 'redis'].includes(ic.name) ? .85 : .93);
 }
