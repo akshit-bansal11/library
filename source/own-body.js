@@ -162,10 +162,10 @@
     shape('M11 10H17.5Q19.75 10 19.75 12.25V13.75H11Z'));
   {
     const van = 'M2 7H13.5V9H17.25L22 13.5V17.5H2Z';
+    const star = 'M6.75 9H8.75V11L10.5 10L11.5 11.75L9.75 12.75L11.5 13.75L10.5 15.5L8.75 14.5V16.5H6.75V14.5L5 15.5L4 13.75L5.75 12.75L4 11.75L5 10L6.75 11Z';
     add('ambulance-star', 'ambulance, emergency, star of life, paramedic, rescue, vehicle',
-      shape(van, van + band([[5, 12.25], [10.5, 12.25]], 1.5)() + band([[7.75, 9.5], [7.75, 15]], 0)()),
-      { style: 'solid', solid: van, width: 1, tone: 1 }, S('M7.75 9.75V14.75M5.6 11L9.9 13.5M9.9 11L5.6 13.5', 2, 1.4),
-      [6.5, 17.5].map(x => strong(C(x, 18.25, 2), C(x, 18.25, 2.75))), S('M7 4H10', 2, 2));
+      marked(van, van, { fill: star, hole: star }),
+      [6.5, 17.5].map(x => strong(C(x, 18.25, 2), C(x, 18.25, 2.5))));
   }
   item('weight-scale', 'weight, scale, bathroom, diet, body, kilograms', R(3.25, 3.25, 20.75, 20.75, 4)(false),
     [stroke(qp([7.5, 10], [12, 4], [16.5, 10]), 1.2), v([7.5, 10], [16.5, 10]), v([12, 10], [13.75, 7.75])]);
