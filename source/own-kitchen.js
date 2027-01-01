@@ -9,14 +9,14 @@
 
   draw('fork', 'fork, cutlery, utensil, eat, dining, tableware, silverware, food', { b: forkHead, t: 'M6.5 7.5L17.5 7.5L17.5 9Q17.5 12 14 12.8L10 12.8Q6.5 12 6.5 9Z' });
   draw('knife', 'knife, cutlery, blade, cut, utensil, dining, chef, silverware', { b: knife, l: ['M9.3 14.3L13.8 14.3'], t: 'M8.9 14.5L13.8 14.5L14 20Q14 21.7 11.5 21.7Q9 21.7 9 20Z' });
-  draw('spoon', 'spoon, cutlery, utensil, soup, eat, dining, tableware, silverware', { b: spoon, l: ['M9.4 8.5Q9.3 5 12 4.7'], t: E(12, 7.6, 3.2, 3.6) });
+  draw('spoon', 'spoon, cutlery, utensil, soup, eat, dining, tableware, silverware', { b: spoon, l: ['M9.4 8.5Q9.3 5 12 4.7'], t: E(12, 7.6, 3.2, 3.6) + ZOOKIT.thick('M9.4 8.5Q9.3 5 12 4.7', 1) });
   draw('fork-knife', 'fork and knife, cutlery, restaurant, dining, food, meal, eat, menu', {
     b: 'M2.3 2.3L3.8 2.3L3.8 7.5L5.9 7.5L5.9 2.3L7.5 2.3L7.5 7.5L9.6 7.5L9.6 2.3L11.1 2.3L11.1 8.8Q11.1 11.5 8.5 12.5L9 21.7L4.4 21.7L4.9 12.5Q2.3 11.5 2.3 8.8ZM14.5 2.3Q23 6 21.5 15.5L19.3 16L19.6 21.7L14.5 21.7Z'
   });
   draw('chopsticks', 'chopsticks, asian, sushi, utensil, eat, japanese, chinese, noodles', {
-    b: 'M12.5 2.3L17 3.8L8 21.7L6.5 21.2ZM18 5L21.7 7.5L11.5 21.7L10 20.8Z',
-    l: ['M10.8 6.3L15.2 7.8', 'M15.2 9L19 11.5'],
-    t: 'M12.5 2.3L17 3.8L15.2 7.4L10.9 6Z' + 'M18 5L21.7 7.5L19.3 10.9L15.7 8.4Z'
+    b: turn('M6.5 2.3L10 2.3L9.2 21.7L8 21.7Z') + turn('M14 2.3L17.5 2.3L16 21.7L14.8 21.7Z'),
+    l: [turn('M6.5 7L10 7'), turn('M14 7L17.5 7')],
+    t: turn('M6.5 2.3L10 2.3L9.8 6.5L6.9 6.5Z') + turn('M14 2.3L17.5 2.3L17.1 6.5L14.4 6.5Z')
   });
   draw('plate', 'plate, dish, dinner, tableware, serving, crockery, empty, meal', { b: E(12, 12, 10), h: [E(12, 12, 6)] });
   draw('bowl', 'bowl, dish, crockery, soup, serving, tableware, empty, cereal', {
@@ -46,8 +46,8 @@
     l: ['M9 11L8.3 16']
   });
   draw('whisk', 'whisk, beater, baking, mix, egg, cooking, utensil, kitchen', {
-    b: turn('M10 14L14 14L14.2 21Q14.2 22.3 12 22.3Q9.8 22.3 9.8 21Z'),
-    o: [turn('M12 13.5C5 11.5 5.5 2 12 2C18.5 2 19 11.5 12 13.5'), turn('M12 13L12 2.5')]
+    b: turn('M10.3 16L13.7 16L14 21.3Q14 22.5 12 22.5Q10 22.5 10 21.3Z'),
+    o: [turn('M12 15.5C5.5 13 5 2 12 2C19 2 18.5 13 12 15.5'), turn('M12 15.5C9 11 9 5 12 2.5'), turn('M12 15.5C15 11 15 5 12 2.5')]
   });
   draw('spatula', 'spatula, turner, flipper, cook, fry, utensil, grill, kitchen', {
     b: turn('M7.5 2L16.5 2L15.5 11L8.5 11Z'),
