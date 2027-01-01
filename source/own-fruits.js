@@ -1,5 +1,5 @@
 /* Fruits, and the shared helpers of the four plant files (function declarations: the sources are one script). */
-function nat(name, keys, ...parts) { icon({ name, src: 'own', keys, parts: parts.flat() }); }
+function nat(name, keys, ...parts) { icon({ name, src: 'own', keys, parts: parts.flat(Infinity) }); }
 /* Closed body: soft fill in duo; in solid the outline is grown by half a stroke and `holes` are cut out. */
 function body(d, { holes = '', tone = 1, grow = 1.4 } = {}) {
   return [{ line: d, body: d, solid: d + holes, tone }, ...(grow ? [{ solid: d, width: grow, tone }] : [])];
