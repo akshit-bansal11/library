@@ -17,23 +17,6 @@
     ]);
   }
   {
-    const body = s => P([[12, 3], [15, 7], [17, 7], [17, 22], [7, 22], [7, 7], [9, 7]], s ? 0 : .75);
-    const bands = box(7, 10, 17, 11.5) + box(7, 17.5, 17, 19);
-    const label = 'M9 14.5a3 1.75 0 1 0 6 0a3 1.75 0 1 0 -6 0Z';
-    I('crayon', 'crayon, wax, colour, draw, children, art, school, stationery', [
-      B(body, bands + label),
-      ...H(bands + label, 'M7 10.5H17M7 18.5H17' + label)
-    ]);
-  }
-  {
-    const stick = s => P([[2.5, 16], [15, 3.5], [20.5, 9], [8, 21.5]], s ? 0 : 2.5);
-    I('chalk', 'chalk, chalk stick, blackboard, write, teacher, classroom, school, draw', [
-      B(stick, 'M11.9 6.6L12.8 5.7L18.3 11.2L17.4 12.1Z'),
-      ...H('M11.9 6.6L12.8 5.7L18.3 11.2L17.4 12.1Z', 'M12.25 6.25L17.75 11.75'),
-      T('M13 21.25H14.5M17 21.25H21', 1.8)
-    ]);
-  }
-  {
     const board = R(2.25, 3.25, 21.75, 18, 2);
     const writing = 'M5.5 7H13V8.5H5.5ZM5.5 11H10V12.5H5.5ZM14 13.5H18.5V15H14Z';
     I('chalkboard', 'chalkboard, blackboard, classroom, lesson, teacher, school, menu board, writing', [

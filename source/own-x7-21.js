@@ -41,16 +41,6 @@ const own21 = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
   ]);
 }
 {
-  const body = 'M10 6C10 3.5 11.25 2 13.5 2V6H14.5V17C14.75 19 15.75 20.25 17.5 22H6.5C8.25 20.25 9.25 19 9.5 17V6Z';
-  const holes = r => C(12, 8.9, r) + C(12, 11.75, r) + C(12, 14.6, r);
-  own21('clarinet', 'clarinet, woodwind, reed, orchestra, jazz, instrument, music, pipe', [
-    { line: body, body, solid: body + holes(1) + 'M9.5 5.9H14.5V6.8H9.5ZM9.5 16.5H14.5V17.4H9.5Z' },
-    { line: 'M9.5 6H14.5M9.5 17H14.5', solid: '' },
-    { tone: 2, style: 'line', fill: holes(.85) },
-    { tone: 2, line: 'M17 8.5V13.5', solid: 'M17 8.5V13.5', width: 2 }
-  ]);
-}
-{
   const body = s => box(2.5, 7.25, 21.5, 16.75, s ? 0 : 2);
   const holes = [4.9, 7.9, 10.9, 13.9, 16.9].map(x => box(x, 12.25, x + 2.2, 14.75)).join('');
   own21('harmonica', 'harmonica, mouth organ, blues, harp, reed, instrument, music, folk', [
@@ -58,27 +48,6 @@ const own21 = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
     { line: 'M5 10H19', solid: '' },
     { tone: 2, style: 'line', fill: holes },
     { tone: 2, style: 'solid', tones: ['duotone'], solid: holes }
-  ]);
-}
-{
-  const left = s => box(2, 4, 7, 20, s ? 0 : 1.5), right = s => box(17, 4, 22, 20, s ? 0 : 1.5);
-  const bellows = 'M7 5.75L9.5 4.75L12 5.75L14.5 4.75L17 5.75V18.25L14.5 19.25L12 18.25L9.5 19.25L7 18.25Z';
-  const buttons = C(19.5, 8, 1) + C(19.5, 12, 1) + C(19.5, 16, 1);
-  const keys = box(2, 7.5, 4.75, 8.75) + box(2, 11.4, 4.75, 12.65) + box(2, 15.25, 4.75, 16.5);
-  own21('accordion-instrument', 'accordion, squeezebox, concertina, bellows, folk, instrument, music, keys', [
-    { tone: 2, line: left, body: left, solid: s => left(s) + keys },
-    { tone: 2, line: right, body: right, solid: s => right(s) + buttons },
-    { line: bellows + 'M9.5 5V19M12 6V18M14.5 5V19', body: bellows, solid: 'M7.9 5.6L9.5 4.9L10.3 5.2V18.9L9.5 19.2L7.9 18.6ZM11.2 5.6L12 5.9L12.8 5.6V18.4L12 18.1L11.2 18.4ZM13.7 5.2L14.5 4.9L16.1 5.6V18.6L14.5 19.2L13.7 18.9Z' },
-    { tone: 2, style: 'line', fill: buttons }
-  ]);
-}
-{
-  const head = s => P([[16.75, 5], [19.25, 2.5], [21.5, 4.75], [19, 7.25]], s ? 0 : 1);
-  own21('banjo', 'banjo, strings, bluegrass, country, folk, instrument, music, pluck', [
-    { line: C(8.5, 15.5, 6.25), body: C(8.5, 15.5, 6.25), solid: C(8.5, 15.5, 7.25) + C(8.5, 15.5, 5) + C(8.5, 15.5, 4) },
-    { tone: 2, line: 'M13 11L18.75 5.25', solid: 'M12 12L19 5', width: 2.4 },
-    { tone: 2, line: head, solid: head },
-    { tone: 2, line: 'M6.25 15.5L8.5 17.75M7.4 16.6L11 13', solid: 'M6.25 15.5L8.5 17.75', width: 1.8 }
   ]);
 }
 {

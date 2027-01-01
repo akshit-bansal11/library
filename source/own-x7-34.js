@@ -29,21 +29,44 @@
       { line: arc, body: arc, solid: arc }, T('M17 7L4 20H21', 2.5)
     ]);
   }
-  const shape = (name, keys, d) => I(name, keys, [B(d)]);
+  /* Solid duo: the right half is the strong tone. */
+  const shape = (name, keys, d, half) => I(name, keys, [B(d), { tone: 2, style: 'solid', tones: ['duotone'], solid: half }]);
+  /* A polygon listed clockwise, and its part right of x = 12 with the same corners. */
   const poly = (pts, r = 1.5) => s => P(pts, s ? 0 : r);
-  shape('triangle', 'triangle, shape, geometry, three sides, equilateral, delta, maths, polygon', poly([[12, 3.5], [20.75, 19.75], [3.25, 19.75]]));
-  shape('triangle-right', 'right triangle, shape, geometry, right angle, maths, polygon, ramp, slope', poly([[3.5, 3.5], [20.5, 20.5], [3.5, 20.5]]));
-  shape('square', 'square, shape, geometry, four sides, quadrilateral, maths, polygon, box', poly([[3.25, 3.25], [20.75, 3.25], [20.75, 20.75], [3.25, 20.75]], 2));
-  shape('rectangle-shape', 'rectangle, shape, geometry, oblong, quadrilateral, maths, polygon, frame', poly([[2.25, 6], [21.75, 6], [21.75, 18], [2.25, 18]], 2));
-  shape('pentagon', 'pentagon, shape, geometry, five sides, maths, polygon, five, figure', poly([[12, 2.75], [21.5, 9.65], [17.9, 20.75], [6.1, 20.75], [2.5, 9.65]]));
-  shape('hexagon', 'hexagon, shape, geometry, six sides, maths, polygon, honeycomb, cell', poly([[7, 3.5], [17, 3.5], [22, 12], [17, 20.5], [7, 20.5], [2, 12]]));
-  shape('octagon', 'octagon, shape, geometry, eight sides, maths, polygon, stop, figure', poly([[8.25, 2.75], [15.75, 2.75], [21.25, 8.25], [21.25, 15.75], [15.75, 21.25], [8.25, 21.25], [2.75, 15.75], [2.75, 8.25]], 1));
-  shape('rhombus', 'rhombus, diamond, lozenge, shape, geometry, maths, polygon, quadrilateral', poly([[12, 3], [19.5, 12], [12, 21], [4.5, 12]]));
-  shape('parallelogram', 'parallelogram, shape, geometry, slanted, quadrilateral, maths, polygon, skew', poly([[8, 5.5], [20.75, 5.5], [16, 18.5], [3.25, 18.5]]));
-  shape('trapezoid', 'trapezoid, trapezium, shape, geometry, quadrilateral, maths, polygon, figure', poly([[8, 5.5], [16, 5.5], [20.75, 18.5], [3.25, 18.5]]));
+  const right = (pts, r = 1.5) => s => {
+    const k = s ? 0 : r, len = pts.length;
+    const toward = (p, q) => {
+      const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), t = Math.min(k, l / 2) / l;
+      return [p[0] + dx * t, p[1] + dy * t];
+    };
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const at = p => n(p[0]) + ' ' + n(p[1]);
+    const out = [];
+    const to = p => out.push((out.length ? 'L' : 'M') + at(p));
+    pts.forEach((p, i) => {
+      const prev = pts[(i + len - 1) % len], next = pts[(i + 1) % len];
+      const a = toward(p, prev), b = toward(p, next), m = mid(mid(a, p), mid(p, b));
+      if (p[0] > 12) { to(a); out.push('Q' + at(p) + ' ' + at(b)); }
+      else if (p[0] === 12 && next[0] > 12) { to(m); out.push('Q' + at(mid(p, b)) + ' ' + at(b)); }
+      else if (p[0] === 12 && prev[0] > 12) { to(a); out.push('Q' + at(mid(a, p)) + ' ' + at(m)); }
+      if ((p[0] - 12) * (next[0] - 12) < 0) to([12, p[1] + (next[1] - p[1]) * (12 - p[0]) / (next[0] - p[0])]);
+    });
+    return out.join('') + 'Z';
+  };
+  const many = (name, keys, pts, r) => shape(name, keys, poly(pts, r), right(pts, r));
+  many('triangle', 'triangle, shape, geometry, three sides, equilateral, delta, maths, polygon', [[12, 3.5], [20.75, 19.75], [3.25, 19.75]]);
+  many('triangle-right', 'right triangle, shape, geometry, right angle, maths, polygon, ramp, slope', [[3.5, 3.5], [20.5, 20.5], [3.5, 20.5]]);
+  many('square', 'square, shape, geometry, four sides, quadrilateral, maths, polygon, box', [[3.25, 3.25], [20.75, 3.25], [20.75, 20.75], [3.25, 20.75]], 2);
+  many('rectangle-shape', 'rectangle, shape, geometry, oblong, quadrilateral, maths, polygon, frame', [[2.25, 6], [21.75, 6], [21.75, 18], [2.25, 18]], 2);
+  many('pentagon', 'pentagon, shape, geometry, five sides, maths, polygon, five, figure', [[12, 2.75], [21.5, 9.65], [17.9, 20.75], [6.1, 20.75], [2.5, 9.65]]);
+  many('hexagon', 'hexagon, shape, geometry, six sides, maths, polygon, honeycomb, cell', [[7, 3.5], [17, 3.5], [22, 12], [17, 20.5], [7, 20.5], [2, 12]]);
+  many('octagon', 'octagon, shape, geometry, eight sides, maths, polygon, stop, figure', [[8.25, 2.75], [15.75, 2.75], [21.25, 8.25], [21.25, 15.75], [15.75, 21.25], [8.25, 21.25], [2.75, 15.75], [2.75, 8.25]], 1);
+  many('rhombus', 'rhombus, diamond, lozenge, shape, geometry, maths, polygon, quadrilateral', [[12, 3], [19.5, 12], [12, 21], [4.5, 12]]);
+  many('parallelogram', 'parallelogram, shape, geometry, slanted, quadrilateral, maths, polygon, skew', [[8, 5.5], [20.75, 5.5], [16, 18.5], [3.25, 18.5]]);
+  many('trapezoid', 'trapezoid, trapezium, shape, geometry, quadrilateral, maths, polygon, figure', [[8, 5.5], [16, 5.5], [20.75, 18.5], [3.25, 18.5]]);
   const oval = (x, y, a, b) => `M${n(x - a)} ${y}a${a} ${b} 0 1 0 ${n(2 * a)} 0a${a} ${b} 0 1 0 ${n(-2 * a)} 0Z`;
-  shape('oval', 'oval, ellipse, shape, geometry, egg, round, maths, figure', oval(12, 12, 10, 6.75));
-  shape('semicircle', 'semicircle, half circle, shape, geometry, arc, dome, maths, figure', 'M2 17A10 10 0 0 1 22 17Z');
+  shape('oval', 'oval, ellipse, shape, geometry, egg, round, maths, figure', oval(12, 12, 10, 6.75), 'M12 5.25A10 6.75 0 0 1 12 18.75Z');
+  shape('semicircle', 'semicircle, half circle, shape, geometry, arc, dome, maths, figure', 'M2 17A10 10 0 0 1 22 17Z', 'M12 7A10 10 0 0 1 22 17H12Z');
   {
     const all = 'M4 18L12 3L20 18C20 19.75 16.5 21 12 21C7.5 21 4 19.75 4 18Z';
     I('cone', 'cone, solid shape, geometry, three dimensional, maths, volume, pyramid, figure', [
