@@ -1234,3 +1234,39 @@ sagittarius-archer|Zodiac signs|O
 capricorn-sea-goat|Zodiac signs|O
 aquarius-water-bearer|Zodiac signs|O
 pisces-fish|Zodiac signs|O
+constellation-aries|Constellations|O
+constellation-taurus|Constellations|O
+constellation-gemini|Constellations|O
+constellation-cancer|Constellations|O
+constellation-leo|Constellations|O
+constellation-virgo|Constellations|O
+constellation-libra|Constellations|O
+constellation-scorpius|Constellations|O
+constellation-sagittarius|Constellations|O
+constellation-capricornus|Constellations|O
+constellation-aquarius|Constellations|O
+constellation-pisces|Constellations|O
+constellation-ursa-major|Constellations|O
+constellation-ursa-minor|Constellations|O
+constellation-orion|Constellations|O
+constellation-cassiopeia|Constellations|O
+constellation-cygnus|Constellations|O
+constellation-lyra|Constellations|O
+constellation-aquila|Constellations|O
+constellation-pegasus|Constellations|O
+constellation-andromeda|Constellations|O
+constellation-perseus|Constellations|O
+constellation-draco|Constellations|O
+constellation-hercules|Constellations|O
+constellation-bootes|Constellations|O
+constellation-corona-borealis|Constellations|O
+constellation-canis-major|Constellations|O
+constellation-canis-minor|Constellations|O
+constellation-centaurus|Constellations|O
+constellation-crux|Constellations|O
+constellation-auriga|Constellations|O
+constellation-cepheus|Constellations|O
+constellation-delphinus|Constellations|O
+constellation-hydra|Constellations|O
+constellation-corvus|Constellations|O
+constellation-pleiades|Constellations|O
