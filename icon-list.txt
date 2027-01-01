@@ -3,6 +3,7 @@
 laptop|Devices|E:laptop|The lid opens from the base and the screen lights
 phone|Devices|E:smartphone W:Smartphone|Lines of content scroll up the screen
 monitor|Devices|E:system W:Monitor|The old pulse runs out and a new one draws
+monitor-plain|Devices|E:monitor-plain|The screen lights and a sheen runs across it, then it rests
 displays|Devices|E:displays|The front screen slides out of the back one, then fills
 webcam|Devices|E:set_webcam|The lens looks left, then right, and the light blinks
 tv|Devices|W:Tv|The picture shrinks to a bright line, goes dark and opens again
@@ -15,6 +16,7 @@ gamepad|Devices|E:set_gamepad W:Gamepad2|The d-pad and then the two buttons are 
 headphones|Devices|E:battery_headphones W:Headphones|The two cups press in as if put on
 speaker|Devices|E:battery_speaker|The cone pushes out and a sound arc leaves
 device|Devices|E:battery_other|The status light turns on
+device-other|Devices|E:device-other|The three dots light up one after another, as if searching
 cpu|Devices|E:set_stats|Signals run in along the pins and the core lights
 hard-drive|Devices|W:HardDrive|The two drive lights blink in turn as data is written
 battery|Devices||The charge drains one step and comes back
@@ -22,6 +24,7 @@ battery-charging|Devices|A:battery|The charge fills up behind the bolt
 bolt|Devices|E:battery_bolt W:Zap|The bolt jabs down, sparks leave its tip, and it flickers twice
 usb|Devices||The plug pushes in
 plug|Devices||The plug meets the socket with a small spark
+plug-upright|Devices|E:plug-upright|The prongs push up into the socket and a small pulse runs down the cable
 power|Devices|E:power W:Power|The stem is pressed into the ring, the ring closes round it, then both spring back
 restart|Devices|W:restart|The stem is pressed in, the arrow ring runs round once and the stem comes back up
 power-off|Devices|W:PowerOff|The slash strikes down through the ring and the stem drops out of its gap, then slots back
@@ -29,6 +32,7 @@ vibrate|Devices|E:set_vibrate|The phone buzzes and the side marks beat outward
 volume-keys|Devices|E:set_volume_keys|The upper key goes in and the plus reacts, then the lower key and the minus
 rotate-screen|Devices|E:set_rotate|The arrow sweeps as the phone turns flat and back
 device-screen-share|Devices|E:set_to_phone|The arrow travels from the laptop into the phone
+phone-receive|Devices|E:phone-receive|The arrow drops into the phone and the home bar gives under it
 wifi|Connection|E:set_network W:Wifi A:wifi|The dot lights, then the arcs light outward
 signal-low|Connection|W:SignalLow|The single bar sinks and struggles back up
 signal-medium|Connection|W:SignalMedium|Two bars rise in turn, then a third tries and falls back
@@ -218,8 +222,10 @@ error|Status and security|A:error|The cross strikes into the stop sign, one stro
 bell|Status and security|E:set_bell W:Bell|The bell swings from its top and the clapper follows late
 notification|Status and security|E:notification|The badge squeezes in, pops up past its size and settles, one ring leaves it
 phone-notification|Status and security|E:set_phone_notify|The banner swipes up out of the screen while the next one slides down into its place
+phone-ringing|Status and security|E:phone-ringing|The phone shakes in place and the sound arcs leave it one after the other
 lock|Status and security|E:lock W:Lock A:lock R:private|The shackle lifts, then snaps shut
 auto-lock|Status and security|E:set_autolock|The phone moves away and the lock shuts
+laptop-lock|Status and security|E:laptop-lock|The shackle snaps shut, and the laptop screen dims and comes back
 shield|Status and security||A band of light passes over the shield
 shield-check|Status and security|E:set_shield|The shield stays while the tick pulls back and strikes again, and the shield gives a little
 eye|Status and security||The lid blinks and the pupil looks aside
