@@ -107,17 +107,19 @@
     'M12 2C7.5 2 5.25 5 5.25 8.5C3.75 9.25 3.75 11 5 11.75C4 13 4.75 15 7 15C8.25 15 9 14 8.25 13C9.25 11.5 7.5 10.5 8 9C10 9 11.25 7.75 12 6.5C12.75 7.75 14 9 16 9C16.5 10.5 14.75 11.5 15.75 13C15 14 15.75 15 17 15C19.25 15 20 13 19 11.75C20.25 11 20.25 9.25 18.75 8.5C18.75 5 16.5 2 12 2Z', undefined,
     [stroke([[10, 16.5], [11, 21.5]], 1.2), stroke([[14, 16.5], [13, 21.5]], 1.2)], [], 7);
   {
-    const face = 'M7.5 10V10.5C7.5 13 9.5 15 12 15S16.5 13 16.5 10.5V10Z';
-    const straps = [[[8.5, 10], [9.93, 14.5]], [[15.5, 10], [14.07, 14.5]]];
-    const features = C(10, 12.25, .9) + C(14, 12.25, .9);
-    const dome = 'M5 10C5 5.5 8 2.5 12 2.5S19 5.5 19 10Z';
+    const helmet = 'M5 9A7 6.5 0 0 1 19 9Z';
+    const face = 'M7.5 9V11.5A4.5 4.5 0 0 0 16.5 11.5V9Z';
+    const faceS = 'M7.5 10.65V11.5A4.5 4.5 0 0 0 16.5 11.5V10.65Z';
+    const eyesHole = C(10.6, 12.5, .85) + C(13.4, 12.5, .85);
+    const shouldersOpen = 'M3.25 21.5C3.25 19.5 6.5 18.5 12 18.5S20.75 19.5 20.75 21.5';
+    const shouldersL = shouldersOpen + 'Z';
+    const shouldersS = 'M2.5 22C2.5 19.5 6 18 12 18S21.5 19.5 21.5 22Z';
     add('soldier', 'soldier, army, military, helmet, troop, defence',
-      shape(face, join('M7.5 11.6H16.5C16.25 13.75 14.5 15.25 12 15.25S7.75 13.75 7.5 11.6Z', features)),
-      marked(shoulders, shouldersS, spot(16, 19.25, 1.25)),
-      strong(dome), { style: 'solid', solid: dome, width: 1.5, tone: 2 }, S('M3.75 10H20.25', 2, 1.75),
-      { style: 'line', fill: (s, b) => C(10.75, 12.25, b ? .9 : .7) + C(13.25, 12.25, b ? .9 : .7), tone: 2 },
-      { line: (s, b) => b ? '' : straps.map(l => path(l)).join(''), tone: 2 },
-      { style: 'solid', tones: ['duotone'], tone: 2, solid: features });
+      shape(face, join(faceS, eyesHole)),
+      { line: (s, b) => b ? shouldersOpen : shouldersL, body: shouldersL, solid: shouldersS, tone: 1 },
+      strong(helmet), { style: 'solid', solid: helmet, width: 1.5, tone: 2 }, S('M3.75 9H20.25', 2, 1.75),
+      { style: 'line', fill: C(10.6, 12.5, .7) + C(13.4, 12.5, .7), tone: 2 },
+      { style: 'solid', tones: ['duotone'], tone: 2, solid: eyesHole });
   }
   {
     const beard = 'M8 9.5Q12 12 16 9.5V11C16 14 14 15.5 12 15.5S8 14 8 11Z';

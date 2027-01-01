@@ -204,20 +204,24 @@ const kit = (() => {
     piece('M12.5 7.5Q14 3 20.5 3.5Q21 10 16.5 11.5Z'), more('M10.75 9.25L12.5 7.5L16.5 11.5L14.75 13.25Z'),
     S('M11.5 12.5L3.75 20.25', 2, 3));
   {
-    /* The sari alone: blouse with two sleeves, flared skirt, and over them the filled pallu, which hides what runs under it. */
-    const blouse = 'M9 3H15L19 5L17.5 8L15.5 7V9.5H8.5V7L6.5 8L5 5Z', skirt = 'M8.5 9.5H15.5L20 21.5H4Z';
-    const sash = 'M8.5 10.5L13.25 3H15.75L19.75 16L17.75 16.75L14.25 7.25L10.25 12.5Z';
-    const quad = pts => P(pts, 0);
-    const pleats = quad([[8.6, 17], [9.6, 17], [9, 22.25], [8, 22.25]]) + quad([[11.5, 17], [12.5, 17], [12.5, 22.25], [11.5, 22.25]]) +
-      quad([[14.4, 17], [15.4, 17], [16, 22.25], [15, 22.25]]);
-    const blouseS = 'M12.1 2.5H8.9L4.5 5L6.4 8.75L8 8V8.75Z', sleeveS = 'M17.75 3.5L19.5 5L18.9 7.25Z';
-    const skirtS = 'M7.9 12L10.9 13.5L14.5 9L17.5 17.75L19 17.5L20.75 22.25H3.25Z';
-    const cloth = (d, solid) => ({ line: d, body: d, solid, tone: 1 });
+    /* The sari alone: blouse with two short sleeves, waist seam, flared skirt, pleats, and an unfilled diagonal sash from left hip to right shoulder. */
+    const dress = 'M9 3H15L19.75 4.5L18.5 8L15 6.75V9L20 21.5H4L9 9V6.75L5.5 8L4.25 4.5Z';
+    const sashA = 'M9 6.75L12.75 3', sashB = 'M7.672 12.321L16.514 3.478';
+    const sashBody = 'M9 6.75L12.75 3H15L16.514 3.478L7.672 12.321L9 9Z';
+    const pleatsL = (s, b) => (b ? ['M9.75 17L9.25 21.5', 'M14.25 17L14.75 21.5'] : ['M8.75 17L8.25 21.5', 'M12 17V21.5', 'M15.25 17L15.75 21.5']).join('');
+    const sashCut = P([[12.901, 2], [18.841, 2], [2, 18.841], [2, 12.901]], 0);
+    const sashS = P([[14.599, 2], [17.144, 2], [2, 17.144], [2, 14.599]], 0);
+    const waistCut = P([[11, 8.4], [17, 8.4], [17, 9.6], [11, 9.6]], 0);
+    const pleatsCut = [band([[8.75, 17], [8.111, 22.75]], 1.2), band([[12, 17], [12, 22.75]], 1.2), band([[15.25, 17], [15.889, 22.75]], 1.2)];
     add('saree', 'saree, sari, indian, dress, drape, traditional, woman',
-      cloth(blouse, blouseS + sleeveS), cloth(skirt, skirtS + pleats),
-      { line: (s, b) => (b ? ['M9.5 17L9 21.5', 'M14.5 17L15 21.5'] : ['M9 17L8.5 21.5', 'M12 17V21.5', 'M15 17L15.5 21.5']).join(''), tone: 2 },
-      { line: (s, b) => b ? '' : sash, fill: sash, solid: sash, tone: 2 },
-      { style: 'solid', tones: ['duotone'], tone: 2, solid: pleats });
+      { line: dress, tone: 2 },
+      { line: (s, b) => b ? '' : sashA + sashB, tone: 2 },
+      { line: (s, b) => b ? 'M9 9H15' : 'M10.993 9H15', tone: 2 },
+      { line: pleatsL, tone: 2 },
+      { body: sashBody, tones: ['duotone'], tone: 1 },
+      { style: 'solid', solid: dress, cuts: [{ d: sashCut }, { d: waistCut }, ...pleatsCut.map(d => ({ d }))], tone: 2 },
+      { style: 'solid', solid: dress, width: 1.5, tone: 2 },
+      { style: 'solid', solid: sashS, body: dress, rim: 1.5, tone: 1 });
   }
   item('kurta', 'kurta, tunic, indian, traditional, men, clothes',
     'M9 2.75H15L19.5 5L21.5 16.5L18.25 17L16.75 10L18 21.25H6L7.25 10L5.75 17L2.5 16.5L4.5 5Z',
