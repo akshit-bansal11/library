@@ -481,6 +481,20 @@ turtle|Nature|O
 rabbit|Nature|O
 burger|Nature|O
 planet|Nature|O
+car|Transport|O
+car-front|Transport|O
+taxi|Transport|O
+police-car|Transport|O
+ambulance|Transport|O
+fire-truck|Transport|O
+van|Transport|O
+truck|Transport|O
+bus|Transport|O
+school-bus|Transport|O
+tram|Transport|O
+train|Transport|O
+metro|Transport|O
+high-speed-train|Transport|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
