@@ -77,11 +77,11 @@ def chrome():
     return found
 
 
-def run_chrome(url, *flags):
-    """One headless Chrome run; fails on a non-zero exit. Returns stdout."""
+def run_chrome(url, *flags, sandbox=False):
+    """One headless Chrome run; fails on a non-zero exit. Returns stdout. sandbox=True for pages with downloaded content."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         args = [chrome(), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", *flags]
-        if os.environ.get("CI"):
+        if os.environ.get("CI") and not sandbox:
             args.append("--no-sandbox")  # the runner's user namespaces are restricted; the page is our own
         done = subprocess.run([*args, url], capture_output=True, timeout=900)
     if done.returncode:
