@@ -22,11 +22,6 @@
   add('api', 'api, application interface, programming, integration, developer, endpoint, backend, code',
     B(bx(2.3, 4, 21.7, 20, 3), ln([[4.5, 16.5], [7, 7.5], [9.5, 16.5]], 1.4), ln([[5.6, 13.5], [8.4, 13.5]], 1.2),
       D('M12 16.5V7.5H14Q16.5 7.5 16.5 10T14 12.5H12', seg([[12, 16.5], [12, 7.5], [14.5, 7.8], [16, 9], [16, 11], [14.5, 12.2], [12.6, 12.4]], 1.4)), ln([[19.3, 7.5], [19.3, 16.5]], 1.5)));
-  add('webhook', 'webhook, callback, event hook, integration, api trigger, developer, automation, connect',
-    B(C(12, 7, 2.2)), O(6, 17, 1.9), O(18, 17, 1.9),
-    S('M12 7L9 12.4', 1.8), S('M8.4 4.9C10 2 14 2 15.6 4.9C16.6 6.7 16.4 8.8 15.3 10.3', 1.8),
-    S('M6 17H13.5', 1.8), S('M3.6 13.6C1 15.6 1.5 20 5 21.5C7.5 22.3 9.8 21.2 10.8 19.5', 1.8),
-    S('M18 17L14.5 11', 1.8), S('M19.8 13.1C23 14.3 23.2 19.4 20 21.2C17.9 22.3 15.6 21.7 14.4 20.4', 1.8));
 
   add('e-reader', 'e reader, ebook, kindle, reading device, digital book, tablet, library, novel',
     B(bx(4, 2, 20, 22, 2.5), flat(bx(6.5, 4.5, 17.5, 17.5, .5)), ln([[10, 19.8], [14, 19.8]], 1.1)),

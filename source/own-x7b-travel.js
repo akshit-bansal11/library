@@ -2,9 +2,6 @@
 {
   const { join, pg, bx, arc, bez, seg, D, ln, dot, ring, win, B, S, SL, O, add } = X7B;
 
-  add('hammock', 'hammock, rest, relax, nap, garden, holiday, swing, beach',
-    SL([2.5, 5], [4, 21]), SL([21.5, 5], [20, 21]), SL([2.9, 8], [5.5, 11.5]), SL([21.1, 8], [18.5, 11.5]),
-    B('M5.5 11.5Q12 14 18.5 11.5Q17 18.5 12 18.5Q7 18.5 5.5 11.5Z', ln(bez([8, 14.6], [10, 15.8], [14, 15.8], [16, 14.6]))));
   add('sun-lounger', 'sun lounger, deck chair, sunbed, pool, beach, recliner, sunbathe, holiday',
     B(pg([[2, 6], [5, 4.5], [10, 12.5], [22, 12.5], [22, 16], [8, 16]], 1)),
     SL([9, 16], [6.5, 21]), SL([19, 16], [20.5, 21]));
@@ -16,10 +13,6 @@
     B(bx(8.5, 2, 15.5, 4.8, .8)),
     B(pg([[9, 6], [15, 6], [18, 9.5], [18, 22], [6, 22], [6, 9.5]], 1.2), dot(12, 15.5, 2),
       ...[0, 45, 90, 135, 180, 225, 270, 315].map(a => ln(arc(12, 15.5, 3.2, 3.2, a, a, 1).slice(0, 1).concat(arc(12, 15.5, 4.6, 4.6, a, a, 1).slice(0, 1))))));
-  add('snorkel', 'snorkel, diving mask, swim, scuba, goggles, sea, underwater, holiday',
-    B('M2 8.5Q2 7 3.5 7H14.5Q16 7 16 8.5V12.5Q16 16 12.8 16Q11 16 10.3 14.3Q9 12.8 7.7 14.3Q7 16 5.2 16Q2 16 2 12.5Z', win(bx(4.3, 9.3, 13.7, 11.8, 1.2))),
-    S('M20 2.5V16.5Q20 20.8 15.8 20.8Q13.5 20.8 12.3 19.8', 2.5),
-    B(bx(8.5, 17.8, 11.8, 21.8, 1.2)));
   add('camera-travel', 'travel camera, photo, holiday, tourist, strap, sightseeing, picture, trip',
     S('M5 9C5 -.3 19 -.3 19 9', 2),
     B(bx(2.5, 8.5, 21.5, 21.5, 2.5), ring(11, 15, 3.4), dot(18, 12, 1.1)));
@@ -47,9 +40,6 @@
     B(pg([[5, 3.5], [9.5, 3.5], [10.5, 11], [10.5, 21], [2, 21], [2, 14]], 2), ring(6.25, 17, 2.1)),
     B(pg([[19, 3.5], [14.5, 3.5], [13.5, 11], [13.5, 21], [22, 21], [22, 14]], 2), ring(17.75, 17, 2.1)),
     B(bx(10.5, 9, 13.5, 13, 0)));
-  add('sleeping-bag', 'sleeping bag, camping, bedroll, rolled, sleep, outdoor, hiking, mat',
-    B('M17 6.5H5Q2 6.5 2 13T5 19.5H17Z', ln([[6.5, 8], [6.5, 18]]), ln([[11, 8], [11, 18]])),
-    B(C(17, 13, 5.5), ring(17, 13, 2.4)));
   add('tent-camping', 'tent, camping, camp site, outdoor, hiking, adventure, shelter, night',
     B(pg([[12, 4], [22, 20.5], [2, 20.5]], 1), win(pg([[12, 11.5], [16, 19.2], [8, 19.2]], .6))),
     SL([12, 4.5], [10, 2]), SL([12, 4.5], [14, 2]), SL([1.5, 21], [22.5, 21]));
@@ -82,8 +72,4 @@
   add('visa', 'visa, entry stamp, permit, immigration, approval, passport page, border, travel',
     B(bx(3, 2.5, 21, 21.5, 2), ln([[6.5, 6.5], [15, 6.5]], 1.1), ln([[6.5, 10], [11, 10]], 1.1),
       ring(14, 15, 4.3), ln([[12.2, 15], [13.6, 16.4], [16, 13.8]], 1.1)));
-  add('boarding-pass', 'boarding pass, flight ticket, plane ticket, airline, gate, airport, travel, check in',
-    B('M2 5H14.5a2 2 0 0 0 4 0H22V19H18.5a2 2 0 0 0-4 0H2Z',
-      win('M13 12L11.800 11H9.6L7.6 7.8H6.4L7.3 11H5.6L4.7 9.9H3.9L4.5 12L3.9 14.1H4.7L5.6 13H7.3L6.4 16.2H7.6L9.6 13H11.8Z'),
-      ln([[16.5, 9.5], [16.5, 11]]), ln([[16.5, 13], [16.5, 14.5]]), ln([[19.7, 9], [19.7, 15]], 1.2)));
 }

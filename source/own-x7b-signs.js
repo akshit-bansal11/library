@@ -33,18 +33,10 @@
   add('yin-yang', 'yin yang, balance, taoism, harmony, duality, chinese, zen, symbol',
     { line: C(12, 12, 9.5) + 'M12 2.5A4.750 4.750 0 0 1 12 12A4.750 4.750 0 0 0 12 21.5', body: dark, solid: dark + C(12, 16.75, 1.6) + C(12, 7.25, 1.6) },
     { style: 'solid', line: '', solid: C(12, 12, 9.5), width: 1.2 }, { tone: 2, style: 'line', fill: C(12, 7.25, 1.5) + C(12, 16.75, 1.5) });
-  add('recycle', 'recycle, recycling, reuse, eco, green, environment, sustainability, loop',
-    ...[0, 120, 240].flatMap(a => {
-      const at = p => rot(p, a, [12, 13.2]);
-      return [S(P([[7.6, 11.2], [4.4, 16.6], [5.8, 18.8], [9.5, 18.8]].map(at), a || 1 ? .8 : 0, false), 2.6),
-        B(P([[9.3, 15.6], [13.8, 18.8], [9.3, 22]].map(at), .4))];
-    }));
   const blade = a => {
     const o = rot([12, 8.2], a, [12, 13]), i = rot([12, 6.6], a, [12, 13]);
     return C(o[0], o[1], 5.3) + C(i[0], i[1], 3.7);
   };
-  add('biohazard', 'biohazard, biological danger, toxic, virus, warning, contamination, infection, hazard',
-    ...[0, 120, 240].map(a => B(blade(a))), S(C(12, 13, 4.2), 1.2));
   const sector = a => {
     const p = (r, t) => rot([12 + r, 12], a + t, [12, 12]).join(' ');
     return `M${p(3.6, -30)}L${p(10, -30)}A10 10 0 0 1 ${p(10, 30)}L${p(3.6, 30)}A3.600 3.600 0 0 0 ${p(3.6, -30)}Z`;
