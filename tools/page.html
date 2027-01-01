@@ -301,6 +301,10 @@ const S = { tab: 'icons', view: 'gallery', filter: 'all', q: '', weight: 'line',
 const variant = () => VARIANTS.findIndex(([w, c, t]) => w[0] === S.weight && c === S.corners && t === S.tone);
 const colours = () => ({ main: S.color === 'custom' ? $('mainc').value : null, accent: (S.accent === 'custom' ? $('accentc').value : S.accent) || null });
 const words = v => `${v[0][0]} ${v[1]} ${TONES.find(t => t[0] === v[2])[1].toLowerCase()}`;
+/* svg() for this page: one icon is on it several times, some of them hidden, and a mask in a hidden copy paints nothing.
+   So each picture gets mask ids of its own. */
+let pictures = 0;
+const pic = (...a) => { const k = ++pictures; return svg(...a).replace(/(id="|url\(#)([^")]+)/g, `$1$2.${k}`); };
 
 /* Brand marks are worked out from the category, never flagged per icon. */
 const kindOf = category => category === 'My project logos' ? 'mine' : category.endsWith(' logos') ? 'brand' : 'general';
@@ -395,7 +399,7 @@ function renderGallery() {
   gallery.innerHTML = [...GROUPS].map(([category, ids]) => {
     const hits = ids.filter(i => matches(i) && inFilter(i, S.filter));
     return !hits.length ? '' : `<section style="contain-intrinsic-size:auto ${Math.ceil(hits.length / 6) * 132 + 64}px"><h2>${category}<span>${hits.length}</span></h2><div class="grid">` +
-      hits.map(i => `<button type="button" class="tile" data-i="${i}" tabindex="-1" aria-pressed="${i === S.icon}" aria-label="${label(i)}"><span class="art">${svg(ICONS[i], ...v, 36, colours())}</span><span class="nm">${ICONS[i].name}</span>${pill(i)}</button>`).join('') + '</div></section>';
+      hits.map(i => `<button type="button" class="tile" data-i="${i}" tabindex="-1" aria-pressed="${i === S.icon}" aria-label="${label(i)}"><span class="art">${pic(ICONS[i], ...v, 36, colours())}</span><span class="nm">${ICONS[i].name}</span>${pill(i)}</button>`).join('') + '</div></section>';
   }).join('');
   rove(tileOf(S.icon) || gallery.querySelector('.tile'));
 }
@@ -411,7 +415,7 @@ document.querySelector('thead').innerHTML =
   '<tr>' + VARIANTS.map((v, i) => `<th scope="col"${edge(i)}>${TONES.find(t => t[0] === v[2])[1]}</th>`).join('') + '</tr>';
 const iconRows = () => [...tbody.querySelectorAll('tr[data-i]')];
 const rowHead = r => `<button type="button" aria-label="${label(r)}"><b>${ICONS[r].name}${pill(r)}</b></button>`;
-const cell = (ic, v) => svg(ic, ...v, 32, colours());
+const cell = (ic, v) => pic(ic, ...v, 32, colours());
 /* A row without its cells; the name button keeps the row's height. */
 const blank = r => `<th scope="row">${rowHead(+r)}</th><td colspan="${VARIANTS.length + 1}"></td>`;
 function fill(tr) {
@@ -493,10 +497,10 @@ function draw() {
   $('keys').textContent = 'Search words: ' + ic.keys;
   const held = $('styles').contains(document.activeElement) && document.activeElement.dataset.v;
   $('styles').innerHTML = '<span></span><span class="h">Rounded</span><span class="h">Sharp</span>' + WEIGHTS.map(w => `<span>${w[1]}</span>` +
-    VARIANTS.map((x, n) => x[0] !== w ? '' : `<button type="button" data-v="${n}" aria-pressed="${n === v}" aria-label="${words(x)}" title="${words(x)}">${svg(ic, ...x, 24, colours())}</button>`).join('')).join('');
+    VARIANTS.map((x, n) => x[0] !== w ? '' : `<button type="button" data-v="${n}" aria-pressed="${n === v}" aria-label="${words(x)}" title="${words(x)}">${pic(ic, ...x, 24, colours())}</button>`).join('')).join('');
   if (held) $('styles').querySelector(`[data-v="${held}"]`).focus();
   $('refused').hidden = true;
-  preview.innerHTML = svg(ic, ...VARIANTS[v], 128, colours());
+  preview.innerHTML = pic(ic, ...VARIANTS[v], 128, colours());
 }
 function select(i) {
   S.icon = i;
@@ -569,7 +573,7 @@ $('still').addEventListener('click', async () => {
 /* The style or a colour changed: redraw in place, so scroll positions stay. */
 function repaint() {
   const v = VARIANTS[variant()];
-  for (const t of tiles()) t.firstElementChild.innerHTML = svg(ICONS[t.dataset.i], ...v, 36, colours());
+  for (const t of tiles()) t.firstElementChild.innerHTML = pic(ICONS[t.dataset.i], ...v, 36, colours());
   const view = wrap.getBoundingClientRect();
   for (const tr of tbody.rows) {
     if (!tr.dataset.full) continue;
@@ -651,6 +655,7 @@ if (byName.has(params.get('icon'))) {
   if (tile) { rove(tile); tile.scrollIntoView({ block: 'center' }); if (narrow.matches) openPanel(tile); }
 }
 /* ?export: names, keywords, the files and table rows, read by build.py and check.py from the dumped DOM. */
+const LOADED = performance.now();
 if (params.has('export')) {
   const short = { normal: 'normal', duotone: 'duo' };
   const out = document.createElement('script');
@@ -716,7 +721,7 @@ function contact(names) {
     styles.map(v => `<span>${v[0][0]} ${v[1][0]}. ${v[2].replace('tone', '')}</span>`).join('') + '</div>' +
     names.split(',').map(name => ICONS.find(i => i.name === name)).map(ic =>
       `<div style="display:grid;grid-template-columns:${cols};height:80px;align-items:center;border-top:1px solid var(--line)"><b>${ic.name}</b>` +
-      styles.map(v => `<span>${svg(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
+      styles.map(v => `<span>${pic(ic, ...v, 72)}</span>`).join('') + '</div>').join('');
 }
 
 /* ?sheet=<icon,icon> or ?sheet=all: still pictures at 96 px. */
@@ -727,7 +732,57 @@ function sheet(names) {
   const c = 'height:104px;display:flex;align-items:center';
   document.body.style.cssText = 'margin:8px;padding:0;display:block;height:auto;overflow:auto';
   document.body.innerHTML = list.map(i => `<div style="height:460px;display:grid;grid-template-columns:50px repeat(${PER},110px);grid-template-rows:24px 20px repeat(4,104px)"><b style="grid-column:1/-1">${i.name}</b><span></span>` +
-    cols.map(x => `<small>${x}</small>`).join('') + ORDER.map((w, r) => `<small style="${c}">${w[1]}</small>` + VARIANTS.slice(r * PER, r * PER + PER).map(v => `<span style="${c}">${svg(i, ...v, 96, colours())}</span>`).join('')).join('') + '</div>').join('');
+    cols.map(x => `<small>${x}</small>`).join('') + ORDER.map((w, r) => `<small style="${c}">${w[1]}</small>` + VARIANTS.slice(r * PER, r * PER + PER).map(v => `<span style="${c}">${pic(i, ...v, 96, colours())}</span>`).join('')).join('') + '</div>').join('');
+}
+
+/* Over all icons: line ends that miss (ENDS) and solid paths whose subpaths overlap unmasked (CROSS), before and after
+   the mending in engine.js. `file` is review/ends.txt. */
+function report() {
+  const styles = [['line-rounded', false, false], ['line-sharp', true, false], ['bold-rounded', false, true], ['bold-sharp', true, true]];
+  const before = [], after = [], crossBefore = new Set(), crossAfter = new Set(), union = new Set();
+  let started = performance.now();
+  for (const ic of ICONS) mend(linesOf(ic, false, false, 'normal').map(l => l.d), isLogo(ic.name) ? .8 : 1.6);
+  const passMs = performance.now() - started;
+  for (const ic of ICONS) {
+    const seen = new Set();
+    for (const [style, sharp, bold] of styles) {
+      const lines = linesOf(ic, sharp, bold, 'normal'), free = lines.map(l => l.p.free), fixed = mended(ic, sharp, bold, 'normal');
+      for (const [list, paths, tag] of [[before, lines.map(l => l.d), 'b'], [after, lines.map(l => fixed.get(l.p)), 'a']]) {
+        for (const e of looseEnds(paths, free)) {
+          const key = tag + e.p.map(Math.round) + e.d.toFixed(1);
+          if (!seen.has(key)) { seen.add(key); list.push({ name: ic.name, style, ...e }); }
+        }
+      }
+    }
+    const walk = (parts, s) => {
+      for (const p of parts) {
+        if (p.parts) { walk(p.parts, s); continue; }
+        if (p.extra || !p.solid || p.width || p.style === 'line') continue;
+        const geo = g => typeof g === 'function' ? g(s, false) : g;
+        const found = analyse(geo(p.solid) + (p.cuts || []).filter(c => !c.extra).map(c => geo(c.d)).join(''));
+        if (found.bad) { crossBefore.add(ic.name); if (!Math.max(...found.depth)) union.add(ic.name); }
+      }
+    };
+    for (const corner of CORNERS) {
+      walk(ic.parts, corner === 'sharp');
+      for (const t of TONES) {
+        const text = svg(ic, WEIGHTS[3], corner, t[0]).replace(/<mask[^]*?<\/mask>/g, '');
+        for (const m of text.matchAll(/<path d="([^"]*)" fill="[^"]*" fill-rule="evenodd"/g)) if (analyse(m[1]).bad) crossAfter.add(ic.name);
+      }
+    }
+  }
+  const sorted = list => list.sort((a, b) => b.d - a.d).map(e => `${e.name} ${e.style} ${e.p.join(',')} ${e.d.toFixed(2)}`);
+  const icons = list => new Set(list.map(e => e.name)).size;
+  const out = document.createElement('pre');
+  out.id = 'ends';
+  out.textContent = [
+    `ENDS ${after.length} in ${icons(after)} icons (before: ${before.length} in ${icons(before)}). icon style point distance`, ...sorted(after),
+    '', `CROSS ${crossAfter.size} (before: ${crossBefore.size})`, ...crossAfter,
+    '', `bodies that overlap, now joined (${union.size}): ${[...union].join(' ')}`,
+    `masked (${crossBefore.size}): ${[...crossBefore].join(' ')}`
+  ].join('\n') + '\n';
+  document.body.append(out);
+  return `ENDS ${before.length} -> ${after.length}, CROSS ${crossBefore.size} -> ${crossAfter.size}, line-end pass ${passMs.toFixed(0)} ms, page load ${LOADED.toFixed(0)} ms`;
 }
 
 /* ?selftest or ?selftest=<icon,icon>: the per-icon checks run for the named icons (all without a list); the page checks run once either way. */
@@ -746,12 +801,22 @@ async function selftest(only) {
   check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
 
   const all = SUBJECT.flatMap(ic => VARIANTS.map(v => svg(ic, ...v)));
-  const bad = all.filter(s => /id=|class=|mask|var\(|style/.test(s) || !parses(s));
+  const bad = all.filter(s => /class=|var\(|<style| style=/.test(s) || !parses(s));
   const distinct = new Set(all).size;
   check(distinct === all.length && !bad.length, 'strings');
   SUBJECT.forEach((ic, i) => check(new Set(all.slice(i * VARIANTS.length, (i + 1) * VARIANTS.length)).size === VARIANTS.length, 'distinct ' + ic.name));
 
   lap('strings');
+
+  /* the geometry helpers (engine.js) */
+  const two = flatten('m1 1h4v4h-4z M10 10c1 0 2 1 2 2s-1 2-2 2q-1 0-1-1t-1-1a2 2 0 0 1 2-2');
+  check(two.length === 2 && two[0].closed && !two[1].closed && two[0].pts.length > 16, 'flatten');
+  const plus = analyse('M0 0H10V10H0ZM2 4H8V6H2ZM4 2H6V8H4Z');
+  check(plus.depth.join() === '0,1,1' && plus.bad, 'depth ' + plus.depth);
+  const cut = flatten(mend(['M0 5H11', 'M10 0V10'])[0])[0].pts;
+  check(Math.abs(cut[cut.length - 1][0] - 10) < .01, 'cut at a crossing');
+  const joins = report();
+  lap('joins');
 
   /* The page. */
   const click = el => el.click();
@@ -986,7 +1051,7 @@ async function selftest(only) {
   lap('detail');
   const out = document.createElement('pre');
   out.id = 'selftest';
-  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} pictures (${distinct} distinct, ${bad.length} invalid), ${labels} labels, repaint ${paintMs.toFixed(0)} ms, smallest duo diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}${same.size ? ` BOLD=SOLID ${[...same].sort().join(' ')}` : ''}${lost.size ? ` LOST ${[...lost].sort().join(' ')}` : ''}${split.size ? ` SPLIT ${[...split].sort().join(' ')}` : ''}`;
+  out.textContent = `selftest ${fails.length ? 'FAIL' : 'PASS'}: ${SUBJECT.length} of ${ICONS.length} icons tested, ${all.length} pictures (${distinct} distinct, ${bad.length} invalid), ${labels} labels, repaint ${paintMs.toFixed(0)} ms, ${joins}, smallest duo diff ${min.toFixed(2)}/255 (${where}), ${took.join(', ')} ${fails.slice(0, 12).join('; ')}${edges.length ? ` EDGE ${edges.sort().join(' ')}` : ''}${same.size ? ` BOLD=SOLID ${[...same].sort().join(' ')}` : ''}${lost.size ? ` LOST ${[...lost].sort().join(' ')}` : ''}${split.size ? ` SPLIT ${[...split].sort().join(' ')}` : ''}`;
   document.body.prepend(out);
 }
 </script>

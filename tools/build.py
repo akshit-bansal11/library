@@ -108,6 +108,9 @@ def selftest(names):
     block = re.search(r'<pre id="selftest">(.*?)</pre>', dom, re.S)
     verdict = html.unescape(block[1]) if block else "selftest did not finish"
     print(verdict)
+    ends = re.search(r'<pre id="ends">(.*?)</pre>', dom, re.S)
+    if ends:
+        write(ROOT / "review" / "ends.txt", html.unescape(ends[1]))
     print(f"self-test took {time.monotonic() - start:.0f} s")
     if not verdict.startswith("selftest PASS"):
         raise SystemExit(1)
