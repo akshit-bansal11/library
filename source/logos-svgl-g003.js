@@ -29,7 +29,7 @@
   icon({
     name: 'digital-editions', src: 'own', keys: 'ebook, reader, book, pages, document, publishing, digital, logo',
     parts: [
-      { style: 'line', line: border, body: frame },
+      { style: 'line', line: border, body: box(4, 5.4, 20, 18.5, 2) },
       { style: 'line', line: leftPage + rightPage + leftLines + rightLines, body: leftPage + rightPage },
       { style: 'solid', tones: ['normal'], solid: border + pages },
       { style: 'solid', tone: 1, tones: ['duotone'], solid: leftPage + rightPage },

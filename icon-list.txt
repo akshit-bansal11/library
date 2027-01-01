@@ -740,3 +740,321 @@ mediawiki|Code logos|S:mediawiki.svg
 microsoft-access|Code logos|S:microsoft-access.svg
 microsoft-onedrive|Code logos|S:microsoft-onedrive.svg
 microsoft-sharepoint|Code logos|S:microsoft-sharepoint.svg
+microsoft-sql-server|Code logos|S:sql-server.svg
+million|Code logos|S:million.svg
+moon-js|Code logos|S:moon.svg
+neon|Code logos|S:neon.svg
+nestjs|Code logos|S:nestjs.svg
+netlify|Code logos|S:netlify_light.svg
+nhost|Code logos|S:nhost.svg
+nuqs|Code logos|S:nuqs.svg
+nuxt|Code logos|S:nuxt.svg
+nuxt-content|Code logos|S:nuxt-content-wordmark-light.svg
+nuxt-studio|Code logos|S:nuxt-studio-wordmark-light.svg
+nuxt-ui|Code logos|S:nuxt-ui-wordmark-light.svg
+nuxthub|Code logos|S:nuxthub.svg
+nx|Code logos|S:nx_light.svg
+oxc|Code logos|S:oxc.svg
+pandacss|Code logos|S:pandacss.svg
+parcel|Code logos|S:parcel.svg
+payload-cms|Code logos|S:payload.svg
+pdf|Code logos|S:pdf.svg
+php|Code logos|S:php.svg
+pinia|Code logos|S:pinia.svg
+planetscale|Code logos|S:planetscale.svg
+playwright|Code logos|S:playwright.svg
+pm2|Code logos|S:pm2.svg
+pocketbase|Code logos|S:pocket-base.svg
+polars|Code logos|S:polars-logo.svg
+posthog|Code logos|S:posthog.svg
+powersync|Code logos|S:powersync.svg
+preact|Code logos|S:preact.svg
+qwik|Code logos|S:qwik.svg
+r|Code logos|S:r.svg
+react-query|Code logos|S:reactquery.svg
+react-wheel-picker|Code logos|S:react-wheel-picker_light.svg
+redis|Code logos|S:redis.svg
+redwoodjs|Code logos|S:redwoodjs.svg
+refine|Code logos|S:refine_dark.svg
+remotion|Code logos|S:remotion.svg
+rowy|Code logos|S:rowy.svg
+rsbuild|Code logos|S:rsbuild.svg
+rspack|Code logos|S:rspack.svg
+ruby|Code logos|S:ruby.svg
+runframe|Code logos|S:runframe.svg
+rust|Code logos|S:rust.svg
+rxjs|Code logos|S:rxjs.svg
+sanity|Code logos|S:sanity-light.svg
+sass|Code logos|S:sass.svg
+scala|Code logos|S:scala.svg
+sequelize|Code logos|S:sequelize.svg
+shiki|Code logos|S:shiki.svg
+shopify|Code logos|S:shopify.svg
+socket-io|Code logos|S:socketio-icon-light.svg
+solidity|Code logos|S:solidity.svg
+solidjs|Code logos|S:solidjs.svg
+spring|Code logos|S:spring.svg
+sqlite|Code logos|S:sqlite.svg
+sst|Code logos|S:sst.svg
+stimulus|Code logos|S:stimulus.svg
+storyblok|Code logos|S:storyblok.svg
+strapi|Code logos|S:strapi.svg
+styled-components|Code logos|S:styledcomponents.svg
+surrealdb|Code logos|S:surrealdb.svg
+svelte|Code logos|S:svelte.svg
+svg|Code logos|S:svg.svg
+svgl|Code logos|S:svgl.svg
+swc|Code logos|S:swc.svg
+swift|Code logos|S:swift.svg
+swr|Code logos|S:swr-light.svg
+t3-stack|Code logos|S:t3-dark.svg
+tanstack|Code logos|S:tanstack_light.svg
+tauri|Code logos|S:tauri.svg
+tensorflow|Code logos|S:tensorflow-icon-light.svg
+terraform|Code logos|S:terraform.svg
+three-js|Code logos|S:threejs-light.svg
+tina|Code logos|S:tina.svg
+trpc|Code logos|S:trpc.svg
+turbopack|Code logos|S:turbopack-icon-light.svg
+turborepo|Code logos|S:turborepo-icon-light.svg
+turso|Code logos|S:turso-light.svg
+twilio|Code logos|S:twilio.svg
+typegpu|Code logos|S:typegpu-light.svg
+typeorm|Code logos|S:typeorm.svg
+unjs|Code logos|S:unjs.svg
+unocss|Code logos|S:unocss.svg
+upstash|Code logos|S:upstash.svg
+uv|Code logos|S:uv.svg
+v0|Code logos|S:v0_light.svg
+valibot|Code logos|S:valibot.svg
+voidzero|Code logos|S:voidzero.svg
+vue|Code logos|S:vue.svg
+vuetify|Code logos|S:vuetify.svg
+vueuse|Code logos|S:vueuse.svg
+wakatime|Code logos|S:wakatime-dark.svg
+web-components|Code logos|S:webcomponents.svg
+webflow|Code logos|S:webflow.svg
+windicss|Code logos|S:windicss.svg
+wordpress|Code logos|S:wordpress.svg
+workos|Code logos|S:workos.svg
+xstate|Code logos|S:xstate.svg
+zeabur|Code logos|S:zeabur-light.svg
+zig|Code logos|S:zig.svg
+zod|Code logos|S:zod.svg
+zyft|Code logos|S:zyft.svg
+designali|Design logos|S:designali.svg
+gimp|Design logos|S:gimp.svg
+grida|Design logos|S:grida-light.svg
+layers-to|Design logos|S:layers_light.svg
+lottiefiles|Design logos|S:lottiefiles.svg
+lottielab|Design logos|S:lottielab.svg
+microsoft-powerpoint|Design logos|S:microsoft-powerpoint.svg
+paper|Design logos|S:paper.svg
+penpot|Design logos|S:penpot.svg
+photopea|Design logos|S:photopea.svg
+pitch|Design logos|S:pitch.svg
+sketch|Design logos|S:sketch_light.svg
+app-store|Money and shop logos|S:appstore.svg
+bnb|Money and shop logos|S:bnb.svg
+dogecoin|Money and shop logos|S:doge.svg
+ethereum|Money and shop logos|S:eth.svg
+formance|Money and shop logos|S:formance-light.svg
+google-play|Money and shop logos|S:googleplay.svg
+hotmart|Money and shop logos|S:hotmart.svg
+leap-wallet|Money and shop logos|S:leap-wallet.svg
+litecoin|Money and shop logos|S:litecoin.svg
+mercado-libre|Money and shop logos|S:mercado-libre.svg
+metamask|Money and shop logos|S:metamask.svg
+monero|Money and shop logos|S:monero.svg
+nano|Money and shop logos|S:nano.svg
+opensea|Money and shop logos|S:opensea.svg
+paypal|Money and shop logos|S:paypal.svg
+polar|Money and shop logos|S:polar-sh_light.svg
+polygon|Money and shop logos|S:matic.svg
+procure|Money and shop logos|S:procure.svg
+solana|Money and shop logos|S:sol.svg
+soldera|Money and shop logos|S:soldera-icon-light.svg
+tether|Money and shop logos|S:tether.svg
+ton|Money and shop logos|S:ton.svg
+tron|Money and shop logos|S:tron.svg
+trust-wallet|Money and shop logos|S:trust.svg
+whop|Money and shop logos|S:whop.svg
+xrp|Money and shop logos|S:xrp.svg
+bluesky|Social and media logos|S:bluesky.svg
+messenger|Social and media logos|S:messenger.svg
+meta|Social and media logos|S:meta.svg
+microsoft-clipchamp|Social and media logos|S:microsoft-clipchamp.svg
+microsoft-teams|Social and media logos|S:microsoft-teams.svg
+midudev|Social and media logos|S:midudev.svg
+openhunts|Social and media logos|S:openhunts.svg
+patreon|Social and media logos|S:patreon.svg
+pinterest|Social and media logos|S:pinterest.svg
+proton-mail|Social and media logos|S:protonmail.svg
+skype|Social and media logos|S:skype.svg
+soundcloud|Social and media logos|S:soundcloud-logo.svg
+telegram|Social and media logos|S:telegram.svg
+threads|Social and media logos|S:threads.svg
+tidal|Social and media logos|S:tidal_light.svg
+tiktok|Social and media logos|S:tiktok-icon-light.svg
+twitch|Social and media logos|S:twitch.svg
+vk|Social and media logos|S:vk.svg
+voicemod|Social and media logos|S:voicemod_light.svg
+whatsapp|Social and media logos|S:whatsapp-icon.svg
+x-twitter|Social and media logos|S:x.svg
+zulip|Social and media logos|S:zulip.svg
+1password|Work and system logos|S:1password-light.svg
+android|Work and system logos|S:android-icon.svg
+arc-fintech|Work and system logos|S:arc_fintech_light.svg
+asana|Work and system logos|S:asana-logo.svg
+atlassian|Work and system logos|S:atlassian.svg
+atom|Work and system logos|S:atom.svg
+attio|Work and system logos|S:attio-light.svg
+axiom|Work and system logos|S:axiom-light.svg
+beacon|Work and system logos|S:Beacon-Logo.svg
+bento|Work and system logos|S:bento.svg
+bing|Work and system logos|S:bing.svg
+bklit|Work and system logos|S:bklit-light.svg
+brave-browser|Work and system logos|S:brave.svg
+cal-com|Work and system logos|S:cal.svg
+calendly|Work and system logos|S:calendly.svg
+chromium|Work and system logos|S:chromium.svg
+cisco|Work and system logos|S:cisco_light.svg
+clickup|Work and system logos|S:clickup.svg
+cloudflare|Work and system logos|S:cloudflare.svg
+cloudflare-workers|Work and system logos|S:cloudflare-workers.svg
+codesandbox|Work and system logos|S:codesandbox-square.svg
+coursera|Work and system logos|S:coursera.svg
+datadog|Work and system logos|S:datadog.svg
+digital-ocean|Work and system logos|S:digital-ocean.svg
+discourse|Work and system logos|S:discourse.svg
+docker|Work and system logos|S:docker.svg
+docker-new|Work and system logos|S:docker-new.svg
+documenso|Work and system logos|S:documenso.svg
+docusaurus|Work and system logos|S:docusaurus.svg
+dub|Work and system logos|S:dub.svg
+duckduckgo|Work and system logos|S:duckduckgo.svg
+ebay|Work and system logos|S:ebay.svg
+eclipse-ide|Work and system logos|S:eclipse.svg
+edge|Work and system logos|S:edge.svg
+elementor|Work and system logos|S:elementor.svg
+emacs|Work and system logos|S:emacs.svg
+expo|Work and system logos|S:expo.svg
+firefox|Work and system logos|S:firefox.svg
+front|Work and system logos|S:front.svg
+ghostty|Work and system logos|S:ghostty.svg
+github-copilot|Work and system logos|S:copilot.svg
+gitlab|Work and system logos|S:gitlab.svg
+gmail|Work and system logos|S:gmail.svg
+godot-engine|Work and system logos|S:godot_engine.svg
+google-classroom|Work and system logos|S:google-classroom.svg
+google-colaboratory|Work and system logos|S:Google_Colaboratory.svg
+google-drive|Work and system logos|S:drive.svg
+google-idx|Work and system logos|S:google-idx.svg
+gradio|Work and system logos|S:gradio.svg
+grafana|Work and system logos|S:grafana.svg
+hack-the-box|Work and system logos|S:hack-the-box.svg
+hcaptcha|Work and system logos|S:hcaptcha.svg
+heptabase|Work and system logos|S:heptabase.svg
+heroku|Work and system logos|S:heroku.svg
+home-assistant|Work and system logos|S:home-assistant.svg
+homebrew|Work and system logos|S:homebrew.svg
+hoppscotch|Work and system logos|S:hoppscotch.svg
+ibm|Work and system logos|S:ibm.svg
+inngest|Work and system logos|S:inngest-light.svg
+instatus|Work and system logos|S:instatus.svg
+intello|Work and system logos|S:intello-dark.svg
+interfere|Work and system logos|S:interfere_black.svg
+jetbrains|Work and system logos|S:jetbrains.svg
+jetbrains-fleet|Work and system logos|S:fleet.svg
+jetbrains-phpstorm|Work and system logos|S:phpstorm.svg
+jetbrains-rider|Work and system logos|S:rider.svg
+jetbrains-rubymine|Work and system logos|S:rubymine.svg
+jetbrains-space|Work and system logos|S:jetbrains-space.svg
+kubernetes|Work and system logos|S:kubernetes.svg
+learnthis|Work and system logos|S:learnthis.svg
+lemon-squeezy|Work and system logos|S:lemonsqueezy.svg
+linear|Work and system logos|S:linear.svg
+loom|Work and system logos|S:loom.svg
+mattermost|Work and system logos|S:mattermost-light.svg
+medusa|Work and system logos|S:medusa.svg
+microsoft|Work and system logos|S:microsoft.svg
+microsoft-azure|Work and system logos|S:azure.svg
+microsoft-defender|Work and system logos|S:microsoft-defender.svg
+microsoft-excel|Work and system logos|S:microsoft-excel.svg
+microsoft-onenote|Work and system logos|S:microsoft-onenote.svg
+microsoft-outlook|Work and system logos|S:microsoft-outlook.svg
+microsoft-todo|Work and system logos|S:microsoft-todo.svg
+microsoft-word|Work and system logos|S:microsoft-word.svg
+milanote|Work and system logos|S:milanote-light.svg
+monkeytype|Work and system logos|S:monkeytype.svg
+mulesoft|Work and system logos|S:mulesoft.svg
+neovim|Work and system logos|S:neovim.svg
+nginx|Work and system logos|S:nginx.svg
+ngrok|Work and system logos|S:ngrok-light.svg
+nuget|Work and system logos|S:nuget.svg
+obs|Work and system logos|S:obs.svg
+obsidian|Work and system logos|S:obsidian.svg
+openbootcamp|Work and system logos|S:openbootcamp.svg
+opera|Work and system logos|S:opera.svg
+ossium|Work and system logos|S:ossium_logo.svg
+perspective|Work and system logos|S:perspective-light.svg
+plainsignal|Work and system logos|S:plainsignal.svg
+platzi|Work and system logos|S:platzi.svg
+plausible-analytics|Work and system logos|S:plausible.svg
+postqued|Work and system logos|S:postqued-light.svg
+powertoys|Work and system logos|S:powertoys.svg
+prisma|Work and system logos|S:prisma.svg
+product-hunt|Work and system logos|S:producthunt.svg
+proton-vpn|Work and system logos|S:protonvpn.svg
+pulumi|Work and system logos|S:pulumi.svg
+putio|Work and system logos|S:putio.svg
+qt|Work and system logos|S:qt.svg
+railway|Work and system logos|S:railway.svg
+raindrop-io|Work and system logos|S:raindrop.svg
+randevum|Work and system logos|S:randevum.svg
+rapid-api|Work and system logos|S:rapidapi.svg
+raspberry-pi|Work and system logos|S:raspberry_pi.svg
+raycast|Work and system logos|S:raycast.svg
+reflex|Work and system logos|S:reflex-dark.svg
+relagit|Work and system logos|S:relagit-icon-light.svg
+resend|Work and system logos|S:resend-icon-black.svg
+retain|Work and system logos|S:retain-light.svg
+roblox|Work and system logos|S:roblox_light.svg
+safari|Work and system logos|S:safari.svg
+salesforce|Work and system logos|S:salesforce.svg
+sentry|Work and system logos|S:sentry.svg
+slack|Work and system logos|S:slack.svg
+snapchat|Work and system logos|S:snapchat.svg
+spinnaker|Work and system logos|S:spinnaker.svg
+stackblitz|Work and system logos|S:stackblitz.svg
+stately-ai|Work and system logos|S:stately.svg
+storybook|Work and system logos|S:storybook.svg
+sublime-text|Work and system logos|S:sublimetext.svg
+swagger|Work and system logos|S:swagger.svg
+tabby|Work and system logos|S:tabby.svg
+todoist|Work and system logos|S:todoist.svg
+tor|Work and system logos|S:tor.svg
+travelperk|Work and system logos|S:travelperk-light.svg
+trello|Work and system logos|S:trello.svg
+trustpilot|Work and system logos|S:trustpilot.svg
+typesense|Work and system logos|S:typesense.svg
+uber|Work and system logos|S:uber_light.svg
+ubuntu|Work and system logos|S:ubuntu.svg
+udacity|Work and system logos|S:udacity.svg
+udemy|Work and system logos|S:udemy.svg
+unity|Work and system logos|S:unity.svg
+unreal-engine|Work and system logos|S:unreal_engine.svg
+upleveled|Work and system logos|S:upleveled.svg
+vim|Work and system logos|S:vim.svg
+visual-studio|Work and system logos|S:visual-studio.svg
+vivaldi|Work and system logos|S:vivaldi.svg
+vlt|Work and system logos|S:vlt-light.svg
+volta|Work and system logos|S:volta-dark.svg
+vscodium|Work and system logos|S:vscodium.svg
+warp|Work and system logos|S:warp.svg
+web-dev|Work and system logos|S:webdev.svg
+webkit|Work and system logos|S:webkit.svg
+yarn|Work and system logos|S:yarn.svg
+ygeeker|Work and system logos|S:ygeeker.svg
+zed|Work and system logos|S:zed-logo.svg
+zoom|Work and system logos|S:zoom.svg
