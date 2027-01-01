@@ -520,7 +520,6 @@ amp|Code logos|S:amp.svg
 ant-design|Code logos|S:ant-design-dark-theme.svg
 ark-ui|Code logos|S:ark-ui.svg
 astro|Code logos|S:astro-icon-light.svg
-reddit|Social and media logos|S:screenshot-075942
 affinity-photo|Work and system logos|S:affinity_photo.svg
 affinity-publisher|Work and system logos|S:affinity_publisher.svg
 ahrefs|Work and system logos|S:ahrefs.svg
