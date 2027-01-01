@@ -51,14 +51,17 @@
   }
   {
     const at = (a, r) => polar(12, 12.5, r, a).join(' ');
-    const out = `M${at(-126, 3.5)}` + [0, 1, 2, 3, 4].map(i => {
+    const flower = (inner, mid, notch) => `M${at(-126, inner)}` + [0, 1, 2, 3, 4].map(i => {
       const a = i * 72 - 90;
-      return `C${at(a - 40, 9)} ${at(a - 24, 11.75)} ${at(a - 10, 10.25)}L${at(a, 7.75)}L${at(a + 10, 10.25)}C${at(a + 24, 11.75)} ${at(a + 40, 9)} ${at(a + 36, 3.5)}`;
+      return `C${at(a - 40, 9)} ${at(a - 24, 11.75)} ${at(a - 10, 10.25)}L${at(a, notch)}L${at(a + 10, 10.25)}C${at(a + 24, 11.75)} ${at(a + 40, mid)} ${at(a + 36, inner)}`;
     }).join('') + 'Z';
+    const fine = flower(3.5, 9, 7.75), plump = flower(6, 10, 8.5);
+    const shape = (s, b) => b ? plump : fine;
     const tips = ring(5, 12, 12.5, 4.5, -90);
     nat('cherry-blossom', 'cherry blossom, sakura, japan, spring, flower, bloom, pink, hanami',
-      body(out, { holes: C(12, 12.5, 2.25) + holes(tips, .9), grow: .8 }),
-      { style: 'line', line: (s, b) => b ? '' : tips.map(p => L([12, 12.5], p)).join(''), tone: 2 }, { style: 'line', tone: 2, fill: (s, b) => b ? '' : holes(tips, 1) }, { tone: 2, fill: C(12, 12.5, 1.5) });
+      { line: shape, body: shape, solid: fine + C(12, 12.5, 2.25) + holes(tips, .9) }, { solid: fine, width: .8 },
+      { style: 'line', line: (s, b) => b ? '' : tips.map(p => L([12, 12.5], p)).join(''), tone: 2 }, { style: 'line', tone: 2, fill: (s, b) => b ? '' : holes(tips, 1) },
+      { tone: 2, fill: (s, b) => C(12, 12.5, b ? 2.25 : 1.5) });
   }
   {
     const ends = [[16.5, 5], [19.25, 6.25], [19, 3.25]];

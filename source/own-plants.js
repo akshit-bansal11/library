@@ -36,12 +36,10 @@
     nat('leaf-monstera', 'monstera, swiss cheese plant, tropical, leaf, houseplant, jungle, plant, decor',
       body(d, { holes: eyes, grow: .8 }), ln(eyes), ln('M12 6V20'), stem('M12 6V2', 2));
   }
-  {
-    const pairs = [[18.5, 7, 2.5], [13.75, 6.25, 2.5], [9, 4.75, 2]];
-    const leaflets = pairs.map(([y, w, t]) => blade(12, y, n(12 - w), y - 3, t * .75) + blade(12, y, n(12 + w), y - 3, t * .75)).join('');
-    nat('leaf-fern', 'fern, frond, leaf, forest, plant, botanical, nature, jungle',
-      body(leaflets + blade(12, 8, 12, 2.75, 1.5), { grow: .6 }), stem('M12 22V5', 1.5));
-  }
+  nat('leaf-fern', 'fern, frond, leaf, forest, plant, botanical, nature, jungle',
+    stem('M6 22Q8.5 9 19.5 2.5', 2, 1),
+    stem('M7.5 17Q6.5 13 2.5 12.5M9.5 12.75Q8.5 9 5 8M12 9Q11.5 5.5 8.5 4.5M15.25 5.75Q14.75 3.5 13 2.5', 2),
+    stem('M7.5 17Q10.5 14.5 14.5 16M9.5 12.75Q12.5 10.5 16.5 12M12 9Q15 7.5 18.5 9M15.25 5.75Q17.5 5 20 6.5', 2));
   nat('leaf-ginkgo', 'ginkgo, gingko, leaf, fan, japan, memory, tree, autumn',
     body('M12 16C8.5 15 4 13.5 2.25 10.5C4.25 5 8.5 3 10.75 4L12 8.5L13.25 4C15.5 3 19.75 5 21.75 10.5C20 13.5 15.5 15 12 16Z', { holes: 'M11.25 14.5L6 8.5L7 8L11.75 14ZM12.75 14.5L18 8.5L17 8L12.25 14Z' }),
     ln('M12 16L7 8.5M12 16L17 8.5'), stem('M12 15.5Q12 19.5 14.5 22', 2));
@@ -52,8 +50,10 @@
   nat('tree-pine', 'pine, fir, conifer, christmas tree, forest, evergreen, tree, spruce',
     body('M12 3L16.5 8.5H14.5L18.5 13.5H16.25L20 18.5H4L7.75 13.5H5.5L9.5 8.5H7.5Z', { grow: 1 }), stem('M12 19V22.25', 3));
   nat('tree-palm', 'palm tree, palm, beach, tropical, island, coconut tree, holiday, summer',
-    body('M13 7.5C10.5 4 5.5 4 3 8.25C7 7 10 7.5 13 7.5ZM13 7.5C13.5 3.5 17.5 2.25 21 4.5C18 4.5 15 6 13 7.5ZM13 7.5C8.5 7 4.5 10 4 15C6.5 11 10 8.75 13 7.5ZM13 7.5C17.5 6.5 20.75 9.5 20.75 14.5C19 11 16 8.75 13 7.5Z', { grow: 1 }),
-    stem('M13 8Q13.5 15.5 9.5 22M5 22H15', 2.25, 1), { tone: 2, fill: C(11.5, 10, 1.5) + C(14.75, 10.25, 1.5) });
+    stem('M13 7.5Q8.5 3.5 3 9.5M13 7.5Q8 8 6 14M13 7.5Q17.5 3.5 21.5 9M13 7.5Q17.5 8 18.5 14M13 7.5Q12.5 3.5 16.5 2', 2.25, 1),
+    body('M11.75 10H14.5C15 15 14 18.5 12.5 21.5H9C11 18 12.25 14 11.75 10Z', { tone: 2, grow: .6 }),
+    ln((s, b) => b ? '' : 'M12.25 13.5H14.25M11.75 16.5L14 17M10.5 19L13 19.75', 1), { tone: 2, fill: C(11, 10, 1.5) + C(15, 10.25, 1.5) },
+    stem('M4 21.75H20', 2, 1));
   nat('tree-bare', 'bare tree, dead tree, winter, leafless, branches, autumn, spooky, tree',
     stem('M12 9L8 5M8 5V2M8 5H4.5M12 9L16 4.5M16 4.5V2M16 4.5L19.5 4M10.5 14L6.5 11.5M6.5 11.5H3M13.5 12L17.5 10M17.5 10L21 10.75', 2, 1),
     body('M8.5 21.5C10 18 10 14 10 9L14 9C14 14 14 18 15.5 21.5Z', { tone: 2, grow: .5 }), stem('M7 21.75H17', 2));
@@ -65,9 +65,12 @@
     body(bumps([[13, 5], [16.5, 2.75], [20.5, 5.25], [19.5, 8.5], [14.5, 8.5]], .65), { grow: .8 }),
     stem('M12 17C15.5 14 9 13.5 8 9.5M12.5 13Q16.5 12 17 8.5', 2),
     body('M4 17H20L18.25 20.75H5.75Z', { grow: .8 }), stem('M7 21V22.25M17 21V22.25', 2, 1));
-  nat('bush', 'bush, shrub, plant, garden, hedge, landscaping, nature, foliage',
-    body(bumps([[3.5, 18], [4.75, 11.5], [9, 7], [15, 7], [19.25, 11.5], [20.5, 18]], .6), { holes: holes([[8.5, 12.5], [15.5, 11.75], [12, 15]], 1.1), grow: .8 }),
-    dots([[8.5, 12.5], [15.5, 11.75], [12, 15]], 1), stem('M2 19.75H22', 2));
+  {
+    const shape = 'M4.5 20C1.5 19.5 1 14.5 4.75 13.25C3.25 9.5 7 6.5 9.5 8.25C10 3.5 16 3.5 16.5 8.75C19.5 7.5 22 11 19.75 13.5C23 14.5 22.5 19.5 19.5 20Z';
+    const marks = [bend([7, 15], [9, 12], [11, 15]), bend([12.5, 11.5], [14.5, 8.5], [16.5, 11.5]), bend([13, 17], [15, 14], [17, 17])];
+    nat('bush', 'bush, shrub, plant, garden, hedge, landscaping, nature, foliage',
+      carved(shape, marks), stem('M2 20.75H22', 2, 1));
+  }
   {
     const top = 'M2.5 20.5V10C2.5 8 4.5 7.5 5.5 8.5C6 6.5 9 6.5 9.5 8.5C10 6 14 6 14.5 8.5C15 6.5 18 6.5 18.5 8.5C19.5 7.5 21.5 8 21.5 10V20.5Z';
     const marks = [[6.5, 12.5], [12, 11.5], [17.5, 12.5], [9.25, 16], [14.75, 16]];
