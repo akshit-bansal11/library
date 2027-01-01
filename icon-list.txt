@@ -514,3 +514,7 @@ hacker-news|Social and media logos|S:screenshot-075942|The arms of the Y open wi
 peerlist|Social and media logos|S:screenshot-075942|The ring pulses inside the badge and the P pops in answer
 uneed|Social and media logos|S:screenshot-075942|The u dips like a cup and springs back, tossing the sparks off its rim
 reddit|Social and media logos|S:screenshot-075942|The antenna wags, the eyes blink and the ears perk up
+angular|Code logos|S:https://svgl.app/library/angular.svg|The wings close in around the A and the bottom point clicks up to lock the shield
+bluesky|Social and media logos|S:https://svgl.app/library/bluesky.svg|The two wings flap inward together and glide back open like a butterfly
+1password|Work and system logos|S:https://svgl.app/library/1password-light.svg|The keyhole turns in the lock with a click and turns back to rest
+android|Work and system logos|S:https://svgl.app/library/android-icon.svg|The antennae wag as the eyes blink
