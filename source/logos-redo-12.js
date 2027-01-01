@@ -17,8 +17,11 @@
   const eye = 'M19.82 6.8A.25.25 0 1 0 20.32 6.8A.25.25 0 1 0 19.82 6.8Z';
   const muzzle = 'M8.58 14.05C11.51 14.64 13.01 14.09 13.88 13.42C13.65 13.12 13.25 12.8 13.25 12.8C14.28 13.08 14.64 13.55 14.68 14.89C14.47 14.37 14.08 14.17 14.02 13.96C13.24 15.05 11.28 15 8.58 14.05Z';
   icon({ name: 'mariadb', src: 'own', keys: 'mariadb, seal, database, sea lion, animal, dolphin, brand', parts: [
-    { line: body, body: body, solid: body },
-    { line: (s, b) => b ? '' : muzzle, fill: (s, b) => b ? muzzle : '', body: muzzle, solid: muzzle, tone: 2 },
-    { line: (s, b) => b ? '' : eye, fill: (s, b) => b ? eye : '', body: eye, solid: eye, tone: 2 }
+    { line: body, body: body },
+    { style: 'solid', tones: ['duotone'], solid: body },
+    { style: 'solid', tones: ['normal'], solid: body + muzzle + eye },
+    { line: (s, b) => b ? '' : muzzle, fill: (s, b) => b ? muzzle : '', body: muzzle, tone: 2 },
+    { line: (s, b) => b ? '' : eye, fill: (s, b) => b ? eye : '', body: eye, tone: 2 },
+    { style: 'solid', tones: ['duotone'], solid: muzzle + eye, tone: 2 }
   ] });
 }
