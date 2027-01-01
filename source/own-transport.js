@@ -6,9 +6,11 @@
   const veh = (pts, { xs = [7, 17], y = 17, r = 2, rad = 1.5, holes = [], tone = 1 } = {}) => {
     const out = R => sharp => P(pts, sharp ? 0 : rad, false) +
       [...xs].reverse().map(x => `L${n(x + R)} ${y}A${R} ${R} 0 0 0 ${n(x - R)} ${y}`).join('') + 'Z';
-    const line = (sharp, bold) => out(bold ? r + 2.5 : r + 1.75)(sharp);
+    /* In bold the arches would close up the body: it ends flat above the wheels instead. */
+    const flat = sharp => P(pts.map(([x, y], i) => i === 0 || i === pts.length - 1 ? [x, 15] : [x, y]), sharp ? 0 : rad);
+    const line = (sharp, bold) => bold ? flat(sharp) : out(r + 1.75)(sharp);
     return [{ line, body: line, solid: join(out(r + 2.25), ...holes), tone }, { solid: out(r + 2.25), width: 1.5, tone },
-      xs.map(x => ({ line: (sharp, bold) => C(x, y, bold ? r - .5 : r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
+      xs.map(x => ({ line: (sharp, bold) => C(x, bold ? 18.75 : y, bold ? 1.75 : r), solid: C(x, y, r + .75) + C(x, y, .9), tone: 2 }))];
   };
   /* The saloon that car, taxi and police car share. */
   const saloon = (...more) => veh([[2.25, 17], [2.25, 11.75], [5.5, 10.5], [8.25, 6], [15, 6], [18.25, 10.5], [21.75, 12.25], [21.75, 17]],
@@ -80,7 +82,7 @@
 
   add('bicycle', 'bicycle, bike, cycle, ride, pedal, cycling, two wheeler',
     [6, 18].map(x => {
-      const r = (sharp, bold) => C(x, 16, bold ? 3.25 : 3.75);
+      const r = (sharp, bold) => C(bold ? x + (x < 12 ? -.5 : .5) : x, 16, bold ? 3 : 3.75);
       return [{ line: r, body: r, solid: C(x, 16, 4.65) + C(x, 16, 2.85) }, { fill: (sharp, bold) => bold ? '' : C(x, 16, .9), tone: 1 }];
     }),
     S((sharp, bold) => bold ? 'M6 16L9 10H15.5L11.5 16H6M18 16L14.5 5.5H17M7.5 6.5H10.5M9 6.5V10' : 'M6 16L9 9.5L11.25 16ZM9 9.5H15.25L11.25 16M18 16L14.5 5.75H16.75M7.25 8.25H10.75M9 9.5L8.75 8.25', 2, 1.7));

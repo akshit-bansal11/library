@@ -74,8 +74,8 @@
   const chin = (y = 9) => `M8 ${y}H16V10.5C16 13 14.25 14.75 12 14.75S8 13 8 10.5Z`;
   const chinS = (y = 9) => `M7.25 ${y - .5}H16.75V10.5C16.75 13.5 14.75 15.5 12 15.5S7.25 13.5 7.25 10.5Z`;
   const shoulders = dome(12, 16.25, 8.75, 21.5), shouldersS = dome(12, 15.75, 9.5, 22);
-  const trade = (name, keys, hat, hatS, marks = [], extra = [], y = 9) => add(name, keys,
-    shape(chin(y), chinS(y)), marked(shoulders, shouldersS, ...marks), hat && strong(hat, hatS), extra);
+  const trade = (name, keys, hat, hatS, marks = [], extra = [], y = 9, face = '') => add(name, keys,
+    shape(chin(y), join(chinS(y), face)), marked(shoulders, shouldersS, ...marks), hat && strong(hat, hatS), extra);
   const cross = (x, y, a, w) => `M${x - w} ${y - a}H${x + w}V${y - w}H${x + a}V${y + w}H${x + w}V${y + a}H${x - w}V${y + w}H${x - a}V${y - w}H${x - w}Z`;
   trade('doctor', 'doctor, physician, medical, health, stethoscope, hospital', null, null,
     [stroke([[8, 16.5], [8, 18.75], [9.75, 20.25], [11.5, 18.75], [11.5, 16.5]], 1.3), spot(16, 19, 1.6)],

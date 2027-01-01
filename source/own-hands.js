@@ -39,7 +39,7 @@
     hull += end;
     const crease = out ? [] : qp([lead.base[0][0], 12.75], [15.5, 13], [13.5, 15.5], 8).concat(qp([13.5, 15.5], [11.5, 17], [8.75, 16.5], 6).slice(1)).map(p => m(...p));
     const thumb = out ? band([[7.75, 17], [4.75, 14.5]].map(p => m(...p)), 3.2)
-      : band([[lead.base[0][0] + 1, 14.5], [12.5, 14.5]].map(p => m(...p)), 2.6);
+      : path(crease.concat([[7.2, 18], [5.75, 16], [lead.base[0][0], 14]].map(p => m(...p)))) + 'Z';
     return { d, hull, seams: seams.map(([a, b]) => [m(...a), m(...b)]), crease, thumb };
   };
   /* The parts of a hand: outline and seams in line styles; in solid the same, grown a little, with the seams cut; in duo the thumb is strong. */
@@ -88,7 +88,7 @@
     const seams = [[f[0].base[1], f[0].seam(7)], [f[1].base[1], f[1].seam(5)]];
     add('hand-ok', 'hand, ok, okay, perfect, agree, good, gesture',
       { line: d, body: palm, tone: 1 }, seams.map(s => ({ line: path(s), tone: 2 })),
-      { line: ring + hole, body: ring + hole, tone: 2 },
+      { line: (s, b) => b ? C(7, 12.5, 3.4) : ring + hole, body: ring + hole, tone: 2 },
       { style: 'solid', tone: 1, solid: join(palm, ...seams.map(s => band(s, .8))) },
       { style: 'solid', tone: 1, solid: palm, width: 1.25, tones: ['normal'] },
       { style: 'solid', tone: 2, solid: ring + hole });
