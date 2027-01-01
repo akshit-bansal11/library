@@ -14,7 +14,7 @@ Animation and its `data-animate` switch were removed on 2027-01-01, as was the `
 
 Double click `icons/index.html`. It opens in the browser and needs no server.
 
-- The gallery shows every icon, grouped by category. The list on the left filters it: all, general, brand, my logos, or one category. On a narrow window the list is the `Show` menu.
+- The gallery shows every icon, grouped by category. The `Icons` tab holds the general icons and the `Brands` tab holds the logos. The list on the left filters the open tab: all, my logos, or one category. On a narrow window the list is the `Show` menu.
 - Search by name or keyword. `/` jumps to the search field and `Escape` clears it.
 - `Weight`, `Corners` and `Tone` change the style of the whole gallery.
 - The arrow keys move between tiles.

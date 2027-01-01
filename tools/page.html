@@ -75,6 +75,9 @@ header h1{min-width:200px}
 .seg input:checked+span{background:var(--ink);color:var(--ground)}
 .seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 
+#tabs{display:flex;flex:none;border:1px solid var(--border);border-radius:var(--r-control);padding:2px;gap:2px}
+#tabs button{flex:1;min-height:calc(var(--hit) - 6px);padding:0 var(--s3);border:0;border-radius:calc(var(--r-control) - 2px);background:none;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
+#tabs button[aria-selected=true]{background:var(--ink);color:var(--ground)}
 #app{flex:1;min-height:0;display:flex;position:relative}
 #side{flex:none;width:232px;overflow-y:auto;padding:var(--s4) var(--s3);border-right:1px solid var(--line)}
 #side h2{font-size:var(--t-small);color:var(--muted);padding:0 var(--s2);margin:0 0 var(--s1)}
@@ -190,7 +193,7 @@ input[type=color]{width:var(--hit);height:var(--hit);padding:var(--s1);backgroun
 #showlab{display:flex}
 #gallery,#tools{padding-left:var(--s4);padding-right:var(--s4)}
 header h1{min-width:0}
-.seg label span{min-height:var(--hit)}
+.seg label span,#tabs button{min-height:var(--hit)}
 #styles{grid-template-columns:repeat(4,44px)}
 #styles>span:not(.h){display:none}
 #styles button{width:44px;height:44px}
@@ -225,13 +228,14 @@ tr.cat span{left:var(--s4)}
 <a class="skip" href="#main">Skip to icons</a>
 <header>
 <h1>Library</h1>
+<div id="tabs" role="tablist" aria-label="Collection"><button type="button" role="tab" id="tab-icons" data-tab="icons" aria-controls="main">Icons <span></span></button><button type="button" role="tab" id="tab-brands" data-tab="brands" aria-controls="main">Brands <span></span></button></div>
 <div id="search"><span class="ico" data-ico="search" aria-hidden="true"></span><input id="q" type="search" placeholder="arrow, github, battery" aria-label="Search icons by name or keyword" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
 <fieldset class="seg" id="viewseg"><legend class="sr">View</legend><span class="opts"><label><input type="radio" name="view" value="gallery" checked><span>Gallery</span></label><label><input type="radio" name="view" value="table"><span>Table</span></label></span></fieldset>
 <button id="theme" class="btn icon" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme"></button>
 </header>
 <div id="app">
 <nav id="side" aria-label="Filter icons"><h2>Show</h2><div id="types"></div><h2>Categories</h2><div id="cats"></div><button class="btn" id="lic" type="button" popovertarget="licence">Licence</button></nav>
-<main id="main" tabindex="-1">
+<main id="main" role="tabpanel" tabindex="-1">
 <div id="scroll">
 <div id="tools">
 <label id="showlab">Show <select id="show"></select></label>
@@ -292,14 +296,20 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 const tbody = document.querySelector('tbody'), wrap = document.querySelector('.wrap'), gallery = $('gallery'), panel = $('panel');
 const narrow = matchMedia('(max-width:1099px)'), tiny = matchMedia('(max-width:599px)');
 /* The one state: what is shown, how it is drawn, which icon is chosen. */
-const S = { view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', icon: null };
+const S = { tab: 'icons', view: 'gallery', filter: 'all', q: '', weight: 'line', corners: 'rounded', tone: 'normal', color: 'auto', accent: '', icon: null };
 const variant = () => VARIANTS.findIndex(([w, c, t]) => w[0] === S.weight && c === S.corners && t === S.tone);
 const colours = () => ({ main: S.color === 'custom' ? $('mainc').value : null, accent: (S.accent === 'custom' ? $('accentc').value : S.accent) || null });
 const words = v => `${v[0][0]} ${v[1]} ${TONES.find(t => t[0] === v[2])[1].toLowerCase()}`;
 
 /* Brand marks are worked out from the category, never flagged per icon. */
 const kindOf = category => category === 'My project logos' ? 'mine' : category.endsWith(' logos') ? 'brand' : 'general';
-const TYPES = [['all', 'All'], ['general', 'General'], ['brand', 'Brand'], ['mine', 'My logos']];
+const TYPES = [['all', 'All'], ['mine', 'My logos']];
+/* Two tabs: general icons, and logos (brands and the owner's own). */
+const tabOfKind = kind => kind === 'general' ? 'icons' : 'brands';
+const tabOf = i => tabOfKind(kindOf(CAT[i]));
+const inTab = i => tabOf(i) === S.tab;
+const filterTab = f => f === 'all' ? null : f === 'mine' ? 'brands' : tabOfKind(kindOf(f.slice(2)));
+const shows = f => !filterTab(f) || filterTab(f) === S.tab;
 
 /* Order: categories as they first appear in LIST (icon-list.txt), icons as listed. Icons not drawn yet are left out. */
 const byName = new Map(ICONS.map((ic, i) => [ic.name, i]));
@@ -310,7 +320,7 @@ for (const [name, category] of LIST) {
 }
 const ORDERED = [...GROUPS.values()].flat();
 const isBrand = i => kindOf(CAT[i]) === 'brand';
-const inFilter = (i, f) => f === 'all' || (f.startsWith('c:') ? CAT[i] === f.slice(2) : kindOf(CAT[i]) === f);
+const inFilter = (i, f) => inTab(i) && (f === 'all' || (f.startsWith('c:') ? CAT[i] === f.slice(2) : kindOf(CAT[i]) === f));
 const matches = i => (ICONS[i].name + ', ' + ICONS[i].keys).toLowerCase().includes(S.q);
 const filterName = f => f.startsWith('c:') ? f.slice(2) : TYPES.find(t => t[0] === f)[1];
 const pill = i => isBrand(i) ? ' <span class="pill">Brand</span>' : '';
@@ -332,9 +342,20 @@ function counts() {
     const n = hits.filter(i => inFilter(i, b.dataset.f)).length;
     b.lastElementChild.textContent = n;
     b.classList.toggle('none', !n);
+    b.hidden = !shows(b.dataset.f);
     b.setAttribute('aria-pressed', b.dataset.f === S.filter);
   }
-  for (const o of $('show').options) o.textContent = `${filterName(o.value)} (${hits.filter(i => inFilter(i, o.value)).length})`;
+  for (const o of $('show').options) {
+    o.textContent = `${filterName(o.value)} (${hits.filter(i => inFilter(i, o.value)).length})`;
+    o.hidden = o.disabled = !shows(o.value);
+  }
+  for (const t of all$('[role=tab]')) {
+    const on = t.dataset.tab === S.tab;
+    t.lastElementChild.textContent = hits.filter(i => tabOf(i) === t.dataset.tab).length;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    if (on) $('main').setAttribute('aria-labelledby', t.id);
+  }
   $('show').value = S.filter;
 }
 
@@ -429,16 +450,29 @@ function render() {
   wrap.hidden = !table || !found;
   $('empty').hidden = !!found;
   if (!found) {
-    const everywhere = ORDERED.filter(matches).length, elsewhere = S.filter !== 'all' && everywhere > 0;
-    $('empty').firstElementChild.textContent = elsewhere ? `No match in ${filterName(S.filter)}. ${everywhere} in all icons.` : `No icon matches “${$('q').value.trim()}”.`;
+    const everywhere = ORDERED.filter(i => matches(i) && inTab(i)).length, elsewhere = S.filter !== 'all' && everywhere > 0;
+    $('empty').firstElementChild.textContent = elsewhere ? `No match in ${filterName(S.filter)}. ${everywhere} in all ${S.tab}.` : `No icon matches “${$('q').value.trim()}”.`;
     $('showall').textContent = `Show all ${everywhere}`;
     $('showall').hidden = !elsewhere;
     $('clear').hidden = elsewhere;
   }
-  if (S.q) $('live').textContent = found ? `${found} of ${ORDERED.length} icons` : 'No icon matches';
+  if (S.q) $('live').textContent = found ? `${found} of ${ORDERED.filter(inTab).length} ${S.tab}` : 'No icon matches';
   $('scroll').scrollTop = 0; wrap.scrollTop = 0;
 }
 function setFilter(f) { S.filter = f; render(); }
+function setTab(tab) {
+  if (tab === S.tab) return;
+  S.tab = tab;
+  if (!shows(S.filter)) S.filter = 'all';
+  if (S.icon !== null && !inTab(S.icon)) S.icon = null;
+  closePanel(false); render(); layout();
+}
+for (const t of all$('[role=tab]')) t.addEventListener('click', () => setTab(t.dataset.tab));
+$('tabs').addEventListener('keydown', e => {
+  const to = { ArrowLeft: S.tab === 'icons' ? 'brands' : 'icons', ArrowRight: S.tab === 'icons' ? 'brands' : 'icons', Home: 'icons', End: 'brands' }[e.key];
+  if (!to) return;
+  e.preventDefault(); setTab(to); $('tab-' + to).focus();
+});
 for (const b of all$('.nav')) b.addEventListener('click', () => setFilter(b.dataset.f));
 $('show').addEventListener('change', () => setFilter($('show').value));
 function search(value) { $('q').value = value; S.q = value.trim().toLowerCase(); render(); }
@@ -587,16 +621,16 @@ document.addEventListener('keydown', e => {
 function layout() {
   const header = document.querySelector('header'), h1 = header.querySelector('h1');
   if (tiny.matches) {
-    header.append(h1, $('theme'), $('search'));
+    header.append(h1, $('theme'), $('tabs'), $('search'));
     $('tools').prepend($('showlab'), $('viewseg'));
   } else {
-    header.append(h1, $('search'), $('viewseg'), $('theme'));
+    header.append(h1, $('tabs'), $('search'), $('viewseg'), $('theme'));
     $('tools').prepend($('showlab'));
   }
   if (narrow.matches) $('scroll').append($('lic')); else $('side').append($('lic'));
   closePanel(false);
   if (!narrow.matches && S.view === 'gallery') {
-    if (S.icon === null) select(ORDERED.find(i => matches(i) && inFilter(i, S.filter)) ?? ORDERED[0]);
+    if (S.icon === null) select(ORDERED.find(i => matches(i) && inFilter(i, S.filter)) ?? ORDERED.find(inTab));
     openPanel(null);
   }
 }
@@ -606,6 +640,7 @@ tiny.addEventListener('change', layout);
 const params = new URLSearchParams(location.search);
 theme(params.has('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
 if (params.get('view') === 'table') S.view = 'table';
+if (params.get('tab') === 'brands' || byName.has(params.get('icon')) && tabOf(byName.get(params.get('icon'))) === 'brands') S.tab = 'brands';
 sync();
 render();
 layout();
@@ -622,7 +657,7 @@ if (params.has('export')) {
   out.textContent = JSON.stringify({
     icons: ICONS.map(ic => [ic.name, ic.keys, VARIANTS.map(([w, c, t]) =>
       [`${w[0]}-${c}-${short[t]}`, svg(ic, w, c, t)])]),
-    rows: iconRows().map(tr => ICONS[tr.dataset.i].name)
+    rows: ['icons', 'brands'].flatMap(tab => { setTab(tab); return iconRows().map(tr => ICONS[tr.dataset.i].name); })
   });
   document.body.append(out);
 }
@@ -642,7 +677,7 @@ function measure() {
   if (document.documentElement.scrollWidth > w || document.body.scrollWidth > w) fails.push(`sideways scroll ${document.body.scrollWidth}`);
   for (const e of all$('header, #scroll, #tools, #side, .pbody, .phead, .pfoot'))
     if (seen(e) && e.scrollWidth > e.clientWidth + 1) fails.push(`${name(e)} is wider than its box: ${e.scrollWidth} of ${e.clientWidth}`);
-  for (const e of all$('.nm, .pill, .phead h2, .btn, .seg label span, .nav span, h1'))
+  for (const e of all$('.nm, .pill, .phead h2, .btn, .seg label span, .nav span, #tabs button, h1'))
     if (seen(e) && (e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 2 && e.clientHeight)) fails.push('cut off ' + name(e));
   for (const t of tiles()) {
     if (!seen(t)) continue;
@@ -705,7 +740,7 @@ async function selftest(only) {
   const fire = (el, value, type = 'input') => { el.value = value; el.dispatchEvent(new Event(type, { bubbles: true })); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const parses = s => !new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror') && !/=>|NaN|undefined|\[object/.test(s);
-  const total = ICONS.length * VARIANTS.length;
+  const total = (COUNTS.general) * VARIANTS.length;
   check(!only || SUBJECT.length === wanted.length, 'unknown icon in ' + only);
   check(ORDERED.length === ICONS.length, 'not in icon-list.txt: ' + ICONS.filter((ic, i) => !ORDERED.includes(i)).map(ic => ic.name));
 
@@ -726,34 +761,50 @@ async function selftest(only) {
   const art = svgText => { const e = document.createElement('span'); e.innerHTML = svgText; return e.innerHTML; };
   const names_ = list => list.map(e => ICONS[e.dataset.i].name).sort().join();
 
-  check(tiles().length === ICONS.length && ICONS.length === COUNTS.all, `tiles ${tiles().length}, listed ${COUNTS.all}`);
+  const inOpen = () => ORDERED.filter(inTab);
+  const filtersHere = () => FILTERS.filter(shows);
+  check(ICONS.length === COUNTS.all && tiles().length === COUNTS.general && iconRows().length === COUNTS.general, `icons tab ${tiles().length}, listed ${COUNTS.general}`);
+  check(!tiles().some(t => t.querySelector('.pill')), 'brand in the icons tab');
+  check(count('all') === COUNTS.general, 'icons count');
+  for (const f of filtersHere()) {
+    click(nav(f));
+    check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);
+  }
+  click(nav('all'));
+  key($('tab-icons'), 'ArrowRight');
+  check(S.tab === 'brands' && document.activeElement === $('tab-brands') && $('tab-brands').getAttribute('aria-selected') === 'true' && $('tab-icons').tabIndex === -1, 'tab arrow key');
+  check(tiles().length === COUNTS.brand + COUNTS.mine && iconRows().length === tiles().length, `brands tab ${tiles().length}`);
   const brandTiles = tiles().filter(t => t.querySelector('.pill')), brandRows = iconRows().filter(t => t.querySelector('.pill'));
   check(brandTiles.length === COUNTS.brand && brandRows.length === COUNTS.brand && names_(brandTiles) === names_(brandRows), `brand ${brandTiles.length} tiles, ${brandRows.length} rows`);
   const branded = n => !!tileOf(byName.get(n)).querySelector('.pill');
-  check(branded('github') && !branded('database') && !branded('edgepad'), 'which are brand');
+  check(branded('github') && !branded('edgepad'), 'which are brand');
   check(tileOf(byName.get('github')).getAttribute('aria-label') === 'github, brand', 'brand accessible name');
-  check(['general', 'brand', 'mine', 'all'].every(f => count(f) === COUNTS[f]), 'type counts');
-  for (const f of FILTERS) {
+  check(count('mine') === COUNTS.mine && count('all') === COUNTS.brand + COUNTS.mine, 'brand counts');
+  for (const f of filtersHere()) {
     click(nav(f));
     check(tiles().length === count(f) && iconRows().length === count(f), `filter ${f}: ${tiles().length} of ${count(f)}`);
   }
   click(nav('all'));
   select(byName.get('github'));
   check(!$('bnote').hidden && !$('pbrand').hidden, 'panel brand note');
+  search('camera');
+  check(+$('tab-icons').lastElementChild.textContent > 0, 'hits in the other tab are counted');
+  search('');
+  click($('tab-icons'));
   select(byName.get('database'));
   check($('bnote').hidden && $('pbrand').hidden, 'panel general');
 
   const rows = () => iconRows().map(t => ICONS[t.dataset.i].name).join();
   const shown = () => tiles().map(t => ICONS[t.dataset.i].name).join();
   search('podcast'); check(rows() === shown() && shown().split(',').includes('microphone') && count('all') === shown().split(',').length && count('all') < 20, 'search: ' + shown());
-  search('');        check(rows() === ORDERED.map(i => ICONS[i].name).join(), 'search reset');
+  search('');        check(rows() === inOpen().map(i => ICONS[i].name).join(), 'search reset');
   search('zzzz');
   check(!$('empty').hidden && gallery.hidden && !tiles().length && $('empty').firstElementChild.textContent === 'No icon matches “zzzz”.', 'empty state');
-  click($('clear')); check($('empty').hidden && tiles().length === ORDERED.length, 'clear');
-  click(nav('c:Weather and time')); search('github');
+  click($('clear')); check($('empty').hidden && tiles().length === inOpen().length, 'clear');
+  click(nav('c:Weather and time')); search('camera');
   check(/^No match in Weather and time\. \d+ in all icons\.$/.test($('empty').firstElementChild.textContent) && !$('showall').hidden, 'empty in filter: ' + $('empty').firstElementChild.textContent);
   click($('showall')); check(S.filter === 'all' && tiles().length > 0, 'show all');
-  $('q').focus(); key($('q'), 'Escape'); check($('q').value === '' && tiles().length === ORDERED.length, 'Escape clears search');
+  $('q').focus(); key($('q'), 'Escape'); check($('q').value === '' && tiles().length === inOpen().length, 'Escape clears search');
 
   /* one Tab stop, arrows by the real grid */
   const stops = () => gallery.querySelectorAll('.tile[tabindex="0"]').length;
