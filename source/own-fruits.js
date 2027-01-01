@@ -2,9 +2,10 @@
 function nat(name, keys, ...parts) {
   /* Drawings whose stroke reaches past the grid: their paths are scaled down a little about the centre. */
   const tight = ('coconut dragon-fruit durian mango melon pineapple pomegranate strawberry watermelon-slice bouquet hibiscus lavender lily lotus orchid petal poppy rose tulip ' +
-    'artichoke asparagus beetroot broccoli carrot celery garlic leek lettuce okra onion radish spinach spring-onion turnip zucchini').split(' ');
+    'artichoke asparagus beetroot broccoli carrot celery garlic leek lettuce okra onion radish spinach spring-onion turnip zucchini bush grass tree-palm').split(' ');
+  const k = 'bouquet cherry-blossom dragon-fruit pineapple pomegranate beetroot'.split(' ').includes(name) ? .88 : tight.includes(name) ? .92 : 1;
   const flat = parts.flat(Infinity);
-  icon({ name, src: 'own', keys, parts: tight.includes(name) ? flat.map(p => shrunk(p, .92)) : flat });
+  icon({ name, src: 'own', keys, parts: k < 1 ? flat.map(p => shrunk(p, k)) : flat });
 }
 function shrunk(part, k) {
   const ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
@@ -210,11 +211,9 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       body(C(12, 12, 9.5), { holes: E(12, 12, 2.75, 2.25) + holes(seeds, .95) }), ln(E(12, 12, 2.75, 2.25)), dots(seeds, .85));
   }
   {
-    const eyes = [[14.5, 5.25], [18.25, 5.75], [17.25, 9.25]];
+    const husk = ring(26, 12, 12, 1, -90).map(([x, y], i) => { const r = i % 2 ? 9 : 10.25; return [n(12 + (x - 12) * r), n(12 + (y - 12) * r)]; });
     nat('coconut', 'coconut, half, tropical, palm, fruit, shell, milk, beach',
-      body(C(8.75, 15.25, 6.75), { holes: C(8.75, 15.25, 4.75) + C(8.75, 15.25, 2.25), grow: .8 }), ln(C(8.75, 15.25, 4)),
-      body('M10.5 7.75C10 4.25 12.5 1.75 16 1.75C19.75 1.75 22 4.5 22 8C22 11.75 19.75 14 16.75 14.25C16.5 10.75 14 8.25 10.5 7.75Z', { holes: holes(eyes, 1.1), tone: 2, grow: .6 }),
-      dots(eyes, 1));
+      body(P(husk), { holes: C(12, 12, 6.75) + C(12, 12, 3), grow: .6 }), ln(C(12, 12, 6.5)), body(C(12, 12, 2.75), { tone: 2, grow: 0 }));
   }
   {
     const stripes = 'M12 6C9.5 9 14.5 12 12 15C9.75 17.5 13 19 12 20.5M7 7.5C4.25 10 8 12.5 6 15C5 16.5 6 18 6.75 18.5M17 7.5C19.75 10 16 12.5 18 15C19 16.5 18 18 17.25 18.5';
@@ -252,7 +251,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     const one = (x, y, deg, tone) => {
       const d = E(x, y, 4.25, 7.25, deg), w = rot(`M${x - 1.5} ${y - 3}Q${x} ${y - 1} ${x - 1} ${y + 1}M${x + 1.5} ${y - .5}Q${x} ${y + 1.5} ${x + 1} ${y + 3.5}`, deg, x, y);
       const h = rot(`M${x - 2} ${y - 3}Q${x + .75} ${y - 1} ${x - .5} ${y + 1.25}Q${x - .5} ${y - 1} ${x - 2} ${y - 3}ZM${x + 2} ${y - .5}Q${x - .75} ${y + 1.5} ${x + .5} ${y + 3.75}Q${x + .5} ${y + 1.5} ${x + 2} ${y - .5}Z`, deg, x, y);
-      return [body(d, { holes: h, tone, grow: .8 }), ln(w)];
+      return [body(d, { holes: h, tone, grow: .8 }), ln(w), stem(rot(`M${x} ${y - 7}L${x} ${y - 9}`, deg, x, y), 2.5)];
     };
     nat('date', 'date, dates, dried fruit, palm, ramadan, sweet, iftar, food',
       one(7.5, 13.5, -18, 1), one(16.5, 12, 22, 2));

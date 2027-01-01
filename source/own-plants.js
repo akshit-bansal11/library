@@ -55,8 +55,8 @@
     body('M13 7.5C10.5 4 5.5 4 3 8.25C7 7 10 7.5 13 7.5ZM13 7.5C13.5 3.5 17.5 2.25 21 4.5C18 4.5 15 6 13 7.5ZM13 7.5C8.5 7 4.5 10 4 15C6.5 11 10 8.75 13 7.5ZM13 7.5C17.5 6.5 20.75 9.5 20.75 14.5C19 11 16 8.75 13 7.5Z', { grow: 1 }),
     stem('M13 8Q13.5 15.5 9.5 22M5 22H15', 2.25, 1), { tone: 2, fill: C(11.5, 10, 1.5) + C(14.75, 10.25, 1.5) });
   nat('tree-bare', 'bare tree, dead tree, winter, leafless, branches, autumn, spooky, tree',
-    stem('M12 22V9M12 9L8 5M8 5V2M8 5H4.5M12 9L16 4.5M16 4.5V2M16 4.5L19.5 4M12 15L6.5 11.5M6.5 11.5H3M12 13L17.5 10M17.5 10L21 10.75', 2, 1),
-    body('M9.75 21.5C10.75 18 10.75 13 10.75 9H13.25C13.25 13 13.25 18 14.25 21.5Z', { tone: 2, grow: .5 }), stem('M7 21.75H17', 2));
+    stem('M12 9L8 5M8 5V2M8 5H4.5M12 9L16 4.5M16 4.5V2M16 4.5L19.5 4M12 15L6.5 11.5M6.5 11.5H3M12 13L17.5 10M17.5 10L21 10.75', 2, 1),
+    body('M8.5 21.5C10 18 10 14 10 9L14 9C14 14 14 18 15.5 21.5Z', { tone: 2, grow: .5 }), stem('M7 21.75H17', 2));
   nat('tree-willow', 'willow, weeping willow, tree, drooping, river, garden, nature, calm',
     body('M2.5 13C2 6.5 6.5 2.25 12 2.25C17.5 2.25 22 6.5 21.5 13C20 11.5 18.5 10 18 9C18 12 17.25 14.5 16 16C16 13.5 15.25 11.5 14.5 10.5C13.5 11.25 10.5 11.25 9.5 10.5C8.75 11.5 8 13.5 8 16C6.75 14.5 6 12 6 9C5.5 10 4 11.5 2.5 13Z', { grow: .8 }),
     stem('M12 11V22M8.5 22H15.5', 2.25));
@@ -173,9 +173,9 @@
     body('M12 17C12 13.5 14 11.5 16.75 11.5C19.5 11.5 21.5 13.5 21.5 17Z', { tone: 2, grow: .8 }), body(box(16, 17, 18.5, 21.5, 1), { tone: 2, grow: .8 }),
     stem('M3 21.5H21', 1.5, 1));
   {
-    const rays = ring(9, 10, 9, 7, -90);
+    const rays = ring(7, 10, 9, 7.25, -90);
     nat('dandelion', 'dandelion, seed head, blow, wish, wind, weed, flower, spring',
-      stem(rays.map(p => L([10, 9], p)).join(''), 1, 1), body(C(10, 9, 2.75), { tone: 2, grow: .5 }), { tone: 2, fill: rays.map(([x, y]) => C(x, y, 1.15)).join('') },
+      stem(rays.map(p => L([10, 9], p)).join(''), 1, 1), body(C(10, 9, 3.25), { tone: 2, grow: .5 }), { tone: 2, fill: rays.map(([x, y]) => C(x, y, 1.15)).join('') },
       stem('M10 11Q10.5 17 12.75 21.5', 2), { fill: C(19.5, 5, 1.15) + C(20.5, 11.5, 1.15), tone: 2 });
   }
 }
