@@ -165,7 +165,7 @@
       'cooling, ventilator, air, blades, cooler, breeze, airflow, spin', 1400, [
         { move: 'spin', parts: [
           ...[0, 1, 2].map(k => ({ line: blade(k), body: blade(k) + 'Z', solid: blade(k) + 'Z' })),
-          { tone: 2, line: C(12, 12, 3), solid: C(12, 12, 3), solidTone: 2 }
+          { tone: 2, line: C(12, 12, 3), solid: C(12, 12, 2), solidTone: 2 }
         ] }
       ], { spin: [[0, {}, 'in'], [450, { r: 270 }, 'linear'], [750, { r: 720 }, 'out'], [1399, { r: 1080 }], [1400, {}]] });
   }
