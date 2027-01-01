@@ -1269,3 +1269,46 @@ hands-heart|Faces and hands|O
 hand-hold|Faces and hands|O
 muscle|Faces and hands|O
 writing-hand|Faces and hands|O
+user-plus|People|O
+user-minus|People|O
+user-check|People|O
+user-x|People|O
+user-circle|People|O
+users|People|O
+users-three|People|O
+family|People|O
+baby|People|O
+child|People|O
+man|People|O
+woman|People|O
+elder|People|O
+couple|People|O
+pregnant|People|O
+walk|People|O
+run|People|O
+sit|People|O
+stand|People|O
+dance|People|O
+wheelchair|People|O
+blind|People|O
+deaf|People|O
+doctor|People|O
+nurse|People|O
+police|People|O
+firefighter|People|O
+chef|People|O
+construction-worker|People|O
+farmer|People|O
+teacher|People|O
+student|People|O
+judge|People|O
+soldier|People|O
+king|People|O
+queen|People|O
+ninja|People|O
+pirate|People|O
+wizard|People|O
+detective|People|O
+id-card|People|O
+name-tag|People|O
+crowd|People|O
