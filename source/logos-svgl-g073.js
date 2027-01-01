@@ -15,8 +15,8 @@
     const cube = k => [set(top, 0, k), set(left, 60, k), set(left.map(([x, y]) => [n(24 - x), y]), 120, k)];
     const [t, l, r] = cube(1), [ti, li, ri] = cube(.75);
     add('pulumi', 'pulumi, infrastructure as code, cloud, devops, deploy, cube', [
-      { tone: 2, line: ti, body: ti, solid: t },
-      { line: li + ri, body: li + ri, solid: l + r }
+      { tone: 2, line: (s, b) => b ? '' : ti, fill: (s, b) => b ? cube(.85)[0] : '', body: ti, solid: t },
+      { line: (s, b) => b ? '' : li + ri, fill: (s, b) => b ? cube(.85).slice(1).join('') : '', body: li + ri, solid: l + r }
     ]);
   }
 
@@ -62,8 +62,11 @@
     const left = 'M7 9.9C9.75 9.9 12 12.15 12 14.9L12 19.9L7 19.9C4.25 19.9 2 17.65 2 14.9C2 12.15 4.25 9.9 7 9.9Z';
     const right = 'M12 19.9L12 14.9C12 12.15 14.25 9.9 17 9.9C19.75 9.9 22 12.15 22 14.9C22 17.65 19.75 19.9 17 19.9Z';
     add('raindrop-io', 'raindrop.io, bookmarks, bookmark manager, collections, save links, drop', [
-      { tone: 2, line: drop, body: drop, solid: drop },
-      { line: left, solid: left }, { line: right, solid: right }
+      { tone: 2, line: drop, body: drop },
+      { line: left }, { line: right },
+      { style: 'solid', tones: ['normal'], solid: drop + left + right },
+      { style: 'solid', tones: ['duotone'], tone: 2, solid: drop },
+      { style: 'solid', tones: ['duotone'], solid: left }, { style: 'solid', tones: ['duotone'], solid: right }
     ]);
   }
 
@@ -75,7 +78,7 @@
     add('randevum', 'randevum, appointments, booking, calendar, scheduling, laptop', [
       { line: screen, body: 'M4.8 4.2L19.2 4.2L19.2 13.25L4.8 13.25Z', solid: screen + pins, width: 1.5 },
       { tone: 2, line: base, body: base, solid: base },
-      { tone: 2, line: pins + days, solid: days, width: 1.2 }
+      { tone: 2, line: (s, b) => b ? pins + [8.4, 11.2, 14].map(x => `M${x} 9.4L${n(x + 1.6)} 9.4`).join('') : pins + days, solid: days, width: 1.2 }
     ]);
   }
 }

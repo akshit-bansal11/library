@@ -206,7 +206,7 @@
       parts: [
         { style: 'line', body: (s, b) => wingsBody(lk(b)) },
         { style: 'line', line: (s, b) => shield(lk(b)) },
-        { style: 'line', tone: 2, line: (s, b) => star(lk(b)) },
+        { style: 'line', tone: 2, line: (s, b) => star(n(lk(b) * (s ? .92 : 1))) },
         { style: 'solid', tones: ['normal'], solid: shield(1) + star(1) },
         { style: 'solid', tones: ['duotone'], solid: left(1) },
         { style: 'solid', tone: 2, tones: ['duotone'], solid: right(1) }

@@ -9,7 +9,7 @@
     const braces = 'M9.2 7.5Q7.8 7.5 7.8 8.9L7.65 10.6Q7.5 12 6.4 12Q7.5 12 7.65 13.4L7.8 15.1Q7.8 16.5 9.2 16.5M14.8 7.5Q16.2 7.5 16.2 8.9L16.35 10.6Q16.5 12 17.6 12Q16.5 12 16.35 13.4L16.2 15.1Q16.2 16.5 14.8 16.5';
     const dots = [9.65, 12, 14.35].map(x => C(x, 12, .72)).join('');
     add('swagger', 'swagger, openapi, api, rest, documentation, braces', [
-      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.9) },
+      { line: ring, body: ring, solid: C(12, 12, 10) + C(12, 12, 8.5) },
       { tone: 2, style: 'line', line: braces, fill: dots },
       { tone: 2, style: 'solid', solid: braces, width: 1.35 },
       { tone: 2, style: 'solid', solid: dots }

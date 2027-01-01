@@ -25,7 +25,7 @@
     add('powertoys', 'powertoys, microsoft, windows, utilities, tools, productivity', [
       { line: rim, body: rim, solid: s => box(2, 2, 22, 22, s ? 0 : .95) + panel(s) + keys(s) },
       { tone: 2, style: 'line', line: 'M8.7 6L8.7 13.25M12 6L12 13.25M15.3 6L15.3 13.25', fill: keys(false) },
-      strong('M8.7 5.3L12 5.3L12 13.9L8.7 13.9ZM15.3 5.3L18.6 5.3L18.6 13.9L15.3 13.9Z'),
+      { tone: 2, style: 'solid', solid: 'M8.7 5.3L12 5.3L12 13.9L8.7 13.9ZM15.3 5.3L18.6 5.3L18.6 13.9L15.3 13.9Z' },
       strong(keys)
     ]);
   }
@@ -55,7 +55,7 @@
     const out = 'M10.05 20C10.8 21.35 12.75 21.45 13.6 20.1L21.65 7.95C22.5 6.65 21.7 4.95 20.15 4.75L4.35 2.95C2.65 2.75 1.45 4.55 2.25 6Z';
     const inner = 'M10.5 18.7L16.65 9.45Q17.3 7.85 15.8 7.65L2.35 6.15L9.3 18.65Q9.9 19.35 10.5 18.7Z';
     add('proton-vpn', 'proton vpn, vpn, privacy, security, network, triangle', [
-      mark(out, .93),
+      { line: fit(out, .93), body: fit(out, .93), solid: out + inner + inner.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(9.6 + (x - 9.6) * .68) + ' ' + n(11 + (y - 11) * .68)) },
       { tone: 2, style: 'line', line: fit(inner, .93) },
       strong(inner)
     ]);

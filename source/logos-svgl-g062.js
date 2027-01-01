@@ -36,7 +36,7 @@
     const rim = fit(head, .925);
     add('github-copilot', 'github copilot, copilot, ai assistant, code completion, pair programmer, goggles', [
       { line: rim, body: rim, solid: head + lens + visor },
-      { tone: 2, style: 'line', line: fit(lens, .85, 12, 11), fill: eyes },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : fit(lens, .85, 12, 11), fill: (s, b) => b ? fit(lens, .85, 12, 11) + eyes : eyes },
       { tone: 2, style: 'solid', solid: eyes },
       strong(lens)
     ]);

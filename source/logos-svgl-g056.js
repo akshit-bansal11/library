@@ -26,7 +26,7 @@
     const rings = angles.map(a => orbit(a, 7, 2.9) + orbit(a, 6.2, 2.1)).join('');
     const core = C(12, 12, 1.15);
     add('atom', 'atom, editor, code, text, github, electron, orbit, developer',
-      { line: C(12, 12, 9.25), body: C(12, 12, 9.25) }, { line: orbits, tone: 2 }, { fill: core, style: 'line', tone: 2 },
+      { line: (s, b) => b ? '' : C(12, 12, 9.25), body: C(12, 12, 9.25) }, { line: (s, b) => b ? angles.map(a => orbit(a, 8.6, 3.2)).join('') : orbits, tone: 2 }, { fill: core, style: 'line', tone: 2 },
       { style: 'solid', solid: C(12, 12, 10), cuts: [{ d: rings + core }] },
       { style: 'solid', tones: ['duotone'], solid: rings + core, tone: 2 });
   }

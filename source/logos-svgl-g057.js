@@ -8,8 +8,9 @@
     const green = s => P([[16.9, 8.25], [20.05, 10.75], [16.9, 13.2], [13.75, 10.75]], s ? 0 : 1);
     const blue = s => P([[7.1, 8.25], [15.15, 14.55], [12, 17], [3.9, 10.75]], s ? 0 : 1);
     const tiles = (s, b) => red(s) + green(s) + blue(s);
+    const small = s => tiles(s).replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => n(12 + (x - 12) * .86) + ' ' + n(10.7 + (y - 10.7) * .86));
     add('bento', 'bento, profile, links, page, box, grid, portfolio, bio',
-      { line: top, body: top }, { line: side }, { line: tiles, tone: 2 },
+      { line: top, body: top }, { line: side }, { style: 'line', line: (s, b) => b ? '' : tiles(s), fill: (s, b) => b ? small(s) : '', tone: 2 },
       { style: 'solid', solid: top, cuts: [{ d: tiles }] }, { style: 'solid', solid: side, width: 1.4 },
       { style: 'solid', tones: ['duotone'], solid: tiles, tone: 2 });
   }
@@ -39,7 +40,7 @@
     const lion = 'M14.75 5.45L16.4 5.15L18.45 7.85C18.75 8.35 18.75 8.8 18.4 9.2L15.9 12C15.6 12.4 15.9 12.9 16.1 13.4C16.4 14.2 15.8 15 15.2 15.4C14.5 15 13.4 14.4 12.7 13.8L14.9 12.2L14 10.4C13.9 10 14 9.7 14.4 9.5L16.9 8.5L13.2 8.2L12.9 9L13.5 12.1L12 12.6L10.5 12.1L11.1 9L10.8 8.2L7.1 8.5L9.6 9.5C10 9.7 10.1 10 10 10.4L9.1 12.2L11.3 13.8C10.6 14.4 9.5 15 8.8 15.4C8.2 15 7.6 14.2 7.9 13.4C8.1 12.9 8.4 12.4 8.1 12L5.6 9.2C5.25 8.8 5.25 8.35 5.55 7.85L7.6 5.15L9.25 5.45C10.2 5.6 11 5 12 5C13 5 13.8 5.6 14.75 5.45Z';
     const chin = 'M12 14.25L14.9 15.65L12 17.95L9.1 15.65Z';
     add('brave-browser', 'brave, browser, lion, privacy, web, shield, adblock, internet',
-      { line: shield, body: shield }, { line: lion, tone: 2 }, { fill: chin, style: 'line', tone: 2 },
+      { line: shield, body: shield }, { style: 'line', line: (s, b) => b ? '' : lion, fill: (s, b) => b ? lion : '', tone: 2 }, { line: (s, b) => '', fill: (s, b) => b ? '' : chin, style: 'line', tone: 2 },
       { style: 'solid', solid: shield + lion + chin }, { style: 'solid', tones: ['duotone'], solid: lion + chin, tone: 2 });
   }
 

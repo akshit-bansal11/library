@@ -55,7 +55,7 @@
     const wires = 'M12 9L12 21M7 16.75L11.9 20.9M17 13.5L12.1 18.25';
     const rim = fit(house, .93);
     add('home-assistant', 'home assistant, smart home, automation, iot, house, open source', [
-      { line: rim, body: rim, solid: house + nodes },
+      { line: rim, body: rim, solid: house + nodes + 'M11.35 10.35L12.65 10.35L12.65 21.74L11.35 21.74ZM8.68 17.31L11.35 19.58L11.35 21.29L7.84 18.3ZM15.37 14.18L12.65 16.82L12.65 18.63L16.27 15.12Z' },
       { tone: 2, style: 'line', line: 'M12 9L12 20.5M7.5 17L11.75 20.25M16.5 14L12.25 18', fill: C(12, 8.74, 1.6) + C(7.25, 16.5, 1.5) + C(16.75, 13.5, 1.5) },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: nodes },
       { tone: 2, style: 'solid', tones: ['duotone'], solid: wires, width: 1.4 }
@@ -69,9 +69,9 @@
     const shine = box(8.3, 11.7, 9.1, 19.65, .4);
     add('homebrew', 'homebrew, brew, package manager, macos, beer, mug', [
       { line: mug, body: mug, solid: mug + shine },
-      { tone: 2, line: fit(hop, .92, 11.2, 6.5), body: hop, solid: hop },
+      { tone: 2, line: (s, b) => b ? '' : fit(hop, .92, 11.2, 6.5), fill: (s, b) => b ? hop : '', body: hop, solid: hop },
       { line: 'M15.5 12.4L16.5 12.4Q17.5 12.5 17.5 13.5L17.5 17.25Q17.45 18.3 16.4 18.35L15.5 18.35', solid: grip },
-      { tone: 2, style: 'line', line: 'M10 12.75L10 18.5M12.4 12.75L12.4 18.5' }
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : 'M10 12.75L10 18.5M12.4 12.75L12.4 18.5' }
     ]);
   }
 }

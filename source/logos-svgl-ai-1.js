@@ -163,7 +163,7 @@
         ...boldRings.map(([a1, a2, r]) => ({ style: 'line', fill: ob(s => band(14.36, 12, n(r - .81), n(r + .81), a1, a2, !s)) })),
         { style: 'line', tone: 2, line: nb(cArc) },
         { style: 'line', tone: 2, fill: ob(s => cBand(1.24, 2.86, !s)) },
-        { style: 'solid', solid: rings.map(([a1, a2, , rIn, rOut]) => band(14.36, 12, rIn, rOut, a1, a2)).join('') },
+        { style: 'solid', solid: rings.map(([a1, a2, , rIn, rOut]) => band(14.36, 12, n(rIn - .12), n(rOut + .12), a1, a2)).join('') },
         { style: 'solid', tone: 2, solid: cBand(1.53, 2.75) }
       ]
     });
