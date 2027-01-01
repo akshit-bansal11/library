@@ -520,3 +520,9 @@ basewell|AI logos|S:basewell.svg
 buildship|AI logos|S:buildship.svg
 cerebras|AI logos|S:cerebras-dark.svg
 claude-code|AI logos|S:claude-code.svg
+codex|AI logos|S:codex_light.svg
+codium|AI logos|S:codium.svg
+cody|AI logos|S:cody.svg
+cohere|AI logos|S:cohere.svg
+conductor|AI logos|S:conductor_light.svg
+deepseek|AI logos|S:deepseek.svg

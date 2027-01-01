@@ -206,4 +206,210 @@
       ]
     });
   }
+
+  { /* codex: six-lobe cloud with terminal prompt >_ cut out */
+    const cloud = r => {
+      const d = 5.01, rc = d * .866025 + Math.sqrt(r * r - (d / 2) ** 2);
+      const pts = [...Array(6)].map((_, k) => {
+        const a = (-135 + k * 60) * Math.PI / 180;
+        return [n(12 + rc * Math.cos(a)), n(12 + rc * Math.sin(a))];
+      });
+      return 'M' + pts[0].join(' ') + pts.map((_, k) => `A${n(r)} ${n(r)} 0 1 1 ${pts[(k + 1) % 6].join(' ')}`).join('') + 'Z';
+    };
+    const cloudLine = (s, b) => cloud(b ? 3.9 : 4.4);
+    const prompt = L([7.45, 9.25], [9.05, 12.1], [7.45, 14.95]) + L([12.65, 14.83], [16.61, 14.83]);
+    const chev = s => s
+      ? P([[8.07, 8.9], [9.86, 12.1], [8.07, 15.3], [6.83, 14.6], [8.24, 12.1], [6.83, 9.6]])
+      : 'M8.07 8.9A.71 .71 0 1 0 6.83 9.6L8.24 12.1L6.83 14.6A.71 .71 0 1 0 8.07 15.3L9.68 12.46Q9.88 12.1 9.68 11.74Z';
+    const cut = s => chev(s) + box(11.94, 14.12, 17.32, 15.54, R(s, .71));
+    icon({
+      name: 'codex',
+      src: 'own',
+      keys: 'openai, codex, ai, coding agent, cli, terminal, cloud, logo',
+      parts: [
+        { style: 'line', line: cloudLine, body: cloudLine },
+        { style: 'line', tone: 2, line: prompt },
+        { style: 'solid', solid: s => cloud(5.15) + cut(s) },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: cut }
+      ]
+    });
+  }
+
+  { /* codium: four overlapping perspective-narrowing ellipses */
+    const E = [[8.63, 6.63], [13.38, 5.16], [16.75, 3.68], [19.79, 2.21]];
+    const ell = (cx, rx, ry = 6.63) => `M${n(cx - rx)} 12a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0Z`;
+    const ix = (c1, r1, c2, r2, ry = 6.63) => {
+      const x = (c1 * r2 + c2 * r1) / (r1 + r2), dy = ry * Math.sqrt(Math.max(0, 1 - ((x - c1) / r1) ** 2));
+      return [n(x), n(12 - dy), n(12 + dy)];
+    };
+    const arc = (rx, ry, lg, sw, x, y) => `A${n(rx)} ${n(ry)} 0 ${lg} ${sw} ${x} ${y}`;
+    const setA = (() => {
+      const [x12, y12t, y12b] = ix(8.63, 6.63, 13.38, 5.16);
+      const [x13, y13t, y13b] = ix(8.63, 6.63, 16.75, 3.68);
+      const [x23, y23t, y23b] = ix(13.38, 5.16, 16.75, 3.68);
+      const [x24, y24t, y24b] = ix(13.38, 5.16, 19.79, 2.21);
+      const [x34, y34t, y34b] = ix(16.75, 3.68, 19.79, 2.21);
+      return [
+        `M${x12} ${y12t}${arc(6.63, 6.63, 1, 0, x12, y12b)}${arc(5.16, 6.63, 0, 1, x12, y12t)}Z`,
+        `M${x12} ${y12t}${arc(5.16, 6.63, 0, 1, x23, y23t)}${arc(3.68, 6.63, 0, 0, x13, y13t)}${arc(6.63, 6.63, 0, 0, x12, y12t)}Z`,
+        `M${x12} ${y12b}${arc(6.63, 6.63, 0, 0, x13, y13b)}${arc(3.68, 6.63, 0, 0, x23, y23b)}${arc(5.16, 6.63, 0, 1, x12, y12b)}Z`,
+        `M${x13} ${y13t}${arc(6.63, 6.63, 0, 1, x13, y13b)}${arc(3.68, 6.63, 0, 1, x13, y13t)}Z`,
+        `M${x23} ${y23t}${arc(3.68, 6.63, 0, 1, x34, y34t)}${arc(2.21, 6.63, 0, 0, x24, y24t)}${arc(5.16, 6.63, 0, 0, x23, y23t)}Z`,
+        `M${x23} ${y23b}${arc(5.16, 6.63, 0, 0, x24, y24b)}${arc(2.21, 6.63, 0, 0, x34, y34b)}${arc(3.68, 6.63, 0, 1, x23, y23b)}Z`,
+        `M${x24} ${y24t}${arc(5.16, 6.63, 0, 1, x24, y24b)}${arc(2.21, 6.63, 0, 1, x24, y24t)}Z`,
+        `M${x34} ${y34t}${arc(2.21, 6.63, 1, 1, x34, y34b)}${arc(3.68, 6.63, 0, 0, x34, y34t)}Z`
+      ].join('');
+    })();
+    const setB = (g = 0) => {
+      const ry = 6.63 - g;
+      const [r1, r2, r3] = [6.63 - g, 5.16 - g, 3.68 + g];
+      const [x12, y12t, y12b] = ix(8.63, r1, 13.38, r2, ry);
+      const [x13, y13t, y13b] = ix(8.63, r1, 16.75, r3, ry);
+      const p4 = `M${x12} ${y12t}${arc(r1, ry, 0, 1, x13, y13t)}${arc(r3, ry, 0, 0, x13, y13b)}${arc(r1, ry, 0, 1, x12, y12b)}${arc(r2, ry, 0, 1, x12, y12t)}Z`;
+      const [s1, s2, s3, s4] = [6.63 + g, 5.16 - g, 3.68 - g, 2.21 + g];
+      const [a23, b23t, b23b] = ix(13.38, s2, 16.75, s3, ry);
+      const [a24, b24t, b24b] = ix(13.38, s2, 19.79, s4, ry);
+      const [a13, b13t, b13b] = ix(8.63, s1, 16.75, s3, ry);
+      const p7 = `M${a13} ${b13t}${arc(s3, ry, 0, 1, a23, b23t)}${arc(s2, ry, 0, 1, a24, b24t)}${arc(s4, ry, 0, 0, a24, b24b)}${arc(s2, ry, 0, 1, a23, b23b)}${arc(s3, ry, 0, 1, a13, b13b)}${arc(s1, ry, 0, 0, a13, b13t)}Z`;
+      const [t2, t3, t4] = [5.16 + g, 3.68 - g, 2.21 - g];
+      const [c24, d24t, d24b] = ix(13.38, t2, 19.79, t4, ry);
+      const [c34, d34t, d34b] = ix(16.75, t3, 19.79, t4, ry);
+      const p11 = `M${c24} ${d24t}${arc(t4, ry, 0, 1, c34, d34t)}${arc(t3, ry, 0, 1, c34, d34b)}${arc(t4, ry, 0, 1, c24, d24b)}${arc(t2, ry, 0, 0, c24, d24t)}Z`;
+      return p4 + p7 + p11;
+    };
+    const bodies = (s, b) => b
+      ? E.slice(0, 3).map(([cx, rx]) => ell(cx, n(rx - 1.25), 5.38)).join('') + ell(19.79, 1.38, 5.38)
+      : E.map(([cx, rx]) => ell(cx, n(rx - .75), 5.88)).join('');
+    icon({
+      name: 'codium',
+      src: 'own',
+      keys: 'codium, qodo, ai, code review, testing, ellipses, discs, logo',
+      parts: [
+        { style: 'line', body: bodies },
+        ...[0, 1, 2].map(i => ({ style: 'line', tone: i % 2 + 1, line: (s, b) => ell(E[i][0], n(E[i][1] - (b ? 1.25 : .75)), b ? 5.38 : 5.88) })),
+        { style: 'line', tone: 2, line: nb(ell(19.79, 1.46, 5.88)) },
+        { style: 'line', tone: 2, fill: ob(ell(19.79, 2.21, 6.63) + ell(19.79, .55, 4.13)) },
+        { style: 'solid', tones: ['normal'], solid: setA + setB(.3) },
+        { style: 'solid', tones: ['duotone'], solid: setA },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: setB(0) }
+      ]
+    });
+  }
+
+  { /* cody: horizontal purple pill, vertical red pill, wide cyan smile */
+    const pillH = (r, s) => box(n(5.02 - r), n(7.72 - r), n(9.24 + r), n(7.72 + r), R(s, r));
+    const pillV = (r, s) => box(n(16.87 - r), n(4.82 - r), n(16.87 + r), n(9.04 + r), R(s, r));
+    const smile = (r, s) => {
+      const ux = .752 * r, uy = .659 * r, ro = n(10.85 + r), ri = n(10.85 - r);
+      const lx1 = n(3.84 - ux), ly1 = n(15.49 + uy), rx1 = n(20.16 + ux), ry1 = n(15.49 + uy);
+      const rx2 = n(20.16 - ux), ry2 = n(15.49 - uy), lx2 = n(3.84 + ux), ly2 = n(15.49 - uy);
+      const capR = s ? `L${rx2} ${ry2}` : `A${r} ${r} 0 0 0 ${rx2} ${ry2}`;
+      const capL = s ? 'Z' : `A${r} ${r} 0 0 0 ${lx1} ${ly1}Z`;
+      return `M${lx1} ${ly1}A${ro} ${ro} 0 0 0 ${rx1} ${ry1}${capR}A${ri} ${ri} 0 0 1 ${lx2} ${ly2}${capL}`;
+    };
+    const bodyFor = fn => (s, b) => fn(b ? 1.35 : 1.09, s);
+    const ringFor = fn => (s, b) => b ? fn(2.25, s) + fn(.45, s) : fn(1.09, s);
+    icon({
+      name: 'cody',
+      src: 'own',
+      keys: 'cody, sourcegraph, ai, coding assistant, smile, face, pills, logo',
+      parts: [
+        { style: 'line', body: bodyFor(smile), line: nb(s => smile(1.09, s)), fill: ob(s => smile(2.25, s) + smile(.45, s)) },
+        { style: 'line', tone: 2, body: bodyFor(pillH), line: nb(s => pillH(1.09, s)), fill: ob(s => ringFor(pillH)(s, true)) },
+        { style: 'line', tone: 2, body: bodyFor(pillV), line: nb(s => pillV(1.09, s)), fill: ob(s => ringFor(pillV)(s, true)) },
+        { style: 'solid', solid: s => smile(1.84, s) },
+        { style: 'solid', tone: 2, solid: s => pillH(1.84, s) + pillV(1.84, s) }
+      ]
+    });
+  }
+
+  { /* cohere: three rounded organic pebbles (top dark wedge, bottom-left pill, bottom-right pebble) */
+    const kOf = b => b ? 1.25 : .75;
+    const top = k => {
+      const r1 = n(5.95 - k), r2 = n(4.13 - k);
+      return `M7.95 ${n(2 + k)}H17.55A${r2} ${r2} 0 0 1 ${n(17.55 + .365 * r2)} ${n(6.13 + .931 * r2)}` +
+        `L${n(7.95 + .365 * r1)} ${n(7.95 + .931 * r1)}A${r1} ${r1} 0 1 1 7.95 ${n(2 + k)}Z`;
+    };
+    const right = k => {
+      const r1 = n(4 - k), r2 = n(4.64 - k), x1 = n(14.11 - .383 * r1), y1 = n(18 - .924 * r1);
+      return `M${x1} ${y1}L${n(17.36 - .383 * r2)} ${n(17.36 - .924 * r2)}` +
+        `A${r2} ${r2} 0 1 1 17.36 ${n(22 - k)}H14.11A${r1} ${r1} 0 0 1 ${x1} ${y1}Z`;
+    };
+    const left = k => box(n(2 + k), n(14.69 + k), n(8.88 - k), n(22 - k), n(3.44 - k));
+    icon({
+      name: 'cohere',
+      src: 'own',
+      keys: 'cohere, ai, llm, embeddings, pebbles, stones, enterprise, logo',
+      parts: [
+        ...shape((s, b) => right(kOf(b)), right(0)),
+        ...shape((s, b) => left(kOf(b)), left(0)),
+        ...shape((s, b) => top(kOf(b)), top(0), { tone: 2 })
+      ]
+    });
+  }
+
+  { /* conductor: blocky letter C in five horizontal rows */
+    const rows = [
+      [1, 2, [[7.79, 18.32]]],
+      [2, 1, [[5.68, 9.89], [14.11, 18.32]]],
+      [3, 2, [[5.68, 9.89]]],
+      [4, 1, [[5.68, 9.89], [14.11, 18.32]]],
+      [5, 2, [[7.79, 16.21]]]
+    ];
+    const ys = [2, 6.21, 10.42, 14.63, 18.84];
+    const h = 3.16;
+    const blockLine = (x1, x2, y, s) => box(n(x1 + .6), n(y + .6), n(x2 - .6), n(y + h - .6), R(s, .2));
+    const blockBold = (x1, x2, y, s) =>
+      box(n(x1 - .25), n(y - .35), n(x2 + .25), n(y + h + .35), R(s, .25)) +
+      box(n(x1 + 1.35), n(y + 1.25), n(x2 - 1.35), n(y + h - 1.25), R(s, .1));
+    const blockSolid = (x1, x2, y, s) => box(x1, y, x2, n(y + h), R(s, .25));
+    const group = (fn, s) => r => r[2].map(([x1, x2]) => fn(x1, x2, ys[r[0] - 1], s)).join('');
+    const byTone = tone => rows.filter(r => r[1] === tone);
+    icon({
+      name: 'conductor',
+      src: 'own',
+      keys: 'conductor, ai, coding agents, blocks, bricks, letter c, orchestrate, logo',
+      parts: [
+        ...[1, 2].map(t => ({ style: 'line', tone: t, body: s => byTone(t).map(group(blockLine, s)).join(''), line: nb(s => byTone(t).map(group(blockLine, s)).join('')), fill: ob(s => byTone(t).map(group(blockBold, s)).join('')) })),
+        ...[1, 2].map(t => ({ style: 'solid', tone: t, solid: s => byTone(t).map(group(blockSolid, s)).join('') }))
+      ]
+    });
+  }
+
+  { /* deepseek: blue whale facing left with tail flukes, dorsal fin, belly wing, eye and brow */
+    const whale = k => `M${n(21.85 - .9 * k)} ${n(5.95 + .8 * k)}` +
+      `C${n(20.8 - .6 * k)} ${n(6.8 + .7 * k)} ${n(19.4 - .2 * k)} ${n(6.6 + .8 * k)} 18.3 ${n(7.41 + .9 * k)}` +
+      `C${n(18 - .2 * k)} ${n(6.3 + .7 * k)} ${n(16.6 + .2 * k)} ${n(5.9 + .9 * k)} ${n(15.97 + .2 * k)} ${n(4.65 + k)}` +
+      `C${n(15.1 + k)} ${n(6 + .5 * k)} ${n(15.2 + k)} 8.2 ${n(16.74 + .7 * k)} 10.1` +
+      `C15.2 ${n(9.6 + .8 * k)} 13.7 ${n(8 + .8 * k)} 12.28 ${n(6.89 + .8 * k)}` +
+      `C${n(11.6 + .3 * k)} ${n(6.1 + .6 * k)} ${n(12.9 - .4 * k)} ${n(5.3 + .8 * k)} 12.15 ${n(5.01 + k)}` +
+      `C11.1 ${n(5 + k)} 10.2 ${n(5.5 + k)} 9.33 ${n(5.69 + k)}` +
+      `C${n(5.4 + .3 * k)} ${n(5.2 + k)} ${n(1.7 + k)} ${n(7.8 + .5 * k)} ${n(2.05 + k)} 11.8` +
+      `C${n(2.4 + k)} ${n(16 - .5 * k)} ${n(6 + .5 * k)} ${n(19.5 - k)} 10.29 ${n(19.34 - k)}` +
+      `C12 ${n(19.25 - k)} 13.2 ${n(18.8 - k)} 14.45 ${n(17.79 - k)}` +
+      `C16.2 ${n(18.4 - k)} ${n(18.2 - k)} ${n(18.1 - .5 * k)} ${n(17.75 - k)} ${n(17.25 - .2 * k)}` +
+      `C${n(16.7 - .5 * k)} ${n(16.7 - .5 * k)} ${n(16.3 - .5 * k)} ${n(16.7 - .5 * k)} ${n(15.95 - .7 * k)} ${n(16.45 - .5 * k)}` +
+      `C${n(17.4 - .8 * k)} 14.7 ${n(18.75 - k)} 12.6 ${n(18.8 - .7 * k)} 9.85` +
+      `C${n(20.4 - .7 * k)} ${n(9.6 - .5 * k)} ${n(22.1 - k)} ${n(8.2 - .3 * k)} ${n(21.85 - .9 * k)} ${n(5.95 + .8 * k)}Z`;
+    const bellySolid = 'M11.65 17.14C9.91 15.77 9.07 15.32 8.72 15.34C8.39 15.36 8.45 15.73 8.52 15.98C8.7 16.4 9 16.8 8.74 17.1C8.18 17.44 7.2 16.98 7.16 16.96C5.2 15.8 3.5 13.4 3.32 10.47C3.31 10.14 3.4 10.03 3.72 9.97C4.14 9.89 4.57 9.88 4.99 9.94C7.3 10.3 9.2 11.6 10.6 13.5C11.7 15 12.7 16.5 14.2 17.65C13.53 17.73 12.41 17.74 11.65 17.14Z';
+    const bellyBold = 'M11.4 15.7C10.1 14.7 9.4 14.3 9.1 14.3C8.8 14.3 8.9 14.7 8.9 14.9C9 15.2 9.2 15.5 9 15.7C8.5 15.9 7.8 15.6 7.7 15.5C6.3 14.7 5.2 12.9 5 10.8C5 10.6 5.1 10.5 5.4 10.5C5.7 10.4 6 10.4 6.3 10.5C8 10.8 9.5 11.7 10.6 13.1C11.4 14.2 12.1 15.2 13.2 16.1C12.7 16.1 11.9 16.1 11.4 15.7Z';
+    const bellyLine = 'M8.1 16.3C5.8 15 4.3 13 4 10.6C6.9 10.9 9.5 13.1 12.3 16.7';
+    const browSolid = 'M12.55 10.6C13.3 10.35 14.3 10.8 15.25 12.65C15.35 12.9 15.1 13.2 14.7 13.2C14.1 13.25 13.5 12.85 13.45 12.3C13.45 11.6 13.2 11.2 12.65 11.1C12.35 11.05 12.3 10.7 12.55 10.6Z';
+    const browLine = 'M12.75 10.7C13.6 10.75 14.25 11.4 14.65 12.6';
+    const eyeSolid = C(12.74, 11.82, .45);
+    const cuts = bellySolid + browSolid + eyeSolid;
+    const whaleLine = (s, b) => whale(b ? 1.25 : .75);
+    icon({
+      name: 'deepseek',
+      src: 'own',
+      keys: 'deepseek, ai, whale, llm, reasoning, ocean, mascot, logo',
+      parts: [
+        { style: 'line', line: whaleLine, body: whaleLine },
+        { style: 'line', tone: 2, line: nb(bellyLine + browLine), fill: ob(bellyBold + browSolid) },
+        { style: 'line', tone: 2, fill: (s, b) => C(12.7, 12.05, b ? .45 : .38) },
+        { style: 'solid', solid: whale(0) + cuts },
+        { style: 'solid', tone: 2, tones: ['duotone'], solid: cuts }
+      ]
+    });
+  }
 }
