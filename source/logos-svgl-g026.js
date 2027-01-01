@@ -98,6 +98,8 @@
     if (q.cuts) q.cuts = q.cuts.map(c => ({ ...c, d: fit(c.d, k) }));
     return q;
   });
-  const names = ['elysiajs', 'fastify', 'flask-logo', 'kokonut-ui', 'kotlin', 'lit', 'biomejs', 'langchain', 'microsoft-editor', 'qdrant', 'xata'];
+  const tight = ['elysiajs', 'flask-logo', 'kotlin', 'lit'];
+  for (const ic of ICONS) if (tight.includes(ic.name)) ic.parts = walk(ic.parts, .88);
+  const names = ['fastify', 'kokonut-ui', 'typesafe-ai', 'biomejs', 'langchain', 'microsoft-editor', 'qdrant', 'xata'];
   for (const ic of ICONS) if (names.includes(ic.name)) ic.parts = walk(ic.parts, .92);
 }

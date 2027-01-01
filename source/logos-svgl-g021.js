@@ -37,10 +37,7 @@
 }
 {
   const horn = 'M3 7.2Q2.2 6.8 2.2 6.1Q2.2 5.5 3.1 5.4Q3.5 4.8 3.8 4.1Q4.6 3.3 5.3 3.7Q5.7 4 5.4 4.6Q6.3 4.9 7.4 5.8Q8.4 6 9.3 6.8Q10.4 7.1 11.1 8Q12.6 9.1 13.6 10.6Q15.4 13.2 18 15.5Q19.4 16.8 22 17.7Q20.3 18.6 17.8 18.4Q14.5 18.2 11.8 16.6Q9.2 15.1 7.6 12.8Q6.3 10.8 5.4 8.7Q4.7 7.5 3 7.2Z';
-  icon({ name: 'flask-logo', src: 'own', keys: 'flask, python, framework, web, pallets, code, logo', parts: [
-    { line: horn, body: horn, solid: horn },
-    { tone: 2, style: 'solid', tones: ['duotone'], solid: 'M12 11.5Q14.1 14.4 17.8 16.5Q19.6 17.6 22 17.7Q20.3 18.6 17.8 18.4Q14.5 18.2 11.8 16.6Z' }
-  ] });
+  
 }
 
 {
@@ -48,5 +45,14 @@
   icon({ name: 'ember', src: 'own', keys: 'ember, framework, javascript, web, frontend, code, logo', parts: [
     { line: e, body: e, solid: e, width: 3.4 },
     { tone: 2, style: 'solid', tones: ['duotone'], solid: 'M6 12H17.5', width: 3.4 }
+  ] });
+}
+
+{
+  const horn = 'M3 7.2Q2.2 6.8 2.2 6.1Q2.2 5.5 3.1 5.4Q3.5 4.8 3.8 4.1Q4.6 3.3 5.3 3.7Q5.7 4 5.4 4.6Q6.3 4.9 7.4 5.8Q8.4 6 9.3 6.8Q10.4 7.1 11.1 8Q12.6 9.1 13.6 10.6Q15.4 13.2 18 15.5Q19.4 16.8 22 17.7Q20.3 18.6 17.8 18.4Q14.5 18.2 11.8 16.6Q9.2 15.1 7.6 12.8Q6.3 10.8 5.4 8.7Q4.7 7.5 3 7.2Z';
+  const core = 'M12 12.6Q14.4 15.4 18 16.9Q14.6 17.4 12 12.6Z';
+  icon({ name: 'flask-logo', src: 'own', keys: 'flask, python, framework, web, pallets, code, logo', parts: [
+    { line: horn, body: horn, solid: horn + core },
+    { tone: 2, style: 'solid', tones: ['duotone'], solid: core }
   ] });
 }

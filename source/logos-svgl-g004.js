@@ -55,7 +55,7 @@
 }
 
 {
-  const wave = 'M2.75 3H7C9.5 8 9.5 16 10 21H7C5.5 16 4.75 8 2.75 3ZM21.25 3H17C14.5 8 14.5 16 14 21H17C18.5 16 19.25 8 21.25 3ZM12 3C14 8 14 16 12 21C10 16 10 8 12 3Z';
+  const wave = 'M2.75 3H7C9.5 8 9.5 16 10 21H7C5.5 16 4.75 8 2.75 3ZM21.25 3H17C14.5 8 14.5 16 14 21H17C18.5 16 19.25 8 21.25 3ZM12 4C14 8.5 14 15.5 12 20C10 15.5 10 8.5 12 4Z';
   const left = 'M2 3H7L8.4 7.8H4ZM4.5 9.6H8.8L9.4 14.4H5.6ZM5.9 16.2H9.6L10 21H7Z', right = 'M22 3H17L15.6 7.8H20ZM19.5 9.6H15.2L14.6 14.4H18.4ZM18.1 16.2H14.4L14 21H17Z';
   const mid = 'M12 3L13.2 7.8H10.8ZM10.6 9.6H13.4Q13.8 12 13.4 14.4H10.6Q10.2 12 10.6 9.6ZM10.8 16.2H13.2L12 21Z';
   icon({ name: 'http-dynamic-streaming', src: 'own', keys: 'adobe, streaming, http, dynamic, video, media, delivery, bands', parts: [

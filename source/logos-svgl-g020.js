@@ -21,7 +21,7 @@
   const bars = [[5.25,15.45,7.35,11.8],[8.25,11.25,10.25,7.7],[11.25,15.45,13.35,11.8],[14.25,11.25,16.25,7.7],[17.25,11.25,19.25,7.7]];
   icon({ name: 'drizzle-orm', src: 'own', keys: 'drizzle, database, orm, data, rain, diagonal, bars, code', parts: bars.map((p,i) => {
     const l = `M${p[0]} ${p[1]}L${p[2]} ${p[3]}`;
-    return { line: l, body: l, solid: capsule(...p, 1.82), tone: i === 2 ? 2 : 1 };
+    return { line: l, body: capsule(...p, 3.2), solid: capsule(...p, 1.82), tone: i === 2 ? 2 : 1 };
   }) });
 }
 

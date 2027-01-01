@@ -60,7 +60,7 @@
 }
 
 {
-  const speed = 'M1.8 9H5M2.8 11.8H5M1.5 14.6H5', g = 'M12.8 9A3.4 3.4 0 1 0 13.4 12H11', o = C(18.4,11.5,2.9);
+  const speed = 'M2.4 9H5M3.2 11.8H5M2.2 14.6H5', g = 'M12.8 9A3.4 3.4 0 1 0 13.4 12H11', o = C(18.4,11.5,2.9);
   icon({ name: 'go', src: 'own', keys: 'go, golang, language, programming, speed, logo', parts: [
     { tone: 2, line: speed, solid: speed, width: 1.4 },
     { line: g, body: g, solid: g, width: 3 },

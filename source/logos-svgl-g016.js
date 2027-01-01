@@ -3,11 +3,7 @@
   const zaiaTop = 'M7.72 2.05Q6.27 2.05 6.27 3.11V7.02Q6.27 8.7 7.86 9.15L17.73 12.08V6.89Q17.73 5.3 16.19 4.78Z';
   const zaiaMid = 'M7.85 10.05Q6.27 10.5 6.27 12.18V17.83L16.24 14.34Q17.73 13.82 17.73 12.24V7.08Z';
   const zaiaLow = 'M6.27 12.08V17.63Q6.27 19.38 7.93 19.78L16.34 21.96Q17.73 22.15 17.73 20.89V17.21Q17.73 15.5 16.15 15.08Z';
-  icon({ name: 'zaia-endless', src: 'own', keys: 'zaia, ai, ribbon, endless, layers, gradient, brand, logo', parts: [
-    { line: zaiaTop, body: zaiaTop, solid: zaiaTop, tone: 1 },
-    { line: zaiaMid, body: zaiaMid, solid: zaiaMid, tone: 2 },
-    { line: zaiaLow, body: zaiaLow, solid: zaiaLow, tone: 1 }
-  ] });
+  
 }
 {
   const left = 'M3.25 16.04L2.55 5.37L9.76 2L12 6.45L9.45 13.61Z';
@@ -62,5 +58,14 @@
     { tone: 2, line: b, body: b, solid: b },
     { line: c, body: c, solid: c },
     { line: d, body: d, solid: d }
+  ] });
+}
+
+{
+  const a = P([[6.3,2],[17.7,5.5],[17.7,9],[6.3,7.4]], 1.2), b = P([[17.7,10],[17.7,13],[6.3,16.8],[6.3,8.8]], .8), c = P([[6.3,18.1],[17.7,14.2],[17.7,22],[6.3,19.6]], 1.2);
+  icon({ name: 'zaia-endless', src: 'own', keys: 'zaia, ai, ribbon, endless, layers, gradient, brand, logo', parts: [
+    { line: a, body: a, solid: a },
+    { tone: 2, line: b, body: b, solid: b },
+    { line: c, body: c, solid: c }
   ] });
 }
