@@ -170,7 +170,7 @@ const kit = (() => {
     add('bracelet', 'bracelet, bangle, wrist, jewellery, band, beads, accessory', beads.map(([x, y], i) => {
       const line = (sharp, bold) => C(x, y, bold ? 1.2 : 1.65);
       return { line, body: line, solid: C(x, y, 2.35), tone: 1 + i % 2 };
-    }));
+    }), { tones: ['duotone'], body: C(12, 12, 8.25) });
   }
   item('handbag', 'handbag, bag, tote, fashion, shopping, accessory', 'M4 9.5H20L21.5 21H2.5Z', [v([4, 13], [20, 13])],
     S('M8 9V7A4 4 0 0 1 16 7V9', 2, 2));
@@ -208,5 +208,5 @@ const kit = (() => {
     'M4.5 11C3.5 5 7.5 2 12 2S20.5 5 19.5 11Q12 8 4.5 11Z',
     [curve([5, 8], [9, 7], [14, 2.75]), curve([9, 9.5], [15, 8], [18.75, 5])],
     piece('M6 11.5Q12 9.5 18 11.5V14Q18 21.75 12 21.75T6 14Z'), { fill: C(9.5, 14, 1) + C(14.5, 14, 1), tone: 2, style: 'line' },
-    { line: 'M9.5 17.75Q12 19.25 14.5 17.75', tone: 2 }, { style: 'solid', tone: 2, solid: C(9.5, 14, 1.1) + C(14.5, 14, 1.1) + band(qp([9.5, 17.75], [12, 19.5], [14.5, 17.75]), 1) });
+    { line: 'M9.5 17.75Q12 19.25 14.5 17.75', tone: 2 }, { style: 'solid', tone: 2, solid: join(C(9.5, 14, 1.1), C(14.5, 14, 1.1), band(qp([9.5, 17.75], [12, 19.5], [14.5, 17.75]), 1)) });
 }
