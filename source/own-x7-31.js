@@ -58,8 +58,8 @@
     const roof = s => P([[12, 2.75], [20, 8], [4, 8]], s ? 0 : 1);
     I('bank-transfer', 'bank transfer, wire, send money, payment, transaction, deposit, iban, remittance', [
       B(roof), T('M5 10.5V13M12 10.5V13M19 10.5V13', 2.4),
-      T('M3 16.75H20M17 14.5L20 16.75L17 19', 1.8),
-      T('M20 20.5H4M6.5 18.5L4 20.5L6.5 22.25', 1.8)
+      T('M4 16.75H19M16.5 14.5L19 16.75L16.5 19', 1.8),
+      T('M19 20.5H5M7.5 18.5L5 20.5L7.5 22', 1.8)
     ]);
   }
   {
