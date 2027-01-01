@@ -140,4 +140,108 @@
   add('drone', 'drone, quadcopter, uav, fly, camera, aerial, remote',
     shape(B(8.5, 10, 15.5, 15, 2)), S('M8.5 11.75H4.5V8M15.5 11.75H19.5V8M2.25 7.25H7.25M16.75 7.25H21.75', 2, 1.75),
     S('M9.75 15L7.5 20M14.25 15L16.5 20', 1, 1.75), { line: C(12, 17.25, 1.5), solid: C(12, 17.25, 2.25), tone: 2 });
+
+  const sea = S('M2.25 20.5C3.75 21.75 5.5 21.75 7.25 20.5C9 19.25 10.25 19.25 12 20.5C13.75 21.75 15 21.75 16.75 20.5C18.5 19.25 20.25 19.25 21.75 20.5', 2, 1.75);
+
+  add('ship', 'ship, cargo ship, container, freight, shipping, sea, vessel',
+    shape(Q([[2.25, 12.75], [21.75, 12.75], [19.25, 17.75], [4.75, 17.75]], 1)),
+    shape(B(4.25, 5, 8.25, 12.75, .75), [B(5.5, 6.75, 7, 8.25, .25)], 2),
+    shape(B(11, 8.75, 18.75, 12.75, .5), [], 2), draw('M14.75 8.75V12.75'), sea);
+  add('cruise-ship', 'cruise ship, liner, cruise, holiday, voyage, sea, vacation',
+    shape(Q([[2.25, 13.25], [21.75, 12.25], [19, 17.75], [4.5, 17.75]], 1)),
+    shape(Q([[4.25, 13.25], [5.25, 9.25], [16.5, 9.25], [18.5, 12.5]], .75), [C(8, 11.25, .75), C(11, 11.25, .75), C(14, 11.25, .75)]),
+    pip(8, 11.25, .75), pip(11, 11.25, .75), pip(14, 11.25, .75),
+    shape(Q([[8.5, 9.25], [9, 5], [11.5, 5], [12, 9.25]], .5), [], 2), shape(Q([[12.75, 9.25], [13.25, 5], [15.75, 5], [16.25, 9.25]], .5), [], 2), sea);
+  add('sailboat', 'sailboat, sail, yacht, boat, wind, sea, regatta',
+    shape(Q([[13, 2.5], [20.25, 14.75], [13, 14.75]], .75), [], 2), shape(Q([[10.25, 5.5], [10.25, 14.75], [3.75, 14.75]], .75)),
+    shape(Q([[2.5, 17.75], [21.5, 17.75], [18.75, 21.5], [5.25, 21.5]], 1)));
+  add('speedboat', 'speedboat, motorboat, boat, speed, water, marine, powerboat',
+    shape(Q([[4.25, 11.75], [21.75, 11.75], [17, 17.25], [4.25, 17.25]], 1)),
+    shape(Q([[9.25, 11.75], [11.75, 7.75], [13.5, 7.75], [17, 11.75]], .75), [], 2),
+    shape(B(2.25, 10, 4.25, 14, .5), [], 2), sea);
+  add('ferry', 'ferry, boat, crossing, passenger, water transport, harbour, sea',
+    shape(Q([[3, 13.5], [12, 11.75], [21, 13.5], [18.25, 18], [5.75, 18]], 1)),
+    shape(Q([[6, 12.75], [6, 8], [18, 8], [18, 12.75], [12, 11.75]], .75), [B(7.75, 9.25, 10.25, 11, .25), B(13.75, 9.25, 16.25, 11, .25)]),
+    shape(B(8.5, 3.75, 15.5, 8, 1), [], 2), S('M12 3.75V2.25', 2, 1.75), draw('M12 12V18'), sea);
+  add('canoe', 'canoe, kayak, paddle, boat, rowing, river, adventure',
+    shape('M2.25 9.5C6.5 12.5 17.5 12.5 21.75 9.5C20.75 14.75 17.5 16.5 12 16.5S3.25 14.75 2.25 9.5Z'),
+    S('M8 3L13 11.75', 2, 1.75), shape(Q([[12.5, 12.5], [15.25, 11], [17, 14], [14.25, 15.5]], 1.25), [], 2), sea);
+  add('submarine', 'submarine, sub, underwater, ocean, dive, navy, periscope',
+    shape(B(4, 10.5, 21.75, 19, 4.25), [C(9, 14.75, 1.1), C(13, 14.75, 1.1), C(17, 14.75, 1.1)]),
+    pip(9, 14.75, 1.1), pip(13, 14.75, 1.1), pip(17, 14.75, 1.1),
+    shape(Q([[10, 10.5], [10.75, 6.5], [15, 6.5], [15.75, 10.5]], .75), [], 2),
+    S('M13 6.5V3.5H15.75M2.25 11.75V17.75M2.25 14.75H4', 2, 1.75));
+  add('anchor', 'anchor, port, harbour, marine, ship, dock, nautical',
+    { line: C(12, 5, 2.25), solid: C(12, 5, 3.1) + C(12, 5, 1.2), tone: 2 },
+    S('M12 7.25V20.75M8 10.25H16', 2, 2.25), S('M3.5 13.75C3.5 18 7.25 20.75 12 20.75S20.5 18 20.5 13.75', 1, 2.25),
+    shape(Q([[2, 15.25], [3.5, 11.5], [6.25, 14.5]], .5)), shape(Q([[22, 15.25], [20.5, 11.5], [17.75, 14.5]], .5)));
+  add('cable-car', 'cable car, gondola, ropeway, ski lift, aerial, mountain, cabin',
+    S('M2.25 6.25L21.75 2.75M12 4.5V9', 2, 1.75),
+    shape(B(4.75, 9, 19.25, 21.25, 3), [B(6.75, 11.25, 11, 15.25, .5), B(13, 11.25, 17.25, 15.25, .5)]),
+    draw('M4.75 15.5H19.25M12 9V15.5'));
+  add('parachute', 'parachute, skydiving, jump, airdrop, glide, paragliding, delivery',
+    shape('M2.5 11C2.5 6 6.75 2.5 12 2.5S21.5 6 21.5 11C20 9.75 17 9.75 15.25 11C13.75 9.75 10.25 9.75 8.75 11C7 9.75 4 9.75 2.5 11Z'),
+    S('M2.5 11L11 17.5M8.75 11L11.5 17.5M15.25 11L12.5 17.5M21.5 11L13 17.5', 2, 1.4), shape(B(9.75, 17.75, 14.25, 22, .75), [], 2));
+  const gore = 'M12 2.5C14.75 3.75 15.5 7 15.5 9.5C15.5 12.75 14 15.25 13.25 16.5H10.75C10 15.25 8.5 12.75 8.5 9.5C8.5 7 9.25 3.75 12 2.5Z';
+  add('hot-air-balloon', 'hot air balloon, balloon, flight, sky, adventure, travel, ride',
+    shape('M12 2.5C16.5 2.5 19.5 5.75 19.5 9.5C19.5 12.75 16.75 14.75 14.25 16.5H9.75C7.25 14.75 4.5 12.75 4.5 9.5C4.5 5.75 7.5 2.5 12 2.5Z'),
+    draw(gore), fill(gore), S('M10.25 16.5L10.75 19M13.75 16.5L13.25 19', 2, 1.4), shape(B(9.75, 19, 14.25, 22, 1), [], 2));
+
+  add('wheel', 'wheel, rim, alloy, car wheel, spoke, hubcap, vehicle',
+    { line: C(12, 12, 9.5), body: C(12, 12, 9.5), solid: C(12, 12, 10.25) + C(12, 12, 7), tone: 1 },
+    draw(C(12, 12, 6), 1), S([0, 1, 2, 3, 4].map(i => {
+      const a = (i * 72 - 90) * Math.PI / 180;
+      return `M12 12L${n(12 + 6.5 * Math.cos(a))} ${n(12 + 6.5 * Math.sin(a))}`;
+    }).join(''), 2, 2), { line: C(12, 12, 1.75), solid: C(12, 12, 2.75), tone: 2 });
+  add('tyre', 'tyre, tire, tread, rubber, car, puncture, garage',
+    shape(B(5.5, 2.25, 18.5, 21.75, 4.5), ['M8 5.75L12 8.25L16 5.75V8L12 10.5L8 8Z', 'M8 11L12 13.5L16 11V13.25L12 15.75L8 13.25Z', 'M8 16.25L12 18.75L16 16.25V18L12 20.25L8 18Z']),
+    draw('M8 6.5L12 9L16 6.5M8 11.25L12 13.75L16 11.25M8 16L12 18.5L16 16'));
+  add('steering-wheel', 'steering wheel, drive, driver, driving, car, control, helm',
+    { line: C(12, 12, 9.25), body: C(12, 12, 9.25), solid: C(12, 12, 10.25) + C(12, 12, 7.5), tone: 1 },
+    { line: C(12, 12, 2.75), solid: C(12, 12, 3.5), tone: 2 },
+    S('M3 10.75L9.5 11.5M21 10.75L14.5 11.5M12 14.75V20.75', 2, 2.5));
+  add('engine', 'engine, motor, machine, check engine, mechanic, car, power',
+    shape(Q([[6.5, 9.5], [16.5, 9.5], [18.5, 11.5], [20, 11.5], [20, 10], [22, 10], [22, 18], [20, 18], [20, 16.5], [18.5, 16.5], [18.5, 19], [11, 19], [8.25, 16.25], [6.5, 16.25], [6.5, 14], [4, 14], [4, 17], [2.25, 17], [2.25, 9.5], [4, 9.5], [4, 12], [6.5, 12]], .5)),
+    shape(B(8.5, 4, 14.5, 6.5, .75), [], 2), S('M11.5 6.5V9.5', 2, 2));
+  const post = (x, X, ...holes) => shape(Q([[x, 21], [x, 3], [X, 3], [X, 21]], 1.75), holes);
+  add('fuel-pump', 'fuel pump, petrol, gas station, diesel, refuel, filling station, fuel',
+    post(3.75, 13.75, B(6, 5.5, 11.5, 10, .75)), draw(B(6.25, 5.75, 11.25, 9.75, .75)),
+    S('M2.25 21.25H15.25', 2, 1.75),
+    S('M13.75 12.5H14.75C16 12.5 16.75 13.25 16.75 14.5V17C16.75 19.75 21 19.75 21 17V8.5L17.75 5.25', 2, 1.75));
+  const bolt = [[9.75, 6], [5.75, 13], [8.5, 13], [7.5, 18], [11.75, 10.75], [9, 10.75]];
+  add('ev-charger', 'ev charger, electric vehicle, charging station, plug, charge, electric car, power',
+    post(2.75, 14.75, Q(bolt, .25)), draw(Q(bolt, .25)), S('M2.25 21.25H16', 2, 1.75),
+    shape(B(16.5, 7.5, 21.5, 12, 1.25), [], 2), S('M14.75 17.5H17C18.5 17.5 19 16.5 19 15V12M17.75 7.5V4.5M20.25 7.5V4.5', 2, 1.6));
+  add('car-key', 'car key, key fob, remote, unlock, ignition, vehicle, keyless',
+    shape(B(6, 10.5, 18, 22, 4.5), [C(12, 14.25, 1.5), C(12, 18.25, 1.5)]),
+    pip(12, 14.25, 1.25), pip(12, 18.25, 1.25), S('M12 10.5V2.75M12 4H15M12 7.25H14', 2, 2.25));
+
+  add('traffic-light', 'traffic light, signal, stoplight, road, crossing, red green, junction',
+    shape(B(7, 2.25, 17, 18.75, 4.5), [C(12, 6, 1.6), C(12, 10.5, 1.6), C(12, 15, 1.6)]),
+    draw(C(12, 6, 1.5) + C(12, 10.5, 1.5) + C(12, 15, 1.5)), fill(C(12, 6, .8)), S('M12 19V22', 2, 2.5));
+  const stripes = [Q([[9.6, 7.75], [14.4, 7.75], [15.2, 10.5], [8.8, 10.5]], 0), Q([[8, 13.25], [16, 13.25], [16.8, 16], [7.2, 16]], 0)];
+  add('traffic-cone', 'traffic cone, cone, roadwork, construction, barrier, safety, caution',
+    shape(Q([[10.5, 2.75], [13.5, 2.75], [18.25, 19], [5.75, 19]], 1), stripes),
+    draw('M9.25 9H14.75M7.75 14.5H16.25'), shape(B(2.75, 19, 21.25, 22, 1.25), [], 2));
+  add('road', 'road, highway, street, route, drive, lane, motorway',
+    shape(Q([[7.75, 3], [16.25, 3], [21.5, 21], [2.5, 21]], 1), [B(11.25, 5.25, 12.75, 8, .25), B(11, 10.5, 13, 13.5, .25), B(10.75, 16, 13.25, 19.25, .25)]),
+    draw('M12 5.75V7.75M12 11V13.5M12 16.75V18.75'));
+  const oct = (r, y = 10) => sharp => {
+    const k = r * .4142;
+    return P([[12 - k, y - r], [12 + k, y - r], [12 + r, y - k], [12 + r, y + k], [12 + k, y + r], [12 - k, y + r], [12 - r, y + k], [12 - r, y - k]], sharp ? 0 : 1);
+  };
+  add('stop-sign', 'stop sign, stop, road sign, traffic sign, halt, warning, octagon',
+    shape(oct(8), [oct(5.75), oct(4.25)]), draw(oct(4.5)), fill(oct(2.5)), S('M12 18V22', 2, 2.5));
+  const pee = 'M8.5 17.5V6.5H13a3.75 3.75 0 0 1 0 7.5H11V17.5Z' + 'M11 9V11.5H13a1.25 1.25 0 0 0 0-2.5Z';
+  add('parking', 'parking, park, car park, lot, garage, sign, p',
+    shape(B(3, 3, 21, 21, 4), [pee]), draw('M9.75 17V7.75H13a3 3 0 0 1 0 6H9.75'), fill('M9.75 16.25V7.75H13a3 3 0 0 1 0 6H11.5V11.75H13a1 1 0 0 0 0-2H11.5V16.25Z'));
+  add('crosswalk', 'crosswalk, zebra crossing, pedestrian, walk, road, crossing, safety',
+    dot(13, 3.75, 1.9), S('M12.5 7.5L11.5 11.75M12.5 7.5L15.75 10H17.5M12.25 8L9 9.75L8.5 12M11.5 11.75L14.25 13.5V16M11.5 11.75L10.75 13.75L8.25 16', 2, 1.75),
+    [0, 1, 2, 3].map(i => shape(Q([[3.5 + i * 5, 18.25], [5.75 + i * 5, 18.25], [4.75 + i * 5, 22], [2.25 + i * 5, 22]], .25))));
+  add('no-entry', 'no entry, do not enter, forbidden, prohibited, road sign, restricted, stop',
+    shape(C(12, 12, 9.25), [B(5.75, 9.75, 18.25, 14.25, 1)]), draw(B(6.5, 10, 17.5, 14, 1)), fill(B(7, 10.75, 17, 13.25, .5)));
+  const marks = [10.75, 15.75].map(x => P([[x, 9], [x + 2.5, 9], [x + .75, 13], [x - 1.75, 13]]));
+  add('toll', 'toll, barrier, gate, checkpoint, booth, boom gate, toll plaza',
+    shape(B(2.75, 7.5, 8, 21, 1.5), [C(5.4, 11, 1.1)]), pip(5.4, 11),
+    shape(B(8, 9, 22, 13, 1), marks, 2), draw('M13.25 9L11.5 13M18.25 9L16.5 13'), S('M2.25 21.25H21.75', 2, 1.75));
 }

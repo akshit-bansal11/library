@@ -510,6 +510,32 @@ plane-takeoff|Transport|O
 plane-landing|Transport|O
 helicopter|Transport|O
 drone|Transport|O
+hot-air-balloon|Transport|O
+parachute|Transport|O
+ship|Transport|O
+cruise-ship|Transport|O
+sailboat|Transport|O
+speedboat|Transport|O
+ferry|Transport|O
+canoe|Transport|O
+submarine|Transport|O
+anchor|Transport|O
+cable-car|Transport|O
+wheel|Transport|O
+tyre|Transport|O
+steering-wheel|Transport|O
+engine|Transport|O
+fuel-pump|Transport|O
+ev-charger|Transport|O
+car-key|Transport|O
+traffic-light|Transport|O
+traffic-cone|Transport|O
+road|Transport|O
+stop-sign|Transport|O
+parking|Transport|O
+crosswalk|Transport|O
+no-entry|Transport|O
+toll|Transport|O
 anthropic|AI logos|L:anthropic
 antigravity|AI logos|L:antigravity
 chatgpt|AI logos|L:chatgpt
