@@ -1227,3 +1227,26 @@ yarn|Work and system logos|S:yarn.svg
 ygeeker|Work and system logos|S:ygeeker.svg
 zed|Work and system logos|S:zed-logo.svg
 zoom|Work and system logos|S:zoom.svg
+face-happy|Faces and hands|O
+face-laugh|Faces and hands|O
+face-wink|Faces and hands|O
+face-neutral|Faces and hands|O
+face-sad|Faces and hands|O
+face-cry|Faces and hands|O
+face-angry|Faces and hands|O
+face-surprised|Faces and hands|O
+face-love|Faces and hands|O
+face-cool|Faces and hands|O
+face-sleepy|Faces and hands|O
+face-sick|Faces and hands|O
+face-thinking|Faces and hands|O
+face-confused|Faces and hands|O
+face-tongue|Faces and hands|O
+face-kiss|Faces and hands|O
+face-mask|Faces and hands|O
+face-dead|Faces and hands|O
+skull|Faces and hands|O
+ghost|Faces and hands|O
+alien|Faces and hands|O
+clown|Faces and hands|O
+poop|Faces and hands|O
