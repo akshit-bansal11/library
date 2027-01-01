@@ -25,9 +25,9 @@
     const mid = 'M5.9 6.6C5.9 6.6 7.6 8.8 12.3 10.15C12.3 10.15 15.8 11.15 17.4 13.05C17.4 13.05 19.05 14.3 19.65 18.7C19.65 18.7 18.3 16.1 14.4 15.1C14.4 15.1 10.3 14.05 9.25 13.45C8.15 12.85 6.95 11.8 6.5 10.3C6.05 8.8 5.8 7.1 5.9 6.6Z';
     const top = 'M10.45 2C10.45 2 11.65 3.85 13.8 4.95C13.8 4.95 15.8 6.1 16.9 7.3C16.9 7.3 17.9 8.2 18.6 10.15C18.6 10.15 19.05 11.25 19.15 13.55C19.15 13.55 18.25 11.9 17.4 11.35C17.4 11.35 16.5 10.6 15.3 10C14.15 9.4 13.15 8.9 12.25 8.1C11.35 7.25 10.7 6.25 10.55 5.2C10.35 4.15 10.35 2.75 10.45 2Z';
     add('learnthis', 'learnthis, academy, courses, education, learning, feathers', [
-      { tone: 2, line: fit(mid, .93), body: mid, solid: mid },
-      { line: fit(low, .93), body: low, solid: low },
-      { line: s => fit(top, s ? .87 : .93), body: top, solid: top }
+      { tone: 2, line: s => fit(mid, s ? .84 : .93), body: mid, solid: mid },
+      { line: s => fit(low, s ? .84 : .93), body: low, solid: low },
+      { line: s => fit(top, s ? .84 : .93), body: top, solid: top }
     ]);
   }
 
