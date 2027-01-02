@@ -13,9 +13,21 @@
   add('padlock-key', 'padlock and key, lock, unlock, secure, password, access, encryption, safety',
     S('M4.5 10V7A3.5 3.5 0 0 1 11.500 7V10', 2), B(bx(2, 10, 14, 20, 2), dot(8, 14, 1.5), ln([[8, 15], [8, 17]], 1.4)),
     B(C(19, 6.5, 3), dot(19, 6, 1)), SL([19, 9.5], [19, 21]), SL([19, 17], [22, 17]), SL([19, 20.5], [22, 20.5]));
-  add('key-card', 'key card, access card, hotel key, swipe card, entry pass, badge, door, security',
-    B(bx(2, 4.5, 22, 19.5, 2.5), win(bx(4.5, 9.5, 10, 14.5, 1)), ln(arc(11, 12, 3, 3, -50, 50), 1.3), D((s, b) => b ? '' : P(arc(11, 12, 6, 5, -45, 45), 0, false), seg(arc(11, 12, 6, 5, -45, 45), 1.3)),
-      ln([[4.5, 17], [13, 17]], 1.2)));
+  {
+    const card = bx(2, 4.5, 22, 19.5, 2.5);
+    const chip = bx(4.5, 9.5, 10, 14.5, 1);
+    const w1 = ln(arc(11, 12, 3, 3, -50, 50), 1.3);
+    const w2 = ln(arc(11, 12, 6, 5, -45, 45), 1.3);
+    const bar = ln([[4.5, 17], [13, 17]], 1.2);
+    add('key-card', 'key card, access card, hotel key, swipe card, entry pass, badge, door, security',
+      { line: card, body: card, solid: card, cuts: [{ d: chip }, { d: w1.hole }, { d: w2.hole }, { d: bar.hole }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : chip(s), fill: (s, b) => b ? box(5.75, 9.25, 11.25, 14.75, s ? 0 : 1) : '' },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M15.72 8.61A4.2 4.8 0 0 1 15.72 15.39' : w1.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : w2.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : bar.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: chip },
+      ...[w1, w2, bar].map(c => ({ tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole })));
+  }
   add('shield-x', 'shield cross, unprotected, blocked, security failed, threat, denied, unsafe, antivirus',
     B(shield, win(pg([[7.8, 9.3], [9.3, 7.8], [12, 10.5], [14.7, 7.8], [16.2, 9.3], [13.5, 12], [16.2, 14.7], [14.7, 16.2], [12, 13.5], [9.3, 16.2], [7.8, 14.7], [10.5, 12]], .3))));
   add('shield-alert', 'shield alert, security warning, risk, threat, vulnerability, attention, protection, exclamation',

@@ -86,9 +86,16 @@
     { tone: 2, style: 'line', line: P(bar, 0, false) },
     { tone: 3, tones: ['duotone'], style: 'solid', solid: flame },
     { tone: 3, tones: ['duotone'], style: 'solid', solid: seg(bar, 1.3) });
-  add('no-smoking', 'no smoking, smoke free, ban, prohibited, cigarette, health, forbidden, sign',
-    S(C(12, 12, 9.8), 2), B(bx(5.5, 13, 18.5, 16, .4), ln([[15, 13.5], [15, 15.5]], 1)),
-    S('M15.5 11Q17 9.5 15.5 8T15.5 5.5', 1.4), SL([5, 5], [19, 19]));
+  {
+    const cig = bx(5.5, 13, 18.5, 16, .4), filt = ln([[15, 13.5], [15, 15.5]], 1);
+    add('no-smoking', 'no smoking, smoke free, ban, prohibited, cigarette, health, forbidden, sign',
+      S((s, b) => C(12, 12, b ? 9.75 : 9.8), 2),
+      { line: (s, b) => b ? '' : cig(s), body: (s, b) => b ? '' : cig(s), fill: (s, b) => b ? box(6, 13, 18, 16, s ? 0 : .4) : '', solid: cig, cuts: [{ d: filt.hole }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : filt.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: filt.hole },
+      S((s, b) => b ? '' : 'M15.5 11Q17 9.5 15.5 8T15.5 5.5', 1.4),
+      { tone: 2, line: (s, b) => b ? 'M5.106 5.106L18.894 18.894' : L([5, 5], [19, 19]), solid: L([5, 5], [19, 19]), width: 2 });
+  }
   add('smoking', 'smoking, cigarette, smoke, tobacco, smoking area, nicotine, habit, lounge',
     B(bx(2, 16, 22, 20.5, 1), ln([[16, 17], [16, 19.5]], 1.2)),
     S('M17 13.5C17 10.5 12 11 12 8S15 5.5 14.5 2.5', 1.8), S('M21 13.5C21 10 17.5 10.5 17.5 7.5', 1.8));

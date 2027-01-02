@@ -69,7 +69,18 @@
   add('passport', 'passport, travel document, identity, border, visa, citizen, booklet, airport',
     B(bx(4.5, 2, 19.5, 22, 2.5), ring(12, 9.8, 4.4), ln([[8.6, 9.8], [15.4, 9.8]], .9), D((s, b) => b ? '' : P(arc(12, 9.8, 1.9, 4.4, 0, 360), 0, true), seg(arc(12, 9.8, 1.9, 3.6, 95, 265), .8) + seg(arc(12, 9.8, 1.9, 3.6, -85, 85), .8)),
       ln([[8.5, 18], [15.5, 18]], 1.2)));
-  add('visa', 'visa, entry stamp, permit, immigration, approval, passport page, border, travel',
-    B(bx(3, 2.5, 21, 21.5, 2), ln([[6.5, 6.5], [15, 6.5]], 1.1), ln([[6.5, 10], [11, 10]], 1.1),
-      ring(14, 15, 4.3), ln([[12.2, 15], [13.6, 16.4], [16, 13.8]], 1.1)));
+  {
+    const frame = bx(3, 2.5, 21, 21.5, 2);
+    const l1 = ln([[6.5, 6.5], [15, 6.5]], 1.1);
+    const l2 = ln([[6.5, 10], [11, 10]], 1.1);
+    const seal = ring(14, 15, 4.3);
+    const check = ln([[12.2, 15], [13.6, 16.4], [16, 13.8]], 1.1);
+    add('visa', 'visa, entry stamp, permit, immigration, approval, passport page, border, travel',
+      { line: frame, body: frame, solid: frame, cuts: [l1, l2, seal, check].map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M6.75 6.75H15.75' : l1.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M6.75 11H10.25' : l2.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : seal.line, fill: (s, b) => b ? C(14.75, 15.5, 3.25) : '' },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : check.line },
+      ...[l1, l2, seal, check].map(c => ({ tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole })));
+  }
 }

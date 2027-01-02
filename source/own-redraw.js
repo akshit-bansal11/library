@@ -81,7 +81,7 @@
       join(C(7.5, 12, 1.6), C(12, 12, 1.6), C(16.5, 12, 1.6))));
   card('toast', 'toast, notification, snackbar, message, alert, popup', 'M7 10.75V13.25M11.5 12H17.5',
     join(bar(7, 10.75, 7, 13.25, 2.5), bar(11.5, 12, 17.5, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
-  card('search-field', 'search, field, input, find, box, query', C(9.5, 11.25, 2.5) + 'M11.25 13L13.75 15.5',
+  card('search-field', 'search, field, input, find, box, query', C(9.5, 11.25, 2.5) + 'M11.25 13L13.75 15.5M15.75 12H18',
     join(C(9.5, 11.25, 3.25), C(9.5, 11.25, 1.25), bar(12.35, 14.1, 13.85, 15.6, 1.75), bar(15.75, 12, 18, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
   card('passcode', 'passcode, password, pin, security, code, dots', dots3(1.4, [7, 12], [12, 12], [17, 12]),
     join(C(7, 12, 1.75), C(12, 12, 1.75), C(17, 12, 1.75)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
