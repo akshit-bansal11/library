@@ -91,7 +91,7 @@ Draw on a 24 grid, with the live area from 2 to 22.
 
 ## Logos
 
-Company logos are redrawn in this library's own style. They are not the brands' official artwork, and the names and marks belong to their owners.
+Company logos are redrawn in this library's own style. They are not the brands' official artwork, and the names and marks belong to their owners. To have a logo removed, raise an issue: https://github.com/akshit-bansal11/library/issues
 
 ## Licence
 
