@@ -126,11 +126,14 @@
       return tick + lCorner;
     }).join('');
     const starSolid = s => star4(12, 12, 3.25, 5.4, s ? 0 : .15);
+    const facets = segs + corners;
     add('gemma', 'gemma, google gemma, open model, llm, star, facets, diamond, ai',
-      { style: 'line', line: cross + grid + C(12, 12, 6.9), body: C(12, 12, 6.9) },
+      { style: 'line', line: (s, b) => b ? '' : cross + grid + C(12, 12, 6.9), body: (s, b) => b ? '' : C(12, 12, 6.9) },
       { style: 'line', free: true, line: (s, b) => b ? '' : diags },
-      { style: 'line', tone: 2, fill: starLine },
-      { style: 'solid', solid: s => segs + corners + ticks(s) },
+      { style: 'line', tone: 2, line: (s, b) => b ? '' : starLine(s), fill: (s, b) => b ? starSolid(s) : starLine(s) },
+      { style: 'line', tones: ['normal'], fill: (s, b) => b ? facets + ticks(s) : '' },
+      { style: 'line', tones: ['duotone'], body: (s, b) => b ? facets + ticks(s) : '' },
+      { style: 'solid', solid: s => facets + ticks(s) },
       { style: 'solid', tone: 2, solid: starSolid });
   }
 

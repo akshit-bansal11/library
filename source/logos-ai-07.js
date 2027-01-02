@@ -85,13 +85,12 @@
   }
 
   { /* Continuous curved ribbon forming a stylized double-loop V. */
-    const leftStroke = 'M9.95 14.2C8.95 11.4 7.9 8.75 7.15 8.1C5.9 7.05 4.1 7.6 3.55 9.2C3 10.8 4.45 14.1 5.35 15.9C6.45 18.1 7.75 18.85 8.75 18.7C9.65 18.55 10.45 17.55 11.1 16.2C11.75 14.95 12.25 14.65 12.87 14.58';
-    const rightStroke = 'M12.87 14.58C13.95 11.2 14.85 8.2 15.35 6.8C16.15 4.65 18.35 4.25 19.65 5.45C20.9 6.6 20.95 8.45 20.3 10.4C19.65 12.35 18.7 15.15 18.1 16.5C17.25 18.45 15.55 19.15 13.9 18.45';
     const leftSolid = 'M11.66 14.57C10.95 16.65 9.85 17.53 8.76 17.53C7.4 17.53 6.7 16.25 6.41 15.5L4.39 10.11C4.15 9.54 4.4 8.41 5.34 8.07C6.34 7.71 6.99 8.55 7.15 9L9.67 15.44C10.27 14.67 10.65 13.41 10.9 12.52L9.25 8.18C8.46 6.15 6.39 5.23 4.47 5.94C2.91 6.51 1.42 8.48 2.23 10.95L4.32 16.31C4.63 17.13 5.88 19.78 8.71 19.78C11.4 19.78 13.15 17.2 14.09 14.6Z';
     const rightSolid = 'M14.09 14.6C14.8 12.25 16.38 7.27 16.38 7.27C16.66 6.35 17.8 6.08 18.52 6.31C19.02 6.48 19.93 7.17 19.64 8.25C19.58 8.45 18.04 13.42 17.47 14.94C17.17 15.73 16.42 17.44 14.7 17.2C14.18 18.36 13.74 19.04 13.08 19.64C15.23 20.66 18.35 19.63 19.66 15.66C20.15 14.18 21.87 8.86 21.87 8.86C22.37 7.22 21.48 4.88 19.17 4.12C16.74 3.32 14.65 5.03 14.16 6.59L11.66 14.57Z';
     add('vidu', 'vidu, shengshu, video, ai, ribbon, generation, film, animation',
-      { style: 'line', line: leftStroke, body: leftSolid },
-      { style: 'line', line: rightStroke, tone: 2 },
+      { style: 'line', tones: ['normal'], fill: leftSolid + rightSolid },
+      { style: 'line', tones: ['duotone'], body: leftSolid },
+      { style: 'line', tones: ['duotone'], tone: 2, fill: rightSolid },
       { style: 'solid', solid: leftSolid },
       { style: 'solid', solid: rightSolid, tone: 2 });
   }

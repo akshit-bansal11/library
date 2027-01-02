@@ -95,15 +95,17 @@
   }
 
   { /* Isometric hexagon with right face and top-left L cutouts. */
-    const outer = s => P([[12, 2], [21.1, 7], [21.1, 17], [12, 22], [2.9, 17], [2.9, 7]], s ? 0 : 1.1);
-    const rCut = s => P([[12, 12], [18.1, 8.65], [18.1, 15.35], [12, 18.7]], s ? 0 : .7);
+    const outer = s => P([[12, 2.6], [20.55, 7.3], [20.55, 16.7], [12, 21.4], [3.45, 16.7], [3.45, 7.3]], s ? 0 : 1.1);
+    const rPts = [[12, 12], [18.1, 8.65], [18.1, 15.35], [12, 18.7]];
+    const rCut = (s, k = 1) => P(rPts.map(([x, y]) =>
+      [+(15.05 + (x - 15.05) * k).toFixed(2), +(13.675 + (y - 13.675) * k).toFixed(2)]), s ? 0 : .7);
     const lCut = s => P([[12, 5.3], [5.9, 8.65], [5.9, 15.35], [8.95, 17.03], [8.95, 10.33, 1.3], [15.05, 6.98]], s ? 0 : .7);
     add('wenxin', 'wenxin, ernie, ernie-bot, baidu, yiyan, cube, hexagon, ai, llm',
       { line: (s, b) => b ? '' : outer(s) },
-      { line: (s, b) => b ? '' : rCut(s), body: rCut, tone: 2 },
+      { line: (s, b) => b ? '' : rCut(s), body: s => rCut(s), tone: 2 },
       { line: (s, b) => b ? '' : lCut(s) },
       { fill: (s, b) => b ? outer(s) + rCut(s) + lCut(s) : '', style: 'line', tone: 1 },
-      { style: 'solid', solid: outer, cuts: [{ d: rCut }, { d: lCut }], tone: 1 },
-      { style: 'solid', solid: rCut, tone: 2 });
+      { style: 'solid', solid: outer, cuts: [{ d: s => rCut(s, 1.18) }, { d: lCut }], tone: 1 },
+      { style: 'solid', solid: s => rCut(s, .82), tone: 2 });
   }
 }

@@ -2,12 +2,12 @@
   const add = (name, keys, ...parts) => icon({ name, src: 'own', keys, parts: parts.flat() });
 
   { /* Luma: left folded panel and a front diamond sharing the middle fold. */
-    const left = (s) => P([[3.4, 7], [12, 2], [12, 22], [3.4, 17]], s ? 0 : .45);
-    const dia = (s) => P([[3.4, 17], [12, 12], [20.6, 17], [12, 22]], s ? 0 : .45);
-    const out = (s) => P([[3.4, 7], [12, 2], [12, 12], [20.6, 17], [12, 22], [3.4, 17]], s ? 0 : .45);
+    const left = (s) => P([[4.69, 7.75], [12, 3.5], [12, 11.57], [4.44, 15.82]], s ? 0 : .45);
+    const dia = (s) => P([[4.94, 16.68], [12.25, 12.43], [19.31, 16.25], [12, 20.5]], s ? 0 : .45);
+    const out = (s) => P([[4.69, 7.75], [12, 3.5], [12, 12], [19.31, 16.25], [12, 20.5], [4.69, 16.25]], s ? 0 : .45);
     add('luma', 'luma, ai, video, dream machine, generate, creative, 3d, ray',
       { line: out, body: out },
-      { line: () => 'M3.4 17L12 12L12 22', tone: 2 },
+      { line: () => 'M4.69 16.25L12 12L12 20.5', tone: 2 },
       { style: 'solid', solid: left, tone: 2 },
       { style: 'solid', solid: dia });
   }
@@ -43,17 +43,21 @@
 
   { /* Ideogram: rounded i bars with a spark and a dot. */
     const bar = (x, y, w, h, r) => (s) => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], s ? 0 : r);
-    const b1 = bar(3.2, 4.0, 8.4, 2.4, 1.2);
-    const b2 = bar(3.2, 10.8, 8.4, 2.4, 1.2);
-    const b3 = bar(3.2, 17.6, 8.4, 2.4, 1.2);
-    const spark = (s) => P([[16.2, 3.0], [17.2, 6.2], [20.4, 7.2], [17.2, 8.2], [16.2, 11.4], [15.2, 8.2], [12.0, 7.2], [15.2, 6.2]], s ? 0 : .25);
-    const dot = C(19.2, 15.0, 1.6);
+    const b1 = bar(3.2, 4.0, 7.2, 2.4, 1.2);
+    const b2 = bar(3.2, 10.8, 7.2, 2.4, 1.2);
+    const b3 = bar(3.2, 17.6, 7.2, 2.4, 1.2);
+    const bars = s => b1(s) + b2(s) + b3(s);
+    const spark = (s) => P([[17.0, 4.0], [18.5, 5.9], [20.4, 7.4], [18.5, 8.9], [17.0, 10.8], [15.5, 8.9], [13.6, 7.4], [15.5, 5.9]], s ? 0 : .25);
+    const dot = C(19.4, 15.8, 1.6);
     add('ideogram', 'ideogram, ai, image, generate, text, typography, creative, art',
-      { line: b1, body: b1 },
-      { line: b2, body: b2 },
-      { line: b3, body: b3 },
-      { line: spark, body: spark, tone: 2 },
-      { line: dot, body: dot, tone: 2 },
+      { line: (s, b) => b ? '' : b1(s), body: (s, b) => b ? '' : b1(s) },
+      { line: (s, b) => b ? '' : b2(s), body: (s, b) => b ? '' : b2(s) },
+      { line: (s, b) => b ? '' : b3(s), body: (s, b) => b ? '' : b3(s) },
+      { line: (s, b) => b ? '' : spark(s), body: (s, b) => b ? '' : spark(s), tone: 2 },
+      { line: (s, b) => b ? '' : dot, body: (s, b) => b ? '' : dot, tone: 2 },
+      { style: 'line', tones: ['normal'], fill: (s, b) => b ? bars(s) + spark(s) + dot : '' },
+      { style: 'line', tones: ['duotone'], body: (s, b) => b ? bars(s) : '' },
+      { style: 'line', tones: ['duotone'], tone: 2, fill: (s, b) => b ? spark(s) + dot : '' },
       { style: 'solid', solid: b1 },
       { style: 'solid', solid: b2 },
       { style: 'solid', solid: b3 },
@@ -92,14 +96,17 @@
     const midBot = (s) => P([[6.2, 13.2], [9.2, 13.2], [6.2, 16.6]], s ? 0 : .2);
     const mark = (s) => topNotch(s) + botNotch(s) + midTop(s) + midBot(s);
     add('exa', 'exa, ai, search, web, neural, api, find, answers',
-      { line: out, body: out },
-      { line: topNotch, tone: 2 },
-      { line: botNotch, tone: 2 },
-      { line: midTop, tone: 2 },
-      { line: midBot, tone: 2 },
-      { style: 'solid', solid: out, cuts: [{ d: mark }] },
-      { style: 'solid', tones: ['duotone'], solid: out, tone: 1 },
-      { style: 'solid', tones: ['duotone'], solid: mark, tone: 2 });
+      { line: (s, b) => b ? '' : out, body: (s, b) => b ? '' : out },
+      { line: (s, b) => b ? '' : topNotch, tone: 2 },
+      { line: (s, b) => b ? '' : botNotch, tone: 2 },
+      { line: (s, b) => b ? '' : midTop, tone: 2 },
+      { line: (s, b) => b ? '' : midBot, tone: 2 },
+      { fill: (s, b) => b ? out + mark(s) : '', style: 'line', tones: ['normal'] },
+      { body: (s, b) => b ? out : '', style: 'line', tones: ['duotone'] },
+      { fill: (s, b) => b ? mark(s) : '', style: 'line', tones: ['duotone'], tone: 2 },
+      { style: 'solid', solid: out, cuts: [{ d: mark }], tones: ['normal'] },
+      { style: 'solid', solid: out, tones: ['duotone'], tone: 1 },
+      { style: 'solid', solid: mark, tones: ['duotone'], tone: 2 });
   }
 
   { /* Jina: a circle and a j-shaped pill. */

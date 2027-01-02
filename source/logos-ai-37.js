@@ -5,19 +5,22 @@
     { style: 'solid', solid: C(12, 12, 10) + mark }, { style: 'solid', tones: ['duotone'], solid: mark, tone: 2 }, extra);
 
   { /* Lowercase a on a 5 x 7 coarse grid, horizontal strokes only, plus a block cursor. */
-    const x0 = 3.2, y0 = 4.0, cw = 1.9, ch = 1.4, px = 2.2, py = 1.9;
+    const x0 = 2.8, y0 = 3.8, cw = 2.1, ch = 1.3, px = 3.3, py = 2.4;
     const cell = (c, r) => box(x0 + c * px, y0 + r * py, x0 + c * px + cw, y0 + r * py + ch);
     const a = [[1, 0], [2, 0], [3, 0], [0, 1], [4, 1], [4, 2], [1, 3], [2, 3], [3, 3], [4, 3], [0, 4], [4, 4], [1, 5], [2, 5], [3, 5], [4, 6]].map(([c, r]) => cell(c, r)).join('');
-    const cursor = box(15.2, y0, 17.3, y0 + 6 * py + ch);
+    const cursor = box(19.2, y0, 21.3, y0 + 6 * py + ch);
     const mark = a + cursor;
     add('aider', 'aider, ai coding, code assistant, terminal, cli, pair programming, open source, git',
-      { line: mark, body: mark },
-      { style: 'solid', solid: mark },
-      { style: 'solid', tones: ['duotone'], solid: a, tone: 2 });
+      { fill: mark, style: 'line', tones: ['normal'] },
+      { body: cursor, style: 'line', tones: ['duotone'] },
+      { fill: a, style: 'line', tones: ['duotone'], tone: 2 },
+      { style: 'solid', solid: mark, tones: ['normal'] },
+      { style: 'solid', solid: cursor, tones: ['duotone'] },
+      { style: 'solid', solid: a, tones: ['duotone'], tone: 2 });
   }
 
   { /* Three stacked bands: full top and bottom bars, middle row split into left pill and right rail. */
-    const sc = (x, y) => [2 + x / 256 * 20, 2.6 + y / 256 * 18.8];
+    const sc = (x, y) => [2 + x / 256 * 20, 2 + y / 256 * 20];
     const rr = (x, y, w, h, r) => {
       const [x1, y1] = sc(x, y), [x2, y2] = sc(x + w, y + h);
       return box(x1, y1, x2, y2, r);
@@ -33,10 +36,14 @@
     const bot = rr(59.4, 189, 145, 25.1, 1.0);
     const mark = top + midL + midR + lowL + lowR + bot;
     const body = top + midR + bot;
+    const strong = midL + lowL + lowR;
     add('descript', 'descript, video editing, audio editing, transcription, podcast, ai video, editor, media',
-      { line: mark, body: mark },
-      { style: 'solid', solid: mark },
-      { style: 'solid', tones: ['duotone'], solid: body, tone: 2 });
+      { body: body, style: 'line', tones: ['duotone'] },
+      { fill: strong, style: 'line', tones: ['duotone'], tone: 2 },
+      { fill: mark, style: 'line', tones: ['normal'] },
+      { style: 'solid', solid: body, tones: ['duotone'] },
+      { style: 'solid', solid: strong, tones: ['duotone'], tone: 2 },
+      { style: 'solid', solid: mark, tones: ['normal'] });
   }
 
   { /* Four rounded lobes forming a cross spark, pinched at center. */
@@ -53,58 +60,40 @@
       { style: 'solid', tones: ['duotone'], solid: out, tone: 2 });
   }
 
-  { /* Central dot with 8 satellite dots and 8 connector lobes, scaled from 100 grid. */
-    const s = v => +(2 + v / 100 * 20).toFixed(2);
-    const dot = (cx, cy, r) => C(s(cx), s(cy), r / 100 * 20);
-    const center = dot(50, 50, 8.4);
-    // 8 satellite dots (cardinal + diagonal), original radius 2.5 in 100 grid
+  { /* Central dot with 8 satellite dots, all filled discs with open space between them. */
+    const center = C(12, 12, 3.4);
     const sats = [
-      [50, 22.5], [50, 77.5], [30.1, 30.6], [69.9, 69.4],
-      [69.9, 30.6], [30.1, 69.4], [77.5, 50], [22.5, 50]
-    ].map(([x, y]) => dot(x, y, 2.6)).join('');
-    // 8 connector lobes as rounded capsules placed between center and satellites.
-    // Each built as a rounded diamond/lozenge approximating the organic blob.
-    const lobe = (cx, cy, angle, len, wid) => {
-      const a = angle * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
-      const dx = ca * len, dy = sa * len, nx = -sa * wid, ny = ca * wid;
-      const p = (px, py) => [s(cx + px), s(cy + py)];
-      return P([p(dx, dy), p(nx * 0.6, ny * 0.6), p(-dx, -dy), p(-nx * 0.6, -ny * 0.6)], 0.7);
-    };
-    // 4 diagonal + 4 axis connectors, positions/angles from reference
-    const lobes = [
-      lobe(50, 30.8, -90, 4.2, 2.2),
-      lobe(50, 69.2, 90, 4.2, 2.2),
-      lobe(35.8, 35.8, -135, 4.0, 2.2),
-      lobe(64.2, 64.2, 45, 4.0, 2.2),
-      lobe(64.2, 35.8, -45, 4.0, 2.2),
-      lobe(35.8, 64.2, 135, 4.0, 2.2),
-      lobe(69.2, 50, 0, 4.2, 2.2),
-      lobe(30.8, 50, 180, 4.2, 2.2)
-    ].join('');
-    const mark = center + sats + lobes;
+      [12, 3.6], [20.4, 12], [12, 20.4], [3.6, 12],
+      [17, 7], [17, 17], [7, 17], [7, 7]
+    ].map(([x, y]) => C(x, y, 1.6)).join('');
+    const mark = center + sats;
     add('mem0', 'mem0, ai memory, llm memory, agent memory, context, embeddings, personalization, developer tools',
-      { line: mark, body: mark },
-      { style: 'solid', solid: mark },
-      { style: 'solid', tones: ['duotone'], solid: center, tone: 2 });
+      { body: center, style: 'line', tones: ['duotone'] },
+      { fill: sats, style: 'line', tones: ['duotone'], tone: 2 },
+      { fill: mark, style: 'line', tones: ['normal'] },
+      { style: 'solid', solid: center, tones: ['duotone'] },
+      { style: 'solid', solid: sats, tones: ['duotone'], tone: 2 },
+      { style: 'solid', solid: mark, tones: ['normal'] });
   }
 
   { /* Two swept voice-wave shapes, scaled from 48 grid. */
-    const s = v => +(2 + v / 48 * 20).toFixed(2);
+    const s = v => +((v - 24.5) * 19.4 / 31.6 + 12).toFixed(2);
+    const r = v => +(v * 19.4 / 31.6).toFixed(2);
     // Rebuild the vapi mark: upper swoosh and lower swoosh forming a V/voice wave.
-    // Scaled cleanly from reference geometry.
+    // Scaled cleanly from reference geometry so the longer side fills 2 to 22.
     const top = [
       `M${s(21.3)} ${s(23.5)}`,
       `C${s(22.9)} ${s(24.3)} ${s(24.7)} ${s(23.9)} ${s(25.9)} ${s(22.5)}`,
-      `A${s(83 * 0.625)} ${s(83 * 0.625)} 0 0 0 ${s(28.1)} ${s(19.8)}`,
-      `A${s(3.7 * 0.625)} ${s(3.7 * 0.625)} 0 0 1 ${s(31)} ${s(18.4)}`,
+      `A${r(83 * 0.625)} ${r(83 * 0.625)} 0 0 0 ${s(28.1)} ${s(19.8)}`,
+      `A${r(3.7 * 0.625)} ${r(3.7 * 0.625)} 0 0 1 ${s(31)} ${s(18.4)}`,
       `C${s(32.5)} ${s(18.4)} ${s(33.8)} ${s(19.3)} ${s(34.4)} ${s(20.7)}`,
       `L${s(39.6)} ${s(33.6)}`,
       `C${s(40.3)} ${s(33.8)} ${s(39.5)} ${s(33.9)} ${s(39.3)} ${s(33.8)}`,
       `C${s(37.7)} ${s(32.7)} ${s(32.9)} ${s(29.3)} ${s(29.3)} ${s(27.5)}`,
       `C${s(27.7)} ${s(26.7)} ${s(26)} ${s(27.1)} ${s(24.9)} ${s(28.4)}`,
       `C${s(23.9)} ${s(29.6)} ${s(22.9)} ${s(31)} ${s(22.1)} ${s(32.1)}`,
-      `A${s(3.8 * 0.625)} ${s(3.8 * 0.625)} 0 0 1 ${s(19)} ${s(33.7)}`,
-      `A${s(3.7 * 0.625)} ${s(3.7 * 0.625)} 0 0 1 ${s(15.5)} ${s(31.4)}`,
+      `A${r(3.8 * 0.625)} ${r(3.8 * 0.625)} 0 0 1 ${s(19)} ${s(33.7)}`,
+      `A${r(3.7 * 0.625)} ${r(3.7 * 0.625)} 0 0 1 ${s(15.5)} ${s(31.4)}`,
       `L${s(8.7)} ${s(14.4)}`,
       `C${s(8.6)} ${s(14.2)} ${s(8.8)} ${s(14.1)} ${s(9)} ${s(14.2)}`,
       `C${s(10.9)} ${s(15.9)} ${s(16.7)} ${s(21.1)} ${s(21.3)} ${s(23.5)}`,
