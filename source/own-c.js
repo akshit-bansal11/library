@@ -165,6 +165,9 @@ const OwnC = (() => {
       ...more);
     driver('volume-up', 'volume, up, louder, increase, sound, speaker, audio, plus',
       bars([[17, 12, 22, 12], [19.5, 9.5, 19.5, 14.5]], 2, 2.6, 4));
+    driver('volume-high', 'volume, high, loud, max, sound, speaker, audio, waves, full',
+      st('M16.5 9A3.75 3.75 0 0 1 16.5 15', 2, undefined, 2.4),
+      st('M19 6.5A6.542 6.542 0 0 1 19 17.5', 2, undefined, 2.4));
     driver('volume-down', 'volume, down, quieter, decrease, sound, speaker, audio, minus',
       bars([[17, 12, 22, 12]], 2, 2.6, 4));
     driver('volume-mute', 'volume, mute, silent, off, sound, speaker, audio, cross',
