@@ -2841,3 +2841,14 @@ lambda|AI logos|O
 nebius|AI logos|O
 siliconflow|AI logos|O
 codeflicker|Code logos|O
+arcee|AI logos|O
+crusoe|AI logos|O
+greenpt|AI logos|O
+infinigence|AI logos|O
+kwaipilot|AI logos|O
+novita|AI logos|O
+parasail|AI logos|O
+reflection|AI logos|O
+straico|AI logos|O
+tavily|AI logos|O
+wafer|AI logos|O
