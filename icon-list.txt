@@ -2818,14 +2818,6 @@ google-stitch|AI logos|O
 jasper|AI logos|O
 copy-ai|AI logos|O
 beautiful-ai|AI logos|O
-android-studio|Code logos|O
-xcode|Code logos|O
-openhands|Code logos|O
-greptile|Code logos|O
-zencoder|Code logos|O
-command-code|Code logos|O
-codeflicker|Code logos|O
-poolside|Code logos|O
 jimeng|AI logos|O
 kolors|AI logos|O
 reve|AI logos|O
