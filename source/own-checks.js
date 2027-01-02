@@ -84,7 +84,7 @@
     return [n(cx + rad * Math.cos(a)), n(cy + rad * Math.sin(a))];
   }), R(s, .28));
   const heartPath = (cx, cy, sc = 1) => s => s
-    ? `M${cx} ${n(cy + 3.2 * sc)}L${n(cx - 3.3 * sc)} ${n(cy - .3 * sc)}L${n(cx - 1.75 * sc)} ${n(cy - 2.9 * sc)}L${cx} ${n(cy - 1.3 * sc)}L${n(cx + 1.75 * sc)} ${n(cy - 2.9 * sc)}L${n(cx + 3.3 * sc)} ${n(cy - .3 * sc)}Z`
+    ? `M${cx} ${n(cy + 3.1 * sc)}L${n(cx - 3.2 * sc)} ${n(cy - .1 * sc)}V${n(cy - 1.3 * sc)}L${n(cx - 1.6 * sc)} ${n(cy - 2.9 * sc)}L${cx} ${n(cy - 1.3 * sc)}L${n(cx + 1.6 * sc)} ${n(cy - 2.9 * sc)}L${n(cx + 3.2 * sc)} ${n(cy - 1.3 * sc)}V${n(cy - .1 * sc)}Z`
     : `M${cx} ${n(cy + 3.2 * sc)}C${n(cx - 3.9 * sc)} ${n(cy + .4 * sc)} ${n(cx - 4.1 * sc)} ${n(cy - 3.2 * sc)} ${n(cx - 1.6 * sc)} ${n(cy - 2.8 * sc)}C${n(cx - .6 * sc)} ${n(cy - 2.6 * sc)} ${cx} ${n(cy - 1.45 * sc)} ${cx} ${n(cy - 1.45 * sc)}C${cx} ${n(cy - 1.45 * sc)} ${n(cx + .6 * sc)} ${n(cy - 2.6 * sc)} ${n(cx + 1.6 * sc)} ${n(cy - 2.8 * sc)}C${n(cx + 4.1 * sc)} ${n(cy - 3.2 * sc)} ${n(cx + 3.9 * sc)} ${n(cy + .4 * sc)} ${cx} ${n(cy + 3.2 * sc)}Z`;
 
   /* Returns tone-2 parts for any of the 15 badge actions at (cx, cy). */
@@ -107,13 +107,13 @@
         { tone: 2, style: 'solid', solid: crossPoly(cx, cy, 2.75, 1.85) }
       ];
       case 'lock': {
-        const b = rc(cx - 2.85, cy - .35, cx + 2.85, cy + 3.35, .85);
-        const sh = `M${n(cx - 1.65)} ${n(cy - .35)}V${n(cy - 1.85)}A1.65 1.65 0 0 1 ${n(cx + 1.65)} ${n(cy - 1.85)}V${n(cy - .35)}`;
+        const by0 = n(cy - .35), by1 = n(cy + 3.25), sc = n(cy - 1.45);
+        const lockShape = s => s
+          ? `M${n(cx - 2.05)} ${by0}V${n(cy - 3.5)}H${n(cx + 2.05)}V${by0}H${n(cx + 2.85)}V${by1}H${n(cx - 2.85)}V${by0}ZM${n(cx - 1)} ${by0}V${n(cy - 2.45)}H${n(cx + 1)}V${by0}Z${box(n(cx - .72), n(cy + .73), n(cx + .72), n(cy + 2.17))}`
+          : `M${n(cx - 2.05)} ${by0}V${sc}A2.05 2.05 0 0 1 ${n(cx + 2.05)} ${sc}V${by0}Q${n(cx + 2.85)} ${by0} ${n(cx + 2.85)} ${n(by0 + .8)}V${n(by1 - .8)}Q${n(cx + 2.85)} ${by1} ${n(cx + 2.05)} ${by1}H${n(cx - 2.05)}Q${n(cx - 2.85)} ${by1} ${n(cx - 2.85)} ${n(by1 - .8)}V${n(by0 + .8)}Q${n(cx - 2.85)} ${by0} ${n(cx - 2.05)} ${by0}ZM${n(cx - 1)} ${by0}V${sc}A1 1 0 0 1 ${n(cx + 1)} ${sc}V${by0}Z${C(cx, n(cy + 1.45), .72)}`;
         return [
-          { tone: 2, style: 'line', line: b },
-          { tone: 2, style: 'line', line: sh },
-          { tone: 2, style: 'solid', solid: J(b, dot(cx, cy + 1.5, .7)) },
-          { tone: 2, style: 'solid', solid: sh, width: 1.4 }
+          { tone: 2, style: 'line', fill: lockShape },
+          { tone: 2, style: 'solid', solid: lockShape }
         ];
       }
       case 'search': {
@@ -128,84 +128,90 @@
         ];
       }
       case 'share': {
-        const p0 = [n(cx - 2.35), cy], p1 = [n(cx + 2.1), n(cy - 2.25)], p2 = [n(cx + 2.1), n(cy + 2.25)];
+        const p0 = [n(cx - 2.15), cy], p1 = [n(cx + 2), n(cy - 2.25)], p2 = [n(cx + 2), n(cy + 2.25)];
         const lk = J(L(p0, p1), L(p0, p2));
         return [
-          { tone: 2, style: 'line', line: lk },
-          ...[p0, p1, p2].map(([x, y]) => ({ tone: 2, style: 'line', fill: dot(x, y, 1.15) })),
+          { tone: 2, style: 'line', line: (s, b) => b ? '' : lk(s) },
+          { tone: 2, style: 'line', fill: (s, b) => b ? fat([p0, p1], 1.2)(s) : '' },
+          { tone: 2, style: 'line', fill: (s, b) => b ? fat([p0, p2], 1.2)(s) : '' },
+          ...[p0, p1, p2].map(([x, y]) => ({ tone: 2, style: 'line', fill: (s, b) => dot(x, y, b ? 1.5 : 1.15)(s) })),
           { tone: 2, style: 'solid', solid: lk, width: 1.3 },
           ...[p0, p1, p2].map(([x, y]) => ({ tone: 2, style: 'solid', solid: dot(x, y, 1.25) }))
         ];
       }
       case 'sync': {
-        const a1 = `M${n(cx - 2.95)} ${n(cy - .8)}A3.1 3.1 0 0 1 ${n(cx + 2.45)} ${n(cy - 1.9)}`;
-        const h1 = op([[n(cx + .9), n(cy - 1.9)], [n(cx + 2.45), n(cy - 1.9)], [n(cx + 2.45), n(cy - 3.35)]], .25);
-        const a2 = `M${n(cx + 2.95)} ${n(cy + .8)}A3.1 3.1 0 0 1 ${n(cx - 2.45)} ${n(cy + 1.9)}`;
-        const h2 = op([[n(cx - .9), n(cy + 1.9)], [n(cx - 2.45), n(cy + 1.9)], [n(cx - 2.45), n(cy + 3.35)]], .25);
+        const pt = (r, deg) => [n(cx + r * Math.cos(deg * Math.PI / 180)), n(cy + r * Math.sin(deg * Math.PI / 180))];
+        const arc = (r, a, b) => { const p = pt(r, a), q = pt(r, b); return `M${p[0]} ${p[1]}A${r} ${r} 0 0 1 ${q[0]} ${q[1]}`; };
+        const band = (a, b, ro = 3.65, ri = 2.25) => {
+          const p0 = pt(ro, a), p1 = pt(ro, b), q1 = pt(ri, b), q0 = pt(ri, a);
+          return `M${p0[0]} ${p0[1]}A${ro} ${ro} 0 0 1 ${p1[0]} ${p1[1]}L${q1[0]} ${q1[1]}A${ri} ${ri} 0 0 0 ${q0[0]} ${q0[1]}Z`;
+        };
+        const a1 = arc(2.95, 195, 305), a2 = arc(2.95, 15, 125);
+        const b1 = band(195, 305), b2 = band(15, 125);
+        const t1 = pl([[n(cx + 2.76), n(cy - 1.42)], [n(cx + .57), n(cy - 1.77)], [n(cx + 2.41), n(cy - 3.61)]], .2);
+        const t2 = pl([[n(cx - 2.76), n(cy + 1.42)], [n(cx - .57), n(cy + 1.77)], [n(cx - 2.41), n(cy + 3.61)]], .2);
         return [
-          { tone: 2, line: J(a1, h1), solid: J(a1, h1), width: 1.45 },
-          { tone: 2, line: J(a2, h2), solid: J(a2, h2), width: 1.45 }
+          { tone: 2, style: 'line', line: (s, b) => b ? '' : a1 + a2 },
+          { tone: 2, style: 'line', fill: (s, b) => b ? b1 + b2 : '' },
+          { tone: 2, style: 'line', fill: J(t1, t2) },
+          { tone: 2, style: 'solid', solid: a1 + a2, width: 1.4 },
+          { tone: 2, style: 'solid', solid: J(t1, t2) }
         ];
       }
       case 'warning': {
-        const tri = pl([[cx, n(cy - 2.9)], [n(cx + 3.15), n(cy + 2.65)], [n(cx - 3.15), n(cy + 2.65)]], .65);
-        const stem = L([cx, n(cy - .85)], [cx, n(cy + .65)]);
-        const pt = dot(cx, n(cy + 1.65), .48);
+        const warn = J(
+          pl([[cx, n(cy - 3.1)], [n(cx + 3.4), n(cy + 2.75)], [n(cx - 3.4), n(cy + 2.75)]], .6),
+          rc(cx - .5, cy - .9, cx + .5, cy + .75, .45),
+          dot(cx, cy + 1.75, .52)
+        );
         return [
-          { tone: 2, style: 'line', line: tri },
-          { tone: 2, style: 'line', line: stem },
-          { tone: 2, style: 'line', fill: pt },
-          { tone: 2, style: 'solid', solid: J(tri, rc(cx - .55, cy - 1.05, cx + .55, cy + .7, .5), dot(cx, cy + 1.7, .58)) }
+          { tone: 2, style: 'line', fill: warn },
+          { tone: 2, style: 'solid', solid: warn }
         ];
       }
       case 'heart': {
         const h = heartPath(cx, cy, 1);
-        return [{ tone: 2, style: 'line', line: h }, { tone: 2, style: 'solid', solid: h }];
+        return [{ tone: 2, style: 'line', fill: h }, { tone: 2, style: 'solid', solid: h }];
       }
       case 'star': {
         const st = pl(starPts(cx, cy, 3.25, 1.4), .35);
-        return [{ tone: 2, style: 'line', line: st }, { tone: 2, style: 'solid', solid: st }];
+        return [{ tone: 2, style: 'line', fill: st }, { tone: 2, style: 'solid', solid: st }];
       }
       case 'user': {
-        const head = dot(cx, n(cy - 1.8), 1.45);
-        const bodyL = `M${n(cx - 3)} ${n(cy + 3.15)}Q${n(cx - 3)} ${n(cy + .5)} ${cx} ${n(cy + .5)}Q${n(cx + 3)} ${n(cy + .5)} ${n(cx + 3)} ${n(cy + 3.15)}`;
+        const head = dot(cx, n(cy - 1.85), 1.45);
         const bodyS = s => s
-          ? `M${n(cx - 3.1)} ${n(cy + 3.25)}V${n(cy + .8)}H${n(cx + 3.1)}V${n(cy + 3.25)}Z`
-          : `M${n(cx - 3.1)} ${n(cy + 3.25)}Q${n(cx - 3.1)} ${n(cy + .4)} ${cx} ${n(cy + .4)}Q${n(cx + 3.1)} ${n(cy + .4)} ${n(cx + 3.1)} ${n(cy + 3.25)}Z`;
+          ? `M${n(cx - 3.1)} ${n(cy + 3.2)}V${n(cy + .6)}H${n(cx + 3.1)}V${n(cy + 3.2)}Z`
+          : `M${n(cx - 3.1)} ${n(cy + 3.2)}Q${n(cx - 3.1)} ${n(cy + .6)} ${cx} ${n(cy + .6)}Q${n(cx + 3.1)} ${n(cy + .6)} ${n(cx + 3.1)} ${n(cy + 3.2)}Z`;
         return [
-          { tone: 2, style: 'line', line: head },
-          { tone: 2, style: 'line', line: bodyL },
-          { tone: 2, style: 'solid', solid: head },
-          { tone: 2, style: 'solid', solid: bodyS }
+          { tone: 2, style: 'line', fill: J(head, bodyS) },
+          { tone: 2, style: 'solid', solid: J(head, bodyS) }
         ];
       }
       case 'clock': {
         const face = C(cx, cy, 3.15);
         const hands = op([[cx, n(cy - 1.55)], [cx, cy], [n(cx + 1.35), n(cy + .8)]], .15);
+        const disc = J(C(cx, cy, 3.4), fat([[cx, n(cy - 1.6)], [cx, cy], [n(cx + 1.4), n(cy + .85)]], 1.1));
         return [
-          { tone: 2, style: 'line', line: face },
-          { tone: 2, style: 'line', line: hands },
-          { tone: 2, style: 'solid', solid: J(C(cx, cy, 3.4), fat([[cx, n(cy - 1.6)], [cx, cy], [n(cx + 1.4), n(cy + .85)]], 1.1)) }
+          { tone: 2, style: 'line', line: (s, b) => b ? '' : face + hands(s) },
+          { tone: 2, style: 'line', fill: (s, b) => b ? disc(s) : '' },
+          { tone: 2, style: 'solid', solid: disc }
         ];
       }
       case 'key': {
-        const ring = C(n(cx - 1.9), cy, 1.55);
-        const shaft = L([n(cx - .35), cy], [n(cx + 3.25), cy]);
-        const tooth = L([n(cx + 2.45), cy], [n(cx + 2.45), n(cy + 1.85)]);
+        const hx = n(cx - 1.75);
+        const keyShape = s => s
+          ? `M${n(hx - 1.85)} ${n(cy - 1.85)}H${n(hx + 1.85)}V${n(cy - .7)}H${n(cx + 3.25)}V${n(cy + .7)}H${n(cx + 3.05)}V${n(cy + 1.9)}H${n(cx + 1.85)}V${n(cy + .7)}H${n(hx + 1.85)}V${n(cy + 1.85)}H${n(hx - 1.85)}Z${box(n(hx - .78), n(cy - .78), n(hx + .78), n(cy + .78))}`
+          : `M${n(hx + 1.712)} ${n(cy - .7)}H${n(cx + 2.95)}Q${n(cx + 3.25)} ${n(cy - .7)} ${n(cx + 3.25)} ${n(cy - .4)}V${n(cy + .4)}Q${n(cx + 3.25)} ${n(cy + .7)} ${n(cx + 3.05)} ${n(cy + .7)}V${n(cy + 1.6)}Q${n(cx + 3.05)} ${n(cy + 1.9)} ${n(cx + 2.75)} ${n(cy + 1.9)}H${n(cx + 2.15)}Q${n(cx + 1.85)} ${n(cy + 1.9)} ${n(cx + 1.85)} ${n(cy + 1.6)}V${n(cy + .7)}H${n(hx + 1.712)}A1.85 1.85 0 1 1 ${n(hx + 1.712)} ${n(cy - .7)}Z${C(hx, cy, .78)}`;
         return [
-          { tone: 2, style: 'line', line: ring },
-          { tone: 2, style: 'line', line: shaft },
-          { tone: 2, style: 'line', line: tooth },
-          { tone: 2, style: 'solid', solid: J(C(n(cx - 1.9), cy, 1.85), C(n(cx - 1.9), cy, .8)) },
-          { tone: 2, style: 'solid', solid: J(shaft, tooth), width: 1.5 }
+          { tone: 2, style: 'line', fill: keyShape },
+          { tone: 2, style: 'solid', solid: keyShape }
         ];
       }
       case 'settings': {
         const gear = gearPoly(cx, cy, 3.45, 2.45, 6);
         const hole = C(cx, cy, 1.15);
         return [
-          { tone: 2, style: 'line', line: gear },
-          { tone: 2, style: 'line', line: hole },
+          { tone: 2, style: 'line', fill: J(gear, hole) },
           { tone: 2, style: 'solid', solid: J(gear, hole) }
         ];
       }
@@ -336,7 +342,7 @@
       solid: s => s
         ? 'M5.75 2H18.25V12.75H12.75V22H5.75Z'
         : 'M9.5 2H14.5Q18.25 2 18.25 5.75V12.78A5 5 0 0 0 14.179 22H9.5Q5.75 22 5.75 18.25V5.75Q5.75 2 9.5 2Z',
-      cuts: [{ d: rc(8.25, 5, 15.75, 11.25, 1) }],
+      cuts: [{ d: rc(8.25, 17.55, 11.25, 18.95, .7) }],
       tone: 1
     },
     { tone: 1, style: 'line', line: L([9.25, 18.25], [11.25, 18.25]) }
@@ -351,9 +357,11 @@
     /* two D-shaped holes either side of diagonal band (no overlap!) */
     const d1 = 'M6.05 7.95A7.2 7.2 0 0 0 16.05 17.95Z';
     const d2 = 'M7.95 6.05A7.2 7.2 0 0 1 17.95 16.05Z';
+    const solidSlash = 'M5.252 7.152L7.152 5.252L18.748 16.848L16.848 18.748Z';
     add('ban', 'ban, block, forbid, prohibit, stop, deny, restrict, disabled, no',
       { line: ring, body: ring, solid: J(C(12, 12, 9.75), d1, d2), tone: 1 },
-      { tone: 2, line: slash, solid: slash, width: 2.25 });
+      { tone: 2, style: 'line', line: slash },
+      { tone: 2, style: 'solid', solid: solidSlash });
   }
 
   /* check-circle */
@@ -382,9 +390,7 @@
     const c2 = op([[11.25, 15.25], [13.25, 17.25], [21.5, 9]], .6);
     const s1 = fat([[2.5, 12.5], [7.25, 17.25], [15.75, 8.75]], 2.1);
     const s2 = fat([[11.25, 15.25], [13.25, 17.25], [21.5, 9]], 2.1);
-    const bk = rc(2, 5.5, 22, 19.5, 4);
     add('check-double', 'check, double, read, seen, delivered, message, confirm, done, ticks',
-      { body: bk, style: 'line' },
       { tone: 1, style: 'line', line: c1 },
       { tone: 2, style: 'line', line: c2 },
       { tone: 1, style: 'solid', solid: s1 },
@@ -469,28 +475,25 @@
       ? 'M19.5 5.25L17.25 3.5L4.25 19L6.5 20.5Z'
       : 'M19.4 5.4Q20.1 4.5 19.1 3.7Q18.1 2.9 17.2 3.9Q10.8 10.5 4.4 18.8Q3.9 19.5 4.7 19.9Q5.6 20.5 6.4 19.7Q12.8 12.8 19.4 5.4Z';
     add('x-brush', 'x, brush, paint, cross, stroke, ink, close, cancel, marker',
-      { line: b1, body: b1, solid: b1, tone: 1 },
-      { line: b2, body: b2, solid: b2, tone: 2 });
+      { line: (s, b) => b ? '' : b1(s), fill: (s, b) => b ? b1(s) : '', body: b1, solid: b1, tone: 1 },
+      { line: (s, b) => b ? '' : b2(s), fill: (s, b) => b ? b2(s) : '', body: b2, solid: b2, tone: 2 });
   }
 
   /* list-checks & list-x */
   {
-    const rows = [6.5, 12, 17.5];
-    const bars = rows.map(y => L([12.25, y], [21, y]));
-    const sBars = rows.map(y => rc(12, y - .95, 21.25, y + .95, .95));
-    const bk = rc(2.25, 3, 21.75, 21, 3.5);
+    const rows = [5, 12, 19];
+    const bars = rows.map(y => L([11.75, y], [21, y]));
+    const sBars = rows.map(y => rc(11.5, y - 1, 21.25, y + 1, 1));
     add('list-checks', 'list, checks, todo, checklist, tasks, done, items, complete, bullets',
-      { body: bk, style: 'line' },
       ...bars.map(d => ({ tone: 1, style: 'line', line: d })),
       ...sBars.map(d => ({ tone: 1, style: 'solid', solid: d })),
-      ...rows.map(y => ({ tone: 2, style: 'line', line: op([[3, y], [4.75, y + 1.75], [8, y - 1.75]], .4) })),
-      ...rows.map(y => ({ tone: 2, style: 'solid', solid: fat([[3, y], [4.75, y + 1.75], [8, y - 1.75]], 1.75) })));
+      ...rows.map(y => ({ tone: 2, style: 'line', line: (s, b) => b ? '' : op([[3.5, y], [4.9, y + 1.1], [7.7, y - 1.2]], .4)(s), fill: (s, b) => b ? fat([[3.5, y], [4.9, y + 1.15], [7.8, y - 1.35]], 1.3)(s) : '' })),
+      ...rows.map(y => ({ tone: 2, style: 'solid', solid: fat([[3.5, y], [4.9, y + 1.15], [7.8, y - 1.35]], 1.3) })));
     add('list-x', 'list, x, tasks, reject, cancel, fail, items, clear, remove',
-      { body: bk, style: 'line' },
       ...bars.map(d => ({ tone: 1, style: 'line', line: d })),
       ...sBars.map(d => ({ tone: 1, style: 'solid', solid: d })),
-      ...rows.map(y => ({ tone: 2, style: 'line', line: crossLines(5.5, y, 2.05) })),
-      ...rows.map(y => ({ tone: 2, style: 'solid', solid: crossPoly(5.5, y, 2.25, 1.55) })));
+      ...rows.map(y => ({ tone: 2, style: 'line', line: (s, b) => b ? '' : crossLines(5.5, y, 1.25)(s), fill: (s, b) => b ? crossPoly(5.5, y, 1.5, 1.3)(s) : '' })),
+      ...rows.map(y => ({ tone: 2, style: 'solid', solid: crossPoly(5.5, y, 1.5, 1.3) })));
   }
 
   /* lock-check & lock-x (existing lock outline) */

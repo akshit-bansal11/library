@@ -81,14 +81,16 @@
   /* usb-a: flat rectangle, tongue in the lower half, 4 contacts */
   {
     const outer = rc(2.5, 6.5, 21.5, 17.5, 1.5);
-    const tongue = rc(4.75, 12.25, 19.25, 15, .5);
+    const tongue = rc(5.25, 12.25, 18.75, 14.5, .5);
+    const tongueLine = rc(4.75, 12.25, 19.25, 15, .5);
     const contacts = [6.75, 10.25, 13.75, 17.25];
+    const cRect = (x, b) => b ? rc(x - .7, 9.15, x + .7, 10.5, .15) : rc(x - .7, 8.5, x + .7, 9.8, .15);
     add('usb-a', 'usb, usb-a, port, connector, plug, cable, socket, type-a, hardware',
-      shell(outer, [{ d: tongue }, ...contacts.map(x => ({ d: rc(x - .75, 8.5, x + .75, 9.85, .2) }))]),
-      { tone: 2, style: 'line', line: tongue },
-      { tone: 2, tones: DUO, style: 'solid', solid: tongue },
+      shell(outer, [{ d: tongueLine }, ...contacts.map(x => ({ d: rc(x - .75, 8.5, x + .75, 9.85, .2) }))]),
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : tongueLine(s), fill: (s, b) => b ? tongue(s) : '' },
+      { tone: 2, tones: DUO, style: 'solid', solid: tongueLine },
       ...contacts.flatMap(x => [
-        { tone: 2, style: 'line', fill: rc(x - .7, 8.5, x + .7, 9.8, .15) },
+        { tone: 2, style: 'line', fill: (s, b) => cRect(x, b)(s) },
         { tone: 2, tones: DUO, style: 'solid', solid: rc(x - .75, 8.5, x + .75, 9.85, .2) }
       ]));
   }
@@ -241,10 +243,11 @@
     const shaft = pl([[10.5, 2.75], [13.5, 2.75], [13.5, 11.25], [10.5, 11.25]], .75);
     const grip = rc(8, 11.25, 16, 17.5, 1.5);
     const cable = L([12, 17.5], [12, 21.5]);
-    const r1 = { cut: { d: rc(10.2, 4.9, 13.8, 6.1, .1) }, leaves: [{ tone: 2, style: 'line', line: L([10.5, 5.5], [13.5, 5.5]) }] };
-    const r2 = { cut: { d: rc(10.2, 7.9, 13.8, 9.1, .1) }, leaves: [{ tone: 2, style: 'line', line: L([10.5, 8.5], [13.5, 8.5]) }] };
+    const boldTip = J(rc(10.1, 2, 13.9, 3.8, .75), rc(10.1, 5.1, 13.9, 6.8, .2), rc(10.1, 8.1, 13.9, 10.2, .15));
     add('audio-jack', 'audio, jack, headphone, aux, 3.5mm, trs, plug, sound, cable',
-      ...framed(shaft, [r1, r2]),
+      { tone: 1, style: 'line', line: (s, b) => b ? '' : shaft(s), body: (s, b) => b ? '' : shaft(s), fill: (s, b) => b ? boldTip(s) : '' },
+      { tone: 1, style: 'solid', solid: shaft, cuts: [{ d: rc(10.2, 4.9, 13.8, 6.1, .1) }, { d: rc(10.2, 7.9, 13.8, 9.1, .1) }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : J(L([10.5, 5.5], [13.5, 5.5]), L([10.5, 8.5], [13.5, 8.5]))(s) },
       shell(grip, [], { tone: 2, solidTone: 2 }),
       bar(cable, { tone: 1 }, 2.25));
   }
@@ -317,10 +320,12 @@
     const grip = rc(6.25, 7.25, 13.75, 16.75, 1.5);
     const barrel = pl([[13.75, 9.75], [20.5, 9.75], [20.5, 14.25], [13.75, 14.25]], .75);
     const cable = L([2.5, 12], [6.25, 12]);
-    const band = { cut: { d: rc(17.7, 9.5, 18.8, 14.5, .1) }, leaves: [{ tone: 2, style: 'line', line: L([18.25, 9.75], [18.25, 14.25]) }] };
+    const boldBarrel = J(rc(14.8, 9.7, 16.5, 14.3, .15), rc(17.8, 9.7, 19.2, 14.3, .2), rc(20.5, 9.7, 22, 14.3, .75));
     add('barrel-jack', 'barrel, dc, power, adapter, charger, plug, jack, connector, cable',
       shell(grip, [], { tone: 1 }),
-      ...framed(barrel, [band], { tone: 2, solidTone: 2 }),
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : barrel(s), body: (s, b) => b ? '' : barrel(s), fill: (s, b) => b ? boldBarrel(s) : '' },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : L([18.25, 9.75], [18.25, 14.25]) },
+      { tone: 2, solidTone: 2, style: 'solid', solid: barrel, cuts: [{ d: rc(17.7, 9.5, 18.8, 14.5, .1) }] },
       bar(cable, { tone: 1 }, 2.25));
   }
 
@@ -328,9 +333,10 @@
   {
     const outer = rc(2.5, 7.25, 21.5, 16.75, 1.5);
     const lSlot = pl([[5.75, 10.5], [18.5, 10.5], [18.5, 14.25], [15.5, 14.25], [15.5, 12.6], [5.75, 12.6]], .45);
+    const lLine = (s, b) => op([[6.5, 11], [17.3, 11], [17.3, !s && b ? 13 : 14]], .4)(s);
     add('sata', 'sata, storage, ssd, hdd, drive, data, port, connector, motherboard',
       shell(outer, [{ d: lSlot }]),
-      { tone: 2, style: 'line', line: lSlot },
+      { tone: 2, style: 'line', line: lLine },
       { tone: 2, tones: DUO, style: 'solid', solid: lSlot });
   }
 
