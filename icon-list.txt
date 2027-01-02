@@ -12,6 +12,8 @@ phone|Devices|O
 phone-receive|Devices|E:phone-receive
 rotate-screen|Devices|E:set_rotate
 device-screen-share|Devices|E:set_to_phone
+phone-cast|Devices|O
+phone-cast-off|Devices|O
 device|Devices|E:battery_other
 device-other|Devices|E:device-other
 mouse|Devices|O
@@ -73,6 +75,7 @@ download|Files|O
 upload|Files|A:upload
 cloud-plus|Files|R:save-to-cloud
 clipboard|Files|O
+clipboard-send|Files|O
 copy|Files|O
 paperclip|Files|O
 sticky-note|Files|O
@@ -294,6 +297,7 @@ media-controls|Media and sound|E:set_transport
 hide-media|Media and sound|O
 captions|Media and sound|O
 volume-up|Media and sound|O
+volume-high|Media and sound|O
 volume-down|Media and sound|O
 volume-mute|Media and sound|O
 mono|Media and sound|O
@@ -2492,6 +2496,7 @@ smart-speaker|Science and technology|O
 smart-plug|Science and technology|O
 light-switch|Science and technology|O
 remote-control|Science and technology|O
+remote-touch|Science and technology|O
 printer-3d|Science and technology|O
 robot-arm|Science and technology|O
 nfc|Science and technology|O
