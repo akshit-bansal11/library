@@ -290,6 +290,30 @@ def check_floors_visible(page, label, p, failures):
         failures.append(f"{label} p={p}: only {result['topmost']}/{result['total']} plates topmost at their centre (need >= 14)")
 
 
+def check_plates_below_header(page, label, p, failures):
+    result = page.evaluate(
+        """() => {
+            const head = document.getElementById('site-head');
+            const headBottom = head ? head.getBoundingClientRect().bottom : 0;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const bad = [];
+            for (const el of document.querySelectorAll('.plate')) {
+                const r = el.getBoundingClientRect();
+                const reasons = [];
+                if (r.top < headBottom) reasons.push(`top=${r.top.toFixed(1)}<header=${headBottom.toFixed(1)}`);
+                if (r.left < 0) reasons.push(`left=${r.left.toFixed(1)}<0`);
+                if (r.right > w) reasons.push(`right=${r.right.toFixed(1)}>${w}`);
+                if (r.bottom > h) reasons.push(`bottom=${r.bottom.toFixed(1)}>${h}`);
+                if (reasons.length) bad.push(`${el.dataset.style || 'unknown'}(${reasons.join(',')})`);
+            }
+            return { headBottom, bad };
+        }"""
+    )
+    if result["bad"]:
+        failures.append(f"{label} p={p}: plate outside safe bounds ({', '.join(result['bad'])})")
+
+
 def measure_fps(page):
     return page.evaluate(
         """() => new Promise(resolve => {
@@ -351,34 +375,54 @@ def check_interactions(page, failures):
 
     # Clicking an icon shows Copied.
     page.bring_to_front()
+    page.evaluate(
+        """() => {
+            window.__copied = null;
+            const fakeWrite = (text) => {
+                window.__copied = String(text);
+                return Promise.resolve();
+            };
+            if (navigator.clipboard) {
+                Object.defineProperty(navigator.clipboard, 'writeText', {
+                    value: fakeWrite,
+                    configurable: true,
+                });
+            } else {
+                Object.defineProperty(navigator, 'clipboard', {
+                    value: { writeText: fakeWrite },
+                    configurable: true,
+                });
+            }
+        }"""
+    )
     page.locator("#try-grid .try-tile").first.click()
-    try:
-        page.wait_for_function(
-            """() => {
-                const tile = document.querySelector('#try-grid .try-tile');
-                const fb = tile && tile.querySelector('.try-fb');
-                return !!tile && tile.classList.contains('is-copied') && !!fb &&
-                    fb.textContent.trim() === 'Copied' && parseFloat(getComputedStyle(fb).opacity) > 0.5;
-            }""",
-            polling=100,
-            timeout=8000,
-        )
-    except Exception:
-        diag = page.evaluate(
-            """() => {
-                const tile = document.querySelector('#try-grid .try-tile');
-                const fb = tile && tile.querySelector('.try-fb');
-                const err = document.getElementById('try-error');
-                return {
-                    classes: tile ? [...tile.classList] : null,
-                    fbText: fb ? fb.textContent.trim() : null,
-                    fbOpacity: fb ? getComputedStyle(fb).opacity : null,
-                    message: err ? err.textContent.trim() : null,
-                    hasFocus: document.hasFocus(),
-                };
-            }"""
-        )
-        failures.append(f"wide-light: clicking an icon did not show Copied ({diag})")
+    page.wait_for_timeout(400)
+    copied_check = page.evaluate(
+        """() => {
+            const tile = document.querySelector('#try-grid .try-tile');
+            const fb = tile && tile.querySelector('.try-fb');
+            const err = document.getElementById('try-error');
+            const text = typeof window.__copied === 'string' ? window.__copied : '';
+            return {
+                isCopied: !!tile && tile.classList.contains('is-copied'),
+                fbText: fb ? fb.textContent.trim() : null,
+                fbOpacity: fb ? (parseFloat(getComputedStyle(fb).opacity) || 0) : 0,
+                startsWithSvg: text.startsWith('<svg'),
+                hasCurrentColor: text.includes('currentColor'),
+                copiedLen: text.length,
+                classes: tile ? [...tile.classList] : null,
+                message: err ? err.textContent.trim() : null,
+            };
+        }"""
+    )
+    if not (
+        copied_check["isCopied"]
+        and copied_check["fbText"] == "Copied"
+        and copied_check["fbOpacity"] > 0.5
+        and copied_check["startsWithSvg"]
+        and copied_check["hasCurrentColor"]
+    ):
+        failures.append(f"wide-light: clicking an icon did not copy SVG and show Copied ({copied_check})")
 
 
 def main():
@@ -471,6 +515,7 @@ def main():
                 context, page = open_page(browser, f"{base_url}/", 1200, 630, "light", failures, "og")
                 try:
                     scroll_scene(page, 0.28)
+                    check_plates_below_header(page, "og", 0.28, failures)
                     page.screenshot(path=str(SHOTS / "og.png"))
                 finally:
                     context.close()

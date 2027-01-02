@@ -71,104 +71,197 @@ function canRunLive() {
   return !reducedMotion.matches && window.innerHeight >= 480;
 }
 
-function projectFloorsBounds(w, h, s, y, floorZ, rxDeg, rzDegs) {
-  const P = 1400;
-  const poY = 0.4 * h;
-  const worldOffsetY = 0.5 * h - poY;
-  const rx = (rxDeg * Math.PI) / 180;
+const PLATE_HALF = 52;
+const PLATE_CORNERS = [
+  [-PLATE_HALF, -PLATE_HALF],
+  [PLATE_HALF, -PLATE_HALF],
+  [-PLATE_HALF, PLATE_HALF],
+  [PLATE_HALF, PLATE_HALF],
+];
+const PERSPECTIVE = 1400;
+
+function project(point, pose, w = stageW, h = stageH) {
+  const s = pose.s;
+  const x0 = point.x * s;
+  const y0 = point.y * s;
+  const z0 = point.z * s;
+
+  const rz = (pose.rz * Math.PI) / 180;
+  const cosZ = Math.cos(rz);
+  const sinZ = Math.sin(rz);
+  const x1 = x0 * cosZ - y0 * sinZ;
+  const y1 = x0 * sinZ + y0 * cosZ;
+  const z1 = z0;
+
+  const rx = (pose.rx * Math.PI) / 180;
   const cosX = Math.cos(rx);
   const sinX = Math.sin(rx);
-  const ext = 58 + 52;
-  const maxZ = 1.5 * floorZ;
-  let minY = Infinity;
-  let maxY = -Infinity;
+  const x2 = x1;
+  const y2 = y1 * cosX - z1 * sinX;
+  const z2 = y1 * sinX + z1 * cosX;
+
+  const X = 0.5 * w + x2 + pose.x;
+  const Y = 0.5 * h + y2 + pose.y;
+  const Z = z2 + pose.z;
+  const denom = PERSPECTIVE - Z;
+  if (denom <= 1) return null;
+
+  const ox = 0.5 * w;
+  const oy = 0.4 * h;
+  const persp = PERSPECTIVE / denom;
+  return {
+    x: ox + (X - ox) * persp,
+    y: oy + (Y - oy) * persp,
+  };
+}
+
+function platesBounds(pose, w, h, posFn) {
   let minX = Infinity;
   let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
 
-  for (const rzDeg of rzDegs) {
-    const rz = (rzDeg * Math.PI) / 180;
-    const cosZ = Math.cos(rz);
-    const sinZ = Math.sin(rz);
-    for (const lx of [-ext, ext]) {
-      for (const ly of [-ext, ext]) {
-        const x1 = s * (lx * cosZ - ly * sinZ);
-        const y1 = s * (lx * sinZ + ly * cosZ);
-        for (const lz of [-maxZ, maxZ]) {
-          const z1 = s * lz;
-          const y2 = y1 * cosX - z1 * sinX;
-          const z2 = y1 * sinX + z1 * cosX;
-          const denom = P - z2;
-          if (denom <= 1) {
-            return { minX: -Infinity, maxX: Infinity, minY: -Infinity, maxY: Infinity };
-          }
-          const persp = P / denom;
-          const sy = poY + (y2 + y + worldOffsetY) * persp;
-          const sx = 0.5 * w + x1 * persp;
-          if (sy < minY) minY = sy;
-          if (sy > maxY) maxY = sy;
-          if (sx < minX) minX = sx;
-          if (sx > maxX) maxX = sx;
-        }
+  for (const plate of plates) {
+    const pos = posFn(plate);
+    for (const [cx, cy] of PLATE_CORNERS) {
+      const pt = project({ x: pos.x + cx, y: pos.y + cy, z: pos.z }, pose, w, h);
+      if (!pt) {
+        return { minX: -Infinity, maxX: Infinity, minY: -Infinity, maxY: Infinity };
       }
+      if (pt.x < minX) minX = pt.x;
+      if (pt.x > maxX) maxX = pt.x;
+      if (pt.y < minY) minY = pt.y;
+      if (pt.y > maxY) maxY = pt.y;
     }
   }
   return { minX, maxX, minY, maxY };
 }
 
-function centerFloorsY(w, h, s, floorZ, rxDeg, rzDegs, freeMidY) {
+function floorsBounds(pose, w = stageW, h = stageH, floorZ = FLOOR_Z) {
+  return platesBounds(pose, w, h, plate => ({
+    x: plate.floor.x,
+    y: plate.floor.y,
+    z: (1.5 - plate.floorIndex) * floorZ,
+  }));
+}
+
+function gridBounds(pose, w = stageW, h = stageH, gridPitch = 124) {
+  return platesBounds(pose, w, h, plate => ({
+    x: (plate.c - 1.5) * gridPitch,
+    y: (plate.r - 1.5) * gridPitch,
+    z: 0,
+  }));
+}
+
+function boundsOver(boundsFn, s, y, rzs) {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+
+  for (const rz of rzs) {
+    const b = boundsFn(s, y, rz);
+    if (b.minX < minX) minX = b.minX;
+    if (b.maxX > maxX) maxX = b.maxX;
+    if (b.minY < minY) minY = b.minY;
+    if (b.maxY > maxY) maxY = b.maxY;
+  }
+  return { minX, maxX, minY, maxY };
+}
+
+function centerY(boundsFn, s, rzs, freeMidY, h) {
   let y = freeMidY - 0.5 * h;
-  for (let i = 0; i < 6; i++) {
-    const b = projectFloorsBounds(w, h, s, y, floorZ, rxDeg, rzDegs);
-    const err = freeMidY - (b.minY + b.maxY) / 2;
-    y += err;
-    if (Math.abs(err) < 0.05) break;
+  for (let i = 0; i < 3; i++) {
+    const b = boundsOver(boundsFn, s, y, rzs);
+    if (!Number.isFinite(b.minY) || !Number.isFinite(b.maxY)) break;
+    y += freeMidY - (b.minY + b.maxY) / 2;
   }
   return y;
 }
 
-function fitFloorsDeck(w, h, top, bottom, floorZ, maxScale) {
-  const safeTop = top;
-  const safeBottom = Math.max(top + 40, bottom);
-  const freeMidY = (safeTop + safeBottom) / 2;
-  const rxDeg = 62;
-  const rzDegs = [-38, -20];
+function boundsFit(b, top, bottom, minX, maxX) {
+  return (
+    b.maxY - b.minY <= bottom - top &&
+    b.minY >= top &&
+    b.maxY <= bottom &&
+    b.minX >= minX &&
+    b.maxX <= maxX
+  );
+}
 
-  let lo = 0.1;
-  let hi = maxScale;
-  const hiY = centerFloorsY(w, h, hi, floorZ, rxDeg, rzDegs, freeMidY);
-  const hiB = projectFloorsBounds(w, h, hi, hiY, floorZ, rxDeg, rzDegs);
-  if (hiB.minY >= safeTop && hiB.maxY <= safeBottom && hiB.minX >= 16 && hiB.maxX <= w - 16) {
-    return { s: hi, y: hiY };
+function bisectFit(boundsFn, rzs, top, bottom, minX, maxX, maxScale, h) {
+  const freeMidY = (top + bottom) / 2;
+  const hiY = centerY(boundsFn, maxScale, rzs, freeMidY, h);
+  const hiB = boundsOver(boundsFn, maxScale, hiY, rzs);
+  if (boundsFit(hiB, top, bottom, minX, maxX)) {
+    return { s: maxScale, y: hiY };
   }
 
-  for (let i = 0; i < 16; i++) {
+  let lo = 0;
+  let hi = maxScale;
+  for (let i = 0; i < 24; i++) {
     const mid = (lo + hi) / 2;
-    const midY = centerFloorsY(w, h, mid, floorZ, rxDeg, rzDegs, freeMidY);
-    const b = projectFloorsBounds(w, h, mid, midY, floorZ, rxDeg, rzDegs);
-    if (b.minY >= safeTop && b.maxY <= safeBottom && b.minX >= 16 && b.maxX <= w - 16) {
+    const midY = centerY(boundsFn, mid, rzs, freeMidY, h);
+    const b = boundsOver(boundsFn, mid, midY, rzs);
+    if (boundsFit(b, top, bottom, minX, maxX)) {
       lo = mid;
     } else {
       hi = mid;
     }
   }
-  return { s: lo, y: centerFloorsY(w, h, lo, floorZ, rxDeg, rzDegs, freeMidY) };
+  return { s: lo, y: centerY(boundsFn, lo, rzs, freeMidY, h) };
 }
 
-function getKeys(w, h, layout = { freeTop: 0, freeBottom: h, heroButtonsBottom: 0 }) {
+function getKeys(w, h, layout = { freeTop: w < 820 ? 0 : 80, freeBottom: h - 20, heroButtonsBottom: 0 }) {
   const narrow = w < 820;
   const k = narrow ? clamp(0.5, w / 820, 1) : 1;
   const kPrime = k * 1.25;
   const safeTop = layout.freeTop;
   const safeBottom = Math.max(safeTop + 40, layout.freeBottom);
-  const freeH = safeBottom - safeTop;
-  const freeW = Math.max(40, w - 32);
-  const freeMidY = (safeTop + safeBottom) / 2;
-  const floorZ = narrow ? clamp(130, FLOOR_Z - Math.max(0, 300 - freeH) * 0.4, FLOOR_Z) : FLOOR_Z;
-  const floorsFit = narrow ? fitFloorsDeck(w, h, safeTop, safeBottom, floorZ, 0.86 * kPrime) : { s: 0.86, y: 0 };
+  const minX = narrow ? 16 : 0;
+  const maxX = narrow ? w - 16 : w;
+  const floorX = narrow ? 0 : 0.21 * w;
+  const floorMaxS = narrow ? 0.86 * kPrime : 0.86;
+  const floorRzs = [-38, -20];
+
+  let floorZ = FLOOR_Z;
+  let floorsFit = bisectFit(
+    (s, y, rz) => floorsBounds({ rx: 62, rz, x: floorX, y, z: 0, s }, w, h, floorZ),
+    floorRzs,
+    safeTop,
+    safeBottom,
+    minX,
+    maxX,
+    floorMaxS,
+    h,
+  );
+  if (floorsFit.s < 0.5) {
+    floorZ = 140;
+    floorsFit = bisectFit(
+      (s, y, rz) => floorsBounds({ rx: 62, rz, x: floorX, y, z: 0, s }, w, h, floorZ),
+      floorRzs,
+      safeTop,
+      safeBottom,
+      minX,
+      maxX,
+      floorMaxS,
+      h,
+    );
+  }
+
   const gridPitch = 124;
-  const gridSize = 3 * gridPitch + 104;
-  const gridFit = narrow ? Math.min(1, freeW / gridSize, freeH / gridSize) : 1;
-  const gridY = narrow ? freeMidY - 0.5 * h : 0;
+  const gridFit = narrow
+    ? bisectFit(
+        (s, y, rz) => gridBounds({ rx: 0, rz, x: 0, y, z: 0, s }, w, h, gridPitch),
+        [0],
+        safeTop,
+        safeBottom,
+        minX,
+        maxX,
+        1,
+        h,
+      )
+    : { s: 1, y: 0 };
   const heroCenterY = Math.min(h - 84, Math.max(0.76 * h, layout.heroButtonsBottom + 24 + 120));
   const heroY = narrow ? heroCenterY - 0.5 * h : 0.2 * h;
 
@@ -201,13 +294,13 @@ function getKeys(w, h, layout = { freeTop: 0, freeBottom: h, heroButtonsBottom: 
         {
           p: 0.66,
           field: { rx: 72, rz: -32, x: 0, y: 0.2 * h, z: -420 * k, s: k, o: 0 },
-          deck: { rx: 0, rz: 0, x: 0, y: gridY, z: 0, s: gridFit, o: 1 },
+          deck: { rx: 0, rz: 0, x: 0, y: gridFit.y, z: 0, s: gridFit.s, o: 1 },
           w: { stack: 0, floors: 0, grid: 1 },
         },
         {
           p: 0.8,
           field: { rx: 72, rz: -32, x: 0, y: 0.2 * h, z: -420 * k, s: k, o: 0 },
-          deck: { rx: 0, rz: 0, x: 0, y: gridY, z: 0, s: gridFit, o: 1 },
+          deck: { rx: 0, rz: 0, x: 0, y: gridFit.y, z: 0, s: gridFit.s, o: 1 },
           w: { stack: 0, floors: 0, grid: 1 },
         },
         {
@@ -233,13 +326,13 @@ function getKeys(w, h, layout = { freeTop: 0, freeBottom: h, heroButtonsBottom: 
         {
           p: 0.28,
           field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0.25 },
-          deck: { rx: 62, rz: -38, x: 0.21 * w, y: 0, z: 0, s: 0.86, o: 1 },
+          deck: { rx: 62, rz: -38, x: 0.21 * w, y: floorsFit.y, z: 0, s: floorsFit.s, o: 1 },
           w: { stack: 0, floors: 1, grid: 0 },
         },
         {
           p: 0.48,
           field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0.15 },
-          deck: { rx: 62, rz: -20, x: 0.21 * w, y: 0, z: 0, s: 0.86, o: 1 },
+          deck: { rx: 62, rz: -20, x: 0.21 * w, y: floorsFit.y, z: 0, s: floorsFit.s, o: 1 },
           w: { stack: 0, floors: 1, grid: 0 },
         },
         {
@@ -280,7 +373,7 @@ function samplePose(a, b, t) {
 }
 
 function writePose(el, pose) {
-  el.style.transform = `translate3d(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px, ${pose.z.toFixed(2)}px) rotateX(${pose.rx.toFixed(2)}deg) rotateZ(${pose.rz.toFixed(2)}deg) scale(${pose.s.toFixed(4)})`;
+  el.style.transform = `translate3d(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px, ${pose.z.toFixed(2)}px) rotateX(${pose.rx.toFixed(2)}deg) rotateZ(${pose.rz.toFixed(2)}deg) scale3d(${pose.s.toFixed(4)}, ${pose.s.toFixed(4)}, ${pose.s.toFixed(4)})`;
   el.style.opacity = pose.o.toFixed(3);
 }
 
@@ -403,8 +496,9 @@ function measureScene() {
   const rect = scene.getBoundingClientRect();
   sceneTop = rect.top + window.scrollY;
   sceneScroll = Math.max(1, scene.offsetHeight - stageH);
-  freeTop = Math.max(capParagraphBottom(caps[1].el), capParagraphBottom(caps[2].el)) + 16;
-  freeBottom = stageH - 16;
+  const headerH = head ? head.offsetHeight : 64;
+  freeTop = stageW < 820 ? Math.max(capParagraphBottom(caps[1].el), capParagraphBottom(caps[2].el)) + 16 : headerH + 16;
+  freeBottom = stageH - 20;
   const actionsEl = caps[0].el ? caps[0].el.querySelector('.actions') : null;
   heroButtonsBottom = actionsEl
     ? caps[0].el.offsetTop + actionsEl.offsetTop + actionsEl.offsetHeight
