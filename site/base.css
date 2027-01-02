@@ -376,8 +376,8 @@ input {
 }
 
 .wordmark svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   display: block;
   flex: none;
 }
@@ -744,4 +744,18 @@ input {
   .seg label:hover input:not(:checked) + span {
     color: var(--ink);
   }
+}
+
+/* Theme switch: theme.js draws the reveal; nothing else may move or fade meanwhile. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

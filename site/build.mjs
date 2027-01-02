@@ -11,7 +11,7 @@ const iconsDir = path.join(rootDir, 'icons');
 const distDir = path.join(rootDir, 'dist');
 const assetsDir = path.join(distDir, 'a');
 
-const NAME = 'Library';
+const NAME = 'Copypasta';
 const markPath = path.join(siteDir, 'mark.svg');
 const MARK = fs.existsSync(markPath) ? fs.readFileSync(markPath, 'utf8').trim() : '';
 
@@ -79,7 +79,6 @@ function hash8(content) {
 }
 
 function kindOfCategory(category) {
-  if (category === 'My project logos') return 'mine';
   if (category.endsWith(' logos')) return 'brand';
   return 'general';
 }
@@ -219,11 +218,11 @@ function applyFontRefs(source, refMap) {
 const iconDirs = new Set(
   fs.readdirSync(iconsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name),
 );
-const totalCount = iconDirs.size;
-const totalFormatted = totalCount.toLocaleString('en-GB');
 
 const { vmIcons, variantByStyle, svgFn } = loadVmCatalog();
 
+/** Categories that stay in the repository but are not shown on the website. */
+const HIDDEN_CATEGORIES = new Set(['My project logos']);
 const iconListText = fs.readFileSync(path.join(rootDir, 'icon-list.txt'), 'utf8');
 const seenIcons = new Set();
 const categoryMap = new Map();
@@ -236,7 +235,7 @@ for (const rawLine of iconListText.split(/\r?\n/)) {
   const [rawName = '', rawCat = ''] = line.split('|');
   const name = rawName.trim();
   const cat = rawCat.trim();
-  if (!name || !cat) continue;
+  if (!name || !cat || HIDDEN_CATEGORIES.has(cat)) continue;
   if (kindOfCategory(cat) === 'brand') logoCount++;
   if (!iconDirs.has(name) || seenIcons.has(name)) continue;
   seenIcons.add(name);
@@ -254,6 +253,8 @@ for (const rawLine of iconListText.split(/\r?\n/)) {
   categoryMap.get(cat).items.push({ name, keys, kind: kindOfCategory(cat) });
 }
 
+const totalCount = seenIcons.size;
+const totalFormatted = totalCount.toLocaleString('en-GB');
 const categories = [...categoryMap.values()];
 const generalCount = categories
   .filter(c => c.kind === 'general')
@@ -452,7 +453,9 @@ for (const entry of fs.readdirSync(fontsSrc, { withFileTypes: true })) {
 const stylesUrl = writeHashedAsset('styles.json', JSON.stringify(stylesData));
 refMap.set('/styles.json', stylesUrl);
 
+const themeJs = fs.readFileSync(path.join(siteDir, 'theme.js'), 'utf8') + '\n';
 let mainJs =
+  themeJs +
   fs.readFileSync(path.join(siteDir, 'main.js'), 'utf8') +
   '\n' +
   fs.readFileSync(path.join(siteDir, 'main-rest.js'), 'utf8');
@@ -460,7 +463,7 @@ mainJs = replaceOnce(mainJs, `'/styles.json'`, `'${stylesUrl}'`, `'/styles.json'
 const mainJsBuf = Buffer.from(mainJs, 'utf8');
 refMap.set('/main.js', writeHashedAsset('main.js', mainJsBuf));
 
-let iconsJs = fs.readFileSync(path.join(siteDir, 'icons', 'icons.js'), 'utf8');
+let iconsJs = themeJs + fs.readFileSync(path.join(siteDir, 'icons', 'icons.js'), 'utf8');
 iconsJs = replaceOnce(iconsJs, `'/icons/d/DATA_HASH'`, `'${dataBaseUrl}'`, `'/icons/d/DATA_HASH'`);
 const iconsJsBuf = Buffer.from(iconsJs, 'utf8');
 refMap.set('/icons.js', writeHashedAsset('icons.js', iconsJsBuf));

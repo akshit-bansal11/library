@@ -1,45 +1,9 @@
 const root = document.documentElement;
 const head = document.getElementById('site-head');
-const themeBtn = document.getElementById('theme-toggle');
-const darkScheme = matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
 
-/* =========================
-   THEME TOGGLE
-   ========================= */
-
-function isDarkActive() {
-  if (root.dataset.theme === 'dark') return true;
-  if (root.dataset.theme === 'light') return false;
-  return darkScheme.matches;
-}
-
-function syncThemeBtn() {
-  if (!themeBtn) return;
-  themeBtn.setAttribute('aria-pressed', String(isDarkActive()));
-}
-
-if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
-    const next = isDarkActive() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Ignore storage errors (private mode, disabled cookies).
-    }
-    syncThemeBtn();
-    syncDemoColor();
-  });
-}
-
-darkScheme.addEventListener('change', () => {
-  syncThemeBtn();
-  syncDemoColor();
-});
-
-syncThemeBtn();
+root.addEventListener('themechange', syncDemoColor);
 
 /* =========================
    HEADER SCROLL STATE

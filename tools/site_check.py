@@ -2,6 +2,7 @@
 
 Usage: python tools/site_check.py
 """
+import base64
 import http.server
 import json
 import mimetypes
@@ -473,41 +474,50 @@ def check_interactions(page, failures):
     # Theme toggle updates html[data-theme], aria-pressed, and #code-color.
     before_color = page.locator("#code-color").text_content()
     page.locator("#theme-toggle").click()
+    wait_until(page, "() => document.documentElement.dataset.theme === 'dark'")
+    revealed = wait_until(page, "() => document.getAnimations().some(a => a.effect?.pseudoElement === '::view-transition-new(root)') || !document.startViewTransition", timeout=300)
+    page.wait_for_timeout(450)
     after_theme = page.evaluate(
         "() => ({ theme: document.documentElement.dataset.theme, pressed: document.getElementById('theme-toggle')?.getAttribute('aria-pressed'), color: document.getElementById('code-color')?.textContent })"
     )
     if after_theme["theme"] != "dark" or after_theme["pressed"] != "true" or after_theme["color"] == before_color:
         failures.append(f"wide-light: theme toggle did not switch to dark ({before_color} -> {after_theme})")
+    if not revealed:
+        failures.append("wide-light: the theme switch did not show its circle")
     page.locator("#theme-toggle").click()
+    wait_until(page, "() => document.documentElement.dataset.theme === 'light'")
+    page.wait_for_timeout(450)
 
 
 def generate_favicons(browser):
-    svg_path = ROOT / "site" / "favicon.svg"
-    if not svg_path.is_file():
-        return
-    svg = svg_path.read_text(encoding="utf-8")
-
-    ctx = browser.new_context(viewport={"width": 48, "height": 48})
+    """Draw the favicon through a canvas: a transparent screenshot hangs in the headless browser."""
+    svg = (ROOT / "site" / "favicon.svg").read_text(encoding="utf-8")
+    src = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    context = browser.new_context()
+    page = context.new_page()
     try:
-        page = ctx.new_page()
-        page.set_content(
-            f"<!doctype html><html><body style='margin:0;background:transparent;display:grid;place-items:center;width:48px;height:48px'>{svg}</body></html>"
-        )
-        page.locator("svg").evaluate("el => { el.setAttribute('width', '48'); el.setAttribute('height', '48'); }")
-        page.screenshot(path=str(ROOT / "site" / "favicon-48.png"), omit_background=True)
+        for name, size, ground in (("favicon-48.png", 48, None), ("apple-touch-icon.png", 180, "#F2F4F1")):
+            data = page.evaluate(
+                """async ([src, size, ground]) => {
+                    const img = new Image();
+                    img.width = size;
+                    img.height = size;
+                    img.src = src;
+                    await img.decode();
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const g = canvas.getContext('2d');
+                    if (ground) { g.fillStyle = ground; g.fillRect(0, 0, size, size); }
+                    const pad = ground ? size * 0.14 : 0;
+                    g.drawImage(img, pad, pad, size - 2 * pad, size - 2 * pad);
+                    return canvas.toDataURL('image/png').split(',')[1];
+                }""",
+                [src, size, ground],
+            )
+            (SHOTS / name).write_bytes(base64.b64decode(data))
     finally:
-        ctx.close()
-
-    ctx = browser.new_context(viewport={"width": 180, "height": 180})
-    try:
-        page = ctx.new_page()
-        page.set_content(
-            f"<!doctype html><html><body style='margin:0;background:#F2F4F1;display:grid;place-items:center;width:180px;height:180px'>{svg}</body></html>"
-        )
-        page.locator("svg").evaluate("el => { el.setAttribute('width', '140'); el.setAttribute('height', '140'); }")
-        page.screenshot(path=str(ROOT / "site" / "apple-touch-icon.png"))
-    finally:
-        ctx.close()
+        context.close()
 
 
 def check_no_overflow(page, label, failures):
@@ -703,7 +713,6 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="chrome")
             try:
-                generate_favicons(browser)
                 check_icons_page(browser, base_url, failures)
                 check_throttled_paint(browser, f"{base_url}/", "/", failures)
                 check_throttled_paint(browser, f"{base_url}/icons", "/icons", failures)
@@ -807,6 +816,8 @@ def main():
                             failures.append(f"horizontal overflow at {width}px: scrollWidth={overflow['sw']} > clientWidth={overflow['cw']}")
                     finally:
                         context.close()
+
+                generate_favicons(browser)
             finally:
                 browser.close()
     finally:

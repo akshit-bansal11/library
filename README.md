@@ -1,6 +1,10 @@
-# library
+<img src="site/favicon.svg" width="72" height="72" alt="">
+
+# Copypasta
 
 A library of assets. It holds icons; buttons, cards and others will get their own folders beside `icons/`.
+
+Website: https://library-alpha-beryl.vercel.app
 
 There are 2543 icons, drawn in one hand. Each has 16 styles, and every one is a still SVG:
 

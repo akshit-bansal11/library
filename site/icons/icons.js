@@ -10,8 +10,6 @@ const ACCENT_TOKEN = /#ab12cd/gi;
 
 const root = document.documentElement;
 const head = document.getElementById('site-head');
-const themeBtn = document.getElementById('theme-toggle');
-const darkScheme = matchMedia('(prefers-color-scheme: dark)');
 const isDesktop = matchMedia('(min-width: 1180px)');
 const isTabletOrUp = matchMedia('(min-width: 820px)');
 const isWideGrid = matchMedia('(min-width: 1440px)');
@@ -54,19 +52,6 @@ const dLink = $('d-link');
 const dLive = $('d-live');
 
 /* Theme & header */
-const isDarkActive = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && darkScheme.matches);
-const syncThemeBtn = () => themeBtn && themeBtn.setAttribute('aria-pressed', String(isDarkActive()));
-if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
-    const next = isDarkActive() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch {}
-    syncThemeBtn();
-  });
-}
-darkScheme.addEventListener('change', syncThemeBtn);
-syncThemeBtn();
-
 const syncHeader = () => head && head.classList.toggle('is-scrolled', window.scrollY >= 8);
 window.addEventListener('scroll', syncHeader, { passive: true });
 syncHeader();
