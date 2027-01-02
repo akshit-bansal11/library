@@ -9,7 +9,12 @@ tv|Devices|O
 webcam|Devices|O
 phone|Devices|O
 phone-receive|Devices|E:phone-receive
+phone-send|Devices|O
+phone-check|Devices|O
+phone-x|Devices|O
 rotate-screen|Devices|E:set_rotate
+rotate-landscape|Devices|O
+rotate-portrait|Devices|O
 device-screen-share|Devices|E:set_to_phone
 phone-cast|Devices|O
 phone-cast-off|Devices|O
@@ -49,6 +54,29 @@ share|Connection|O
 reconnect|Connection|O
 globe|Connection|O
 qr-code|Connection|O
+usb-a|Connection|O
+usb-b|Connection|O
+usb-c|Connection|O
+usb-mini|Connection|O
+usb-micro|Connection|O
+usb-symbol|Connection|O
+hdmi-mini|Connection|O
+hdmi-micro|Connection|O
+displayport|Connection|O
+displayport-mini|Connection|O
+vga|Connection|O
+dvi|Connection|O
+lightning-connector|Connection|O
+magnetic-charger|Connection|O
+audio-jack|Connection|O
+rca|Connection|O
+xlr|Connection|O
+midi-port|Connection|O
+optical-audio|Connection|O
+coaxial|Connection|O
+barrel-jack|Connection|O
+sata|Connection|O
+scart|Connection|O
 file|Files|O
 files|Files|O
 docs|Files|O
@@ -66,8 +94,38 @@ file-pen|Files|O
 file-edit|Files|R:ybjhkb
 file-click|Files|R:click-document
 file-down|Files|O
+file-plus|Files|O
+file-minus|Files|O
+file-check|Files|O
+file-x|Files|O
+file-lock|Files|O
+file-search|Files|O
+file-share|Files|O
+file-sync|Files|O
+file-warning|Files|O
+file-heart|Files|O
+file-star|Files|O
+file-user|Files|O
+file-clock|Files|O
+file-key|Files|O
+file-settings|Files|O
 folder|Files|O
 folder-open|Files|O
+folder-plus|Files|O
+folder-minus|Files|O
+folder-check|Files|O
+folder-x|Files|O
+folder-lock|Files|O
+folder-search|Files|O
+folder-share|Files|O
+folder-sync|Files|O
+folder-warning|Files|O
+folder-heart|Files|O
+folder-star|Files|O
+folder-user|Files|O
+folder-clock|Files|O
+folder-key|Files|O
+folder-settings|Files|O
 archive|Files|O
 save|Files|R:save-download
 download|Files|O
@@ -75,6 +133,7 @@ upload|Files|A:upload
 cloud-plus|Files|R:save-to-cloud
 clipboard|Files|O
 clipboard-send|Files|O
+clipboard-x|Files|O
 copy|Files|O
 paperclip|Files|O
 sticky-note|Files|O
@@ -324,6 +383,7 @@ sun|Weather|O
 sunrise|Weather|A:sunrise
 moon|Weather|O
 cloud|Weather|A:cloud
+cloud-x|Weather|O
 rain|Weather|A:rain
 snow|Weather|A:snow
 storm|Weather|A:storm
@@ -342,16 +402,34 @@ stopwatch|Time and calendar|O
 day-night|Time and calendar|O
 check|Status and security|O
 check-sparkle|Status and security|R:screenshot-check
+ban|Status and security|O
+check-circle|Status and security|O
+check-square|Status and security|O
+check-double|Status and security|O
+check-badge|Status and security|O
+x-badge|Status and security|O
+check-hexagon|Status and security|O
+x-octagon|Status and security|O
+check-dashed|Status and security|O
+x-dashed|Status and security|O
+check-brush|Status and security|O
+x-brush|Status and security|O
+list-checks|Status and security|O
+list-x|Status and security|O
 close|Status and security|O
 info|Status and security|O
 alert|Status and security|O
 warning|Status and security|O
 error|Status and security|A:error
 bell|Status and security|O
+bell-check|Status and security|O
+bell-x|Status and security|O
 notification|Status and security|E:notification
 phone-notification|Status and security|E:set_phone_notify
 phone-ringing|Status and security|E:phone-ringing
 lock|Status and security|O
+lock-check|Status and security|O
+lock-x|Status and security|O
 auto-lock|Status and security|E:set_autolock
 laptop-lock|Status and security|E:laptop-lock
 shield|Status and security|O
@@ -369,7 +447,11 @@ passcode|Status and security|O
 face-scan|Status and security|O
 star|Stars|O
 mail|People and messages|O
+mail-check|People and messages|O
+mail-x|People and messages|O
 message|People and messages|O
+message-check|People and messages|O
+message-x|People and messages|O
 message-square|People and messages|O
 voice-message|People and messages|O
 send|People and messages|O
@@ -394,6 +476,8 @@ route|Places and travel|O
 compass|Places and travel|O
 footprints|Places and travel|O
 cart|Shopping and delivery|A:cart
+cart-check|Shopping and delivery|O
+cart-x|Shopping and delivery|O
 shopping-bag|Shopping and delivery|A:bag
 card-tap|Shopping and delivery|A:cardtap
 receipt|Shopping and delivery|O
@@ -414,6 +498,8 @@ each-dial|Controls|E:set_each_dial
 gauge|Controls|O
 speedometer|Controls|R:speed
 search|Controls|O
+search-check|Controls|O
+search-x|Controls|O
 search-field|Controls|O
 filter|Controls|O
 menu|Controls|O
@@ -466,6 +552,8 @@ slide-to-unlock|Controls|O
 drop-zone|Controls|O
 zoom-in|Controls|O
 zoom-out|Controls|O
+log-out|Controls|O
+log-in|Controls|O
 usage|Data and AI|O
 chart|Data and AI|A:chart
 line-chart|Data and AI|R:jvm
