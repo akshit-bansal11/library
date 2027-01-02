@@ -56,18 +56,25 @@
       { tone: 2, tones: DUO, style: 'solid', solid: arrow });
   }
 
-  /* dots: round head (12,13.8 r=6) with two separate upper-left balls, tilted ear cups, band and smiling eyes */
+  /* dots: round head (12,13.8 r=4.8) with two separate upper-left balls, tilted ear cups, band and smiling eyes */
   {
-    const H = [12, 13.8, 6];
+    const H = [12, 13.8, 4.8];
     const head = C(H[0], H[1], H[2]);
-    const balls = J(dot(3.5, 8.35, 1.3), dot(7.75, 4.35, 1.55));
+    /* Balls: always circles (not squares in sharp). r=2.1 left, r=2.5 upper.
+       Placed with 0.8 gap to head and to the band (band circle r=7.0). */
+    const ball = (x, y, r) => C(x, y, r);
+    const ballL = [3.427, 8.85, 2.1];
+    const ballU = [7.647, 4.465, 2.5];
+    const ballsFill = J(s => ball(...ballL), s => ball(...ballU));
+    const ballsRing = J(s => ball(...ballL), s => ball(...ballU));
     const rotRect = (cx, cy, w, h, deg, r = 1.1) => s => {
       const a = deg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), hw = w / 2, hh = h / 2;
       const pts = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => [n(cx + x * c - y * sn), n(cy + x * sn + y * c)]);
       return P(pts, R(s, r));
     };
-    const cupL = rotRect(3.919, 16.741, 2.8, 4.6, -20, 1.1);
-    const cupR = rotRect(20.081, 10.859, 2.8, 4.6, -20, 1.1);
+    /* Cups pushed outward to keep >=1 gap to head (including bold stroke) in every weight. */
+    const cupL = rotRect(3.542, 16.878, 2, 3.4, -20, 1.0);
+    const cupR = rotRect(20.458, 10.722, 2, 3.4, -20, 1.0);
     const ptOn = (r, deg) => {
       const a = deg * Math.PI / 180;
       return [n(H[0] + r * Math.cos(a)), n(H[1] + r * Math.sin(a))];
@@ -76,8 +83,9 @@
       const p = ptOn(r, a), q = ptOn(r, b);
       return `M${p[0]} ${p[1]}A${r} ${r} 0 0 1 ${q[0]} ${q[1]}`;
     };
-    const band = bandArc(9.3, 269, 330) + bandArc(9.3, 170, 191);
-    /* Two smooth equal circular smiling arcs (2.4 wide in the -20 deg head frame). */
+    const band = bandArc(8.0, 269, 330) + bandArc(8.0, 170, 191);
+    /* Two smooth equal circular smiling arcs (same arcs in both, flat ends in sharp).
+       Bold: 1.3 wide, 2.4 long, not touching head outline. */
     const smile = lx => {
       const R0 = 1.45, ang = 56 * Math.PI / 180, tilt = -20 * Math.PI / 180;
       const ct = Math.cos(tilt), st = Math.sin(tilt);
@@ -96,21 +104,22 @@
           ? `M${oL[0]} ${oL[1]}A${Ro} ${Ro} 0 0 0 ${oR[0]} ${oR[1]}L${iR[0]} ${iR[1]}A${Ri} ${Ri} 0 0 1 ${iL[0]} ${iL[1]}Z`
           : `M${oL[0]} ${oL[1]}A${Ro} ${Ro} 0 0 0 ${oR[0]} ${oR[1]}A${h} ${h} 0 0 0 ${iR[0]} ${iR[1]}A${Ri} ${Ri} 0 0 1 ${iL[0]} ${iL[1]}A${h} ${h} 0 0 0 ${oL[0]} ${oL[1]}Z`;
       };
-      return { d, cut: cut(1.25) };
+      return { d, cut };
     };
     const eyeL = smile(-2.25), eyeR = smile(2.25);
     const eyesLine = eyeL.d + eyeR.d;
-    const eyeCuts = J(eyeL.cut, eyeR.cut);
+    const eyeCutThin = J(eyeL.cut(1.25), eyeR.cut(1.25));
+    const eyeCutBold = J(eyeL.cut(1.3), eyeR.cut(1.3));
     add('dots', 'dots, headphones, character, face, ai, chatbot, assistant, logo',
-      { line: head, body: head, solid: head, cuts: [{ d: eyeCuts }], tone: 1 },
-      { tone: 1, style: 'line', fill: balls },
-      { tone: 1, style: 'solid', solid: balls },
+      { line: head, body: head, solid: head, cuts: [{ d: (s, b) => b ? eyeCutBold(s) : eyeCutThin(s) }], tone: 1 },
+      { tone: 1, style: 'line', line: (s, b) => b ? '' : ballsRing(s, b), fill: (s, b) => b ? ballsFill(s, b) : '' },
+      { tone: 1, style: 'solid', solid: ballsFill },
       { tone: 2, style: 'line', line: band, boldWidth: 1.5, free: true },
       { tone: 2, style: 'solid', solid: band, width: 1.25 },
       { tone: 2, style: 'line', fill: J(cupL, cupR) },
       { tone: 2, style: 'solid', solid: J(cupL, cupR) },
       { tone: 2, style: 'line', line: eyesLine, boldWidth: 1.5, free: true },
-      { tone: 2, tones: DUO, style: 'solid', solid: eyeCuts });
+      { tone: 2, tones: DUO, style: 'solid', solid: (s, b) => b ? eyeCutBold(s) : eyeCutThin(s) });
   }
 
   /* groq-bot: circle radius 10 with two slanted eye bars upper-right */
