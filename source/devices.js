@@ -46,27 +46,6 @@
   }
   
   {
-    const scr = rc(2, 3, 22, 17, 2.5);
-    const sheen = s => S([[6, 13.5], [11, 6.5]], 2.25)(s) + S([[10, 13.5], [13, 9.3]], 1)(s);
-    const stem = s => P([[11, 17, 0], [13, 17, 0], [13, 21], [11, 21]], s ? 0 : .75);
-    icon({
-      name: 'monitor-plain', does: 'The screen lights and a sheen runs across it, then it rests', src: 'own',
-      keys: 'screen, display, second screen, computer, external display, blank screen, desktop, monitor',
-      act: 900,
-      parts: [
-        shell(scr, [{ extra: true, d: sheen, move: 'sheen' }]),
-        { tone: 2, style: 'line', line: L([12, 17], [12, 20.5]) }, { tone: 2, style: 'solid', solid: stem },
-        bar(L([7.5, 21], [16.5, 21])),
-        { extra: true, style: 'line', move: 'light', fill: rc(4.75, 5.75, 19.25, 14.25, 1) },
-        { extra: true, tone: 2, style: 'line', move: 'sheen', line: L([6, 13.5], [11, 6.5]) + L([10, 13.5], [13, 9.3]) }
-      ],
-      moves: {
-        sheen: [[0, hid], [60, { o: 0, x: -1.5 }], [140, { o: 1 }, 'io'], [560, { o: 1, x: 6 }], [640, { o: 0, x: 6.5 }], [900, hid]],
-        light: [[0, hid], [200, hid, 'out'], [420, { o: .22 }], [640, { o: .22 }, 'io'], [860, hid], [900, hid]]
-      }
-    });
-  }
-  {
     const front = rc(8.5, 9.5, 22, 19.5, 2);
     const back = pl([[5.5, 14.5], [2, 14.5], [2, 4.5], [16, 4.5], [16, 7]], 2);
     icon({
