@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181A" media="(prefers-color-scheme: dark)">
+<title>Browse {{TOTAL}} free SVG icons | {{NAME}}</title>
+<meta name="description" content="Browse and search {{TOTAL}} free SVG icons in 16 matching styles. Plain SVG, MIT licence.">
+<link rel="canonical" href="{{SITE}}/icons">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{NAME}}">
+<meta property="og:title" content="Browse {{TOTAL}} free SVG icons | {{NAME}}">
+<meta property="og:description" content="Browse and search {{TOTAL}} free SVG icons in 16 matching styles. Plain SVG, MIT licence.">
+<meta property="og:url" content="{{SITE}}/icons">
+<meta property="og:image" content="{{SITE}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A field of {{NAME}} icons centred on a yellow camera icon shown in 16 matching styles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Browse {{TOTAL}} free SVG icons | {{NAME}}">
+<meta name="twitter:description" content="Browse and search {{TOTAL}} free SVG icons in 16 matching styles. Plain SVG, MIT licence.">
+<meta name="twitter:image" content="{{SITE}}/og.png">
+<meta name="twitter:image:alt" content="A field of {{NAME}} icons centred on a yellow camera icon shown in 16 matching styles.">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+{{INDEX_PRELOAD}}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">{{EXTRA_ICONS}}
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/icons.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to icons</a>
+
+<header class="site-head" id="site-head">
+  <a class="wordmark" href="/">{{MARK}}{{NAME}}</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/icons" aria-current="page">Icons</a>
+    <a href="/#assets">Assets</a>
+    <a href="https://github.com/akshit-bansal11/library">GitHub</a>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+      <span class="ico-sun" aria-hidden="true">{{ICO:sun}}</span>
+      <span class="ico-moon" aria-hidden="true">{{ICO:moon}}</span>
+    </button>
+  </nav>
+</header>
+
+<main id="main" class="icons-main wrap">
+  <div class="title-row">
+    <h1>{{TOTAL}} icons</h1>
+    <div class="search-box">
+      <label for="q" class="sr">Search icons by name or keyword</label>
+      <span class="search-ico" aria-hidden="true">{{ICO:search}}</span>
+      <input id="q" type="search" placeholder="arrow, github, battery" autocomplete="off" spellcheck="false">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+  </div>
+
+  <div class="shelf">
+    <div class="tablist-wrap" id="tablist-wrap">
+      <div class="tablist" role="tablist" aria-label="Icon collection">
+        <button type="button" class="tab" role="tab" id="tab-icons" aria-controls="panel-main" aria-selected="true" tabindex="0" data-tab="icons">Icons <span class="tab-count" id="count-icons">{{ICONS_COUNT}}</span></button>
+        <button type="button" class="tab" role="tab" id="tab-brands" aria-controls="panel-main" aria-selected="false" tabindex="-1" data-tab="brands">Brands <span class="tab-count" id="count-brands">{{BRANDS_COUNT}}</span></button>
+      </div>
+    </div>
+
+    <div class="icons-panel" role="tabpanel" id="panel-main" aria-labelledby="tab-icons" tabindex="-1">
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar-styles" id="style-controls">
+          <fieldset class="seg">
+            <legend>Weight</legend>
+            <span class="opts">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <label><input type="radio" name="weight" value="thin"><span>Thin</span></label>
+              <label><input type="radio" name="weight" value="line" checked><span>Line</span></label>
+              <label><input type="radio" name="weight" value="bold"><span>Bold</span></label>
+              <label><input type="radio" name="weight" value="solid"><span>Solid</span></label>
+            </span>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Corners</legend>
+            <span class="opts">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <label><input type="radio" name="corners" value="rounded" checked><span>Rounded</span></label>
+              <label><input type="radio" name="corners" value="sharp"><span>Sharp</span></label>
+            </span>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Tone</legend>
+            <span class="opts">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <label><input type="radio" name="tone" value="normal" checked><span>Normal</span></label>
+              <label><input type="radio" name="tone" value="duo"><span>Duo</span></label>
+            </span>
+          </fieldset>
+        </div>
+
+        <fieldset class="seg toolbar-view" id="view-controls">
+          <legend class="sr">View</legend>
+          <span class="opts">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <label><input type="radio" name="view" value="grid" checked><span>Grid</span></label>
+            <label><input type="radio" name="view" value="table"><span>Table</span></label>
+          </span>
+        </fieldset>
+      </div>
+
+      <div class="cat-pills-wrap" id="cat-pills-wrap" aria-label="Categories">
+        <div class="cat-pills" id="cat-pills">{{CAT_PILLS}}</div>
+      </div>
+
+      <div class="browser" id="browser">
+        <nav class="side-cats" id="side-cats" aria-label="Categories">{{CAT_LIST}}</nav>
+
+        <div class="stage-col">
+          <div id="gallery" class="gallery">{{FIRST_CAT_SECTION}}</div>
+
+          <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Icon table" hidden>
+            <table class="icon-table">
+              <caption class="sr">Icons in 16 styles. Select a cell to open its copy options.</caption>
+              <colgroup id="table-cols"></colgroup>
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="empty" class="empty-state" hidden>
+            <p id="empty-msg"></p>
+            <div id="empty-suggest" class="empty-suggest" hidden></div>
+            <div class="empty-actions">
+              <button type="button" class="btn" id="empty-clear">Clear search</button>
+              <button type="button" class="btn" id="empty-show-all" hidden></button>
+              <button type="button" class="btn primary" id="empty-other-tab" hidden></button>
+            </div>
+          </div>
+
+          <div id="data-error" class="data-error" hidden>
+            <p>Could not load the icon index.</p>
+            <button type="button" class="btn" id="data-retry">Try again</button>
+          </div>
+        </div>
+
+        <dialog id="detail" class="detail" aria-labelledby="d-name">
+          <div class="d-head">
+            <div class="d-title-wrap">
+              <h2 id="d-name"></h2>
+              <p id="d-cat" class="d-cat"></p>
+            </div>
+            <span id="d-brand" class="d-pill" hidden>Brand</span>
+            <button type="button" id="d-close" class="d-close" aria-label="Close" title="Close" hidden>{{ICO:close}}</button>
+          </div>
+
+          <div class="d-body">
+            <p id="d-brand-note" class="d-note" hidden>Redrawn in this library's style. The name and mark belong to their owner.</p>
+
+            <div class="d-preview" id="d-preview" aria-hidden="true"></div>
+
+            <div class="d-styles" id="d-styles" role="group" aria-label="Style"></div>
+
+            <div class="d-controls">
+              <div class="d-field">
+                <label for="d-color">Colour</label>
+                <div class="d-field-pair">
+                  <select id="d-color" class="d-select">
+                    <option value="auto">Auto</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                  <input id="d-main-color" class="d-color" type="color" value="#1d4ed8" aria-label="Custom main colour" hidden>
+                </div>
+              </div>
+
+              <fieldset class="d-accents" id="d-accents">
+                <legend>Accent</legend>
+                <label class="d-accent-opt"><input type="radio" name="accent" value="" checked><span>None</span></label>
+                <input class="d-swatch sw-red" type="radio" name="accent" value="#de3232" aria-label="Red" title="Red">
+                <input class="d-swatch sw-orange" type="radio" name="accent" value="#c05610" aria-label="Orange" title="Orange">
+                <input class="d-swatch sw-gold" type="radio" name="accent" value="#986f08" aria-label="Gold" title="Gold">
+                <input class="d-swatch sw-green" type="radio" name="accent" value="#188746" aria-label="Green" title="Green">
+                <input class="d-swatch sw-teal" type="radio" name="accent" value="#0f8387" aria-label="Teal" title="Teal">
+                <input class="d-swatch sw-blue" type="radio" name="accent" value="#2771e7" aria-label="Blue" title="Blue">
+                <input class="d-swatch sw-violet" type="radio" name="accent" value="#8b58e2" aria-label="Violet" title="Violet">
+                <input class="d-swatch sw-pink" type="radio" name="accent" value="#d92981" aria-label="Pink" title="Pink">
+                <label class="d-accent-opt"><input type="radio" name="accent" value="custom" id="d-accent-custom"><span>Custom</span></label>
+                <input id="d-accent-color" class="d-color" type="color" value="#0f9d77" aria-label="Custom accent colour">
+              </fieldset>
+
+              <label class="d-field" for="d-size">
+                <span>Size</span>
+                <input id="d-size" class="d-number" type="number" min="8" max="512" value="24">
+              </label>
+            </div>
+
+            <div id="d-refused" class="d-refused" hidden>
+              <p>The browser refused the clipboard. Copy the text below by hand.</p>
+              <textarea readonly aria-label="Text to copy"></textarea>
+            </div>
+
+            <p id="d-keys" class="d-keys"></p>
+          </div>
+
+          <div class="d-foot">
+            <button type="button" id="d-copy" class="btn primary">Copy SVG</button>
+            <button type="button" id="d-link" class="btn">Link</button>
+          </div>
+
+          <p class="sr" role="status" aria-live="polite" id="d-live"></p>
+        </dialog>
+      </div>
+
+      <p class="sr" role="status" aria-live="polite" id="live"></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <a class="wordmark" href="/">{{MARK}}{{NAME}}</a>
+      <p>MIT licence, &copy; 2026 akshit-bansal11</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/icons">Icons</a>
+      <a href="https://github.com/akshit-bansal11/library">GitHub</a>
+      <a href="https://github.com/akshit-bansal11/library/blob/main/ICON-RULES.md">How icons are drawn</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="/icons.js"></script>
+</body>
+</html>
