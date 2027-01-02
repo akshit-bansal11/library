@@ -1662,6 +1662,11 @@ typesafe-ai|AI logos|S:typesafe-ai-light.svg
 windsurf|AI logos|S:windsurf-light.svg
 xata|AI logos|S:xata.svg
 zaia-endless|AI logos|S:zaia-endless.svg
+skydive|AI logos|O
+dots|AI logos|O
+groq-bot|AI logos|O
+claude-duet|AI logos|O
+muse-character|AI logos|O
 angular|Code logos|S:angular.svg
 blitz|Code logos|S:blitz.svg
 bolt-new|Code logos|S:bolt-new.svg
