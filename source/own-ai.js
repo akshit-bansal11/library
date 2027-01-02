@@ -56,29 +56,18 @@
       { tone: 2, tones: DUO, style: 'solid', solid: arrow });
   }
 
-  /* dots: round head (12.3,13.6 r=7.2) joined to two upper-left balls, tilted ear cups, band and smiling eyes */
+  /* dots: round head (12,13.8 r=6) with two separate upper-left balls, tilted ear cups, band and smiling eyes */
   {
-    const H = [12.3, 13.6, 7.2], B1 = [4.9, 8.1, 2.4], B2 = [9.1, 4.6, 2.9];
-    const xsect = (a, b) => {
-      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
-      const l = (a[2] * a[2] - b[2] * b[2] + d * d) / (2 * d);
-      const h = Math.sqrt(Math.max(0, a[2] * a[2] - l * l));
-      const ux = dx / d, uy = dy / d;
-      return [
-        [n(a[0] + l * ux - h * uy), n(a[1] + l * uy + h * ux)],
-        [n(a[0] + l * ux + h * uy), n(a[1] + l * uy - h * ux)]
-      ];
-    };
-    const [b1r, b1l] = xsect(H, B1);
-    const [b2r, b2l] = xsect(H, B2);
-    const headCloud = `M${b2r[0]} ${b2r[1]}A7.2 7.2 0 1 1 ${b1l[0]} ${b1l[1]}A2.4 2.4 0 1 1 ${b1r[0]} ${b1r[1]}A7.2 7.2 0 0 1 ${b2l[0]} ${b2l[1]}A2.9 2.9 0 1 1 ${b2r[0]} ${b2r[1]}Z`;
+    const H = [12, 13.8, 6];
+    const head = C(H[0], H[1], H[2]);
+    const balls = J(dot(3.5, 8.35, 1.3), dot(7.75, 4.35, 1.55));
     const rotRect = (cx, cy, w, h, deg, r = 1.1) => s => {
       const a = deg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), hw = w / 2, hh = h / 2;
       const pts = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => [n(cx + x * c - y * sn), n(cy + x * sn + y * c)]);
       return P(pts, R(s, r));
     };
-    const cupL = rotRect(4.3, 17.4, 3, 5, -20, 1.1);
-    const cupR = rotRect(19.9, 10.2, 3, 5, -20, 1.1);
+    const cupL = rotRect(3.919, 16.741, 2.8, 4.6, -20, 1.1);
+    const cupR = rotRect(20.081, 10.859, 2.8, 4.6, -20, 1.1);
     const ptOn = (r, deg) => {
       const a = deg * Math.PI / 180;
       return [n(H[0] + r * Math.cos(a)), n(H[1] + r * Math.sin(a))];
@@ -87,27 +76,40 @@
       const p = ptOn(r, a), q = ptOn(r, b);
       return `M${p[0]} ${p[1]}A${r} ${r} 0 0 1 ${q[0]} ${q[1]}`;
     };
-    const band = bandArc(9.0, 268, 335) + bandArc(9.0, 155, 200);
-    const sampleQuad = (p0, p1, p2, steps = 6) => Array.from({ length: steps + 1 }, (_, i) => {
-      const t = i / steps, u = 1 - t;
-      return [n(u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0]), n(u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1])];
-    });
-    const smile = (cx, cy) => {
-      const a = -20 * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
-      const t = (x, y) => [n(cx + x * c - y * sn), n(cy + x * sn + y * c)];
-      const p0 = t(-.95, -.25), p1 = t(0, .75), p2 = t(.95, -.25);
-      return { d: `M${p0[0]} ${p0[1]}Q${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`, pts: sampleQuad(p0, p1, p2) };
+    const band = bandArc(9.3, 269, 330) + bandArc(9.3, 170, 191);
+    /* Two smooth equal circular smiling arcs (2.4 wide in the -20 deg head frame). */
+    const smile = lx => {
+      const R0 = 1.45, ang = 56 * Math.PI / 180, tilt = -20 * Math.PI / 180;
+      const ct = Math.cos(tilt), st = Math.sin(tilt);
+      const ey = 0.4 - R0 * Math.cos(ang);
+      const cx = H[0] + lx * ct - ey * st, cy = H[1] + lx * st + ey * ct;
+      const pAt = (r, deg) => {
+        const a = (deg - 20) * Math.PI / 180;
+        return [n(cx + r * Math.cos(a)), n(cy + r * Math.sin(a))];
+      };
+      const pL = pAt(R0, 146), pR = pAt(R0, 34);
+      const d = `M${pL[0]} ${pL[1]}A${R0} ${R0} 0 0 0 ${pR[0]} ${pR[1]}`;
+      const cut = (w = 1.25) => s => {
+        const h = w / 2, Ro = n(R0 + h), Ri = n(R0 - h);
+        const oL = pAt(Ro, 146), oR = pAt(Ro, 34), iR = pAt(Ri, 34), iL = pAt(Ri, 146);
+        return s
+          ? `M${oL[0]} ${oL[1]}A${Ro} ${Ro} 0 0 0 ${oR[0]} ${oR[1]}L${iR[0]} ${iR[1]}A${Ri} ${Ri} 0 0 1 ${iL[0]} ${iL[1]}Z`
+          : `M${oL[0]} ${oL[1]}A${Ro} ${Ro} 0 0 0 ${oR[0]} ${oR[1]}A${h} ${h} 0 0 0 ${iR[0]} ${iR[1]}A${Ri} ${Ri} 0 0 1 ${iL[0]} ${iL[1]}A${h} ${h} 0 0 0 ${oL[0]} ${oL[1]}Z`;
+      };
+      return { d, cut: cut(1.25) };
     };
-    const eyeL = smile(9.9, 15.6), eyeR = smile(14.7, 13.2);
+    const eyeL = smile(-2.25), eyeR = smile(2.25);
     const eyesLine = eyeL.d + eyeR.d;
-    const eyeCuts = s => fat(eyeL.pts, 1.25, true)(s) + fat(eyeR.pts, 1.25, true)(s);
+    const eyeCuts = J(eyeL.cut, eyeR.cut);
     add('dots', 'dots, headphones, character, face, ai, chatbot, assistant, logo',
-      { line: headCloud, body: headCloud, solid: headCloud, cuts: [{ d: eyeCuts }], tone: 1 },
-      { tone: 2, style: 'line', line: (s, b) => b ? '' : band, free: true },
+      { line: head, body: head, solid: head, cuts: [{ d: eyeCuts }], tone: 1 },
+      { tone: 1, style: 'line', fill: balls },
+      { tone: 1, style: 'solid', solid: balls },
+      { tone: 2, style: 'line', line: band, boldWidth: 1.5, free: true },
       { tone: 2, style: 'solid', solid: band, width: 1.25 },
       { tone: 2, style: 'line', fill: J(cupL, cupR) },
       { tone: 2, style: 'solid', solid: J(cupL, cupR) },
-      { tone: 2, style: 'line', line: (s, b) => b ? '' : eyesLine, fill: (s, b) => b ? eyeCuts(s) : '', free: true },
+      { tone: 2, style: 'line', line: eyesLine, boldWidth: 1.5, free: true },
       { tone: 2, tones: DUO, style: 'solid', solid: eyeCuts });
   }
 
@@ -182,11 +184,18 @@
       [7.2, 3.2, 2.2]
     ];
     const body = s => P(bodyPts, R(s, 1));
+    const limbs = J(
+      s => P(bodyPts.slice(3, 9), R(s, 1)),
+      s => P(bodyPts.slice(10, 14), R(s, 1)),
+      s => P(bodyPts.slice(14, 18), R(s, 1)),
+      s => P(bodyPts.slice(19, 24), R(s, 1))
+    );
     const face = dot(11, 7.6, 3);
     const eyes = J(dot(9.9, 7.5, .55), dot(12.1, 7.5, .55));
     add('muse-character', 'muse-character, muse, plush, mascot, figure, ai, chatbot, assistant, logo',
-      { line: (s, b) => b ? '' : body(s), body, fill: (s, b) => b ? J(body, face)(s) : '', solid: body, cuts: [{ d: face }], tone: 1 },
-      { tone: 2, style: 'line', line: (s, b) => b ? '' : face(s) },
+      { line: body, body, boldWidth: 2.2, solid: body, cuts: [{ d: face }], tone: 1 },
+      { tone: 1, style: 'line', fill: (s, b) => b ? limbs(s) : '' },
+      { tone: 2, style: 'line', line: face, boldWidth: 1.5 },
       { tone: 2, style: 'line', fill: eyes },
       { tone: 2, style: 'solid', solid: eyes });
   }

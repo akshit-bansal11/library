@@ -56,7 +56,9 @@
       ? rr(x(0), y(0), x(1), y(1), 0)
       : rr(x(0), y(0), x(1), y(1), Math.min(w / 2, H / 2));
     switch (ch) {
-      case 'A': return ln([0, 1], [0.5, 0], [1, 1]) + ln([0.16, 0.68], [0.84, 0.68]);
+      case 'A': return sharp
+        ? ln([0, 1], [0, 0], [1, 0], [1, 1]) + ln([0, 0.56], [1, 0.56])
+        : ln([0, 1], [0.5, 0], [1, 1]) + ln([0.16, 0.68], [0.84, 0.68]);
       case 'B': return sharp
         ? ln([0, 1], [0, 0], [0.85, 0], [0.85, 0.48], [0, 0.48]) + ln([0.85, 0.48], [1, 0.48], [1, 1], [0, 1])
         : `M${pt2(0, 1)}V${f(y(0))}H${f(x(0.55))}C${pt2(1, 0)} ${pt2(1, 0.48)} ${pt2(0.55, 0.48)}H${f(x(0))}M${pt2(0.55, 0.48)}C${pt2(1.12, 0.48)} ${pt2(1.12, 1)} ${pt2(0.55, 1)}H${f(x(0))}`;
@@ -78,8 +80,12 @@
         : `M${pt2(0.92, 0)}V${f(y(0.68))}C${pt2(0.92, 1.08)} ${pt2(0, 1.08)} ${pt2(0, 0.72)}`;
       case 'K': return ln([0, 0], [0, 1]) + ln([0.95, 0], [0, 0.5]) + ln([0.38, 0.3], [1, 1]);
       case 'L': return ln([0, 0], [0, 1], [1, 1]);
-      case 'M': return ln([0, 1], [0, 0], [0.5, 0.52], [1, 0], [1, 1]);
-      case 'N': return ln([0, 1], [0, 0], [1, 1], [1, 0]);
+      case 'M': return sharp
+        ? ln([0, 1], [0, 0], [1, 0], [1, 1]) + ln([0.5, 0], [0.5, 0.6])
+        : ln([0, 1], [0, 0], [0.5, 0.52], [1, 0], [1, 1]);
+      case 'N': return sharp
+        ? ln([0, 1], [0, 0], [0.25, 0], [0.75, 1], [1, 1], [1, 0])
+        : ln([0, 1], [0, 0], [1, 1], [1, 0]);
       case 'O': return oval();
       case 'P': return sharp
         ? ln([0, 1], [0, 0], [1, 0], [1, 0.54], [0, 0.54])
@@ -95,20 +101,28 @@
       case 'U': return sharp
         ? ln([0, 0], [0, 1], [1, 1], [1, 0])
         : `M${pt2(0, 0)}V${f(y(0.62))}C${pt2(0, 1.1)} ${pt2(1, 1.1)} ${pt2(1, 0.62)}V${f(y(0))}`;
-      case 'V': return ln([0, 0], [0.5, 1], [1, 0]);
-      case 'W': return ln([0, 0], [0.22, 1], [0.5, 0.46], [0.78, 1], [1, 0]);
+      case 'V': return sharp
+        ? ln([0, 0], [0.36, 1], [0.64, 1], [1, 0])
+        : ln([0, 0], [0.5, 1], [1, 0]);
+      case 'W': return sharp
+        ? ln([0, 0], [0, 1], [1, 1], [1, 0]) + ln([0.5, 0.4], [0.5, 1])
+        : ln([0, 0], [0.22, 1], [0.5, 0.46], [0.78, 1], [1, 0]);
       case 'X': return ln([0, 0], [1, 1]) + ln([1, 0], [0, 1]);
-      case 'Y': return ln([0, 0], [0.5, 0.52], [1, 0]) + ln([0.5, 0.52], [0.5, 1]);
+      case 'Y': return sharp
+        ? ln([0, 0], [0, 0.48], [1, 0.48], [1, 0]) + ln([0.5, 0.48], [0.5, 1])
+        : ln([0, 0], [0.5, 0.52], [1, 0]) + ln([0.5, 0.52], [0.5, 1]);
       case 'Z': return ln([0, 0], [1, 0], [0, 1], [1, 1]);
       case '0': return oval();
       case '1': return ln([0.18, 0.22], [0.56, 0], [0.56, 1]) + ln([0.15, 1], [0.95, 1]);
       case '2': return sharp
-        ? ln([0, 0], [1, 0], [1, 0.45], [0, 1], [1, 1])
+        ? ln([0, 0], [1, 0], [1, 0.48], [0, 0.48], [0, 1], [1, 1])
         : `M${pt2(0.04, 0.22)}C${pt2(0.08, -0.05)} ${pt2(0.96, -0.05)} ${pt2(0.96, 0.24)}C${pt2(0.96, 0.46)} ${pt2(0.42, 0.66)} ${pt2(0.04, 1)}H${f(x(1))}`;
       case '3': return sharp
         ? ln([0, 0], [1, 0], [1, 1], [0, 1]) + ln([0.2, 0.5], [1, 0.5])
         : `M${pt2(0.06, 0.14)}C${pt2(0.2, -0.04)} ${pt2(0.96, -0.04)} ${pt2(0.96, 0.24)}C${pt2(0.96, 0.48)} ${pt2(0.65, 0.5)} ${pt2(0.38, 0.5)}C${pt2(0.65, 0.5)} ${pt2(1, 0.52)} ${pt2(1, 0.76)}C${pt2(1, 1.04)} ${pt2(0.2, 1.04)} ${pt2(0.04, 0.86)}`;
-      case '4': return ln([0.76, 1], [0.76, 0], [0, 0.68], [1, 0.68]);
+      case '4': return sharp
+        ? ln([0, 0], [0, 0.6], [1, 0.6]) + ln([0.75, 0], [0.75, 1])
+        : ln([0.76, 1], [0.76, 0], [0, 0.68], [1, 0.68]);
       case '5': return sharp
         ? ln([1, 0], [0, 0], [0, 0.46], [1, 0.46], [1, 1], [0, 1])
         : `M${pt2(0.96, 0)}H${f(x(0.04))}V${f(y(0.46))}H${f(x(0.5))}C${pt2(1.12, 0.46)} ${pt2(1.12, 1)} ${pt2(0.5, 1)}C${pt2(0.2, 1)} ${pt2(0.08, 0.94)} ${pt2(0.04, 0.88)}`;
@@ -359,8 +373,8 @@
         const [o4, u4] = off(p3, p4, h), [i4] = off(p3, p4, -h);
         const t1 = ixY(o1, u1, ty), t2 = ixY(i1, u1, ty);
         const t3 = ixY(o4, u4, ty), t4 = ixY(i4, u4, ty);
-        const bL = ixY(o1, u1, by), bR = ixY(i4, u4, by);
-        const bML = ixY(o2, u2, by), bMR = ixY(i3, u3, by);
+        const bL = ixY(o1, u1, by), bR = ixY(o4, u4, by);
+        const bML = ixY(o2, u2, by), bMR = ixY(o3, u3, by);
         return poly([
           t1, t2, ix(i1, u1, i2, u2), ix(i2, u2, i3, u3), ix(i3, u3, i4, u4), t4, t3,
           bR, bMR, ix(o2, u2, o3, u3), bML, bL
@@ -421,17 +435,17 @@
     return '';
   }
 
-  /* Layout word centred on x = 12. 1-2 letters are 1.25x wider; > MAX_W scales width (not height) to MAX_W. */
-  function layout(word) {
+  /* Layout word centred on x = 12. 1-2 letters are 1.25x wider; > max scales width (not height) to max. */
+  function layout(word, gap = GAP, max = MAX_W) {
     const chars = word.toUpperCase().split('');
     const ws = chars.map(charW);
-    const raw = ws.reduce((a, b) => a + b, 0) + GAP * (chars.length - 1);
-    const scale = chars.length <= 2 ? 1.25 : raw > MAX_W ? MAX_W / raw : 1;
+    const raw = ws.reduce((a, b) => a + b, 0) + gap * (chars.length - 1);
+    const scale = chars.length <= 2 ? Math.min(1.25, max / raw) : raw > max ? max / raw : 1;
     const total = raw * scale;
     let cur = 12 - total / 2;
     return chars.map((ch, i) => {
       const w = ws[i] * scale, out = [ch, cur, w];
-      cur += w + GAP * scale;
+      cur += w + gap * scale;
       return out;
     });
   }
@@ -446,18 +460,20 @@
   const flapSolid = Q([[14, 2], [19.5, 7.5], [14, 7.5]], 1, true);
   const labelBox = B(1, 13, 23, 23, 2.5);
 
-  const addFile = (ext, keys) => {
-    const items = layout(ext);
-    const lettersLine = s => items.map(([ch, x0, w]) => lineGlyph(ch, x0, w, s)).join('');
-    const lettersSolid = s => labelBox(s) + items.map(([ch, x0, w]) => solidGlyph(ch, x0, w, s)).join('');
+  const addFile = (ext, keys, name = 'file-' + ext) => {
+    const short = ext.length <= 3;
+    const lineItems = layout(ext, short ? 2.8 : 2.5, 20.2);
+    const solidItems = layout(ext);
+    const lettersLine = s => lineItems.map(([ch, x0, w]) => lineGlyph(ch, x0, w, s)).join('');
+    const lettersSolid = s => labelBox(s) + solidItems.map(([ch, x0, w]) => solidGlyph(ch, x0, w, s)).join('');
     icon({
-      name: 'file-' + ext,
+      name,
       src: 'own',
       keys,
       parts: [
         { style: 'line', line: pageLine, body: pageBody, tone: 1 },
         { style: 'line', line: foldLine, tone: 2 },
-        { style: 'line', line: lettersLine, tone: 2, boldWidth: 2.1, free: true },
+        { style: 'line', line: lettersLine, tone: 2, boldWidth: short ? 1.9 : 1.6, free: true },
         { style: 'solid', solid: pageSolid, tone: 1 },
         { style: 'solid', solid: flapSolid, tone: 2 },
         { style: 'solid', solid: lettersSolid, tone: 2 }
@@ -560,10 +576,10 @@
     ['ics', '.ics, ics, calendar, event, schedule, invite, file, extension, format'],
     ['vcf', '.vcf, vcf, vcard, contact, address, card, file, extension, format'],
     ['pem', '.pem, pem, certificate, key, ssl, security, file, extension, format'],
-    ['lock', '.lock, lock, lockfile, dependencies, versions, package, file, extension, format'],
+    ['lock', '.lock, lock, lockfile, dependencies, versions, package, file, extension, format', 'file-lockfile'],
     ['bak', '.bak, bak, backup, copy, restore, old, file, extension, format'],
     ['tmp', '.tmp, tmp, temporary, cache, scratch, temp, file, extension, format']
   ];
 
-  for (const [ext, keys] of FILES) addFile(ext, keys);
+  for (const [ext, keys, name] of FILES) addFile(ext, keys, name);
 }

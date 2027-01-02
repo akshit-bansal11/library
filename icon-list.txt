@@ -2735,6 +2735,6 @@ file-epub|File types|O
 file-ics|File types|O
 file-vcf|File types|O
 file-pem|File types|O
-file-lock|File types|O
+file-lockfile|File types|O
 file-bak|File types|O
 file-tmp|File types|O
