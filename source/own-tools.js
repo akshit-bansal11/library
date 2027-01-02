@@ -70,16 +70,24 @@
   add('nail', 'nail, pin, hardware, hammer, carpentry, fix, metal',
     T([[-9, -4.5], [-6, -4.5], [-6, 4.5], [-9, 4.5]], .75, [], 2), T([[-6, -1.9], [7, -1.9], [11.5, 0], [7, 1.9], [-6, 1.9]], .25));
   {
+    const head = Q([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75);
     const shaft = Q([[9.75, 7], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17]], .25);
+    const boldBody = s => P([[6, 2.5], [18, 2.5], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17], [9.75, 7]], s ? 0 : .5);
     const threads = [[[9.75, 11.1], [14.25, 10.1]], [[9.75, 14.7], [14.25, 13.7]], [[10.4, 18.16], [14.25, 17.3]]];
+    const boldThreads = 'M8.25 11.033L15.75 9.367M8.25 14.833L15.75 13.167M8.9 18.489L15.75 16.967';
     const threadCuts = threads.map(([a, b]) => {
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / len * 1.4, dy = (b[1] - a[1]) / len * 1.4;
       return slot([[a[0] - dx, a[1] - dy], [b[0] + dx, b[1] + dy]], 1.1);
     });
+    const noBold = g => (s, b) => b ? '' : (typeof g === 'function' ? g(s, b) : g);
     add('screw', 'screw, hardware, thread, fastener, fix, metal, diy',
-      poly([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75, [box(9.5, 3.9, 14.5, 5.1)], 2), draw('M10 4.5H14'),
-      shape(shaft, threadCuts),
-      draw(threads.map(([a, b]) => L(a, b)).join('')),
+      { line: noBold(head), body: noBold(head), solid: join(head, box(9.5, 3.9, 14.5, 5.1)), tone: 2 },
+      { solid: head, width: 1.5, tone: 2 },
+      draw(noBold('M10 4.5H14')),
+      { line: noBold(shaft), body: noBold(shaft), solid: join(shaft, ...threadCuts), tone: 1 },
+      { solid: shaft, width: 1.5, tone: 1 },
+      { fill: (s, b) => b ? boldBody(s) : '', style: 'line', tone: 2 },
+      { line: (s, b) => b ? boldThreads : threads.map(([a, b]) => L(a, b)).join(''), tone: 2, free: true },
       { solid: threadCuts.join(''), body: shaft, rim: 1.5, style: 'solid', tone: 2, tones: ['duotone'] });
   }
   const hex = (x, y, r) => sharp => P([0, 1, 2, 3, 4, 5].map(i => [n(x + r * Math.cos(i * Math.PI / 3)), n(y + r * Math.sin(i * Math.PI / 3))]), sharp ? 0 : 1);

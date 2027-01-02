@@ -138,17 +138,16 @@
     ]);
   }
   {
-    /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
-    const tip = d => ZOOKIT.rot(d, -135, 0, 0);
-    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 15.300, y + 8.700]);
-    const jug = move('M-2.400 -8L2.400 -8L2.400 -4.800C4.600 -4 5.200 -1.600 4.900 0.800C4.500 3.600 2.500 6.800 0 6.800C-2.500 6.800 -4.500 3.600 -4.900 0.800C-5.200 -1.600 -4.600 -4 -2.400 -4.800Z');
-    const lip = move('M-3.800 -8L3.800 -8');
-    const handle = 'M2.400 -6.400C6.600 -6.400 7.200 -3.600 4.588 -2.600';
-    const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
-    const stream = 'M2.400 -8Q3.800 -9.800 2.400 -11.600Q1 -13.400 2.400 -15.200';
-    const streams = move(stream) + move(ZOOKIT.map(stream, (x, y) => [x - 4.800, y]));
+    /* jug lying on its side pouring right: round belly, neck to rim, two falling wavy lines; bold keeps belly open, rim as one bar, first water line only */
+    const jug = 'M12.117 6H14.5V4.5H16.5V12.5H14.5V11H12.117A5.25 5.25 0 1 1 12.117 6Z';
+    const jugOpen = 'M15.5 6H12.117A5.25 5.25 0 1 0 12.117 11H15.5';
+    const rim = 'M15.5 4.5V12.5';
+    const water1 = 'M19 8.5C21.25 9.5 21.5 11.75 20.5 14C19.5 16.25 19.5 19 20.5 21.5';
+    const water2 = 'M15.5 16Q17.5 17.375 15.5 18.75Q13.5 20.125 15.5 21.5';
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(grips, 1.600), S(lip, 2, { free: true }), S(streams, 1.800)
+      { line: jugOpen, body: jug, solid: jug },
+      { line: rim, style: 'line', free: true },
+      S((s, b) => b ? water1 : water1 + water2, 1.500)
     ]);
   }
   {

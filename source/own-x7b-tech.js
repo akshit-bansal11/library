@@ -4,9 +4,14 @@
   const A = (cx, cy, r, a, b, w = 2.2) => S(P(arc(cx, cy, r, r, a, b).map(p => p.map(n)), 0, false), w);
   const cloud = 'M7 19.5C4 19.5 1.8 17.6 1.8 14.8C1.8 12.3 3.8 10.3 6.3 10.2C6.8 7 9.3 4.8 12.4 4.8C15.6 4.8 18 7.2 18.2 10.3C20.6 10.5 22.2 12.4 22.2 14.8C22.2 17.5 20.2 19.5 17.5 19.5Z';
 
-  add('nfc', 'nfc, contactless, tap to pay, near field, wireless payment, tag, card reader, connect',
-    B(bx(2, 2, 22, 22, 4),
-      win(pg([[6, 17], [6, 7], [8.3, 7], [11, 12.2], [11, 7], [13, 7], [13, 17], [10.7, 17], [8, 11.8], [8, 17]], .2)), ln(arc(13, 12, 3, 4, -55, 55), 1.4), ln(arc(13, 12, 5.8, 7, -48, 48), 1.4)));
+  {
+    const nShape = pg([[6, 17], [6, 7], [8.3, 7], [11, 12.2], [11, 7], [13, 7], [13, 17], [10.7, 17], [8, 11.8], [8, 17]], .2);
+    add('nfc', 'nfc, contactless, tap to pay, near field, wireless payment, tag, card reader, connect',
+      B(bx(2, 2, 22, 22, 4),
+        D((s, b) => b ? 'M6.5 15.75V8.25L12.5 15.75V8.25' : nShape(s), nShape),
+        D((s, b) => b ? 'M16.36 8.11A4.4 5.5 0 0 1 16.36 15.89' : P(arc(13, 12, 3, 4, -55, 55), 0, false), seg(arc(13, 12, 3, 4, -55, 55), 1.4)),
+        D((s, b) => b ? '' : P(arc(13, 12, 5.8, 7, -48, 48), 0, false), seg(arc(13, 12, 5.8, 7, -48, 48), 1.4))));
+  }
   add('airdrop-waves', 'airdrop, wireless share, send nearby, transfer, beam, broadcast, waves, file share',
     A(12, 11.5, 9.5, 130, 410), A(12, 11.5, 5.5, 130, 410), O(12, 11.5, 2), B(pg([[12, 14.5], [17, 22], [7, 22]], 1)));
   add('gps', 'gps, satellite navigation, location, position, target, crosshair, tracking, coordinates',

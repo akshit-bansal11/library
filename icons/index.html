@@ -579,6 +579,14 @@ function spaceEnd(subs, s) {
   }
   if (best !== null) cutAt(s, s.at[best][0], s.at[best][1], s.pts[best]);
 }
+/* True when moving the end to q would turn a straight last piece by more than 3 degrees. */
+function tilts(s, q) {
+  const g = s.segs[s.segs.length - 1];
+  if (g.p.length !== 2 || g.k === 'A') return false;
+  const u = headingOf(s), v = [q[0] - g.p[0][0], q[1] - g.p[0][1]], l = Math.hypot(v[0], v[1]);
+  return l < .05 || Math.abs(cross(u, v)) / l > .052 || u[0] * v[0] + u[1] * v[1] < 0;
+}
+
 function mendEnd(subs, s, max) {
   const E = endOf(s), near = nearestLine(subs, s);
   if (near.d <= .02) return;
@@ -608,6 +616,8 @@ function mendEnd(subs, s, max) {
     const t = meet(E, far, o.pts[j - 1], o.pts[j]);
     if (t !== null && (along === null || t < along)) along = t;
   }
+  /* a straight line keeps its direction: it is not pulled aside to reach a line next to it */
+  if (along === null && near.d > .3 && tilts(s, near.p)) return;
   moveEnd(s, along === null ? near.p : mix(E, far, along));
 }
 /* Two open ends close to each other that are meant to be one point get the same point. */
@@ -768,7 +778,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null) {
       const colour = p.lit && !solid && duo && accent ? accent : paint(t);
       const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
       const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}/>`;
-      if (p.fill) layers[t].push(solid ? fillSolid(geo(p.fill), colour, id) : filled(geo(p.fill)));
+      if (p.fill && geo(p.fill)) layers[t].push(solid ? fillSolid(geo(p.fill), colour, id) : filled(geo(p.fill)));
       if (solid) {
         if (!p.solid) continue;
         let d = geo(p.solid);
@@ -19122,7 +19132,11 @@ const OwnC = (() => {
   draw('tea-cup', 'tea, cup, tea bag, hot, drink, chai, breakfast, herbal', {
     b: 'M2.5 8L18 8Q17.5 19 10.2 19Q3 19 2.5 8Z',
     l: ['M12 8.5L12 11.5', 'M10.2 11.8L13.8 11.8L13.8 15.5L10.2 15.5Z'],
-    o: ['M17.5 9.5Q22 9 21.5 12.5Q20.5 16 16 15.5', 'M2 21.8L19 21.8', 'M8 5.5Q6.7 4 8 3Q9.3 2 8 1.5', 'M12 5.5L12 3.5']
+    o: ['M17.5 9.5Q22 9 21.5 12.5Q20.5 16 16 15.5', 'M2 21.8L19 21.8', 'M8 5.5Q6.7 4 8 3Q9.3 2 8 1.5', 'M12 5.5L12 3.5'],
+    fat: {
+      l: [],
+      o: ['M17.081 9.69Q21.238 9.229 20.776 12.462Q19.852 15.695 15.695 15.233', 'M2.762 21.053L18.467 21.053', 'M8 4.75L8 2.25', 'M12.75 4.75L12.75 2.25']
+    }
   });
   draw('teapot', 'teapot, tea, pot, kettle, brew, drink, china, chai', {
     b: 'M7 8.5L17 8.5Q20 11 20 15Q20 21 12 21Q4 21 4 15Q4 11 7 8.5Z',
@@ -21220,7 +21234,10 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     machine(), fill('M8.25 14C9.5 13 10.75 13 12 14S14.5 15 15.75 14C15.75 19 8.25 19 8.25 14Z'), draw('M8 14.5C9.25 13.5 10.5 13.5 12 14.5S14.75 15.5 16 14.5'));
   const wavy = 'M10 12C8.75 13.25 11.25 14.75 10 16.25M14 12C12.75 13.25 15.25 14.75 14 16.25';
   add('dryer', 'dryer, tumble dryer, laundry, clothes, drying, appliance, heat',
-    machine(), S(wavy, 2, 1.5));
+    R(4, 2.5, 20, 21.5, 2, [C(12, 14, 5), box(6.25, 4.75, 10, 6.25), C(16.75, 5.5, 1)]),
+    draw((s, b) => b ? 'M4 8.25H20' : 'M4 8.25H20M7 5.5H9.5'), pip(16.75, 5.5),
+    draw((s, b) => b ? C(12, 15, 3) : C(12, 14.5, 4.25)),
+    S((s, b) => b ? '' : wavy, 2, 1.5));
   add('iron', 'iron, ironing, press, clothes, steam, laundry, appliance',
     shape('M2.25 18.5C3 12 8 9.5 14 9.5H18.5C20 9.5 21.25 10.75 21.25 12.5V18.5Z', [B(11, 12, 17.5, 13.75, .75)]),
     draw('M11.5 13H17'), S('M8.5 9.75C8.5 6 10 5 12.5 5H18C19.75 5 20.25 6.5 20 9.75'), S('M2.25 21H21.25', 1, 1.75), dot(7, 15.5, 1.1));
@@ -21755,10 +21772,31 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
   add('name-tag', 'name, tag, badge, label, hello, conference',
     marked(R(2.75, 7, 21.25, 20.5, 2), R(1.75, 6, 22.25, 21.5, 2.75), stroke([[5, 11], [19, 11]], 1.4), stroke([[7.5, 16], [16.5, 16]], 1.8)),
     strong(R(9.25, 2.75, 14.75, 5, 1)));
-  add('crowd', 'crowd, audience, people, gathering, public, many',
-    [[5, 5.5], [12, 4.25], [19, 5.5]].map(([x, y]) => head(x, y, 2)),
-    S('M2 12Q3 9.5 5 9.5M22 12Q21 9.5 19 9.5M9.75 9.25Q12 7.75 14.25 9.25', 1, 2),
-    bust(7, 14, 2.5, 18.5, 4.5, 21.75, 2), bust(17, 14, 2.5, 18.5, 4.5, 21.75, 2));
+  {
+    const backHead = (x, y, bx, by, br) => ({
+      tone: 1,
+      line: (s, b) => b ? (bx === undefined ? '' : C(bx, by, br)) : C(x, y, 2),
+      body: (s, b) => b ? (bx === undefined ? '' : C(bx, by, br)) : C(x, y, 2),
+      solid: C(x, y, 2.75)
+    });
+    const frontHead = (x, bx, by, br) => ({
+      tone: 2,
+      line: (s, b) => b ? C(bx, by, br) : C(x, 14, 2.5),
+      body: (s, b) => b ? C(bx, by, br) : C(x, 14, 2.5),
+      solid: C(x, 14, 3.25)
+    });
+    const frontBody = (x, boldD) => ({
+      tone: 1,
+      line: (s, b) => b ? boldD : dome(x, 18.5, 4.5, 21.75),
+      body: (s, b) => b ? boldD : dome(x, 18.5, 4.5, 21.75),
+      solid: dome(x, 17.9, 5.25, 22.25)
+    });
+    add('crowd', 'crowd, audience, people, gathering, public, many',
+      backHead(5, 5.5), backHead(12, 4.25, 12, 7.25, 2.5), backHead(19, 5.5),
+      S((s, b) => b ? 'M2.25 20.5V17.75Q2.25 15.5 4.25 15.5M21.75 20.5V17.75Q21.75 15.5 19.75 15.5' : 'M2 12Q3 9.5 5 9.5M22 12Q21 9.5 19 9.5M9.75 9.25Q12 7.75 14.25 9.25', 1, 2),
+      frontHead(7, 4.25, 9.75, 2), frontBody(7, dome(12, 13.5, 3.5, 20.5)),
+      frontHead(17, 19.75, 9.75, 2), frontBody(17, ''));
+  }
 }
 /* Body and health: the textbook view of each part and tool. */
 {
@@ -22208,7 +22246,7 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
       join(C(7.5, 12, 1.6), C(12, 12, 1.6), C(16.5, 12, 1.6))));
   card('toast', 'toast, notification, snackbar, message, alert, popup', 'M7 10.75V13.25M11.5 12H17.5',
     join(bar(7, 10.75, 7, 13.25, 2.5), bar(11.5, 12, 17.5, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
-  card('search-field', 'search, field, input, find, box, query', C(9.5, 11.25, 2.5) + 'M11.25 13L13.75 15.5',
+  card('search-field', 'search, field, input, find, box, query', C(9.5, 11.25, 2.5) + 'M11.25 13L13.75 15.5M15.75 12H18',
     join(C(9.5, 11.25, 3.25), C(9.5, 11.25, 1.25), bar(12.35, 14.1, 13.85, 15.6, 1.75), bar(15.75, 12, 18, 12)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
   card('passcode', 'passcode, password, pin, security, code, dots', dots3(1.4, [7, 12], [12, 12], [17, 12]),
     join(C(7, 12, 1.75), C(12, 12, 1.75), C(17, 12, 1.75)), R(2.75, 6.25, 21.25, 17.75), R(1.75, 5.25, 22.25, 18.75, 4));
@@ -23254,16 +23292,24 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
   add('nail', 'nail, pin, hardware, hammer, carpentry, fix, metal',
     T([[-9, -4.5], [-6, -4.5], [-6, 4.5], [-9, 4.5]], .75, [], 2), T([[-6, -1.9], [7, -1.9], [11.5, 0], [7, 1.9], [-6, 1.9]], .25));
   {
+    const head = Q([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75);
     const shaft = Q([[9.75, 7], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17]], .25);
+    const boldBody = s => P([[6, 2.5], [18, 2.5], [14.25, 7], [14.25, 17.5], [12, 21], [9.75, 17], [9.75, 7]], s ? 0 : .5);
     const threads = [[[9.75, 11.1], [14.25, 10.1]], [[9.75, 14.7], [14.25, 13.7]], [[10.4, 18.16], [14.25, 17.3]]];
+    const boldThreads = 'M8.25 11.033L15.75 9.367M8.25 14.833L15.75 13.167M8.9 18.489L15.75 16.967';
     const threadCuts = threads.map(([a, b]) => {
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / len * 1.4, dy = (b[1] - a[1]) / len * 1.4;
       return slot([[a[0] - dx, a[1] - dy], [b[0] + dx, b[1] + dy]], 1.1);
     });
+    const noBold = g => (s, b) => b ? '' : (typeof g === 'function' ? g(s, b) : g);
     add('screw', 'screw, hardware, thread, fastener, fix, metal, diy',
-      poly([[6, 2.5], [18, 2.5], [14, 7], [10, 7]], .75, [box(9.5, 3.9, 14.5, 5.1)], 2), draw('M10 4.5H14'),
-      shape(shaft, threadCuts),
-      draw(threads.map(([a, b]) => L(a, b)).join('')),
+      { line: noBold(head), body: noBold(head), solid: join(head, box(9.5, 3.9, 14.5, 5.1)), tone: 2 },
+      { solid: head, width: 1.5, tone: 2 },
+      draw(noBold('M10 4.5H14')),
+      { line: noBold(shaft), body: noBold(shaft), solid: join(shaft, ...threadCuts), tone: 1 },
+      { solid: shaft, width: 1.5, tone: 1 },
+      { fill: (s, b) => b ? boldBody(s) : '', style: 'line', tone: 2 },
+      { line: (s, b) => b ? boldThreads : threads.map(([a, b]) => L(a, b)).join(''), tone: 2, free: true },
       { solid: threadCuts.join(''), body: shaft, rim: 1.5, style: 'solid', tone: 2, tones: ['duotone'] });
   }
   const hex = (x, y, r) => sharp => P([0, 1, 2, 3, 4, 5].map(i => [n(x + r * Math.cos(i * Math.PI / 3)), n(y + r * Math.sin(i * Math.PI / 3))]), sharp ? 0 : 1);
@@ -24109,8 +24155,9 @@ function ring(count, x, y, r, start = 0) { return Array.from({ length: count }, 
     ]);
   }
   add('uv-index', 'uv, index, ultraviolet, sun, radiation, weather, protection', [
-    O(C(12, 7.500, 3.500), { solid: C(12, 7.500, 3.800) }), S(rays(12, 7.500, 5.300, 7, [180, 225, 270, 315, 360]), 1.600),
-    S('M4.500 13.500V18a2.800 2.800 0 0 0 5.600 0V13.500M13.500 13.500L16.500 21L19.500 13.500', 2)
+    { line: (s, b) => b ? '' : C(12, 8.5, 2.5), body: C(12, 8.5, 2.5), fill: (s, b) => b ? C(12, 8.5, 2.6) : '', solid: C(12, 8.5, 2.8) },
+    S(rays(12, 8.5, 5, 6.4, [165, 207, 249, 291, 333, 375]), 1.600),
+    S('M4.5 13.75V16.5A2.75 2.75 0 0 0 10 16.5V13.75M14 13.75L16.75 19.25L19.5 13.75', 2)
   ]);
   add('wind-sock', 'wind, sock, windsock, airport, direction, breeze, aviation', [
     S(L([4, 2.500], [4, 21.500]), 2),
@@ -25013,9 +25060,9 @@ const own26 = (name, keys, parts) => icon({ name, src: 'own', keys, parts });
   {
     const roof = s => P([[12, 2.75], [20, 8], [4, 8]], s ? 0 : 1);
     I('bank-transfer', 'bank transfer, wire, send money, payment, transaction, deposit, iban, remittance', [
-      B(roof), T('M5 10.5V13M12 10.5V13M19 10.5V13', 2.4),
-      T('M4 16.75H19M16.5 14.5L19 16.75L16.5 19', 1.8),
-      T('M19 20.5H5M7.5 18.5L5 20.5L7.5 22', 1.8)
+      B(roof), { tone: 2, line: 'M5 8V11.5M12 8V11.5M19 8V11.5', solid: 'M5 9.5V11.5M12 9.5V11.5M19 9.5V11.5', width: 2.4 },
+      T('M4 16H20L17.5 13.5', 1.8),
+      T('M20 19.5H4L6.5 22', 1.8)
     ]);
   }
   {
@@ -25479,8 +25526,8 @@ const X7B = (() => {
     return L([n(x + a * Math.cos(t)), n(y + a * Math.sin(t))], [n(x + b * Math.cos(t)), n(y + b * Math.sin(t))]);
   }).join('');
   add('fireworks', 'fireworks, celebration, new year, festival, sparks, diwali, show, explosion',
-    { ...S((s, b) => rays(9.5, 9.5, 3, 7, b ? 6 : 8, b ? 15 : 22.5), 1.2), free: true },
-    { ...S((s, b) => rays(18, 18, 2, 4, b ? 6 : 8, b ? 15 : 22.5), 1.2), tone: 1, free: true });
+    { ...S((s, b) => b ? rays(8.2, 8.2, 2.7, 6.2, 6, 15) : rays(9.5, 9.5, 3, 7, 8, 22.5), 1.2), boldWidth: 1.75, free: true },
+    { ...S((s, b) => b ? rays(16.7, 16.7, 1.8, 5.3, 6, 15) : rays(18, 18, 2, 4, 8, 22.5), 1.2), boldWidth: 1.75, tone: 1, free: true });
   add('firework-rocket', 'firework rocket, cracker, launch, new year, diwali, festival, sparkler, celebration',
     B(pg([[15, 2], [21.5, 2.5], [22, 9]], .6)),
     B(pg([[13.8, 4.2], [19.8, 10.2], [13.5, 16.5], [7.5, 10.5]], .8), ln([[11.5, 8.5], [15.5, 12.5]], 1.2)),
@@ -25504,9 +25551,21 @@ const X7B = (() => {
   add('padlock-key', 'padlock and key, lock, unlock, secure, password, access, encryption, safety',
     S('M4.5 10V7A3.5 3.5 0 0 1 11.500 7V10', 2), B(bx(2, 10, 14, 20, 2), dot(8, 14, 1.5), ln([[8, 15], [8, 17]], 1.4)),
     B(C(19, 6.5, 3), dot(19, 6, 1)), SL([19, 9.5], [19, 21]), SL([19, 17], [22, 17]), SL([19, 20.5], [22, 20.5]));
-  add('key-card', 'key card, access card, hotel key, swipe card, entry pass, badge, door, security',
-    B(bx(2, 4.5, 22, 19.5, 2.5), win(bx(4.5, 9.5, 10, 14.5, 1)), ln(arc(11, 12, 3, 3, -50, 50), 1.3), D((s, b) => b ? '' : P(arc(11, 12, 6, 5, -45, 45), 0, false), seg(arc(11, 12, 6, 5, -45, 45), 1.3)),
-      ln([[4.5, 17], [13, 17]], 1.2)));
+  {
+    const card = bx(2, 4.5, 22, 19.5, 2.5);
+    const chip = bx(4.5, 9.5, 10, 14.5, 1);
+    const w1 = ln(arc(11, 12, 3, 3, -50, 50), 1.3);
+    const w2 = ln(arc(11, 12, 6, 5, -45, 45), 1.3);
+    const bar = ln([[4.5, 17], [13, 17]], 1.2);
+    add('key-card', 'key card, access card, hotel key, swipe card, entry pass, badge, door, security',
+      { line: card, body: card, solid: card, cuts: [{ d: chip }, { d: w1.hole }, { d: w2.hole }, { d: bar.hole }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : chip(s), fill: (s, b) => b ? box(5.75, 9.25, 11.25, 14.75, s ? 0 : 1) : '' },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M15.72 8.61A4.2 4.8 0 0 1 15.72 15.39' : w1.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : w2.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : bar.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: chip },
+      ...[w1, w2, bar].map(c => ({ tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole })));
+  }
   add('shield-x', 'shield cross, unprotected, blocked, security failed, threat, denied, unsafe, antivirus',
     B(shield, win(pg([[7.8, 9.3], [9.3, 7.8], [12, 10.5], [14.7, 7.8], [16.2, 9.3], [13.5, 12], [16.2, 14.7], [14.7, 16.2], [12, 13.5], [9.3, 16.2], [7.8, 14.7], [10.5, 12]], .3))));
   add('shield-alert', 'shield alert, security warning, risk, threat, vulnerability, attention, protection, exclamation',
@@ -25571,8 +25630,8 @@ const X7B = (() => {
   /* Two cuffs, each one ring, their locks and a short chain. Duo: one cuff is the soft part. */
   const cuff = (x, tone) => ({
     tone,
-    line: (s, b) => C(x + (b ? (x < 12 ? -.5 : .5) : 0), b ? 16 : 15.5, b ? 3.9 : 4.5),
-    body: (s, b) => C(x + (b ? (x < 12 ? -.5 : .5) : 0), b ? 16 : 15.5, b ? 3.9 : 4.5),
+    line: (s, b) => C(x, 15.5, b ? 3.75 : 4.5),
+    body: (s, b) => C(x, 15.5, b ? 3.75 : 4.5),
     solid: C(x, 15.5, 4.5),
     width: 2.6
   });
@@ -25584,7 +25643,7 @@ const X7B = (() => {
   add('handcuffs', 'handcuffs, arrest, police, crime, custody, restraint, law enforcement, shackles',
     cuff(6.5, 1), lock(6.5, 1), cuff(17.5, 2), lock(17.5, 2),
     S((s, b) => b
-      ? C(7.8, 5.8, 2.05) + C(16.2, 5.8, 2.05) + 'M6 12.1L7.237 7.771M18 12.1L16.763 7.771M9.85 5.8H14.15'
+      ? 'M8.209 6.619A2.05 2.05 0 0 1 11.319 9.291L9.391 11.531A2.05 2.05 0 0 1 6.281 8.859ZM15.791 6.619A2.05 2.05 0 0 0 12.681 9.291L14.609 11.531A2.05 2.05 0 0 0 17.719 8.859Z'
       : 'M6.5 7.5Q6.5 4.5 9.75 4.5M17.5 7.5Q17.5 4.5 14.25 4.5' + C(12, 4.5, 2.25), 1.6));
   add('gavel', 'gavel, judge, court, law, justice, auction, verdict, hammer',
     B(pg([[10, 2], [19.5, 11.5], [16, 15], [6.5, 5.500]], 1), ln([[14.8, 4.5], [9, 10.3]], 1)),
@@ -25675,9 +25734,12 @@ const X7B = (() => {
     B('M12 21C6 16.5 2.5 12.8 2.5 8.6C2.5 5.5 4.8 3 7.6 3C9.5 3 11 4 12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'), half('M12 5.8C13 4 14.5 3 16.4 3C19.2 3 21.5 5.5 21.5 8.6C21.5 12.8 18 16.5 12 21Z'));
   add('cross', 'cross, multiply, times, x mark, cancel, maths, wrong, symbol',
     ...both([[3, 6.5], [6.5, 3], [12, 8.5], [17.5, 3], [21, 6.5], [15.5, 12], [21, 17.5], [17.5, 21], [12, 15.5], [6.5, 21], [3, 17.5], [8.5, 12]], .8));
+  const astPts = Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-1.9, -9.4], [1.9, -9.4]]
+    .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.2], a + 120, [12, 12])]));
   add('asterisk', 'asterisk, star sign, footnote, wildcard, required, symbol, punctuation, typing',
-    ...both(Array.from({ length: 6 }, (_, i) => i * 60 - 90).flatMap(a => [[-1.9, -9.4], [1.9, -9.4]]
-      .map(([x, y]) => rot([12 + x, 12 + y], a + 90, [12, 12])).concat([rot([12, 8.2], a + 120, [12, 12])])), .5));
+    { style: 'line', tone: 2, line: 'M12 3.5L12 20.5M4.639 7.75L19.361 16.25M4.639 16.25L19.361 7.75', body: s => box(3, 3, 21, 21, s ? 0 : 3.5) },
+    { style: 'solid', solid: pg(astPts, .5) },
+    half(pg(right(astPts), .5)));
   add('at-sign', 'at sign, email, address, mention, username, symbol, at, mail',
     B(C(12, 12, 4)), S('M16 8V13.5Q16 16 18.5 16Q21.5 16 21.5 12A9.5 9.5 0 1 0 16.5 20.4', 2.2));
   const amp = 'M19.5 21L8 8.8C6 6.5 6.8 3 10.3 3C13.8 3 14.8 6.8 12 9L6.8 12.6C3.5 15 4 21 10.2 21C14.5 21 17.8 17.5 18.8 12.5';
@@ -25737,9 +25799,16 @@ const X7B = (() => {
     { tone: 2, style: 'line', line: P(bar, 0, false) },
     { tone: 3, tones: ['duotone'], style: 'solid', solid: flame },
     { tone: 3, tones: ['duotone'], style: 'solid', solid: seg(bar, 1.3) });
-  add('no-smoking', 'no smoking, smoke free, ban, prohibited, cigarette, health, forbidden, sign',
-    S(C(12, 12, 9.8), 2), B(bx(5.5, 13, 18.5, 16, .4), ln([[15, 13.5], [15, 15.5]], 1)),
-    S('M15.5 11Q17 9.5 15.5 8T15.5 5.5', 1.4), SL([5, 5], [19, 19]));
+  {
+    const cig = bx(5.5, 13, 18.5, 16, .4), filt = ln([[15, 13.5], [15, 15.5]], 1);
+    add('no-smoking', 'no smoking, smoke free, ban, prohibited, cigarette, health, forbidden, sign',
+      S((s, b) => C(12, 12, b ? 9.75 : 9.8), 2),
+      { line: (s, b) => b ? '' : cig(s), body: (s, b) => b ? '' : cig(s), fill: (s, b) => b ? box(6, 13, 18, 16, s ? 0 : .4) : '', solid: cig, cuts: [{ d: filt.hole }] },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : filt.line },
+      { tone: 3, tones: ['duotone'], style: 'solid', solid: filt.hole },
+      S((s, b) => b ? '' : 'M15.5 11Q17 9.5 15.5 8T15.5 5.5', 1.4),
+      { tone: 2, line: (s, b) => b ? 'M5.106 5.106L18.894 18.894' : L([5, 5], [19, 19]), solid: L([5, 5], [19, 19]), width: 2 });
+  }
   add('smoking', 'smoking, cigarette, smoke, tobacco, smoking area, nicotine, habit, lounge',
     B(bx(2, 16, 22, 20.5, 1), ln([[16, 17], [16, 19.5]], 1.2)),
     S('M17 13.5C17 10.5 12 11 12 8S15 5.5 14.5 2.5', 1.8), S('M21 13.5C21 10 17.5 10.5 17.5 7.5', 1.8));
@@ -25759,10 +25828,10 @@ const X7B = (() => {
     { ...S('M13 6C14.500 9.500 20 9.500 21.500 6', 1.8), tone: 1 }, B(pg([[17.2, 1.8], [19, 3.6], [17.2, 5.4], [15.4, 3.6]], .6)));
   add('cross-christian', 'christian cross, christianity, church, jesus, faith, religion, latin cross, easter',
     ...both([[9.7, 2.5], [14.3, 2.5], [14.3, 6.7], [19, 6.7], [19, 11.3], [14.3, 11.3], [14.3, 21.5], [9.7, 21.5], [9.7, 11.3], [5, 11.3], [5, 6.7], [9.7, 6.7]], .6));
-  const st = star(16.2, 12, 4.4, 180);
+  const st = star(17, 12, 3, 180);
   add('crescent-star', 'crescent and star, islam, muslim, ramadan, eid, faith, moon, religion',
     B('M17.32 5.59A9 9 0 1 0 17.32 18.41A7 7 0 1 1 17.32 5.59Z'),
-    { tone: 2, style: 'line', line: (s, b) => b ? '' : st, fill: (s, b) => b ? st : '', body: st },
+    { tone: 2, style: 'line', fill: st },
     { tone: 2, style: 'solid', solid: st });
   /* Points 8.4 from the centre, so that the sharp bold corners stay inside the frame. */
   const t1 = 'M12 3.6L19.27 16.2H4.73Z', t2 = 'M12 20.4L4.73 7.8H19.27Z';
@@ -25780,9 +25849,14 @@ const X7B = (() => {
   const A = (cx, cy, r, a, b, w = 2.2) => S(P(arc(cx, cy, r, r, a, b).map(p => p.map(n)), 0, false), w);
   const cloud = 'M7 19.5C4 19.5 1.8 17.6 1.8 14.8C1.8 12.3 3.8 10.3 6.3 10.2C6.8 7 9.3 4.8 12.4 4.8C15.6 4.8 18 7.2 18.2 10.3C20.6 10.5 22.2 12.4 22.2 14.8C22.2 17.5 20.2 19.5 17.5 19.5Z';
 
-  add('nfc', 'nfc, contactless, tap to pay, near field, wireless payment, tag, card reader, connect',
-    B(bx(2, 2, 22, 22, 4),
-      win(pg([[6, 17], [6, 7], [8.3, 7], [11, 12.2], [11, 7], [13, 7], [13, 17], [10.7, 17], [8, 11.8], [8, 17]], .2)), ln(arc(13, 12, 3, 4, -55, 55), 1.4), ln(arc(13, 12, 5.8, 7, -48, 48), 1.4)));
+  {
+    const nShape = pg([[6, 17], [6, 7], [8.3, 7], [11, 12.2], [11, 7], [13, 7], [13, 17], [10.7, 17], [8, 11.8], [8, 17]], .2);
+    add('nfc', 'nfc, contactless, tap to pay, near field, wireless payment, tag, card reader, connect',
+      B(bx(2, 2, 22, 22, 4),
+        D((s, b) => b ? 'M6.5 15.75V8.25L12.5 15.75V8.25' : nShape(s), nShape),
+        D((s, b) => b ? 'M16.36 8.11A4.4 5.5 0 0 1 16.36 15.89' : P(arc(13, 12, 3, 4, -55, 55), 0, false), seg(arc(13, 12, 3, 4, -55, 55), 1.4)),
+        D((s, b) => b ? '' : P(arc(13, 12, 5.8, 7, -48, 48), 0, false), seg(arc(13, 12, 5.8, 7, -48, 48), 1.4))));
+  }
   add('airdrop-waves', 'airdrop, wireless share, send nearby, transfer, beam, broadcast, waves, file share',
     A(12, 11.5, 9.5, 130, 410), A(12, 11.5, 5.5, 130, 410), O(12, 11.5, 2), B(pg([[12, 14.5], [17, 22], [7, 22]], 1)));
   add('gps', 'gps, satellite navigation, location, position, target, crosshair, tracking, coordinates',
@@ -26034,9 +26108,20 @@ const X7B = (() => {
   add('passport', 'passport, travel document, identity, border, visa, citizen, booklet, airport',
     B(bx(4.5, 2, 19.5, 22, 2.5), ring(12, 9.8, 4.4), ln([[8.6, 9.8], [15.4, 9.8]], .9), D((s, b) => b ? '' : P(arc(12, 9.8, 1.9, 4.4, 0, 360), 0, true), seg(arc(12, 9.8, 1.9, 3.6, 95, 265), .8) + seg(arc(12, 9.8, 1.9, 3.6, -85, 85), .8)),
       ln([[8.5, 18], [15.5, 18]], 1.2)));
-  add('visa', 'visa, entry stamp, permit, immigration, approval, passport page, border, travel',
-    B(bx(3, 2.5, 21, 21.5, 2), ln([[6.5, 6.5], [15, 6.5]], 1.1), ln([[6.5, 10], [11, 10]], 1.1),
-      ring(14, 15, 4.3), ln([[12.2, 15], [13.6, 16.4], [16, 13.8]], 1.1)));
+  {
+    const frame = bx(3, 2.5, 21, 21.5, 2);
+    const l1 = ln([[6.5, 6.5], [15, 6.5]], 1.1);
+    const l2 = ln([[6.5, 10], [11, 10]], 1.1);
+    const seal = ring(14, 15, 4.3);
+    const check = ln([[12.2, 15], [13.6, 16.4], [16, 13.8]], 1.1);
+    add('visa', 'visa, entry stamp, permit, immigration, approval, passport page, border, travel',
+      { line: frame, body: frame, solid: frame, cuts: [l1, l2, seal, check].map(c => ({ d: c.hole })) },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M6.75 6.75H15.75' : l1.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? 'M6.75 11H10.25' : l2.line },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : seal.line, fill: (s, b) => b ? C(14.75, 15.5, 3.25) : '' },
+      { tone: 2, style: 'line', line: (s, b) => b ? '' : check.line },
+      ...[l1, l2, seal, check].map(c => ({ tone: 3, tones: ['duotone'], style: 'solid', solid: c.hole })));
+  }
 }
 /* The ten figures as one set: geometric sans, x 6.25 to 17.75, y 3.5 to 20.5, strokes 3.4.
    Counters run against the outline, so that the duo fill leaves them open. */
@@ -26508,17 +26593,16 @@ const X7B = (() => {
     ]);
   }
   {
-    /* an amphora drawn upright, then tipped 45 degrees so that its mouth points down to the left */
-    const tip = d => ZOOKIT.rot(d, -135, 0, 0);
-    const move = d => ZOOKIT.map(tip(d), (x, y) => [x + 15.300, y + 8.700]);
-    const jug = move('M-2.400 -8L2.400 -8L2.400 -4.800C4.600 -4 5.200 -1.600 4.900 0.800C4.500 3.600 2.500 6.800 0 6.800C-2.500 6.800 -4.500 3.600 -4.900 0.800C-5.200 -1.600 -4.600 -4 -2.400 -4.800Z');
-    const lip = move('M-3.800 -8L3.800 -8');
-    const handle = 'M2.400 -6.400C6.600 -6.400 7.200 -3.600 4.588 -2.600';
-    const grips = move(handle) + move(ZOOKIT.map(handle, (x, y) => [-x, y]));
-    const stream = 'M2.400 -8Q3.800 -9.800 2.400 -11.600Q1 -13.400 2.400 -15.200';
-    const streams = move(stream) + move(ZOOKIT.map(stream, (x, y) => [x - 4.800, y]));
+    /* jug lying on its side pouring right: round belly, neck to rim, two falling wavy lines; bold keeps belly open, rim as one bar, first water line only */
+    const jug = 'M12.117 6H14.5V4.5H16.5V12.5H14.5V11H12.117A5.25 5.25 0 1 1 12.117 6Z';
+    const jugOpen = 'M15.5 6H12.117A5.25 5.25 0 1 0 12.117 11H15.5';
+    const rim = 'M15.5 4.5V12.5';
+    const water1 = 'M19 8.5C21.25 9.5 21.5 11.75 20.5 14C19.5 16.25 19.5 19 20.5 21.5';
+    const water2 = 'M15.5 16Q17.5 17.375 15.5 18.75Q13.5 20.125 15.5 21.5';
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      O(jug), S(grips, 1.600), S(lip, 2, { free: true }), S(streams, 1.800)
+      { line: jugOpen, body: jug, solid: jug },
+      { line: rim, style: 'line', free: true },
+      S((s, b) => b ? water1 : water1 + water2, 1.500)
     ]);
   }
   {
@@ -27960,6 +28044,7 @@ async function selftest(only) {
   check(plus.depth.join() === '0,1,1' && plus.bad, 'depth ' + plus.depth);
   const cut = flatten(mend(['M0 5H11', 'M10 0V10'])[0])[0].pts;
   check(ICONS.every(ic => [...mended(ic, false, false, 'normal').values()].every(d => svg(ic, WEIGHTS[1], 'rounded', 'normal').includes(d))), 'mended lines are drawn');
+  check(/^M0 0L[\d.]+ 0$/.test(mend(['M0 0L5 0', 'M4.8 2.5A1.7 1.7 0 1 0 8.2 2.5A1.7 1.7 0 1 0 4.8 2.5Z'])[0]), 'a level line stays level');
   check(Math.abs(cut[cut.length - 1][0] - 10) < .01, 'cut at a crossing');
   const joins = report();
   lap('joins');

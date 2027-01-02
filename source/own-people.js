@@ -153,8 +153,29 @@
   add('name-tag', 'name, tag, badge, label, hello, conference',
     marked(R(2.75, 7, 21.25, 20.5, 2), R(1.75, 6, 22.25, 21.5, 2.75), stroke([[5, 11], [19, 11]], 1.4), stroke([[7.5, 16], [16.5, 16]], 1.8)),
     strong(R(9.25, 2.75, 14.75, 5, 1)));
-  add('crowd', 'crowd, audience, people, gathering, public, many',
-    [[5, 5.5], [12, 4.25], [19, 5.5]].map(([x, y]) => head(x, y, 2)),
-    S('M2 12Q3 9.5 5 9.5M22 12Q21 9.5 19 9.5M9.75 9.25Q12 7.75 14.25 9.25', 1, 2),
-    bust(7, 14, 2.5, 18.5, 4.5, 21.75, 2), bust(17, 14, 2.5, 18.5, 4.5, 21.75, 2));
+  {
+    const backHead = (x, y, bx, by, br) => ({
+      tone: 1,
+      line: (s, b) => b ? (bx === undefined ? '' : C(bx, by, br)) : C(x, y, 2),
+      body: (s, b) => b ? (bx === undefined ? '' : C(bx, by, br)) : C(x, y, 2),
+      solid: C(x, y, 2.75)
+    });
+    const frontHead = (x, bx, by, br) => ({
+      tone: 2,
+      line: (s, b) => b ? C(bx, by, br) : C(x, 14, 2.5),
+      body: (s, b) => b ? C(bx, by, br) : C(x, 14, 2.5),
+      solid: C(x, 14, 3.25)
+    });
+    const frontBody = (x, boldD) => ({
+      tone: 1,
+      line: (s, b) => b ? boldD : dome(x, 18.5, 4.5, 21.75),
+      body: (s, b) => b ? boldD : dome(x, 18.5, 4.5, 21.75),
+      solid: dome(x, 17.9, 5.25, 22.25)
+    });
+    add('crowd', 'crowd, audience, people, gathering, public, many',
+      backHead(5, 5.5), backHead(12, 4.25, 12, 7.25, 2.5), backHead(19, 5.5),
+      S((s, b) => b ? 'M2.25 20.5V17.75Q2.25 15.5 4.25 15.5M21.75 20.5V17.75Q21.75 15.5 19.75 15.5' : 'M2 12Q3 9.5 5 9.5M22 12Q21 9.5 19 9.5M9.75 9.25Q12 7.75 14.25 9.25', 1, 2),
+      frontHead(7, 4.25, 9.75, 2), frontBody(7, dome(12, 13.5, 3.5, 20.5)),
+      frontHead(17, 19.75, 9.75, 2), frontBody(17, ''));
+  }
 }

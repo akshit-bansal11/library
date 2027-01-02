@@ -815,6 +815,7 @@ async function selftest(only) {
   check(plus.depth.join() === '0,1,1' && plus.bad, 'depth ' + plus.depth);
   const cut = flatten(mend(['M0 5H11', 'M10 0V10'])[0])[0].pts;
   check(ICONS.every(ic => [...mended(ic, false, false, 'normal').values()].every(d => svg(ic, WEIGHTS[1], 'rounded', 'normal').includes(d))), 'mended lines are drawn');
+  check(/^M0 0L[\d.]+ 0$/.test(mend(['M0 0L5 0', 'M4.8 2.5A1.7 1.7 0 1 0 8.2 2.5A1.7 1.7 0 1 0 4.8 2.5Z'])[0]), 'a level line stays level');
   check(Math.abs(cut[cut.length - 1][0] - 10) < .01, 'cut at a crossing');
   const joins = report();
   lap('joins');
