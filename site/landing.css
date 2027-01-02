@@ -50,6 +50,11 @@
   display: block;
 }
 
+.tile.piece svg {
+  width: 62px;
+  height: 62px;
+}
+
 .tile.cam {
   background: var(--marker);
   border-color: var(--marker);
@@ -67,6 +72,7 @@ html.live .tile.cam svg {
 }
 
 .plate {
+  position: relative;
   width: var(--plate-sz);
   height: var(--plate-sz);
   border-radius: var(--r-tile);
@@ -81,9 +87,19 @@ html.live .tile.cam svg {
 }
 
 .plate svg {
-  width: calc(var(--plate-sz) * 0.5);
-  height: calc(var(--plate-sz) * 0.5);
+  width: calc(var(--plate-sz) * 0.62);
+  height: calc(var(--plate-sz) * 0.62);
   display: block;
+  margin-top: calc(var(--plate-sz) * -0.1);
+}
+
+.plate-name {
+  position: absolute;
+  inset: auto 0 calc(var(--plate-sz) * 0.08);
+  text-align: center;
+  font-size: calc(var(--plate-sz) * 0.115);
+  line-height: 1.1;
+  font-weight: 500;
 }
 
 .plate.is-hero {
@@ -307,6 +323,14 @@ html.live .cap-4 {
 }
 
 @media (max-width: 819px) {
+  .plate svg {
+    margin-top: 0;
+  }
+
+  .plate-name {
+    display: none;
+  }
+
   html.live .veil {
     background: linear-gradient(
       to bottom,
@@ -445,6 +469,11 @@ html:not(.live) .tile {
 html:not(.live) .tile svg {
   width: 32px;
   height: 32px;
+}
+
+html:not(.live) .tile.piece svg {
+  width: 46px;
+  height: 46px;
 }
 
 html:not(.live) .tile.cam {

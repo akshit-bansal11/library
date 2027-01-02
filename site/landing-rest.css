@@ -211,6 +211,12 @@
   overflow: hidden;
 }
 
+.art-piece svg {
+  width: clamp(150px, 15vw, 240px);
+  height: auto;
+  color: var(--ink);
+}
+
 /* Loaders still drawing */
 .art-loaders {
   gap: var(--s6);

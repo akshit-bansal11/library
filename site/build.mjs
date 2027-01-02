@@ -48,6 +48,27 @@ const FIELD_RAW = [
   'volleyball', 'backpack', 'microscope', 'cherry', 'clock',
 ];
 
+// Library pieces (site/pieces.svg). Floors from top to bottom: pages, sections, controls, basics.
+const PIECE_BY_STYLE = {
+  'line-rounded-normal': ['page', 'Landing page'],
+  'line-rounded-duo': ['hero', 'Hero'],
+  'line-sharp-normal': ['pricing', 'Pricing'],
+  'line-sharp-duo': ['footer', 'Footer'],
+  'thin-rounded-normal': ['card', 'Card'],
+  'thin-rounded-duo': ['nav', 'Nav bar'],
+  'thin-sharp-normal': ['tabs', 'Tabs'],
+  'thin-sharp-duo': ['form', 'Form'],
+  'bold-rounded-normal': ['button', 'Button'],
+  'bold-rounded-duo': ['toggle', 'Toggle'],
+  'bold-sharp-normal': ['loader', 'Loader'],
+  'bold-sharp-duo': ['number', 'Number'],
+  'solid-rounded-normal': ['icon', 'Icon'],
+  'solid-rounded-duo': ['type', 'Type'],
+  'solid-sharp-normal': ['colour', 'Colour'],
+  'solid-sharp-duo': ['background', 'Background'],
+};
+const PIECE_NAMES = Object.values(PIECE_BY_STYLE).map(([id]) => id);
+
 const TRY_ICONS = [
   'camera', 'heart', 'bell', 'house', 'search', 'mail',
   'calendar', 'lock', 'star', 'cloud', 'rocket', 'music',
@@ -279,24 +300,38 @@ for (const raw of FIELD_RAW) {
   fieldIcons.push(name);
 }
 
-// 3. Build {{SYMBOLS}} (camera + arrow-down + every unique field icon)
-const symbolNames = [...new Set(['camera', 'arrow-down', ...fieldIcons])];
+// 3. Build {{SYMBOLS}} (arrow-down + every unique field icon, then the library pieces)
+const piecesInner = parseSvg(fs.readFileSync(path.join(siteDir, 'pieces.svg'), 'utf8').trim(), 'site/pieces.svg').inner;
+for (const name of PIECE_NAMES) {
+  if (!piecesInner.includes(`<symbol id="pc-${name}"`)) {
+    throw new Error(`site/pieces.svg has no <symbol id="pc-${name}"`);
+  }
+}
+const symbolNames = [...new Set(['arrow-down', ...fieldIcons])];
 const symbolsMarkup = `<svg class="sr-defs" aria-hidden="true" focusable="false">${symbolNames
   .map(name => toSymbol(name, readIconSvg(name, DEFAULT_STYLE)))
-  .join('')}</svg>`;
+  .join('')}${piecesInner}</svg>`;
 
-// 4. Build {{FIELD}} (18 x 12 grid, camera at column 10 row 7, no adjacent duplicates)
+// 4. Build {{FIELD}} (18 x 12 grid, landing page piece at column 10 row 7, no adjacent duplicates)
 const COLS = 18;
 const ROWS = 12;
 const CAM_R = 6;
 const CAM_C = 9;
 const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-grid[CAM_R][CAM_C] = 'camera';
+grid[CAM_R][CAM_C] = 'pc:page';
 
 const NEIGHBOURS = [
   [-1, 0], [1, 0], [0, -1], [0, 1],
   [-1, -1], [-1, 1], [1, -1], [1, 1],
 ];
+const holdsNeighbour = (r, c, value) => NEIGHBOURS.some(([dr, dc]) => {
+  const nr = r + dr;
+  const nc = c + dc;
+  return nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] === value;
+});
+
+const PIECE_CANDIDATES = PIECE_NAMES.filter(name => name !== 'page');
+let pieceCursor = 0;
 
 const n = fieldIcons.length;
 let cursor = 0;
@@ -304,15 +339,27 @@ let cycle = 0;
 for (let r = 0; r < ROWS; r++) {
   for (let c = 0; c < COLS; c++) {
     if (grid[r][c] !== null) continue;
+    if ((r * 2 + c) % 3 === 0) {
+      let piece = null;
+      for (let attempt = 0; attempt < PIECE_CANDIDATES.length; attempt++) {
+        const idx = (pieceCursor + attempt) % PIECE_CANDIDATES.length;
+        if (!holdsNeighbour(r, c, `pc:${PIECE_CANDIDATES[idx]}`)) {
+          piece = PIECE_CANDIDATES[idx];
+          pieceCursor = (idx + 1) % PIECE_CANDIDATES.length;
+          break;
+        }
+      }
+      if (!piece) {
+        throw new Error(`Could not place a piece at row ${r + 1}, col ${c + 1}`);
+      }
+      grid[r][c] = `pc:${piece}`;
+      continue;
+    }
     let chosen = null;
     for (let attempt = 0; attempt < n; attempt++) {
       const idx = (cursor + cycle * 13 + attempt) % n;
       const candidate = fieldIcons[idx];
-      const collides = NEIGHBOURS.some(([dr, dc]) => {
-        const nr = r + dr;
-        const nc = c + dc;
-        return nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] === candidate;
-      });
+      const collides = holdsNeighbour(r, c, candidate);
       if (!collides) {
         chosen = candidate;
         cursor += attempt + 1;
@@ -336,12 +383,16 @@ const fieldMarkup = grid
       const classes = ['tile'];
       if (r % 2 === 0) classes.push('odd-row');
       if (r === CAM_R && c === CAM_C) classes.push('cam');
-      return `<div class="${classes.join(' ')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${escapeAttr(name)}"></use></svg></div>`;
+      const piece = name.startsWith('pc:') ? name.slice(3) : null;
+      if (piece) classes.push('piece');
+      const box = piece ? '0 0 48 48' : '0 0 24 24';
+      const ref = piece ? `pc-${piece}` : `i-${name}`;
+      return `<div class="${classes.join(' ')}"><svg viewBox="${box}" aria-hidden="true" focusable="false"><use href="#${escapeAttr(ref)}"></use></svg></div>`;
     }),
   )
   .join('');
 
-// 5. Build {{PLATES}} (16 camera styles in row x col order; line-rounded-normal on top)
+// 5. Build {{PLATES}} (16 library pieces in row x col order; the landing page on top)
 const nonHeroStack = [];
 let slot = 14;
 for (let r = 0; r < WEIGHTS.length; r++) {
@@ -356,8 +407,8 @@ const platesMarkup = WEIGHTS.flatMap((w, r) =>
     const i = r * COMBOS.length + c;
     const style = `${w}-${co}-${t}`;
     const cls = style === DEFAULT_STYLE ? 'plate is-hero' : 'plate';
-    const svg = toInlineSvg(readIconSvg('camera', style), `camera-${style}.svg`);
-    return `<div class="${cls}" data-r="${r}" data-c="${c}" data-stack="${nonHeroStack[i]}" data-style="${style}">${svg}</div>`;
+    const [id, label] = PIECE_BY_STYLE[style];
+    return `<div class="${cls}" data-r="${r}" data-c="${c}" data-stack="${nonHeroStack[i]}" data-style="${style}"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#pc-${id}"></use></svg><span class="plate-name">${label}</span></div>`;
   }),
 ).join('');
 
