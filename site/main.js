@@ -15,6 +15,7 @@ const plates = [...deck.querySelectorAll('.plate')].map(el => {
     r: Number(el.dataset.r),
     c: Number(el.dataset.c),
     stack: Number(el.dataset.stack),
+    floorIndex,
     floor: {
       x: co === 'rounded' ? -58 : 58,
       y: t === 'normal' ? 58 : -58,
@@ -57,7 +58,9 @@ let sceneTop = 0;
 let sceneScroll = 1;
 let stageW = 1280;
 let stageH = 720;
-let cap3Bottom = 0;
+let freeTop = 0;
+let freeBottom = 720;
+let heroButtonsBottom = 0;
 let targetP = 0;
 let currentP = 0;
 let rafId = 0;
@@ -68,40 +71,131 @@ function canRunLive() {
   return !reducedMotion.matches && window.innerHeight >= 480;
 }
 
-function getKeys(w, h, cap3End = 0) {
+function projectFloorsBounds(w, h, s, y, floorZ, rxDeg, rzDegs) {
+  const P = 1400;
+  const poY = 0.4 * h;
+  const worldOffsetY = 0.5 * h - poY;
+  const rx = (rxDeg * Math.PI) / 180;
+  const cosX = Math.cos(rx);
+  const sinX = Math.sin(rx);
+  const ext = 58 + 52;
+  const maxZ = 1.5 * floorZ;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  let minX = Infinity;
+  let maxX = -Infinity;
+
+  for (const rzDeg of rzDegs) {
+    const rz = (rzDeg * Math.PI) / 180;
+    const cosZ = Math.cos(rz);
+    const sinZ = Math.sin(rz);
+    for (const lx of [-ext, ext]) {
+      for (const ly of [-ext, ext]) {
+        const x1 = s * (lx * cosZ - ly * sinZ);
+        const y1 = s * (lx * sinZ + ly * cosZ);
+        for (const lz of [-maxZ, maxZ]) {
+          const z1 = s * lz;
+          const y2 = y1 * cosX - z1 * sinX;
+          const z2 = y1 * sinX + z1 * cosX;
+          const denom = P - z2;
+          if (denom <= 1) {
+            return { minX: -Infinity, maxX: Infinity, minY: -Infinity, maxY: Infinity };
+          }
+          const persp = P / denom;
+          const sy = poY + (y2 + y + worldOffsetY) * persp;
+          const sx = 0.5 * w + x1 * persp;
+          if (sy < minY) minY = sy;
+          if (sy > maxY) maxY = sy;
+          if (sx < minX) minX = sx;
+          if (sx > maxX) maxX = sx;
+        }
+      }
+    }
+  }
+  return { minX, maxX, minY, maxY };
+}
+
+function centerFloorsY(w, h, s, floorZ, rxDeg, rzDegs, freeMidY) {
+  let y = freeMidY - 0.5 * h;
+  for (let i = 0; i < 6; i++) {
+    const b = projectFloorsBounds(w, h, s, y, floorZ, rxDeg, rzDegs);
+    const err = freeMidY - (b.minY + b.maxY) / 2;
+    y += err;
+    if (Math.abs(err) < 0.05) break;
+  }
+  return y;
+}
+
+function fitFloorsDeck(w, h, top, bottom, floorZ, maxScale) {
+  const safeTop = top;
+  const safeBottom = Math.max(top + 40, bottom);
+  const freeMidY = (safeTop + safeBottom) / 2;
+  const rxDeg = 62;
+  const rzDegs = [-38, -20];
+
+  let lo = 0.1;
+  let hi = maxScale;
+  const hiY = centerFloorsY(w, h, hi, floorZ, rxDeg, rzDegs, freeMidY);
+  const hiB = projectFloorsBounds(w, h, hi, hiY, floorZ, rxDeg, rzDegs);
+  if (hiB.minY >= safeTop && hiB.maxY <= safeBottom && hiB.minX >= 16 && hiB.maxX <= w - 16) {
+    return { s: hi, y: hiY };
+  }
+
+  for (let i = 0; i < 16; i++) {
+    const mid = (lo + hi) / 2;
+    const midY = centerFloorsY(w, h, mid, floorZ, rxDeg, rzDegs, freeMidY);
+    const b = projectFloorsBounds(w, h, mid, midY, floorZ, rxDeg, rzDegs);
+    if (b.minY >= safeTop && b.maxY <= safeBottom && b.minX >= 16 && b.maxX <= w - 16) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  return { s: lo, y: centerFloorsY(w, h, lo, floorZ, rxDeg, rzDegs, freeMidY) };
+}
+
+function getKeys(w, h, layout = { freeTop: 0, freeBottom: h, heroButtonsBottom: 0 }) {
   const narrow = w < 820;
   const k = narrow ? clamp(0.5, w / 820, 1) : 1;
   const kPrime = k * 1.25;
-  const floorScale = narrow ? Math.min(0.86 * kPrime, (0.5 * h) / 700) : 0.86;
+  const safeTop = layout.freeTop;
+  const safeBottom = Math.max(safeTop + 40, layout.freeBottom);
+  const freeH = safeBottom - safeTop;
+  const freeW = Math.max(40, w - 32);
+  const freeMidY = (safeTop + safeBottom) / 2;
+  const floorZ = narrow ? clamp(130, FLOOR_Z - Math.max(0, 300 - freeH) * 0.4, FLOOR_Z) : FLOOR_Z;
+  const floorsFit = narrow ? fitFloorsDeck(w, h, safeTop, safeBottom, floorZ, 0.86 * kPrime) : { s: 0.86, y: 0 };
   const gridPitch = 124;
   const gridSize = 3 * gridPitch + 104;
-  const gridFit = narrow ? Math.min((w - 40) / gridSize, (0.52 * h) / gridSize) : 1;
-  const gridY = narrow ? cap3End / 2 : 0;
+  const gridFit = narrow ? Math.min(1, freeW / gridSize, freeH / gridSize) : 1;
+  const gridY = narrow ? freeMidY - 0.5 * h : 0;
+  const heroCenterY = Math.min(h - 84, Math.max(0.76 * h, layout.heroButtonsBottom + 24 + 120));
+  const heroY = narrow ? heroCenterY - 0.5 * h : 0.2 * h;
 
   const keys = narrow
     ? [
         {
           p: 0,
-          field: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 0, s: k, o: 1 },
-          deck: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 0, s: k, o: 1 },
+          field: { rx: 58, rz: -32, x: 0, y: heroY, z: 0, s: k, o: 1 },
+          deck: { rx: 58, rz: -32, x: 0, y: heroY, z: 0, s: k, o: 1 },
           w: { stack: 1, floors: 0, grid: 0 },
         },
         {
           p: 0.1,
-          field: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 0, s: k, o: 1 },
-          deck: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 90, s: k, o: 1 },
+          field: { rx: 58, rz: -32, x: 0, y: heroY, z: 0, s: k, o: 1 },
+          deck: { rx: 58, rz: -32, x: 0, y: heroY, z: 90, s: k, o: 1 },
           w: { stack: 1, floors: 0, grid: 0 },
         },
         {
           p: 0.28,
           field: { rx: 72, rz: -32, x: 0, y: 0.22 * h, z: -420 * k, s: k, o: 0.25 },
-          deck: { rx: 62, rz: -38, x: 0, y: 0.2 * h, z: 0, s: floorScale, o: 1 },
+          deck: { rx: 62, rz: -38, x: 0, y: floorsFit.y, z: 0, s: floorsFit.s, o: 1 },
           w: { stack: 0, floors: 1, grid: 0 },
         },
         {
           p: 0.48,
           field: { rx: 72, rz: -32, x: 0, y: 0.22 * h, z: -420 * k, s: k, o: 0.15 },
-          deck: { rx: 62, rz: -20, x: 0, y: 0.2 * h, z: 0, s: floorScale, o: 1 },
+          deck: { rx: 62, rz: -20, x: 0, y: floorsFit.y, z: 0, s: floorsFit.s, o: 1 },
           w: { stack: 0, floors: 1, grid: 0 },
         },
         {
@@ -168,7 +262,7 @@ function getKeys(w, h, cap3End = 0) {
         },
       ];
 
-  return { keys, gridPitch };
+  return { keys, gridPitch, floorZ };
 }
 
 let sceneModel = getKeys(stageW, stageH);
@@ -191,7 +285,7 @@ function writePose(el, pose) {
 }
 
 function applyProgress(p) {
-  const { keys, gridPitch } = sceneModel;
+  const { keys, gridPitch, floorZ } = sceneModel;
   let k0 = keys[0];
   let k1 = keys[keys.length - 1];
 
@@ -214,6 +308,7 @@ function applyProgress(p) {
   const wGrid = lerp(k0.w.grid, k1.w.grid, t);
 
   deck.classList.toggle('has-shadow', wGrid < 0.02);
+  deck.classList.toggle('is-stacked', wStack > 0.5);
 
   for (const plate of plates) {
     const stackZ = plate.stack * 0.2;
@@ -221,7 +316,7 @@ function applyProgress(p) {
     const gy = (plate.r - 1.5) * gridPitch;
     const px = plate.floor.x * wFloors + gx * wGrid;
     const py = plate.floor.y * wFloors + gy * wGrid;
-    const pz = stackZ * wStack + plate.floor.z * wFloors;
+    const pz = stackZ * wStack + (1.5 - plate.floorIndex) * floorZ * wFloors;
     plate.el.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, ${pz.toFixed(2)}px)`;
     plate.el.style.zIndex = String(plate.stack);
   }
@@ -272,10 +367,11 @@ function clearInlineSceneStyles() {
   field.style.opacity = '';
   deck.style.transform = '';
   deck.style.opacity = '';
-  deck.classList.remove('has-shadow');
+  deck.classList.remove('has-shadow', 'is-stacked');
   if (veil) {
     veil.style.opacity = '';
     veil.style.visibility = '';
+    veil.style.removeProperty('--veil-solid');
   }
   if (scrollHint) {
     scrollHint.style.opacity = '';
@@ -294,19 +390,42 @@ function clearInlineSceneStyles() {
   }
 }
 
+function capParagraphBottom(capEl) {
+  if (!capEl) return 0;
+  const pEl = capEl.querySelector('p');
+  if (!pEl) return capEl.offsetTop + capEl.offsetHeight;
+  return capEl.offsetTop + pEl.offsetTop + pEl.offsetHeight;
+}
+
 function measureScene() {
   stageW = window.innerWidth;
   stageH = window.innerHeight;
   const rect = scene.getBoundingClientRect();
   sceneTop = rect.top + window.scrollY;
   sceneScroll = Math.max(1, scene.offsetHeight - stageH);
-  const cap3El = caps[2].el;
-  cap3Bottom = cap3El ? cap3El.offsetTop + cap3El.offsetHeight : 0;
-  sceneModel = getKeys(stageW, stageH, cap3Bottom);
+  freeTop = Math.max(capParagraphBottom(caps[1].el), capParagraphBottom(caps[2].el)) + 16;
+  freeBottom = stageH - 16;
+  const actionsEl = caps[0].el ? caps[0].el.querySelector('.actions') : null;
+  heroButtonsBottom = actionsEl
+    ? caps[0].el.offsetTop + actionsEl.offsetTop + actionsEl.offsetHeight
+    : 0;
+  if (veil) {
+    if (stageW < 820 && heroButtonsBottom > 0) {
+      veil.style.setProperty('--veil-solid', `${Math.round(heroButtonsBottom + 24)}px`);
+    } else {
+      veil.style.removeProperty('--veil-solid');
+    }
+  }
+  sceneModel = getKeys(stageW, stageH, { freeTop, freeBottom, heroButtonsBottom });
   targetP = clamp(0, (window.scrollY - sceneTop) / sceneScroll, 1);
 }
 
 function tick(now) {
+  if (!sceneInView) {
+    rafId = 0;
+    lastTime = 0;
+    return;
+  }
   const dt = lastTime ? Math.min(now - lastTime, 64) : 16.667;
   lastTime = now;
   const factor = 1 - Math.pow(1 - 0.14, dt / 16.667);
@@ -325,7 +444,7 @@ function tick(now) {
 }
 
 function requestTick() {
-  if (!isLive || rafId) return;
+  if (!isLive || !sceneInView || rafId) return;
   lastTime = 0;
   rafId = requestAnimationFrame(tick);
 }
@@ -360,12 +479,25 @@ function syncMode(snap = false) {
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     entries => {
-      sceneInView = entries.some(entry => entry.isIntersecting);
-      if (isLive) {
-        scene.classList.toggle('in-view', sceneInView);
+      const nextInView = entries.some(entry => entry.isIntersecting);
+      if (nextInView === sceneInView) return;
+      sceneInView = nextInView;
+      if (!isLive) return;
+      if (!sceneInView) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          lastTime = 0;
+        }
+        scene.classList.remove('in-view');
+      } else {
+        targetP = clamp(0, (window.scrollY - sceneTop) / sceneScroll, 1);
+        currentP = targetP;
+        applyProgress(currentP);
+        scene.classList.add('in-view');
       }
     },
-    { threshold: 0 },
+    { threshold: 0, rootMargin: '200px' },
   );
   io.observe(scene);
 }
@@ -376,6 +508,10 @@ window.addEventListener(
     syncHeader();
     if (!isLive) return;
     targetP = clamp(0, (window.scrollY - sceneTop) / sceneScroll, 1);
+    if (!sceneInView) {
+      currentP = targetP;
+      return;
+    }
     requestTick();
   },
   { passive: true },

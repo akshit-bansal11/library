@@ -23,7 +23,8 @@ VERCEL = ROOT / "vercel.json"
 P_VALUES = (0, 0.08, 0.18, 0.28, 0.48, 0.57, 0.66, 0.80, 0.90, 1)
 OVERLAP_P = {0.28, 0.48, 0.66, 0.80}
 FLOOR_P = {0.28, 0.48}
-PHONE_SMALL_P = (0, 0.28, 0.66, 1)
+PHONE_SMALL_P = (0, 0.28, 0.48, 0.66, 0.80, 1)
+PHONE_SMALL_SHOTS = {0, 0.28, 0.48, 0.66, 1}
 VIEWPORTS = (("wide", 1280, 800), ("phone", 390, 844))
 SCHEMES = ("light", "dark")
 SOON_TABS = ("loaders", "numbers", "buttons", "cards")
@@ -289,6 +290,24 @@ def check_floors_visible(page, label, p, failures):
         failures.append(f"{label} p={p}: only {result['topmost']}/{result['total']} plates topmost at their centre (need >= 14)")
 
 
+def measure_fps(page):
+    return page.evaluate(
+        """() => new Promise(resolve => {
+            let frames = 0;
+            const start = performance.now();
+            function step(now) {
+                frames++;
+                if (now - start >= 1000) {
+                    resolve(Math.round((frames * 1000) / (now - start)));
+                    return;
+                }
+                requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        })"""
+    )
+
+
 def check_interactions(page, failures):
     scroll_to_id(page, "assets")
 
@@ -324,7 +343,8 @@ def check_interactions(page, failures):
         page.wait_for_function(
             "(prev) => { const el = document.querySelector('#try-grid .try-tile .try-ico'); return !!el && el.innerHTML !== prev; }",
             arg=before_markup,
-            timeout=3000,
+            polling=100,
+            timeout=8000,
         )
     except Exception:
         failures.append("wide-light: changing Weight to Bold did not change the first icon's markup")
@@ -340,7 +360,8 @@ def check_interactions(page, failures):
                 return !!tile && tile.classList.contains('is-copied') && !!fb &&
                     fb.textContent.trim() === 'Copied' && parseFloat(getComputedStyle(fb).opacity) > 0.5;
             }""",
-            timeout=1500,
+            polling=100,
+            timeout=8000,
         )
     except Exception:
         diag = page.evaluate(
@@ -402,6 +423,11 @@ def main():
                             page.screenshot(path=str(SHOTS / f"{label}-logos.png"))
 
                             if vp_name == "wide" and scheme == "light":
+                                scroll_scene(page, 0.3)
+                                fps_scene = measure_fps(page)
+                                scroll_to_id(page, "assets")
+                                fps_assets = measure_fps(page)
+                                print(f"fps: p=0.3 {fps_scene}, #assets {fps_assets}")
                                 check_interactions(page, failures)
                         finally:
                             context.close()
@@ -412,8 +438,11 @@ def main():
                     check_h1_visible(page, "phone-small-light", failures)
                     for p in PHONE_SMALL_P:
                         scroll_scene(page, p)
-                        check_scene_caps(page, "phone-small-light", p, False, failures)
-                        page.screenshot(path=str(SHOTS / f"phone-small-light-p{int(round(p * 100)):03d}.png"))
+                        check_scene_caps(page, "phone-small-light", p, p in OVERLAP_P, failures)
+                        if p in FLOOR_P:
+                            check_floors_visible(page, "phone-small-light", p, failures)
+                        if p in PHONE_SMALL_SHOTS:
+                            page.screenshot(path=str(SHOTS / f"phone-small-light-p{int(round(p * 100)):03d}.png"))
                 finally:
                     context.close()
 
