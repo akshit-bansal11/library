@@ -386,12 +386,27 @@
 
   /* check-double */
   {
-    const c1 = op([[2.5, 12.5], [7.25, 17.25], [15.75, 8.75]], .6);
+    const c1Pts = [[2.5, 12.5], [7.25, 17.25], [15.75, 8.75]];
+    const c1 = op(c1Pts, .6);
     const c2 = op([[11.25, 15.25], [13.25, 17.25], [21.5, 9]], .6);
-    const s1 = fat([[2.5, 12.5], [7.25, 17.25], [15.75, 8.75]], 2.1);
+    const s1 = fat(c1Pts, 2.1);
     const s2 = fat([[11.25, 15.25], [13.25, 17.25], [21.5, 9]], 2.1);
+    /* Filled tick matching stroke width (engine.js passes bold only, so thin shares 1.5 with line). */
+    const c1Body = (s, b) => {
+      const h = (b ? 2.5 : 1.5) / 2, e = n(h / Math.SQRT2), d = n(h * Math.SQRT2);
+      const [a, m, c] = c1Pts;
+      if (s) return P([
+        [n(a[0] + e), n(a[1] - e)], [m[0], n(m[1] - d)], [n(c[0] - e), n(c[1] - e)],
+        [n(c[0] + e), n(c[1] + e)], [m[0], n(m[1] + d)], [n(a[0] - e), n(a[1] + e)]
+      ], 0);
+      return `M${n(a[0] + e)} ${n(a[1] - e)}L${m[0]} ${n(m[1] - d)}L${n(c[0] - e)} ${n(c[1] - e)}` +
+        `A${h} ${h} 0 0 1 ${n(c[0] + e)} ${n(c[1] + e)}L${n(m[0] + e)} ${n(m[1] + e)}` +
+        `A${h} ${h} 0 0 1 ${n(m[0] - e)} ${n(m[1] + e)}L${n(a[0] - e)} ${n(a[1] + e)}` +
+        `A${h} ${h} 0 0 1 ${n(a[0] + e)} ${n(a[1] - e)}Z`;
+    };
     add('check-double', 'check, double, read, seen, delivered, message, confirm, done, ticks',
-      { tone: 1, style: 'line', line: c1 },
+      { tone: 1, tones: ['normal'], style: 'line', line: c1 },
+      { tone: 1, tones: ['duotone'], style: 'line', body: c1Body },
       { tone: 2, style: 'line', line: c2 },
       { tone: 1, style: 'solid', solid: s1 },
       { tone: 2, style: 'solid', solid: s2 });
@@ -475,7 +490,8 @@
       ? 'M19.5 5.25L17.25 3.5L4.25 19L6.5 20.5Z'
       : 'M19.4 5.4Q20.1 4.5 19.1 3.7Q18.1 2.9 17.2 3.9Q10.8 10.5 4.4 18.8Q3.9 19.5 4.7 19.9Q5.6 20.5 6.4 19.7Q12.8 12.8 19.4 5.4Z';
     add('x-brush', 'x, brush, paint, cross, stroke, ink, close, cancel, marker',
-      { line: (s, b) => b ? '' : b1(s), fill: (s, b) => b ? b1(s) : '', body: b1, solid: b1, tone: 1 },
+      { line: (s, b) => b ? '' : b1(s), body: b1, solid: b1, tone: 1 },
+      { style: 'line', tones: ['normal'], fill: (s, b) => b ? b1(s) : '', tone: 1 },
       { line: (s, b) => b ? '' : b2(s), fill: (s, b) => b ? b2(s) : '', body: b2, solid: b2, tone: 2 });
   }
 
@@ -484,13 +500,20 @@
     const rows = [5, 12, 19];
     const bars = rows.map(y => L([11.75, y], [21, y]));
     const sBars = rows.map(y => rc(11.5, y - 1, 21.25, y + 1, 1));
+    /* Filled bar matching stroke width (engine.js passes bold only, so thin shares 1.5 with line). */
+    const barBody = y => (s, b) => {
+      const h = (b ? 2.5 : 1.5) / 2;
+      return box(s ? 11.75 : n(11.75 - h), n(y - h), s ? 21 : n(21 + h), n(y + h), R(s, h));
+    };
     add('list-checks', 'list, checks, todo, checklist, tasks, done, items, complete, bullets',
-      ...bars.map(d => ({ tone: 1, style: 'line', line: d })),
+      ...bars.map(d => ({ tone: 1, tones: ['normal'], style: 'line', line: d })),
+      ...rows.map(y => ({ tone: 1, tones: ['duotone'], style: 'line', body: barBody(y) })),
       ...sBars.map(d => ({ tone: 1, style: 'solid', solid: d })),
       ...rows.map(y => ({ tone: 2, style: 'line', line: (s, b) => b ? '' : op([[3.5, y], [4.9, y + 1.1], [7.7, y - 1.2]], .4)(s), fill: (s, b) => b ? fat([[3.5, y], [4.9, y + 1.15], [7.8, y - 1.35]], 1.3)(s) : '' })),
       ...rows.map(y => ({ tone: 2, style: 'solid', solid: fat([[3.5, y], [4.9, y + 1.15], [7.8, y - 1.35]], 1.3) })));
     add('list-x', 'list, x, tasks, reject, cancel, fail, items, clear, remove',
-      ...bars.map(d => ({ tone: 1, style: 'line', line: d })),
+      ...bars.map(d => ({ tone: 1, tones: ['normal'], style: 'line', line: d })),
+      ...rows.map(y => ({ tone: 1, tones: ['duotone'], style: 'line', body: barBody(y) })),
       ...sBars.map(d => ({ tone: 1, style: 'solid', solid: d })),
       ...rows.map(y => ({ tone: 2, style: 'line', line: (s, b) => b ? '' : crossLines(5.5, y, 1.25)(s), fill: (s, b) => b ? crossPoly(5.5, y, 1.5, 1.3)(s) : '' })),
       ...rows.map(y => ({ tone: 2, style: 'solid', solid: crossPoly(5.5, y, 1.5, 1.3) })));
