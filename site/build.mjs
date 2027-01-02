@@ -1,13 +1,27 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(siteDir, '..');
 const iconsDir = path.join(rootDir, 'icons');
 const distDir = path.join(rootDir, 'dist');
+const assetsDir = path.join(distDir, 'a');
 
-const SITE = (process.env.SITE_URL || 'https://library-ab11.vercel.app').replace(/\/+$/, '');
+const NAME = 'Library';
+const markPath = path.join(siteDir, 'mark.svg');
+const MARK = fs.existsSync(markPath) ? fs.readFileSync(markPath, 'utf8').trim() : '';
+
+const SITE = (
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://library-alpha-beryl.vercel.app')
+).replace(/\/+$/, '');
+
+const FIRST_LOAD_GZIP_LIMIT = 130 * 1024;
 
 const WEIGHTS = ['thin', 'line', 'bold', 'solid'];
 const COMBOS = [
@@ -37,6 +51,13 @@ const TRY_ICONS = [
   'wallet', 'phone', 'globe', 'trophy', 'leaf', 'book',
 ];
 
+const LOGO_WALL_ICONS = [
+  'claude', 'chatgpt', 'gemini', 'cursor', 'github', 'figma',
+  'notion', 'slack', 'discord', 'spotify', 'youtube', 'instagram',
+  'whatsapp', 'google', 'apple', 'microsoft', 'netflix', 'stripe',
+  'vercel', 'react', 'docker', 'python', 'android', 'linux',
+];
+
 function escapeAttr(str) {
   return str
     .replaceAll('&', '&amp;')
@@ -47,6 +68,18 @@ function escapeAttr(str) {
 
 function humanName(name) {
   return name.replaceAll('-', ' ');
+}
+
+function hash8(content) {
+  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
+}
+
+function writeHashedAsset(fileName, content) {
+  const ext = path.extname(fileName);
+  const base = path.basename(fileName, ext);
+  const hashedName = `${base}.${hash8(content)}${ext}`;
+  fs.writeFileSync(path.join(assetsDir, hashedName), content);
+  return `/a/${hashedName}`;
 }
 
 function readIconSvg(name, style) {
@@ -103,9 +136,23 @@ function replaceOnce(source, target, replacement, label) {
   return parts[0] + replacement + parts[1];
 }
 
+function replaceIconPlaceholders(html) {
+  return html.replace(/\{\{ICO:([a-z0-9-]+)\}\}/g, (_, name) =>
+    toInlineSvg(readIconSvg(name, 'line-rounded-normal'), `${name}-line-rounded-normal.svg`),
+  );
+}
+
+function extractInlineScript(html, fileLabel) {
+  const matches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  if (matches.length !== 1) {
+    throw new Error(`Expected exactly 1 inline <script> in ${fileLabel}, found ${matches.length}`);
+  }
+  return matches[0][1];
+}
+
 // 1. Validate icon folders & count TOTAL and LOGOS
 const totalCount = fs.readdirSync(iconsDir, { withFileTypes: true }).filter(d => d.isDirectory()).length;
-const totalFormatted = totalCount.toLocaleString('en-US');
+const totalFormatted = totalCount.toLocaleString('en-GB');
 
 const iconListText = fs.readFileSync(path.join(rootDir, 'icon-list.txt'), 'utf8');
 let logoCount = 0;
@@ -118,7 +165,7 @@ for (const rawLine of iconListText.split(/\r?\n/)) {
     logoCount++;
   }
 }
-const logosFormatted = logoCount.toLocaleString('en-US');
+const logosFormatted = logoCount.toLocaleString('en-GB');
 
 // 2. Resolve FIELD icons (skip optional names with ? whose folder is missing)
 const fieldIcons = [];
@@ -191,8 +238,11 @@ const fieldMarkup = grid
   .flatMap((row, r) =>
     row.map((name, c) => {
       const isCam = r === CAM_R && c === CAM_C;
-      const cls = isCam ? 'tile cam' : 'tile';
-      return `<div class="${cls}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${escapeAttr(name)}"></use></svg></div>`;
+      const isOddRow = r % 2 === 0;
+      const classes = ['tile'];
+      if (isOddRow) classes.push('odd-row');
+      if (isCam) classes.push('cam');
+      return `<div class="${classes.join(' ')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${escapeAttr(name)}"></use></svg></div>`;
     }),
   )
   .join('');
@@ -223,7 +273,7 @@ const platesMarkup = WEIGHTS.flatMap((w, r) =>
   }),
 ).join('');
 
-// 6. Build {{TRY}} and dist/styles.json
+// 6. Build {{TRY}}, {{LOGO_WALL}}, and styles.json data
 const stylesData = {};
 const tryMarkup = TRY_ICONS.map(name => {
   stylesData[name] = {};
@@ -235,63 +285,171 @@ const tryMarkup = TRY_ICONS.map(name => {
   return `<button type="button" class="try-tile" data-icon="${escapeAttr(name)}" aria-label="Copy ${escapeAttr(label)} SVG"><span class="try-ico">${inline}</span><span class="try-name">${escapeAttr(label)}</span><span class="try-fb" aria-hidden="true">Copied</span></button>`;
 }).join('');
 
-// 7. Recreate dist/
+const logoWallMarkup = LOGO_WALL_ICONS.map(name => {
+  const inline = toInlineSvg(readIconSvg(name, 'line-rounded-normal'), `${name}-line-rounded-normal.svg`);
+  return `<div class="logo-tile"><span class="try-ico">${inline}</span></div>`;
+}).join('');
+
+// 7. Recreate dist/ and dist/a/
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(distDir, 'icons'), { recursive: true });
+fs.mkdirSync(assetsDir, { recursive: true });
 
-// 8. Render index.html
+// 8. Build hashed assets under /a/
+const refMap = new Map();
+const fontsSrc = path.join(siteDir, 'fonts');
+if (!fs.existsSync(fontsSrc)) {
+  throw new Error('Missing site/fonts/ directory');
+}
+const fontBuffers = [];
+for (const entry of fs.readdirSync(fontsSrc, { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const buf = fs.readFileSync(path.join(fontsSrc, entry.name));
+  const hashedUrl = writeHashedAsset(entry.name, buf);
+  refMap.set(`/fonts/${entry.name}`, hashedUrl);
+  fontBuffers.push(buf);
+}
+
+const stylesJsonText = JSON.stringify(stylesData);
+const stylesUrl = writeHashedAsset('styles.json', stylesJsonText);
+refMap.set('/styles.json', stylesUrl);
+
+let mainJs = fs.readFileSync(path.join(siteDir, 'main.js'), 'utf8');
+mainJs = replaceOnce(mainJs, `'/styles.json'`, `'${stylesUrl}'`, `'/styles.json'`);
+const mainJsBuf = Buffer.from(mainJs, 'utf8');
+const mainUrl = writeHashedAsset('main.js', mainJsBuf);
+refMap.set('/main.js', mainUrl);
+
+let baseCss = fs.readFileSync(path.join(siteDir, 'base.css'), 'utf8');
+for (const [oldRef, newRef] of refMap.entries()) {
+  if (oldRef.startsWith('/fonts/')) {
+    baseCss = baseCss.replaceAll(oldRef, newRef);
+  }
+}
+const darkMatch = baseCss.match(/\/\*dark\*\/([\s\S]*?)\/\*end dark\*\//);
+if (!darkMatch) {
+  throw new Error('Missing /*dark*/.../*end dark*/ block in site/base.css');
+}
+const darkBlock = darkMatch[1].trim();
+baseCss = `${baseCss}\n@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${darkBlock}}}\n`;
+const baseCssBuf = Buffer.from(baseCss, 'utf8');
+const baseUrl = writeHashedAsset('base.css', baseCssBuf);
+refMap.set('/base.css', baseUrl);
+
+let landingCss = fs.readFileSync(path.join(siteDir, 'landing.css'), 'utf8');
+for (const [oldRef, newRef] of refMap.entries()) {
+  if (oldRef.startsWith('/fonts/')) {
+    landingCss = landingCss.replaceAll(oldRef, newRef);
+  }
+}
+const landingCssBuf = Buffer.from(landingCss, 'utf8');
+const landingUrl = writeHashedAsset('landing.css', landingCssBuf);
+refMap.set('/landing.css', landingUrl);
+
+// Optional favicon-48.png and apple-touch-icon.png
+const extraIconLines = [];
+const favicon48Src = path.join(siteDir, 'favicon-48.png');
+if (fs.existsSync(favicon48Src)) {
+  fs.copyFileSync(favicon48Src, path.join(distDir, 'favicon-48.png'));
+  extraIconLines.push('<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">');
+}
+const appleIconSrc = path.join(siteDir, 'apple-touch-icon.png');
+if (fs.existsSync(appleIconSrc)) {
+  fs.copyFileSync(appleIconSrc, path.join(distDir, 'apple-touch-icon.png'));
+  extraIconLines.push('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">');
+}
+const extraIconsMarkup = extraIconLines.length ? `\n${extraIconLines.join('\n')}` : '';
+
+function applyAssetRefs(source) {
+  let out = source;
+  for (const [oldRef, newRef] of refMap.entries()) {
+    out = out.replaceAll(oldRef, newRef);
+  }
+  return out;
+}
+
+// 9. Render index.html
 let html = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
+html = replaceIconPlaceholders(html);
 const replacements = {
+  '{{NAME}}': escapeAttr(NAME),
+  '{{MARK}}': MARK,
   '{{TOTAL}}': totalFormatted,
   '{{LOGOS}}': logosFormatted,
   '{{SYMBOLS}}': symbolsMarkup,
   '{{FIELD}}': fieldMarkup,
   '{{PLATES}}': platesMarkup,
   '{{TRY}}': tryMarkup,
+  '{{LOGO_WALL}}': logoWallMarkup,
   '{{SITE}}': SITE,
+  '{{EXTRA_ICONS}}': extraIconsMarkup,
 };
 for (const [token, value] of Object.entries(replacements)) {
   html = html.replaceAll(token, value);
 }
+html = applyAssetRefs(html);
 if (html.includes('{{')) {
   const leftover = html.match(/\{\{[^}]*\}\}/)?.[0] || '{{';
   throw new Error(`Unreplaced placeholder remaining in dist/index.html: ${leftover}`);
 }
-fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
+const indexHtmlBuf = Buffer.from(html, 'utf8');
+fs.writeFileSync(path.join(distDir, 'index.html'), indexHtmlBuf);
 
-// 9. Build dist/icons/index.html with exact replacements
+// 10. Render 404.html
+let notFoundHtml = fs.readFileSync(path.join(siteDir, '404.html'), 'utf8');
+notFoundHtml = replaceIconPlaceholders(notFoundHtml);
+const notFoundReplacements = {
+  '{{NAME}}': escapeAttr(NAME),
+  '{{MARK}}': MARK,
+  '{{SITE}}': SITE,
+  '{{EXTRA_ICONS}}': extraIconsMarkup,
+};
+for (const [token, value] of Object.entries(notFoundReplacements)) {
+  notFoundHtml = notFoundHtml.replaceAll(token, value);
+}
+notFoundHtml = applyAssetRefs(notFoundHtml);
+if (notFoundHtml.includes('{{')) {
+  const leftover = notFoundHtml.match(/\{\{[^}]*\}\}/)?.[0] || '{{';
+  throw new Error(`Unreplaced placeholder remaining in dist/404.html: ${leftover}`);
+}
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+// 11. Verify inline theme script CSP sha256 hash in vercel.json
+const indexInlineScript = extractInlineScript(html, 'dist/index.html');
+const notFoundInlineScript = extractInlineScript(notFoundHtml, 'dist/404.html');
+if (indexInlineScript !== notFoundInlineScript) {
+  throw new Error('Inline theme script differs between index.html and 404.html');
+}
+const themeScriptHash = crypto.createHash('sha256').update(indexInlineScript, 'utf8').digest('base64');
+const expectedCspSource = `'sha256-${themeScriptHash}'`;
+const vercelJsonText = fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8');
+if (!vercelJsonText.includes(expectedCspSource)) {
+  throw new Error(`vercel.json is missing CSP hash for inline theme script. Add: ${expectedCspSource}`);
+}
+
+// 12. Build dist/icons/index.html with exact replacements
 let galleryHtml = fs.readFileSync(path.join(iconsDir, 'index.html'), 'utf8');
 galleryHtml = replaceOnce(
   galleryHtml,
   '<h1>Library</h1>',
-  '<h1><a href="/" style="color:inherit;text-decoration:none">Library</a></h1>',
+  `<h1><a href="/" style="color:inherit;text-decoration:none">${escapeAttr(NAME)}</a></h1>`,
   '<h1>Library</h1>',
 );
 galleryHtml = replaceOnce(
   galleryHtml,
   '<title>Library</title>',
-  `<title>Browse all icons | Library</title>\n<meta name="description" content="Browse and search ${totalFormatted} free SVG icons in 16 matching styles. Plain SVG, MIT licence.">\n<link rel="canonical" href="${SITE}/icons">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">`,
+  `<title>Browse all icons | ${escapeAttr(NAME)}</title>\n<meta name="description" content="Browse and search ${totalFormatted} free SVG icons in 16 matching styles. Plain SVG, MIT licence.">\n<link rel="canonical" href="${SITE}/icons">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">${extraIconsMarkup}`,
   '<title>Library</title>',
 );
 fs.writeFileSync(path.join(distDir, 'icons', 'index.html'), galleryHtml, 'utf8');
 
-// 10. Copy static files and write styles.json, robots.txt, sitemap.xml
-for (const file of ['style.css', 'main.js', 'favicon.svg', '404.html']) {
-  fs.copyFileSync(path.join(siteDir, file), path.join(distDir, file));
-}
-
-const fontsSrc = path.join(siteDir, 'fonts');
-if (!fs.existsSync(fontsSrc)) {
-  throw new Error('Missing site/fonts/ directory');
-}
-fs.cpSync(fontsSrc, path.join(distDir, 'fonts'), { recursive: true });
+// 13. Copy static files and write robots.txt, sitemap.xml
+fs.copyFileSync(path.join(siteDir, 'favicon.svg'), path.join(distDir, 'favicon.svg'));
 
 const ogSrc = path.join(siteDir, 'og.png');
 if (fs.existsSync(ogSrc)) {
   fs.copyFileSync(ogSrc, path.join(distDir, 'og.png'));
 }
-
-fs.writeFileSync(path.join(distDir, 'styles.json'), JSON.stringify(stylesData), 'utf8');
 
 fs.writeFileSync(
   path.join(distDir, 'robots.txt'),
@@ -305,4 +463,21 @@ fs.writeFileSync(
   'utf8',
 );
 
-console.log(`Built dist/ (${totalFormatted} icons, ${logosFormatted} logos, ${fieldIcons.length} field icons, ${TRY_ICONS.length} try icons).`);
+// 14. Enforce first-load gzip budget (HTML + CSS + JS + font)
+const gzipBytes = buf => zlib.gzipSync(buf).length;
+const htmlGz = gzipBytes(indexHtmlBuf);
+const baseCssGz = gzipBytes(baseCssBuf);
+const landingCssGz = gzipBytes(landingCssBuf);
+const mainJsGz = gzipBytes(mainJsBuf);
+const fontGz = fontBuffers.reduce((sum, buf) => sum + gzipBytes(buf), 0);
+const totalGz = htmlGz + baseCssGz + landingCssGz + mainJsGz + fontGz;
+const kb = bytes => `${(bytes / 1024).toFixed(1)} KB`;
+
+console.log(
+  `First load gzip: ${kb(totalGz)} (html ${kb(htmlGz)}, base.css ${kb(baseCssGz)}, landing.css ${kb(landingCssGz)}, main.js ${kb(mainJsGz)}, font ${kb(fontGz)})`,
+);
+if (totalGz > FIRST_LOAD_GZIP_LIMIT) {
+  throw new Error(`First load gzip size ${kb(totalGz)} exceeds limit of ${kb(FIRST_LOAD_GZIP_LIMIT)}`);
+}
+
+console.log(`Built dist/ (${totalFormatted} icons, ${logosFormatted} logos, ${fieldIcons.length} field icons, ${TRY_ICONS.length} try icons, ${LOGO_WALL_ICONS.length} wall logos).`);

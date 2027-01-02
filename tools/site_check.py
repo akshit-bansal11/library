@@ -29,7 +29,17 @@ PHONE_SMALL_SHOTS = {0, 0.28, 0.48, 0.66, 1}
 VIEWPORTS = (("wide", 1280, 800), ("phone", 390, 844))
 SCHEMES = ("light", "dark")
 SOON_TABS = ("loaders", "numbers", "buttons", "cards")
-OVERFLOW_WIDTHS = ((320, 800), (390, 844), (768, 1024), (1280, 800))
+OVERFLOW_WIDTHS = (
+    (320, 800),
+    (390, 844),
+    (768, 1024),
+    (1024, 768),
+    (1440, 900),
+    (1920, 1080),
+    (2537, 1277),
+    (3840, 2160),
+)
+FULL_WIDTH_VIEWPORTS = (("wide-2537", 2537, 1277), ("wide-1920", 1920, 1080))
 
 EXTRA_TYPES = {
     ".css": "text/css; charset=utf-8",
@@ -343,6 +353,33 @@ def measure_fps(page):
     )
 
 
+def check_full_width_sections(page, label, failures):
+    result = page.evaluate(
+        """() => {
+            const w = window.innerWidth;
+            const minW = w * 0.9;
+            const bad = [];
+            for (const id of ['assets', 'use', 'logos']) {
+                const sec = document.getElementById(id);
+                if (!sec) {
+                    bad.push(`${id}: missing`);
+                    continue;
+                }
+                const wrap = sec.querySelector('.wrap') || sec;
+                const r = wrap.getBoundingClientRect();
+                const cs = getComputedStyle(wrap);
+                const contentW = r.width - parseFloat(cs.paddingLeft || '0') - parseFloat(cs.paddingRight || '0');
+                if (contentW < minW) {
+                    bad.push(`${id}: content width=${contentW.toFixed(1)} < 90% of ${w} (${minW.toFixed(1)})`);
+                }
+            }
+            return bad;
+        }"""
+    )
+    for msg in result:
+        failures.append(f"{label}: {msg}")
+
+
 def check_interactions(page, failures):
     scroll_to_id(page, "assets")
 
@@ -432,6 +469,16 @@ def check_interactions(page, failures):
         and copied_check["hasCurrentColor"]
     ):
         failures.append(f"wide-light: clicking an icon did not copy SVG and show Copied ({copied_check})")
+
+    # Theme toggle updates html[data-theme], aria-pressed, and #code-color.
+    before_color = page.locator("#code-color").text_content()
+    page.locator("#theme-toggle").click()
+    after_theme = page.evaluate(
+        "() => ({ theme: document.documentElement.dataset.theme, pressed: document.getElementById('theme-toggle')?.getAttribute('aria-pressed'), color: document.getElementById('code-color')?.textContent })"
+    )
+    if after_theme["theme"] != "dark" or after_theme["pressed"] != "true" or after_theme["color"] == before_color:
+        failures.append(f"wide-light: theme toggle did not switch to dark ({before_color} -> {after_theme})")
+    page.locator("#theme-toggle").click()
 
 
 def main():
@@ -528,6 +575,30 @@ def main():
                     page.screenshot(path=str(SHOTS / "og.png"))
                 finally:
                     context.close()
+
+                # Full-width checks at 2537x1277 and 1920x1080 + wide-2537-dark screenshots.
+                for fw_name, fw_w, fw_h in FULL_WIDTH_VIEWPORTS:
+                    label = f"{fw_name}-dark"
+                    context, page = open_page(browser, f"{base_url}/", fw_w, fw_h, "dark", failures, label)
+                    try:
+                        check_h1_visible(page, label, failures)
+                        check_full_width_sections(page, label, failures)
+                        if fw_name == "wide-2537":
+                            scroll_scene(page, 0)
+                            check_scene_caps(page, label, 0, False, failures)
+                            page.screenshot(path=str(SHOTS / f"{label}-p000.png"))
+                            scroll_scene(page, 0.28)
+                            check_scene_caps(page, label, 0.28, True, failures)
+                            check_floors_visible(page, label, 0.28, failures)
+                            page.screenshot(path=str(SHOTS / f"{label}-p028.png"))
+                            scroll_to_id(page, "assets")
+                            page.screenshot(path=str(SHOTS / f"{label}-assets.png"))
+                            scroll_to_id(page, "use")
+                            page.screenshot(path=str(SHOTS / f"{label}-use.png"))
+                            scroll_bottom(page)
+                            page.screenshot(path=str(SHOTS / f"{label}-logos.png"))
+                    finally:
+                        context.close()
 
                 # Horizontal overflow checks.
                 for width, height in OVERFLOW_WIDTHS:
