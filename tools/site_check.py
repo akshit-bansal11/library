@@ -8,6 +8,7 @@ import mimetypes
 import re
 import sys
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -166,6 +167,16 @@ def open_page(browser, url, width, height, scheme, failures, label, *, reduced_m
     page.goto(url, wait_until="networkidle")
     page.evaluate("() => document.fonts.ready")
     return context, page
+
+
+def wait_until(page, expression, arg=None, timeout=8000):
+    deadline = time.monotonic() + timeout / 1000
+    while True:
+        if page.evaluate(expression, arg):
+            return True
+        if time.monotonic() >= deadline:
+            return False
+        page.wait_for_timeout(100)
 
 
 def scroll_scene(page, p):
@@ -363,14 +374,12 @@ def check_interactions(page, failures):
     first_ico = page.locator("#try-grid .try-tile .try-ico").first
     before_markup = first_ico.inner_html()
     page.locator('#try-controls label:has(input[name="weight"][value="bold"])').click()
-    try:
-        page.wait_for_function(
-            "(prev) => { const el = document.querySelector('#try-grid .try-tile .try-ico'); return !!el && el.innerHTML !== prev; }",
-            arg=before_markup,
-            polling=100,
-            timeout=8000,
-        )
-    except Exception:
+    if not wait_until(
+        page,
+        "(prev) => { const el = document.querySelector('#try-grid .try-tile .try-ico'); return !!el && el.innerHTML !== prev; }",
+        arg=before_markup,
+        timeout=8000,
+    ):
         failures.append("wide-light: changing Weight to Bold did not change the first icon's markup")
 
     # Clicking an icon shows Copied.
