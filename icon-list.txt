@@ -4,7 +4,6 @@
 # Skipped: one screenshot in own icon folder is a photo of a contact bar, not an icon.
 laptop|Devices|O
 monitor|Devices|O
-monitor-plain|Devices|E:monitor-plain
 displays|Devices|E:displays
 tv|Devices|O
 webcam|Devices|O
