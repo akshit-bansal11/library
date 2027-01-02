@@ -20,8 +20,10 @@ DIST = ROOT / "dist"
 SHOTS = ROOT / "shots"
 VERCEL = ROOT / "vercel.json"
 
-P_VALUES = (0, 0.12, 0.24, 0.44, 0.55, 0.66, 0.78, 0.9, 1)
-OVERLAP_P = {0.24, 0.44, 0.66, 0.78}
+P_VALUES = (0, 0.08, 0.18, 0.28, 0.48, 0.57, 0.66, 0.80, 0.90, 1)
+OVERLAP_P = {0.28, 0.48, 0.66, 0.80}
+FLOOR_P = {0.28, 0.48}
+PHONE_SMALL_P = (0, 0.28, 0.66, 1)
 VIEWPORTS = (("wide", 1280, 800), ("phone", 390, 844))
 SCHEMES = ("light", "dark")
 SOON_TABS = ("loaders", "numbers", "buttons", "cards")
@@ -153,9 +155,11 @@ def open_page(browser, url, width, height, scheme, failures, label, *, reduced_m
     kwargs = {"viewport": {"width": width, "height": height}, "color_scheme": scheme}
     if reduced_motion is not None:
         kwargs["reduced_motion"] = reduced_motion
-    if permissions is not None:
-        kwargs["permissions"] = permissions
     context = browser.new_context(**kwargs)
+    if permissions is not None:
+        parts = urllib.parse.urlsplit(url)
+        origin = f"{parts.scheme}://{parts.netloc}"
+        context.grant_permissions(permissions, origin=origin)
     page = context.new_page()
     attach_errors(page, failures, label)
     page.goto(url, wait_until="networkidle")
@@ -249,6 +253,42 @@ def check_scene_caps(page, label, p, check_overlap, failures):
             failures.append(f"{label} p={p}: {msg}")
 
 
+def check_floors_visible(page, label, p, failures):
+    result = page.evaluate(
+        """() => {
+            const plates = [...document.querySelectorAll('.plate')];
+            const prev = plates.map((el) => el.style.pointerEvents);
+            for (const el of plates) {
+                el.style.pointerEvents = 'auto';
+            }
+            const outside = [];
+            let topmost = 0;
+            try {
+                for (const el of plates) {
+                    const r = el.getBoundingClientRect();
+                    const cx = r.left + r.width / 2;
+                    const cy = r.top + r.height / 2;
+                    if (cx < 0 || cx > window.innerWidth || cy < 0 || cy > window.innerHeight) {
+                        outside.push(el.dataset.style || 'unknown');
+                        continue;
+                    }
+                    const hit = document.elementsFromPoint(cx, cy).find((n) => n.classList && n.classList.contains('plate'));
+                    if (hit === el) topmost++;
+                }
+            } finally {
+                plates.forEach((el, i) => {
+                    el.style.pointerEvents = prev[i];
+                });
+            }
+            return { total: plates.length, outside, topmost };
+        }"""
+    )
+    if result["outside"]:
+        failures.append(f"{label} p={p}: plate centre outside window ({', '.join(result['outside'])})")
+    if result["topmost"] < 14:
+        failures.append(f"{label} p={p}: only {result['topmost']}/{result['total']} plates topmost at their centre (need >= 14)")
+
+
 def check_interactions(page, failures):
     scroll_to_id(page, "assets")
 
@@ -290,6 +330,7 @@ def check_interactions(page, failures):
         failures.append("wide-light: changing Weight to Bold did not change the first icon's markup")
 
     # Clicking an icon shows Copied.
+    page.bring_to_front()
     page.locator("#try-grid .try-tile").first.click()
     try:
         page.wait_for_function(
@@ -302,7 +343,21 @@ def check_interactions(page, failures):
             timeout=1500,
         )
     except Exception:
-        failures.append("wide-light: clicking an icon did not show Copied")
+        diag = page.evaluate(
+            """() => {
+                const tile = document.querySelector('#try-grid .try-tile');
+                const fb = tile && tile.querySelector('.try-fb');
+                const err = document.getElementById('try-error');
+                return {
+                    classes: tile ? [...tile.classList] : null,
+                    fbText: fb ? fb.textContent.trim() : null,
+                    fbOpacity: fb ? getComputedStyle(fb).opacity : null,
+                    message: err ? err.textContent.trim() : null,
+                    hasFocus: document.hasFocus(),
+                };
+            }"""
+        )
+        failures.append(f"wide-light: clicking an icon did not show Copied ({diag})")
 
 
 def main():
@@ -334,7 +389,9 @@ def main():
                             check_h1_visible(page, label, failures)
                             for p in P_VALUES:
                                 scroll_scene(page, p)
-                                check_scene_caps(page, label, p, vp_name == "wide" and p in OVERLAP_P, failures)
+                                check_scene_caps(page, label, p, p in OVERLAP_P, failures)
+                                if p in FLOOR_P:
+                                    check_floors_visible(page, label, p, failures)
                                 page.screenshot(path=str(SHOTS / f"{label}-p{int(round(p * 100)):03d}.png"))
 
                             scroll_to_id(page, "assets")
@@ -348,6 +405,17 @@ def main():
                                 check_interactions(page, failures)
                         finally:
                             context.close()
+
+                # phone-small (320x568, light).
+                context, page = open_page(browser, f"{base_url}/", 320, 568, "light", failures, "phone-small-light")
+                try:
+                    check_h1_visible(page, "phone-small-light", failures)
+                    for p in PHONE_SMALL_P:
+                        scroll_scene(page, p)
+                        check_scene_caps(page, "phone-small-light", p, False, failures)
+                        page.screenshot(path=str(SHOTS / f"phone-small-light-p{int(round(p * 100)):03d}.png"))
+                finally:
+                    context.close()
 
                 # Reduced motion full page shots.
                 for vp_name, width, height, scheme in (("wide", 1280, 800, "light"), ("phone", 390, 844, "dark")):
@@ -370,10 +438,10 @@ def main():
                 finally:
                     context.close()
 
-                # og.png at 1200x630 light, p = 0.3.
+                # og.png at 1200x630 light, p = 0.28.
                 context, page = open_page(browser, f"{base_url}/", 1200, 630, "light", failures, "og")
                 try:
-                    scroll_scene(page, 0.3)
+                    scroll_scene(page, 0.28)
                     page.screenshot(path=str(SHOTS / "og.png"))
                 finally:
                     context.close()

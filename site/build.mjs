@@ -135,8 +135,8 @@ for (const raw of FIELD_RAW) {
   fieldIcons.push(name);
 }
 
-// 3. Build {{SYMBOLS}} (camera + every unique field icon)
-const symbolNames = [...new Set(['camera', ...fieldIcons])];
+// 3. Build {{SYMBOLS}} (camera + arrow-down + every unique field icon)
+const symbolNames = [...new Set(['camera', 'arrow-down', ...fieldIcons])];
 const symbolsMarkup = `<svg class="sr-defs" aria-hidden="true" focusable="false">${symbolNames
   .map(name => toSymbol(name, readIconSvg(name, 'line-rounded-normal')))
   .join('')}</svg>`;
@@ -217,8 +217,7 @@ const platesMarkup = WEIGHTS.flatMap((w, r) =>
     const style = `${w}-${co}-${t}`;
     const stackIdx = nonHeroStack[i];
     const isHero = style === 'line-rounded-normal';
-    const isBase = stackIdx === 0;
-    const cls = ['plate', isHero ? 'is-hero' : '', isBase ? 'is-base' : ''].filter(Boolean).join(' ');
+    const cls = isHero ? 'plate is-hero' : 'plate';
     const svg = toInlineSvg(readIconSvg('camera', style), `camera-${style}.svg`);
     return `<div class="${cls}" data-r="${r}" data-c="${c}" data-stack="${stackIdx}" data-style="${style}">${svg}</div>`;
   }),

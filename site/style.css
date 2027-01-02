@@ -54,7 +54,9 @@
 
   --hit: 44px;
   --header-h: 64px;
-  --max-w: 1180px;
+  --content-w: 1160px;
+  --gutter: var(--s5);
+  --max-w: calc(var(--content-w) + var(--gutter) * 2);
   --tile: 104px;
   --field-gap: 16px;
   --plate-sz: 104px;
@@ -232,12 +234,12 @@ input {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 var(--s5);
+  padding-inline: var(--gutter);
 }
 
 @media (max-width: 600px) {
-  .wrap {
-    padding: 0 var(--s4);
+  :root {
+    --gutter: var(--s4);
   }
 }
 
@@ -297,7 +299,7 @@ input {
   right: 0;
   z-index: 40;
   height: var(--header-h);
-  padding: 0 var(--s5);
+  padding-inline: max(var(--gutter), calc((100% - var(--content-w)) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -351,7 +353,6 @@ input {
 
 @media (max-width: 480px) {
   .site-head {
-    padding: 0 var(--s3);
     gap: var(--s2);
   }
   .wordmark {
@@ -382,19 +383,21 @@ input {
   -webkit-mask-image: radial-gradient(
     ellipse 1040px 700px at 1140px 780px,
     #000 0%,
-    #000 24%,
-    rgb(0 0 0 / 0.78) 46%,
-    rgb(0 0 0 / 0.36) 68%,
-    rgb(0 0 0 / 0.1) 86%,
+    #000 58%,
+    rgb(0 0 0 / 0.86) 68%,
+    rgb(0 0 0 / 0.56) 78%,
+    rgb(0 0 0 / 0.24) 88%,
+    rgb(0 0 0 / 0.06) 95%,
     transparent 100%
   );
   mask-image: radial-gradient(
     ellipse 1040px 700px at 1140px 780px,
     #000 0%,
-    #000 24%,
-    rgb(0 0 0 / 0.78) 46%,
-    rgb(0 0 0 / 0.36) 68%,
-    rgb(0 0 0 / 0.1) 86%,
+    #000 58%,
+    rgb(0 0 0 / 0.86) 68%,
+    rgb(0 0 0 / 0.56) 78%,
+    rgb(0 0 0 / 0.24) 88%,
+    rgb(0 0 0 / 0.06) 95%,
     transparent 100%
   );
 }
@@ -405,7 +408,7 @@ input {
   border-radius: var(--r-tile);
   background: var(--surface);
   border: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--ink);
   display: grid;
   place-items: center;
 }
@@ -422,16 +425,27 @@ input {
   color: var(--on-marker);
 }
 
+html.live .tile.cam {
+  background: transparent;
+  border: 1.5px dashed var(--border);
+  color: transparent;
+}
+
+html.live .tile.cam svg {
+  visibility: hidden;
+}
+
 .plate {
   width: var(--plate-sz);
   height: var(--plate-sz);
   border-radius: var(--r-tile);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--border) 35%, transparent);
   color: var(--ink);
   display: grid;
   place-items: center;
   backface-visibility: visible;
+  box-shadow: 0 3px 0 var(--raised);
 }
 
 .plate svg {
@@ -446,8 +460,13 @@ input {
   color: var(--on-marker);
 }
 
-.plate.is-base {
-  box-shadow: var(--shadow-soft);
+.deck.has-shadow .plate {
+  box-shadow: 0 3px 0 var(--raised), var(--shadow-soft);
+}
+
+.veil,
+.scroll-hint {
+  display: none;
 }
 
 .cap-4-box {
@@ -472,7 +491,7 @@ input {
 
 /* Live mode (scroll-driven 3D stage) */
 html.live .scene {
-  height: 520vh;
+  height: 560vh;
   position: relative;
 }
 
@@ -524,6 +543,53 @@ html.live .scene.in-view .plate {
   will-change: transform;
 }
 
+html.live .veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    var(--ground) 0%,
+    var(--ground) 47%,
+    color-mix(in srgb, var(--ground) 86%, transparent) 51%,
+    color-mix(in srgb, var(--ground) 56%, transparent) 55%,
+    color-mix(in srgb, var(--ground) 28%, transparent) 58%,
+    color-mix(in srgb, var(--ground) 9%, transparent) 60.5%,
+    transparent 62%
+  );
+}
+
+html.live .scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s4);
+  translate: -50% 0;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--hit);
+  padding: 0 var(--s3);
+  border-radius: var(--r-pill);
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--reveal) var(--ease-out);
+}
+
+html.live .scroll-hint:hover {
+  color: var(--ink);
+}
+
+html.live .scroll-hint svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
 html.live .cap {
   position: absolute;
   z-index: 5;
@@ -536,7 +602,7 @@ html.live .cap {
 }
 
 html.live .cap-1 {
-  left: clamp(var(--s4), 5vw, var(--s8));
+  left: max(var(--gutter), calc((100% - var(--content-w)) / 2));
   top: calc(var(--header-h) + clamp(var(--s4), 6vh, var(--s7)));
   width: min(62vw, 760px);
 }
@@ -547,7 +613,7 @@ html.live .cap-1 .actions {
 
 html.live .cap-2,
 html.live .cap-3 {
-  left: clamp(var(--s4), 5vw, var(--s8));
+  left: max(var(--gutter), calc((100% - var(--content-w)) / 2));
   top: 50%;
   width: min(40vw, 440px);
   translate: 0 -50%;
@@ -561,17 +627,30 @@ html.live .cap-4 {
 }
 
 @media (max-width: 819px) {
+  html.live .veil {
+    background: linear-gradient(
+      to bottom,
+      var(--ground) 0%,
+      var(--ground) 38%,
+      color-mix(in srgb, var(--ground) 92%, transparent) 40%,
+      color-mix(in srgb, var(--ground) 72%, transparent) 42%,
+      color-mix(in srgb, var(--ground) 44%, transparent) 43.5%,
+      color-mix(in srgb, var(--ground) 16%, transparent) 45%,
+      transparent 46%
+    );
+  }
+
   html.live .cap-1 {
-    left: var(--s4);
-    right: var(--s4);
+    left: var(--gutter);
+    right: var(--gutter);
     top: calc(var(--header-h) + var(--s4));
     width: auto;
   }
 
   html.live .cap-2,
   html.live .cap-3 {
-    left: var(--s4);
-    right: var(--s4);
+    left: var(--gutter);
+    right: var(--gutter);
     top: calc(var(--header-h) + var(--s5));
     width: auto;
     translate: 0 0;
@@ -602,7 +681,7 @@ html:not(.live) .cap {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 var(--s5);
+  padding-inline: var(--gutter);
   display: flex;
   flex-direction: column;
   gap: var(--s4);
@@ -685,9 +764,6 @@ html:not(.live) .cap-4-box {
 }
 
 @media (max-width: 600px) {
-  html:not(.live) .cap {
-    padding: 0 var(--s4);
-  }
   html:not(.live) .cap-4-box {
     padding: var(--s5);
   }
@@ -705,6 +781,16 @@ html:not(.live) .cap-4-box {
 @media (max-width: 600px) {
   .band {
     padding: var(--s8) 0;
+  }
+}
+
+.assets {
+  padding: 128px 0;
+}
+
+@media (max-width: 819px) {
+  .assets {
+    padding: 80px 0;
   }
 }
 

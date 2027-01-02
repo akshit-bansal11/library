@@ -3,18 +3,31 @@ const head = document.getElementById('site-head');
 const scene = document.getElementById('scene');
 const field = document.getElementById('field');
 const deck = document.getElementById('deck');
-const plates = [...deck.querySelectorAll('.plate')].map(el => ({
-  el,
-  r: Number(el.dataset.r),
-  c: Number(el.dataset.c),
-  stack: Number(el.dataset.stack),
-}));
+const veil = document.getElementById('veil');
+const scrollHint = document.getElementById('scroll-hint');
+const FLOOR_ORDER = ['line', 'thin', 'bold', 'solid'];
+const FLOOR_Z = 170;
+const plates = [...deck.querySelectorAll('.plate')].map(el => {
+  const [w, co, t] = el.dataset.style.split('-');
+  const floorIndex = FLOOR_ORDER.indexOf(w);
+  return {
+    el,
+    r: Number(el.dataset.r),
+    c: Number(el.dataset.c),
+    stack: Number(el.dataset.stack),
+    floor: {
+      x: co === 'rounded' ? -58 : 58,
+      y: t === 'normal' ? 58 : -58,
+      z: (1.5 - floorIndex) * FLOOR_Z,
+    },
+  };
+});
 
 const caps = [
-  { el: document.getElementById('cap-1'), inStart: -1, inEnd: -1, outStart: 0.1, outEnd: 0.14 },
-  { el: document.getElementById('cap-2'), inStart: 0.22, inEnd: 0.26, outStart: 0.42, outEnd: 0.46 },
-  { el: document.getElementById('cap-3'), inStart: 0.62, inEnd: 0.66, outStart: 0.76, outEnd: 0.8 },
-  { el: document.getElementById('cap-4'), inStart: 0.92, inEnd: 0.96, outStart: 2, outEnd: 2 },
+  { el: document.getElementById('cap-1'), inStart: -1, inEnd: -1, outStart: 0.12, outEnd: 0.17 },
+  { el: document.getElementById('cap-2'), inStart: 0.21, inEnd: 0.26, outStart: 0.48, outEnd: 0.53 },
+  { el: document.getElementById('cap-3'), inStart: 0.6, inEnd: 0.65, outStart: 0.8, outEnd: 0.85 },
+  { el: document.getElementById('cap-4'), inStart: 0.93, inEnd: 0.97, outStart: 2, outEnd: 2 },
 ];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,6 +57,7 @@ let sceneTop = 0;
 let sceneScroll = 1;
 let stageW = 1280;
 let stageH = 720;
+let cap3Bottom = 0;
 let targetP = 0;
 let currentP = 0;
 let rafId = 0;
@@ -54,11 +68,15 @@ function canRunLive() {
   return !reducedMotion.matches && window.innerHeight >= 480;
 }
 
-function getKeys(w, h) {
+function getKeys(w, h, cap3End = 0) {
   const narrow = w < 820;
   const k = narrow ? clamp(0.5, w / 820, 1) : 1;
+  const kPrime = k * 1.25;
+  const floorScale = narrow ? Math.min(0.86 * kPrime, (0.5 * h) / 700) : 0.86;
   const gridPitch = 124;
-  const gridFit = narrow ? Math.min(k, (w - 32) / (3 * gridPitch + 104)) : 1;
+  const gridSize = 3 * gridPitch + 104;
+  const gridFit = narrow ? Math.min((w - 40) / gridSize, (0.52 * h) / gridSize) : 1;
+  const gridY = narrow ? cap3End / 2 : 0;
 
   const keys = narrow
     ? [
@@ -66,91 +84,91 @@ function getKeys(w, h) {
           p: 0,
           field: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 0, s: k, o: 1 },
           deck: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 0, s: k, o: 1 },
-          spread: 0,
-          grid: 0,
+          w: { stack: 1, floors: 0, grid: 0 },
         },
         {
-          p: 0.24,
-          field: { rx: 72, rz: -32, x: 0, y: 0.22 * h, z: -420 * k, s: k, o: 0.28 },
-          deck: { rx: 58, rz: -38, x: 0, y: 0.22 * h, z: 0, s: 1.5 * k, o: 1 },
-          spread: 1,
-          grid: 0,
+          p: 0.1,
+          field: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 0, s: k, o: 1 },
+          deck: { rx: 58, rz: -32, x: 0, y: 0.26 * h, z: 90, s: k, o: 1 },
+          w: { stack: 1, floors: 0, grid: 0 },
         },
         {
-          p: 0.44,
-          field: { rx: 72, rz: -32, x: 0, y: 0.22 * h, z: -420 * k, s: k, o: 0.18 },
-          deck: { rx: 58, rz: -24, x: 0, y: 0.22 * h, z: 0, s: 1.5 * k, o: 1 },
-          spread: 1,
-          grid: 0,
+          p: 0.28,
+          field: { rx: 72, rz: -32, x: 0, y: 0.22 * h, z: -420 * k, s: k, o: 0.25 },
+          deck: { rx: 62, rz: -38, x: 0, y: 0.2 * h, z: 0, s: floorScale, o: 1 },
+          w: { stack: 0, floors: 1, grid: 0 },
+        },
+        {
+          p: 0.48,
+          field: { rx: 72, rz: -32, x: 0, y: 0.22 * h, z: -420 * k, s: k, o: 0.15 },
+          deck: { rx: 62, rz: -20, x: 0, y: 0.2 * h, z: 0, s: floorScale, o: 1 },
+          w: { stack: 0, floors: 1, grid: 0 },
         },
         {
           p: 0.66,
           field: { rx: 72, rz: -32, x: 0, y: 0.2 * h, z: -420 * k, s: k, o: 0 },
-          deck: { rx: 0, rz: 0, x: 0, y: 0.2 * h, z: 0, s: gridFit, o: 1 },
-          spread: 0,
-          grid: 1,
+          deck: { rx: 0, rz: 0, x: 0, y: gridY, z: 0, s: gridFit, o: 1 },
+          w: { stack: 0, floors: 0, grid: 1 },
         },
         {
-          p: 0.78,
+          p: 0.8,
           field: { rx: 72, rz: -32, x: 0, y: 0.2 * h, z: -420 * k, s: k, o: 0 },
-          deck: { rx: 0, rz: 0, x: 0, y: 0.2 * h, z: 0, s: gridFit, o: 1 },
-          spread: 0,
-          grid: 1,
+          deck: { rx: 0, rz: 0, x: 0, y: gridY, z: 0, s: gridFit, o: 1 },
+          w: { stack: 0, floors: 0, grid: 1 },
         },
         {
           p: 1,
           field: { rx: 0, rz: 0, x: 0, y: 0, z: -160 * k, s: k, o: 1 },
           deck: { rx: 0, rz: 0, x: 0, y: 0, z: -160 * k, s: k, o: 1 },
-          spread: 0,
-          grid: 0,
+          w: { stack: 1, floors: 0, grid: 0 },
         },
       ]
     : [
         {
           p: 0,
-          field: { rx: 58, rz: -32, x: 0.16 * w, y: 0.16 * h, z: 0, s: 1, o: 1 },
-          deck: { rx: 58, rz: -32, x: 0.16 * w, y: 0.16 * h, z: 0, s: 1, o: 1 },
-          spread: 0,
-          grid: 0,
+          field: { rx: 58, rz: -32, x: 0.24 * w, y: 0.2 * h, z: 0, s: 1, o: 1 },
+          deck: { rx: 58, rz: -32, x: 0.24 * w, y: 0.2 * h, z: 0, s: 1, o: 1 },
+          w: { stack: 1, floors: 0, grid: 0 },
         },
         {
-          p: 0.24,
-          field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0.28 },
-          deck: { rx: 58, rz: -38, x: 0.18 * w, y: 0.1 * h, z: 0, s: 1.5, o: 1 },
-          spread: 1,
-          grid: 0,
+          p: 0.1,
+          field: { rx: 58, rz: -32, x: 0.24 * w, y: 0.2 * h, z: 0, s: 1, o: 1 },
+          deck: { rx: 58, rz: -32, x: 0.24 * w, y: 0.2 * h, z: 90, s: 1, o: 1 },
+          w: { stack: 1, floors: 0, grid: 0 },
         },
         {
-          p: 0.44,
-          field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0.18 },
-          deck: { rx: 58, rz: -24, x: 0.18 * w, y: 0.1 * h, z: 0, s: 1.5, o: 1 },
-          spread: 1,
-          grid: 0,
+          p: 0.28,
+          field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0.25 },
+          deck: { rx: 62, rz: -38, x: 0.21 * w, y: 0, z: 0, s: 0.86, o: 1 },
+          w: { stack: 0, floors: 1, grid: 0 },
+        },
+        {
+          p: 0.48,
+          field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0.15 },
+          deck: { rx: 62, rz: -20, x: 0.21 * w, y: 0, z: 0, s: 0.86, o: 1 },
+          w: { stack: 0, floors: 1, grid: 0 },
         },
         {
           p: 0.66,
           field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0 },
           deck: { rx: 0, rz: 0, x: 0.18 * w, y: 0, z: 0, s: 1, o: 1 },
-          spread: 0,
-          grid: 1,
+          w: { stack: 0, floors: 0, grid: 1 },
         },
         {
-          p: 0.78,
+          p: 0.8,
           field: { rx: 72, rz: -32, x: 0.16 * w, y: 0.42 * h, z: -420, s: 1, o: 0 },
           deck: { rx: 0, rz: 0, x: 0.18 * w, y: 0, z: 0, s: 1, o: 1 },
-          spread: 0,
-          grid: 1,
+          w: { stack: 0, floors: 0, grid: 1 },
         },
         {
           p: 1,
           field: { rx: 0, rz: 0, x: 0, y: 0, z: -160, s: 1, o: 1 },
           deck: { rx: 0, rz: 0, x: 0, y: 0, z: -160, s: 1, o: 1 },
-          spread: 0,
-          grid: 0,
+          w: { stack: 1, floors: 0, grid: 0 },
         },
       ];
 
-  return { keys, spreadStep: 24, gridPitch };
+  return { keys, gridPitch };
 }
 
 let sceneModel = getKeys(stageW, stageH);
@@ -173,7 +191,7 @@ function writePose(el, pose) {
 }
 
 function applyProgress(p) {
-  const { keys, spreadStep, gridPitch } = sceneModel;
+  const { keys, gridPitch } = sceneModel;
   let k0 = keys[0];
   let k1 = keys[keys.length - 1];
 
@@ -191,21 +209,25 @@ function applyProgress(p) {
   writePose(field, samplePose(k0.field, k1.field, t));
   writePose(deck, samplePose(k0.deck, k1.deck, t));
 
-  const spread = lerp(k0.spread, k1.spread, t);
-  const gridMix = lerp(k0.grid, k1.grid, t);
+  const wStack = lerp(k0.w.stack, k1.w.stack, t);
+  const wFloors = lerp(k0.w.floors, k1.w.floors, t);
+  const wGrid = lerp(k0.w.grid, k1.w.grid, t);
+
+  deck.classList.toggle('has-shadow', wGrid < 0.02);
 
   for (const plate of plates) {
-    const stackZ = lerp(plate.stack * 0.2, (plate.stack - 7.5) * spreadStep, spread);
+    const stackZ = plate.stack * 0.2;
     const gx = (plate.c - 1.5) * gridPitch;
     const gy = (plate.r - 1.5) * gridPitch;
-    const px = gx * gridMix;
-    const py = gy * gridMix;
-    const pz = lerp(stackZ, 0, gridMix);
+    const px = plate.floor.x * wFloors + gx * wGrid;
+    const py = plate.floor.y * wFloors + gy * wGrid;
+    const pz = stackZ * wStack + plate.floor.z * wFloors;
     plate.el.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, ${pz.toFixed(2)}px)`;
     plate.el.style.zIndex = String(plate.stack);
   }
 
-  for (const cap of caps) {
+  for (let i = 0; i < caps.length; i++) {
+    const cap = caps[i];
     let opacity = 1;
     let y = 0;
 
@@ -230,6 +252,18 @@ function applyProgress(p) {
     cap.el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
     cap.el.style.visibility = visible ? 'visible' : 'hidden';
     cap.el.style.pointerEvents = visible ? 'auto' : 'none';
+
+    if (i === 0) {
+      if (veil) {
+        veil.style.opacity = opacity.toFixed(3);
+        veil.style.visibility = visible ? 'visible' : 'hidden';
+      }
+      if (scrollHint) {
+        scrollHint.style.opacity = opacity.toFixed(3);
+        scrollHint.style.visibility = visible ? 'visible' : 'hidden';
+        scrollHint.style.pointerEvents = visible ? 'auto' : 'none';
+      }
+    }
   }
 }
 
@@ -238,6 +272,16 @@ function clearInlineSceneStyles() {
   field.style.opacity = '';
   deck.style.transform = '';
   deck.style.opacity = '';
+  deck.classList.remove('has-shadow');
+  if (veil) {
+    veil.style.opacity = '';
+    veil.style.visibility = '';
+  }
+  if (scrollHint) {
+    scrollHint.style.opacity = '';
+    scrollHint.style.visibility = '';
+    scrollHint.style.pointerEvents = '';
+  }
   for (const plate of plates) {
     plate.el.style.transform = '';
     plate.el.style.zIndex = '';
@@ -256,7 +300,9 @@ function measureScene() {
   const rect = scene.getBoundingClientRect();
   sceneTop = rect.top + window.scrollY;
   sceneScroll = Math.max(1, scene.offsetHeight - stageH);
-  sceneModel = getKeys(stageW, stageH);
+  const cap3El = caps[2].el;
+  cap3Bottom = cap3El ? cap3El.offsetTop + cap3El.offsetHeight : 0;
+  sceneModel = getKeys(stageW, stageH, cap3Bottom);
   targetP = clamp(0, (window.scrollY - sceneTop) / sceneScroll, 1);
 }
 
