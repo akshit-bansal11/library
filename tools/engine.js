@@ -290,6 +290,14 @@ function spaceEnd(subs, s) {
   }
   if (best !== null) cutAt(s, s.at[best][0], s.at[best][1], s.pts[best]);
 }
+/* True when moving the end to q would turn a straight last piece by more than 3 degrees. */
+function tilts(s, q) {
+  const g = s.segs[s.segs.length - 1];
+  if (g.p.length !== 2 || g.k === 'A') return false;
+  const u = headingOf(s), v = [q[0] - g.p[0][0], q[1] - g.p[0][1]], l = Math.hypot(v[0], v[1]);
+  return l < .05 || Math.abs(cross(u, v)) / l > .052 || u[0] * v[0] + u[1] * v[1] < 0;
+}
+
 function mendEnd(subs, s, max) {
   const E = endOf(s), near = nearestLine(subs, s);
   if (near.d <= .02) return;
@@ -319,6 +327,8 @@ function mendEnd(subs, s, max) {
     const t = meet(E, far, o.pts[j - 1], o.pts[j]);
     if (t !== null && (along === null || t < along)) along = t;
   }
+  /* a straight line keeps its direction: it is not pulled aside to reach a line next to it */
+  if (along === null && near.d > .3 && tilts(s, near.p)) return;
   moveEnd(s, along === null ? near.p : mix(E, far, along));
 }
 /* Two open ends close to each other that are meant to be one point get the same point. */
@@ -479,7 +489,7 @@ function svg(ic, weight, corner, tone, size = 24, colours = null) {
       const colour = p.lit && !solid && duo && accent ? accent : paint(t);
       const filled = d => `<path d="${d}" fill="${colour}" fill-rule="evenodd"/>`;
       const stroked = (d, width) => `<path d="${d}" stroke="${colour}"${width ? ` stroke-width="${width}"` : ''}/>`;
-      if (p.fill) layers[t].push(solid ? fillSolid(geo(p.fill), colour, id) : filled(geo(p.fill)));
+      if (p.fill && geo(p.fill)) layers[t].push(solid ? fillSolid(geo(p.fill), colour, id) : filled(geo(p.fill)));
       if (solid) {
         if (!p.solid) continue;
         let d = geo(p.solid);

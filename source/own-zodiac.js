@@ -139,14 +139,14 @@
   }
   {
     /* jug lying on its side pouring right: round belly, neck to rim, two falling wavy lines; bold keeps belly open, rim as one bar, first water line only */
-    const jug = 'M12.117 6H15L15.5 4.5V12.5L15 11H12.117A5.25 5.25 0 1 1 12.117 6Z';
+    const jug = 'M12.117 6H14.5V4.5H16.5V12.5H14.5V11H12.117A5.25 5.25 0 1 1 12.117 6Z';
     const jugOpen = 'M15.5 6H12.117A5.25 5.25 0 1 0 12.117 11H15.5';
     const rim = 'M15.5 4.5V12.5';
     const water1 = 'M19 8.5C21.25 9.5 21.5 11.75 20.5 14C19.5 16.25 19.5 19 20.5 21.5';
     const water2 = 'M15.5 16Q17.5 17.375 15.5 18.75Q13.5 20.125 15.5 21.5';
     fig('aquarius-water-bearer', 'water, bearer, aquarius, jug, pour, zodiac, figure, astrology', [
-      { line: (s, b) => b ? jugOpen : jug, body: jug, solid: jug },
-      { line: (s, b) => b ? rim : '', style: 'line', free: true },
+      { line: jugOpen, body: jug, solid: jug },
+      { line: rim, style: 'line', free: true },
       S((s, b) => b ? water1 : water1 + water2, 1.500)
     ]);
   }
