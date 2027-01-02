@@ -1017,7 +1017,7 @@ html:not(.live) .cap-4-box {
 
 @media (max-width: 760px) {
   .soon-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
 }
@@ -1278,7 +1278,7 @@ html:not(.live) .cap-4-box {
 
 @media (max-width: 820px) {
   .use-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s6);
   }
 }

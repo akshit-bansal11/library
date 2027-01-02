@@ -1,0 +1,407 @@
+"""Pictures and checks of the built website in dist/. Never committed. Needs Chrome.
+
+Usage: python tools/site_check.py
+"""
+import http.server
+import json
+import mimetypes
+import re
+import sys
+import threading
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+SHOTS = ROOT / "shots"
+VERCEL = ROOT / "vercel.json"
+
+P_VALUES = (0, 0.12, 0.24, 0.44, 0.55, 0.66, 0.78, 0.9, 1)
+OVERLAP_P = {0.24, 0.44, 0.66, 0.78}
+VIEWPORTS = (("wide", 1280, 800), ("phone", 390, 844))
+SCHEMES = ("light", "dark")
+SOON_TABS = ("loaders", "numbers", "buttons", "cards")
+OVERFLOW_WIDTHS = ((320, 800), (390, 844), (768, 1024), (1280, 800))
+
+EXTRA_TYPES = {
+    ".css": "text/css; charset=utf-8",
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".mjs": "text/javascript; charset=utf-8",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+    ".txt": "text/plain; charset=utf-8",
+    ".woff2": "font/woff2",
+    ".xml": "application/xml; charset=utf-8",
+}
+
+
+def load_header_rules():
+    data = json.loads(VERCEL.read_text(encoding="utf-8"))
+    return [
+        (re.compile(f"^(?:{rule['source']})$"), rule.get("headers", []))
+        for rule in data.get("headers", [])
+    ]
+
+
+def headers_for(path, rules):
+    merged = {}
+    for pattern, entries in rules:
+        if pattern.match(path):
+            for entry in entries:
+                merged[entry["key"].lower()] = (entry["key"], entry["value"])
+    return list(merged.values())
+
+
+def make_handler(header_rules):
+    dist_root = DIST.resolve()
+
+    class DistHandler(http.server.BaseHTTPRequestHandler):
+        def _resolve(self, raw_path):
+            path = urllib.parse.unquote(urllib.parse.urlsplit(raw_path).path)
+            if path in ("", "/"):
+                return 200, DIST / "index.html", "/"
+            if path in ("/icons", "/icons/"):
+                return 200, DIST / "icons" / "index.html", path
+
+            rel = path.lstrip("/")
+            candidate = (DIST / rel).resolve()
+            if candidate.is_relative_to(dist_root):
+                if candidate.is_file():
+                    return 200, candidate, path
+                index_file = candidate / "index.html"
+                if candidate.is_dir() and index_file.is_file():
+                    return 200, index_file, path
+                html_alt = (DIST / f"{rel}.html").resolve()
+                if html_alt.is_relative_to(dist_root) and html_alt.is_file():
+                    return 200, html_alt, path
+
+            return 404, DIST / "404.html", path
+
+        def _serve(self, send_body):
+            status, target, req_path = self._resolve(self.path)
+            if not target.is_file():
+                status = 404
+                data = b""
+                ctype = "text/plain; charset=utf-8"
+            else:
+                data = target.read_bytes()
+                ctype = (
+                    EXTRA_TYPES.get(target.suffix.lower())
+                    or mimetypes.guess_type(target.name)[0]
+                    or "application/octet-stream"
+                )
+
+            self.send_response(status)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            for key, value in headers_for(req_path, header_rules):
+                self.send_header(key, value)
+            self.end_headers()
+            if send_body and data:
+                try:
+                    self.wfile.write(data)
+                except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+                    pass
+
+        def do_GET(self):
+            self._serve(send_body=True)
+
+        def do_HEAD(self):
+            self._serve(send_body=False)
+
+        def log_message(self, format, *args):
+            pass
+
+    return DistHandler
+
+
+def start_server():
+    rules = load_header_rules()
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), make_handler(rules))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, f"http://127.0.0.1:{server.server_port}"
+
+
+def attach_errors(page, failures, label):
+    page.on(
+        "console",
+        lambda msg: failures.append(f"{label}: console {msg.type}: {msg.text}")
+        if msg.type == "error"
+        else None,
+    )
+    page.on("pageerror", lambda err: failures.append(f"{label}: pageerror: {err}"))
+    page.on(
+        "requestfailed",
+        lambda req: failures.append(f"{label}: failed request: {req.url} ({req.failure})"),
+    )
+    page.on(
+        "response",
+        lambda res: failures.append(f"{label}: HTTP {res.status}: {res.url}")
+        if res.status >= 400
+        else None,
+    )
+
+
+def open_page(browser, url, width, height, scheme, failures, label, *, reduced_motion=None, permissions=None):
+    kwargs = {"viewport": {"width": width, "height": height}, "color_scheme": scheme}
+    if reduced_motion is not None:
+        kwargs["reduced_motion"] = reduced_motion
+    if permissions is not None:
+        kwargs["permissions"] = permissions
+    context = browser.new_context(**kwargs)
+    page = context.new_page()
+    attach_errors(page, failures, label)
+    page.goto(url, wait_until="networkidle")
+    page.evaluate("() => document.fonts.ready")
+    return context, page
+
+
+def scroll_scene(page, p):
+    page.evaluate(
+        "p => { const s = document.getElementById('scene'); "
+        "window.scrollTo({ top: s.offsetTop + p * (s.offsetHeight - window.innerHeight), behavior: 'instant' }); }",
+        p,
+    )
+    page.wait_for_timeout(1200)
+
+
+def scroll_to_id(page, el_id):
+    page.evaluate(
+        "id => { document.getElementById(id).scrollIntoView({ behavior: 'instant', block: 'start' }); }",
+        el_id,
+    )
+    page.wait_for_timeout(300)
+
+
+def scroll_bottom(page):
+    page.evaluate(
+        "() => { window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: 'instant' }); }"
+    )
+    page.wait_for_timeout(300)
+
+
+def check_h1_visible(page, label, failures):
+    visible = page.evaluate(
+        """() => {
+            const h1 = document.querySelector('h1');
+            if (!h1) return false;
+            const r = h1.getBoundingClientRect();
+            const cs = getComputedStyle(h1);
+            if (r.width <= 0 || r.height <= 0) return false;
+            if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) <= 0.5) return false;
+            let el = h1.parentElement;
+            while (el) {
+                const pcs = getComputedStyle(el);
+                if (pcs.visibility === 'hidden' || pcs.display === 'none' || parseFloat(pcs.opacity) <= 0.5) return false;
+                el = el.parentElement;
+            }
+            return true;
+        }"""
+    )
+    if not visible:
+        failures.append(f"{label}: h1 is not visible at load")
+
+
+def check_scene_caps(page, label, p, check_overlap, failures):
+    result = page.evaluate(
+        """(checkOverlap) => {
+            const isShown = (el) => {
+                const r = el.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0.01;
+            };
+            const visibleCaps = [...document.querySelectorAll('.cap')].filter(isShown);
+            const overlaps = [];
+            const live = document.documentElement.classList.contains('live');
+            if (checkOverlap && live) {
+                const plates = [...document.querySelectorAll('.plate')];
+                for (const cap of visibleCaps) {
+                    const cr = cap.getBoundingClientRect();
+                    for (const plate of plates) {
+                        const pr = plate.getBoundingClientRect();
+                        if (cr.left < pr.right && cr.right > pr.left && cr.top < pr.bottom && cr.bottom > pr.top) {
+                            overlaps.push(`${cap.id} overlaps plate ${plate.dataset.style || ''}`.trim());
+                        }
+                    }
+                }
+            }
+            return {
+                live,
+                visible: visibleCaps.map((el) => el.id || el.className),
+                overlaps,
+            };
+        }""",
+        check_overlap,
+    )
+    if len(result["visible"]) > 1:
+        failures.append(f"{label} p={p}: more than one .cap visible ({', '.join(result['visible'])})")
+    if check_overlap:
+        if not result["live"]:
+            failures.append(f"{label} p={p}: scene is not in live mode")
+        for msg in result["overlaps"]:
+            failures.append(f"{label} p={p}: {msg}")
+
+
+def check_interactions(page, failures):
+    scroll_to_id(page, "assets")
+
+    for tab_id in SOON_TABS:
+        page.locator(f"#tab-{tab_id}").click()
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(SHOTS / f"wide-light-tab-{tab_id}.png"))
+
+    page.locator("#tab-icons").click()
+    page.wait_for_timeout(150)
+
+    # Arrow keys move between tabs.
+    page.locator("#tab-icons").focus()
+    page.keyboard.press("ArrowRight")
+    after_right = page.evaluate(
+        "() => ({ active: document.activeElement?.id, selected: document.querySelector('[role=\"tab\"][aria-selected=\"true\"]')?.id, panelHidden: document.getElementById('panel-loaders')?.hidden })"
+    )
+    if after_right["selected"] != "tab-loaders" or after_right["active"] != "tab-loaders" or after_right["panelHidden"]:
+        failures.append(f"wide-light: ArrowRight did not move from tab-icons to tab-loaders ({after_right})")
+
+    page.keyboard.press("ArrowLeft")
+    after_left = page.evaluate(
+        "() => ({ active: document.activeElement?.id, selected: document.querySelector('[role=\"tab\"][aria-selected=\"true\"]')?.id, panelHidden: document.getElementById('panel-icons')?.hidden })"
+    )
+    if after_left["selected"] != "tab-icons" or after_left["active"] != "tab-icons" or after_left["panelHidden"]:
+        failures.append(f"wide-light: ArrowLeft did not move from tab-loaders to tab-icons ({after_left})")
+
+    # Changing Weight to Bold updates the first icon's markup.
+    first_ico = page.locator("#try-grid .try-tile .try-ico").first
+    before_markup = first_ico.inner_html()
+    page.locator('#try-controls label:has(input[name="weight"][value="bold"])').click()
+    try:
+        page.wait_for_function(
+            "(prev) => { const el = document.querySelector('#try-grid .try-tile .try-ico'); return !!el && el.innerHTML !== prev; }",
+            arg=before_markup,
+            timeout=3000,
+        )
+    except Exception:
+        failures.append("wide-light: changing Weight to Bold did not change the first icon's markup")
+
+    # Clicking an icon shows Copied.
+    page.locator("#try-grid .try-tile").first.click()
+    try:
+        page.wait_for_function(
+            """() => {
+                const tile = document.querySelector('#try-grid .try-tile');
+                const fb = tile && tile.querySelector('.try-fb');
+                return !!tile && tile.classList.contains('is-copied') && !!fb &&
+                    fb.textContent.trim() === 'Copied' && parseFloat(getComputedStyle(fb).opacity) > 0.5;
+            }""",
+            timeout=1500,
+        )
+    except Exception:
+        failures.append("wide-light: clicking an icon did not show Copied")
+
+
+def main():
+    if not DIST.is_dir():
+        raise SystemExit("dist/ is missing; run node site/build.mjs first")
+
+    SHOTS.mkdir(exist_ok=True)
+    failures = []
+    server, base_url = start_server()
+
+    try:
+        # Check unknown path returns 404.
+        try:
+            with urllib.request.urlopen(f"{base_url}/nope") as res:
+                failures.append(f"/nope returned {res.status} instead of 404")
+        except urllib.error.HTTPError as err:
+            if err.code != 404:
+                failures.append(f"/nope returned {err.code} instead of 404")
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel="chrome")
+            try:
+                for vp_name, width, height in VIEWPORTS:
+                    for scheme in SCHEMES:
+                        label = f"{vp_name}-{scheme}"
+                        perms = ["clipboard-read", "clipboard-write"] if (vp_name == "wide" and scheme == "light") else None
+                        context, page = open_page(browser, f"{base_url}/", width, height, scheme, failures, label, permissions=perms)
+                        try:
+                            check_h1_visible(page, label, failures)
+                            for p in P_VALUES:
+                                scroll_scene(page, p)
+                                check_scene_caps(page, label, p, vp_name == "wide" and p in OVERLAP_P, failures)
+                                page.screenshot(path=str(SHOTS / f"{label}-p{int(round(p * 100)):03d}.png"))
+
+                            scroll_to_id(page, "assets")
+                            page.screenshot(path=str(SHOTS / f"{label}-assets.png"))
+                            scroll_to_id(page, "use")
+                            page.screenshot(path=str(SHOTS / f"{label}-use.png"))
+                            scroll_bottom(page)
+                            page.screenshot(path=str(SHOTS / f"{label}-logos.png"))
+
+                            if vp_name == "wide" and scheme == "light":
+                                check_interactions(page, failures)
+                        finally:
+                            context.close()
+
+                # Reduced motion full page shots.
+                for vp_name, width, height, scheme in (("wide", 1280, 800, "light"), ("phone", 390, 844, "dark")):
+                    label = f"reduced-{vp_name}-{scheme}"
+                    context, page = open_page(
+                        browser, f"{base_url}/", width, height, scheme, failures, label, reduced_motion="reduce"
+                    )
+                    try:
+                        page.screenshot(path=str(SHOTS / f"{label}.png"), full_page=True)
+                    finally:
+                        context.close()
+
+                # /icons wide light.
+                context, page = open_page(browser, f"{base_url}/icons", 1280, 800, "light", failures, "icons-wide-light")
+                try:
+                    page.wait_for_timeout(400)
+                    page.screenshot(path=str(SHOTS / "icons-wide-light.png"))
+                    if page.locator('a[href="/"]').count() == 0:
+                        failures.append("/icons has no link to /")
+                finally:
+                    context.close()
+
+                # og.png at 1200x630 light, p = 0.3.
+                context, page = open_page(browser, f"{base_url}/", 1200, 630, "light", failures, "og")
+                try:
+                    scroll_scene(page, 0.3)
+                    page.screenshot(path=str(SHOTS / "og.png"))
+                finally:
+                    context.close()
+
+                # Horizontal overflow checks.
+                for width, height in OVERFLOW_WIDTHS:
+                    label = f"overflow-{width}"
+                    context, page = open_page(browser, f"{base_url}/", width, height, "light", failures, label)
+                    try:
+                        overflow = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                        if overflow["sw"] > overflow["cw"]:
+                            failures.append(f"horizontal overflow at {width}px: scrollWidth={overflow['sw']} > clientWidth={overflow['cw']}")
+                    finally:
+                        context.close()
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    if failures:
+        print("site check failed:", file=sys.stderr)
+        for item in failures:
+            print(f"- {item}", file=sys.stderr)
+        raise SystemExit(1)
+
+    print("site check passed")
+
+
+if __name__ == "__main__":
+    main()
