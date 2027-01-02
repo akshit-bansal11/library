@@ -6,13 +6,6 @@
   const B = (x, y, X, Y, r = 1.5) => s => box(x, y, X, Y, s ? 0 : r);
   const Q = (pts, r = 1.5, closed = true) => s => P(pts, s ? 0 : r, closed);
   const O = (...p) => s => P(p, s ? 0 : 1, false);
-  /* bar with half-circle ends, square ends when sharp */
-  const cap = (x, y, X, Y, w = 3) => s => {
-    const h = w / 2, len = Math.hypot(X - x, Y - y), ux = (X - x) / len, uy = (Y - y) / len, px = -uy * h, py = ux * h;
-    const at = (a, b) => `${n(a)} ${n(b)}`;
-    return s ? `M${at(x - ux * h + px, y - uy * h + py)}L${at(X + ux * h + px, Y + uy * h + py)}L${at(X + ux * h - px, Y + uy * h - py)}L${at(x - ux * h - px, y - uy * h - py)}Z`
-      : `M${at(x + px, y + py)}L${at(X + px, Y + py)}A${h} ${h} 0 0 0 ${at(X - px, Y - py)}L${at(x - px, y - py)}A${h} ${h} 0 0 0 ${at(x + px, y + py)}Z`;
-  };
   const sh = (d, tone = 1, holes = '') => [
     { line: d, body: d, solid: J(d, holes), tone },
     { style: 'solid', solid: d, width: 2, tone }
@@ -22,15 +15,14 @@
 
   /* clipboard-send: same board and clip as clipboard, open top-right edge with diagonal arrow */
   {
-    const board = B(4.5, 4.25, 19.5, 21.75, 2.5);
     const boardLine = Q([[15, 4.25], [4.5, 4.25], [4.5, 21.75], [19.5, 21.75], [19.5, 13]], 2.5, false);
     const boardBody = Q([[4.5, 4.25], [15, 4.25], [19.5, 13], [19.5, 21.75], [4.5, 21.75]], 2.5);
-    const clipCut = B(7, 2, 17, 8.5);
-    const arrowCut = cap(11.5, 15, 21.25, 5.25, 5.4);
-    const cornerCut = B(16, 1, 23.5, 13, 0);
+    /* the board with the gaps round clip and arrow already in its outline, so the SVG needs no mask */
+    const boardSolid = s => s
+      ? 'M7 3.25H3.5V22.75H20.5V13H17.318L11.5 18.818L7.682 15L14.182 8.5H7Z'
+      : 'M7 3.25A3.5 3.5 0 0 0 3.5 6.75V19.25A3.5 3.5 0 0 0 7 22.75H17A3.5 3.5 0 0 0 20.5 19.25V13H17.318L13.409 16.909A2.7 2.7 0 0 1 9.591 13.091L14.182 8.5H8.5A1.5 1.5 0 0 1 7 7Z';
     add('clipboard-send', 'clipboard, send, share, export, paste, copy, transfer, push, device, forward',
-      { line: boardLine, body: boardBody, solid: J(board, clipCut, arrowCut, cornerCut), tone: 1 },
-      { style: 'solid', solid: board, width: 2, tone: 1 },
+      { line: boardLine, body: boardBody, solid: boardSolid, tone: 1 },
       sh(B(9, 2, 15, 6.25), 2),
       st(J(L([11.5, 15], [21.25, 5.25]), O([18.25, 5.25], [21.25, 5.25], [21.25, 8.25])), 2, undefined, 2.4));
   }
