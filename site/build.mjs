@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +23,7 @@ const SITE = (
 ).replace(/\/+$/, '');
 
 const FIRST_LOAD_GZIP_LIMIT = 130 * 1024;
+const ICONS_GZIP_LIMIT = 180 * 1024;
 
 const WEIGHTS = ['thin', 'line', 'bold', 'solid'];
 const COMBOS = [
@@ -31,6 +33,8 @@ const COMBOS = [
   ['sharp', 'duo'],
 ];
 const STYLES = WEIGHTS.flatMap(w => COMBOS.map(([c, t]) => `${w}-${c}-${t}`));
+const DEFAULT_STYLE = 'line-rounded-normal';
+const DEFAULT_STYLE_IDX = STYLES.indexOf(DEFAULT_STYLE);
 
 const FIELD_RAW = [
   'bicycle', 'heart', 'cloud', 'rocket', 'leaf', 'mail', 'guitar', 'moon', 'key', 'house',
@@ -74,6 +78,16 @@ function hash8(content) {
   return crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
 }
 
+function kindOfCategory(category) {
+  if (category === 'My project logos') return 'mine';
+  if (category.endsWith(' logos')) return 'brand';
+  return 'general';
+}
+
+function slugifyCategory(category) {
+  return category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 function writeHashedAsset(fileName, content) {
   const ext = path.extname(fileName);
   const base = path.basename(fileName, ext);
@@ -105,7 +119,7 @@ function extractAttr(attrs, attrName) {
 }
 
 function toSymbol(name, svgText) {
-  const { openAttrs, inner } = parseSvg(svgText, `${name}-line-rounded-normal.svg`);
+  const { openAttrs, inner } = parseSvg(svgText, `${name}-${DEFAULT_STYLE}.svg`);
   const kept = [
     extractAttr(openAttrs, 'fill'),
     extractAttr(openAttrs, 'stroke'),
@@ -128,6 +142,20 @@ function toInlineSvg(svgText, label) {
   return `<svg${extra} aria-hidden="true" focusable="false">${inner}</svg>`;
 }
 
+function toCompactSvg(svgText, label) {
+  const { openAttrs, inner } = parseSvg(svgText, label);
+  const cleaned = openAttrs
+    .replace(/\s+xmlns="[^"]*"/g, '')
+    .replace(/\s+width="[^"]*"/g, '')
+    .replace(/\s+height="[^"]*"/g, '')
+    .trim();
+  return `<svg${cleaned ? ` ${cleaned}` : ''}>${inner}</svg>`;
+}
+
+function uniquifyMasks(svgText, seq) {
+  return svgText.replace(/(id="|url\(#)([^")]+)/g, (_, prefix, id) => `${prefix}${id}.${++seq.n}`);
+}
+
 function replaceOnce(source, target, replacement, label) {
   const parts = source.split(target);
   if (parts.length !== 2) {
@@ -138,7 +166,7 @@ function replaceOnce(source, target, replacement, label) {
 
 function replaceIconPlaceholders(html) {
   return html.replace(/\{\{ICO:([a-z0-9-]+)\}\}/g, (_, name) =>
-    toInlineSvg(readIconSvg(name, 'line-rounded-normal'), `${name}-line-rounded-normal.svg`),
+    toInlineSvg(readIconSvg(name, DEFAULT_STYLE), `${name}-${DEFAULT_STYLE}.svg`),
   );
 }
 
@@ -150,22 +178,94 @@ function extractInlineScript(html, fileLabel) {
   return matches[0][1];
 }
 
-// 1. Validate icon folders & count TOTAL and LOGOS
-const totalCount = fs.readdirSync(iconsDir, { withFileTypes: true }).filter(d => d.isDirectory()).length;
+function loadVmCatalog() {
+  const galleryRaw = fs.readFileSync(path.join(iconsDir, 'index.html'), 'utf8');
+  const scriptMatches = [...galleryRaw.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
+  if (scriptMatches.length < 2) {
+    throw new Error(`Expected at least 2 <script> tags in icons/index.html, found ${scriptMatches.length}`);
+  }
+  const secondScript = scriptMatches[1][1];
+  const cutMatch = secondScript.match(/^const \$ = id =>/m);
+  if (!cutMatch) {
+    throw new Error('Could not find "const $ = id =>" marker in icons/index.html');
+  }
+  const vmCode =
+    `${secondScript.slice(0, cutMatch.index)}\n` +
+    `;({ ICONS: typeof ICONS !== 'undefined' ? ICONS : [], VARIANTS: typeof VARIANTS !== 'undefined' ? VARIANTS : [], svg: typeof svg !== 'undefined' ? svg : null });`;
+  const exported = vm.runInNewContext(vmCode, {}, { filename: 'icons/index.html#vm' });
+  const vmIcons = new Map();
+  for (const ic of exported.ICONS) {
+    vmIcons.set(ic.name, ic);
+  }
+  const variantByStyle = new Map();
+  for (const v of exported.VARIANTS) {
+    const toneShort = v[2] === 'duotone' ? 'duo' : v[2];
+    variantByStyle.set(`${v[0][0]}-${v[1]}-${toneShort}`, v);
+  }
+  return { vmIcons, variantByStyle, svgFn: exported.svg };
+}
+
+function applyFontRefs(source, refMap) {
+  let out = source;
+  for (const [oldRef, newRef] of refMap.entries()) {
+    if (oldRef.startsWith('/fonts/')) {
+      out = out.replaceAll(oldRef, newRef);
+    }
+  }
+  return out;
+}
+
+// 1. Read icon-list.txt and build ordered categories for existing folders
+const iconDirs = new Set(
+  fs.readdirSync(iconsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name),
+);
+const totalCount = iconDirs.size;
 const totalFormatted = totalCount.toLocaleString('en-GB');
 
+const { vmIcons, variantByStyle, svgFn } = loadVmCatalog();
+
 const iconListText = fs.readFileSync(path.join(rootDir, 'icon-list.txt'), 'utf8');
+const seenIcons = new Set();
+const categoryMap = new Map();
+const usedSlugs = new Set();
 let logoCount = 0;
+
 for (const rawLine of iconListText.split(/\r?\n/)) {
   const line = rawLine.trim();
   if (!line || line.startsWith('#')) continue;
-  const [, category = ''] = line.split('|');
-  const cat = category.trim();
-  if (cat.endsWith(' logos') && cat !== 'My project logos') {
-    logoCount++;
+  const [rawName = '', rawCat = ''] = line.split('|');
+  const name = rawName.trim();
+  const cat = rawCat.trim();
+  if (!name || !cat) continue;
+  if (kindOfCategory(cat) === 'brand') logoCount++;
+  if (!iconDirs.has(name) || seenIcons.has(name)) continue;
+  seenIcons.add(name);
+
+  if (!categoryMap.has(cat)) {
+    const slug = slugifyCategory(cat);
+    if (usedSlugs.has(slug)) {
+      throw new Error(`Duplicate category slug "${slug}" for "${cat}"`);
+    }
+    usedSlugs.add(slug);
+    categoryMap.set(cat, { name: cat, slug, kind: kindOfCategory(cat), items: [] });
   }
+  const vmIc = vmIcons.get(name);
+  const keys = vmIc && typeof vmIc.keys === 'string' ? vmIc.keys : name.replaceAll('-', ' ');
+  categoryMap.get(cat).items.push({ name, keys, kind: kindOfCategory(cat) });
 }
+
+const categories = [...categoryMap.values()];
+const generalCount = categories
+  .filter(c => c.kind === 'general')
+  .reduce((sum, c) => sum + c.items.length, 0);
+const brandsTabCount = categories
+  .filter(c => c.kind !== 'general')
+  .reduce((sum, c) => sum + c.items.length, 0);
 const logosFormatted = logoCount.toLocaleString('en-GB');
+const firstGeneralCat = categories.find(c => c.kind === 'general');
+if (!firstGeneralCat) {
+  throw new Error('No general icon category found in icon-list.txt');
+}
 
 // 2. Resolve FIELD icons (skip optional names with ? whose folder is missing)
 const fieldIcons = [];
@@ -173,26 +273,22 @@ for (const raw of FIELD_RAW) {
   const optional = raw.endsWith('?');
   const name = optional ? raw.slice(0, -1) : raw;
   const dir = path.join(iconsDir, name);
-  if (optional && !fs.existsSync(dir)) {
-    continue;
-  }
-  if (!fs.existsSync(dir)) {
-    throw new Error(`Missing icon folder: icons/${name}`);
-  }
+  if (optional && !fs.existsSync(dir)) continue;
+  if (!fs.existsSync(dir)) throw new Error(`Missing icon folder: icons/${name}`);
   fieldIcons.push(name);
 }
 
 // 3. Build {{SYMBOLS}} (camera + arrow-down + every unique field icon)
 const symbolNames = [...new Set(['camera', 'arrow-down', ...fieldIcons])];
 const symbolsMarkup = `<svg class="sr-defs" aria-hidden="true" focusable="false">${symbolNames
-  .map(name => toSymbol(name, readIconSvg(name, 'line-rounded-normal')))
+  .map(name => toSymbol(name, readIconSvg(name, DEFAULT_STYLE)))
   .join('')}</svg>`;
 
 // 4. Build {{FIELD}} (18 x 12 grid, camera at column 10 row 7, no adjacent duplicates)
 const COLS = 18;
 const ROWS = 12;
-const CAM_R = 6; // 0-indexed row 7
-const CAM_C = 9; // 0-indexed column 10
+const CAM_R = 6;
+const CAM_C = 9;
 const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
 grid[CAM_R][CAM_C] = 'camera';
 
@@ -204,7 +300,6 @@ const NEIGHBOURS = [
 const n = fieldIcons.length;
 let cursor = 0;
 let cycle = 0;
-
 for (let r = 0; r < ROWS; r++) {
   for (let c = 0; c < COLS; c++) {
     if (grid[r][c] !== null) continue;
@@ -237,11 +332,9 @@ for (let r = 0; r < ROWS; r++) {
 const fieldMarkup = grid
   .flatMap((row, r) =>
     row.map((name, c) => {
-      const isCam = r === CAM_R && c === CAM_C;
-      const isOddRow = r % 2 === 0;
       const classes = ['tile'];
-      if (isOddRow) classes.push('odd-row');
-      if (isCam) classes.push('cam');
+      if (r % 2 === 0) classes.push('odd-row');
+      if (r === CAM_R && c === CAM_C) classes.push('cam');
       return `<div class="${classes.join(' ')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${escapeAttr(name)}"></use></svg></div>`;
     }),
   )
@@ -253,11 +346,7 @@ let slot = 14;
 for (let r = 0; r < WEIGHTS.length; r++) {
   for (let c = 0; c < COMBOS.length; c++) {
     const style = `${WEIGHTS[r]}-${COMBOS[c][0]}-${COMBOS[c][1]}`;
-    if (style === 'line-rounded-normal') {
-      nonHeroStack.push(15);
-    } else {
-      nonHeroStack.push(slot--);
-    }
+    nonHeroStack.push(style === DEFAULT_STYLE ? 15 : slot--);
   }
 }
 
@@ -265,11 +354,9 @@ const platesMarkup = WEIGHTS.flatMap((w, r) =>
   COMBOS.map(([co, t], c) => {
     const i = r * COMBOS.length + c;
     const style = `${w}-${co}-${t}`;
-    const stackIdx = nonHeroStack[i];
-    const isHero = style === 'line-rounded-normal';
-    const cls = isHero ? 'plate is-hero' : 'plate';
+    const cls = style === DEFAULT_STYLE ? 'plate is-hero' : 'plate';
     const svg = toInlineSvg(readIconSvg('camera', style), `camera-${style}.svg`);
-    return `<div class="${cls}" data-r="${r}" data-c="${c}" data-stack="${stackIdx}" data-style="${style}">${svg}</div>`;
+    return `<div class="${cls}" data-r="${r}" data-c="${c}" data-stack="${nonHeroStack[i]}" data-style="${style}">${svg}</div>`;
   }),
 ).join('');
 
@@ -280,22 +367,75 @@ const tryMarkup = TRY_ICONS.map(name => {
   for (const style of STYLES) {
     stylesData[name][style] = readIconSvg(name, style);
   }
-  const inline = toInlineSvg(stylesData[name]['line-rounded-normal'], `${name}-line-rounded-normal.svg`);
+  const inline = toInlineSvg(stylesData[name][DEFAULT_STYLE], `${name}-${DEFAULT_STYLE}.svg`);
   const label = humanName(name);
   return `<button type="button" class="try-tile" data-icon="${escapeAttr(name)}" aria-label="Copy ${escapeAttr(label)} SVG"><span class="try-ico">${inline}</span><span class="try-name">${escapeAttr(label)}</span><span class="try-fb" aria-hidden="true">Copied</span></button>`;
 }).join('');
 
 const logoWallMarkup = LOGO_WALL_ICONS.map(name => {
-  const inline = toInlineSvg(readIconSvg(name, 'line-rounded-normal'), `${name}-line-rounded-normal.svg`);
+  const inline = toInlineSvg(readIconSvg(name, DEFAULT_STYLE), `${name}-${DEFAULT_STYLE}.svg`);
   return `<div class="logo-tile"><span class="try-ico">${inline}</span></div>`;
 }).join('');
 
-// 7. Recreate dist/ and dist/a/
+// 7. Recreate dist/ directories
 fs.rmSync(distDir, { recursive: true, force: true });
-fs.mkdirSync(path.join(distDir, 'icons'), { recursive: true });
+fs.mkdirSync(path.join(distDir, 'icons', 'd'), { recursive: true });
 fs.mkdirSync(assetsDir, { recursive: true });
 
-// 8. Build hashed assets under /a/
+// 8. Build /icons/d/<hash>/ data in one streaming pass
+const dataRoot = path.join(distDir, 'icons', 'd');
+const stagingDir = path.join(dataRoot, '_staging');
+fs.mkdirSync(stagingDir, { recursive: true });
+const dataHasher = crypto.createHash('sha256');
+
+function writeDataFile(relPath, content) {
+  const buf = Buffer.from(content, 'utf8');
+  dataHasher.update(relPath);
+  dataHasher.update('\0');
+  dataHasher.update(buf);
+  dataHasher.update('\0');
+  const fullPath = path.join(stagingDir, relPath);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, buf);
+  return buf;
+}
+
+const indexData = categories.map(cat => [
+  cat.name,
+  cat.kind,
+  cat.items.map(it => [it.name, it.keys]),
+]);
+const indexJsonBuf = writeDataFile('index.json', JSON.stringify(indexData));
+
+const firstCatPlainSvgs = [];
+for (const cat of categories) {
+  const styleBuckets = STYLES.map(() => []);
+  for (const item of cat.items) {
+    const plain = STYLES.map(s => readIconSvg(item.name, s));
+    const vmIc = vmIcons.get(item.name);
+    const accent = STYLES.map((s, sIdx) => {
+      const vt = variantByStyle.get(s);
+      if (!vmIc || !vt || !svgFn) return plain[sIdx];
+      return svgFn(vmIc, ...vt, 24, { main: null, accent: '#ab12cd' });
+    });
+    writeDataFile(`one/${item.name}.json`, JSON.stringify({ plain, accent }));
+    for (let sIdx = 0; sIdx < STYLES.length; sIdx++) {
+      styleBuckets[sIdx].push(toCompactSvg(plain[sIdx], `${item.name}-${STYLES[sIdx]}.svg`));
+    }
+    if (cat === firstGeneralCat) {
+      firstCatPlainSvgs.push(plain[DEFAULT_STYLE_IDX]);
+    }
+  }
+  for (let sIdx = 0; sIdx < STYLES.length; sIdx++) {
+    writeDataFile(`${STYLES[sIdx]}/${cat.slug}.json`, JSON.stringify(styleBuckets[sIdx]));
+  }
+}
+
+const dataHash = dataHasher.digest('hex').slice(0, 8);
+fs.renameSync(stagingDir, path.join(dataRoot, dataHash));
+const dataBaseUrl = `/icons/d/${dataHash}`;
+
+// 9. Build hashed assets under /a/
 const refMap = new Map();
 const fontsSrc = path.join(siteDir, 'fonts');
 if (!fs.existsSync(fontsSrc)) {
@@ -305,46 +445,47 @@ const fontBuffers = [];
 for (const entry of fs.readdirSync(fontsSrc, { withFileTypes: true })) {
   if (!entry.isFile()) continue;
   const buf = fs.readFileSync(path.join(fontsSrc, entry.name));
-  const hashedUrl = writeHashedAsset(entry.name, buf);
-  refMap.set(`/fonts/${entry.name}`, hashedUrl);
+  refMap.set(`/fonts/${entry.name}`, writeHashedAsset(entry.name, buf));
   fontBuffers.push(buf);
 }
 
-const stylesJsonText = JSON.stringify(stylesData);
-const stylesUrl = writeHashedAsset('styles.json', stylesJsonText);
+const stylesUrl = writeHashedAsset('styles.json', JSON.stringify(stylesData));
 refMap.set('/styles.json', stylesUrl);
 
-let mainJs = fs.readFileSync(path.join(siteDir, 'main.js'), 'utf8');
+let mainJs =
+  fs.readFileSync(path.join(siteDir, 'main.js'), 'utf8') +
+  '\n' +
+  fs.readFileSync(path.join(siteDir, 'main-rest.js'), 'utf8');
 mainJs = replaceOnce(mainJs, `'/styles.json'`, `'${stylesUrl}'`, `'/styles.json'`);
 const mainJsBuf = Buffer.from(mainJs, 'utf8');
-const mainUrl = writeHashedAsset('main.js', mainJsBuf);
-refMap.set('/main.js', mainUrl);
+refMap.set('/main.js', writeHashedAsset('main.js', mainJsBuf));
 
-let baseCss = fs.readFileSync(path.join(siteDir, 'base.css'), 'utf8');
-for (const [oldRef, newRef] of refMap.entries()) {
-  if (oldRef.startsWith('/fonts/')) {
-    baseCss = baseCss.replaceAll(oldRef, newRef);
-  }
-}
+let iconsJs = fs.readFileSync(path.join(siteDir, 'icons', 'icons.js'), 'utf8');
+iconsJs = replaceOnce(iconsJs, `'/icons/d/DATA_HASH'`, `'${dataBaseUrl}'`, `'/icons/d/DATA_HASH'`);
+const iconsJsBuf = Buffer.from(iconsJs, 'utf8');
+refMap.set('/icons.js', writeHashedAsset('icons.js', iconsJsBuf));
+
+let baseCss = applyFontRefs(fs.readFileSync(path.join(siteDir, 'base.css'), 'utf8'), refMap);
 const darkMatch = baseCss.match(/\/\*dark\*\/([\s\S]*?)\/\*end dark\*\//);
 if (!darkMatch) {
   throw new Error('Missing /*dark*/.../*end dark*/ block in site/base.css');
 }
-const darkBlock = darkMatch[1].trim();
-baseCss = `${baseCss}\n@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${darkBlock}}}\n`;
+baseCss = `${baseCss}\n@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${darkMatch[1].trim()}}}\n`;
 const baseCssBuf = Buffer.from(baseCss, 'utf8');
-const baseUrl = writeHashedAsset('base.css', baseCssBuf);
-refMap.set('/base.css', baseUrl);
+refMap.set('/base.css', writeHashedAsset('base.css', baseCssBuf));
 
-let landingCss = fs.readFileSync(path.join(siteDir, 'landing.css'), 'utf8');
-for (const [oldRef, newRef] of refMap.entries()) {
-  if (oldRef.startsWith('/fonts/')) {
-    landingCss = landingCss.replaceAll(oldRef, newRef);
-  }
-}
+const landingCss = applyFontRefs(
+  fs.readFileSync(path.join(siteDir, 'landing.css'), 'utf8') +
+    '\n' +
+    fs.readFileSync(path.join(siteDir, 'landing-rest.css'), 'utf8'),
+  refMap,
+);
 const landingCssBuf = Buffer.from(landingCss, 'utf8');
-const landingUrl = writeHashedAsset('landing.css', landingCssBuf);
-refMap.set('/landing.css', landingUrl);
+refMap.set('/landing.css', writeHashedAsset('landing.css', landingCssBuf));
+
+const iconsCss = applyFontRefs(fs.readFileSync(path.join(siteDir, 'icons', 'icons.css'), 'utf8'), refMap);
+const iconsCssBuf = Buffer.from(iconsCss, 'utf8');
+refMap.set('/icons.css', writeHashedAsset('icons.css', iconsCssBuf));
 
 // Optional favicon-48.png and apple-touch-icon.png
 const extraIconLines = [];
@@ -368,10 +509,9 @@ function applyAssetRefs(source) {
   return out;
 }
 
-// 9. Render index.html
-let html = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
-html = replaceIconPlaceholders(html);
-const replacements = {
+// 10. Render dist/index.html
+let html = replaceIconPlaceholders(fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8'));
+for (const [token, value] of Object.entries({
   '{{NAME}}': escapeAttr(NAME),
   '{{MARK}}': MARK,
   '{{TOTAL}}': totalFormatted,
@@ -383,42 +523,97 @@ const replacements = {
   '{{LOGO_WALL}}': logoWallMarkup,
   '{{SITE}}': SITE,
   '{{EXTRA_ICONS}}': extraIconsMarkup,
-};
-for (const [token, value] of Object.entries(replacements)) {
+})) {
   html = html.replaceAll(token, value);
 }
 html = applyAssetRefs(html);
 if (html.includes('{{')) {
-  const leftover = html.match(/\{\{[^}]*\}\}/)?.[0] || '{{';
-  throw new Error(`Unreplaced placeholder remaining in dist/index.html: ${leftover}`);
+  throw new Error(`Unreplaced placeholder remaining in dist/index.html: ${html.match(/\{\{[^}]*\}\}/)?.[0] || '{{'}`);
 }
 const indexHtmlBuf = Buffer.from(html, 'utf8');
 fs.writeFileSync(path.join(distDir, 'index.html'), indexHtmlBuf);
 
-// 10. Render 404.html
-let notFoundHtml = fs.readFileSync(path.join(siteDir, '404.html'), 'utf8');
-notFoundHtml = replaceIconPlaceholders(notFoundHtml);
-const notFoundReplacements = {
+// 11. Render dist/404.html
+let notFoundHtml = replaceIconPlaceholders(fs.readFileSync(path.join(siteDir, '404.html'), 'utf8'));
+for (const [token, value] of Object.entries({
   '{{NAME}}': escapeAttr(NAME),
   '{{MARK}}': MARK,
   '{{SITE}}': SITE,
   '{{EXTRA_ICONS}}': extraIconsMarkup,
-};
-for (const [token, value] of Object.entries(notFoundReplacements)) {
+})) {
   notFoundHtml = notFoundHtml.replaceAll(token, value);
 }
 notFoundHtml = applyAssetRefs(notFoundHtml);
 if (notFoundHtml.includes('{{')) {
-  const leftover = notFoundHtml.match(/\{\{[^}]*\}\}/)?.[0] || '{{';
-  throw new Error(`Unreplaced placeholder remaining in dist/404.html: ${leftover}`);
+  throw new Error(`Unreplaced placeholder remaining in dist/404.html: ${notFoundHtml.match(/\{\{[^}]*\}\}/)?.[0] || '{{'}`);
 }
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
-// 11. Verify inline theme script CSP sha256 hash in vercel.json
+// 12. Render dist/icons/index.html
+const catListMarkup =
+  `<button type="button" class="cat-btn" data-filter="all" aria-pressed="true"><span class="cat-name">All</span><span class="cat-count">${generalCount}</span></button>` +
+  categories
+    .map(cat => {
+      const hiddenAttr = cat.kind === 'general' ? '' : ' hidden';
+      return `<button type="button" class="cat-btn" data-filter="${escapeAttr(cat.slug)}" aria-pressed="false"${hiddenAttr}><span class="cat-name">${escapeAttr(cat.name)}</span><span class="cat-count">${cat.items.length}</span></button>`;
+    })
+    .join('');
+
+const catPillsMarkup =
+  `<button type="button" class="cat-pill" data-filter="all" aria-pressed="true"><span>All</span><span class="cat-count">${generalCount}</span></button>` +
+  categories
+    .map(cat => {
+      const hiddenAttr = cat.kind === 'general' ? '' : ' hidden';
+      return `<button type="button" class="cat-pill" data-filter="${escapeAttr(cat.slug)}" aria-pressed="false"${hiddenAttr}><span>${escapeAttr(cat.name)}</span><span class="cat-count">${cat.items.length}</span></button>`;
+    })
+    .join('');
+
+const maskSeq = { n: 0 };
+const firstTiles = firstGeneralCat.items
+  .map((item, ci) => {
+    const svgHtml = uniquifyMasks(toCompactSvg(firstCatPlainSvgs[ci], `${item.name}-${DEFAULT_STYLE}.svg`), maskSeq);
+    const label = item.kind === 'brand' ? `${item.name}, brand` : item.name;
+    return `<button type="button" class="icon-tile" data-name="${escapeAttr(item.name)}" data-ci="${ci}" tabindex="${ci === 0 ? '0' : '-1'}" aria-pressed="false" aria-label="${escapeAttr(label)}"><span class="ic-art" aria-hidden="true">${svgHtml}</span><span class="ic-name" title="${escapeAttr(item.name)}">${escapeAttr(item.name)}</span></button>`;
+  })
+  .join('');
+
+const firstCatSectionMarkup =
+  `<section class="cat-sec" data-slug="${escapeAttr(firstGeneralCat.slug)}" data-cat="${escapeAttr(firstGeneralCat.name)}" data-filled="1" data-filled-style="${DEFAULT_STYLE}">` +
+  `<div class="cat-head"><h2>${escapeAttr(firstGeneralCat.name)}</h2><span>${firstGeneralCat.items.length}</span></div>` +
+  `<div class="icon-grid">${firstTiles}</div></section>`;
+
+let iconsHtml = replaceIconPlaceholders(fs.readFileSync(path.join(siteDir, 'icons', 'index.html'), 'utf8'));
+for (const [token, value] of Object.entries({
+  '{{NAME}}': escapeAttr(NAME),
+  '{{MARK}}': MARK,
+  '{{TOTAL}}': totalFormatted,
+  '{{ICONS_COUNT}}': String(generalCount),
+  '{{BRANDS_COUNT}}': String(brandsTabCount),
+  '{{CAT_LIST}}': catListMarkup,
+  '{{CAT_PILLS}}': catPillsMarkup,
+  '{{FIRST_CAT_SECTION}}': firstCatSectionMarkup,
+  '{{INDEX_PRELOAD}}': `<link rel="preload" href="${dataBaseUrl}/index.json" as="fetch" crossorigin>`,
+  '{{SITE}}': SITE,
+  '{{EXTRA_ICONS}}': extraIconsMarkup,
+})) {
+  iconsHtml = iconsHtml.replaceAll(token, value);
+}
+iconsHtml = applyAssetRefs(iconsHtml);
+if (iconsHtml.includes('{{')) {
+  throw new Error(`Unreplaced placeholder remaining in dist/icons/index.html: ${iconsHtml.match(/\{\{[^}]*\}\}/)?.[0] || '{{'}`);
+}
+if (/\sstyle="/i.test(iconsHtml)) {
+  throw new Error('dist/icons/index.html must not contain inline style attributes');
+}
+const iconsHtmlBuf = Buffer.from(iconsHtml, 'utf8');
+fs.writeFileSync(path.join(distDir, 'icons', 'index.html'), iconsHtmlBuf);
+
+// 13. Verify inline theme script CSP sha256 hash in vercel.json across all pages
 const indexInlineScript = extractInlineScript(html, 'dist/index.html');
 const notFoundInlineScript = extractInlineScript(notFoundHtml, 'dist/404.html');
-if (indexInlineScript !== notFoundInlineScript) {
-  throw new Error('Inline theme script differs between index.html and 404.html');
+const iconsInlineScript = extractInlineScript(iconsHtml, 'dist/icons/index.html');
+if (indexInlineScript !== notFoundInlineScript || indexInlineScript !== iconsInlineScript) {
+  throw new Error('Inline theme script differs between index.html, 404.html and icons/index.html');
 }
 const themeScriptHash = crypto.createHash('sha256').update(indexInlineScript, 'utf8').digest('base64');
 const expectedCspSource = `'sha256-${themeScriptHash}'`;
@@ -427,25 +622,8 @@ if (!vercelJsonText.includes(expectedCspSource)) {
   throw new Error(`vercel.json is missing CSP hash for inline theme script. Add: ${expectedCspSource}`);
 }
 
-// 12. Build dist/icons/index.html with exact replacements
-let galleryHtml = fs.readFileSync(path.join(iconsDir, 'index.html'), 'utf8');
-galleryHtml = replaceOnce(
-  galleryHtml,
-  '<h1>Library</h1>',
-  `<h1><a href="/" style="color:inherit;text-decoration:none">${escapeAttr(NAME)}</a></h1>`,
-  '<h1>Library</h1>',
-);
-galleryHtml = replaceOnce(
-  galleryHtml,
-  '<title>Library</title>',
-  `<title>Browse all icons | ${escapeAttr(NAME)}</title>\n<meta name="description" content="Browse and search ${totalFormatted} free SVG icons in 16 matching styles. Plain SVG, MIT licence.">\n<link rel="canonical" href="${SITE}/icons">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">${extraIconsMarkup}`,
-  '<title>Library</title>',
-);
-fs.writeFileSync(path.join(distDir, 'icons', 'index.html'), galleryHtml, 'utf8');
-
-// 13. Copy static files and write robots.txt, sitemap.xml
+// 14. Copy static files and write robots.txt, sitemap.xml
 fs.copyFileSync(path.join(siteDir, 'favicon.svg'), path.join(distDir, 'favicon.svg'));
-
 const ogSrc = path.join(siteDir, 'og.png');
 if (fs.existsSync(ogSrc)) {
   fs.copyFileSync(ogSrc, path.join(distDir, 'og.png'));
@@ -463,21 +641,35 @@ fs.writeFileSync(
   'utf8',
 );
 
-// 14. Enforce first-load gzip budget (HTML + CSS + JS + font)
+// 15. Enforce first-load gzip budgets
 const gzipBytes = buf => zlib.gzipSync(buf).length;
+const kb = bytes => `${(bytes / 1024).toFixed(1)} KB`;
+
 const htmlGz = gzipBytes(indexHtmlBuf);
 const baseCssGz = gzipBytes(baseCssBuf);
 const landingCssGz = gzipBytes(landingCssBuf);
 const mainJsGz = gzipBytes(mainJsBuf);
 const fontGz = fontBuffers.reduce((sum, buf) => sum + gzipBytes(buf), 0);
 const totalGz = htmlGz + baseCssGz + landingCssGz + mainJsGz + fontGz;
-const kb = bytes => `${(bytes / 1024).toFixed(1)} KB`;
 
 console.log(
-  `First load gzip: ${kb(totalGz)} (html ${kb(htmlGz)}, base.css ${kb(baseCssGz)}, landing.css ${kb(landingCssGz)}, main.js ${kb(mainJsGz)}, font ${kb(fontGz)})`,
+  `First load gzip (/): ${kb(totalGz)} (html ${kb(htmlGz)}, base.css ${kb(baseCssGz)}, landing.css ${kb(landingCssGz)}, main.js ${kb(mainJsGz)}, font ${kb(fontGz)})`,
 );
 if (totalGz > FIRST_LOAD_GZIP_LIMIT) {
-  throw new Error(`First load gzip size ${kb(totalGz)} exceeds limit of ${kb(FIRST_LOAD_GZIP_LIMIT)}`);
+  throw new Error(`First load gzip size (/) ${kb(totalGz)} exceeds limit of ${kb(FIRST_LOAD_GZIP_LIMIT)}`);
 }
 
-console.log(`Built dist/ (${totalFormatted} icons, ${logosFormatted} logos, ${fieldIcons.length} field icons, ${TRY_ICONS.length} try icons, ${LOGO_WALL_ICONS.length} wall logos).`);
+const iconsHtmlGz = gzipBytes(iconsHtmlBuf);
+const iconsCssGz = gzipBytes(iconsCssBuf);
+const iconsJsGz = gzipBytes(iconsJsBuf);
+const indexJsonGz = gzipBytes(indexJsonBuf);
+const iconsTotalGz = iconsHtmlGz + baseCssGz + iconsCssGz + iconsJsGz + fontGz + indexJsonGz;
+
+console.log(
+  `First load gzip (/icons): ${kb(iconsTotalGz)} (html ${kb(iconsHtmlGz)}, base.css ${kb(baseCssGz)}, icons.css ${kb(iconsCssGz)}, icons.js ${kb(iconsJsGz)}, font ${kb(fontGz)}, index.json ${kb(indexJsonGz)})`,
+);
+if (iconsTotalGz > ICONS_GZIP_LIMIT) {
+  throw new Error(`First load gzip size (/icons) ${kb(iconsTotalGz)} exceeds limit of ${kb(ICONS_GZIP_LIMIT)}`);
+}
+
+console.log(`Built dist/ (${totalFormatted} icons, ${logosFormatted} logos, ${categories.length} categories, data hash ${dataHash}).`);

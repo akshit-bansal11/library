@@ -481,6 +481,208 @@ def check_interactions(page, failures):
     page.locator("#theme-toggle").click()
 
 
+def generate_favicons(browser):
+    svg_path = ROOT / "site" / "favicon.svg"
+    if not svg_path.is_file():
+        return
+    svg = svg_path.read_text(encoding="utf-8")
+
+    ctx = browser.new_context(viewport={"width": 48, "height": 48})
+    try:
+        page = ctx.new_page()
+        page.set_content(
+            f"<!doctype html><html><body style='margin:0;background:transparent;display:grid;place-items:center;width:48px;height:48px'>{svg}</body></html>"
+        )
+        page.locator("svg").evaluate("el => { el.setAttribute('width', '48'); el.setAttribute('height', '48'); }")
+        page.screenshot(path=str(ROOT / "site" / "favicon-48.png"), omit_background=True)
+    finally:
+        ctx.close()
+
+    ctx = browser.new_context(viewport={"width": 180, "height": 180})
+    try:
+        page = ctx.new_page()
+        page.set_content(
+            f"<!doctype html><html><body style='margin:0;background:#F2F4F1;display:grid;place-items:center;width:180px;height:180px'>{svg}</body></html>"
+        )
+        page.locator("svg").evaluate("el => { el.setAttribute('width', '140'); el.setAttribute('height', '140'); }")
+        page.screenshot(path=str(ROOT / "site" / "apple-touch-icon.png"))
+    finally:
+        ctx.close()
+
+
+def check_no_overflow(page, label, failures):
+    overflow = page.evaluate(
+        "() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })"
+    )
+    if overflow["sw"] > overflow["cw"]:
+        failures.append(f"{label}: horizontal overflow scrollWidth={overflow['sw']} > clientWidth={overflow['cw']}")
+
+
+def check_first_cat_pictures(page, label, failures):
+    count = page.evaluate(
+        "() => { const s = document.querySelector('#gallery .cat-sec'); return s ? s.querySelectorAll('.icon-tile .ic-art svg').length : 0; }"
+    )
+    if count < 1:
+        failures.append(f"{label}: first category has no visible SVG pictures")
+
+
+def check_throttled_paint(browser, url, label, failures):
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, color_scheme="light")
+    try:
+        page = context.new_page()
+        cdp = context.new_cdp_session(page)
+        cdp.send("Network.enable")
+        cdp.send(
+            "Network.emulateNetworkConditions",
+            {
+                "offline": False,
+                "latency": 150,
+                "downloadThroughput": 200_000,
+                "uploadThroughput": 200_000,
+            },
+        )
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+        page.goto(url, wait_until="load", timeout=15000)
+        ms = page.evaluate(
+            """() => new Promise(resolve => {
+                const check = () => {
+                    const paints = performance.getEntriesByType('paint');
+                    const fcp = paints.find(e => e.name === 'first-contentful-paint') || paints[0];
+                    if (fcp) return resolve(fcp.startTime);
+                    return false;
+                };
+                if (check() !== false) return;
+                const obs = new PerformanceObserver(() => {
+                    if (check() !== false) obs.disconnect();
+                });
+                obs.observe({ type: 'paint', buffered: true });
+                setTimeout(() => { obs.disconnect(); resolve(null); }, 8000);
+            })"""
+        )
+        if ms is None:
+            failures.append(f"throttled {label}: no paint entry recorded")
+        else:
+            print(f"throttled {label} first paint: {ms / 1000:.2f} s ({ms:.0f} ms)")
+            if ms > 4000:
+                failures.append(f"throttled {label}: first paint {ms:.0f} ms exceeds 4000 ms")
+    finally:
+        context.close()
+
+
+def check_icons_page(browser, base_url, failures):
+    # 1440x900 light + full interactive suite.
+    label = "icons-wide-light"
+    context, page = open_page(
+        browser, f"{base_url}/icons", 1440, 900, "light", failures, label, permissions=["clipboard-read", "clipboard-write"]
+    )
+    try:
+        page.wait_for_timeout(300)
+        check_no_overflow(page, label, failures)
+        check_first_cat_pictures(page, label, failures)
+        page.screenshot(path=str(SHOTS / "icons-wide-light.png"))
+
+        # Search "arrow" gives hits.
+        page.locator("#q").fill("arrow")
+        page.wait_for_timeout(250)
+        if page.locator("#gallery .icon-tile").count() < 1:
+            failures.append(f"{label}: search 'arrow' returned no hits")
+        page.screenshot(path=str(SHOTS / "icons-search.png"))
+
+        # Search "arow" suggests closest names.
+        page.locator("#q").fill("arow")
+        page.wait_for_timeout(250)
+        if page.locator("#empty-suggest button").count() < 1:
+            failures.append(f"{label}: search 'arow' returned no suggestions")
+
+        # Clear search and switch Weight to Bold.
+        page.locator("#empty-clear").click()
+        page.wait_for_timeout(250)
+        before_svg = page.locator("#gallery .icon-tile .ic-art").first.inner_html()
+        page.locator('#style-controls label:has(input[name="weight"][value="bold"])').click()
+        if not wait_until(
+            page,
+            "(prev) => { const el = document.querySelector('#gallery .icon-tile .ic-art'); return !!el && el.innerHTML !== prev; }",
+            arg=before_svg,
+            timeout=6000,
+        ):
+            failures.append(f"{label}: switching Weight to Bold did not change pictures")
+
+        # Select camera: 16 styles, Copy SVG, URL holds icon=camera and restores it.
+        page.locator("#q").fill("camera")
+        page.wait_for_timeout(250)
+        cam_tile = page.locator('#gallery .icon-tile[data-name="camera"]')
+        if cam_tile.count() < 1:
+            failures.append(f"{label}: could not find camera tile")
+        else:
+            cam_tile.click()
+            wait_until(page, "() => document.querySelectorAll('#d-styles .d-style-btn').length === 16", timeout=6000)
+            if page.locator("#d-styles .d-style-btn").count() != 16:
+                failures.append(f"{label}: camera detail does not show 16 style buttons")
+            page.evaluate(
+                """() => {
+                    window.__copied = null;
+                    const fn = t => { window.__copied = String(t); return Promise.resolve(); };
+                    if (navigator.clipboard) Object.defineProperty(navigator.clipboard, 'writeText', { value: fn, configurable: true });
+                    else Object.defineProperty(navigator, 'clipboard', { value: { writeText: fn }, configurable: true });
+                }"""
+            )
+            page.locator("#d-copy").click()
+            page.wait_for_timeout(250)
+            copied = page.evaluate("() => window.__copied || ''")
+            if not (copied.startswith("<svg") and "currentColor" in copied):
+                failures.append(f"{label}: Copy SVG gave unexpected text ({copied[:80]!r})")
+            if "icon=camera" not in page.url:
+                failures.append(f"{label}: address does not hold icon=camera ({page.url})")
+            saved_url = page.url
+            page.goto(saved_url, wait_until="networkidle")
+            if not wait_until(page, "() => document.getElementById('d-name')?.textContent === 'camera'", timeout=6000):
+                failures.append(f"{label}: reloading {saved_url} did not restore camera detail")
+
+        # Brands tab shows github on search.
+        page.locator("#tab-brands").click()
+        page.locator("#q").fill("github")
+        page.wait_for_timeout(300)
+        if page.locator('#gallery .icon-tile[data-name="github"]').count() < 1:
+            failures.append(f"{label}: Brands tab did not show github")
+
+        # Table view at 1440.
+        page.locator("#q").fill("")
+        page.wait_for_timeout(120)
+        page.locator("#tab-icons").click()
+        page.locator('#view-controls label:has(input[name="view"][value="table"])').click()
+        if not wait_until(page, "() => document.querySelectorAll('#table-body tr.t-row td button svg').length > 0", timeout=6000):
+            failures.append(f"{label}: Table view did not populate rows")
+        page.screenshot(path=str(SHOTS / "icons-table.png"))
+    finally:
+        context.close()
+
+    # Additional viewports and colour schemes.
+    matrix = (
+        ("icons-2537-dark", 2537, 1277, "dark", "icons-2537-dark.png", False),
+        ("icons-tablet", 820, 1180, "light", "icons-tablet.png", False),
+        ("icons-tablet-dark", 820, 1180, "dark", None, False),
+        ("icons-phone-light", 390, 844, "light", "icons-phone-light.png", True),
+        ("icons-phone-dark", 390, 844, "dark", "icons-phone-dark.png", False),
+        ("icons-small", 320, 568, "light", None, False),
+    )
+    for m_label, w, h, scheme, shot, open_sheet in matrix:
+        context, page = open_page(browser, f"{base_url}/icons", w, h, scheme, failures, m_label)
+        try:
+            page.wait_for_timeout(250)
+            check_no_overflow(page, m_label, failures)
+            check_first_cat_pictures(page, m_label, failures)
+            if shot:
+                page.screenshot(path=str(SHOTS / shot))
+            if open_sheet:
+                page.locator("#gallery .icon-tile").first.click()
+                page.wait_for_timeout(250)
+                if not page.evaluate("() => document.getElementById('detail').open && document.getElementById('detail').classList.contains('is-sheet')"):
+                    failures.append(f"{m_label}: bottom sheet did not open")
+                page.screenshot(path=str(SHOTS / "icons-phone-sheet.png"))
+        finally:
+            context.close()
+
+
 def main():
     if not DIST.is_dir():
         raise SystemExit("dist/ is missing; run node site/build.mjs first")
@@ -501,6 +703,11 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="chrome")
             try:
+                generate_favicons(browser)
+                check_icons_page(browser, base_url, failures)
+                check_throttled_paint(browser, f"{base_url}/", "/", failures)
+                check_throttled_paint(browser, f"{base_url}/icons", "/icons", failures)
+
                 for vp_name, width, height in VIEWPORTS:
                     for scheme in SCHEMES:
                         label = f"{vp_name}-{scheme}"
@@ -556,16 +763,6 @@ def main():
                         page.screenshot(path=str(SHOTS / f"{label}.png"), full_page=True)
                     finally:
                         context.close()
-
-                # /icons wide light.
-                context, page = open_page(browser, f"{base_url}/icons", 1280, 800, "light", failures, "icons-wide-light")
-                try:
-                    page.wait_for_timeout(400)
-                    page.screenshot(path=str(SHOTS / "icons-wide-light.png"))
-                    if page.locator('a[href="/"]').count() == 0:
-                        failures.append("/icons has no link to /")
-                finally:
-                    context.close()
 
                 # og.png at 1200x630 light, p = 0.28.
                 context, page = open_page(browser, f"{base_url}/", 1200, 630, "light", failures, "og")
